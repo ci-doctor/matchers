@@ -15,11 +15,11 @@ outputs:
     window: {after: 4}
   test:
     description: >-
-      A failing test under sbt - ScalaTest's name *** FAILED *** or MUnit's ==> X Suite.test,
+      A failing test under sbt - ScalaTest's name *** FAILED *** (optionally with its duration) or MUnit's ==> X Suite.test,
       with the assertion under it.
     variants:
       scalatest:
-        match: {regex: '\*\*\* FAILED \*\*\*$'}
+        match: {regex: '\*\*\* FAILED \*\*\*( \([^)]*\))?$'}
       munit:
         match: {regex: '^==> X \S+\.'}
     window: {after: 4}
