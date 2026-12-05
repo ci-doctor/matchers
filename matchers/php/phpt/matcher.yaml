@@ -1,0 +1,25 @@
+schema: 1
+id: phpt
+description: >-
+  PHP's own test runner (run-tests.php, .phpt files), used by php-src and PHP extensions: a
+  failing test's expected/actual diff and FAIL line, and the FAILED TEST SUMMARY list.
+tags: [php, test]
+outputs:
+  diff:
+    role: tool
+    description: >-
+      One failing .phpt test under --show-diff - the DIFF block (NNN- expected, NNN+ actual lines)
+      through `FAIL <title> [path/test.phpt]`.
+    match: {regex: '^========DIFF========\s*$'}
+    window:
+      until: {regex: '^(FAIL|LEAK|BORK|XLEAK|LEAK&FAIL) .*\[\S+\.phpt\]'}
+      max_lines: 200
+      condense: {regex: '^\d{3}[+-] |^(FAIL|LEAK|BORK|XLEAK|LEAK&FAIL) '}
+  summary:
+    role: tool
+    description: >-
+      run-tests.php's FAILED TEST SUMMARY - the title and .phpt path of every failed test of the run.
+    match: {regex: '^FAILED TEST SUMMARY\s*$'}
+    window:
+      until: {regex: '^={20,}'}
+      max_lines: 100
