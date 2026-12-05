@@ -65,6 +65,14 @@ matchers:
     schema: 1
     tags: [ruby, deps]
     ecosystem: ruby
+  busted:
+    path: matchers/lua/busted/matcher.yaml
+    sha256: 3ec51f2340f28d441594b5ce2d38b88ea42f527261550039dd68cee1ad2c8734
+    description: 'Lua test runners in the busted style (busted, Neovim''s functional and unit test harness): the final FAILED / ERROR list, each with its assertion and traceback, and the failed-test count.'
+    schema: 1
+    tags: [lua, test]
+    ecosystem: lua
+    outputs: [failure, count]
   cargo:
     path: matchers/rust/cargo/matcher.yaml
     sha256: 81fb42e7198db1e16db39572be62174bb2afb04edc4f684e6b436b4abf5f48fc
@@ -738,7 +746,7 @@ matchers:
 bundles:
   all:
     path: bundles/all.yaml
-    sha256: a4318a5a3aa8d66134fffe3fc26f95e702ca8f0208bb4a6222addccae7e8cf06
+    sha256: 5f1b940db9b595827f0ae05cf68bced0ef3a671e3fff02373072e6849b5ea270
     description: Every official matcher, one bundle per ecosystem.
   android:
     path: bundles/android.yaml
@@ -776,6 +784,10 @@ bundles:
     path: bundles/jvm.yaml
     sha256: 8f10b0fed581776773f76070aeb4f630865b304401ed31c3035f836bea23bb6d
     description: Every matcher in the jvm ecosystem.
+  lua:
+    path: bundles/lua.yaml
+    sha256: 72e426f5653fa32062dd06ccabee8c1b171e41e8dde7b14dfa49d4942ba4c0be
+    description: Every matcher in the lua ecosystem.
   php:
     path: bundles/php.yaml
     sha256: 807a0fc650ae99d6da6fee3aa145fc2ac45b1ee19878d4c730e480e55fd89ca7
