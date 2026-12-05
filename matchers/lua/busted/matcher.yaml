@@ -1,0 +1,21 @@
+schema: 1
+id: busted
+description: >-
+  Lua test runners in the busted style (busted, Neovim's functional and unit test harness): the
+  final FAILED / ERROR list, each with its assertion and traceback, and the failed-test count.
+tags: [lua, test]
+outputs:
+  failure:
+    role: tool
+    description: >-
+      One failed or errored test in the final list - `FAILED  file.lua @ 327: test name` (or
+      ERROR), its assertion (Expected / Actual, a screen diff) and the stack traceback.
+    match: {regex: '^(FAILED|ERROR)\s+\S+\.lua @ \d+: '}
+    window:
+      until: {regex: '^(FAILED|ERROR)\s+\S+\.lua @ \d+: |^\s*\d+ (SKIPPED|FAILED|ERROR|ERRORS) TESTS?\s*$'}
+      max_lines: 120
+      condense: {regex: '^(FAILED|ERROR)\s|\.lua:\d+: |Expected|Actual|[Ee]rror|stack traceback'}
+  count:
+    role: tool
+    description: The closing count of failed or errored tests, such as `1 FAILED TEST` or `2 ERRORS`.
+    match: {regex: '^\s*[1-9]\d* (FAILED|ERROR|ERRORS) TESTS?\s*$'}
