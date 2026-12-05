@@ -1,0 +1,35 @@
+﻿2026-12-05T00:10:15.4190521Z Current runner version: '2.338.2'
+2026-12-05T00:13:43.8788460Z ##[group]Run cd src/electron
+2026-12-05T00:13:43.8846942Z ##[endgroup]
+2026-12-05T00:16:48.1170490Z      ❯ printToPDF() (27)
+2026-12-05T00:16:48.1171203Z        ✓ rejects on incorrectly typed parameters 98ms
+2026-12-05T00:16:48.1172056Z        ✓ rejects when margins exceed physical page size 97ms
+2026-12-05T00:16:48.1173009Z        ✓ does not crash when called multiple times in parallel 471ms
+2026-12-05T00:16:48.1173977Z        ✓ rejects queued jobs when the WebContents is destroyed 206ms
+2026-12-05T00:16:48.1174847Z        ✓ does not crash when called multiple times in sequence 233ms
+2026-12-05T00:16:48.1175706Z        ✓ can print a PDF with default settings 159ms
+2026-12-05T00:23:45.8528556Z      ✓ can be selected via keyboard for a <datalist> with time type 465ms
+2026-12-05T00:23:45.8704069Z 
+2026-12-05T00:23:45.8708882Z ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+2026-12-05T00:23:45.8709314Z 
+2026-12-05T00:23:45.8710935Z  FAIL   parallel  api-web-contents.spec.ts:6800 > webContents module > printToPDF() > with custom page sizes > Letter
+2026-12-05T00:23:45.8712877Z Error: Test timed out in 30000ms.
+2026-12-05T00:23:45.8714118Z If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+2026-12-05T00:23:45.8717462Z  ❯ api-web-contents.spec.ts:6800:9
+2026-12-05T00:23:45.8741571Z     6798|
+2026-12-05T00:23:45.8742310Z     6799|       for (const [format, size] of Object.entries(paperFormats) as [Pa…
+2026-12-05T00:23:45.8742957Z     6800|         it(format, async () => {
+2026-12-05T00:23:45.8743421Z        |         ^
+2026-12-05T00:23:45.8744062Z     6801|           await w.loadFile(path.join(fixturesPath, 'api', 'print-to-pd…
+2026-12-05T00:23:45.8745134Z     6802|           const pdfInfo = await readPDF(await w.webContents.printToPDF…
+2026-12-05T00:23:45.8745547Z 
+2026-12-05T00:23:45.8746996Z ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+2026-12-05T00:23:45.8747282Z 
+2026-12-05T00:23:45.8751984Z 
+2026-12-05T00:23:45.8770371Z  Test Files  1 failed | 40 passed | 7 skipped (48)
+2026-12-05T00:23:45.8799377Z       Tests  1 failed | 2367 passed | 2133 skipped (4521)
+2026-12-05T00:23:45.8800246Z    Start at  00:14:02
+2026-12-05T00:23:45.8805946Z    Duration  583.09s (tests 99%)
+2026-12-05T00:23:45.8822264Z 
+2026-12-05T00:23:45.8881112Z 
+2026-12-05T00:23:58.2112761Z ##[error]Process completed with exit code 1.
