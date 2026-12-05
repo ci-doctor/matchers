@@ -1,0 +1,22 @@
+schema: 1
+id: cilium_connectivity
+description: >-
+  `cilium connectivity test` (cilium-cli) - its Test Report with the failed tests and actions,
+  including the check-log-errors check that fails on unexpected agent log lines.
+tags: [container, kubernetes, test]
+outputs:
+  report:
+    role: tool
+    description: >-
+      The Test Report - `N/M tests failed (x/y actions)` (after a red cross mark) and the line
+      under each failed test naming the action and its error.
+    match: {regex: '^❌ \d+/\d+ tests failed'}
+    window:
+      until: {regex: '^\[[\w-]+\] \d+ tests? failed|^🏃'}
+      max_lines: 60
+      condense: {regex: '^❌ |🟥|^Test \[|level=(error|warn)| tests? failed'}
+  action:
+    role: tool
+    description: A failing action while the tests run - its red cross line and what it found.
+    match: {regex: '^\s+❌ '}
+    window: {after: 3}

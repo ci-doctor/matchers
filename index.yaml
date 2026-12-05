@@ -73,6 +73,14 @@ matchers:
     tags: [rust, deps]
     ecosystem: rust
     outputs: [resolve, lock, build_script]
+  cilium_connectivity:
+    path: matchers/container/cilium_connectivity/matcher.yaml
+    sha256: b450f472d235a3830da4149e2837311bd0e5795f6625258af9f7efcc3d951ae2
+    description: '`cilium connectivity test` (cilium-cli) - its Test Report with the failed tests and actions, including the check-log-errors check that fails on unexpected agent log lines.'
+    schema: 1
+    tags: [container, kubernetes, test]
+    ecosystem: container
+    outputs: [report, action]
   clippy:
     path: matchers/rust/clippy/matcher.yaml
     sha256: ae96179351059d8a8e986973ebec3bde8c9e9bf4ef5f46bb9fc7c38ecddcbbbd
@@ -754,7 +762,7 @@ bundles:
     description: Every matcher in the c ecosystem.
   container:
     path: bundles/container.yaml
-    sha256: b0fde37796361714b28a93ad0586cc27deb1079dfa33df1b15a83b39d1ee89ac
+    sha256: ef8901cafb5e537e1ec91e633847ad4b508815762b214e7d4fa837cb74769285
     description: Every matcher in the container ecosystem.
   dotnet:
     path: bundles/dotnet.yaml
