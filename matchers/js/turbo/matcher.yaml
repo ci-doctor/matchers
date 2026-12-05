@@ -2,11 +2,13 @@ schema: 1
 id: turbo
 role: wrapper
 description: >-
-  Turborepo reporting a failed task (pkg#task: command exited). A wrapper - that package's own
-  output, prefixed pkg:task:, is the cause.
+  Turborepo reporting a failed task (pkg#task: command exited, or the run summary's Failed:
+  pkg#task). A wrapper - that package's own output, prefixed pkg:task:, is the cause.
 tags: [js, build]
 match:
   any:
     - regex: '^\S+#\S+: command \(.+\) .+ exited \(\d+\)$'
     - regex: '^\S+:\S+: ERROR: command finished with error: '
+    - regex: '^\S+#\S+:\s+(ERROR\s+command \(.+\) .+ exited \(\d+\)|WARNING\s+command finished with error)'
+    - regex: '^\s*Failed:\s+\S+#\S+'
 window: {before: 8, after: 1}
