@@ -2,7 +2,10 @@ schema: 1
 id: nextest
 description: >-
   cargo-nextest's FAIL, TIMEOUT or SIGSEGV [time] crate test lines, with the captured output
-  under each. The Summary repeats them.
+  under each (up to the panic message). The Summary repeats them.
 tags: [rust, test]
 match: {regex: '^\s*(FAIL|TIMEOUT|SIGSEGV|SIGABRT|SIGKILL) \[\s*\d+\.\d+s\] '}
-window: {after: 8}
+window:
+  until: {regex: '^\s*(PASS|FAIL|TIMEOUT|SIGSEGV|SIGABRT|SIGKILL) \[\s*\d+\.\d+s\] |^error: test run failed'}
+  max_lines: 60
+  condense: {regex: 'panicked at|^\s*---- |unexpected error|assertion|left:|right:|Error|error\['}
