@@ -1,0 +1,52 @@
+﻿2026-12-05T16:10:04.2617149Z Current runner version: '2.338.2'
+2026-12-05T16:18:09.9338486Z ##[group]Run cilium connectivity test --collect-sysdump-on-failure --log-code-owners --code-owners=CODEOWNERS --exclude-code-owners=@cilium/github-sec --external-target=nginx.external.svc.cluster.local. --hubble=false --external-cidr=10.48.12.128/26 --external-ip=10.48.12.133 --external-other-ip=10.48.12.132 --external-other-target=nginx.external-other.svc.cluster.local. --external-target-ca-namespace=external-target-secrets --external-target-ca-name=custom-ca --external-target-fake-dns --include-unsafe-tests --flow-validation=disabled --test-concurrency=3 --test '!pod-to-host' --expected-drop-reasons='+First logical datagram fragment not found from world' \
+2026-12-05T16:18:09.9383859Z ##[endgroup]
+2026-12-05T16:30:39.9826396Z   ℹ️  📜 Applying CiliumNetworkPolicy 'client-egress-only-dns' to namespace 'cilium-test-3' on cluster gke_***_us-east1-c_cilium-47540328723-2-1-2..
+2026-12-05T16:30:39.9827238Z   [-] Scenario [client-egress-tls-sni-denied/pod-to-world]
+2026-12-05T16:30:39.9828267Z   [.] Action [client-egress-tls-sni-denied/pod-to-world:http-to-nginx.external.svc.cluster.local.-ipv4-0: cilium-test-3/client-657b75749d-cnkkd (10.123.3.160) -> nginx.external.svc.cluster.local.-http (nginx.external.svc.cluster.local.:80)]
+2026-12-05T16:30:39.9829985Z   [.] Action [client-egress-tls-sni-denied/pod-to-world:https-to-nginx.external.svc.cluster.local.-ipv4-0: cilium-test-3/client-657b75749d-cnkkd (10.123.3.160) -> nginx.external.svc.cluster.local.-https (nginx.external.svc.cluster.local.:443)]
+2026-12-05T16:30:39.9831281Z   [.] Action [client-egress-tls-sni-denied/pod-to-world:https-to-nginx.external.svc.cluster.local.-index-ipv4-0: cilium-test-3/client-657b75749d-cnkkd (10.123.3.160) -> nginx.external.svc.cluster.local.-https-index (nginx.external.svc.cluster.local.:443)]
+2026-12-05T16:30:39.9833692Z   ❌ command "curl --silent --fail --show-error --connect-timeout 2 --max-time 10 -4 -H Host: nginx.external.svc.cluster.local -w %{local_ip}:%{local_port} -> %{remote_ip}:%{remote_port} = %{response_code}\n --output /dev/null https://nginx.external.svc.cluster.local.:443/index.html" failed with unexpected exit code: command failed (pod=cilium-test-3/client-657b75749d-cnkkd, container=client): command terminated with exit code 28 (expected 35, found 28)
+2026-12-05T16:30:39.9837803Z 🔍 Collecting sysdump with cilium-cli version: v1.21.0-dev+20261204211246-5762f54e, args: [connectivity test --collect-sysdump-on-failure --log-code-owners --code-owners=CODEOWNERS --exclude-code-owners=@cilium/github-sec --external-target=nginx.external.svc.cluster.local. --hubble=false --external-cidr=10.48.12.128/26 --external-ip=10.48.12.133 --external-other-ip=10.48.12.132 --external-other-target=nginx.external-other.svc.cluster.local. --external-target-ca-namespace=external-target-secrets --external-target-ca-name=custom-ca --external-target-fake-dns --include-unsafe-tests --flow-validation=disabled --test-concurrency=3 --test !pod-to-host --expected-drop-reasons=+First logical datagram fragment not found from world --junit-file cilium-junits/Installation and Connectivity Test (1.36, us-east1-c, 4, true, tunnel, 2, --datapath-mode=tunnel, true, true, true, true, 2).xml --junit-property github_job_step=Run connectivity test (1.36, 2, tunnel)]
+2026-12-05T16:30:40.0385076Z 🔮 Detected Cilium installation in namespace: "kube-system"
+2026-12-05T16:30:40.0925077Z 🔮 Detected Cilium operator in namespace: "kube-system"
+2026-12-05T16:30:40.0925783Z ℹ️ Using default Cilium Helm release name: "cilium"
+2026-12-05T16:34:15.0961257Z [=] [cilium-test-3] Skipping test [ztunnel-pod-to-pod-encryption] [50/50] (Feature enable-ztunnel is disabled)
+2026-12-05T16:34:15.0961961Z 
+2026-12-05T16:34:15.0962643Z ✅ [cilium-test-1] All 29 tests (221 actions) successful, 6 tests skipped, 2 scenarios skipped.
+2026-12-05T16:34:15.0963167Z 
+2026-12-05T16:34:15.0963499Z ✅ [cilium-test-2] All 28 tests (258 actions) successful, 15 tests skipped, 1 scenarios skipped.
+2026-12-05T16:34:15.0967222Z 
+2026-12-05T16:34:15.0967854Z 📋 Test Report [cilium-test-3]
+2026-12-05T16:34:15.0968642Z ❌ 1/38 tests failed (1/291 actions), 12 tests skipped, 0 scenarios skipped:
+2026-12-05T16:34:15.0969463Z Test [client-egress-tls-sni-denied]:
+2026-12-05T16:34:15.0972980Z   🟥 client-egress-tls-sni-denied/pod-to-world:https-to-nginx.external.svc.cluster.local.-index-ipv4-0: cilium-test-3/client-657b75749d-cnkkd (10.123.3.160) -> nginx.external.svc.cluster.local.-https-index (nginx.external.svc.cluster.local.:443): command "curl --silent --fail --show-error --connect-timeout 2 --max-time 10 -4 -H Host: nginx.external.svc.cluster.local -w %{local_ip}:%{local_port} -> %{remote_ip}:%{remote_port} = %{response_code}\n --output /dev/null https://nginx.external.svc.cluster.local.:443/index.html" failed with unexpected exit code: command failed (pod=cilium-test-3/client-657b75749d-cnkkd, container=client): command terminated with exit code 28 (expected 35, found 28)
+2026-12-05T16:34:15.0975664Z     ⛑️ The following owners are responsible for reliability of the testsuite: 
+2026-12-05T16:34:15.0976050Z         - @cilium/proxy (pod-to-world)
+2026-12-05T16:34:15.0976378Z         - @cilium/sig-datapath (.github/workflows/conformance-kpr-gke.yaml)
+2026-12-05T16:34:15.0976858Z         - @cilium/ci-structure (.github/workflows/conformance-kpr-gke.yaml)
+2026-12-05T16:34:15.1047681Z 🏃[cilium-test-1] Running 12 tests ...
+2026-12-05T16:34:15.1048192Z [=] [cilium-test-1] Skipping test [host-firewall-ingress] [1/12] (Feature host-firewall is disabled)
+2026-12-05T16:34:15.1048744Z [=] [cilium-test-1] Skipping test [host-firewall-egress] [2/12] (Feature host-firewall is disabled)
+2026-12-05T16:34:15.1049275Z [=] [cilium-test-1] Skipping test [host-firewall-egress-to-fqdns] [3/12] (Feature host-firewall is disabled)
+2026-12-05T16:34:15.1049774Z [=] [cilium-test-1] Test [client-egress-l7-tls-deny-without-headers] [4/12]
+2026-12-05T16:34:20.6658799Z ...
+2026-12-05T16:34:24.8326410Z [=] [cilium-test-1] Test [client-egress-l7-tls-headers] [5/12]
+2026-12-05T16:34:30.6204585Z ...
+2026-12-05T16:34:34.6103419Z [=] [cilium-test-1] Test [client-egress-l7-extra-tls-headers] [6/12]
+2026-12-05T16:34:41.8257273Z ......
+2026-12-05T16:34:45.8254737Z [=] [cilium-test-1] Test [client-egress-l7-tls-headers-port-range] [7/12]
+2026-12-05T16:34:51.3743698Z ...
+2026-12-05T16:34:55.5065123Z [=] [cilium-test-1] Test [egress-to-specific-namespace-ccnp] [8/12]
+2026-12-05T16:34:55.9004459Z ..
+2026-12-05T16:34:55.9004967Z [=] [cilium-test-1] Test [ingress-from-specific-namespace-ccnp] [9/12]
+2026-12-05T16:34:56.2883461Z ..
+2026-12-05T16:34:56.2884100Z [=] [cilium-test-1] Skipping test [network-driver-dummy] [10/12] (Feature enable-network-driver is disabled)
+2026-12-05T16:34:56.2884659Z [=] [cilium-test-1] Test [no-unexpected-packet-drops] [11/12]
+2026-12-05T16:34:57.3742573Z ..
+2026-12-05T16:34:57.3742971Z [=] [cilium-test-1] Test [check-log-errors] [12/12]
+2026-12-05T16:35:00.4142097Z ........................
+2026-12-05T16:35:00.4150257Z 
+2026-12-05T16:35:00.4151107Z ✅ [cilium-test-1] All 8 tests (45 actions) successful, 4 tests skipped, 0 scenarios skipped.
+2026-12-05T16:35:00.4172668Z [cilium-test-3] 1 tests failed
+2026-12-05T16:35:00.4984717Z ##[error]Process completed with exit code 1.

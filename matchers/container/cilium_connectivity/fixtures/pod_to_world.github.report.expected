@@ -1,0 +1,10 @@
+… [14 lines elided] …
+❌ 1/38 tests failed (1/291 actions), 12 tests skipped, 0 scenarios skipped:
+Test [client-egress-tls-sni-denied]:
+  🟥 client-egress-tls-sni-denied/pod-to-world:https-to-nginx.external.svc.cluster.local.-index-ipv4-0: cilium-test-3/client-657b75749d-cnkkd (10.123.3.160) -> nginx.external.svc.cluster.local.-https-index (nginx.external.svc.cluster.local.:443): command "curl --silent --fail --show-error --connect-timeout 2 --max-time 10 -4 -H Host: nginx.external.svc.cluster.local -w %{local_ip}:%{local_port} -> %{remote_ip}:%{remote_port} = %{response_code}\n --output /dev/null https://nginx.external.svc.cluster.local.:443/index.html" failed with unexpected exit code: command failed (pod=cilium-test-3/client-657b75749d-cnkkd, container=client): command terminated with exit code 28 (expected 35, found 28)
+    ⛑️ The following owners are responsible for reliability of the testsuite: 
+        - @cilium/proxy (pod-to-world)
+        - @cilium/sig-datapath (.github/workflows/conformance-kpr-gke.yaml)
+        - @cilium/ci-structure (.github/workflows/conformance-kpr-gke.yaml)
+🏃[cilium-test-1] Running 12 tests ...
+… [22 lines elided] …
