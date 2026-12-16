@@ -1,0 +1,24 @@
+﻿2026-12-04T07:21:15.1487875Z Current runner version: '2.338.2'
+2026-12-04T07:25:40.8424660Z ##[group]Run # Fix for TTY related issues when launching the Ammonite REPL in tests.
+2026-12-04T07:25:40.8462569Z ##[endgroup]
+2026-12-04T07:43:42.0465293Z [info] - read Kafka transactional messages: read_uncommitted (4 seconds, 268 milliseconds)
+2026-12-04T07:43:46.1805511Z [info] - SPARK-30656: minPartitions (4 seconds, 133 milliseconds)
+2026-12-04T07:43:46.1830563Z [info] - topic-partition for start offset and end offset must match (2 milliseconds)
+2026-12-04T07:43:46.1846137Z [info] - unresolved start offset greater than end offset (2 milliseconds)
+2026-12-04T07:44:46.2166026Z [info] - resolved start offset greater than end offset (without latest) *** FAILED *** (1 minute)
+2026-12-04T07:44:46.2218536Z [info]   The code passed to eventually never returned normally. Attempted 3947 times over 1.000046292 minutes. Last failure message: "The resolved start offset 3 is greater than the resolved end offset 0 for topic topic-18 partition 2.
+2026-12-04T07:44:46.2236623Z [info]   Please investigate in this order:
+2026-12-04T07:44:46.2237636Z [info]   1. Check whether start offset is set beyond the end offset or the latest available offset after resolution. Possible inputs are:
+2026-12-04T07:44:46.2238669Z [info]     (a) Start offset is set to a timestamp, and the end offset is set to an index of offset.
+2026-12-04T07:44:46.2239564Z [info]     (b) Start offset is set to an index of offset, and the end offset is set to a timestamp.
+2026-12-04T07:44:46.2240376Z [info]     (c) Start offset is set, and the end offset is set to latest.
+2026-12-04T07:44:46.2241597Z [info]   2. Check whether the Kafka topic-partition is deleted and re-created." did not contain "The resolved start offset 3 is greater than the resolved end offset 1 for". (KafkaRelationSuite.scala:702)
+2026-12-04T07:44:46.2242762Z [info]   org.scalatest.exceptions.TestFailedDueToTimeoutException:
+2026-12-04T08:15:06.5668265Z [info] Tests: succeeded 554, failed 1, canceled 0, ignored 0, pending 0
+2026-12-04T08:15:06.5668724Z [info] *** 1 TEST FAILED ***
+2026-12-04T08:15:06.5675709Z [error] Failed tests:
+2026-12-04T08:15:06.5676503Z [error] 	org.apache.spark.sql.kafka010.KafkaRelationSuiteWithAdminV1
+2026-12-04T08:15:07.2971790Z [error] (sql-kafka-0-10 / Test / test) sbt.TestsFailedException: Tests unsuccessful
+2026-12-04T08:15:07.3087226Z [error] Total time: 2957 s (0:49:17.0), completed Dec 4, 2026, 8:15:07 AM
+2026-12-04T08:15:08.2465296Z [error] running /home/runner/work/spark/spark/build/sbt -Phadoop-3 -Pkinesis-asl -Pvolcano -Pkubernetes -Phadoop-cloud -Pspark-ganglia-lgpl sql-kafka-0-10/test protobuf/test streaming/test streaming-kinesis-asl/test streaming-kafka-0-10/test token-provider-kafka-0-10/test connect/test connect-client-jvm/test connect-client-jdbc/test kubernetes/test hadoop-cloud/test ; received return code 1
+2026-12-04T08:15:08.2658061Z ##[error]Process completed with exit code 18.
