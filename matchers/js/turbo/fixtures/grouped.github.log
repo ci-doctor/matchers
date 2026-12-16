@@ -1,0 +1,58 @@
+﻿2026-12-04T18:09:00.0695561Z Current runner version: '2.338.2'
+2026-12-04T18:09:20.2055016Z ##[group]Run node packages/quality/testing/janitor/dist/cli.js test-run --full-task=test:unit --scoped-task=test:changed --continue --concurrency=2 --filter='!./packages/frontend/**' --filter='!./packages/modules/*/frontend' --filter='!n8n' --filter='!n8n-nodes-base' --filter='!@n8n/rig' --summarize
+2026-12-04T18:09:20.2056095Z node packages/quality/testing/janitor/dist/cli.js test-run --full-task=test:unit --scoped-task=test:changed --continue --concurrency=2 --filter='!./packages/frontend/**' --filter='!./packages/modules/*/frontend' --filter='!n8n' --filter='!n8n-nodes-base' --filter='!@n8n/rig' --summarize
+2026-12-04T18:09:20.2065396Z shell: /usr/bin/bash -e {0}
+2026-12-04T18:09:20.2072598Z ##[endgroup]
+2026-12-04T18:11:00.0969655Z @n8n/node-cli#test:unit:  WARNING  command finished with error, but continuing...
+2026-12-04T18:11:00.0970668Z @n8n/node-cli:test:unit
+2026-12-04T18:11:00.0974032Z cache miss, executing ab5deee2ec7eceb7
+2026-12-04T18:11:00.0974397Z $ vitest run
+2026-12-04T18:11:00.0983059Z  ❯ src/configs/eslint.test.ts (7 tests | 2 failed) 267ms
+2026-12-04T18:11:00.0983378Z    ❯ @n8n/node-cli eslint config (7)
+2026-12-04T18:11:00.0983700Z      ✓ flags an `overrides` field in package.json (regression for CE-1023) 52ms
+2026-12-04T18:11:00.0984057Z      ✓ flags forbidden lifecycle scripts in package.json 21ms
+2026-12-04T18:11:00.0984415Z      ✓ configWithoutCloudSupport also lints package.json rules 10ms
+2026-12-04T18:11:00.0984895Z      × config rejects unsupported categories in .node.json files 21ms
+2026-12-04T18:11:00.0985290Z      ✓ config requires Root Nodes in the codex of an AI main node 134ms
+2026-12-04T18:11:00.0985740Z      × configWithoutCloudSupport rejects unsupported categories in .node.json files 12ms
+2026-12-04T18:11:00.0986194Z      ✓ configWithoutCloudSupport requires Root Nodes in the codex of an AI main node 16ms
+2026-12-04T18:11:00.0997293Z  FAIL  src/configs/eslint.test.ts > @n8n/node-cli eslint config > config rejects unsupported categories in .node.json files
+2026-12-04T18:11:00.0997934Z  FAIL  src/configs/eslint.test.ts > @n8n/node-cli eslint config > configWithoutCloudSupport rejects unsupported categories in .node.json files
+2026-12-04T18:11:00.0998412Z AssertionError: expected [ …(6) ] to deeply equal [ …(2) ]
+2026-12-04T18:11:00.0998566Z 
+2026-12-04T18:11:00.0998639Z - Expected
+2026-12-04T18:11:00.0998783Z + Received
+2026-12-04T18:11:00.0998861Z 
+2026-12-04T18:11:00.0998921Z   [
+2026-12-04T18:11:00.0999108Z +   "@n8n/community-nodes/valid-codex-file",
+2026-12-04T18:11:00.0999343Z +   "@n8n/community-nodes/valid-codex-file",
+2026-12-04T18:11:00.0999571Z +   "@n8n/community-nodes/valid-codex-file",
+2026-12-04T18:11:00.0999793Z +   "@n8n/community-nodes/valid-codex-file",
+2026-12-04T18:11:00.1000032Z     "@n8n/community-nodes/valid-node-categories",
+2026-12-04T18:11:00.1000281Z     "@n8n/community-nodes/valid-node-categories",
+2026-12-04T18:11:00.1000449Z   ]
+2026-12-04T18:11:00.1000517Z 
+2026-12-04T18:11:00.1002779Z  Test Files  1 failed | 21 passed (22)
+2026-12-04T18:11:00.1003155Z       Tests  2 failed | 186 passed (188)
+2026-12-04T18:11:00.1007535Z    Start at  18:10:55
+2026-12-04T18:11:00.1008928Z    Duration  4.67s (tests 43%, import 42%, transform 12%, setup 2%, worker 1%)
+2026-12-04T18:11:00.1009102Z 
+2026-12-04T18:11:00.1009438Z      Import  164 modules were evaluated 528 times · 4.97s total, 42% of tracked time
+2026-12-04T18:11:00.1009966Z              ~612ms faster with isolate: false — shared modules are evaluated once per worker instead of once per file
+2026-12-04T18:11:00.1010433Z              learn more: https://vitest.dev/guide/improving-performance#test-isolation
+2026-12-04T18:11:00.1010614Z 
+2026-12-04T18:11:00.1010780Z JUNIT report written to /home/runner/_work/n8n/n8n/packages/@n8n/node-cli/junit.xml
+2026-12-04T18:11:00.1011044Z [ELIFECYCLE] Command failed with exit code 1.
+2026-12-04T18:13:53.8280171Z ##[endgroup]
+2026-12-04T18:13:53.8300157Z ##[error]command (/home/runner/_work/n8n/n8n/packages/@n8n/node-cli) /usr/local/bin/pnpm run test:unit exited (1)
+2026-12-04T18:13:53.8308123Z @n8n/node-cli#test:unit:  ERROR  command (/home/runner/_work/n8n/n8n/packages/@n8n/node-cli) /usr/local/bin/pnpm run test:unit exited (1)
+2026-12-04T18:13:53.8423021Z 
+2026-12-04T18:13:53.8423814Z   Tasks:    142 successful, 143 total
+2026-12-04T18:13:53.8424214Z  Cached:    119 cached, 143 total
+2026-12-04T18:13:53.8424458Z    Time:    4m23.772s 
+2026-12-04T18:13:53.8424876Z Summary:    /home/runner/_work/n8n/n8n/.turbo/runs/3N1IENy6boC7GDJXxa8lA6RMeK0.json
+2026-12-04T18:13:53.8425251Z  Failed:    @n8n/node-cli#test:unit
+2026-12-04T18:13:53.8425488Z 
+2026-12-04T18:13:53.8539189Z  WARNING  no output files found for task n8n-playwright#test:unit. Please check your `outputs` key in `turbo.json`
+2026-12-04T18:13:54.0140663Z  ERROR  run failed: command  exited (1)
+2026-12-04T18:13:54.0342084Z ##[error]Process completed with exit code 1.
