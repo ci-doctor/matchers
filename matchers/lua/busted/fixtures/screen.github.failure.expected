@@ -1,0 +1,24 @@
+… [8 lines elided] …
+FAILED   ...t_xdg_terminal/test/functional/terminal/channel_spec.lua @ 133: chansend sends lines to terminal channel in proper order
+...t_xdg_terminal/test/functional/terminal/channel_spec.lua:133: Failed to match any screen lines.
+Expected (anywhere): ">"
+Actual:
+  |^PowerShell 7.6.10                                                                                   |
+  |                                                                                                    |  (×17)
+  |term://D:/a/neovim/neovim/build/Xtest_xdg_terminal//4940:pwsh.exe -nop [-]                          |
+  |                                                                                                    |
+Snapshot:
+screen:add_extra_attr_ids({
+})
+screen:expect([[
+  ^PowerShell 7.6.10                                                                                   |
+                                                                                                      |*17
+  {1:term://D:/a/neovim/neovim/build/Xtest_xdg_terminal//4940:pwsh.exe -nop [-]                          }|
+                                                                                                      |
+]])
+stack traceback:
+	D:/a/neovim/neovim/test/functional/ui/screen.lua:918: in function '_wait'
+	D:/a/neovim/neovim/test/functional/ui/screen.lua:541: in function 'expect'
+	...t_xdg_terminal/test/functional/terminal/channel_spec.lua:133: in function <...t_xdg_terminal/test/functional/terminal/channel_spec.lua:124>
+ 51 SKIPPED TESTS
+… [4 lines elided] …
