@@ -1,8 +1,8 @@
 name: pages
 
 # Publishes matchers.cidoc.dev: the catalogue (built from site/) plus the
-# raw registry (index.yaml, matchers/, bundles/) that
-# `ci-doctor` fetches from the same domain. The site creates no page at those three paths. The custom domain is set in the
+# raw registry (index.yaml, detect.yaml, matchers/, bundles/) that
+# `ci-doctor` fetches from the same domain. The site creates no page at those four paths. The custom domain is set in the
 # repo's Pages settings; an Actions deploy ignores a CNAME file.
 on:
   push:
@@ -42,9 +42,9 @@ jobs:
         working-directory: site
       - run: npm run build
         working-directory: site
-      # Only the registry joins the site: index, matchers (fixtures included) and
-      # bundles. Repo plumbing stays out of the published tree.
-      - run: cp -r index.yaml matchers bundles site/dist/
+      # Only the registry joins the site: index, detection rules, matchers (fixtures
+      # included) and bundles. Repo plumbing stays out of the published tree.
+      - run: cp -r index.yaml detect.yaml matchers bundles site/dist/
       - uses: actions/upload-pages-artifact@v5
         with:
           path: site/dist

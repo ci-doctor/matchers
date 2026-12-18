@@ -124,6 +124,10 @@ stable release, CI rejects removing a name that was not deprecated first; until 
 bundles (`all`) are hand-written `bundles/<id>.yaml` lists of names from this registry
 (bundles may include bundles, up to 5 deep, no cycles).
 
+A new ecosystem also needs a rule in `detect.yaml`: the file extensions and names that
+mean a repo uses it. `ci-doctor matchers suggest` reads it, and `mise run index` fails
+without it.
+
 ## 7. The pull request
 
 - Branch `<type>/<slug>` (`feat/hypothesis-matcher`); the PR title is a Conventional
