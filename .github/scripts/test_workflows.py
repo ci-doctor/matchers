@@ -5,7 +5,7 @@ from pathlib import Path
 import yaml
 
 WORKFLOWS = Path(__file__).resolve().parent.parent / "workflows"
-PUBLISH = "cp -r index.yaml matchers bundles site/dist/"
+PUBLISH = "cp -r index.yaml detect.yaml matchers bundles site/dist/"
 
 
 def _runs(name: str) -> set[str]:
