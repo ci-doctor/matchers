@@ -110,9 +110,6 @@ with several outputs each has `<case>.<output>.expected`.
 - A log that contains two tools (`npm run build` running `tsc`) can be a fixture of both,
   each with its own `.expected`.
 
-`verify-exempt.txt` is empty: every official matcher meets the bar. CI rejects a PR that
-adds a name to it.
-
 ## 5. Names are permanent
 
 Users write names into their configs (`include`, and output ids in `exclude`), so

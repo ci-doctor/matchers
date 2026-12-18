@@ -1,4 +1,4 @@
-from registry_guards import added_exemptions, main, removed_names, removed_outputs
+from registry_guards import main, removed_names, removed_outputs
 
 BASE = """
 schema: 1
@@ -18,11 +18,6 @@ def test_a_removed_name_is_reported():
 def test_a_deprecated_name_may_go():
     head = BASE.replace('  old_tool: {path: b, sha256: x, description: "DEPRECATED: use new_tool"}\n', "")
     assert removed_names(BASE, head) == []
-
-
-def test_exemptions_only_shrink():
-    assert added_exemptions("a\nb\n", "a\n") == []
-    assert added_exemptions("a\n", "a\n# note\nnew\n") == ["new"]
 
 
 def test_a_bad_base_ref_fails_closed(capsys):

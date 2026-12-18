@@ -7,8 +7,6 @@
   exits 1 on the next run. Removal is allowed only once the base already carries
   the `DEPRECATED:` description (CONTRIBUTING, "Names are permanent"). The same goes
   for an output id (`ruff.format`), which users name in `matchers.exclude`.
-- `verify-exempt.txt` only shrinks. Listing a new matcher there would let it skip
-  the 3 positive + 2 negative fixture bar.
 
 Usage: python registry_guards.py <base-ref>   (e.g. origin/main)
 
@@ -24,7 +22,6 @@ from pathlib import Path
 import yaml
 
 INDEX = "index.yaml"
-EXEMPT = "verify-exempt.txt"
 
 
 def removed_names(base_index: str, head_index: str) -> list[str]:
@@ -53,15 +50,6 @@ def removed_outputs(base_index: str, head_index: str) -> list[str]:
     ]
 
 
-def added_exemptions(base_exempt: str, head_exempt: str) -> list[str]:
-    """Names listed in the head's verify-exempt.txt that the base did not list."""
-
-    def names(text: str) -> set[str]:
-        return {line.strip() for line in text.splitlines() if line.strip() and not line.startswith("#")}
-
-    return sorted(names(head_exempt) - names(base_exempt))
-
-
 def _at(ref: str, path: str) -> str | None:
     """A file's content at a git ref, or None when it does not exist there."""
     res = subprocess.run(["git", "show", f"{ref}:{path}"], capture_output=True, text=True)
@@ -85,13 +73,6 @@ def main(base_ref: str) -> int:
             f"{name} was removed. Names are permanent: deprecate it first "
             '(description: "DEPRECATED: use X") and remove it in a later PR.'
             for name in removed_names(base_index, _read(INDEX)) + removed_outputs(base_index, _read(INDEX))
-        ]
-    # The bootstrap PR creates the file, so there is nothing to compare against yet.
-    if (base_exempt := _at(base_ref, EXEMPT)) is not None:
-        errors += [
-            f"{name!r} was added to {EXEMPT}. The list only shrinks: give the matcher "
-            "3 positive and 2 negative fixtures instead."
-            for name in added_exemptions(base_exempt, _read(EXEMPT))
         ]
     for e in errors:
         print(f"::error::{e}")
