@@ -14,7 +14,7 @@ outputs:
           until: {regex: '^ERROR: ResolutionImpossible'}
           max_lines: 40
       missing:
-        match: {regex: '^ERROR: (Could not find a version that satisfies the requirement|No matching distribution found for) '}
+        match: {regex: '^\s*ERROR: (Could not find a version that satisfies the requirement|No matching distribution found for) '}
         window: {before: 1, after: 1}
   build:
     description: >-
@@ -25,11 +25,11 @@ outputs:
         match: {regex: '^\s*× .+ did not run successfully\.$'}
         window:
           until: {regex: '^\s*\[end of output\]'}
-          max_lines: 120
+          max_lines: 500
           condense: {regex: '(?i)error|not found|^\s*× |exit code: '}
       legacy:
         match: {regex: '^\s*ERROR: Command errored out with exit status \d+:'}
         window:
           until: {regex: '^\s*-{20,}$'}
-          max_lines: 120
+          max_lines: 500
           condense: {regex: '(?i)error|not found|^\s*× |exit code: '}

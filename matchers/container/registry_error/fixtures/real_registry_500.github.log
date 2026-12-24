@@ -1,0 +1,322 @@
+2026-12-24T05:10:23.8814527Z Current runner version: '2.338.0'
+2026-12-24T05:10:23.8897320Z Runner name: 'depot-01a2a667c1c87effbc5d45733a46ecce'
+2026-12-24T05:10:23.8898199Z Runner group name: 'depot'
+2026-12-24T05:10:23.8898911Z Machine name: 'depot-machine'
+2026-12-24T05:10:23.8900486Z ##[group]GITHUB_TOKEN Permissions
+2026-12-24T05:10:23.8901956Z Contents: read
+2026-12-24T05:10:23.8902851Z Metadata: read
+2026-12-24T05:10:23.8903365Z ##[endgroup]
+2026-12-24T05:10:23.8903860Z Secret source: Actions
+2026-12-24T05:10:23.8904479Z Cache mode: write
+2026-12-24T05:10:23.8906701Z Prepare workflow directory
+2026-12-24T05:10:23.9200756Z Prepare all required actions
+2026-12-24T05:10:23.9243650Z Getting action download info
+2026-12-24T05:10:24.2029447Z Download action repository 'docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550' (SHA:8aa5831fb8d48d8f76594c7ddde61ae58019f550)
+2026-12-24T05:10:24.3922122Z Download action repository 'depot/setup-action@91bc8495a33ebfc504ffc89e5674379ccf23c29c' (SHA:91bc8495a33ebfc504ffc89e5674379ccf23c29c)
+2026-12-24T05:10:24.4905443Z Download action repository 'docker/metadata-action@dc802804100637a589fabce1cb79ff13a1411302' (SHA:dc802804100637a589fabce1cb79ff13a1411302)
+2026-12-24T05:10:24.6475794Z Download action repository 'depot/build-push-action@0f27be7c41d76663a98518dfe68f1c46582242c4' (SHA:0f27be7c41d76663a98518dfe68f1c46582242c4)
+2026-12-24T05:10:24.7476675Z Download action repository 'actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9' (SHA:cf430e030ddbb5b0abf93d22962f4752f3646cd9)
+2026-12-24T05:10:24.8436244Z Complete job name: build (build-agent-local-sandbox-arm64, DIFY_AGENT_LOCAL_SANDBOX_IMAGE_NAME, local-sandbox, {{def...
+2026-12-24T05:10:24.8797422Z ##[group]Run platform=linux/arm64
+2026-12-24T05:10:24.8798601Z [36;1mplatform=linux/arm64[0m
+2026-12-24T05:10:24.8799767Z [36;1mecho "PLATFORM_PAIR=${platform//\//-}" >> $GITHUB_ENV[0m
+2026-12-24T05:10:24.8840696Z shell: /usr/bin/bash -e {0}
+2026-12-24T05:10:24.8841557Z env:
+2026-12-24T05:10:24.8842025Z   DIFY_WEB_IMAGE_NAME: langgenius/dify-web
+2026-12-24T05:10:24.8842678Z   DIFY_API_IMAGE_NAME: langgenius/dify-api
+2026-12-24T05:10:24.8843139Z   DIFY_AGENT_IMAGE_NAME: langgenius/dify-agent-backend
+2026-12-24T05:10:24.8843784Z   DIFY_AGENT_LOCAL_SANDBOX_IMAGE_NAME: langgenius/dify-agent-local-sandbox
+2026-12-24T05:10:24.8844319Z ##[endgroup]
+2026-12-24T05:10:24.9511845Z ##[group]Run docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550
+2026-12-24T05:10:24.9513513Z with:
+2026-12-24T05:10:24.9514028Z   username: ***
+2026-12-24T05:10:24.9514458Z   password: ***
+2026-12-24T05:10:24.9514809Z   logout: true
+2026-12-24T05:10:24.9515207Z env:
+2026-12-24T05:10:24.9515558Z   DIFY_WEB_IMAGE_NAME: langgenius/dify-web
+2026-12-24T05:10:24.9515984Z   DIFY_API_IMAGE_NAME: langgenius/dify-api
+2026-12-24T05:10:24.9516436Z   DIFY_AGENT_IMAGE_NAME: langgenius/dify-agent-backend
+2026-12-24T05:10:24.9516982Z   DIFY_AGENT_LOCAL_SANDBOX_IMAGE_NAME: langgenius/dify-agent-local-sandbox
+2026-12-24T05:10:24.9517501Z   PLATFORM_PAIR: linux-arm64
+2026-12-24T05:10:24.9517892Z ##[endgroup]
+2026-12-24T05:10:25.0915691Z Logging into docker.io...
+2026-12-24T05:10:25.1938483Z Login Succeeded!
+2026-12-24T05:10:25.2019639Z ##[group]Run depot/setup-action@91bc8495a33ebfc504ffc89e5674379ccf23c29c
+2026-12-24T05:10:25.2020505Z with:
+2026-12-24T05:10:25.2020870Z   version: latest
+2026-12-24T05:10:25.2021230Z   oidc: false
+2026-12-24T05:10:25.2021610Z   configure-docker: false
+2026-12-24T05:10:25.2021980Z env:
+2026-12-24T05:10:25.2022453Z   DIFY_WEB_IMAGE_NAME: langgenius/dify-web
+2026-12-24T05:10:25.2022895Z   DIFY_API_IMAGE_NAME: langgenius/dify-api
+2026-12-24T05:10:25.2023352Z   DIFY_AGENT_IMAGE_NAME: langgenius/dify-agent-backend
+2026-12-24T05:10:25.2023903Z   DIFY_AGENT_LOCAL_SANDBOX_IMAGE_NAME: langgenius/dify-agent-local-sandbox
+2026-12-24T05:10:25.2024424Z   PLATFORM_PAIR: linux-arm64
+2026-12-24T05:10:25.2024906Z ##[endgroup]
+2026-12-24T05:10:25.5533602Z [command]/usr/bin/tar xz --warning=no-unknown-keyword --overwrite -C /home/runner/work/_temp/214b907c-53a4-40b5-8bc5-ea938409f56d -f /home/runner/work/_temp/ae84288d-9c62-43b0-b06c-c1cea492bc02
+2026-12-24T05:10:25.9370355Z depot latest is installed
+2026-12-24T05:10:25.9497704Z ##[group]Run docker/metadata-action@dc802804100637a589fabce1cb79ff13a1411302
+2026-12-24T05:10:25.9498617Z with:
+2026-12-24T05:10:25.9499176Z   images: langgenius/dify-agent-local-sandbox
+2026-12-24T05:10:25.9499730Z   context: workflow
+2026-12-24T05:10:25.9501627Z   github-token: ***
+2026-12-24T05:10:25.9502099Z env:
+2026-12-24T05:10:25.9502799Z   DIFY_WEB_IMAGE_NAME: langgenius/dify-web
+2026-12-24T05:10:25.9503330Z   DIFY_API_IMAGE_NAME: langgenius/dify-api
+2026-12-24T05:10:25.9503871Z   DIFY_AGENT_IMAGE_NAME: langgenius/dify-agent-backend
+2026-12-24T05:10:25.9504577Z   DIFY_AGENT_LOCAL_SANDBOX_IMAGE_NAME: langgenius/dify-agent-local-sandbox
+2026-12-24T05:10:25.9505152Z   PLATFORM_PAIR: linux-arm64
+2026-12-24T05:10:25.9505638Z ##[endgroup]
+2026-12-24T05:10:26.3814373Z ##[group]Context info
+2026-12-24T05:10:26.3816866Z eventName: push
+2026-12-24T05:10:26.3817354Z sha: 7bb37faa573cd74811d98f5b4148af11662df74d
+2026-12-24T05:10:26.3817866Z ref: refs/heads/deploy/saas
+2026-12-24T05:10:26.3818342Z workflow: Build and Push API & Web
+2026-12-24T05:10:26.3818812Z action: meta
+2026-12-24T05:10:26.3819165Z actor: lyzno1
+2026-12-24T05:10:26.3819532Z runNumber: 25171
+2026-12-24T05:10:26.3819873Z runId: 51515281781
+2026-12-24T05:10:26.3835079Z commitDate: Thu Dec 24 2026 05:09:40 GMT+0000 (Coordinated Universal Time)
+2026-12-24T05:10:26.3843345Z ##[endgroup]
+2026-12-24T05:10:26.3843981Z ##[group]Processing images input
+2026-12-24T05:10:26.3844330Z name=langgenius/dify-agent-local-sandbox,enable=true
+2026-12-24T05:10:26.3844735Z ##[endgroup]
+2026-12-24T05:10:26.3862970Z ##[group]Processing tags input
+2026-12-24T05:10:26.3863644Z type=schedule,pattern=nightly,enable=true,priority=1000
+2026-12-24T05:10:26.3864108Z type=ref,event=branch,enable=true,priority=600
+2026-12-24T05:10:26.3864532Z type=ref,event=tag,enable=true,priority=600
+2026-12-24T05:10:26.3865022Z type=ref,event=pr,prefix=pr-,enable=true,priority=600
+2026-12-24T05:10:26.3866110Z ##[endgroup]
+2026-12-24T05:10:26.3866501Z ##[group]Processing flavor input
+2026-12-24T05:10:26.3867066Z latest=auto
+2026-12-24T05:10:26.3867382Z prefix=
+2026-12-24T05:10:26.3867653Z prefixLatest=false
+2026-12-24T05:10:26.3867915Z suffix=
+2026-12-24T05:10:26.3868162Z suffixLatest=false
+2026-12-24T05:10:26.3868569Z ##[endgroup]
+2026-12-24T05:10:26.3869555Z ##[group]Docker image version
+2026-12-24T05:10:26.3869859Z deploy-saas
+2026-12-24T05:10:26.3870196Z ##[endgroup]
+2026-12-24T05:10:26.3873042Z ##[group]Docker tags
+2026-12-24T05:10:26.3873599Z langgenius/dify-agent-local-sandbox:deploy-saas
+2026-12-24T05:10:26.3874061Z ##[endgroup]
+2026-12-24T05:10:26.3925312Z ##[group]Docker labels
+2026-12-24T05:10:26.3926267Z org.opencontainers.image.created=2026-12-24T05:10:26.384Z
+2026-12-24T05:10:26.3927568Z org.opencontainers.image.description=Build Agentic workflows, RAG pipelines, with rich AI model and tool support on one collaborative workspace. Deploy on cloud, VPC, or self-hosted, so teams move from prototype to production without rebuilding the stack.
+2026-12-24T05:10:26.3928464Z org.opencontainers.image.licenses=NOASSERTION
+2026-12-24T05:10:26.3928948Z org.opencontainers.image.revision=7bb37faa573cd74811d98f5b4148af11662df74d
+2026-12-24T05:10:26.3929470Z org.opencontainers.image.source=https://github.com/langgenius/dify
+2026-12-24T05:10:26.3929916Z org.opencontainers.image.title=dify
+2026-12-24T05:10:26.3930456Z org.opencontainers.image.url=https://github.com/langgenius/dify
+2026-12-24T05:10:26.3930931Z org.opencontainers.image.version=deploy-saas
+2026-12-24T05:10:26.3931421Z ##[endgroup]
+2026-12-24T05:10:26.3932126Z ##[group]Annotations
+2026-12-24T05:10:26.3932546Z manifest:org.opencontainers.image.created=2026-12-24T05:10:26.384Z
+2026-12-24T05:10:26.3933353Z manifest:org.opencontainers.image.description=Build Agentic workflows, RAG pipelines, with rich AI model and tool support on one collaborative workspace. Deploy on cloud, VPC, or self-hosted, so teams move from prototype to production without rebuilding the stack.
+2026-12-24T05:10:26.3934347Z manifest:org.opencontainers.image.licenses=NOASSERTION
+2026-12-24T05:10:26.3934828Z manifest:org.opencontainers.image.revision=7bb37faa573cd74811d98f5b4148af11662df74d
+2026-12-24T05:10:26.3935353Z manifest:org.opencontainers.image.source=https://github.com/langgenius/dify
+2026-12-24T05:10:26.3935821Z manifest:org.opencontainers.image.title=dify
+2026-12-24T05:10:26.3936261Z manifest:org.opencontainers.image.url=https://github.com/langgenius/dify
+2026-12-24T05:10:26.3936721Z manifest:org.opencontainers.image.version=deploy-saas
+2026-12-24T05:10:26.3937296Z ##[endgroup]
+2026-12-24T05:10:26.3937729Z ##[group]JSON output
+2026-12-24T05:10:26.3938084Z {
+2026-12-24T05:10:26.3938400Z   "tags": [
+2026-12-24T05:10:26.3938776Z     "langgenius/dify-agent-local-sandbox:deploy-saas"
+2026-12-24T05:10:26.3939164Z   ],
+2026-12-24T05:10:26.3939494Z   "tag-names": [
+2026-12-24T05:10:26.3939834Z     "deploy-saas"
+2026-12-24T05:10:26.3940180Z   ],
+2026-12-24T05:10:26.3940496Z   "labels": {
+2026-12-24T05:10:26.3940881Z     "org.opencontainers.image.created": "2026-12-24T05:10:26.384Z",
+2026-12-24T05:10:26.3941689Z     "org.opencontainers.image.description": "Build Agentic workflows, RAG pipelines, with rich AI model and tool support on one collaborative workspace. Deploy on cloud, VPC, or self-hosted, so teams move from prototype to production without rebuilding the stack.",
+2026-12-24T05:10:26.3942639Z     "org.opencontainers.image.licenses": "NOASSERTION",
+2026-12-24T05:10:26.3943141Z     "org.opencontainers.image.revision": "7bb37faa573cd74811d98f5b4148af11662df74d",
+2026-12-24T05:10:26.3943666Z     "org.opencontainers.image.source": "https://github.com/langgenius/dify",
+2026-12-24T05:10:26.3944136Z     "org.opencontainers.image.title": "dify",
+2026-12-24T05:10:26.3944722Z     "org.opencontainers.image.url": "https://github.com/langgenius/dify",
+2026-12-24T05:10:26.3945187Z     "org.opencontainers.image.version": "deploy-saas"
+2026-12-24T05:10:26.3945573Z   },
+2026-12-24T05:10:26.3945901Z   "annotations": [
+2026-12-24T05:10:26.3946297Z     "manifest:org.opencontainers.image.created=2026-12-24T05:10:26.384Z",
+2026-12-24T05:10:26.3947106Z     "manifest:org.opencontainers.image.description=Build Agentic workflows, RAG pipelines, with rich AI model and tool support on one collaborative workspace. Deploy on cloud, VPC, or self-hosted, so teams move from prototype to production without rebuilding the stack.",
+2026-12-24T05:10:26.3947924Z     "manifest:org.opencontainers.image.licenses=NOASSERTION",
+2026-12-24T05:10:26.3948418Z     "manifest:org.opencontainers.image.revision=7bb37faa573cd74811d98f5b4148af11662df74d",
+2026-12-24T05:10:26.3948971Z     "manifest:org.opencontainers.image.source=https://github.com/langgenius/dify",
+2026-12-24T05:10:26.3949448Z     "manifest:org.opencontainers.image.title=dify",
+2026-12-24T05:10:26.3949904Z     "manifest:org.opencontainers.image.url=https://github.com/langgenius/dify",
+2026-12-24T05:10:26.3950385Z     "manifest:org.opencontainers.image.version=deploy-saas"
+2026-12-24T05:10:26.3950813Z   ]
+2026-12-24T05:10:26.3951120Z }
+2026-12-24T05:10:26.3951528Z ##[endgroup]
+2026-12-24T05:10:26.3951955Z ##[group]Bake file definition (tags)
+2026-12-24T05:10:26.3952319Z {
+2026-12-24T05:10:26.3952628Z   "target": {
+2026-12-24T05:10:26.3952963Z     "docker-metadata-action": {
+2026-12-24T05:10:26.3953313Z       "tags": [
+2026-12-24T05:10:26.3953670Z         "langgenius/dify-agent-local-sandbox:deploy-saas"
+2026-12-24T05:10:26.3954066Z       ],
+2026-12-24T05:10:26.3954378Z       "args": {
+2026-12-24T05:10:26.3954754Z         "DOCKER_META_IMAGES": "langgenius/dify-agent-local-sandbox",
+2026-12-24T05:10:26.3955173Z         "DOCKER_META_VERSION": "deploy-saas"
+2026-12-24T05:10:26.3955822Z       }
+2026-12-24T05:10:26.3956156Z     }
+2026-12-24T05:10:26.3956463Z   }
+2026-12-24T05:10:26.3956767Z }
+2026-12-24T05:10:26.3957194Z ##[endgroup]
+2026-12-24T05:10:26.3957634Z ##[group]Bake file definition (labels)
+2026-12-24T05:10:26.3958042Z {
+2026-12-24T05:10:26.3958430Z   "target": {
+2026-12-24T05:10:26.3958999Z     "docker-metadata-action": {
+2026-12-24T05:10:26.3959806Z       "labels": {
+2026-12-24T05:10:26.3960157Z         "org.opencontainers.image.created": "2026-12-24T05:10:26.384Z",
+2026-12-24T05:10:26.3960880Z         "org.opencontainers.image.description": "Build Agentic workflows, RAG pipelines, with rich AI model and tool support on one collaborative workspace. Deploy on cloud, VPC, or self-hosted, so teams move from prototype to production without rebuilding the stack.",
+2026-12-24T05:10:26.3961635Z         "org.opencontainers.image.licenses": "NOASSERTION",
+2026-12-24T05:10:26.3962046Z         "org.opencontainers.image.revision": "7bb37faa573cd74811d98f5b4148af11662df74d",
+2026-12-24T05:10:26.3962561Z         "org.opencontainers.image.source": "https://github.com/langgenius/dify",
+2026-12-24T05:10:26.3962941Z         "org.opencontainers.image.title": "dify",
+2026-12-24T05:10:26.3963301Z         "org.opencontainers.image.url": "https://github.com/langgenius/dify",
+2026-12-24T05:10:26.3963687Z         "org.opencontainers.image.version": "deploy-saas"
+2026-12-24T05:10:26.3964009Z       }
+2026-12-24T05:10:26.3964241Z     }
+2026-12-24T05:10:26.3964469Z   }
+2026-12-24T05:10:26.3964698Z }
+2026-12-24T05:10:26.3965108Z ##[endgroup]
+2026-12-24T05:10:26.3965522Z ##[group]Bake file definition (annotations)
+2026-12-24T05:10:26.3965798Z {
+2026-12-24T05:10:26.3966024Z   "target": {
+2026-12-24T05:10:26.3966275Z     "docker-metadata-action": {
+2026-12-24T05:10:26.3966551Z       "annotations": [
+2026-12-24T05:10:26.3966894Z         "manifest:org.opencontainers.image.created=2026-12-24T05:10:26.384Z",
+2026-12-24T05:10:26.3967626Z         "manifest:org.opencontainers.image.description=Build Agentic workflows, RAG pipelines, with rich AI model and tool support on one collaborative workspace. Deploy on cloud, VPC, or self-hosted, so teams move from prototype to production without rebuilding the stack.",
+2026-12-24T05:10:26.3968360Z         "manifest:org.opencontainers.image.licenses=NOASSERTION",
+2026-12-24T05:10:26.3968789Z         "manifest:org.opencontainers.image.revision=7bb37faa573cd74811d98f5b4148af11662df74d",
+2026-12-24T05:10:26.3969238Z         "manifest:org.opencontainers.image.source=https://github.com/langgenius/dify",
+2026-12-24T05:10:26.3969628Z         "manifest:org.opencontainers.image.title=dify",
+2026-12-24T05:10:26.3969999Z         "manifest:org.opencontainers.image.url=https://github.com/langgenius/dify",
+2026-12-24T05:10:26.3970388Z         "manifest:org.opencontainers.image.version=deploy-saas"
+2026-12-24T05:10:26.3970706Z       ]
+2026-12-24T05:10:26.3970930Z     }
+2026-12-24T05:10:26.3971155Z   }
+2026-12-24T05:10:26.3971378Z }
+2026-12-24T05:10:26.3971713Z ##[endgroup]
+2026-12-24T05:10:26.4117549Z ##[group]Run depot/build-push-action@0f27be7c41d76663a98518dfe68f1c46582242c4
+2026-12-24T05:10:26.4118186Z with:
+2026-12-24T05:10:26.4118462Z   project: smkxz53ddb
+2026-12-24T05:10:26.4118722Z   context: {{defaultContext}}
+2026-12-24T05:10:26.4119038Z   file: dify-agent-runtime/docker/Dockerfile
+2026-12-24T05:10:26.4119331Z   platforms: linux/arm64
+2026-12-24T05:10:26.4119637Z   build-args: COMMIT_SHA=7bb37faa573cd74811d98f5b4148af11662df74d
+2026-12-24T05:10:26.4121091Z   labels: org.opencontainers.image.created=2026-12-24T05:10:26.384Z
+org.opencontainers.image.description=Build Agentic workflows, RAG pipelines, with rich AI model and tool support on one collaborative workspace. Deploy on cloud, VPC, or self-hosted, so teams move from prototype to production without rebuilding the stack.
+org.opencontainers.image.licenses=NOASSERTION
+org.opencontainers.image.revision=7bb37faa573cd74811d98f5b4148af11662df74d
+org.opencontainers.image.source=https://github.com/langgenius/dify
+org.opencontainers.image.title=dify
+org.opencontainers.image.url=https://github.com/langgenius/dify
+org.opencontainers.image.version=deploy-saas
+2026-12-24T05:10:26.4122698Z   outputs: type=image,name=langgenius/dify-agent-local-sandbox,push-by-digest=true,name-canonical=true,push=true
+2026-12-24T05:10:26.4123181Z   buildx-fallback: false
+2026-12-24T05:10:26.4124734Z   github-token: ***
+2026-12-24T05:10:26.4124975Z   lint: false
+2026-12-24T05:10:26.4125221Z   load: false
+2026-12-24T05:10:26.4125458Z   no-cache: false
+2026-12-24T05:10:26.4125702Z   pull: false
+2026-12-24T05:10:26.4125932Z   push: false
+2026-12-24T05:10:26.4126161Z   save: false
+2026-12-24T05:10:26.4126403Z env:
+2026-12-24T05:10:26.4126647Z   DIFY_WEB_IMAGE_NAME: langgenius/dify-web
+2026-12-24T05:10:26.4126944Z   DIFY_API_IMAGE_NAME: langgenius/dify-api
+2026-12-24T05:10:26.4127247Z   DIFY_AGENT_IMAGE_NAME: langgenius/dify-agent-backend
+2026-12-24T05:10:26.4127606Z   DIFY_AGENT_LOCAL_SANDBOX_IMAGE_NAME: langgenius/dify-agent-local-sandbox
+2026-12-24T05:10:26.4127945Z   PLATFORM_PAIR: linux-arm64
+2026-12-24T05:10:26.4128219Z   DOCKER_METADATA_OUTPUT_VERSION: deploy-saas
+2026-12-24T05:10:26.4128565Z   DOCKER_METADATA_OUTPUT_TAGS: langgenius/dify-agent-local-sandbox:deploy-saas
+2026-12-24T05:10:26.4128926Z   DOCKER_METADATA_OUTPUT_TAG_NAMES: deploy-saas
+2026-12-24T05:10:26.4130347Z   DOCKER_METADATA_OUTPUT_LABELS: org.opencontainers.image.created=2026-12-24T05:10:26.384Z
+org.opencontainers.image.description=Build Agentic workflows, RAG pipelines, with rich AI model and tool support on one collaborative workspace. Deploy on cloud, VPC, or self-hosted, so teams move from prototype to production without rebuilding the stack.
+org.opencontainers.image.licenses=NOASSERTION
+org.opencontainers.image.revision=7bb37faa573cd74811d98f5b4148af11662df74d
+org.opencontainers.image.source=https://github.com/langgenius/dify
+org.opencontainers.image.title=dify
+org.opencontainers.image.url=https://github.com/langgenius/dify
+org.opencontainers.image.version=deploy-saas
+2026-12-24T05:10:26.4133057Z   DOCKER_METADATA_OUTPUT_ANNOTATIONS: manifest:org.opencontainers.image.created=2026-12-24T05:10:26.384Z
+manifest:org.opencontainers.image.description=Build Agentic workflows, RAG pipelines, with rich AI model and tool support on one collaborative workspace. Deploy on cloud, VPC, or self-hosted, so teams move from prototype to production without rebuilding the stack.
+manifest:org.opencontainers.image.licenses=NOASSERTION
+manifest:org.opencontainers.image.revision=7bb37faa573cd74811d98f5b4148af11662df74d
+manifest:org.opencontainers.image.source=https://github.com/langgenius/dify
+manifest:org.opencontainers.image.title=dify
+manifest:org.opencontainers.image.url=https://github.com/langgenius/dify
+manifest:org.opencontainers.image.version=deploy-saas
+2026-12-24T05:10:26.4137239Z   DOCKER_METADATA_OUTPUT_JSON: {"tags":["langgenius/dify-agent-local-sandbox:deploy-saas"],"tag-names":["deploy-saas"],"labels":{"org.opencontainers.image.created":"2026-12-24T05:10:26.384Z","org.opencontainers.image.description":"Build Agentic workflows, RAG pipelines, with rich AI model and tool support on one collaborative workspace. Deploy on cloud, VPC, or self-hosted, so teams move from prototype to production without rebuilding the stack.","org.opencontainers.image.licenses":"NOASSERTION","org.opencontainers.image.revision":"7bb37faa573cd74811d98f5b4148af11662df74d","org.opencontainers.image.source":"https://github.com/langgenius/dify","org.opencontainers.image.title":"dify","org.opencontainers.image.url":"https://github.com/langgenius/dify","org.opencontainers.image.version":"deploy-saas"},"annotations":["manifest:org.opencontainers.image.created=2026-12-24T05:10:26.384Z","manifest:org.opencontainers.image.description=Build Agentic workflows, RAG pipelines, with rich AI model and tool support on one collaborative workspace. Deploy on cloud, VPC, or self-hosted, so teams move from prototype to production without rebuilding the stack.","manifest:org.opencontainers.image.licenses=NOASSERTION","manifest:org.opencontainers.image.revision=7bb37faa573cd74811d98f5b4148af11662df74d","manifest:org.opencontainers.image.source=https://github.com/langgenius/dify","manifest:org.opencontainers.image.title=dify","manifest:org.opencontainers.image.url=https://github.com/langgenius/dify","manifest:org.opencontainers.image.version=deploy-saas"]}
+2026-12-24T05:10:26.4140596Z   DOCKER_METADATA_OUTPUT_BAKE_FILE_TAGS: /home/runner/work/_temp/docker-actions-toolkit-hr7gFo/docker-metadata-action-bake-tags.json
+2026-12-24T05:10:26.4141197Z   DOCKER_METADATA_OUTPUT_BAKE_FILE_LABELS: /home/runner/work/_temp/docker-actions-toolkit-hr7gFo/docker-metadata-action-bake-labels.json
+2026-12-24T05:10:26.4141823Z   DOCKER_METADATA_OUTPUT_BAKE_FILE_ANNOTATIONS: /home/runner/work/_temp/docker-actions-toolkit-hr7gFo/docker-metadata-action-bake-annotations.json
+2026-12-24T05:10:26.4142821Z   DOCKER_METADATA_OUTPUT_BAKE_FILE: /home/runner/work/_temp/docker-actions-toolkit-hr7gFo/docker-metadata-action-bake.json
+2026-12-24T05:10:26.4143266Z ##[endgroup]
+2026-12-24T05:10:26.5034684Z ##[group]Depot version
+2026-12-24T05:10:26.5040379Z [command]/opt/hostedtoolcache/depot/latest/x64/depot version
+2026-12-24T05:10:26.5156941Z depot version 2.103.55 (2026-12-23)
+2026-12-24T05:10:26.5158223Z https://github.com/depot/cli/releases/tag/v2.103.55
+2026-12-24T05:10:26.5171663Z ##[endgroup]
+2026-12-24T05:10:26.7454048Z Exchanged GitHub Actions OIDC token for temporary Depot token
+2026-12-24T05:10:26.7463781Z [command]/opt/hostedtoolcache/depot/latest/x64/depot build --build-arg COMMIT_SHA=7bb37faa573cd74811d98f5b4148af11662df74d --file dify-agent-runtime/docker/Dockerfile --iidfile /tmp/depot-build-push-nfLuZF/iidfile --label org.opencontainers.image.created=2026-12-24T05:10:26.384Z --label org.opencontainers.image.description=Build Agentic workflows, RAG pipelines, with rich AI model and tool support on one collaborative workspace. Deploy on cloud, VPC, or self-hosted, so teams move from prototype to production without rebuilding the stack. --label org.opencontainers.image.licenses=NOASSERTION --label org.opencontainers.image.revision=7bb37faa573cd74811d98f5b4148af11662df74d --label org.opencontainers.image.source=https://github.com/langgenius/dify --label org.opencontainers.image.title=dify --label org.opencontainers.image.url=https://github.com/langgenius/dify --label org.opencontainers.image.version=deploy-saas --metadata-file /tmp/depot-build-push-nfLuZF/metadata-file --output type=image,name=langgenius/dify-agent-local-sandbox,push-by-digest=true,name-canonical=true,push=true --platform linux/arm64 --secret id=GIT_AUTH_TOKEN,src=/tmp/depot-build-push-nfLuZF/FWYeXc8JA9 --provenance mode=max,builder-id=https://github.com/langgenius/dify/actions/runs/51515281781 --project smkxz53ddb https://github.com/langgenius/dify.git#7bb37faa573cd74811d98f5b4148af11662df74d
+2026-12-24T05:10:26.8090176Z #1 [depot] build: https://depot.dev/orgs/mx7lpzp5dl/projects/smkxz53ddb/builds/vxfh88srpb
+2026-12-24T05:10:26.9600624Z #1 DONE 0.0s
+2026-12-24T05:10:26.9602345Z 
+2026-12-24T05:10:26.9602787Z #2 [depot] launching arm64 machine
+2026-12-24T05:10:31.7936013Z #2 DONE 5.0s
+2026-12-24T05:10:31.9756890Z 
+2026-12-24T05:10:31.9758720Z #3 [depot] connecting to arm64 machine
+2026-12-24T05:10:31.9759193Z #3 DONE 0.0s
+2026-12-24T05:10:31.9759495Z 
+2026-12-24T05:10:31.9759949Z #4 [internal] load git source https://github.com/langgenius/dify.git#7bb37faa573cd74811d98f5b4148af11662df74d
+2026-12-24T05:10:31.9760540Z #4 0.266 fatal: Not a valid object name 7bb37faa573cd74811d98f5b4148af11662df74d^{commit}
+2026-12-24T05:10:33.3786565Z #4 1.669 From https://github.com/langgenius/dify
+2026-12-24T05:10:33.3788851Z #4 1.669    6a1b5f467bb..7bb37faa573  deploy/saas -> origin/deploy/saas
+2026-12-24T05:10:33.5311069Z #4 1.669  * [new branch]              feat/web-roles-permissions-redesign -> origin/feat/web-roles-permissions-redesign
+2026-12-24T05:10:33.5313060Z #4 1.670  * [new branch]              gh-readonly-queue/main/pr-49240-d07d22ebc03e75ed2f30ce51a2c384b77581495b -> origin/gh-readonly-queue/main/pr-49240-d07d22ebc03e75ed2f30ce51a2c384b77581495b
+2026-12-24T05:10:33.5314037Z #4 1.670  * [new branch]              gh-readonly-queue/main/pr-49312-1a399b8bbad060d79da52dd8bc3d626feba36177 -> origin/gh-readonly-queue/main/pr-49312-1a399b8bbad060d79da52dd8bc3d626feba36177
+2026-12-24T05:10:33.5315014Z #4 1.670  * [new branch]              gh-readonly-queue/main/pr-49407-ea6fd1163e94d3afd90fff449a380dae01f6cfb2 -> origin/gh-readonly-queue/main/pr-49407-ea6fd1163e94d3afd90fff449a380dae01f6cfb2
+2026-12-24T05:10:33.5315761Z #4 1.670    3d954014dc4..b49b416493d  refactor/web-one-time-url-params -> origin/refactor/web-one-time-url-params
+2026-12-24T05:10:33.5316364Z #4 1.670    641035fe7dd..6b440b7106c  test/cleanup-low-value-and-slow-api-tests -> origin/test/cleanup-low-value-and-slow-api-tests
+2026-12-24T05:10:35.5804808Z #4 3.871 HEAD is now at 7bb37faa573 feat(dify-ui): add Skeleton from main
+2026-12-24T05:10:35.7858530Z #4 DONE 3.9s
+2026-12-24T05:10:35.7859475Z 
+2026-12-24T05:10:35.7859800Z #5 [internal] load metadata for docker.io/oven/bun:1.4.2
+2026-12-24T05:10:35.7860155Z #5 0.022 [auth] Started getting token authority from the client for registry-1.docker.io
+2026-12-24T05:10:35.7860660Z #5 0.023 [auth] Completed getting token authority from the client for registry-1.docker.io after 0.001s
+2026-12-24T05:10:35.8697306Z #5 DONE 0.3s
+2026-12-24T05:10:35.8698126Z 
+2026-12-24T05:10:35.8698373Z #6 [internal] load metadata for docker.io/library/golang:1.26
+2026-12-24T05:10:35.8698787Z #6 0.020 [auth] Started getting token authority from the client for registry-1.docker.io
+2026-12-24T05:10:35.8699192Z #6 0.021 [auth] Completed getting token authority from the client for registry-1.docker.io after 0.001s
+2026-12-24T05:10:35.9840959Z #6 DONE 0.4s
+2026-12-24T05:10:35.9841530Z 
+2026-12-24T05:10:35.9841801Z #7 [internal] load metadata for docker.io/library/python:3.13-slim-bookworm
+2026-12-24T05:10:35.9842296Z #7 0.016 [auth] Started getting token authority from the client for registry-1.docker.io
+2026-12-24T05:10:35.9842823Z #7 0.018 [auth] Completed getting token authority from the client for registry-1.docker.io after 0.002s
+2026-12-24T05:10:37.5255871Z #7 ERROR: unexpected status from HEAD request to https://registry-1.docker.io/v2/library/python/manifests/3.13-slim-bookworm: 500 Internal Server Error
+2026-12-24T05:10:37.5320579Z ------
+2026-12-24T05:10:37.5321528Z  > [internal] load metadata for docker.io/library/python:3.13-slim-bookworm:
+2026-12-24T05:10:37.5321908Z 0.016 [auth] Started getting token authority from the client for registry-1.docker.io
+2026-12-24T05:10:37.5322301Z 0.018 [auth] Completed getting token authority from the client for registry-1.docker.io after 0.002s
+2026-12-24T05:10:37.5322583Z ------
+2026-12-24T05:10:37.5908708Z 
+2026-12-24T05:10:37.5909860Z Build Summary: https://depot.dev/orgs/mx7lpzp5dl/projects/smkxz53ddb/builds/vxfh88srpb
+2026-12-24T05:10:37.5910920Z failed to solve: could not load image docker.io/library/python:3.13-slim-bookworm: unexpected status from HEAD request to https://registry-1.docker.io/v2/library/python/manifests/3.13-slim-bookworm: 500 Internal Server Error
+2026-12-24T05:10:37.5954077Z ##[error]failed with: failed to solve: could not load image docker.io/library/python:3.13-slim-bookworm: unexpected status from HEAD request to https://registry-1.docker.io/v2/library/python/manifests/3.13-slim-bookworm: 500 Internal Server Error
+2026-12-24T05:10:37.6083970Z Post job cleanup.
+2026-12-24T05:10:37.6772438Z ##[group]Removing temp folder /tmp/depot-build-push-nfLuZF
+2026-12-24T05:10:37.6773634Z ##[endgroup]
+2026-12-24T05:10:37.6843508Z Post job cleanup.
+2026-12-24T05:10:37.8037546Z ##[group]Logout from docker.io
+2026-12-24T05:10:37.8056537Z [command]/usr/bin/docker logout docker.io
+2026-12-24T05:10:37.8125196Z Removing login credentials for docker.io
+2026-12-24T05:10:37.8180484Z ##[endgroup]
+2026-12-24T05:10:37.8181207Z ##[group]Post cache
+2026-12-24T05:10:37.8181491Z State not set
+2026-12-24T05:10:37.8181741Z ##[endgroup]
+2026-12-24T05:10:37.8258848Z Cleaning up orphan processes

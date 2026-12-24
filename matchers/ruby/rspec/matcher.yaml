@@ -1,10 +1,22 @@
 schema: 1
 id: rspec
 role: tool
-description: RSpec's `Failures:` block through to the `N examples, N failures` tally.
+description: >-
+  RSpec's `Failures:` block through to the `N examples, N failures` tally, or an error outside any
+  example (a spec file that failed to load, a suite hook that raised), when few or no examples ran.
 tags: [ruby, test]
-match: {regex: '^Failures:$'}
+variants:
+  failures:
+    match: {regex: '^Failures:$'}
+  outside:
+    match: {regex: '^An error occurred (while loading |in an? `[a-z]+\(:\w+\)` hook)'}
+    window:
+      # A hook can fail mid-run: stop at the next line of progress dots.
+      until: {regex: '^\d+ examples?, \d+ failures?|^[.F*]{5,}'}
+      max_lines: 500
+      condense: {regex: '^(An error occurred |\s*(\d+\) |Failure/Error:|[\w:]*(Error|Exception):|# \./)|\d+ examples?, )'}
 window:
-  until: {regex: '^\d+ examples?, \d+ failures?'}
+  # With --profile or a custom formatter there may be no tally after the failures.
+  until: {regex: '^\d+ examples?, \d+ failures?|^Top \d+ slowest |^Randomized with seed '}
   max_lines: 500
   condense: {regex: '^\s*(\d+\) |Failure/Error:|expected|got:|# \./|[\w:]*(Error|Exception):?$)|^\d+ examples?, '}

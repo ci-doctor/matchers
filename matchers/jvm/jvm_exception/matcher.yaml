@@ -4,7 +4,10 @@ description: >-
   An uncaught JVM exception - Exception in thread and its stack, through every Caused by: in
   the chain. The last Caused by: is usually the root cause.
 tags: [jvm, runtime]
-match: {regex: '^Exception in thread "[^"]+" '}
+define:
+  # docker build's `#12 3.45 ` and compose's `service-1  | ` in front of the line
+  DOCKER: '(#\d+ [\d.]+ |[\w.-]+ +\| )?'
+match: {regex: '^%{DOCKER}Exception in thread "[^"]+" [A-Za-z]'}
 window:
-  while: {regex: '^\s+at |^\s+\.\.\. \d+ more|^Caused by: '}
+  while: {regex: '^%{DOCKER}(\s+at |\s+\.\.\. \d+ more|Caused by: )'}
   max_lines: 150

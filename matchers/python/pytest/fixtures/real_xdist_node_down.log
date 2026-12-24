@@ -1,0 +1,25 @@
+$ pytest -v -n1
+========================================= test session starts ==========================================
+platform linux -- Python 3.6.3, pytest-3.3.1, py-1.5.2, pluggy-0.6.0 -- /home/user/.local/share/virtualenvs/xdist-crash-x3F5dNZR/bin/python3.6m
+cachedir: .cache
+rootdir: /home/user/stuff/xdist-crash, inifile:
+plugins: xdist-1.20.1, forked-0.2
+[gw0] linux Python 3.6.3 cwd: /home/user/stuff/xdist-crash
+[gw0] Python 3.6.3 (default, Oct  6 2017, 08:44:35)  -- [GCC 5.4.0 20160609]
+gw0 [2]
+scheduling tests via LoadScheduling
+
+test_foo.py::test_bar
+[gw0] [ 50%] xfail test_foo.py::test_bar
+test_foo.py::test_baz
+[gw0] node down: Not properly terminated
+[gw0] [100%] FAILED test_foo.py::test_baz
+Replacing crashed slave gw0
+[gw1] linux Python 3.6.3 cwd: /home/user/stuff/xdist-crash
+[gw1] Python 3.6.3 (default, Oct  6 2017, 08:44:35)  -- [GCC 5.4.0 20160609]
+gw1 ok
+=============================================== FAILURES ===============================================
+_____________________________________________ test_foo.py ______________________________________________
+[gw0] linux -- Python 3.6.3 /home/user/.local/share/virtualenvs/xdist-crash-x3F5dNZR/bin/python3.6m
+Slave 'gw0' crashed while running 'test_foo.py::test_baz'
+================================= 1 failed, 1 xfailed in 1.27 seconds ==================================

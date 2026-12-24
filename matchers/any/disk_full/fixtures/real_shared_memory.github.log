@@ -1,0 +1,351 @@
+2026-12-24T01:49:41.2096752Z Current runner version: '2.338.2'
+2026-12-24T01:49:41.2114171Z ##[group]Runner Image Provisioner
+2026-12-24T01:49:41.2114701Z Hosted Compute Agent
+2026-12-24T01:49:41.2115086Z Version: 20261207.648
+2026-12-24T01:49:41.2115525Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+2026-12-24T01:49:41.2115979Z Build Date: 2026-12-07T12:11:09Z
+2026-12-24T01:49:41.2116417Z Worker ID: {891d40b7-dce4-4898-8891-8b19460d1e0b}
+2026-12-24T01:49:41.2116869Z Region: centralus
+2026-12-24T01:49:41.2117460Z Cloud: Azure
+2026-12-24T01:49:41.2117844Z ##[endgroup]
+2026-12-24T01:49:41.2118639Z ##[group]Operating System
+2026-12-24T01:49:41.2119038Z Ubuntu
+2026-12-24T01:49:41.2119370Z 26.04.1
+2026-12-24T01:49:41.2119711Z LTS
+2026-12-24T01:49:41.2120056Z ##[endgroup]
+2026-12-24T01:49:41.2120390Z ##[group]Runner Image
+2026-12-24T01:49:41.2120803Z Image: ubuntu-26.04
+2026-12-24T01:49:41.2121184Z Version: 20261214.36.1
+2026-12-24T01:49:41.2121943Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261214.36/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-24T01:49:41.2122828Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261214.36
+2026-12-24T01:49:41.2123725Z ##[endgroup]
+2026-12-24T01:49:41.2124412Z ##[group]GITHUB_TOKEN Permissions
+2026-12-24T01:49:41.2125643Z Contents: read
+2026-12-24T01:49:41.2126002Z Metadata: read
+2026-12-24T01:49:41.2126341Z ##[endgroup]
+2026-12-24T01:49:42.1718601Z ##[endgroup]
+2026-12-24T01:49:42.1718915Z Complete job name: 1 · Build & test / backend
+2026-12-24T01:49:42.3321802Z ##[endgroup]
+2026-12-24T01:49:42.3590168Z ##[endgroup]
+2026-12-24T01:49:42.3978599Z ##[endgroup]
+2026-12-24T01:49:53.1853426Z ##[endgroup]
+2026-12-24T01:49:59.5207464Z ##[endgroup]
+2026-12-24T01:49:59.5444644Z ##[group]Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+2026-12-24T01:49:59.5449431Z ##[endgroup]
+2026-12-24T01:49:59.6222079Z ##[endgroup]
+2026-12-24T01:49:59.6302081Z ##[endgroup]
+2026-12-24T01:49:59.6494184Z ##[endgroup]
+2026-12-24T01:49:59.6538843Z ##[endgroup]
+2026-12-24T01:49:59.7724653Z ##[endgroup]
+2026-12-24T01:50:00.4628552Z ##[endgroup]
+2026-12-24T01:50:00.4629411Z ##[endgroup]
+2026-12-24T01:50:00.5197706Z ##[endgroup]
+2026-12-24T01:50:00.5473819Z ##[group]Run astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951
+2026-12-24T01:50:00.5479008Z ##[endgroup]
+2026-12-24T01:50:01.4534823Z ##[group]Run uv sync --frozen
+2026-12-24T01:50:01.4572974Z ##[endgroup]
+2026-12-24T01:50:03.3651001Z ##[group]Run uv run ruff check src tests
+2026-12-24T01:50:03.3749179Z ##[endgroup]
+2026-12-24T01:50:03.5158982Z ##[group]Run uv run ruff format --check src tests
+2026-12-24T01:50:03.5192211Z ##[endgroup]
+2026-12-24T01:50:03.5984979Z ##[group]Run uv run mypy
+2026-12-24T01:50:03.6017779Z ##[endgroup]
+2026-12-24T01:50:16.5740480Z ##[group]Run uv run lint-imports
+2026-12-24T01:50:16.5774230Z ##[endgroup]
+2026-12-24T01:50:16.8794595Z ##[group]Run uv run delphi kb validate ../kb
+2026-12-24T01:50:16.8828639Z ##[endgroup]
+2026-12-24T01:50:24.8157314Z ##[group]Run uv run pytest -n auto --dist loadfile -m "not benchmark" --cov --cov-report=
+2026-12-24T01:50:24.8199336Z ##[endgroup]
+2026-12-24T02:00:53.6785750Z 
+2026-12-24T02:00:53.6785927Z .venv/lib/python3.12/site-packages/sqlalchemy/engine/base.py:1977: 
+2026-12-24T02:00:53.6786324Z _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+2026-12-24T02:00:53.6786763Z .venv/lib/python3.12/site-packages/sqlalchemy/engine/default.py:1192: in do_execute
+2026-12-24T02:00:53.6787297Z     cursor.execute(statement, parameters)
+2026-12-24T02:00:53.6787600Z _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+2026-12-24T02:00:53.6787822Z 
+2026-12-24T02:00:53.6787967Z self = <psycopg.Cursor [no result] [BAD] at 0x7fcd9cdc6d50>
+2026-12-24T02:00:53.6788818Z query = '\nCREATE TABLE delphi.learning_runs (\n  id                      uuid PRIMARY KEY,\n  -- one run per job: a retried j...bject_id, active_kb_version_id)\n);\nCREATE INDEX learning_skips_run_idx ON delphi.learning_skips (learning_run_id);\n'
+2026-12-24T02:00:53.6789639Z params = {}, prepare = None, binary = None
+2026-12-24T02:00:53.6789821Z 
+2026-12-24T02:00:53.6789896Z     def execute(
+2026-12-24T02:00:53.6790081Z         self,
+2026-12-24T02:00:53.6790272Z         query: Query,
+2026-12-24T02:00:53.6790620Z         params: Params | None = None,
+2026-12-24T02:00:53.6790860Z         *,
+2026-12-24T02:00:53.6791051Z         prepare: bool | None = None,
+2026-12-24T02:00:53.6791290Z         binary: bool | None = None,
+2026-12-24T02:00:53.6791522Z     ) -> Self:
+2026-12-24T02:00:53.6791705Z         """
+2026-12-24T02:00:53.6791915Z         Execute a query or command to the database.
+2026-12-24T02:00:53.6792172Z         """
+2026-12-24T02:00:53.6792344Z         try:
+2026-12-24T02:00:53.6792537Z             with self._conn.lock:
+2026-12-24T02:00:53.6792783Z                 self._conn.wait(
+2026-12-24T02:00:53.6793109Z                     self._execute_gen(query, params, prepare=prepare, binary=binary)
+2026-12-24T02:00:53.6793439Z                 )
+2026-12-24T02:00:53.6793644Z         except e._NO_TRACEBACK as ex:
+2026-12-24T02:00:53.6793897Z >           raise ex.with_traceback(None)
+2026-12-24T02:00:53.6794437Z E           psycopg.errors.DiskFull: could not resize shared memory segment "/PostgreSQL.740636764" to 33554432 bytes: No space left on device
+2026-12-24T02:00:53.6794893Z 
+2026-12-24T02:00:53.6795058Z .venv/lib/python3.12/site-packages/psycopg/cursor.py:117: DiskFull
+2026-12-24T02:00:53.6795310Z 
+2026-12-24T02:00:53.6795474Z The above exception was the direct cause of the following exception:
+2026-12-24T02:00:53.6795727Z 
+2026-12-24T02:00:53.6795914Z create_database = <function create_database.<locals>.make at 0x7fcd9d166ac0>
+2026-12-24T02:00:53.6797086Z kb = KnowledgeBase(kb_format_version=1, name='DELPHI KB v1', description="Seed knowledge base. Likelihood rows are the team...0, account_review_sla_minutes=14400.0), chase=ChaseRegulatory(golden_hour_minutes=60.0, lien_review_interval_days=10)))
+2026-12-24T02:00:53.6797834Z 
+2026-12-24T02:00:53.6797919Z     @pytest.fixture
+2026-12-24T02:00:53.6798256Z     def worker(create_database: Callable[[], str], kb: KnowledgeBase) -> Iterator[Worker]:
+2026-12-24T02:00:53.6798647Z         url = create_database()
+2026-12-24T02:00:53.6798876Z >       upgrade(url)
+2026-12-24T02:00:53.6798999Z 
+2026-12-24T02:00:53.6799119Z tests/integration/test_train_sensing_prior.py:88: 
+2026-12-24T02:00:53.6799447Z _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+2026-12-24T02:00:53.6799761Z tests/integration/_db.py:17: in upgrade
+2026-12-24T02:00:53.6800089Z     command.upgrade(alembic_config(MIGRATIONS_DIR, url), revision)
+2026-12-24T02:00:53.6800500Z .venv/lib/python3.12/site-packages/alembic/command.py:487: in upgrade
+2026-12-24T02:00:53.6800826Z     script.run_env()
+2026-12-24T02:00:53.6801124Z .venv/lib/python3.12/site-packages/alembic/script/base.py:550: in run_env
+2026-12-24T02:00:53.6801491Z     util.load_python_file(self.dir, "env.py")
+2026-12-24T02:00:53.6801883Z .venv/lib/python3.12/site-packages/alembic/util/pyfiles.py:114: in load_python_file
+2026-12-24T02:00:53.6802279Z     module = load_module_py(module_id, path)
+2026-12-24T02:00:53.6802545Z              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-24T02:00:53.6802911Z .venv/lib/python3.12/site-packages/alembic/util/pyfiles.py:132: in load_module_py
+2026-12-24T02:00:53.6803315Z     spec.loader.exec_module(module)  # type: ignore
+2026-12-24T02:00:53.6803601Z     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-24T02:00:53.6803890Z <frozen importlib._bootstrap_external>:999: in exec_module
+2026-12-24T02:00:53.6804183Z     ???
+2026-12-24T02:00:53.6820898Z     raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+2026-12-24T02:00:53.6821357Z .venv/lib/python3.12/site-packages/sqlalchemy/engine/base.py:1977: in _exec_single_context
+2026-12-24T02:00:53.6821754Z     self.dialect.do_execute(
+2026-12-24T02:00:53.6822100Z .venv/lib/python3.12/site-packages/sqlalchemy/engine/default.py:1192: in do_execute
+2026-12-24T02:00:53.6822491Z     cursor.execute(statement, parameters)
+2026-12-24T02:00:53.6822789Z _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+2026-12-24T02:00:53.6823010Z 
+2026-12-24T02:00:53.6823148Z self = <psycopg.Cursor [no result] [BAD] at 0x7fcd9cdc6d50>
+2026-12-24T02:00:53.6823996Z query = '\nCREATE TABLE delphi.learning_runs (\n  id                      uuid PRIMARY KEY,\n  -- one run per job: a retried j...bject_id, active_kb_version_id)\n);\nCREATE INDEX learning_skips_run_idx ON delphi.learning_skips (learning_run_id);\n'
+2026-12-24T02:00:53.6824792Z params = {}, prepare = None, binary = None
+2026-12-24T02:00:53.6824960Z 
+2026-12-24T02:00:53.6825043Z     def execute(
+2026-12-24T02:00:53.6825223Z         self,
+2026-12-24T02:00:53.6825402Z         query: Query,
+2026-12-24T02:00:53.6825611Z         params: Params | None = None,
+2026-12-24T02:00:53.6825843Z         *,
+2026-12-24T02:00:53.6826029Z         prepare: bool | None = None,
+2026-12-24T02:00:53.6826271Z         binary: bool | None = None,
+2026-12-24T02:00:53.6826504Z     ) -> Self:
+2026-12-24T02:00:53.6826681Z         """
+2026-12-24T02:00:53.6827126Z         Execute a query or command to the database.
+2026-12-24T02:00:53.6827383Z         """
+2026-12-24T02:00:53.6827552Z         try:
+2026-12-24T02:00:53.6827742Z             with self._conn.lock:
+2026-12-24T02:00:53.6827968Z                 self._conn.wait(
+2026-12-24T02:00:53.6828281Z                     self._execute_gen(query, params, prepare=prepare, binary=binary)
+2026-12-24T02:00:53.6828613Z                 )
+2026-12-24T02:00:53.6828819Z         except e._NO_TRACEBACK as ex:
+2026-12-24T02:00:53.6829071Z >           raise ex.with_traceback(None)
+2026-12-24T02:00:53.6829722Z E           sqlalchemy.exc.OperationalError: (psycopg.errors.DiskFull) could not resize shared memory segment "/PostgreSQL.740636764" to 33554432 bytes: No space left on device
+2026-12-24T02:00:53.6830354Z E           [SQL: 
+2026-12-24T02:00:53.6830564Z E           CREATE TABLE delphi.learning_runs (
+2026-12-24T02:00:53.6830846Z E             id                      uuid PRIMARY KEY,
+2026-12-24T02:00:53.6831198Z E             -- one run per job: a retried job returns the run it already stored
+2026-12-24T02:00:53.6831639Z E             job_id                  uuid UNIQUE REFERENCES delphi.jobs (id) ON DELETE SET NULL,
+2026-12-24T02:00:53.6832108Z E             parent_kb_version_id    integer NOT NULL REFERENCES delphi.kb_versions (id),
+2026-12-24T02:00:53.6832594Z E             -- what the run learned on top of: ACTIVE, or the newest pending learning candidate
+2026-12-24T02:00:53.6833073Z E             base_kb_version_id      integer NOT NULL REFERENCES delphi.kb_versions (id),
+2026-12-24T02:00:53.6833633Z E             candidate_kb_version_id integer REFERENCES delphi.kb_versions (id),
+2026-12-24T02:00:53.6833992Z E             report                  jsonb NOT NULL,
+2026-12-24T02:00:53.6834286Z E             created_at              timestamptz NOT NULL
+2026-12-24T02:00:53.6834574Z E           );
+2026-12-24T02:00:53.6834803Z E           CREATE TABLE delphi.learning_contributions (
+2026-12-24T02:00:53.6835219Z E             subject_type    text NOT NULL CHECK (subject_type IN ('GUARDIAN_SESSION', 'CASE')),
+2026-12-24T02:00:53.6835608Z E             subject_id      uuid NOT NULL,
+2026-12-24T02:00:53.6835869Z E             source_key      text NOT NULL,
+2026-12-24T02:00:53.6836259Z E             learning_run_id uuid NOT NULL REFERENCES delphi.learning_runs (id) ON DELETE CASCADE,
+2026-12-24T02:00:53.6836693Z E             PRIMARY KEY (subject_type, subject_id, source_key)
+2026-12-24T02:00:53.6837083Z E           );
+2026-12-24T02:00:53.6837387Z E           -- the cascade from a deleted run (the demo reset) finds its rows by this index
+2026-12-24T02:00:53.6837788Z E           CREATE INDEX learning_contributions_run_idx
+2026-12-24T02:00:53.6838117Z E             ON delphi.learning_contributions (learning_run_id);
+2026-12-24T02:00:53.6838589Z E           -- a subject a run read but could not learn from under this ACTIVE: not read again until it changes
+2026-12-24T02:00:53.6839066Z E           CREATE TABLE delphi.learning_skips (
+2026-12-24T02:00:53.6839463Z E             subject_type         text NOT NULL CHECK (subject_type IN ('GUARDIAN_SESSION', 'CASE')),
+2026-12-24T02:00:53.6839855Z E             subject_id           uuid NOT NULL,
+2026-12-24T02:00:53.6840218Z E             active_kb_version_id integer NOT NULL REFERENCES delphi.kb_versions (id),
+2026-12-24T02:00:53.6840724Z E             learning_run_id      uuid NOT NULL REFERENCES delphi.learning_runs (id) ON DELETE CASCADE,
+2026-12-24T02:00:53.6841194Z E             PRIMARY KEY (subject_type, subject_id, active_kb_version_id)
+2026-12-24T02:00:53.6841510Z E           );
+2026-12-24T02:00:53.8816643Z tests/integration/test_chase_candidates.py: 27 warnings
+2026-12-24T02:00:53.8816796Z tests/integration/test_chase_graph_reads.py: 24 warnings
+2026-12-24T02:00:53.8816924Z tests/integration/test_chase_from_case.py: 3 warnings
+2026-12-24T02:00:53.8817188Z tests/integration/test_chase_payment_once.py: 21 warnings
+2026-12-24T02:00:53.8817382Z tests/integration/test_case_ddpack_chase.py: 18 warnings
+2026-12-24T02:00:53.8817531Z tests/integration/test_chase_complaint_once.py: 12 warnings
+2026-12-24T02:00:53.8817665Z tests/integration/test_chase_one_open.py: 15 warnings
+2026-12-24T02:00:53.8818584Z   /home/runner/work/DELPHI/DELPHI/backend/src/delphi/chase/graph.py:87: SADeprecationWarning: The Result.tuples() method is deprecated, Row now behaves like a tuple and can unpack types directly. (deprecated since: 2.1.0)
+2026-12-24T02:00:53.8818843Z     rows = session.execute(select(a.id, a.bank_code).where(a.id.in_(accounts))).tuples()
+2026-12-24T02:00:53.8818909Z 
+2026-12-24T02:00:53.8820577Z tests/integration/test_chase_tickets.py: 26 warnings
+2026-12-24T02:00:53.8820712Z tests/integration/test_chase_liens.py: 5 warnings
+2026-12-24T02:00:53.8821006Z tests/integration/test_chase_live.py: 2 warnings
+2026-12-24T02:00:53.8821268Z tests/integration/test_chase_candidates.py: 9 warnings
+2026-12-24T02:00:53.8821595Z tests/integration/test_case_ddpack_chase.py: 2 warnings
+2026-12-24T02:00:53.8821806Z tests/golden/test_eng_s3.py: 2 warnings
+2026-12-24T02:00:53.8822851Z   /home/runner/work/DELPHI/DELPHI/backend/src/delphi/chase/operations.py:149: SADeprecationWarning: The Result.tuples() method is deprecated, Row now behaves like a tuple and can unpack types directly. (deprecated since: 2.1.0)
+2026-12-24T02:00:53.8823167Z     return {a: int(total) for a, total in session.execute(query).tuples()}
+2026-12-24T02:00:53.8823308Z 
+2026-12-24T02:00:53.8823645Z -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+2026-12-24T02:00:53.8823925Z =========================== short test summary info ============================
+2026-12-24T02:00:53.8824549Z SKIPPED [1] tests/unit/test_sim_window.py:140: slow: set DELPHI_RUN_SLOW=1 to run
+2026-12-24T02:00:53.8824972Z SKIPPED [1] tests/integration/test_sensing_mule.py:141: slow: set DELPHI_RUN_SLOW=1 to run
+2026-12-24T02:00:53.8825308Z SKIPPED [1] tests/golden/test_s4_calibration.py:297: slow: set DELPHI_RUN_SLOW=1 to run
+2026-12-24T02:00:53.8825656Z SKIPPED [1] tests/unit/test_evaluation_harness.py:60: slow: set DELPHI_RUN_SLOW=1 to run
+2026-12-24T02:00:53.8826010Z SKIPPED [1] tests/integration/test_sensing_prior.py:84: slow: set DELPHI_RUN_SLOW=1 to run
+2026-12-24T02:00:53.8826374Z SKIPPED [1] tests/integration/test_learning_on_demo.py:379: slow: set DELPHI_RUN_SLOW=1 to run
+2026-12-24T02:00:53.8826756Z SKIPPED [1] tests/integration/test_story_payee_mule_score.py:40: slow: set DELPHI_RUN_SLOW=1 to run
+2026-12-24T02:00:53.8827237Z SKIPPED [1] tests/load/test_nfr02_smoke.py:253: load: run with `-m load` (just smoke-load)
+2026-12-24T02:00:53.8828108Z ERROR tests/unit/test_guardian_shadow.py::test_a_passive_source_the_shadow_dropped_is_skipped_not_an_error - ExceptionGroup: errors while tearing down <Session  exitstatus=<ExitCode.OK: 0> testsfailed=0 testscollected=2677> (2 sub-exceptions)
+2026-12-24T02:00:53.8829069Z ERROR tests/integration/test_train_sensing_prior.py::test_the_seed_trains_an_active_anomaly_detector_on_the_priors_features - sqlalchemy.exc.OperationalError: (psycopg.errors.DiskFull) could not resize shared memory segment "/PostgreSQL.740636764" to 33554432 bytes: No space left on device
+2026-12-24T02:00:53.8829285Z [SQL: 
+2026-12-24T02:00:53.8829513Z CREATE TABLE delphi.learning_runs (
+2026-12-24T02:00:53.8829744Z   id                      uuid PRIMARY KEY,
+2026-12-24T02:00:53.8830031Z   -- one run per job: a retried job returns the run it already stored
+2026-12-24T02:00:53.8830344Z   job_id                  uuid UNIQUE REFERENCES delphi.jobs (id) ON DELETE SET NULL,
+2026-12-24T02:00:53.8830666Z   parent_kb_version_id    integer NOT NULL REFERENCES delphi.kb_versions (id),
+2026-12-24T02:00:53.8830990Z   -- what the run learned on top of: ACTIVE, or the newest pending learning candidate
+2026-12-24T02:00:53.8831300Z   base_kb_version_id      integer NOT NULL REFERENCES delphi.kb_versions (id),
+2026-12-24T02:00:53.8831601Z   candidate_kb_version_id integer REFERENCES delphi.kb_versions (id),
+2026-12-24T02:00:53.8831820Z   report                  jsonb NOT NULL,
+2026-12-24T02:00:53.8832064Z   created_at              timestamptz NOT NULL
+2026-12-24T02:00:53.8832268Z );
+2026-12-24T02:00:53.8832512Z CREATE TABLE delphi.learning_contributions (
+2026-12-24T02:00:53.8833038Z   subject_type    text NOT NULL CHECK (subject_type IN ('GUARDIAN_SESSION', 'CASE')),
+2026-12-24T02:00:53.8833256Z   subject_id      uuid NOT NULL,
+2026-12-24T02:00:53.8833478Z   source_key      text NOT NULL,
+2026-12-24T02:00:53.8833812Z   learning_run_id uuid NOT NULL REFERENCES delphi.learning_runs (id) ON DELETE CASCADE,
+2026-12-24T02:00:53.8834067Z   PRIMARY KEY (subject_type, subject_id, source_key)
+2026-12-24T02:00:53.8834271Z );
+2026-12-24T02:00:53.8834589Z -- the cascade from a deleted run (the demo reset) finds its rows by this index
+2026-12-24T02:00:53.8834831Z CREATE INDEX learning_contributions_run_idx
+2026-12-24T02:00:53.8835084Z   ON delphi.learning_contributions (learning_run_id);
+2026-12-24T02:00:53.8835444Z -- a subject a run read but could not learn from under this ACTIVE: not read again until it changes
+2026-12-24T02:00:53.8836139Z CREATE TABLE delphi.learning_skips (
+2026-12-24T02:00:53.8836379Z   subject_type         text NOT NULL CHECK (subject_type IN ('GUARDIAN_SESSION', 'CASE')),
+2026-12-24T02:00:53.8836562Z   subject_id           uuid NOT NULL,
+2026-12-24T02:00:53.8836790Z   active_kb_version_id integer NOT NULL REFERENCES delphi.kb_versions (id),
+2026-12-24T02:00:53.8837598Z   learning_run_id      uuid NOT NULL REFERENCES delphi.learning_runs (id) ON DELETE CASCADE,
+2026-12-24T02:00:53.8837847Z   PRIMARY KEY (subject_type, subject_id, active_kb_version_id)
+2026-12-24T02:00:53.8837984Z );
+2026-12-24T02:00:54.1600876Z ##[error]Process completed with exit code 1.
+2026-12-24T02:00:54.1709455Z Post job cleanup.
+2026-12-24T02:00:54.5791279Z  2026-12-24 01:59:58.475 UTC [6588] FATAL:  terminating connection due to administrator command
+2026-12-24T02:00:54.5791588Z  2026-12-24 01:59:58.476 UTC [6589] FATAL:  terminating connection due to administrator command
+2026-12-24T02:00:54.5791879Z  2026-12-24 01:59:59.256 UTC [60] LOG:  checkpoint starting: wal
+2026-12-24T02:00:54.5792200Z  2026-12-24 02:00:30.476 UTC [7009] ERROR:  duplicate key value violates unique constraint "chase_operations_one_open_idx"
+2026-12-24T02:00:54.5792609Z  2026-12-24 02:00:30.476 UTC [7009] DETAIL:  Key (complaint_id)=(aeaa22f4-5b8d-471f-b866-83c978bef373) already exists.
+2026-12-24T02:00:54.5792896Z  2026-12-24 02:00:30.476 UTC [7009] STATEMENT:  
+2026-12-24T02:00:54.5793166Z  	INSERT INTO delphi.chase_operations (id, complaint_id, source_payment_ids, status, reported_at,
+2026-12-24T02:00:54.5793517Z  	  reported_loss_paise, kb_version_id, golden_hour_ends_at, last_traced_at, metrics, created_by,
+2026-12-24T02:00:54.5793772Z  	  created_at, version)
+2026-12-24T02:00:54.5793989Z  	SELECT $1, complaint_id, source_payment_ids, $2, reported_at, reported_loss_paise,
+2026-12-24T02:00:54.5794276Z  	  kb_version_id, golden_hour_ends_at, last_traced_at, metrics, created_by,
+2026-12-24T02:00:54.5794600Z  	  created_at + make_interval(mins => $3), 1
+2026-12-24T02:00:54.5794780Z  	FROM delphi.chase_operations WHERE id = $4
+2026-12-24T02:00:54.5794938Z  	
+2026-12-24T02:00:54.5795181Z  2026-12-24 02:00:31.339 UTC [7030] ERROR:  duplicate key value violates unique constraint "chase_operations_one_open_idx"
+2026-12-24T02:00:54.5795583Z  2026-12-24 02:00:31.339 UTC [7030] DETAIL:  Key (complaint_id)=(a54be09a-4fcf-4adc-8e1e-a807c708d85f) already exists.
+2026-12-24T02:00:54.5796577Z  2026-12-24 02:00:31.339 UTC [7030] STATEMENT:  INSERT INTO delphi.chase_operations (id, complaint_id, source_payment_ids, status, reported_at, reported_loss_paise, kb_version_id, golden_hour_ends_at, last_traced_at, metrics, created_by, created_at, version) VALUES ($1::UUID, $2::UUID, $3::UUID[], $4::VARCHAR, $5::TIMESTAMP WITH TIME ZONE, $6::BIGINT, $7::INTEGER, $8::TIMESTAMP WITH TIME ZONE, $9::TIMESTAMP WITH TIME ZONE, $10::JSONB, $11::UUID, $12::TIMESTAMP WITH TIME ZONE, $13::INTEGER)
+2026-12-24T02:00:54.5797656Z  2026-12-24 02:00:32.300 UTC [7047] ERROR:  duplicate key value violates unique constraint "chase_operations_one_open_idx"
+2026-12-24T02:00:54.5798052Z  2026-12-24 02:00:32.300 UTC [7047] DETAIL:  Key (complaint_id)=(1c233ae7-d398-4b22-926c-f2137baa77c2) already exists.
+2026-12-24T02:00:54.5798340Z  2026-12-24 02:00:32.300 UTC [7047] STATEMENT:  
+2026-12-24T02:00:54.5798606Z  	INSERT INTO delphi.chase_operations (id, complaint_id, source_payment_ids, status, reported_at,
+2026-12-24T02:00:54.5798949Z  	  reported_loss_paise, kb_version_id, golden_hour_ends_at, last_traced_at, metrics, created_by,
+2026-12-24T02:00:54.5799198Z  	  created_at, version)
+2026-12-24T02:00:54.5799402Z  	SELECT $1, complaint_id, source_payment_ids, $2, reported_at, reported_loss_paise,
+2026-12-24T02:00:54.5799679Z  	  kb_version_id, golden_hour_ends_at, last_traced_at, metrics, created_by,
+2026-12-24T02:00:54.5799908Z  	  created_at + make_interval(mins => $3), 1
+2026-12-24T02:00:54.5800173Z  	FROM delphi.chase_operations WHERE id = $4
+2026-12-24T02:00:54.5800324Z  	
+2026-12-24T02:00:54.5800494Z  2026-12-24 02:00:32.374 UTC [7025] ERROR:  canceling statement due to lock timeout
+2026-12-24T02:00:54.5800882Z  2026-12-24 02:00:32.374 UTC [7025] STATEMENT:  SELECT pg_advisory_xact_lock($1::INTEGER, hashtext(CAST($2::UUID AS TEXT))) AS pg_advisory_xact_lock_1
+2026-12-24T02:00:54.5801383Z  2026-12-24 02:00:48.560 UTC [7260] ERROR:  could not resize shared memory segment "/PostgreSQL.740636764" to 33554432 bytes: No space left on device
+2026-12-24T02:00:54.5801728Z  2026-12-24 02:00:48.560 UTC [7260] STATEMENT:  
+2026-12-24T02:00:54.5801903Z  	CREATE TABLE delphi.learning_runs (
+2026-12-24T02:00:54.5802072Z  	  id                      uuid PRIMARY KEY,
+2026-12-24T02:00:54.5802293Z  	  -- one run per job: a retried job returns the run it already stored
+2026-12-24T02:00:54.5802564Z  	  job_id                  uuid UNIQUE REFERENCES delphi.jobs (id) ON DELETE SET NULL,
+2026-12-24T02:00:54.5802861Z  	  parent_kb_version_id    integer NOT NULL REFERENCES delphi.kb_versions (id),
+2026-12-24T02:00:54.5803158Z  	  -- what the run learned on top of: ACTIVE, or the newest pending learning candidate
+2026-12-24T02:00:54.5803447Z  	  base_kb_version_id      integer NOT NULL REFERENCES delphi.kb_versions (id),
+2026-12-24T02:00:54.5803717Z  	  candidate_kb_version_id integer REFERENCES delphi.kb_versions (id),
+2026-12-24T02:00:54.5803937Z  	  report                  jsonb NOT NULL,
+2026-12-24T02:00:54.5804111Z  	  created_at              timestamptz NOT NULL
+2026-12-24T02:00:54.5804277Z  	);
+2026-12-24T02:00:54.5804415Z  	CREATE TABLE delphi.learning_contributions (
+2026-12-24T02:00:54.5804664Z  	  subject_type    text NOT NULL CHECK (subject_type IN ('GUARDIAN_SESSION', 'CASE')),
+2026-12-24T02:00:54.5804903Z  	  subject_id      uuid NOT NULL,
+2026-12-24T02:00:54.5805059Z  	  source_key      text NOT NULL,
+2026-12-24T02:00:54.5805319Z  	  learning_run_id uuid NOT NULL REFERENCES delphi.learning_runs (id) ON DELETE CASCADE,
+2026-12-24T02:00:54.5805669Z  	  PRIMARY KEY (subject_type, subject_id, source_key)
+2026-12-24T02:00:54.5805847Z  	);
+2026-12-24T02:00:54.5806028Z  	-- the cascade from a deleted run (the demo reset) finds its rows by this index
+2026-12-24T02:00:54.5806268Z  	CREATE INDEX learning_contributions_run_idx
+2026-12-24T02:00:54.5806465Z  	  ON delphi.learning_contributions (learning_run_id);
+2026-12-24T02:00:54.5806740Z  	-- a subject a run read but could not learn from under this ACTIVE: not read again until it changes
+2026-12-24T02:00:54.5807135Z  	CREATE TABLE delphi.learning_skips (
+2026-12-24T02:00:54.5807381Z  	  subject_type         text NOT NULL CHECK (subject_type IN ('GUARDIAN_SESSION', 'CASE')),
+2026-12-24T02:00:54.5807623Z  	  subject_id           uuid NOT NULL,
+2026-12-24T02:00:54.5807837Z  	  active_kb_version_id integer NOT NULL REFERENCES delphi.kb_versions (id),
+2026-12-24T02:00:54.5808139Z  	  learning_run_id      uuid NOT NULL REFERENCES delphi.learning_runs (id) ON DELETE CASCADE,
+2026-12-24T02:00:54.5808423Z  	  PRIMARY KEY (subject_type, subject_id, active_kb_version_id)
+2026-12-24T02:00:54.5808614Z  	);
+2026-12-24T02:00:54.5808807Z  	CREATE INDEX learning_skips_run_idx ON delphi.learning_skips (learning_run_id);
+2026-12-24T02:00:54.5809028Z  	
+2026-12-24T02:00:54.5809319Z  2026-12-24 02:00:48.870 UTC [7265] ERROR:  could not resize shared memory segment "/PostgreSQL.4109446816" to 33554432 bytes: No space left on device
+2026-12-24T02:00:54.5809754Z  2026-12-24 02:00:48.870 UTC [7265] CONTEXT:  automatic analyze of table "delphi_test_83355bae.bank.devices"
+2026-12-24T02:00:54.5810186Z  2026-12-24 02:00:48.886 UTC [7265] ERROR:  could not resize shared memory segment "/PostgreSQL.1145993640" to 33554432 bytes: No space left on device
+2026-12-24T02:00:54.5810620Z  2026-12-24 02:00:48.886 UTC [7265] CONTEXT:  automatic vacuum of table "delphi_test_83355bae.bank.payees"
+2026-12-24T02:00:54.5811225Z  2026-12-24 02:00:49.212 UTC [1] LOG:  server process (PID 7260) was terminated by signal 11: Segmentation fault
+2026-12-24T02:00:54.5811645Z  2026-12-24 02:00:49.212 UTC [1] DETAIL:  Failed process was running: 
+2026-12-24T02:00:54.5811855Z  	CREATE TABLE delphi.learning_runs (
+2026-12-24T02:00:54.5812025Z  	  id                      uuid PRIMARY KEY,
+2026-12-24T02:00:54.5812235Z  	  -- one run per job: a retried job returns the run it already stored
+2026-12-24T02:00:54.5812495Z  	  job_id                  uuid UNIQUE REFERENCES delphi.jobs (id) ON DELETE SET NULL,
+2026-12-24T02:00:54.5812772Z  	  parent_kb_version_id    integer NOT NULL REFERENCES delphi.kb_versions (id),
+2026-12-24T02:00:54.5813062Z  	  -- what the run learned on top of: ACTIVE, or the newest pending learning candidate
+2026-12-24T02:00:54.5813344Z  	  base_kb_version_id      integer NOT NULL REFERENCES delphi.kb_versions (id),
+2026-12-24T02:00:54.5813611Z  	  candidate_kb_version_id integer REFERENCES delphi.kb_versions (id),
+2026-12-24T02:00:54.5813825Z  	  report                  jsonb NOT NULL,
+2026-12-24T02:00:54.5814002Z  	  created_at              timestamptz NOT NULL
+2026-12-24T02:00:54.5814158Z  	);
+2026-12-24T02:00:54.5814293Z  	CREATE TABLE delphi.learning_contributions (
+2026-12-24T02:00:54.5814531Z  	  subject_type    text NOT NULL CHECK (subject_type IN ('GUARDIAN_SESSION', 'CASE')),
+2026-12-24T02:00:54.5814766Z  	  subject_id      uuid NOT NULL,
+2026-12-24T02:00:54.5814918Z  	  source_key      text NOT NULL,
+2026-12-24T02:00:54.5815224Z  	  learning_run_id uuid NOT NULL REFERENCES delphi.learning_runs (id) ON DELETE CASCADE,
+2026-12-24T02:00:54.5815487Z  	  PRIMARY KEY (subject_type, subject_id, source_key)
+2026-12-24T02:00:54.5815656Z  	);
+2026-12-24T02:00:54.5815778Z  	-- the cascade from a deleted run (the 
+2026-12-24T02:00:54.5816001Z  2026-12-24 02:00:49.212 UTC [1] LOG:  terminating any other active server processes
+2026-12-24T02:00:54.5816281Z  2026-12-24 02:00:49.823 UTC [1] LOG:  all server processes terminated; reinitializing
+2026-12-24T02:00:54.5816618Z  2026-12-24 02:00:50.088 UTC [7269] LOG:  database system was interrupted; last known up at 2026-12-24 01:59:56 UTC
+2026-12-24T02:00:54.5817227Z  2026-12-24 02:00:51.810 UTC [7278] FATAL:  the database system is in recovery mode
+2026-12-24T02:00:54.5817469Z  selecting default shared_buffers ... 128MB
+2026-12-24T02:00:54.5817642Z  selecting default time zone ... Etc/UTC
+2026-12-24T02:00:54.5817814Z  creating configuration files ... ok
+2026-12-24T02:00:54.5817979Z  running bootstrap script ... ok
+2026-12-24T02:00:54.5823017Z  2026-12-24 01:49:53.967 UTC [49] LOG:  checkpoint starting: shutdown immediate
+2026-12-24T02:00:54.5823601Z  2026-12-24 01:49:53.969 UTC [49] LOG:  checkpoint complete: wrote 3 buffers (0.0%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.001 s, sync=0.001 s, total=0.003 s; sync files=2, longest=0.001 s, average=0.001 s; distance=0 kB, estimate=0 kB; lsn=0/14F2AE8, redo lsn=0/14F2AE8
+2026-12-24T02:00:54.5824163Z  2026-12-24 01:49:53.973 UTC [48] LOG:  database system is shut down
+2026-12-24T02:00:54.5824352Z   done
+2026-12-24T02:00:54.5824462Z  server stopped
+2026-12-24T02:00:54.5824581Z  
+2026-12-24T02:00:54.5824718Z  PostgreSQL init process complete; ready for start up.
+2026-12-24T02:00:54.5824894Z  
+2026-12-24T02:00:54.5831084Z Stop and remove container: 192f2536b89449fdb1bd7b57e269000c_postgres16sha2565db6dac2ef5dcff512f4f00a009c3c332b9f2f28f24277175bf3e4a3d02ef83a_de6cd4
+2026-12-24T02:00:54.5836359Z ##[command]/usr/bin/docker rm --force 606489ebcaa71e3097b62ccd73a112f30866d55ce7fbca3ff57299c3dbb0d4c4
+2026-12-24T02:00:54.8282838Z 606489ebcaa71e3097b62ccd73a112f30866d55ce7fbca3ff57299c3dbb0d4c4
+2026-12-24T02:00:54.8318402Z Remove container network: github_network_011bec28d7064ad78e1237127c901055
+2026-12-24T02:00:54.8321210Z ##[command]/usr/bin/docker network rm github_network_011bec28d7064ad78e1237127c901055
+2026-12-24T02:00:54.8971589Z github_network_011bec28d7064ad78e1237127c901055
+2026-12-24T02:00:54.9039517Z Cleaning up orphan processes

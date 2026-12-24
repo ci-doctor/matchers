@@ -1,0 +1,15 @@
+… [13 lines elided] …
+==> X io.circe.JavaTimeCodecSuite.Codec[ZonedDateTime]: codec.roundTrip  0.056s munit.FailException: /home/runner/work/circe/circe/modules/tests/shared/src/test/scala/io/circe/JavaTimeCodecSuite.scala:117
+116:  checkAll("Codec[LocalDateTime]", CodecTests[LocalDateTime].codec)
+117:  checkAll("Codec[ZonedDateTime]", CodecTests[ZonedDateTime].codec)
+118:  checkAll("Codec[OffsetDateTime]", CodecTests[OffsetDateTime].codec)
+Failing seed: T8DQ5nIKa8aC5z5IgJgMQMWZ-8ijkUNRAXQw-6JRmzH=
+You can reproduce this failure by adding the following override to your suite:
+  override val scalaCheckInitialSeed = "T8DQ5nIKa8aC5z5IgJgMQMWZ-8ijkUNRAXQw-6JRmzH="
+Falsified after 90 passed tests.
+> Labels of failing property: 
+Expected: Right(2827-11-07T01:50:49-07:00[Canada/Mountain])
+Received: Right(2827-11-07T01:50:49-06:00[Canada/Mountain])
+> ARG_0: 2827-11-07T01:50:49-07:00[Canada/Mountain]
+    at munit.Assertions.fail(Assertions.scala:261)
+… [16 lines elided] …

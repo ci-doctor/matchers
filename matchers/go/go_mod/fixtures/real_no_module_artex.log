@@ -1,0 +1,102 @@
+Thank you for your response.
+
+Below is the complete original terminal output from my installation attempt in GitHub Codespaces, without any omitted build steps.
+
+The Docker Engine version, Docker Compose version, and proxy configuration have not yet been verified.
+
+Please review the full installation log below. Thank you for your assistance.
+
+
+@zilong155256-boop ➜ /workspaces/ARTEX (main) $ bash example.sh
+bash: example.sh: No such file or directory
+@zilong155256-boop ➜ /workspaces/ARTEX (main) $ bash bash install.sh
+/usr/bin/bash: /usr/bin/bash: cannot execute binary file
+@zilong155256-boop ➜ /workspaces/ARTEX (main) $ bash install.sh
+==============================
+  ARTEX Install
+  1) All-Docker install
+  2) Run locally (go build)
+==============================
+Choose [1]: 1
+[+] docker and docker compose detected
+[*] reusing existing .env
+[+] Build identity: e8475958 (e84759586376)
+[*] building the panel and the sandbox images from this checkout...
+[+] Building 11.5s (39/60)
+ => [internal] load local bake definitions                               0.0s
+ => => reading from stdin 1.03kB                                         0.0s
+ => [artex internal] load build definition from Dockerfile               0.1s
+ => => transferring dockerfile: 21.35kB                                  0.0s
+ => [artex-runner internal] load build definition from Dockerfile.runner 0.1s
+ => => transferring dockerfile: 958B                                     0.0s
+ => [artex internal] load metadata for docker.io/library/debian:bookworm-slim@sha256:e67eeead736ff7bbe258ef088bff683635c561b1fcfefad080  1.4s
+ => [artex internal] load metadata for docker.io/library/golang:1.26.11-bookworm@sha256:ea47ee45f1284d60f9cc09cb2c3bb4f508c256b640bd8bb  1.4s
+ => [artex] resolve image config for docker-image://docker.io/docker/dockerfile:1  1.3s
+ => [auth] library/debian:pull token for registry-1.docker.io              0.0s
+ => [auth] docker/dockerfile:pull token for registry-1.docker.io           0.0s
+ => [auth] library/golang:pull token for registry-1.docker.io              0.0s
+ => CACHED [artex] docker-image://docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183  0.1s
+ => => resolve docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183  0.1s
+ => [artex internal] load .dockerignore                                  0.0s
+ => => transferring context: 479B                                       0.0s
+ => [artex-runner internal] load build context                           0.2s
+ => => transferring context: 3.49kB                                      0.2s
+ => [artex build 1/6] FROM docker.io/library/golang:1.26.11-bookworm@sha256:ea47ee45f1284d60f9cc09cb2c3bb4f508c256b640bd8bb30342ff13d1a  0.1s
+ => => resolve docker.io/library/golang:1.26.11-bookworm@sha256:ea47ee45f1284d60f9cc09cb2c3bb4f508c256b640bd8bb30342ff13d1adcb52  0.1s
+ => [artex stage-1 1/3] FROM docker.io/library/debian:bookworm-slim@sha256:e67eeead736ff7bbe258ef088bff683635c561b1fcfefad0806c1df4ab49  0.1s
+ => => resolve docker.io/library/debian:bookworm-slim@sha256:e67eeead736ff7bbe258ef088bff683635c561b1fcfefad0806c1df4ab49ce0e  0.1s
+ => CACHED [artex-runner stage-1 2/3] RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates curl && rm -rf /  0.0s
+ => CACHED [artex build 2/6] WORKDIR /src                                0.0s
+ => CACHED [artex-runner build 3/6] COPY go.mod go.sum ./                 0.0s
+ => CACHED [artex-runner build 4/6] COPY sandbox/ ./sandbox/              0.0s
+ => CACHED [artex-runner build 5/6] COPY cmd/artex-runner/ ./cmd/artex-runner/  0.0s
+ => ERROR [artex-runner build 6/6] RUN CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -trimpath     -ldflags="-s -w -X main.version=dev  8.8s
+ => [artex internal] load metadata for docker.io/library/python:3.12-slim-bookworm@sha256:44cf1793efa7c7a476bb0f2cff81443f4a072c90c1cb1  1.3s
+ => [artex internal] load metadata for docker.io/library/node:22-bookworm-slim@sha256:be979e5523c76fa4d5ca4ebd3099078f220aa47ec39c48ad5  1.3s
+ => [auth] library/node:pull token for registry-1.docker.io                0.0s
+ => [auth] library/python:pull token for registry-1.docker.io              0.0s
+ => CACHED [artex stage-3  1/20] FROM docker.io/library/python:3.12-slim-bookworm@sha256:44cf1793efa7c7a476bb0f2cff81443f4a072c90c1cb12  0.2s
+ => => resolve docker.io/library/python:3.12-slim-bookworm@sha256:44cf1793efa7c7a476bb0f2cff81443f4a072c90c1cb127e2924933daa3e8c64  0.1s
+ => [artex internal] load build context                                  2.0s
+ => => transferring context: 22.88MB                                    1.9s
+ => [artex web 1/6] FROM docker.io/library/node:22-bookworm-slim@sha256:be979e5523c76fa4d5ca4ebd3099078f220aa47ec39c48ad5b5df9314debd6e  0.1s
+ => => resolve docker.io/library/node:22-bookworm-slim@sha256:be979e5523c76fa4d5ca4ebd3099078f220aa47ec39c48ad5b5df9314debd6eb  0.1s
+ => CANCELED [artex stage-3  2/20] RUN apt-get update && apt-get install -y --no-install-recommends       ca-certificates ripgrep curl  7.8s
+ => CACHED [artex tools 2/4] RUN apt-get update && apt-get install -y --no-install-recommends       ca-certificates curl git unzip  0.0s
+ => CACHED [artex tools 3/4] RUN set -eux;     case "amd64" in       amd64) PD_ARCH=amd64; FFUF_ARCH=amd64; DALFOX_ARCH=x86_64;          0.0s
+ => CANCELED [artex tools 4/4] RUN set -eux;     git clone --quiet --depth 1 --branch "v10.5.1"       https://github.com/projectdiscove  7.7s
+ => CACHED [artex build 3/7] COPY go.mod go.sum ./                         0.0s
+ => CACHED [artex build 4/7] RUN go mod download                          0.0s
+ => CACHED [artex web 2/6] WORKDIR /src/web                               0.0s
+ => CACHED [artex web 3/6] COPY web/package.json web/package-lock.json ./  0.0s
+ => CACHED [artex web 4/6] RUN --mount=type=cache,target=/root/.npm npm ci --ignore-scripts  0.0s
+ => [artex web 5/6] COPY web/ ./                                         4.8s
+ => [artex build 5/7] COPY . .                                           4.8s
+ => CANCELED [artex web 6/6] RUN --mount=type=cache,target=/src/web/.next/cache npm run build:static  0.3s
+------
+ > [artex-runner build 6/6] RUN CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -trimpath     -ldflags="-s -w -X main.version=dev"     -o /out/artex-runner ./cmd/artex-runner:
+0.756 go: downloading github.com/gorilla/websocket v1.5.4-0.20240701034025-d67f41855da4
+2.055 go: downloading golang.org/x/net v0.64.0
+3.666 go: downloading golang.org/x/text v0.44.0
+6.616 sandbox/never.go:8:2: no required module provides package github.com/Autumn-27/artex/internal/managementnet; to add it:
+6.616   go get github.com/Autumn-27/artex/internal/managementnet
+------
+Dockerfile.runner:11
+
+--------------------
+
+  10 |     ARG TARGETARCH
+
+  11 | >>> RUN CGO_ENABLED=0 GOOS=${TARGETOS} GOARCH=${TARGETARCH} go build -trimpath \
+
+  12 | >>>     -ldflags="-s -w -X main.version=${ARTEX_VERSION}" \
+
+  13 | >>>     -o /out/artex-runner ./cmd/artex-runner
+
+  14 |
+
+--------------------
+
+target artex-runner: failed to solve: process "/bin/sh -c CGO_ENABLED=0 GOOS=${TARGETOS} GOARCH=${TARGETARCH} go build -trimpath     -ldflags=\"-s -w -X main.version=${ARTEX_VERSION}\"     -o /out/artex-runner ./cmd/artex-runner" did not complete successfully: exit code: 1
+
+@zilong155256-boop ➜ /workspaces/ARTEX (main) $

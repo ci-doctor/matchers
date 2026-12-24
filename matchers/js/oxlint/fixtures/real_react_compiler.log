@@ -1,0 +1,30 @@
+  x react(immutability): This value cannot be modified
+   ,-[disable-oxlint.jsx:8:5]
+ 5 |   const { elements } = useFloating();
+ 6 |   const input = elements.domReference;
+   :         ^^|^^
+   :           `-- `input` originates here
+ 7 |   const onSelect = useCallback(() => {
+ 8 |     input.value = 'picked';
+   :     ^^|^^
+   :       `-- `input` cannot be modified
+ 9 |   }, [input]);
+   `----
+  help: Modifying a value returned from a hook is not allowed. Consider moving the modification into the hook where the value is constructed
+  note: React Compiler skipped optimizing this component or hook. Additional guidance: https://react.dev/reference/eslint-plugin-react-hooks/lints/immutability
+
+  x react(immutability): Cannot modify local variables after render completes
+   ,-[disable-oxlint.jsx:8:5]
+ 6 |   const input = elements.domReference;
+ 7 |   const onSelect = useCallback(() => {
+   :                                ^^^|^^^
+   :                                   `-- This function may (indirectly) reassign or modify `input` after render
+ 8 |     input.value = 'picked';
+   :     ^^|^^
+   :       `-- This modifies `input`
+ 9 |   }, [input]);
+   `----
+  help: This argument is a function which may reassign or mutate `input` after render, which can cause inconsistent behavior on subsequent renders. Consider using state instead
+  note: React Compiler skipped optimizing this component or hook. Additional guidance: https://react.dev/reference/eslint-plugin-react-hooks/lints/immutability
+
+Found 0 warnings and 2 errors.

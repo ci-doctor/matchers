@@ -1,0 +1,202 @@
+﻿2026-12-24T06:27:33.2378156Z Current runner version: '2.338.2'
+2026-12-24T06:27:33.2401010Z ##[group]Runner Image Provisioner
+2026-12-24T06:27:33.2401857Z Hosted Compute Agent
+2026-12-24T06:27:33.2402436Z Version: 20261207.648
+2026-12-24T06:27:33.2403067Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+2026-12-24T06:27:33.2403795Z Build Date: 2026-12-07T12:11:09Z
+2026-12-24T06:27:33.2404456Z Worker ID: {20409c01-b3e1-4a5f-9ff6-b99723e82f48}
+2026-12-24T06:27:33.2405151Z Region: southcentralus
+2026-12-24T06:27:33.2405692Z Cloud: Azure
+2026-12-24T06:27:33.2406176Z ##[endgroup]
+2026-12-24T06:27:33.2407377Z ##[group]Operating System
+2026-12-24T06:27:33.2407953Z Microsoft Windows Server 2022
+2026-12-24T06:27:33.2408500Z 10.0.20348
+2026-12-24T06:27:33.2408994Z Datacenter
+2026-12-24T06:27:33.2409509Z ##[endgroup]
+2026-12-24T06:27:33.2409997Z ##[group]Runner Image
+2026-12-24T06:27:33.2410531Z Image: windows-2022
+2026-12-24T06:27:33.2411031Z Version: 20261213.394.1
+2026-12-24T06:27:33.2412536Z Included Software: https://github.com/actions/runner-images/blob/win22/20261213.394/images/windows/Windows2022-Readme.md
+2026-12-24T06:27:33.2414030Z Image Release: https://github.com/actions/runner-images/releases/tag/win22%2F20261213.394
+2026-12-24T06:27:33.2414921Z ##[endgroup]
+2026-12-24T06:27:33.2415932Z ##[group]GITHUB_TOKEN Permissions
+2026-12-24T06:27:33.2417788Z Contents: read
+2026-12-24T06:27:33.2418272Z Metadata: read
+2026-12-24T06:27:33.2418787Z ##[endgroup]
+2026-12-24T06:27:33.2421586Z Secret source: None
+2026-12-24T06:27:33.2422755Z Cache mode: write
+2026-12-24T06:27:33.2423584Z Prepare workflow directory
+2026-12-24T06:27:33.2857741Z Prepare all required actions
+2026-12-24T06:27:33.2958344Z Getting action download info
+2026-12-24T06:27:33.6767797Z Download action repository 'actions/checkout@v7' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+2026-12-24T06:27:33.7695560Z Download action repository 'actions/setup-python@v7' (SHA:6d4fd22b20465ccc0f7354476588e8df7c9ca0e0)
+2026-12-24T06:27:33.8902214Z Download action repository 'apache/infrastructure-actions@05004b32a492c4c39567cd8aea55ed9c27388d19' (SHA:05004b32a492c4c39567cd8aea55ed9c27388d19)
+2026-12-24T06:27:34.5648422Z Getting action download info
+2026-12-24T06:27:34.7060463Z Download action repository 'actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9' (SHA:cf430e030ddbb5b0abf93d22962f4752f3646cd9)
+2026-12-24T06:27:34.8387681Z Complete job name: AMD64 Windows 2022 Python 3.13
+2026-12-24T06:27:34.9916807Z ##[group]Run reg add `
+2026-12-24T06:27:34.9917577Z [36;1mreg add `[0m
+2026-12-24T06:27:34.9918240Z [36;1m  "HKCU\SOFTWARE\Microsoft\Windows\Windows Error Reporting" `[0m
+2026-12-24T06:27:34.9918988Z [36;1m  /v DontShowUI `[0m
+2026-12-24T06:27:34.9919477Z [36;1m  /t REG_DWORD `[0m
+2026-12-24T06:27:34.9919948Z [36;1m  /d 1 `[0m
+2026-12-24T06:27:34.9920382Z [36;1m  /f[0m
+2026-12-24T06:27:35.0041101Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-24T06:27:35.0042028Z env:
+2026-12-24T06:27:35.4258759Z ##[group]Run actions/checkout@v7
+2026-12-24T06:28:00.2073636Z ##[group]Run actions/setup-python@v7
+2026-12-24T06:28:00.3876870Z ##[group]Run ci/scripts/install_ccache.sh 4.13.6 /usr
+2026-12-24T06:28:05.2347218Z ##[group]Run ci/scripts/ccache_setup.sh
+2026-12-24T06:28:05.3081256Z ##[group]Run echo "usr-windows-dir="$(cygpath --absolute --windows /usr)"" >> $GITHUB_OUTPUT
+2026-12-24T06:28:05.3816303Z ##[group]Run apache/infrastructure-actions/stash/restore@05004b32a492c4c39567cd8aea55ed9c27388d19
+2026-12-24T06:28:05.3996375Z ##[group]Run function check_dep() {
+2026-12-24T06:28:05.4814175Z ##[group]Run import os
+2026-12-24T06:28:06.1142267Z ##[group]Run import get_stash as gs
+2026-12-24T06:28:10.4764050Z ##[group]Run import os, sys
+2026-12-24T06:29:23.8762803Z ##[group]Run if [ "success" == "success" ]; then
+2026-12-24T06:29:23.9268885Z ##[group]Run call "ci\scripts\python_build.bat" %cd% "%USR_WINDOWS_DIR%"
+2026-12-24T06:29:23.9269495Z [36;1mcall "ci\scripts\python_build.bat" %cd% "%USR_WINDOWS_DIR%"[0m
+2026-12-24T06:29:23.9287334Z shell: C:\Windows\system32\cmd.EXE /D /E:ON /V:OFF /S /C "CALL "{0}""
+2026-12-24T06:29:23.9287733Z env:
+2026-12-24T06:29:23.9287996Z   ARCHERY_DEBUG: 1
+2026-12-24T06:29:23.9288273Z   DOCKER_VOLUME_PREFIX: .docker/
+2026-12-24T06:29:23.9288718Z   CCACHE_DIR: C:/ccache
+2026-12-24T06:29:23.9289025Z   PYTHON_CMD: py -3.13
+2026-12-24T06:29:23.9289421Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.13.17\x64
+2026-12-24T06:29:23.9289930Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.13.17\x64/lib/pkgconfig
+2026-12-24T06:29:23.9290415Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.13.17\x64
+2026-12-24T06:29:23.9290849Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.13.17\x64
+2026-12-24T06:29:23.9291391Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.13.17\x64
+2026-12-24T06:29:23.9291741Z   ARROW_USE_CCACHE: ON
+2026-12-24T06:29:23.9292036Z   CCACHE_COMPILERCHECK: content
+2026-12-24T06:29:23.9292326Z   CCACHE_COMPRESS: 1
+2026-12-24T06:29:23.9292596Z   CCACHE_COMPRESSLEVEL: 6
+2026-12-24T06:29:23.9292886Z   CCACHE_MAXSIZE: 1.5G
+2026-12-24T06:29:23.9293174Z   CCACHE_NOHASHDIR: 1
+2026-12-24T06:29:23.9293478Z   USR_WINDOWS_DIR: C:\Program Files\Git\usr
+2026-12-24T06:29:23.9293801Z ##[endgroup]
+2026-12-24T06:29:23.9446662Z 
+2026-12-24T06:29:23.9447333Z D:\a\arrow\arrow>set SOURCE_DIR=D:\a\arrow\arrow 
+2026-12-24T06:29:23.9450408Z 
+2026-12-24T06:29:23.9451241Z D:\a\arrow\arrow>set CMAKE_INSTALL_PREFIX="C:\Program Files\Git\usr" 
+2026-12-24T06:29:23.9455181Z 
+2026-12-24T06:29:23.9455617Z D:\a\arrow\arrow>set CPP_SOURCE_DIR=D:\a\arrow\arrow\cpp 
+2026-12-24T06:29:23.9459531Z 
+2026-12-24T06:29:23.9460037Z D:\a\arrow\arrow>set CPP_BUILD_DIR=D:\a\arrow\arrow\build 
+2026-12-24T06:29:23.9463610Z 
+2026-12-24T06:29:23.9464344Z D:\a\arrow\arrow>echo C++ source dir is D:\a\arrow\arrow\cpp 
+2026-12-24T06:29:23.9467331Z C++ source dir is D:\a\arrow\arrow\cpp
+2026-12-24T06:29:23.9467722Z 
+2026-12-24T06:29:23.9468053Z D:\a\arrow\arrow>echo Building for Windows ... 
+2026-12-24T06:29:23.9468563Z Building for Windows ...
+2026-12-24T06:29:23.9471893Z 
+2026-12-24T06:29:23.9472384Z D:\a\arrow\arrow>py -0p 
+2026-12-24T06:29:24.0231286Z  -V:3.15 *        C:\hostedtoolcache\windows\Python\3.15.3\x64\python.exe
+2026-12-24T06:29:24.0232094Z  -V:3.15-32       C:\hostedtoolcache\windows\Python\3.15.3\x86\python.exe
+2026-12-24T06:29:24.0232786Z  -V:3.14          C:\hostedtoolcache\windows\Python\3.14.11\x64\python.exe
+2026-12-24T06:29:43.8585745Z   By not providing "FindBoost.cmake" in CMAKE_MODULE_PATH this project has
+2026-12-24T06:29:43.8586186Z   asked CMake to find a package configuration file provided by "Boost", but
+2026-12-24T06:29:43.8586575Z   CMake did not find one.
+2026-12-24T06:29:43.8586777Z 
+2026-12-24T06:29:43.8587028Z   Could not find a package configuration file provided by "Boost" (requested
+2026-12-24T06:29:43.8587479Z   version 1.69) with any of the following names:
+2026-12-24T06:29:43.8587665Z 
+2026-12-24T06:29:43.8588044Z     BoostConfig.cmake
+2026-12-24T06:29:43.8588260Z     boost-config.cmake
+2026-12-24T06:29:43.8588379Z 
+2026-12-24T06:30:00.6757733Z   By not providing "FindSnappy.cmake" in CMAKE_MODULE_PATH this project has
+2026-12-24T06:30:00.6758198Z   asked CMake to find a package configuration file provided by "Snappy", but
+2026-12-24T06:30:00.6758587Z   CMake did not find one.
+2026-12-24T06:30:00.6758720Z 
+2026-12-24T06:30:00.6758898Z   Could not find a package configuration file provided by "Snappy" with any
+2026-12-24T06:30:00.6759238Z   of the following names:
+2026-12-24T06:30:00.6759358Z 
+2026-12-24T06:30:00.6759451Z     SnappyConfig.cmake
+2026-12-24T06:30:00.6759654Z     snappy-config.cmake
+2026-12-24T06:30:00.6759784Z 
+2026-12-24T06:30:00.6762291Z   cmake_modules/ThirdpartyToolchain.cmake:1554 (resolve_dependency)
+2026-12-24T06:30:00.6762740Z   CMakeLists.txt:560 (include)
+2026-12-24T06:30:00.6762883Z 
+2026-12-24T06:30:00.6762888Z 
+2026-12-24T06:30:00.6881005Z -- Could NOT find SnappyAlt (missing: Snappy_LIB Snappy_INCLUDE_DIR) 
+2026-12-24T06:30:00.6881462Z -- Building snappy from source
+2026-12-24T06:30:02.3811143Z -- Could NOT find BrotliAlt (missing: BROTLI_COMMON_LIBRARY BROTLI_ENC_LIBRARY BROTLI_DEC_LIBRARY BROTLI_INCLUDE_DIR) 
+2026-12-24T06:30:02.3811882Z -- Building brotli from source
+2026-12-24T06:30:02.4617921Z -- Found OpenSSL: optimized;C:/Program Files/OpenSSL/lib/VC/x64/MD/libcrypto_static.lib;debug;C:/Program Files/OpenSSL/lib/VC/x64/MDd/libcrypto_static.lib (found suitable version "3.6.5", minimum required is "1.0.2")
+2026-12-24T06:30:02.4664300Z -- Providing CMake module for FindOpenSSLAlt as part of Arrow CMake package
+2026-12-24T06:31:40.2953655Z -- Found AWS SDK libraries: aws-cpp-sdk-identity-management;aws-cpp-sdk-sts;aws-cpp-sdk-cognito-identity;aws-cpp-sdk-s3;aws-cpp-sdk-core;aws-crt-cpp;aws-c-s3;aws-c-auth;aws-c-mqtt;aws-c-http;aws-c-compression;aws-c-sdkutils;aws-c-event-stream;aws-c-io;aws-c-cal;aws-checksums;aws-c-common
+2026-12-24T06:31:40.3918833Z -- Could NOT find azure-core-cpp (missing: azure-core-cpp_DIR)
+2026-12-24T06:31:40.4885524Z -- Could NOT find azure-identity-cpp (missing: azure-identity-cpp_DIR)
+2026-12-24T06:31:40.5829216Z -- Could NOT find azure-storage-blobs-cpp (missing: azure-storage-blobs-cpp_DIR)
+2026-12-24T06:31:40.6820619Z -- Could NOT find azure-storage-common-cpp (missing: azure-storage-common-cpp_DIR)
+2026-12-24T06:31:40.7868098Z -- Could NOT find azure-storage-files-datalake-cpp (missing: azure-storage-files-datalake-cpp_DIR)
+2026-12-24T06:31:40.7872848Z -- Could NOT find Azure (missing: azure-core-cpp_FOUND azure-identity-cpp_FOUND azure-storage-blobs-cpp_FOUND azure-storage-common-cpp_FOUND azure-storage-files-datalake-cpp_FOUND) (Required is at least version "1.10.2")
+2026-12-24T06:31:40.7873855Z -- Azure SDK for C++: Building Azure SDK for C++ from source
+2026-12-24T06:31:40.7875300Z -- Azure SDK for C++: Fetching WIL (Windows Implementation Libraries) for Azure SDK
+2026-12-24T06:31:44.2972643Z Azure SDK for C++: No transport adapter was selected, using WinHTTP as the default option for Windows.
+2026-12-24T06:31:44.2976982Z Azure SDK for C++: Vcpkg integrate step.
+2026-12-24T06:31:44.2977504Z Azure SDK for C++: CMAKE_TOOLCHAIN_FILE is not defined. Define it for the user.
+2026-12-24T06:31:44.5167366Z -- CMAKE_C_FLAGS_RELWITHDEBINFO: /O2 /Ob1
+2026-12-24T06:31:44.5167691Z -- CMAKE_CXX_FLAGS_RELWITHDEBINFO: /O2 /Ob1
+2026-12-24T06:31:44.5404795Z -- Looking for backtrace
+2026-12-24T06:31:44.7394488Z -- Looking for backtrace - not found
+2026-12-24T06:31:44.7457105Z -- Could NOT find Backtrace (missing: Backtrace_LIBRARY Backtrace_INCLUDE_DIR) 
+2026-12-24T06:31:44.8323016Z -- ---------------------------------------------------------------------
+2026-12-24T06:31:44.8323735Z -- Arrow version:                                 28.0.0-SNAPSHOT
+2026-12-24T06:31:44.8324272Z -- 
+2026-12-24T06:31:44.8324566Z -- Build configuration summary:
+2026-12-24T06:31:44.8324947Z --   Generator: Ninja
+2026-12-24T06:31:56.6906462Z 
+2026-12-24T06:31:56.6906574Z 
+2026-12-24T06:31:56.6906685Z 
+2026-12-24T06:31:56.6906935Z           --- LOG END ---
+2026-12-24T06:31:56.6907357Z           
+2026-12-24T06:31:56.6907737Z     
+2026-12-24T06:31:56.6908009Z 
+2026-12-24T06:31:56.6908136Z 
+2026-12-24T06:31:56.6908652Z CMake Error at zlib_ep-stamp/zlib_ep-download-RelWithDebInfo-impl.cmake:9 (message):
+2026-12-24T06:31:56.6909497Z   Command failed (1):
+2026-12-24T06:31:56.6909804Z 
+2026-12-24T06:31:56.6910690Z    'C:/Program Files/CMake/bin/cmake.exe' '-DCMAKE_MESSAGE_LOG_LEVEL=VERBOSE' '-P' 'D:/a/arrow/arrow/build/zlib_ep-prefix/src/zlib_ep-stamp/download-zlib_ep.cmake'
+2026-12-24T06:31:56.6911705Z 
+2026-12-24T06:31:56.6911823Z 
+2026-12-24T06:31:56.6911936Z 
+2026-12-24T06:31:56.6912415Z CMake Error at zlib_ep-stamp/zlib_ep-download-RelWithDebInfo.cmake:47 (message):
+2026-12-24T06:31:56.6913183Z   Stopping after outputting logs.
+2026-12-24T06:31:56.6913567Z 
+2026-12-24T06:31:56.6914567Z 
+2026-12-24T06:31:56.6915252Z [144/1398] Building CXX object _deps\absl-build\absl\strings\CMakeFiles\cordz_functions.dir\internal\cordz_functions.cc.obj
+2026-12-24T06:31:56.6916559Z [145/1398] Building CXX object _deps\absl-build\absl\strings\CMakeFiles\cordz_handle.dir\internal\cordz_handle.cc.obj
+2026-12-24T06:31:56.9951040Z [146/1398] Building CXX object _deps\absl-build\absl\synchronization\CMakeFiles\synchronization.dir\internal\win32_waiter.cc.obj
+2026-12-24T06:31:57.1478453Z [147/1398] Building CXX object _deps\absl-build\absl\strings\CMakeFiles\cord_internal.dir\internal\cord_rep_consume.cc.obj
+2026-12-24T06:31:58.4389479Z [148/1398] Building CXX object _deps\absl-build\absl\log\CMakeFiles\vlog_config_internal.dir\internal\vlog_config.cc.obj
+2026-12-24T06:31:58.4391767Z ninja: build stopped: subcommand failed.
+2026-12-24T06:31:58.4529019Z ##[error]Process completed with exit code 1.
+2026-12-24T06:31:58.4742923Z ##[group]Run apache/infrastructure-actions/stash/save@05004b32a492c4c39567cd8aea55ed9c27388d19
+2026-12-24T06:31:58.4743450Z with:
+2026-12-24T06:31:58.4743670Z   path: C:/ccache
+2026-12-24T06:31:58.4743908Z   key: python-ccache-windows
+2026-12-24T06:31:58.4744238Z   if-no-files-found: warn
+2026-12-24T06:31:58.4744900Z   retention-days: 5
+2026-12-24T06:31:58.4745115Z   compression-level: 6
+2026-12-24T06:31:58.4745327Z   overwrite: true
+2026-12-24T06:31:58.4745540Z   include-hidden-files: false
+2026-12-24T06:31:58.4745789Z env:
+2026-12-24T06:31:58.4745968Z   ARCHERY_DEBUG: 1
+2026-12-24T06:31:58.4746174Z   DOCKER_VOLUME_PREFIX: .docker/
+2026-12-24T06:31:58.4746406Z   CCACHE_DIR: C:/ccache
+2026-12-24T06:31:58.4746626Z   PYTHON_CMD: py -3.13
+2026-12-24T06:31:58.4746925Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.13.17\x64
+2026-12-24T06:31:58.4747350Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.13.17\x64/lib/pkgconfig
+2026-12-24T06:31:58.4747813Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.13.17\x64
+2026-12-24T06:31:58.4748211Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.13.17\x64
+2026-12-24T06:31:58.4748581Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.13.17\x64
+2026-12-24T06:31:58.4748882Z   ARROW_USE_CCACHE: ON
+2026-12-24T06:31:58.4749101Z   CCACHE_COMPILERCHECK: content
+2026-12-24T06:31:58.4749331Z   CCACHE_COMPRESS: 1
+2026-12-24T06:31:58.4749536Z   CCACHE_COMPRESSLEVEL: 6
+2026-12-24T06:31:58.4749751Z   CCACHE_MAXSIZE: 1.5G
+2026-12-24T06:31:58.4855775Z ##[group]Run type -P python3 > /dev/null 2>&1 || { echo "::error ::python3 is required for this action"; exit 1; }
+2026-12-24T06:31:58.5301889Z ##[group]Run import mung as m
+2026-12-24T06:31:58.5774032Z ##[group]Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+2026-12-24T06:32:49.5648371Z Post job cleanup.

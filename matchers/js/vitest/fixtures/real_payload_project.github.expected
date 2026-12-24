@@ -1,0 +1,23 @@
+… [15 lines elided] …
+ FAIL   int  test/plugin-nested-docs/int.spec.ts > @payloadcms/plugin-nested-docs > re-saving grandchildren > should fix stale breadcrumbs of a grandchild under an unchanged child  (×3)
+ FAIL   int  test/plugin-nested-docs/int.spec.ts > @payloadcms/plugin-nested-docs > re-saving a child with a pending draft > should keep the pending draft of a child latest when its published breadcrumbs are fixed  (×3)
+APIError: Array and block rows require a public ID.
+ ❯ takePublicRowID packages/drizzle/src/transform/write/takePublicRowID.ts:14:11
+     12|   const id = row.id
+     13|   if (id === null || id === undefined) {
+     14|     throw new APIError('Array and block rows require a public ID.', 40…
+       |           ^
+     15|   }
+     16|   if (typeof id !== 'string' && typeof id !== 'number') {
+ ❯ transformArrayRow packages/drizzle/src/transform/write/array.ts:69:24
+ ❯ packages/drizzle/src/transform/write/array.ts:110:9
+ ❯ transformArray packages/drizzle/src/transform/write/array.ts:108:10
+ ❯ packages/drizzle/src/transform/write/traverseFields.ts:207:25
+ ❯ traverseFields packages/drizzle/src/transform/write/traverseFields.ts:126:10
+ ❯ transformForWrite packages/drizzle/src/transform/write/index.ts:53:3
+ ❯ upsertRow packages/drizzle/src/upsertRow/index.ts:204:23
+Caused by: null
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/6]⎯
+ Test Files  1 failed | 52 passed | 5 skipped (58)
+      Tests  2 failed | 1513 passed | 113 skipped | 1 todo (1629)
+… [3 lines elided] …

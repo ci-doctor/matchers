@@ -1,0 +1,217 @@
+﻿2026-12-23T09:52:13.5697720Z Current runner version: '2.338.2'
+2026-12-23T09:52:13.5716417Z ##[group]Runner Image Provisioner
+2026-12-23T09:52:13.5716946Z Hosted Compute Agent
+2026-12-23T09:52:13.5717366Z Version: 20261207.648
+2026-12-23T09:52:13.5717740Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+2026-12-23T09:52:13.5718185Z Build Date: 2026-12-07T12:11:09Z
+2026-12-23T09:52:13.5718891Z Worker ID: {cda078fd-1cf4-46ff-803b-36586535280c}
+2026-12-23T09:52:13.5719300Z Region: westus2
+2026-12-23T09:52:13.5719659Z Cloud: Azure
+2026-12-23T09:52:13.5719982Z ##[endgroup]
+2026-12-23T09:52:13.5720824Z ##[group]Operating System
+2026-12-23T09:52:13.5721255Z Ubuntu
+2026-12-23T09:52:13.5721562Z 26.04.1
+2026-12-23T09:52:13.5721890Z LTS
+2026-12-23T09:52:13.5722207Z ##[endgroup]
+2026-12-23T09:52:13.5722558Z ##[group]Runner Image
+2026-12-23T09:52:13.5722970Z Image: ubuntu-26.04
+2026-12-23T09:52:13.5723303Z Version: 20261214.36.1
+2026-12-23T09:52:13.5724061Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261214.36/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-23T09:52:13.5724903Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261214.36
+2026-12-23T09:52:13.5725515Z ##[endgroup]
+2026-12-23T09:52:13.5726179Z ##[group]GITHUB_TOKEN Permissions
+2026-12-23T09:52:13.5727389Z Actions: read
+2026-12-23T09:52:13.5727754Z Contents: read
+2026-12-23T09:52:13.5728122Z Metadata: read
+2026-12-23T09:52:13.5728605Z ##[endgroup]
+2026-12-23T09:52:13.5729915Z Secret source: None
+2026-12-23T09:52:13.5730487Z Cache mode: write
+2026-12-23T09:52:13.5730934Z Prepare workflow directory
+2026-12-23T09:52:13.5932151Z Prepare all required actions
+2026-12-23T09:52:16.7360800Z ##[endgroup]
+2026-12-23T09:52:16.8026627Z ##[group]Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+2026-12-23T09:52:16.8039870Z ##[endgroup]
+2026-12-23T09:52:16.8724117Z ##[endgroup]
+2026-12-23T09:52:16.8776050Z ##[endgroup]
+2026-12-23T09:52:16.8967817Z ##[endgroup]
+2026-12-23T09:52:16.8997820Z ##[endgroup]
+2026-12-23T09:52:16.9927923Z ##[endgroup]
+2026-12-23T09:52:19.5996824Z ##[endgroup]
+2026-12-23T09:52:19.5997560Z ##[endgroup]
+2026-12-23T09:52:20.7210737Z ##[endgroup]
+2026-12-23T09:52:20.7520994Z ##[group]Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+2026-12-23T09:52:20.7524999Z ##[endgroup]
+2026-12-23T09:52:23.6865994Z ##[endgroup]
+2026-12-23T09:52:25.4197101Z ##[group]Run sbt/setup-sbt@95665340d6dfc3a033181b5434050fc8f64a0fa3
+2026-12-23T09:52:25.4198848Z ##[endgroup]
+2026-12-23T09:52:25.4266414Z ##[group]Run JDK_VERSION=0
+2026-12-23T09:52:25.4309295Z ##[endgroup]
+2026-12-23T09:52:25.4714552Z ##[group]Run if [[ -f "$SBT_TOOLPATH/sbt/bin/sbt" ]]; then
+2026-12-23T09:52:25.4747060Z ##[endgroup]
+2026-12-23T09:52:25.4849858Z ##[group]Run actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+2026-12-23T09:52:25.4851984Z ##[endgroup]
+2026-12-23T09:52:27.3329728Z ##[group]Run # actions/cache seems to be buggy on Windows, so double check if restore worked
+2026-12-23T09:52:27.3362005Z ##[endgroup]
+2026-12-23T09:52:28.4360130Z ##[group]Run actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+2026-12-23T09:52:28.4363043Z ##[endgroup]
+2026-12-23T09:52:30.2537282Z ##[group]Run cd "$SBT_TOOLPATH"
+2026-12-23T09:52:30.2570050Z ##[endgroup]
+2026-12-23T09:52:30.2687298Z ##[group]Run ./project/scripts/sbt dist/Universal/stage
+2026-12-23T09:52:30.2714813Z ##[endgroup]
+2026-12-23T09:52:31.2771960Z [info] welcome to sbt 1.13.2 (Amazon.com Inc. Java 17.0.21.1)
+2026-12-23T09:52:33.7705591Z [info] loading settings for project scala3-build from build.sbt, plugins.sbt...
+2026-12-23T09:52:34.1874558Z [info] loading project definition from /home/runner/work/scala3/scala3/project
+2026-12-23T09:52:35.3881348Z [info] compiling 31 Scala sources to /home/runner/work/scala3/scala3/project/target/scala-2.12/sbt-1.0/classes ...
+2026-12-23T09:52:46.6277657Z [warn] one feature warning; re-run with -feature for details
+2026-12-23T09:52:46.6306767Z [warn] one warning found
+2026-12-23T09:52:46.6326715Z [info] done compiling
+2026-12-23T09:52:47.5619389Z [info] loading settings for project scala3-nonbootstrapped from build.sbt...
+2026-12-23T09:52:47.8912895Z [info] resolving key references (39156 settings) ...
+2026-12-23T09:52:49.8309666Z [info] set current project to scala3-nonbootstrapped (in build file:/home/runner/work/scala3/scala3/)
+2026-12-23T09:52:50.3705897Z [info] [republish] No extra properties to write.
+2026-12-23T09:52:50.3759336Z [info] [republish] Checking the git revision of the current project
+2026-12-23T09:52:50.9184826Z [info] [republish] Downloading https://github.com/VirtusLab/scala-cli/releases/download/v1.20.0/scala-cli.jar to /home/runner/work/scala3/scala3/dist/target/republish/libexec/scala-cli.jar...
+2026-12-23T09:52:50.9237765Z [info] [republish] Downloading https://github.com/coursier/coursier/releases/download/v2.1.27/coursier.jar to /home/runner/work/scala3/scala3/dist/target/republish/coursier/coursier.jar...
+2026-12-23T09:52:51.3939431Z [info] Wrote /home/runner/work/scala3/scala3/library/target/scala-library-bootstrapped/scala-library-3.11.0-RC1-bin-SNAPSHOT.pom
+2026-12-23T09:52:51.4174970Z [info] Wrote /home/runner/work/scala3/scala3/interfaces/target/scala3-interfaces-3.11.0-RC1-bin-SNAPSHOT.pom
+2026-12-23T09:52:51.8027798Z [info] [republish] Downloaded https://github.com/coursier/coursier/releases/download/v2.1.27/coursier.jar to /home/runner/work/scala3/scala3/dist/target/republish/coursier/coursier.jar...
+2026-12-23T09:52:52.5032346Z [info] [republish] Downloaded https://github.com/VirtusLab/scala-cli/releases/download/v1.20.0/scala-cli.jar to /home/runner/work/scala3/scala3/dist/target/republish/libexec/scala-cli.jar...
+2026-12-23T09:52:52.5457640Z [info] Wrote /home/runner/work/scala3/scala3/library/target/scala3-library-bootstrapped/scala-3.11.0-RC1-bin-SNAPSHOT-nonbootstrapped/scala3-library_3-3.11.0-RC1-bin-SNAPSHOT.pom
+2026-12-23T09:52:52.8459998Z [info] Wrote /home/runner/work/scala3/scala3/tasty/target/tasty-core-bootstrapped/scala-3.11.0-RC1-bin-SNAPSHOT-nonbootstrapped/tasty-core_3-3.11.0-RC1-bin-SNAPSHOT.pom
+2026-12-23T09:52:52.8529754Z [info] Wrote /home/runner/work/scala3/scala3/directives-parser/target/scala3-directives-parser/scala-3.11.0-RC1-bin-SNAPSHOT-nonbootstrapped/scala3-directives-parser_3-3.11.0-RC1-bin-SNAPSHOT.pom
+2026-12-23T09:52:53.4849134Z [info] compiling 12 Java sources to /home/runner/work/scala3/scala3/interfaces/target/classes ...
+2026-12-23T09:52:53.5933346Z [info] Wrote /home/runner/work/scala3/scala3/compiler/target/scala3-compiler-bootstrapped/scala-3.11.0-RC1-bin-SNAPSHOT-nonbootstrapped/scala3-compiler_3-3.11.0-RC1-bin-SNAPSHOT.pom
+2026-12-23T09:52:54.0549958Z [info] Wrote /home/runner/work/scala3/scala3/tasty-inspector/target/scala-3.11.0-RC1-bin-SNAPSHOT-nonbootstrapped/scala3-tasty-inspector_3-3.11.0-RC1-bin-SNAPSHOT.pom
+2026-12-23T09:52:54.0680124Z [info] Wrote /home/runner/work/scala3/scala3/repl/target/scala-3.11.0-RC1-bin-SNAPSHOT-nonbootstrapped/scala3-repl_3-3.11.0-RC1-bin-SNAPSHOT.pom
+2026-12-23T09:52:54.1821824Z [info] done compiling
+2026-12-23T09:52:54.5271404Z [info] Wrote /home/runner/work/scala3/scala3/staging/target/scala-3.11.0-RC1-bin-SNAPSHOT-nonbootstrapped/scala3-staging_3-3.11.0-RC1-bin-SNAPSHOT.pom
+2026-12-23T09:52:54.6202587Z [info] Wrote /home/runner/work/scala3/scala3/sbt-bridge/target/scala3-sbt-bridge-bootstrapped/scala3-sbt-bridge-3.11.0-RC1-bin-SNAPSHOT.pom
+2026-12-23T09:52:54.6351345Z [info] Wrote /home/runner/work/scala3/scala3/scaladoc/target/scala-3.11.0-RC1-bin-SNAPSHOT-nonbootstrapped/scaladoc_3-3.11.0-RC1-bin-SNAPSHOT.pom
+2026-12-23T09:52:54.6449730Z [info] compiling 541 Scala sources and 32 Java sources to /home/runner/work/scala3/scala3/library/target/scala2-library/classes ...
+2026-12-23T09:52:54.6749721Z [info] compiling 654 Scala sources and 57 Java sources to /home/runner/work/scala3/scala3/library/target/scala-library-nonbootstrapped/classes ...
+2026-12-23T09:52:55.3431908Z [info] Unpacking scalajs-ir sources to /home/runner/work/scala3/scala3/compiler/target/scala3-compiler-bootstrapped/scala-3.11.0-RC1-bin-SNAPSHOT-nonbootstrapped/src_managed/main/scalajs-ir-src...
+2026-12-23T09:52:56.9789912Z [info] Unpacking scalajs-ir sources to /home/runner/work/scala3/scala3/compiler/target/scala3-compiler-nonbootstrapped/scala-3.10.2-RC3/src_managed/main/scalajs-ir-src...
+2026-12-23T09:53:53.2349544Z [info] done compiling
+2026-12-23T09:54:13.5995858Z [info] done compiling
+2026-12-23T09:54:13.9174443Z [info] Unpacking scala-library binaries to persistent directory: /home/runner/work/scala3/scala3/library/target/scala-library-nonbootstrapped/streams/_global/manipulateBytecode/_global/streams/scala2-library-2.13.18.jar
+2026-12-23T09:54:14.8470162Z [info] compiling 8 Scala sources to /home/runner/work/scala3/scala3/tasty/target/tasty-core-nonbootstrapped/scala-3.10.2-RC3/classes ...
+2026-12-23T09:54:19.1077501Z [info] done compiling
+2026-12-23T09:54:19.1389966Z [info] compiling 592 Scala sources and 7 Java sources to /home/runner/work/scala3/scala3/compiler/target/scala3-compiler-nonbootstrapped/scala-3.10.2-RC3/classes ...
+2026-12-23T09:54:29.7715534Z [error] -- [E008] Not Found Error: /home/runner/work/scala3/scala3/compiler/src/dotty/tools/dotc/CompilationUnit.scala:200:64 
+2026-12-23T09:54:29.7716738Z [error] 200 |    val info = if source.exists then CompilationUnitInfo(source.file) else null
+2026-12-23T09:54:29.7736456Z [error]     |                                                         ^^^^^^^^^^^
+2026-12-23T09:54:29.7737426Z [error]     |value file is not a member of dotty.tools.dotc.util.SourceFile - did you mean source.jfile?
+2026-12-23T09:54:39.5355437Z [error] -- [E008] Not Found Error: /home/runner/work/scala3/scala3/compiler/src/dotty/tools/dotc/interactive/LogicalPackagesProvider.scala:83:46 
+2026-12-23T09:54:39.5379152Z [error] 83 |        currentPackage.enterSource(sourceFile.file.nn)
+2026-12-23T09:54:39.5382374Z [error]    |                                   ^^^^^^^^^^^^^^^
+2026-12-23T09:54:39.5408917Z [error]    |value file is not a member of dotty.tools.dotc.util.SourceFile - did you mean sourceFile.jfile?
+2026-12-23T09:54:40.6524686Z [error] -- [E006] Not Found Error: /home/runner/work/scala3/scala3/compiler/src/dotty/tools/dotc/printing/SyntaxHighlighting.scala:209:32 
+2026-12-23T09:54:40.6529032Z [error] 209 |        val parser = new Parser(source)
+2026-12-23T09:54:40.6529453Z [error]     |                                ^^^^^^
+2026-12-23T09:54:40.6529937Z [error]     |                              Not found: source - did you mean Double?
+2026-12-23T09:54:40.6530334Z [error]     |
+2026-12-23T09:54:40.6530721Z [error]     | longer explanation available when compiling with `-explain`
+2026-12-23T09:54:41.6672827Z [error] -- [E008] Not Found Error: /home/runner/work/scala3/scala3/compiler/src/dotty/tools/dotc/sbt/ExtractAPI.scala:136:24 
+2026-12-23T09:54:41.6680747Z [error] 136 |      assert(sourceFile.file != null, s"unexpected null file for $sourceFile")
+2026-12-23T09:54:41.6709677Z [error]     |             ^^^^^^^^^^^^^^^
+2026-12-23T09:54:41.6739276Z [error]     |value file is not a member of dotty.tools.dotc.util.SourceFile - did you mean sourceFile.jfile?
+2026-12-23T09:54:41.7363410Z [error] -- [E008] Not Found Error: /home/runner/work/scala3/scala3/compiler/src/dotty/tools/dotc/sbt/ExtractAPI.scala:137:17 
+2026-12-23T09:54:41.7369856Z [error] 137 |      sourceFile.file.getOrCreateSiblingWithExtension("inc").writeLines(classes.map(c => DefaultShowAPI(c)), Codec.UTF8, append = true)
+2026-12-23T09:54:41.7370700Z [error]     |      ^^^^^^^^^^^^^^^
+2026-12-23T09:54:41.7371386Z [error]     |value file is not a member of dotty.tools.dotc.util.SourceFile - did you mean sourceFile.jfile?
+2026-12-23T09:54:41.9858952Z [error] -- [E008] Not Found Error: /home/runner/work/scala3/scala3/compiler/src/dotty/tools/dotc/sbt/ExtractDependencies.scala:518:42 
+2026-12-23T09:54:41.9860037Z [error] 518 |    val file = ctx.compilationUnit.source.file
+2026-12-23T09:54:41.9860628Z [error]     |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-23T09:54:41.9861201Z [error]     |value file is not a member of dotty.tools.dotc.util.SourceFile - did you mean source.jfile?
+2026-12-23T09:54:45.0329869Z [error] -- [E008] Not Found Error: /home/runner/work/scala3/scala3/compiler/src/dotty/tools/dotc/transform/Pickler.scala:563:62 
+2026-12-23T09:54:45.0330679Z [error] 563 |        val unpickler = new DottyUnpickler(bytes, unit.source.file, isBestEffortTasty = false)
+2026-12-23T09:54:45.0331127Z [error]     |                                                  ^^^^^^^^^^^^^^^^
+2026-12-23T09:54:45.0331432Z [error]     |value file is not a member of dotty.tools.dotc.util.SourceFile - did you mean source.jfile?
+2026-12-23T09:54:45.1569893Z [error] -- [E008] Not Found Error: /home/runner/work/scala3/scala3/compiler/src/dotty/tools/dotc/transform/Pickler.scala:566:41 
+2026-12-23T09:54:45.1570910Z [error] 566 |          if resolveCheck && unit.source.file != null then
+2026-12-23T09:54:45.1571356Z [error]     |                             ^^^^^^^^^^^^^^^^
+2026-12-23T09:54:45.1579090Z [error]     |value file is not a member of dotty.tools.dotc.util.SourceFile - did you mean source.jfile?
+2026-12-23T09:54:45.2426161Z [error] -- [E008] Not Found Error: /home/runner/work/scala3/scala3/compiler/src/dotty/tools/dotc/transform/Pickler.scala:567:24 
+2026-12-23T09:54:45.2427209Z [error] 567 |            unit.source.file.parent.getFile(s"${cls.name.mangledString}.tastycheck")
+2026-12-23T09:54:45.2427804Z [error]     |            ^^^^^^^^^^^^^^^^
+2026-12-23T09:54:45.2428508Z [error]     |value file is not a member of dotty.tools.dotc.util.SourceFile - did you mean source.jfile?
+2026-12-23T09:54:45.2762510Z [error] -- [E007] Type Mismatch Error: /home/runner/work/scala3/scala3/compiler/src/dotty/tools/dotc/transform/Pickler.scala:576:11 
+2026-12-23T09:54:45.2772880Z [error] 576 |        if unpickler.unpickler.nameAtRef.exists(_ == nme.FromJavaObject) then
+2026-12-23T09:54:45.2773287Z [error]     |           ^^^^^^^^^
+2026-12-23T09:54:45.2773601Z [error]     |Found:    (unpickler : Nothing)
+2026-12-23T09:54:45.2773913Z [error]     |Required: ?{ unpickler: ? }
+2026-12-23T09:54:45.2774385Z [error]     |Note that implicit conversions were not tried because the result of an implicit conversion
+2026-12-23T09:54:45.2774839Z [error]     |must be more specific than ?{ unpickler: ?{ nameAtRef: ?{ exists: [applied to (
+2026-12-23T09:54:45.2775245Z [error]     |  _$11 => _$11 == nme.FromJavaObject) returning Boolean] } } }
+2026-12-23T09:54:45.2775557Z [error]     |
+2026-12-23T09:54:45.2775831Z [error]     | longer explanation available when compiling with `-explain`
+2026-12-23T09:54:45.2816321Z [error] -- [E007] Type Mismatch Error: /home/runner/work/scala3/scala3/compiler/src/dotty/tools/dotc/transform/Pickler.scala:578:22 
+2026-12-23T09:54:45.2823878Z [error] 578 |      val unpickled = unpickler.rootTrees
+2026-12-23T09:54:45.2844324Z [error]     |                      ^^^^^^^^^
+2026-12-23T09:54:45.2868505Z [error]     |Found:    (unpickler : Nothing)
+2026-12-23T09:54:45.2884446Z [error]     |Required: ?{ rootTrees: ? }
+2026-12-23T09:54:45.2891410Z [error]     |Note that implicit conversions were not tried because the result of an implicit conversion
+2026-12-23T09:54:45.2892324Z [error]     |must be more specific than ?{ rootTrees: <?> }
+2026-12-23T09:54:45.2892965Z [error]     |
+2026-12-23T09:54:45.2893791Z [error]     | longer explanation available when compiling with `-explain`
+2026-12-23T09:54:45.2898938Z [error] -- [E007] Type Mismatch Error: /home/runner/work/scala3/scala3/compiler/src/dotty/tools/dotc/transform/Pickler.scala:584:30 
+2026-12-23T09:54:45.2908697Z [error] 584 |          val checkContents = check.readText(Codec.UTF8)
+2026-12-23T09:54:45.2909780Z [error]     |                              ^^^^^
+2026-12-23T09:54:45.2916848Z [error]     |Found:    (check : Nothing)
+2026-12-23T09:54:45.2918031Z [error]     |Required: ?{ readText: ? }
+2026-12-23T09:54:45.2922599Z [error]     |Note that implicit conversions were not tried because the result of an implicit conversion
+2026-12-23T09:54:45.2923876Z [error]     |must be more specific than ?{ readText: [applied to (scala.io.Codec.UTF8) returning <?>] }
+2026-12-23T09:54:45.2925362Z [error]     |
+2026-12-23T09:54:45.2926167Z [error]     | longer explanation available when compiling with `-explain`
+2026-12-23T09:54:47.9343064Z [error] -- [E008] Not Found Error: /home/runner/work/scala3/scala3/compiler/src/dotty/tools/dotc/typer/Namer.scala:156:58 
+2026-12-23T09:54:47.9344469Z [error] 156 |              || preExisting.associatedFile != ctx.source.file)
+2026-12-23T09:54:47.9345067Z [error]     |                                               ^^^^^^^^^^^^^^^
+2026-12-23T09:54:47.9345725Z [error]     |value file is not a member of dotty.tools.dotc.util.SourceFile - did you mean SourceFile.jfile?
+2026-12-23T09:54:48.0273720Z [error] -- [E008] Not Found Error: /home/runner/work/scala3/scala3/compiler/src/dotty/tools/dotc/typer/Namer.scala:433:107 
+2026-12-23T09:54:48.0281531Z [error] 433 |          lateCompile && !member.isCompleted && member.symbol.associatedFile == ctx.compilationUnit.source.file
+2026-12-23T09:54:48.0282501Z [error]     |                                                                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-23T09:54:48.0283183Z [error]     |value file is not a member of dotty.tools.dotc.util.SourceFile - did you mean source.jfile?
+2026-12-23T09:54:50.8546661Z [error] 14 errors found
+2026-12-23T09:54:50.9504145Z [error] (scala3-compiler-nonbootstrapped / Compile / compileIncremental) Compilation failed
+2026-12-23T09:54:50.9576366Z [error] Total time: 121 s (0:02:01.0), completed Dec 23, 2026, 9:54:50 AM
+2026-12-23T09:54:51.6082477Z ##[error]Process completed with exit code 1.
+2026-12-23T09:54:51.6273609Z Post job cleanup.
+2026-12-23T09:54:51.6276285Z ##[start-action display=sbt 2.x disk cache;id=__769cadce-651a-409e-84af-3be6c30d6839.disk-cache]
+2026-12-23T09:54:51.6277627Z ##[end-action id=__769cadce-651a-409e-84af-3be6c30d6839.disk-cache;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-12-23T09:54:51.6278804Z ##[start-action display=Cache sbt distribution;id=__769cadce-651a-409e-84af-3be6c30d6839.cache-dir]
+2026-12-23T09:54:51.6279839Z ##[end-action id=__769cadce-651a-409e-84af-3be6c30d6839.cache-dir;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-12-23T09:54:51.6349857Z Post job cleanup.
+2026-12-23T09:54:51.6896339Z Post job cleanup.
+2026-12-23T09:54:51.7413312Z [command]/usr/bin/git version
+2026-12-23T09:54:51.7444171Z git version 2.56.1
+2026-12-23T09:54:51.7463322Z Temporarily overriding HOME='/home/runner/work/_temp/ecd368a1-c76b-44ec-9ea3-bb61c719d8ac' before making global git config changes
+2026-12-23T09:54:51.7463769Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-23T09:54:51.7466705Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/scala3/scala3
+2026-12-23T09:54:51.7493003Z Removing SSH command configuration
+2026-12-23T09:54:51.7496422Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-23T09:54:51.7524696Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-23T09:54:51.7766432Z Removing HTTP extra header
+2026-12-23T09:54:51.7769641Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-23T09:54:51.7795410Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-23T09:54:51.8028095Z Removing includeIf entries pointing to credentials config files
+2026-12-23T09:54:51.8032789Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-23T09:54:51.8088486Z includeif.gitdir:/home/runner/work/scala3/scala3/.git.path
+2026-12-23T09:54:51.8089058Z includeif.gitdir:/home/runner/work/scala3/scala3/.git/worktrees/*.path
+2026-12-23T09:54:51.8089530Z includeif.gitdir:/github/workspace/.git.path
+2026-12-23T09:54:51.8090613Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-23T09:54:51.8096764Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/scala3/scala3/.git.path
+2026-12-23T09:54:51.8117572Z /home/runner/work/_temp/git-credentials-b2b49904-6f1f-471f-b831-61f7a3c7b230.config
+2026-12-23T09:54:51.8125250Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/scala3/scala3/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-b2b49904\-6f1f\-471f\-b831\-61f7a3c7b230\.config
+2026-12-23T09:54:51.8158494Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/scala3/scala3/.git/worktrees/*.path
+2026-12-23T09:54:51.8187100Z /home/runner/work/_temp/git-credentials-b2b49904-6f1f-471f-b831-61f7a3c7b230.config
+2026-12-23T09:54:51.8195663Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/scala3/scala3/.git/worktrees/*.path \/home\/runner\/work\/_temp\/git\-credentials\-b2b49904\-6f1f\-471f\-b831\-61f7a3c7b230\.config
+2026-12-23T09:54:51.8228861Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+2026-12-23T09:54:51.8249478Z /github/runner_temp/git-credentials-b2b49904-6f1f-471f-b831-61f7a3c7b230.config
+2026-12-23T09:54:51.8254753Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-b2b49904\-6f1f\-471f\-b831\-61f7a3c7b230\.config
+2026-12-23T09:54:51.8283795Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-23T09:54:51.8304158Z /github/runner_temp/git-credentials-b2b49904-6f1f-471f-b831-61f7a3c7b230.config
+2026-12-23T09:54:51.8310676Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-b2b49904\-6f1f\-471f\-b831\-61f7a3c7b230\.config
+2026-12-23T09:54:51.8339620Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-23T09:54:51.8593158Z Removing credentials config '/home/runner/work/_temp/git-credentials-b2b49904-6f1f-471f-b831-61f7a3c7b230.config'
+2026-12-23T09:54:51.8717033Z Evaluate and set job outputs
+2026-12-23T09:54:51.8722948Z Cleaning up orphan processes

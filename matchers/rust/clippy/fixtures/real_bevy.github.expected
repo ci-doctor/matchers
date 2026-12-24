@@ -1,0 +1,21 @@
+… [20 lines elided] …
+error: you seem to be trying to use `match` for destructuring a single pattern. Consider using `if let`
+    --> crates/bevy_asset/src/lib.rs:3764:21
+     |
+3764 | /                     match message {
+3765 | |                         AssetEvent::Modified { .. } => {
+3766 | |                             break 'modified true;
+...    |
+3769 | |                     }
+     | |_____________________^
+     |
+     = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.100.0/index.html#single_match
+     = note: `-D clippy::single-match` implied by `-D warnings`
+     = help: to override `-D warnings` add `#[allow(clippy::single_match)]`
+help: try
+     |
+3764 ~                     if let AssetEvent::Modified { .. } = message {
+3765 +                         break 'modified true;
+3766 +                     }
+     |
+… [22 lines elided] …

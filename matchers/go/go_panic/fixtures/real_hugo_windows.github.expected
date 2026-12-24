@@ -1,0 +1,59 @@
+… [49 lines elided] …
+ERROR Alias "/chrome/?p=help&ctx=keyboard#topic=3227046" contains invalid characters on Windows: : * ? " < > |
+ERROR Alias "/LPT1/Printer/" contains component with reserved name "LPT1" on Windows
+fatal error: exception dispatched below goroutine stack bottom
+goroutine 2932 gp=0x2bb1f93f05a0 m=7 mp=0x2bb1f5dfc808 [running]:
+runtime.throw({0x7ff73266cceb?, 0x0?})
+	C:/hostedtoolcache/windows/go/1.27.5/x64/src/runtime/panic.go:1245 +0x4d fp=0x2bb1f6e9f078 sp=0x2bb1f6e9f048 pc=0x7ff73116e7cd
+runtime.sigtrampgo(0x0?, 0x0?)
+	C:/hostedtoolcache/windows/go/1.27.5/x64/src/runtime/signal_windows.go:141 +0x178 fp=0x2bb1f6e9f0d8 sp=0x2bb1f6e9f078 pc=0x7ff73114a078
+sigtramp()
+	C:/hostedtoolcache/windows/go/1.27.5/x64/src/runtime/sys_windows_amd64.s:48 +0xaa fp=0x2bb1f6e9f1e0 sp=0x2bb1f6e9f0d8 pc=0x7ff73117704a
+runtime: g 2932: unexpected return pc for sigtramp called from 0x7ffbe3093436
+stack: frame={sp:0x2bb1f6e9f0d8, fp:0x2bb1f6e9f1e0} stack=[0x2bb1f6ea0000,0x2bb1f6ea4000)
+fatal error: unsafe.Slice: len out of range
+panic during panic
+runtime stack:
+runtime.throw({0x7ff7325df88f?, 0x474?})
+	C:/hostedtoolcache/windows/go/1.27.5/x64/src/runtime/panic.go:1245 +0x4d fp=0x8177dff1d8 sp=0x8177dff1a8 pc=0x7ff73116e7cd
+runtime.panicCheck1(0x7ff73113582e?, {0x7ff7325df88f, 0x1e})
+	C:/hostedtoolcache/windows/go/1.27.5/x64/src/runtime/panic.go:59 +0x94 fp=0x8177dff1f8 sp=0x8177dff1d8 pc=0x7ff731131474
+runtime.panicunsafeslicelen1(0x2bb1f5dfc808?)
+	C:/hostedtoolcache/windows/go/1.27.5/x64/src/runtime/unsafe.go:101 +0x1f fp=0x8177dff220 sp=0x8177dff1f8 pc=0x7ff731162d1f
+runtime.panicunsafeslicelen()
+	C:/hostedtoolcache/windows/go/1.27.5/x64/src/runtime/unsafe.go:96 +0x18 fp=0x8177dff238 sp=0x8177dff220 pc=0x7ff731162cd8
+runtime.hexdumpWords(0x2bb1f6ea0000, 0xfffffffffffff2e0, 0x8177dff300)
+	C:/hostedtoolcache/windows/go/1.27.5/x64/src/runtime/hexdump.go:34 +0x105 fp=0x8177dff2b8 sp=0x8177dff238 pc=0x7ff7310fdf25
+runtime.tracebackHexdump({0x7ff7325373d2?, 0x0?}, 0x8177dff6f0, 0x0)
+	C:/hostedtoolcache/windows/go/1.27.5/x64/src/runtime/traceback.go:1465 +0x18d fp=0x8177dff328 sp=0x8177dff2b8 pc=0x7ff73115a74d
+runtime.(*unwinder).next(0x8177dff6f0)
+	C:/hostedtoolcache/windows/go/1.27.5/x64/src/runtime/traceback.go:472 +0x214 fp=0x8177dff3a0 sp=0x8177dff328 pc=0x7ff731157474
+runtime.traceback2(0x8177dff6f0, 0x0, 0x0, 0x2f)
+	C:/hostedtoolcache/windows/go/1.27.5/x64/src/runtime/traceback.go:1027 +0x10b fp=0x8177dff600 sp=0x8177dff3a0 pc=0x7ff731158ceb
+runtime.traceback1.func1(0x0)
+	C:/hostedtoolcache/windows/go/1.27.5/x64/src/runtime/traceback.go:963 +0x65 fp=0x8177dff6c8 sp=0x8177dff600 pc=0x7ff731167be5
+… [21 lines elided] …
+runtime: g 2932: unexpected return pc for sigtramp called from 0x7ffbe3093436
+stack: frame={sp:0x2bb1f6e9f0d8, fp:0x2bb1f6e9f1e0} stack=[0x2bb1f6ea0000,0x2bb1f6ea4000)
+fatal error: unsafe.Slice: len out of range
+stack trace unavailable
+FAIL	github.com/gohugoio/hugo/hugolib	3.888s
+ok  	github.com/gohugoio/hugo/hugolib/doctree	0.083s
+ok  	github.com/gohugoio/hugo/hugolib/filesystems	0.346s
+ok  	github.com/gohugoio/hugo/hugolib/pagesfromdata	1.870s
+?   	github.com/gohugoio/hugo/hugolib/paths	[no test files]
+ok  	github.com/gohugoio/hugo/hugolib/roles	0.193s
+ok  	github.com/gohugoio/hugo/hugolib/segments	0.191s
+ok  	github.com/gohugoio/hugo/hugolib/sitesmatrix	1.672s
+ok  	github.com/gohugoio/hugo/hugolib/versions	0.072s
+ok  	github.com/gohugoio/hugo/identity	0.025s
+?   	github.com/gohugoio/hugo/identity/identitytesting	[no test files]
+?   	github.com/gohugoio/hugo/internal/js	[no test files]
+ok  	github.com/gohugoio/hugo/internal/js/esbuild	4.022s
+ok  	github.com/gohugoio/hugo/internal/warpc	43.137s
+?   	github.com/gohugoio/hugo/internal/warpc/genjs	[no test files]
+ok  	github.com/gohugoio/hugo/langs	0.532s
+ok  	github.com/gohugoio/hugo/langs/i18n	0.892s
+?   	github.com/gohugoio/hugo/livereload	[no test files]
+?   	github.com/gohugoio/hugo/livereload/gen	[no test files]
+… [24 lines elided] …

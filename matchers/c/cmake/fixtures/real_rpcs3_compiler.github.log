@@ -1,0 +1,103 @@
+﻿2026-12-24T00:26:29.1415435Z Current runner version: '2.338.2'
+2026-12-24T00:26:29.1433032Z ##[group]Runner Image Provisioner
+2026-12-24T00:26:29.1433675Z Hosted Compute Agent
+2026-12-24T00:26:29.1434195Z Version: 20261207.648
+2026-12-24T00:26:29.1434657Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+2026-12-24T00:26:29.1435431Z Build Date: 2026-12-07T12:11:09Z
+2026-12-24T00:26:29.1435949Z Worker ID: {1e451b63-83df-4b77-bdc5-671f95a6aad6}
+2026-12-24T00:26:29.1436465Z Region: eastus
+2026-12-24T00:26:29.1436903Z Cloud: Azure
+2026-12-24T00:26:29.1437294Z ##[endgroup]
+2026-12-24T00:26:29.1438293Z ##[group]Operating System
+2026-12-24T00:26:29.1438853Z Ubuntu
+2026-12-24T00:26:31.0988483Z ##[group]Run actions/checkout@main
+2026-12-24T00:26:31.1021540Z ##[endgroup]
+2026-12-24T00:26:38.7817668Z ##[group]Run actions/cache/restore@main
+2026-12-24T00:26:38.7822703Z ##[endgroup]
+2026-12-24T00:26:38.9414205Z ##[group]Run vmactions/freebsd-vm@v1
+2026-12-24T00:26:38.9421269Z ##[endgroup]
+2026-12-24T00:27:21.8655124Z ##[group]Run 'prepare' in VM
+2026-12-24T00:27:21.8655633Z ##[endgroup]
+2026-12-24T00:27:21.8656051Z ##[group]Run 'run' in VM
+2026-12-24T00:27:21.8656357Z Exec SSH: cd "$GITHUB_WORKSPACE"
+2026-12-24T00:27:21.8656735Z .ci/install-freebsd.sh && .ci/build-freebsd.sh
+2026-12-24T00:27:21.8837473Z Warning: Permanently added '[127.0.0.1]:10022' (ED25519) to the list of known hosts.
+2026-12-24T00:27:21.9571594Z + sed -i '' s/quarterly/latest/ /etc/pkg/FreeBSD.conf
+2026-12-24T00:27:21.9601362Z + export 'ASSUME_ALWAYS_YES=true'
+2026-12-24T00:27:21.9601698Z + pkg info
+2026-12-24T00:27:21.9800842Z expat-2.11.0_1                 XML 1.0 parser written in C
+2026-12-24T00:27:21.9801447Z fusefs-libs3-3.18.3_1          FUSE library version 3 for filesystems implemented in userspace
+2026-12-24T00:27:21.9801896Z fusefs-sshfs-3.7.7             Mount remote directories over ssh
+2026-12-24T00:27:21.9802335Z gettext-runtime-1.0_2          GNU gettext runtime libraries and programs
+2026-12-24T00:27:21.9802802Z glib-2.88.3_1,2                Some useful routines of C programming (current stable version)
+2026-12-24T00:27:21.9803279Z indexinfo-0.3.1_1              Utility to regenerate the GNU info page index
+2026-12-24T00:27:21.9803622Z libffi-3.8.2                   Foreign Function Interface
+2026-12-24T00:27:21.9803933Z libiconv-1.18_1                Character set conversion library
+2026-12-24T00:27:21.9804274Z libinotify-20240724_3          Kevent based inotify compatible library
+2026-12-24T00:27:21.9804618Z liblz4-1.11.1_1,1              LZ4 compression library, lossless and very fast
+2026-12-24T00:27:21.9805321Z mpdecimal-4.0.1                C/C++ arbitrary precision decimal floating point libraries
+2026-12-24T00:27:21.9805850Z pcre2-10.49_1                  Perl Compatible Regular Expressions library, version 2
+2026-12-24T00:27:21.9806273Z pkg-2.9.4                      Package manager
+2026-12-24T00:27:21.9806641Z py312-packaging-26.3           Core utilities for Python packages
+2026-12-24T00:27:21.9807007Z python312-3.12.16_1            Interpreted object-oriented programming language
+2026-12-24T00:27:21.9807385Z readline-8.3.6_1               Library for editing command lines as they are typed
+2026-12-24T00:27:21.9811654Z rsync-3.5.2_1                  Network file distribution/synchronization utility
+2026-12-24T00:27:21.9812433Z tree-2.3.2                     Display a tree-view of directories with optional color or HTML output
+2026-12-24T00:27:21.9813240Z xxhash-0.8.4                   Extremely fast non-cryptographic hash algorithm
+2026-12-24T00:27:21.9813855Z zstd-1.6.0_1                   Fast real-time compression algorithm
+2026-12-24T00:27:21.9825653Z + pkg install llvm23
+2026-12-24T00:27:21.9866535Z Updating FreeBSD repository catalogue...
+2026-12-24T00:27:23.1377241Z Fetching data: .......... done
+2026-12-24T00:27:25.9920739Z Processing entries: .......... done
+2026-12-24T00:27:26.0095048Z FreeBSD repository update completed. 38908 packages processed.
+2026-12-24T00:27:26.2957636Z Updating FreeBSD-kmods repository catalogue...
+2026-12-24T00:27:26.2966464Z pkg: Repository FreeBSD-kmods has a wrong packagesite, need to re-create database
+2026-12-24T00:27:26.3915705Z Fetching meta.conf: . done
+2026-12-24T00:27:26.5334137Z Fetching data: ...... done
+2026-12-24T00:27:26.5781046Z Processing entries: .......... done
+2026-12-24T00:27:26.5781416Z FreeBSD-kmods repository update completed. 292 packages processed.
+2026-12-24T00:27:26.7025051Z All repositories are up to date.
+2026-12-24T00:27:26.7227545Z The following 5 package(s) will be affected (of 0 checked):
+2026-12-24T00:27:26.7227816Z 
+2026-12-24T00:29:46.5248075Z + CONFIGURE_ARGS=$'
+2026-12-24T00:29:46.5248412Z \t-DWITH_LLVM=ON
+2026-12-24T00:29:46.5248676Z \t-DUSE_SDL=OFF
+2026-12-24T00:29:46.5248863Z \t-DUSE_PRECOMPILED_HEADERS=OFF
+2026-12-24T00:29:46.5249100Z \t-DUSE_NATIVE_INSTRUCTIONS=OFF
+2026-12-24T00:29:46.5249343Z \t-DUSE_SYSTEM_FFMPEG=ON
+2026-12-24T00:29:46.5249568Z \t-DUSE_SYSTEM_CURL=ON
+2026-12-24T00:29:46.5249757Z \t-DUSE_SYSTEM_LIBPNG=ON
+2026-12-24T00:29:46.5249944Z  \t-DUSE_SYSTEM_LIBUSB=ON
+2026-12-24T00:29:46.5250221Z  -DCMAKE_CXX_SCAN_FOR_MODULES=OFF'
+2026-12-24T00:29:46.5251052Z + cmake -B build -G Ninja '-DWITH_LLVM=ON' '-DUSE_SDL=OFF' '-DUSE_PRECOMPILED_HEADERS=OFF' '-DUSE_NATIVE_INSTRUCTIONS=OFF' '-DUSE_SYSTEM_FFMPEG=ON' '-DUSE_SYSTEM_CURL=ON' '-DUSE_SYSTEM_LIBPNG=ON' '-DUSE_SYSTEM_LIBUSB=ON' '-DCMAKE_CXX_SCAN_FOR_MODULES=OFF'
+2026-12-24T00:29:46.5328256Z -- Using ccache: /usr/local/bin/ccache
+2026-12-24T00:29:46.5397052Z CMake Error at /usr/local/share/cmake/Modules/CMakeDetermineCCompiler.cmake:49 (message):
+2026-12-24T00:29:46.5397638Z   Could not find compiler set in environment variable CC:
+2026-12-24T00:29:46.5397921Z 
+2026-12-24T00:29:46.5398022Z   clang22.
+2026-12-24T00:29:46.5398270Z Call Stack (most recent call first):
+2026-12-24T00:29:46.5398616Z   CMakeLists.txt:10 (project)
+2026-12-24T00:29:46.5398809Z 
+2026-12-24T00:29:46.5398813Z 
+2026-12-24T00:29:46.5398990Z CMake Error: CMAKE_C_COMPILER not set, after EnableLanguage
+2026-12-24T00:29:46.5399407Z CMake Error: CMAKE_CXX_COMPILER not set, after EnableLanguage
+2026-12-24T00:29:46.5401850Z -- Configuring incomplete, errors occurred!
+2026-12-24T00:29:46.5479335Z ##[endgroup]
+2026-12-24T00:29:46.5515766Z ##[error]ssh exited with code 1
+2026-12-24T00:29:46.5696946Z Post job cleanup.
+2026-12-24T00:29:46.6462407Z [command]/usr/bin/git version
+2026-12-24T00:29:46.6491810Z git version 2.56.1
+2026-12-24T00:29:46.6517605Z Temporarily overriding HOME='/home/runner/work/_temp/30fc0819-8146-473a-8f28-00666b49540c' before making global git config changes
+2026-12-24T00:29:46.6518697Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-24T00:29:46.6521951Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/rpcs3/rpcs3
+2026-12-24T00:29:46.6545857Z Removing SSH command configuration
+2026-12-24T00:29:46.6550985Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-24T00:29:46.6576124Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-24T00:29:46.6851752Z Removing HTTP extra header
+2026-12-24T00:29:46.6856859Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-24T00:29:46.6880809Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-24T00:29:46.7260773Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-2d38454b\-ba99\-499a\-ab80\-183c6e555e2c\.config
+2026-12-24T00:29:46.7288344Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-24T00:29:46.7473893Z Removing credentials config '/home/runner/work/_temp/git-credentials-2d38454b-ba99-499a-ab80-183c6e555e2c.config'
+2026-12-24T00:29:46.7606093Z Cleaning up orphan processes
+2026-12-24T00:29:46.7894463Z Terminate orphan process: pid (2557) (qemu-system-x86_64)

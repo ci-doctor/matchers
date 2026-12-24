@@ -1,0 +1,151 @@
+﻿2026-12-23T22:44:29.5769108Z Current runner version: '2.338.2'
+2026-12-23T22:44:29.5795588Z ##[group]Runner Image Provisioner
+2026-12-23T22:44:29.5796469Z Hosted Compute Agent
+2026-12-23T22:44:29.5797106Z Version: 20261111.635
+2026-12-23T22:44:29.5797811Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-23T22:44:29.5798568Z Build Date: 2026-11-11T01:49:01Z
+2026-12-23T22:44:29.5799343Z Worker ID: {7c00de03-8a8d-4817-b952-2c08c1a75704}
+2026-12-23T22:44:29.5800079Z Region: eastus2
+2026-12-23T22:44:29.5800664Z Cloud: Azure
+2026-12-23T22:44:29.5801256Z ##[endgroup]
+2026-12-23T22:44:29.5803117Z ##[group]Operating System
+2026-12-23T22:44:29.5803773Z Ubuntu
+2026-12-23T22:44:33.8213599Z ##[group]Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+2026-12-23T22:44:33.8222015Z ##[endgroup]
+2026-12-23T22:44:36.1442650Z ##[group]Run open-telemetry/opentelemetry-collector-contrib/.github/actions/setup-go-tools@b7573b3282b35b3e56362e56dc106c636aed294c
+2026-12-23T22:44:36.1446026Z ##[endgroup]
+2026-12-23T22:44:36.1541718Z ##[group]Run chmod +x ./.github/workflows/scripts/free-disk-space.sh
+2026-12-23T22:44:36.1588989Z ##[endgroup]
+2026-12-23T22:45:52.7926118Z ##[group]Run actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5
+2026-12-23T22:45:52.7933706Z ##[endgroup]
+2026-12-23T22:46:00.7674743Z ##[group]Run echo "GOPROXY=https://proxy.golang.org|https://proxy.golang.org/|https://proxy.golang.org:443,direct" >> "$GITHUB_ENV"
+2026-12-23T22:46:00.7733886Z ##[endgroup]
+2026-12-23T22:46:00.7825022Z ##[group]Run echo "gomodcache=$(go env GOMODCACHE)" >> "$GITHUB_OUTPUT"
+2026-12-23T22:46:00.7867106Z ##[endgroup]
+2026-12-23T22:46:00.8745464Z ##[group]Run actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+2026-12-23T22:46:00.8750860Z ##[endgroup]
+2026-12-23T22:46:40.8872000Z ##[group]Run actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+2026-12-23T22:46:40.8878576Z ##[endgroup]
+2026-12-23T22:46:41.5660338Z ##[group]Run ./.github/workflows/scripts/check-disk-space.sh
+2026-12-23T22:46:41.5660871Z [36;1m./.github/workflows/scripts/check-disk-space.sh[0m
+2026-12-23T22:46:41.5777635Z shell: /usr/bin/bash -e {0}
+2026-12-23T22:46:41.5777906Z env:
+2026-12-23T22:46:41.5778161Z   TEST_RESULTS: testbed/tests/results/junit/results.xml
+2026-12-23T22:46:41.5778512Z   SEGMENT_DOWNLOAD_TIMEOUT_MINS: 2
+2026-12-23T22:46:41.5779102Z   MATRIX_GROUP: exporter/datadogexporter exporter/awss3exporter receiver/awsecscontainermetricsreceiver receiver/awss3receiver
+2026-12-23T22:46:41.5779725Z   BASELINE_SPACE: 98002
+2026-12-23T22:46:41.5779959Z   GOTOOLCHAIN: local
+2026-12-23T22:46:41.5780432Z   GOPROXY: https://proxy.golang.org|https://proxy.golang.org/|https://proxy.golang.org:443,direct
+2026-12-23T22:46:41.5780942Z ##[endgroup]
+2026-12-23T22:46:41.5975290Z ##[group]Run make gotest GROUP="${MATRIX_GROUP}"
+2026-12-23T22:46:41.5979856Z [36;1mmake gotest GROUP="${MATRIX_GROUP}"[0m
+2026-12-23T22:46:41.6026068Z shell: /usr/bin/bash -e {0}
+2026-12-23T22:46:41.6026328Z env:
+2026-12-23T22:46:41.6026584Z   TEST_RESULTS: testbed/tests/results/junit/results.xml
+2026-12-23T22:46:41.6026921Z   SEGMENT_DOWNLOAD_TIMEOUT_MINS: 2
+2026-12-23T22:46:41.6027516Z   MATRIX_GROUP: exporter/datadogexporter exporter/awss3exporter receiver/awsecscontainermetricsreceiver receiver/awss3receiver
+2026-12-23T22:46:41.6028133Z   BASELINE_SPACE: 98002
+2026-12-23T22:46:41.6028363Z   GOTOOLCHAIN: local
+2026-12-23T22:46:41.6028819Z   GOPROXY: https://proxy.golang.org|https://proxy.golang.org/|https://proxy.golang.org:443,direct
+2026-12-23T22:46:41.6029298Z ##[endgroup]
+2026-12-23T22:52:37.9599267Z Running target 'test' in module 'exporter/awss3exporter' as part of group 'exporter/datadogexporter exporter/awss3exporter receiver/awsecscontainermetricsreceiver receiver/awss3receiver'
+2026-12-23T22:52:37.9600736Z make --no-print-directory -C exporter/awss3exporter test
+2026-12-23T22:52:37.9907942Z /home/runner/.cache/go-build/59/592aaa8c9709fd2f47c34955db197c553faffa68a80efb2740944e7e78c32d84-d/gotestsum --rerun-fails=1 --packages="./..." -- -race -timeout 900s -parallel 4 --tags=""
+2026-12-23T22:53:03.0617823Z [33m∅[0m  internal/metadata
+2026-12-23T22:53:03.2531355Z [31m✖[0m  . (192ms)
+2026-12-23T22:53:04.1484110Z [32m✓[0m  internal/upload (1.087s)
+2026-12-23T22:53:04.2498385Z 
+2026-12-23T22:53:04.2499002Z DONE 170 tests, 2 failures in 1.087s
+2026-12-23T22:53:04.2499398Z 
+2026-12-23T22:53:06.0334921Z [31m✖[0m  . (41ms)
+2026-12-23T22:53:06.0713924Z 
+2026-12-23T22:53:06.0714666Z === [31mFailed[0m
+2026-12-23T22:53:06.0715780Z === [31mFAIL[0m: . TestNewUploadManager_RoleArnCredentialsCache/reuse_valid_credentials (0.01s)
+2026-12-23T22:53:06.0723077Z     s3_writer_test.go:281: 
+2026-12-23T22:53:06.0724218Z         	Error Trace:	/home/runner/work/opentelemetry-collector-contrib/opentelemetry-collector-contrib/exporter/awss3exporter/s3_writer_test.go:281
+2026-12-23T22:53:06.0725019Z         	Error:      	Not equal: 
+2026-12-23T22:53:06.0725439Z         	            	expected: "AKID1"
+2026-12-23T22:53:06.0725844Z         	            	actual  : "AKID2"
+2026-12-23T22:53:06.0726160Z         	            	
+2026-12-23T22:53:06.0726455Z         	            	Diff:
+2026-12-23T22:53:06.0726807Z         	            	--- Expected
+2026-12-23T22:53:06.0727163Z         	            	+++ Actual
+2026-12-23T22:53:06.0727499Z         	            	@@ -1 +1 @@
+2026-12-23T22:53:06.0727825Z         	            	-AKID1
+2026-12-23T22:53:06.0728128Z         	            	+AKID2
+2026-12-23T22:53:06.0728665Z         	Test:       	TestNewUploadManager_RoleArnCredentialsCache/reuse_valid_credentials
+2026-12-23T22:53:06.0729133Z     s3_writer_test.go:282: 
+2026-12-23T22:53:06.0730134Z         	Error Trace:	/home/runner/work/opentelemetry-collector-contrib/opentelemetry-collector-contrib/exporter/awss3exporter/s3_writer_test.go:282
+2026-12-23T22:53:06.0730857Z         	Error:      	Not equal: 
+2026-12-23T22:53:06.0731202Z         	            	expected: 1
+2026-12-23T22:53:06.0731892Z         	            	actual  : 2
+2026-12-23T22:53:06.0733131Z         	Test:       	TestNewUploadManager_RoleArnCredentialsCache/reuse_valid_credentials
+2026-12-23T22:53:06.0733694Z 
+2026-12-23T22:53:06.0734203Z === [31mFAIL[0m: . TestNewUploadManager_RoleArnCredentialsCache (0.01s)
+2026-12-23T22:53:06.0734702Z 
+2026-12-23T22:53:06.0735426Z === [31mFAIL[0m: . TestNewUploadManager_RoleArnCredentialsCache/reuse_valid_credentials (re-run 1) (0.01s)
+2026-12-23T22:53:06.0736381Z     s3_writer_test.go:281: 
+2026-12-23T22:53:06.0737772Z         	Error Trace:	/home/runner/work/opentelemetry-collector-contrib/opentelemetry-collector-contrib/exporter/awss3exporter/s3_writer_test.go:281
+2026-12-23T22:53:06.0738766Z         	Error:      	Not equal: 
+2026-12-23T22:53:06.0739151Z         	            	expected: "AKID1"
+2026-12-23T22:53:06.0739695Z         	            	actual  : "AKID2"
+2026-12-23T22:53:06.0740205Z         	            	
+2026-12-23T22:53:06.0740747Z         	            	Diff:
+2026-12-23T22:53:06.0741359Z         	            	--- Expected
+2026-12-23T22:53:06.0742004Z         	            	+++ Actual
+2026-12-23T22:53:06.0742784Z         	            	@@ -1 +1 @@
+2026-12-23T22:53:06.0743285Z         	            	-AKID1
+2026-12-23T22:53:06.0743608Z         	            	+AKID2
+2026-12-23T22:53:06.0744151Z         	Test:       	TestNewUploadManager_RoleArnCredentialsCache/reuse_valid_credentials
+2026-12-23T22:53:06.0744630Z     s3_writer_test.go:282: 
+2026-12-23T22:53:06.0745652Z         	Error Trace:	/home/runner/work/opentelemetry-collector-contrib/opentelemetry-collector-contrib/exporter/awss3exporter/s3_writer_test.go:282
+2026-12-23T22:53:06.0746832Z         	Error:      	Not equal: 
+2026-12-23T22:53:06.0747472Z         	            	expected: 1
+2026-12-23T22:53:06.0748020Z         	            	actual  : 2
+2026-12-23T22:53:06.0748577Z         	Test:       	TestNewUploadManager_RoleArnCredentialsCache/reuse_valid_credentials
+2026-12-23T22:53:06.0748915Z 
+2026-12-23T22:53:06.0749279Z === [31mFAIL[0m: . TestNewUploadManager_RoleArnCredentialsCache (re-run 1) (0.01s)
+2026-12-23T22:53:06.0750069Z 
+2026-12-23T22:53:06.0750319Z DONE 2 runs, 172 tests, 4 failures in 2.972s
+2026-12-23T22:53:06.0751025Z make[2]: *** [../../Makefile.Common:143: test] Error 1
+2026-12-23T22:53:06.0751663Z make[1]: *** [Makefile:309: exporter/awss3exporter] Error 2
+2026-12-23T22:53:06.0752074Z make: *** [Makefile:218: gotest] Error 2
+2026-12-23T22:53:06.0753228Z make[1]: Leaving directory '/home/runner/work/opentelemetry-collector-contrib/opentelemetry-collector-contrib'
+2026-12-23T22:53:06.0765447Z ##[error]Process completed with exit code 2.
+2026-12-23T22:53:06.0843989Z ##[group]Run if [[ "${TESTS_WITH_JUNIT_OUTCOME}" == "failure" || "${TESTS_OUTCOME}" == "failure" ]]; then
+2026-12-23T22:53:06.0844676Z [36;1mif [[ "${TESTS_WITH_JUNIT_OUTCOME}" == "failure" || "${TESTS_OUTCOME}" == "failure" ]]; then[0m
+2026-12-23T22:53:06.0845152Z [36;1m  echo "Tests failed. Failing workflow."[0m
+2026-12-23T22:53:06.0845460Z [36;1m  exit 1[0m
+2026-12-23T22:53:06.0845656Z [36;1melse[0m
+2026-12-23T22:53:06.0845932Z [36;1m  echo "Tests passed or were skipped. Continuing."[0m
+2026-12-23T22:53:06.0846249Z [36;1mfi[0m
+2026-12-23T22:53:06.0904974Z shell: /usr/bin/bash -e {0}
+2026-12-23T22:53:06.0905231Z env:
+2026-12-23T22:53:06.0905488Z   TEST_RESULTS: testbed/tests/results/junit/results.xml
+2026-12-23T22:53:06.0905828Z   SEGMENT_DOWNLOAD_TIMEOUT_MINS: 2
+2026-12-23T22:53:06.0906414Z   MATRIX_GROUP: exporter/datadogexporter exporter/awss3exporter receiver/awsecscontainermetricsreceiver receiver/awss3receiver
+2026-12-23T22:53:06.0907073Z   BASELINE_SPACE: 98002
+2026-12-23T22:53:06.0907303Z   GOTOOLCHAIN: local
+2026-12-23T22:53:06.0907757Z   GOPROXY: https://proxy.golang.org|https://proxy.golang.org/|https://proxy.golang.org:443,direct
+2026-12-23T22:53:06.0908248Z   TESTS_OUTCOME: failure
+2026-12-23T22:53:06.0908487Z   TESTS_WITH_JUNIT_OUTCOME: skipped
+2026-12-23T22:53:06.0908745Z ##[endgroup]
+2026-12-23T22:53:06.0974692Z Tests failed. Failing workflow.
+2026-12-23T22:53:06.0978941Z ##[error]Process completed with exit code 1.
+2026-12-23T22:53:06.1098643Z Post job cleanup.
+2026-12-23T22:53:06.1103321Z ##[start-action display=Restore Go build cache (per OS/arch);id=__50a7948b-b561-49b9-86be-7c1f0da3aaf2.gocache]
+2026-12-23T22:53:06.1105687Z ##[end-action id=__50a7948b-b561-49b9-86be-7c1f0da3aaf2.gocache;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-12-23T22:53:06.1107759Z ##[start-action display=Restore Go module cache (shared across OS/arch);id=__50a7948b-b561-49b9-86be-7c1f0da3aaf2.gomodcache]
+2026-12-23T22:53:06.1109969Z ##[end-action id=__50a7948b-b561-49b9-86be-7c1f0da3aaf2.gomodcache;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-12-23T22:53:06.1111980Z ##[start-action display=Setup Go;id=__50a7948b-b561-49b9-86be-7c1f0da3aaf2.__actions_setup-go]
+2026-12-23T22:53:06.1114184Z ##[end-action id=__50a7948b-b561-49b9-86be-7c1f0da3aaf2.__actions_setup-go;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-12-23T22:53:06.1228698Z Post job cleanup.
+2026-12-23T22:53:06.2162278Z [command]/usr/bin/git version
+2026-12-23T22:53:06.2204817Z git version 2.56.1
+2026-12-23T22:53:06.2242318Z Temporarily overriding HOME='/home/runner/work/_temp/c0ce4e19-7b7b-483a-902d-48f6af3ed6e2' before making global git config changes
+2026-12-23T22:53:06.2243935Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-23T22:53:06.2673404Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-23T22:53:06.2933858Z Removing includeIf entries pointing to credentials config files
+2026-12-23T22:53:06.2940605Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-23T22:53:06.2980080Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-23T22:53:06.3400745Z Cleaning up orphan processes

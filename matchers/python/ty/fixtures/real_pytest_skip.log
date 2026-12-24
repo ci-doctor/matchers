@@ -1,0 +1,45 @@
+error[invalid-argument-type]: Argument to bound method `skip` is incorrect
+ --> main.py:3:1
+  |
+1 | import pytest
+2 |
+3 | pytest.skip("toto")
+  | ^^^^^^^^^^^^^^^^^^^ Expected `str`, found `_WithException[def skip(reason: str = "", *, allow_module_level: bool = False) -> Never, <class 'Skipped'>]`
+  |
+info: Method defined here
+   --> .venv/lib/python3.13/site-packages/_pytest/outcomes.py:126:5
+    |
+125 | @_with_exception(Skipped)
+126 | def skip(
+    |     ^^^^
+127 |     reason: str = "",
+    |     ---------------- Parameter declared here
+128 |     *,
+129 |     allow_module_level: bool = False,
+    |
+info: rule `invalid-argument-type` is enabled by default
+
+error[too-many-positional-arguments]: Too many positional arguments to bound method `skip`: expected 1, got 2
+ --> main.py:3:13
+  |
+1 | import pytest
+2 |
+3 | pytest.skip("toto")
+  |             ^^^^^^
+  |
+info: Method signature here
+   --> .venv/lib/python3.13/site-packages/_pytest/outcomes.py:126:5
+    |
+125 |   @_with_exception(Skipped)
+126 |   def skip(
+    |  _____^
+127 | |     reason: str = "",
+128 | |     *,
+129 | |     allow_module_level: bool = False,
+130 | | ) -> NoReturn:
+    | |_____________^
+131 |       """Skip an executing test with the given message.
+    |
+info: rule `too-many-positional-arguments` is enabled by default
+
+Found 2 diagnostics

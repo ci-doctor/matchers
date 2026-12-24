@@ -6,8 +6,8 @@ description: >-
 tags: [go, build]
 match:
   all:
-    - regex: '^\S+\.go:\d+:\d+: '
-    - preceded_by: {regex: '^# \S+', within: 30}
+    - regex: '^(##\[error\])?(\s+│ )?\S+\.go:\d+:\d+: '
+    - preceded_by: {regex: '^(\s+│ )?# \S+|^=== Errors$', within: 30}
 window:
-  from: {regex: '^# [^\[]', within: 30}
+  from: {regex: '^(\s+│ )?# [^\[]|^=== Errors$', within: 30}
   after: 4

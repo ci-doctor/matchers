@@ -1,0 +1,242 @@
+﻿2026-11-30T13:19:18.6998867Z ##[debug]Starting: Run corerp-cloud functional tests
+2026-11-30T13:19:18.7026684Z ##[debug]Cleaning runner temp folder: /home/runner/work/_temp
+2026-11-30T13:19:18.7206864Z ##[debug]Starting: Set up job
+2026-11-30T13:19:18.7209411Z Current runner version: '2.338.2'
+2026-11-30T13:19:18.7246340Z ##[group]Runner Image Provisioner
+2026-11-30T13:19:18.7248211Z Hosted Compute Agent
+2026-11-30T13:19:18.7250261Z Version: 20261111.635
+2026-11-30T13:19:18.7251889Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-11-30T13:19:18.7253217Z Build Date: 2026-11-11T01:49:01Z
+2026-11-30T13:19:18.7254450Z Worker ID: {83429f09-5e39-4347-bdb5-94c13abbce72}
+2026-11-30T13:19:18.7255804Z Region: northcentralus
+2026-11-30T13:19:18.7256935Z Cloud: Azure
+2026-11-30T13:19:21.3493342Z ##[group]Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+2026-11-30T13:19:21.3572420Z ##[endgroup]
+2026-11-30T13:19:23.0292094Z ##[group]Run actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5
+2026-11-30T13:19:23.0310720Z ##[endgroup]
+2026-11-30T13:19:31.0108932Z ##[group]Run ./.github/actions/go-mod-download
+2026-11-30T13:19:31.0124709Z ##[endgroup]
+2026-11-30T13:19:31.0262060Z ##[group]Run bash "${DOWNLOAD_SCRIPT}"
+2026-11-30T13:19:31.0330909Z ##[endgroup]
+2026-11-30T13:19:40.9530317Z ##[group]Run actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+2026-11-30T13:19:40.9547995Z ##[endgroup]
+2026-11-30T13:19:42.5139413Z ##[group]Run mkdir -p ./bin
+2026-11-30T13:19:42.5205388Z ##[endgroup]
+2026-11-30T13:19:42.6154876Z ##[group]Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+2026-11-30T13:19:42.6207472Z ##[endgroup]
+2026-11-30T13:19:44.0685705Z ##[group]Run node "${AZURE_LOGIN_SCRIPT}"
+2026-11-30T13:19:44.0757538Z ##[endgroup]
+2026-11-30T13:19:48.3631418Z ##[group]Run current_time=$(date +%s)
+2026-11-30T13:19:48.3695726Z ##[endgroup]
+2026-11-30T13:19:53.1764258Z ##[group]Run make install-helm
+2026-11-30T13:19:53.1825145Z ##[endgroup]
+2026-11-30T13:20:04.8397028Z ##[group]Run aws-actions/configure-aws-credentials@e1253824e5c10ff9df46874f81ed3ec929e19cfd
+2026-11-30T13:20:04.8414389Z ##[endgroup]
+2026-11-30T13:20:05.6244515Z ##[group]Run make install-kind
+2026-11-30T13:20:05.6312765Z ##[endgroup]
+2026-11-30T13:20:08.1102977Z ##[group]Run set -euo pipefail
+2026-11-30T13:20:08.1374173Z ##[endgroup]
+2026-11-30T13:20:29.2318088Z ##[group]Run helm repo add csi-secrets-store-provider-azure https://azure.github.io/secrets-store-csi-driver-provider-azure/charts
+2026-11-30T13:20:29.2390116Z ##[endgroup]
+2026-11-30T13:20:55.8721728Z ##[group]Run helm repo add azure-workload-identity https://azure.github.io/azure-workload-identity/charts
+2026-11-30T13:20:55.8823812Z ##[endgroup]
+2026-11-30T13:20:56.5140130Z ##[group]Run docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550
+2026-11-30T13:20:56.5174037Z ##[endgroup]
+2026-11-30T13:20:57.2114555Z ##[group]Run export PATH=$GITHUB_WORKSPACE/bin:$PATH
+2026-11-30T13:20:57.2187316Z ##[endgroup]
+2026-11-30T13:20:58.1268911Z ##[group]Run make install-yq
+2026-11-30T13:20:58.1357333Z ##[endgroup]
+2026-11-30T13:20:58.2445515Z ##[group]Run export PATH=$GITHUB_WORKSPACE/bin:$PATH
+2026-11-30T13:20:58.2592826Z ##[endgroup]
+2026-11-30T13:24:43.7363190Z ##[group]Run make publish-test-terraform-recipes
+2026-11-30T13:24:43.7448794Z ##[endgroup]
+2026-11-30T13:24:46.4254637Z ##[group]Run if [[ "${REL_VERSION}" == "edge" ]]; then
+2026-11-30T13:24:46.4331591Z ##[endgroup]
+2026-11-30T13:24:46.4462996Z ##[group]Run # Restore Radius Bicep types
+2026-11-30T13:24:46.4529906Z ##[endgroup]
+2026-11-30T13:25:00.4059637Z ##[group]Run if [[ -z "${MODULE_CLIENT_ID}" || -z "${MODULE_PRIVATE_KEY}" ]]; then
+2026-11-30T13:25:00.4144222Z ##[endgroup]
+2026-11-30T13:25:00.4441625Z ##[group]Run actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc
+2026-11-30T13:25:00.4442214Z with:
+2026-11-30T13:25:00.4442604Z   client-id: ***
+2026-11-30T13:25:00.4451557Z   private-key: ***
+2026-11-30T13:25:00.4452229Z   owner: radius-project
+2026-11-30T13:25:00.4452657Z   repositories: terraform-private-modules
+2026-11-30T13:25:00.4453121Z   permission-contents: read
+2026-11-30T13:25:00.4453826Z   skip-token-revoke: false
+2026-11-30T13:25:00.4454551Z   github-api-url: https://api.github.com
+2026-11-30T13:25:00.4455428Z env:
+2026-11-30T13:25:00.4456119Z   GOPROXY: https://proxy.golang.org
+2026-11-30T13:25:00.4456923Z   AZURE_KEYVAULT_CSI_DRIVER_VER: 1.4.2
+2026-11-30T13:25:00.4457746Z   AZURE_WORKLOAD_IDENTITY_WEBHOOK_VER: 1.3.0
+2026-11-30T13:25:00.4458785Z   CONTAINER_REGISTRY: ghcr.io/radius-project/dev
+2026-11-30T13:25:00.4459725Z   BICEP_RECIPE_REGISTRY: ghcr.io/radius-project/dev
+2026-11-30T13:25:00.4460525Z   FUNCTIONALTEST_TIMEOUT: 30m
+2026-11-30T13:25:00.4461342Z   AZURE_LOCATION: westus2
+2026-11-30T13:25:00.4462063Z   RADIUS_CONTAINER_LOG_BASE: dist/container_logs
+2026-11-30T13:25:00.4462846Z   RADIUS_CHART_LOCATION: deploy/Chart/
+2026-11-30T13:25:00.4463693Z   AWS_REGION: us-west-2
+2026-11-30T13:25:00.4464561Z   ACTION_LINK: https://github.com/radius-project/radius/actions/runs/46425151228
+2026-11-30T13:25:00.4465829Z   TF_RECIPE_MODULE_SERVER_URL: http://tf-module-server.radius-test-tf-module-server.svc.cluster.local
+2026-11-30T13:25:00.4467076Z   TF_RECIPE_PRIVATE_GIT_SOURCE: git::https://github.com/radius-project/terraform-private-modules//kubernetes-redis
+2026-11-30T13:25:00.4468141Z   BICEP_TYPES_REGISTRY: ghcr.io/radius-project
+2026-11-30T13:25:00.4469278Z   TEST_BICEP_TYPES_REGISTRY: crradfunctestl83v.azurecr.io
+2026-11-30T13:25:00.4470114Z   RADIUS_QPS_AND_BURST: 800
+2026-11-30T13:25:00.4470912Z   UNIQUE_ID: func9f3aef0b7b
+2026-11-30T13:25:00.4471641Z   REL_VERSION: test-func9f3aef0b7b-46425151228-1
+2026-11-30T13:25:00.4472475Z   CHECKOUT_REPO: radius-project/radius
+2026-11-30T13:25:00.4473327Z   CHECKOUT_REF: c6d222f53655745fdebd8df95b9aafa870381d52
+2026-11-30T13:25:00.4474132Z   PR_NUMBER: 
+2026-11-30T13:25:00.4475005Z   AZURE_TEST_RESOURCE_GROUP: radtest-func9f3aef0b7b-corerp-cloud-1
+2026-11-30T13:25:00.4475868Z   RAD_CLI_ARTIFACT_NAME: rad_cli_linux_amd64
+2026-11-30T13:25:00.4476745Z   BICEP_RECIPE_TAG_VERSION: test-func9f3aef0b7b-46425151228-1
+2026-11-30T13:25:00.4477657Z   DE_IMAGE: ghcr.io/radius-project/deployment-engine
+2026-11-30T13:25:00.4478734Z   DE_TAG: edge
+2026-11-30T13:25:00.4479410Z   GOTOOLCHAIN: local
+2026-11-30T13:25:00.4480087Z   AWS_DEFAULT_REGION: us-west-2
+2026-11-30T13:25:00.4480889Z   AWS_ACCESS_KEY_ID: ***
+2026-11-30T13:25:00.4481717Z   AWS_SECRET_ACCESS_KEY: ***
+2026-11-30T13:25:00.4487593Z   AWS_SESSION_TOKEN: ***
+2026-11-30T13:25:00.4488292Z ##[endgroup]
+2026-11-30T13:25:01.0182232Z ##[group]Run set -euo pipefail
+2026-11-30T13:25:01.0182695Z [36;1mset -euo pipefail[0m
+2026-11-30T13:25:01.0183086Z [36;1m[0m
+2026-11-30T13:25:01.0183500Z [36;1m# Ensure rad cli is in path before running tests.[0m
+2026-11-30T13:25:01.0184049Z [36;1mexport PATH=$GITHUB_WORKSPACE/bin:$PATH[0m
+2026-11-30T13:25:01.0184577Z [36;1m# Make directory to capture functional test results[0m
+2026-11-30T13:25:01.0185099Z [36;1mmkdir -p ./dist/functional_test[0m
+2026-11-30T13:25:01.0185563Z [36;1mcd $GITHUB_WORKSPACE[0m
+2026-11-30T13:25:01.0185956Z [36;1m[0m
+2026-11-30T13:25:01.0186368Z [36;1mwhich rad || { echo "cannot find rad"; exit 1; }[0m
+2026-11-30T13:25:01.0186840Z [36;1m[0m
+2026-11-30T13:25:01.0187321Z [36;1m# Populate the following test environment variables from JSON secret.[0m
+2026-11-30T13:25:01.0187905Z [36;1m# AZURE_COSMOS_MONGODB_ACCOUNT_ID[0m
+2026-11-30T13:25:01.0188363Z [36;1m# AZURE_MSSQL_RESOURCE_ID[0m
+2026-11-30T13:25:01.0188927Z [36;1m# AZURE_MSSQL_USERNAME[0m
+2026-11-30T13:25:01.0189342Z [36;1m# AZURE_MSSQL_PASSWORD[0m
+2026-11-30T13:25:01.0189868Z [36;1mPREPROVISIONED_JSON="${FUNCTEST_PREPROVISIONED_RESOURCE_JSON}"[0m
+2026-11-30T13:25:01.0190510Z [36;1mif ! echo "${PREPROVISIONED_JSON}" | jq -e . >/dev/null; then[0m
+2026-11-30T13:25:01.0191144Z [36;1m  echo "FUNCTEST_PREPROVISIONED_RESOURCE_JSON is not valid JSON."[0m
+2026-11-30T13:25:01.0191994Z [36;1m  echo "Expected keys: AZURE_COSMOS_MONGODB_ACCOUNT_ID, AZURE_MSSQL_RESOURCE_ID, AZURE_MSSQL_USERNAME, AZURE_MSSQL_PASSWORD"[0m
+2026-11-30T13:25:01.0192723Z [36;1m  exit 1[0m
+2026-11-30T13:25:01.0193074Z [36;1mfi[0m
+2026-11-30T13:25:01.0193417Z [36;1m[0m
+2026-11-30T13:25:01.0194044Z [36;1mexport AZURE_COSMOS_MONGODB_ACCOUNT_ID="$(echo "${PREPROVISIONED_JSON}" | jq -er '.AZURE_COSMOS_MONGODB_ACCOUNT_ID')"[0m
+2026-11-30T13:25:01.0194969Z [36;1mexport AZURE_MSSQL_RESOURCE_ID="$(echo "${PREPROVISIONED_JSON}" | jq -er '.AZURE_MSSQL_RESOURCE_ID')"[0m
+2026-11-30T13:25:01.0195815Z [36;1mexport AZURE_MSSQL_USERNAME="$(echo "${PREPROVISIONED_JSON}" | jq -er '.AZURE_MSSQL_USERNAME')"[0m
+2026-11-30T13:25:01.0196649Z [36;1mexport AZURE_MSSQL_PASSWORD="$(echo "${PREPROVISIONED_JSON}" | jq -er '.AZURE_MSSQL_PASSWORD')"[0m
+2026-11-30T13:25:01.0197253Z [36;1m[0m
+2026-11-30T13:25:01.0197632Z [36;1mmake "test-functional-${MATRIX_NAME}"[0m
+2026-11-30T13:25:01.0244688Z shell: /usr/bin/bash -e {0}
+2026-11-30T13:25:01.0245106Z env:
+2026-11-30T13:25:01.0245487Z   GOPROXY: https://proxy.golang.org
+2026-11-30T13:25:01.0245951Z   AZURE_KEYVAULT_CSI_DRIVER_VER: 1.4.2
+2026-11-30T13:25:01.0246425Z   AZURE_WORKLOAD_IDENTITY_WEBHOOK_VER: 1.3.0
+2026-11-30T13:25:01.0246922Z   CONTAINER_REGISTRY: ghcr.io/radius-project/dev
+2026-11-30T13:25:01.0247423Z   BICEP_RECIPE_REGISTRY: ghcr.io/radius-project/dev
+2026-11-30T13:25:01.0247898Z   FUNCTIONALTEST_TIMEOUT: 30m
+2026-11-30T13:25:01.0248303Z   AZURE_LOCATION: westus2
+2026-11-30T13:25:01.0249055Z   RADIUS_CONTAINER_LOG_BASE: dist/container_logs
+2026-11-30T13:25:01.0249544Z   RADIUS_CHART_LOCATION: deploy/Chart/
+2026-11-30T13:25:01.0249975Z   AWS_REGION: us-west-2
+2026-11-30T13:25:01.0274968Z   RADIUS_TEST_FAST_CLEANUP: true
+2026-11-30T13:25:01.0275383Z   MATRIX_NAME: corerp-cloud
+2026-11-30T13:25:01.0276536Z   FUNCTEST_PREPROVISIONED_RESOURCE_JSON: ***
+2026-11-30T13:25:01.0277076Z   AZURE_SP_TESTS_APPID: ***
+2026-11-30T13:25:01.0277538Z   AZURE_SP_TESTS_TENANTID: ***
+2026-11-30T13:25:01.0277939Z ##[endgroup]
+2026-11-30T13:25:01.0328066Z ##[debug]/usr/bin/bash -e /home/runner/work/_temp/a2f5d5d6-84b2-40db-a833-d14d28520fc9.sh
+2026-11-30T13:25:01.0400558Z /home/runner/work/radius/radius/bin/rad
+2026-11-30T13:25:01.0946298Z CGO_ENABLED=1 go tool gotestsum --junitfile ./dist/functional_test/results.xml  -- ./test/functional-portable/corerp/cloud/... -timeout 30m -v -parallel 4 
+2026-11-30T13:34:44.6484405Z [32m✓[0m  test/functional-portable/corerp/cloud/mechanics (6m23.669s)
+2026-11-30T13:58:55.2160851Z [31m✖[0m  test/functional-portable/corerp/cloud/resources (30m0.042s)
+2026-11-30T13:58:56.1756853Z 
+2026-11-30T13:58:56.1761529Z === [31mFailed[0m
+2026-11-30T13:58:56.1763206Z === [31mFAIL[0m: test/functional-portable/corerp/cloud/resources  (0.00s)
+2026-11-30T13:58:56.1764337Z panic: test timed out after 30m0s
+2026-11-30T13:58:56.1779788Z 	running tests:
+2026-11-30T13:58:56.1783325Z 		Test_TerraformCloudBackend_AzureRM (21m30s)
+2026-11-30T13:58:56.1784784Z 		Test_TerraformCloudBackend_AzureRM/execute_function_in_test_step (21m30s)
+2026-11-30T13:58:56.1807427Z 		Test_TerraformCloudBackend_S3 (21m14s)
+2026-11-30T13:58:56.1808623Z 		Test_TerraformCloudBackend_S3/execute_function_in_test_step (21m14s)
+2026-11-30T13:58:56.1809242Z 
+2026-11-30T13:58:56.1809997Z goroutine 1168 [running]:
+2026-11-30T13:58:56.1810601Z testing.(*M).startAlarm.func1()
+2026-11-30T13:58:56.1811597Z 	/opt/hostedtoolcache/go/1.27.3/x64/src/testing/testing.go:2961 +0x34a
+2026-11-30T13:58:56.1812468Z created by time.goFunc
+2026-11-30T13:58:56.1813235Z 	/opt/hostedtoolcache/go/1.27.3/x64/src/time/sleep.go:182 +0x2d
+2026-11-30T13:58:56.1813813Z 
+2026-11-30T13:58:56.1814097Z goroutine 1 [chan receive, 19 minutes]:
+2026-11-30T13:58:56.1814820Z testing.tRunner.func1()
+2026-11-30T13:58:56.1815635Z 	/opt/hostedtoolcache/go/1.27.3/x64/src/testing/testing.go:2144 +0x425
+2026-11-30T13:58:56.1816560Z testing.tRunner(0x9acd6cd7448, 0x9acd6f9fbc8)
+2026-11-30T13:58:56.1817803Z 	/opt/hostedtoolcache/go/1.27.3/x64/src/testing/testing.go:2201 +0x123
+2026-11-30T13:58:56.1819475Z testing.runTests({0x3e7805b, 0x20}, {0x3efe8e6, 0x50}, 0x9acd6b6cfd8, {0x6935c90, 0x14, 0x14}, {0xc2bb7e27cc4e245c, 0x1a31a13e85e, ...})
+2026-11-30T13:58:56.1820860Z 	/opt/hostedtoolcache/go/1.27.3/x64/src/testing/testing.go:2742 +0x510
+2026-11-30T13:58:56.1821684Z testing.(*M).Run(0x9acd6825540)
+2026-11-30T13:58:56.1822519Z 	/opt/hostedtoolcache/go/1.27.3/x64/src/testing/testing.go:2602 +0x6af
+2026-11-30T13:58:56.1823307Z main.main()
+2026-11-30T13:58:56.1823879Z 	_testmain.go:84 +0x9b
+2026-11-30T13:58:56.1824185Z 
+2026-11-30T13:58:56.1824417Z goroutine 54 [IO wait]:
+2026-11-30T13:58:56.1825042Z internal/poll.runtime_pollWait(0x7f9669839a00, 0x72)
+2026-11-30T13:58:56.1825942Z 	/opt/hostedtoolcache/go/1.27.3/x64/src/runtime/netpoll.go:351 +0x85
+2026-11-30T13:58:56.1826995Z internal/poll.(*pollDesc).wait(0x9acd6a3cb80?, 0x9acd702c000?, 0x0)
+2026-11-30T13:58:56.1828096Z 	/opt/hostedtoolcache/go/1.27.3/x64/src/internal/poll/fd_poll_runtime.go:84 +0x27
+2026-11-30T13:58:56.1829149Z internal/poll.(*pollDesc).waitRead(...)
+2026-11-30T13:58:56.1830003Z 	/opt/hostedtoolcache/go/1.27.3/x64/src/internal/poll/fd_poll_runtime.go:89
+2026-11-30T13:58:56.1831085Z internal/poll.(*FD).Read(0x9acd6a3cb80, {0x9acd702c000, 0xc000, 0xc000})
+2026-11-30T13:58:56.1832128Z 	/opt/hostedtoolcache/go/1.27.3/x64/src/internal/poll/fd_unix.go:170 +0x2a8
+2026-11-30T13:58:56.1833046Z net.(*netFD).Read(0x9acd6a3cb80, {0x9acd702c000?, 0x9acd6a937c0?, 0x9acd6d459d8?})
+2026-11-30T13:58:56.2170196Z     terraform_cloud_backend_test.go:123: Test-owned Terraform state bucket: tfbackend-fcc35e143f4c4515ac96a0f543b6996b-state
+2026-11-30T13:58:56.2170979Z     terraform_cloud_backend_test.go:134: 
+2026-11-30T13:58:56.2172034Z         	Error Trace:	/home/runner/work/radius/radius/test/functional-portable/corerp/cloud/resources/terraform_cloud_backend_test.go:134
+2026-11-30T13:58:56.2173780Z         	            				/home/runner/work/radius/radius/test/functional-portable/corerp/cloud/resources/terraform_cloud_backend_test.go:249
+2026-11-30T13:58:56.2175248Z         	            				/home/runner/work/radius/radius/test/step/funcexecutor.go:37
+2026-11-30T13:58:56.2176275Z         	            				/home/runner/work/radius/radius/test/rp/rptest.go:502
+2026-11-30T13:58:56.2177255Z         	Error:      	Received unexpected error:
+2026-11-30T13:58:56.2177899Z         	            	context deadline exceeded
+2026-11-30T13:58:56.2179022Z         	Test:       	Test_TerraformCloudBackend_S3/execute_function_in_test_step
+2026-11-30T13:58:56.2179645Z 
+2026-11-30T13:58:56.2179944Z DONE 139 tests, 5 failures in 1834.238s
+2026-11-30T13:58:56.2663232Z make: *** [build/test.mk:356: test-functional-corerp-cloud] Error 1
+2026-11-30T13:58:56.2685635Z ##[error]Process completed with exit code 2.
+2026-11-30T13:58:56.2703826Z ##[debug]Finishing: Run functional tests
+2026-11-30T13:58:56.2725790Z ##[debug]Evaluating condition for step: 'Process Functional Test Results'
+2026-11-30T13:58:56.2730742Z ##[debug]Evaluating: (always() && (github.repository == vars.RADIUS_REPOSITORY))
+2026-11-30T13:58:56.2731551Z ##[debug]Evaluating And:
+2026-11-30T13:58:56.2732130Z ##[debug]..Evaluating always:
+2026-11-30T13:58:56.2733118Z ##[debug]..=> true
+2026-11-30T13:58:56.2733692Z ##[debug]..Evaluating Equal:
+2026-11-30T13:58:56.2734261Z ##[debug]....Evaluating Index:
+2026-11-30T13:58:56.2734839Z ##[debug]......Evaluating github:
+2026-11-30T13:58:56.2735421Z ##[debug]......=> Object
+2026-11-30T13:58:56.2735989Z ##[debug]......Evaluating String:
+2026-11-30T13:58:56.2736578Z ##[debug]......=> 'repository'
+2026-11-30T13:58:56.9431275Z ##[group]Run ./.github/actions/process-test-results
+2026-11-30T13:58:56.9458394Z ##[endgroup]
+2026-11-30T13:58:59.7731676Z ##[group]Run echo "repository root is $GITHUB_WORKSPACE"
+2026-11-30T13:58:59.7821623Z ##[endgroup]
+2026-11-30T13:58:59.8567965Z ##[group]Run EnricoMi/publish-unit-test-result-action@da5b7be67623cd59bbbd1a0ce4f022050a55605f
+2026-11-30T13:58:59.8603364Z ##[endgroup]
+2026-11-30T13:59:03.0184047Z ##[group]Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+2026-11-30T13:59:03.0210448Z ##[endgroup]
+2026-11-30T13:59:04.0751825Z ##[group]Run ./.github/scripts/collect-cluster-diagnostics.sh
+2026-11-30T13:59:04.0827160Z ##[endgroup]
+2026-11-30T13:59:07.5613140Z ##[group]Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+2026-11-30T13:59:07.5641800Z ##[endgroup]
+2026-11-30T13:59:09.1203971Z ##[group]Run # Create pod-logs directory
+2026-11-30T13:59:09.1281485Z ##[endgroup]
+2026-11-30T13:59:09.3508168Z ##[group]Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+2026-11-30T13:59:09.3535563Z ##[endgroup]
+2026-11-30T13:59:10.4765360Z ##[group]Run ./.github/scripts/release-aci-quota.sh \
+2026-11-30T13:59:10.4839212Z ##[endgroup]
+2026-11-30T13:59:12.7639626Z ##[group]Run # if deletion fails, purge workflow will purge the resource group and its resources later.
+2026-11-30T13:59:12.7714214Z ##[endgroup]
+2026-11-30T13:59:13.8572542Z ##[group]Run az account clear
+2026-11-30T13:59:13.8644600Z ##[endgroup]
+2026-11-30T13:59:15.9893238Z ##[debug]Finishing: Post Checkout Radius repository
+2026-11-30T13:59:15.9963732Z ##[debug]Starting: Complete job
+2026-11-30T13:59:15.9966206Z Cleaning up orphan processes
+2026-11-30T13:59:16.1110473Z ##[debug]Finishing: Complete job
+2026-11-30T13:59:16.1142152Z ##[debug]Finishing: Run corerp-cloud functional tests

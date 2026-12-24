@@ -16,11 +16,16 @@ outputs:
         match:
           all:
             - template: '$FILE:$NUM:$NUM: $RULE '
-            - followed_by: {regex: '^Found \d+ errors?\.', within: 500}
+            - followed_by: {regex: '^\s*Found \d+ errors?\.', within: 500}
+      github:  # --output-format=github: no Found line, so only the command says it is ruff
+        match:
+          all:
+            - template: '##[error]$FILE:$NUM:$NUM: $RULE '
+            - preceded_by: {regex: '\bruff check\b|hook id: ruff', within: 500}
       full:
         match:
           all:
-            - regex: '^%{RULE} '
+            - regex: '^\s*(%{RULE} |[a-z]+(-[a-z0-9]+)+: )'  # F401, or a rule name from 0.17 on; pre-commit indents it
             - followed_by: {template: '--> $FILE:$NUM:$NUM', within: 2}
         window: {after: 8}
   format:
@@ -28,5 +33,22 @@ outputs:
     description: >-
       ruff format --check listing the files it would reformat. Formatting only - running
       ruff format fixes it; no code is wrong.
-    match: {template: 'Would reformat: '}
-    window: {after: 1}
+    variants:
+      list:
+        match: {template: 'Would reformat: '}
+        window: {after: 1}
+      excerpt:
+        match: {regex: '^\s*unformatted: File would be reformatted'}
+        window:
+          until: {regex: '^\s*\d+ files? would be reformatted'}
+          max_lines: 200
+          condense: {regex: '--> |would be reformatted'}
+      diff:
+        match:
+          all:
+            - regex: '^\d+ files? would be reformatted(, \d+ files? already formatted)?$'
+            - followed_by: {regex: '^--- ', within: 1}
+        window:
+          while: {regex: '^[-+@ ]'}
+          max_lines: 100
+          condense: {regex: '^(---|\+\+\+|@@) '}

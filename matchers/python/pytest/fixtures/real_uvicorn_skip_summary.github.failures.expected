@@ -1,0 +1,137 @@
+… [35 lines elided] …
+=================================== FAILURES ===================================
+_____________________ test_limit_max_requests_jitter[h11] ______________________
+[gw6] darwin -- Python 3.11.9 /Users/runner/work/uvicorn/uvicorn/.venv/bin/python
+    @contextlib.contextmanager
+    def map_httpcore_exceptions() -> Generator[None]:
+        global HTTPCORE_EXC_MAP
+        if len(HTTPCORE_EXC_MAP) == 0:
+            HTTPCORE_EXC_MAP = _load_httpcore_exceptions()
+        try:
+>           yield
+.venv/lib/python3.11/site-packages/httpx2/_transports/default.py:98: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+.venv/lib/python3.11/site-packages/httpx2/_transports/default.py:388: in handle_async_request
+    resp = await self._pool.handle_async_request(req)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.11/site-packages/httpcore2/_async/connection_pool.py:242: in handle_async_request
+    raise exc from None
+.venv/lib/python3.11/site-packages/httpcore2/_async/connection_pool.py:224: in handle_async_request
+    response = await connection.handle_async_request(pool_request.request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.11/site-packages/httpcore2/_async/connection.py:96: in handle_async_request
+    return await self._connection.handle_async_request(request)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.11/site-packages/httpcore2/_async/http11.py:125: in handle_async_request
+    raise exc
+.venv/lib/python3.11/site-packages/httpcore2/_async/http11.py:97: in handle_async_request
+    ) = await self._receive_response_headers(**kwargs)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.11/site-packages/httpcore2/_async/http11.py:167: in _receive_response_headers
+    event = await self._receive_event(timeout=timeout)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.11/site-packages/httpcore2/_async/http11.py:200: in _receive_event
+    data = await self._network_stream.read(self.READ_NUM_BYTES, timeout=timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.11/site-packages/httpcore2/_backends/anyio.py:34: in read
+    with map_exceptions(exc_map):
+/Library/Frameworks/Python.framework/Versions/3.11/lib/python3.11/contextlib.py:158: in __exit__
+    self.gen.throw(typ, value, traceback)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+map = {<class 'TimeoutError'>: <class 'httpcore2.ReadTimeout'>, <class 'anyio.BrokenResourceError'>: <class 'httpcore2.ReadE...anyio.ClosedResourceError'>: <class 'httpcore2.ReadError'>, <class 'anyio.EndOfStream'>: <class 'httpcore2.ReadError'>}
+    @contextlib.contextmanager
+    def map_exceptions(map: ExceptionMapping) -> Generator[None]:
+        try:
+            yield
+        except Exception as exc:  # noqa: PIE786
+            for from_exc, to_exc in map.items():
+                if isinstance(exc, from_exc):
+>                   raise to_exc(exc) from exc
+E                   httpcore2.ReadError
+.venv/lib/python3.11/site-packages/httpcore2/_exceptions.py:17: ReadError
+The above exception was the direct cause of the following exception:
+unused_tcp_port = 50110
+http_protocol_cls = <class 'uvicorn.protocols.http.h11_impl.H11Protocol'>
+caplog = <_pytest.logging.LogCaptureFixture object at 0x109066d50>
+    async def test_limit_max_requests_jitter(
+        unused_tcp_port: int, http_protocol_cls: type[H11Protocol | HttpToolsProtocol], caplog: pytest.LogCaptureFixture
+    ):
+        caplog.set_level(logging.INFO, logger="uvicorn.error")
+        config = Config(
+            app=app, limit_max_requests=1, limit_max_requests_jitter=2, port=unused_tcp_port, http=http_protocol_cls
+        )
+        async with run_server(config) as server:
+            limit = server.limit_max_requests
+            assert limit is not None
+            assert 1 <= limit <= 3
+            async with httpx2.AsyncClient() as client:
+                tasks = [client.get(f"http://127.0.0.1:{unused_tcp_port}") for _ in range(limit + 1)]
+>               await asyncio.gather(*tasks)
+tests/test_server.py:166: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+.venv/lib/python3.11/site-packages/httpx2/_client.py:1950: in get
+    return await self.request(
+.venv/lib/python3.11/site-packages/httpx2/_client.py:1634: in request
+    return await self.send(request, auth=auth, follow_redirects=follow_redirects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.11/site-packages/httpx2/_client.py:1817: in send
+    response = await self._send_handling_auth(
+.venv/lib/python3.11/site-packages/httpx2/_client.py:1845: in _send_handling_auth
+    response = await self._send_handling_redirects(
+.venv/lib/python3.11/site-packages/httpx2/_client.py:1880: in _send_handling_redirects
+    response = await self._send_single_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.11/site-packages/httpx2/_client.py:1914: in _send_single_request
+    response = await transport.handle_async_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.11/site-packages/httpx2/_transports/default.py:387: in handle_async_request
+    with map_httpcore_exceptions():
+/Library/Frameworks/Python.framework/Versions/3.11/lib/python3.11/contextlib.py:158: in __exit__
+    self.gen.throw(typ, value, traceback)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+    @contextlib.contextmanager
+    def map_httpcore_exceptions() -> Generator[None]:
+        global HTTPCORE_EXC_MAP
+        if len(HTTPCORE_EXC_MAP) == 0:
+            HTTPCORE_EXC_MAP = _load_httpcore_exceptions()
+        try:
+            yield
+        except Exception as exc:
+            mapped_exc = None
+            for from_exc, to_exc in HTTPCORE_EXC_MAP.items():
+                if not isinstance(exc, from_exc):
+                    continue
+                # We want to map to the most specific exception we can find.
+                # Eg if `exc` is an `httpcore2.ReadTimeout`, we want to map to
+                # `httpx2.ReadTimeout`, not just `httpx2.TimeoutException`.
+                if mapped_exc is None or issubclass(to_exc, mapped_exc):
+                    mapped_exc = to_exc
+            if mapped_exc is None:  # pragma: no cover
+                raise
+            message = str(exc)
+>           raise mapped_exc(message) from exc
+E           httpx2.ReadError
+.venv/lib/python3.11/site-packages/httpx2/_transports/default.py:115: ReadError
+----------------------------- Captured stdout call -----------------------------
+INFO:     127.0.0.1:50117 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50118 - "GET / HTTP/1.1" 200 OK
+----------------------------- Captured stderr call -----------------------------
+INFO:     Started server process [1583]
+INFO:     Waiting for application startup.
+INFO:     ASGI 'lifespan' protocol appears unsupported.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:50110 (Press CTRL+C to quit)
+INFO:     Maximum request limit of 2 exceeded. Terminating process.
+INFO:     Shutting down  (×2)
+INFO:     Finished server process [1583]
+------------------------------ Captured log call -------------------------------
+INFO     uvicorn.error:server.py:104 Started server process [1583]
+INFO     uvicorn.error:on.py:48 Waiting for application startup.
+INFO     uvicorn.error:on.py:94 ASGI 'lifespan' protocol appears unsupported.
+INFO     uvicorn.error:on.py:62 Application startup complete.
+INFO     uvicorn.error:server.py:235 Uvicorn running on http://127.0.0.1:50110 (Press CTRL+C to quit)
+INFO     uvicorn.error:server.py:261 Maximum request limit of 2 exceeded. Terminating process.
+INFO     uvicorn.error:server.py:286 Shutting down  (×2)
+INFO     uvicorn.error:server.py:114 Finished server process [1583]
+=========================== short test summary info ============================
+… [15 lines elided] …

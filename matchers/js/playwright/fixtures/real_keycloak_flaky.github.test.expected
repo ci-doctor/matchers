@@ -1,0 +1,19 @@
+… [39 lines elided] …
+  1) [chromium] › test/clients/role.spec.ts:102:3 › Roles tab test › should update client role description 
+    Error: expect(received).toBe(expected) // Object.is equality
+    Expected: "updated description"
+    Received: ""
+    Call Log:
+    - Timeout 15000ms exceeded while waiting on the predicate
+       at clients/role.ts:42
+      40 |   await expect
+      41 |     .poll(async () => getDescription(page).inputValue(), { timeout: 15_000 })
+    > 42 |     .toBe(value);
+         |      ^
+      43 | }
+      44 |
+      45 | export async function goToAssociatedRolesTab(page: Page) {
+        at assertDescriptionValue (/home/runner/work/keycloak/keycloak/js/apps/admin-ui/test/clients/role.ts:42:6)
+        at /home/runner/work/keycloak/keycloak/js/apps/admin-ui/test/clients/role.spec.ts:111:11
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+… [12 lines elided] …

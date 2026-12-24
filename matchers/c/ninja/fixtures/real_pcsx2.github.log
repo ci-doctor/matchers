@@ -1,0 +1,125 @@
+﻿2026-12-22T22:16:03.0255014Z Current runner version: '2.338.2'
+2026-12-22T22:16:03.0281219Z ##[group]Runner Image Provisioner
+2026-12-22T22:16:03.0282107Z Hosted Compute Agent
+2026-12-22T22:16:03.0282734Z Version: 20261207.648
+2026-12-22T22:16:03.0283484Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+2026-12-22T22:16:03.0284242Z Build Date: 2026-12-07T12:11:09Z
+2026-12-22T22:16:03.0285432Z Worker ID: {b287231a-c48b-4ea3-9302-c5d9dd85f415}
+2026-12-22T22:16:03.0286260Z Region: eastus
+2026-12-22T22:16:03.0286863Z Cloud: Azure
+2026-12-22T22:16:03.0287531Z ##[endgroup]
+2026-12-22T22:16:03.0289508Z ##[group]Operating System
+2026-12-22T22:16:03.0290279Z Ubuntu
+2026-12-22T22:16:03.9635049Z ##[group]Run actions/checkout@v7
+2026-12-22T22:16:03.9651554Z ##[endgroup]
+2026-12-22T22:16:24.2083248Z ##[group]Run ./.github/workflows/scripts/common/name-artifacts.sh
+2026-12-22T22:16:24.2162981Z ##[endgroup]
+2026-12-22T22:16:24.2366279Z ##[group]Run echo "timestamp=$(date -u "+%Y-%m-%d-%H;%M;%S")" >> $GITHUB_OUTPUT
+2026-12-22T22:16:24.2401791Z ##[endgroup]
+2026-12-22T22:16:24.2546260Z ##[group]Run actions/cache@v6
+2026-12-22T22:16:24.2550409Z ##[endgroup]
+2026-12-22T22:16:27.9050079Z ##[group]Run tools/retry.sh wget -qO- https://apt.llvm.org/llvm-snapshot.gpg.key | sudo tee /etc/apt/trusted.gpg.d/apt.llvm.org.asc
+2026-12-22T22:16:27.9095723Z ##[endgroup]
+2026-12-22T22:17:00.7373324Z ##[group]Run actions/cache@v6
+2026-12-22T22:17:00.7377756Z ##[endgroup]
+2026-12-22T22:17:04.9976039Z ##[group]Run cd bin/resources
+2026-12-22T22:17:05.0013247Z ##[endgroup]
+2026-12-22T22:17:05.9324144Z ##[group]Run cmake -B build -G Ninja \
+2026-12-22T22:17:05.9324661Z [36;1mcmake -B build -G Ninja \[0m
+2026-12-22T22:17:05.9325603Z [36;1m  -DCMAKE_BUILD_TYPE="Release" \[0m
+2026-12-22T22:17:05.9326099Z [36;1m  -DCMAKE_INTERPROCEDURAL_OPTIMIZATION=ON \[0m
+2026-12-22T22:17:05.9326684Z [36;1m  -DCMAKE_PREFIX_PATH="$HOME/deps" \[0m
+2026-12-22T22:17:05.9327168Z [36;1m  -DCMAKE_C_COMPILER=clang-17 \[0m
+2026-12-22T22:17:05.9327635Z [36;1m  -DCMAKE_CXX_COMPILER=clang++-17 \[0m
+2026-12-22T22:17:05.9328230Z [36;1m  -DCMAKE_EXE_LINKER_FLAGS_INIT="-fuse-ld=lld" \[0m
+2026-12-22T22:17:05.9328761Z [36;1m  -DCMAKE_MODULE_LINKER_FLAGS_INIT="-fuse-ld=lld" \[0m
+2026-12-22T22:17:05.9329351Z [36;1m  -DCMAKE_C_COMPILER_LAUNCHER=ccache \[0m
+2026-12-22T22:17:05.9329836Z [36;1m  -DCMAKE_CXX_COMPILER_LAUNCHER=ccache \[0m
+2026-12-22T22:17:05.9330359Z [36;1m  -DENABLE_SETCAP=OFF \[0m
+2026-12-22T22:17:05.9330799Z [36;1m  -DDISABLE_ADVANCE_SIMD=TRUE \[0m
+2026-12-22T22:17:05.9331420Z [36;1m  -DUSE_LINKED_FFMPEG=ON \[0m
+2026-12-22T22:17:05.9331883Z [36;1m  -DCMAKE_DISABLE_PRECOMPILE_HEADERS=ON \[0m
+2026-12-22T22:17:05.9332359Z [36;1m  $ADDITIONAL_CMAKE_ARGS[0m
+2026-12-22T22:17:05.9366693Z shell: /usr/bin/bash -e {0}
+2026-12-22T22:17:05.9367219Z env:
+2026-12-22T22:17:05.9367595Z   CCACHE_BASEDIR: /home/runner/work/pcsx2/pcsx2
+2026-12-22T22:17:05.9368200Z   CCACHE_DIR: /home/runner/work/pcsx2/pcsx2/.ccache
+2026-12-22T22:17:05.9368671Z   CCACHE_COMPRESS: true
+2026-12-22T22:17:05.9369040Z   CCACHE_COMPRESSLEVEL: 9
+2026-12-22T22:17:05.9369527Z   CCACHE_MAXSIZE: 100M
+2026-12-22T22:17:05.9369898Z   ADDITIONAL_CMAKE_ARGS: 
+2026-12-22T22:17:05.9370350Z ##[endgroup]
+2026-12-22T22:17:13.8914480Z ##[group]Run # Prepare the Cache
+2026-12-22T22:17:13.8915119Z [36;1m# Prepare the Cache[0m
+2026-12-22T22:17:13.8915405Z [36;1mccache -p[0m
+2026-12-22T22:17:13.8915648Z [36;1mccache -z[0m
+2026-12-22T22:17:13.8915880Z [36;1m# Build[0m
+2026-12-22T22:17:13.8916305Z [36;1mninja[0m
+2026-12-22T22:17:13.8916533Z [36;1m# Save the Cache[0m
+2026-12-22T22:17:13.8916784Z [36;1mccache -s[0m
+2026-12-22T22:17:13.8950073Z shell: /usr/bin/bash -e {0}
+2026-12-22T22:17:13.8950356Z env:
+2026-12-22T22:17:13.8950618Z   CCACHE_BASEDIR: /home/runner/work/pcsx2/pcsx2
+2026-12-22T22:17:13.8951009Z   CCACHE_DIR: /home/runner/work/pcsx2/pcsx2/.ccache
+2026-12-22T22:17:13.8951354Z   CCACHE_COMPRESS: true
+2026-12-22T22:17:13.8951608Z   CCACHE_COMPRESSLEVEL: 9
+2026-12-22T22:17:13.8951868Z   CCACHE_MAXSIZE: 100M
+2026-12-22T22:17:13.8952103Z ##[endgroup]
+2026-12-22T22:17:17.2535531Z [723/904] Generating pcsx2-qt_en-US.qm
+2026-12-22T22:17:17.2536560Z Updating '/home/runner/work/pcsx2/pcsx2/build/pcsx2-qt/pcsx2-qt_en-US.qm'...
+2026-12-22T22:17:17.2537699Z     Generated 13 translation(s) (13 finished and 0 unfinished)
+2026-12-22T22:17:17.3267597Z [724/904] Generating pcsx2-qt_cs-CZ.qm
+2026-12-22T22:17:17.3295636Z Updating '/home/runner/work/pcsx2/pcsx2/build/pcsx2-qt/pcsx2-qt_cs-CZ.qm'...
+2026-12-22T22:17:17.3347842Z Removed plural forms as the target language has less forms.
+2026-12-22T22:17:17.3375560Z If this sounds wrong, possibly the target language is not set or recognized.
+2026-12-22T22:17:17.3405842Z     Generated 5049 translation(s) (3195 finished and 1854 unfinished)
+2026-12-22T22:17:17.3435253Z [725/904] Generating pcsx2-qt_el-GR.qm
+2026-12-22T22:17:17.3437718Z Updating '/home/runner/work/pcsx2/pcsx2/build/pcsx2-qt/pcsx2-qt_el-GR.qm'...
+2026-12-22T22:17:17.3455608Z     Generated 5049 translation(s) (5049 finished and 0 unfinished)
+2026-12-22T22:17:17.3485556Z [726/904] Building CXX object common/CMakeFiles/common.dir/HTTPDownloaderCurl.cpp.o
+2026-12-22T22:17:17.3496137Z FAILED: [code=1] common/CMakeFiles/common.dir/HTTPDownloaderCurl.cpp.o 
+2026-12-22T22:17:17.3531709Z ccache /usr/bin/clang++-17 -DCPUINFO_SUPPORTED_PLATFORM=1 -DENABLE_OPENGL -DENABLE_VULKAN -DHAS_LIBBACKTRACE=1 -DWAYLAND_API -DX11_API -D_M_X86=1 -D__POSIX__ -I/usr/include/dbus-1.0 -I/usr/lib/x86_64-linux-gnu/dbus-1.0/include -I/home/runner/work/pcsx2/pcsx2/common/../3rdparty/include -I/home/runner/work/pcsx2/pcsx2/common/.. -I/home/runner/work/pcsx2/pcsx2/3rdparty/cpuinfo/include -I/home/runner/work/pcsx2/pcsx2/3rdparty/fmt/include -I/home/runner/work/pcsx2/pcsx2/3rdparty/fast_float/include -isystem /home/runner/deps/include -DFMT_USE_EXCEPTIONS=0 -DFMT_USE_RTTI=0 -O3 -DNDEBUG -std=gnu++20 -flto=thin -fPIC -msse -msse2 -msse4.1 -mfxsr -pipe -fvisibility=hidden -pthread -fno-exceptions -g1 -Wall -Wextra -Wno-unused-function -Wno-unused-parameter -Wno-missing-field-initializers -MD -MT common/CMakeFiles/common.dir/HTTPDownloaderCurl.cpp.o -MF common/CMakeFiles/common.dir/HTTPDownloaderCurl.cpp.o.d -o common/CMakeFiles/common.dir/HTTPDownloaderCurl.cpp.o -c /home/runner/work/pcsx2/pcsx2/common/HTTPDownloaderCurl.cpp
+2026-12-22T22:17:17.3545477Z In file included from ../common/HTTPDownloaderCurl.cpp:4:
+2026-12-22T22:17:17.3576197Z ../common/HTTPDownloaderCurl.h:21:7: error: virtual function 'WaitForEvent' has a different return type ('bool') than the function it overrides (which has return type 'void')
+2026-12-22T22:17:17.3605499Z    21 |         bool WaitForEvent(int timeout_milliseconds) override;
+2026-12-22T22:17:17.3625486Z       |         ~~~~ ^
+2026-12-22T22:17:17.3646095Z ../common/HTTPDownloader.h:80:15: note: overridden virtual function is here
+2026-12-22T22:17:17.3647062Z    80 |         virtual void WaitForEvent(int timeout_milliseconds = DEFAULT_POLL_INTERVAL) = 0;
+2026-12-22T22:17:17.3647723Z       |                 ~~~~ ^
+2026-12-22T22:17:17.3648255Z 1 error generated.
+2026-12-22T22:17:17.3648788Z [727/904] Generating pcsx2-qt_de-DE.qm
+2026-12-22T22:17:17.3649563Z Updating '/home/runner/work/pcsx2/pcsx2/build/pcsx2-qt/pcsx2-qt_de-DE.qm'...
+2026-12-22T22:17:17.3650347Z     Generated 5049 translation(s) (4837 finished and 212 unfinished)
+2026-12-22T22:17:17.3650995Z [728/904] Generating pcsx2-qt_es-419.qm
+2026-12-22T22:17:17.3651766Z Updating '/home/runner/work/pcsx2/pcsx2/build/pcsx2-qt/pcsx2-qt_es-419.qm'...
+2026-12-22T22:17:17.3652535Z     Generated 5049 translation(s) (5049 finished and 0 unfinished)
+2026-12-22T22:17:17.3653140Z [729/904] Generating pcsx2-qt_en-fg.qm
+2026-12-22T22:17:17.3653931Z Updating '/home/runner/work/pcsx2/pcsx2/build/pcsx2-qt/pcsx2-qt_en-fg.qm'...
+2026-12-22T22:17:17.3654602Z     Generated 5049 translation(s) (0 finished and 5049 unfinished)
+2026-12-22T22:17:17.4139860Z [730/904] Generating pcsx2-qt_es-ES.qm
+2026-12-22T22:17:17.4140678Z Updating '/home/runner/work/pcsx2/pcsx2/build/pcsx2-qt/pcsx2-qt_es-ES.qm'...
+2026-12-22T22:17:17.4141560Z     Generated 5049 translation(s) (5049 finished and 0 unfinished)
+2026-12-22T22:17:17.4185454Z [731/904] Generating pcsx2-qt_fa-IR.qm
+2026-12-22T22:17:17.4186229Z Updating '/home/runner/work/pcsx2/pcsx2/build/pcsx2-qt/pcsx2-qt_fa-IR.qm'...
+2026-12-22T22:17:17.4186907Z Removed plural forms as the target language has less forms.
+2026-12-22T22:17:17.4187401Z If this sounds wrong, possibly the target language is not set or recognized.
+2026-12-22T22:17:17.4188191Z     Generated 5049 translation(s) (2805 finished and 2244 unfinished)
+2026-12-22T22:17:17.4188620Z ninja: build stopped: subcommand failed.
+2026-12-22T22:17:17.4207723Z ##[error]Process completed with exit code 1.
+2026-12-22T22:17:17.4345281Z Post job cleanup.
+2026-12-22T22:17:17.5261707Z [command]/usr/bin/git version
+2026-12-22T22:17:17.5302075Z git version 2.56.1
+2026-12-22T22:17:17.5343868Z Temporarily overriding HOME='/home/runner/work/_temp/07b777d3-ac3d-48a8-bc65-b96ab5db4e0c' before making global git config changes
+2026-12-22T22:17:17.5345522Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-22T22:17:17.5349921Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/pcsx2/pcsx2
+2026-12-22T22:17:17.5384252Z Removing SSH command configuration
+2026-12-22T22:17:17.5391168Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-22T22:17:17.5429563Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-22T22:17:17.5692396Z Removing HTTP extra header
+2026-12-22T22:17:17.5698439Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-22T22:17:17.5735156Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-22T22:17:17.6273292Z /github/runner_temp/git-credentials-a50574a3-bf91-4612-b863-e5918467ed2f.config
+2026-12-22T22:17:17.6282640Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-a50574a3\-bf91\-4612\-b863\-e5918467ed2f\.config
+2026-12-22T22:17:17.6319345Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-22T22:17:17.6575030Z Removing credentials config '/home/runner/work/_temp/git-credentials-a50574a3-bf91-4612-b863-e5918467ed2f.config'
+2026-12-22T22:17:17.6743875Z Cleaning up orphan processes

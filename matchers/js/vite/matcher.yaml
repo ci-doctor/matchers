@@ -7,5 +7,7 @@ outputs:
     description: >-
       vite build failing - error during build: and the Rollup or Rolldown error under it, such as
       an import it could not resolve or a plugin that threw.
-    match: {regex: '^error during build:$'}
-    window: {after: 6}
+    match: {regex: '(^|\s)error during build:\s*$'}
+    window:
+      until: {regex: '^\S*\s+at .+:\d+:\d+\)?$|ELIFECYCLE|^npm (ERR!|error) |^error Command failed'}
+      max_lines: 25

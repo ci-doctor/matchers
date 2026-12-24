@@ -1,0 +1,23 @@
+16.88 → Some build tools may be needed for Python packages...
+16.88 → Trying tier: hash-verified (uv.lock) ...
+16.88 → (this resolves + downloads the curated [all] set — first run on a
+16.88 →  fresh venv can take 1-5 minutes; uv prints progress below)
+17.03 Resolving despite existing lockfile due to removal of global exclude newer
+19.48 Resolved 250 packages in 2.45s
+19.57 error: The lockfile at `uv.lock` needs to be updated, but `--locked` was provided.
+19.57 
+19.57 hint: To update the lockfile, run `uv lock`.
+19.58 ⚠ uv.lock sync failed (see uv output above), falling back to PyPI resolve...
+19.63 → Trying tier: all ...
+22.16 ✓ Main package installed (all)
+22.16 ✓ Main package installed
+22.16 ✓ All dependencies installed
+22.16 → Installing Node.js dependencies (browser tools)...
+38.51 ✗ npm install failed or timed out; Node.js dependencies were not installed
+------
+Dockerfile:22
+--------------------
+  20 |         rm -rf /var/lib/apt/lists/*
+  21 |     RUN ls -la
+  22 | >>> RUN curl -fsSL https://hermes-agent.nousresearch.com/install.sh | bash -s -- --branch v2026.8.3
+

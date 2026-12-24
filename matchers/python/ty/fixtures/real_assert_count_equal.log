@@ -1,0 +1,16 @@
+$ ty check test.py
+error[invalid-argument-type]: Argument to bound method `TestCase.assertCountEqual` is incorrect
+ --> test.py:7:31
+  |
+7 |         self.assertCountEqual(x, 'user')
+  |                               ^ Expected `Iterable[Any]`, found `str | None`
+info: element `None` of union `str | None` is not assignable to `Iterable[Any]`
+info: └── type `None` is not assignable to protocol `Iterable[Any]`
+info:     └── protocol member `__iter__` is not defined on type `None`
+info: Method defined here
+   --> stdlib/unittest/case.pyi:529:9
+    |
+529 |     def assertCountEqual(self, first: Iterable[Any], second: Iterable[Any], msg: Any = None) -> None:
+    |         ^^^^^^^^^^^^^^^^       -------------------- Parameter declared here
+
+Found 1 diagnostic

@@ -1,0 +1,141 @@
+﻿2026-12-23T19:22:12.3628250Z Current runner version: '2.339.1'
+2026-12-23T19:22:12.3634105Z Runner name: 'ubuntu-x64-large_i-0794826e536cef9ba'
+2026-12-23T19:22:12.3634803Z Runner group name: 'self-hosted-prod'
+2026-12-23T19:22:12.3635533Z Machine name: 'ip-192-0-2-1'
+2026-12-23T19:22:12.3651038Z ##[group]Operating System
+2026-12-23T19:22:12.3651683Z Distribution: Ubuntu 24.04.5 LTS
+2026-12-23T19:22:12.3652319Z Architecture: x86_64
+2026-12-23T19:22:12.3652746Z ##[endgroup]
+2026-12-23T19:22:12.3653177Z ##[group]Runner Image
+2026-12-23T19:22:12.3653654Z AMI id: ami-09ad9cda5c770afd2
+2026-12-23T19:22:12.3654112Z ##[endgroup]
+2026-12-23T19:22:12.3654527Z ##[group]EC2
+2026-12-23T19:22:15.0464308Z ##[group]Run '/opt/actions-runner/hook_job_started.sh'
+2026-12-23T19:22:15.0486870Z ##[endgroup]
+2026-12-23T19:22:16.1807432Z ##[group]Run actions/checkout@v6
+2026-12-23T19:22:16.1821171Z ##[endgroup]
+2026-12-23T19:22:21.0830145Z ##[group]Run ./.github/actions/setup-go
+2026-12-23T19:22:21.0838702Z ##[endgroup]
+2026-12-23T19:22:21.1047314Z ##[group]Run actions/setup-go@v6.5.0
+2026-12-23T19:22:21.1055644Z ##[endgroup]
+2026-12-23T19:22:29.1067035Z ##[group]Run grafana/shared-workflows/actions/create-github-app-token@46f48da11e78ebdba7a8747ae456b11062fac83e
+2026-12-23T19:22:29.1074596Z ##[endgroup]
+2026-12-23T19:22:29.1105256Z ##[group]Run RAW_NAME="${WORKFLOW_REF}"
+2026-12-23T19:22:29.1134019Z ##[endgroup]
+2026-12-23T19:22:29.1306602Z ##[group]Run actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3
+2026-12-23T19:22:29.1317564Z ##[endgroup]
+2026-12-23T19:22:29.3298303Z ##[group]Run actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3
+2026-12-23T19:22:29.3309112Z ##[endgroup]
+2026-12-23T19:22:29.5255389Z ##[group]Run ${GITHUB_ACTION_PATH}/auth_vault.sh
+2026-12-23T19:22:29.5332013Z ##[endgroup]
+2026-12-23T19:22:29.8963523Z ##[group]Run ${GITHUB_ACTION_PATH}/create_token.sh
+2026-12-23T19:22:29.9014505Z ##[endgroup]
+2026-12-23T19:22:30.9905443Z ##[group]Run ./.github/actions/setup-enterprise
+2026-12-23T19:22:30.9914422Z ##[endgroup]
+2026-12-23T19:22:30.9947119Z ##[group]Run actions/setup-go@v6.5.0
+2026-12-23T19:22:30.9955720Z ##[endgroup]
+2026-12-23T19:22:31.1220376Z ##[group]Run RETRIES="5"
+2026-12-23T19:22:31.1220761Z [36;1mRETRIES="5"[0m
+2026-12-23T19:22:31.1221106Z [36;1mgrafana_root="$(cd "$GRAFANA_PATH" && pwd)"[0m
+2026-12-23T19:22:31.1221465Z [36;1m[0m
+2026-12-23T19:22:31.1221910Z [36;1m# Authenticate with a one-off header, so the token is not stored in the clone's git config.[0m
+2026-12-23T19:22:31.1222488Z [36;1mauth="$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 | tr -d '\n')"[0m
+2026-12-23T19:22:31.1222918Z [36;1mecho "::add-mask::$auth"[0m
+2026-12-23T19:22:31.1223282Z [36;1mclone_args=()[0m
+2026-12-23T19:22:31.1223597Z [36;1mif [ -n "$REF" ]; then[0m
+2026-12-23T19:22:31.1223954Z [36;1m  clone_args=(--depth 1 --branch "$REF")[0m
+2026-12-23T19:22:31.1224324Z [36;1mfi[0m
+2026-12-23T19:22:31.1224596Z [36;1m[0m
+2026-12-23T19:22:31.1224886Z [36;1mfor i in $(seq 1 $RETRIES); do[0m
+2026-12-23T19:22:31.1225225Z [36;1m  echo "Attempt $i to clone..."[0m
+2026-12-23T19:22:31.1225601Z [36;1m[0m
+2026-12-23T19:22:31.1226238Z [36;1m  if git -c "http.https://github.com/.extraheader=AUTHORIZATION: basic $auth" clone "${clone_args[@]}" https://github.com/grafana/grafana-enterprise.git "$ENTERPRISE_PATH"; then[0m
+2026-12-23T19:22:31.1226945Z [36;1m    echo "Clone succeeded on attempt $i"[0m
+2026-12-23T19:22:31.1227302Z [36;1m    break[0m
+2026-12-23T19:22:31.1227596Z [36;1m  fi[0m
+2026-12-23T19:22:31.1227875Z [36;1m[0m
+2026-12-23T19:22:31.1228517Z [36;1m  if [ $i -eq $RETRIES ]; then[0m
+2026-12-23T19:22:31.1229049Z [36;1m    echo "Clone failed after $RETRIES attempts, failing pipeline."[0m
+2026-12-23T19:22:31.1229577Z [36;1m    exit 1[0m
+2026-12-23T19:22:31.1229876Z [36;1m  fi[0m
+2026-12-23T19:22:31.1230151Z [36;1m[0m
+2026-12-23T19:22:31.1230455Z [36;1m  sleep "$i"[0m
+2026-12-23T19:22:31.1230742Z [36;1mdone[0m
+2026-12-23T19:22:31.1231018Z [36;1m[0m
+2026-12-23T19:22:31.1231288Z [36;1mcd "$ENTERPRISE_PATH"[0m
+2026-12-23T19:22:31.1231658Z [36;1m[0m
+2026-12-23T19:22:31.1231979Z [36;1m# With an explicit ref the clone already checked it out.[0m
+2026-12-23T19:22:31.1232383Z [36;1mfor i in $(seq 1 $RETRIES); do[0m
+2026-12-23T19:22:31.1232742Z [36;1m  if [ -n "$REF" ]; then[0m
+2026-12-23T19:22:31.1233079Z [36;1m    break[0m
+2026-12-23T19:22:31.1233357Z [36;1m  fi[0m
+2026-12-23T19:22:31.1233668Z [36;1m  echo "Attempt $i to checkout..."[0m
+2026-12-23T19:22:31.1233990Z [36;1m[0m
+2026-12-23T19:22:31.1234375Z [36;1m  if git checkout ${GITHUB_HEAD_REF}; then[0m
+2026-12-23T19:22:31.1234754Z [36;1m    echo "checked out ${GITHUB_HEAD_REF}"[0m
+2026-12-23T19:22:31.1235181Z [36;1m  elif git checkout ${GITHUB_BASE_REF}; then[0m
+2026-12-23T19:22:31.1235535Z [36;1m    echo "checked out ${GITHUB_BASE_REF}"[0m
+2026-12-23T19:22:31.1272485Z ##[endgroup]
+2026-12-23T19:22:35.7126456Z ##[group]Run make build-go
+2026-12-23T19:22:35.7126828Z [36;1mmake build-go[0m
+2026-12-23T19:22:35.7127199Z [36;1mbuild_info=$(go version -m "bin/$GOOS/$GOARCH/grafana$(go env GOEXE)")[0m
+2026-12-23T19:22:35.7127578Z [36;1mgrep -Fx $'\tbuild\tGOOS='"$GOOS" <<< "$build_info"[0m
+2026-12-23T19:22:35.7127917Z [36;1mgrep -Fx $'\tbuild\tGOARCH='"$GOARCH" <<< "$build_info"[0m
+2026-12-23T19:22:35.7128408Z [36;1mif [ -n "$GOARM" ]; then[0m
+2026-12-23T19:22:35.7128707Z [36;1m  grep -E $'^\tbuild\tGOARM='"${GOARM}(,|$)" <<< "$build_info"[0m
+2026-12-23T19:22:35.7129001Z [36;1mfi[0m
+2026-12-23T19:22:35.7148297Z shell: /usr/bin/bash -e {0}
+2026-12-23T19:22:35.7148551Z env:
+2026-12-23T19:22:35.7148924Z   YE_BUILD_GO_AWS_ACCESS_KEY_ID: ***
+2026-12-23T19:22:35.7149274Z   YE_BUILD_GO_AWS_SECRET_ACCESS_KEY: ***
+2026-12-23T19:22:35.7151734Z   YE_BUILD_GO_AWS_SESSION_TOKEN: ***
+2026-12-23T19:22:35.7151991Z   YE_BUILD_GO_AWS_REGION: us-west-2
+2026-12-23T19:22:35.7152289Z   YE_BUILD_GO_AWS_PROFILE: build_go-admin
+2026-12-23T19:22:35.7152731Z   YE_BUILD_GO_SSH_HOST: 192.0.2.1
+2026-12-23T19:22:35.7153015Z   YE_BUILD_GO_SSH_KEY: /home/user/.ssh/build_go-admin
+2026-12-23T19:22:35.7153668Z   YE_BUILD_GO_NPM_TOKEN: ***
+2026-12-23T19:22:35.7154289Z   YE_BUILD_GO_PYPI_TOKEN: ***
+2026-12-23T19:22:35.7154535Z   GOTOOLCHAIN: local
+2026-12-23T19:22:35.7154765Z   CGO_ENABLED: 0
+2026-12-23T19:22:35.7155024Z   GOOS: linux
+2026-12-23T19:22:35.7155284Z   GOARCH: arm
+2026-12-23T19:22:35.7155538Z   GOARM: 7
+2026-12-23T19:22:35.7155807Z ##[endgroup]
+2026-12-23T19:23:00.8557892Z go: downloading github.com/GoogleCloudPlatform/opentelemetry-operations-go/detectors/gcp v1.38.0
+2026-12-23T19:23:00.8722284Z go: downloading github.com/tidwall/match v1.1.1
+2026-12-23T19:23:00.8725746Z go: downloading github.com/tidwall/pretty v1.2.1
+2026-12-23T19:23:00.8791083Z go: downloading github.com/mitchellh/go-homedir v1.1.0
+2026-12-23T19:23:00.8873954Z go: downloading github.com/sercand/kuberesolver/v6 v6.0.1
+2026-12-23T19:23:00.8910702Z go: downloading github.com/envoyproxy/go-control-plane/envoy v1.40.1-0.20261014170222-9c4befd3c419
+2026-12-23T19:23:00.9075232Z go: downloading github.com/spiffe/go-spiffe/v2 v2.8.2
+2026-12-23T19:23:01.3975002Z go: downloading github.com/envoyproxy/go-control-plane v0.14.0
+2026-12-23T19:23:01.4294101Z go: downloading github.com/cncf/xds/go v0.0.0-20260202195803-dba9d589def2
+2026-12-23T19:23:01.4394516Z go: downloading modernc.org/mathutil v1.7.1
+2026-12-23T19:23:01.4563817Z go: downloading modernc.org/memory v1.12.1
+2026-12-23T19:23:01.4602838Z go: downloading github.com/remyoudompheng/bigfft v0.0.0-20230129092748-24d4a6f8daec
+2026-12-23T19:26:12.5178564Z # github.com/grafana/grafana-enterprise/pkg/rendering
+2026-12-23T19:26:12.5235090Z ##[error]../grafana-enterprise/pkg/rendering/client.go:95:47: opts.RequestTimeout undefined (type contracts.RequestOptions has no field or method RequestTimeout)
+2026-12-23T19:26:12.5247567Z ##[error]../grafana-enterprise/pkg/rendering/client.go:153:29: undefined: rendering.BuildImageRendererURL
+2026-12-23T19:26:27.0110913Z make: *** [Makefile:339: build-go] Error 1
+2026-12-23T19:26:27.0119768Z ##[error]Process completed with exit code 2.
+2026-12-23T19:26:27.0214862Z ##[group]Run actions/checkout@v6
+2026-12-23T19:26:27.0215110Z with:
+2026-12-23T19:26:27.0215319Z   persist-credentials: false
+2026-12-23T19:26:27.0215557Z   repository: grafana/grafana
+2026-12-23T19:26:27.0217267Z   token: ***
+2026-12-23T19:26:27.0217463Z   ssh-strict: true
+2026-12-23T19:26:27.0217663Z   ssh-user: git
+2026-12-23T19:26:27.0217856Z   clean: true
+2026-12-23T19:26:27.0218224Z   sparse-checkout-cone-mode: true
+2026-12-23T19:26:27.0218470Z   fetch-depth: 1
+2026-12-23T19:26:27.0218674Z   fetch-tags: false
+2026-12-23T19:26:27.0218889Z   show-progress: true
+2026-12-23T19:26:27.0226072Z ##[endgroup]
+2026-12-23T19:26:28.2856772Z ##[group]Run make build-go
+2026-12-23T19:26:28.2884748Z ##[endgroup]
+2026-12-23T19:26:43.7328448Z ##[group]Run '/opt/actions-runner/hook_job_completed.sh'
+2026-12-23T19:26:43.7344089Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-23T19:26:43.7344402Z ##[endgroup]
+2026-12-23T19:26:43.7678777Z Running job-completed scripts
+2026-12-23T19:26:43.7679233Z Done
+2026-12-23T19:26:43.7726820Z Cleaning up orphan processes

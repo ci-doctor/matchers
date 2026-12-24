@@ -1,0 +1,315 @@
+2026-12-22T07:18:00.0504230Z Current runner version: '2.339.1'
+2026-12-22T07:18:00.0511067Z Runner name: 'ubuntu-x64_i-0c4456c5bca7df59e'
+2026-12-22T07:18:00.0511826Z Runner group name: 'self-hosted-prod'
+2026-12-22T07:18:00.0512761Z Machine name: 'ip-172-16-140-60'
+2026-12-22T07:18:00.0531181Z ##[group]Operating System
+2026-12-22T07:18:00.0532054Z Distribution: Ubuntu 24.04.5 LTS
+2026-12-22T07:18:00.0532737Z Architecture: x86_64
+2026-12-22T07:18:00.0533377Z ##[endgroup]
+2026-12-22T07:18:00.0533908Z ##[group]Runner Image
+2026-12-22T07:18:00.0534431Z AMI id: ami-09ad9cda5c770afd2
+2026-12-22T07:18:00.0535000Z ##[endgroup]
+2026-12-22T07:18:00.0535483Z ##[group]EC2
+2026-12-22T07:18:00.0535967Z Instance type: m7i.xlarge
+2026-12-22T07:18:00.0536510Z Availability zone: us-east-2b
+2026-12-22T07:18:00.0537039Z ##[endgroup]
+2026-12-22T07:18:00.0538117Z ##[group]GITHUB_TOKEN Permissions
+2026-12-22T07:18:00.0540343Z Contents: read
+2026-12-22T07:18:00.0540879Z Metadata: read
+2026-12-22T07:18:00.0541554Z PullRequests: read
+2026-12-22T07:18:00.0542137Z ##[endgroup]
+2026-12-22T07:18:00.0544234Z Secret source: Actions
+2026-12-22T07:18:00.0545147Z Cache mode: write
+2026-12-22T07:18:00.0545746Z Prepare workflow directory
+2026-12-22T07:18:00.1254273Z Prepare all required actions
+2026-12-22T07:18:00.1350956Z Getting action download info
+2026-12-22T07:18:00.4209526Z Download action repository 'actions/checkout@11d5960a326750d5838078e36cf38b85af677262' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-22T07:18:01.8518002Z Uses: grafana/loki-release/.github/workflows/check.yml@0504e3500489153335c44e2570e9207b310ba8e8
+2026-12-22T07:18:01.8522749Z ##[group] Inputs
+2026-12-22T07:18:01.8523401Z   build_image: golang:1.27.5
+2026-12-22T07:18:01.8524014Z   golang_ci_lint_version: v2.14.0
+2026-12-22T07:18:01.8524778Z   release_lib_ref: 0504e3500489153335c44e2570e9207b310ba8e8
+2026-12-22T07:18:01.8525827Z   skip_validation: false
+2026-12-22T07:18:01.8526484Z   use_github_app_token: true
+2026-12-22T07:18:01.8527072Z ##[endgroup]
+2026-12-22T07:18:01.8527682Z Complete job name: check / integration
+2026-12-22T07:18:01.9092635Z A job started hook has been configured by the self-hosted runner administrator
+2026-12-22T07:18:01.9230112Z ##[group]Run '/opt/actions-runner/hook_job_started.sh'
+2026-12-22T07:18:01.9256234Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-22T07:18:01.9257422Z ##[endgroup]
+2026-12-22T07:18:01.9782827Z Running job-started scripts
+2026-12-22T07:18:03.4983223Z Done
+2026-12-22T07:18:03.5144891Z ##[group]Checking docker version
+2026-12-22T07:18:03.5159296Z ##[command]/usr/bin/docker version --format '{{.Server.APIVersion}}'
+2026-12-22T07:18:04.4298220Z '1.48'
+2026-12-22T07:18:04.4314508Z Docker daemon API version: '1.48'
+2026-12-22T07:18:04.4315198Z ##[command]/usr/bin/docker version --format '{{.Client.APIVersion}}'
+2026-12-22T07:18:04.4469346Z '1.48'
+2026-12-22T07:18:04.4475027Z Docker client API version: '1.48'
+2026-12-22T07:18:04.4480853Z ##[endgroup]
+2026-12-22T07:18:04.4483209Z ##[group]Clean up resources from previous jobs
+2026-12-22T07:18:04.4487834Z ##[command]/usr/bin/docker ps --all --quiet --no-trunc --filter "label=6024e4"
+2026-12-22T07:18:04.4626873Z ##[command]/usr/bin/docker network prune --force --filter "label=6024e4"
+2026-12-22T07:18:04.4747698Z ##[endgroup]
+2026-12-22T07:18:04.4748088Z ##[group]Create local container network
+2026-12-22T07:18:04.4756046Z ##[command]/usr/bin/docker network create --label 6024e4 github_network_b2b091cd7f4f470e8e04a3b03bf656d7
+2026-12-22T07:18:04.5395268Z 73254759023a211288579be30a4609ad8b890481a30c5cd9d22e104d2a0a04e3
+2026-12-22T07:18:04.5406447Z ##[endgroup]
+2026-12-22T07:18:04.5429995Z ##[group]Starting job container
+2026-12-22T07:18:04.5452283Z ##[command]/usr/bin/docker pull golang:1.27.5
+2026-12-22T07:18:06.7334578Z 1.27.5: Pulling from library/golang
+2026-12-22T07:18:07.4055448Z b0a8c25fcc4a: Pulling fs layer
+2026-12-22T07:18:07.4056224Z 698d49b613c7: Pulling fs layer
+2026-12-22T07:18:07.4056966Z dd02494ead16: Pulling fs layer
+2026-12-22T07:18:07.4057492Z a77ffc89b04d: Pulling fs layer
+2026-12-22T07:18:07.4058572Z 690722e8f1df: Pulling fs layer
+2026-12-22T07:18:07.4059357Z 3cdf38d62764: Pulling fs layer
+2026-12-22T07:18:07.4059896Z 4f4fb700ef54: Pulling fs layer
+2026-12-22T07:18:08.0232111Z 3cdf38d62764: Verifying Checksum
+2026-12-22T07:18:08.0233170Z 3cdf38d62764: Download complete
+2026-12-22T07:18:08.0253394Z 4f4fb700ef54: Download complete
+2026-12-22T07:18:09.7712045Z b0a8c25fcc4a: Verifying Checksum
+2026-12-22T07:18:09.7720228Z b0a8c25fcc4a: Download complete
+2026-12-22T07:18:09.9796281Z 698d49b613c7: Verifying Checksum
+2026-12-22T07:18:09.9799689Z 698d49b613c7: Download complete
+2026-12-22T07:18:11.0263978Z b0a8c25fcc4a: Pull complete
+2026-12-22T07:18:11.0594689Z dd02494ead16: Verifying Checksum
+2026-12-22T07:18:11.5664557Z dd02494ead16: Download complete
+2026-12-22T07:18:11.5665208Z 698d49b613c7: Pull complete
+2026-12-22T07:18:13.2546114Z dd02494ead16: Pull complete
+2026-12-22T07:18:15.1142478Z 690722e8f1df: Verifying Checksum
+2026-12-22T07:18:44.8010030Z 690722e8f1df: Download complete
+2026-12-22T07:18:44.8011010Z a77ffc89b04d: Verifying Checksum
+2026-12-22T07:18:46.6152917Z a77ffc89b04d: Download complete
+2026-12-22T07:18:46.6153509Z a77ffc89b04d: Pull complete
+2026-12-22T07:18:49.8106577Z 690722e8f1df: Pull complete
+2026-12-22T07:18:49.8231071Z 3cdf38d62764: Pull complete
+2026-12-22T07:18:49.8358397Z 4f4fb700ef54: Pull complete
+2026-12-22T07:18:49.8423950Z Digest: sha256:3e9fdd830830e9c6005d172aefd8a14aa1fd193c9975c6cb244b7810173f6d1a
+2026-12-22T07:18:49.8448068Z Status: Downloaded newer image for golang:1.27.5
+2026-12-22T07:18:49.8462260Z docker.io/library/golang:1.27.5
+2026-12-22T07:18:49.8538165Z ##[command]/usr/bin/docker create --name 7a33925b2f2046599b295d77dfc8c9b6_golang1275_3bf4e1 --label 6024e4 --workdir /__w/loki/loki --network github_network_b2b091cd7f4f470e8e04a3b03bf656d7  -e "HOME=/github/home" -e GITHUB_ACTIONS=true -e CI=true -v "/var/run/docker.sock":"/var/run/docker.sock" -v "/opt/actions-runner/_work":"/__w" -v "/opt/actions-runner/externals":"/__e":ro -v "/opt/actions-runner/_work/_temp":"/__w/_temp" -v "/opt/actions-runner/_work/_actions":"/__w/_actions" -v "/opt/hostedtoolcache":"/__t" -v "/opt/actions-runner/_work/_temp/_github_home":"/github/home" -v "/opt/actions-runner/_work/_temp/_github_workflow":"/github/workflow" --entrypoint "tail" golang:1.27.5 "-f" "/dev/null"
+2026-12-22T07:18:53.5517376Z 7f3b383d1879bd1ca238f7663049dc21baeabc06a4aa75a0af32e9e6a4ac18e7
+2026-12-22T07:18:53.5537650Z ##[command]/usr/bin/docker start 7f3b383d1879bd1ca238f7663049dc21baeabc06a4aa75a0af32e9e6a4ac18e7
+2026-12-22T07:18:54.1747083Z 7f3b383d1879bd1ca238f7663049dc21baeabc06a4aa75a0af32e9e6a4ac18e7
+2026-12-22T07:18:54.1760372Z ##[command]/usr/bin/docker ps --all --filter id=7f3b383d1879bd1ca238f7663049dc21baeabc06a4aa75a0af32e9e6a4ac18e7 --filter status=running --no-trunc --format "{{.ID}} {{.Status}}"
+2026-12-22T07:18:54.1878202Z 7f3b383d1879bd1ca238f7663049dc21baeabc06a4aa75a0af32e9e6a4ac18e7 Up Less than a second
+2026-12-22T07:18:54.1892074Z ##[command]/usr/bin/docker inspect --format "{{range .Config.Env}}{{println .}}{{end}}" 7f3b383d1879bd1ca238f7663049dc21baeabc06a4aa75a0af32e9e6a4ac18e7
+2026-12-22T07:18:54.2026643Z CI=true
+2026-12-22T07:18:54.2027242Z HOME=/github/home
+2026-12-22T07:18:54.2027664Z GITHUB_ACTIONS=true
+2026-12-22T07:18:54.2028249Z PATH=/go/bin:/usr/local/go/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+2026-12-22T07:18:54.2029044Z GOLANG_VERSION=1.27.5
+2026-12-22T07:18:54.2029464Z GOTOOLCHAIN=local
+2026-12-22T07:18:54.2029844Z GOPATH=/go
+2026-12-22T07:18:54.2043991Z ##[endgroup]
+2026-12-22T07:18:54.2053042Z ##[group]Waiting for all services to be ready
+2026-12-22T07:18:54.2054772Z ##[endgroup]
+2026-12-22T07:18:54.2217323Z ##[group]Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+2026-12-22T07:18:54.2217958Z with:
+2026-12-22T07:18:54.2218436Z   path: release
+2026-12-22T07:18:54.2219100Z   persist-credentials: false
+2026-12-22T07:18:54.2221440Z   token: ***
+2026-12-22T07:18:54.2221765Z   ssh-strict: true
+2026-12-22T07:18:54.2222091Z   ssh-user: git
+2026-12-22T07:18:54.2222560Z   clean: true
+2026-12-22T07:18:54.2222860Z   sparse-checkout-cone-mode: true
+2026-12-22T07:18:54.2223229Z   fetch-depth: 1
+2026-12-22T07:18:54.2223543Z   fetch-tags: false
+2026-12-22T07:18:54.2223855Z   show-progress: true
+2026-12-22T07:18:54.2224172Z   lfs: false
+2026-12-22T07:18:54.2224454Z   submodules: false
+2026-12-22T07:18:54.2224766Z   set-safe-directory: true
+2026-12-22T07:18:54.2225111Z   allow-unsafe-pr-checkout: false
+2026-12-22T07:18:54.2225447Z env:
+2026-12-22T07:18:54.2225810Z   RELEASE_LIB_REF: 0504e3500489153335c44e2570e9207b310ba8e8
+2026-12-22T07:18:54.2226381Z   BUILD_IN_CONTAINER: false
+2026-12-22T07:18:54.2227019Z   SKIP_VALIDATION: false
+2026-12-22T07:18:54.2227462Z   EC_INTEGRATION_AWS_ACCESS_KEY_ID: ***
+2026-12-22T07:18:54.2227969Z   EC_INTEGRATION_AWS_SECRET_ACCESS_KEY: ***
+2026-12-22T07:18:54.2231523Z   EC_INTEGRATION_AWS_SESSION_TOKEN: ***
+2026-12-22T07:18:54.2231925Z   EC_INTEGRATION_AWS_REGION: us-west-2
+2026-12-22T07:18:54.2232351Z   EC_INTEGRATION_AWS_PROFILE: integration-admin
+2026-12-22T07:18:54.2232790Z   EC_INTEGRATION_SSH_HOST: 192.0.2.10
+2026-12-22T07:18:54.2233195Z   EC_INTEGRATION_SSH_KEY: /home/ubuntu/.ssh/integration-admin
+2026-12-22T07:18:54.2233985Z   EC_INTEGRATION_NPM_TOKEN: ***
+2026-12-22T07:18:54.2234823Z   EC_INTEGRATION_PYPI_TOKEN: ***
+2026-12-22T07:18:54.2235219Z ##[endgroup]
+2026-12-22T07:18:54.2281614Z ##[command]/usr/bin/docker exec  7f3b383d1879bd1ca238f7663049dc21baeabc06a4aa75a0af32e9e6a4ac18e7 sh -c "cat /etc/*release | grep ^ID"
+2026-12-22T07:18:54.4485666Z Syncing repository: grafana/loki
+2026-12-22T07:18:54.4488174Z ##[group]Getting Git version info
+2026-12-22T07:18:54.4489102Z Working directory is '/__w/loki/loki/release'
+2026-12-22T07:18:54.4490235Z [command]/usr/bin/git version
+2026-12-22T07:18:54.4490768Z git version 2.47.3
+2026-12-22T07:18:54.4492462Z ##[endgroup]
+2026-12-22T07:18:54.4494098Z Temporarily overriding HOME='/__w/_temp/70e0d2aa-fc0f-4892-b285-53799ca4d590' before making global git config changes
+2026-12-22T07:18:54.4494968Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-22T07:18:54.4495559Z [command]/usr/bin/git config --global --add safe.directory /__w/loki/loki/release
+2026-12-22T07:18:54.4515080Z ##[group]Initializing the repository
+2026-12-22T07:18:54.4519441Z [command]/usr/bin/git init /__w/loki/loki/release
+2026-12-22T07:18:54.4560480Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-22T07:18:54.4561641Z hint: is subject to change. To configure the initial branch name to use in all
+2026-12-22T07:18:54.4562462Z hint: of your new repositories, which will suppress this warning, call:
+2026-12-22T07:18:54.4563358Z hint:
+2026-12-22T07:18:54.4564142Z hint: 	git config --global init.defaultBranch <name>
+2026-12-22T07:18:54.4564774Z hint:
+2026-12-22T07:18:54.4565393Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-22T07:18:54.4566194Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-22T07:18:54.4566882Z hint:
+2026-12-22T07:18:54.4567320Z hint: 	git branch -m <name>
+2026-12-22T07:18:54.4567891Z Initialized empty Git repository in /__w/loki/loki/release/.git/
+2026-12-22T07:18:54.4569689Z [command]/usr/bin/git remote add origin https://github.com/grafana/loki
+2026-12-22T07:18:54.4603981Z ##[endgroup]
+2026-12-22T07:18:54.4604722Z ##[group]Disabling automatic garbage collection
+2026-12-22T07:18:54.4609337Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-22T07:18:54.4640682Z ##[endgroup]
+2026-12-22T07:18:54.4642899Z ##[group]Setting up auth
+2026-12-22T07:18:54.4646091Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-22T07:18:54.4676931Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-22T07:18:54.4915123Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-22T07:18:54.4953698Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-22T07:18:54.5150991Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-22T07:18:54.5180327Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-22T07:18:54.5380260Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-22T07:18:54.5404437Z ##[endgroup]
+2026-12-22T07:18:54.5405599Z ##[group]Fetching the repository
+2026-12-22T07:18:54.5413170Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +22caac23c47b2d04c9f764f1aa02a17200fb137b:refs/remotes/pull/24439/merge
+2026-12-22T07:18:57.3146539Z From https://github.com/grafana/loki
+2026-12-22T07:18:57.3149801Z  * [new ref]           22caac23c47b2d04c9f764f1aa02a17200fb137b -> pull/24439/merge
+2026-12-22T07:18:57.3192165Z ##[endgroup]
+2026-12-22T07:18:57.3192804Z ##[group]Determining the checkout info
+2026-12-22T07:18:57.3193379Z ##[endgroup]
+2026-12-22T07:18:57.3193750Z [command]/usr/bin/git sparse-checkout disable
+2026-12-22T07:18:57.3260226Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-22T07:18:57.3621723Z ##[group]Checking out the ref
+2026-12-22T07:18:57.3625857Z [command]/usr/bin/git checkout --progress --force refs/remotes/pull/24439/merge
+2026-12-22T07:18:58.3853447Z Updating files:  76% (13028/17057)
+2026-12-22T07:18:58.3918093Z Updating files:  77% (13134/17057)
+2026-12-22T07:18:58.4047363Z Updating files:  78% (13305/17057)
+2026-12-22T07:18:58.4141780Z Updating files:  79% (13476/17057)
+2026-12-22T07:18:58.4235161Z Updating files:  80% (13646/17057)
+2026-12-22T07:18:58.4314275Z Updating files:  81% (13817/17057)
+2026-12-22T07:18:58.4373256Z Updating files:  82% (13987/17057)
+2026-12-22T07:18:58.4429683Z Updating files:  83% (14158/17057)
+2026-12-22T07:18:58.4555697Z Updating files:  84% (14328/17057)
+2026-12-22T07:18:58.4762778Z Updating files:  85% (14499/17057)
+2026-12-22T07:18:58.4899650Z Updating files:  86% (14670/17057)
+2026-12-22T07:18:58.4993207Z Updating files:  87% (14840/17057)
+2026-12-22T07:18:58.5097877Z Updating files:  88% (15011/17057)
+2026-12-22T07:18:58.5196717Z Updating files:  89% (15181/17057)
+2026-12-22T07:18:58.5754036Z Updating files:  90% (15352/17057)
+2026-12-22T07:18:58.5932640Z Updating files:  91% (15522/17057)
+2026-12-22T07:18:58.6109477Z Updating files:  92% (15693/17057)
+2026-12-22T07:18:58.6238317Z Updating files:  93% (15864/17057)
+2026-12-22T07:18:58.6324277Z Updating files:  94% (16034/17057)
+2026-12-22T07:18:58.6421368Z Updating files:  95% (16205/17057)
+2026-12-22T07:18:58.6514804Z Updating files:  96% (16375/17057)
+2026-12-22T07:18:58.6588516Z Updating files:  97% (16546/17057)
+2026-12-22T07:18:58.7650636Z Updating files:  98% (16716/17057)
+2026-12-22T07:18:58.8213949Z Updating files:  99% (16887/17057)
+2026-12-22T07:18:58.8214594Z Updating files: 100% (17057/17057)
+2026-12-22T07:18:58.8215022Z Updating files: 100% (17057/17057), done.
+2026-12-22T07:18:58.8376084Z Note: switching to 'refs/remotes/pull/24439/merge'.
+2026-12-22T07:18:58.8376352Z 
+2026-12-22T07:18:58.8376544Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-22T07:18:58.8376965Z changes and commit them, and you can discard any commits you make in this
+2026-12-22T07:18:58.8377625Z state without impacting any branches by switching back to a branch.
+2026-12-22T07:18:58.8377865Z 
+2026-12-22T07:18:58.8378038Z If you want to create a new branch to retain commits you create, you may
+2026-12-22T07:18:58.8378434Z do so (now or later) by using -c with the switch command. Example:
+2026-12-22T07:18:58.8378658Z 
+2026-12-22T07:18:58.8378966Z   git switch -c <new-branch-name>
+2026-12-22T07:18:58.8379236Z 
+2026-12-22T07:18:58.8379350Z Or undo this operation with:
+2026-12-22T07:18:58.8379501Z 
+2026-12-22T07:18:58.8379587Z   git switch -
+2026-12-22T07:18:58.8379713Z 
+2026-12-22T07:18:58.8379905Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-22T07:18:58.8380164Z 
+2026-12-22T07:18:58.8380462Z HEAD is now at 22caac23 Merge 747b8fac0dcc66d5ace0221eddb040dd6a66d058 into 58dbd16faa872fcbac45814e0800b66558f09766
+2026-12-22T07:18:58.8700966Z ##[endgroup]
+2026-12-22T07:18:58.8759436Z [command]/usr/bin/git log -1 --format=%H
+2026-12-22T07:18:58.8781082Z 22caac23c47b2d04c9f764f1aa02a17200fb137b
+2026-12-22T07:18:58.8789437Z ##[group]Removing auth
+2026-12-22T07:18:58.8792242Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-22T07:18:58.8816244Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-22T07:18:59.1034181Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-22T07:18:59.1056429Z http.https://github.com/.extraheader
+2026-12-22T07:18:59.1062426Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-22T07:18:59.1087674Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-22T07:18:59.1340038Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-22T07:18:59.1367982Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-22T07:18:59.1629293Z ##[endgroup]
+2026-12-22T07:18:59.1789811Z ##[group]Run git config --global --add safe.directory "$GITHUB_WORKSPACE"
+2026-12-22T07:18:59.1790596Z [36;1mgit config --global --add safe.directory "$GITHUB_WORKSPACE"[0m
+2026-12-22T07:18:59.1791887Z shell: sh -e {0}
+2026-12-22T07:18:59.1792117Z env:
+2026-12-22T07:18:59.1792382Z   RELEASE_LIB_REF: 0504e3500489153335c44e2570e9207b310ba8e8
+2026-12-22T07:18:59.1792800Z   BUILD_IN_CONTAINER: false
+2026-12-22T07:18:59.1793095Z   SKIP_VALIDATION: false
+2026-12-22T07:18:59.1793520Z   EC_INTEGRATION_AWS_ACCESS_KEY_ID: ***
+2026-12-22T07:18:59.1793980Z   EC_INTEGRATION_AWS_SECRET_ACCESS_KEY: ***
+2026-12-22T07:18:59.1797152Z   EC_INTEGRATION_AWS_SESSION_TOKEN: ***
+2026-12-22T07:18:59.1797448Z   EC_INTEGRATION_AWS_REGION: us-west-2
+2026-12-22T07:18:59.1797755Z   EC_INTEGRATION_AWS_PROFILE: integration-admin
+2026-12-22T07:18:59.1798066Z   EC_INTEGRATION_SSH_HOST: 192.0.2.10
+2026-12-22T07:18:59.1798397Z   EC_INTEGRATION_SSH_KEY: /home/ubuntu/.ssh/integration-admin
+2026-12-22T07:18:59.1799419Z   EC_INTEGRATION_NPM_TOKEN: ***
+2026-12-22T07:18:59.1800173Z   EC_INTEGRATION_PYPI_TOKEN: ***
+2026-12-22T07:18:59.1800439Z ##[endgroup]
+2026-12-22T07:18:59.2367785Z ##[group]Run make test-integration
+2026-12-22T07:18:59.2368253Z [36;1mmake test-integration[0m
+2026-12-22T07:18:59.2368922Z shell: sh -e {0}
+2026-12-22T07:18:59.2369255Z env:
+2026-12-22T07:18:59.2369646Z   RELEASE_LIB_REF: 0504e3500489153335c44e2570e9207b310ba8e8
+2026-12-22T07:18:59.2370145Z   BUILD_IN_CONTAINER: false
+2026-12-22T07:18:59.2370437Z   SKIP_VALIDATION: false
+2026-12-22T07:18:59.2370855Z   EC_INTEGRATION_AWS_ACCESS_KEY_ID: ***
+2026-12-22T07:18:59.2371256Z   EC_INTEGRATION_AWS_SECRET_ACCESS_KEY: ***
+2026-12-22T07:18:59.2374641Z   EC_INTEGRATION_AWS_SESSION_TOKEN: ***
+2026-12-22T07:18:59.2374936Z   EC_INTEGRATION_AWS_REGION: us-west-2
+2026-12-22T07:18:59.2375259Z   EC_INTEGRATION_AWS_PROFILE: integration-admin
+2026-12-22T07:18:59.2375567Z   EC_INTEGRATION_SSH_HOST: 192.0.2.10
+2026-12-22T07:18:59.2375892Z   EC_INTEGRATION_SSH_KEY: /home/ubuntu/.ssh/integration-admin
+2026-12-22T07:18:59.2376553Z   EC_INTEGRATION_NPM_TOKEN: ***
+2026-12-22T07:18:59.2377346Z   EC_INTEGRATION_PYPI_TOKEN: ***
+2026-12-22T07:18:59.2377788Z ##[endgroup]
+2026-12-22T07:19:04.2101172Z ./tools/ensure-buildx-builder.sh: line 5: docker: command not found
+2026-12-22T07:19:04.2123774Z ./tools/ensure-buildx-builder.sh: line 7: docker: command not found
+2026-12-22T07:19:05.0010861Z go test -race -count=1 -v -tags=integration -timeout 15m ./integration
+2026-12-22T07:19:05.0117682Z go: inconsistent vendoring in /__w/loki/loki/release:
+2026-12-22T07:19:05.0118366Z 	github.com/RoaringBitmap/roaring/v2@v2.34.0: is explicitly required in go.mod, but not marked as explicit in vendor/modules.txt
+2026-12-22T07:19:05.0119275Z 	github.com/RoaringBitmap/roaring@v1.9.4: is marked as explicit in vendor/modules.txt, but not explicitly required in go.mod
+2026-12-22T07:19:05.0119783Z 
+2026-12-22T07:19:05.0119957Z 	To ignore the vendor directory, use -mod=readonly or -mod=mod.
+2026-12-22T07:19:05.0120370Z 	To sync the vendor directory, run:
+2026-12-22T07:19:05.0120658Z 		go mod vendor
+2026-12-22T07:19:05.0125256Z make: *** [Makefile:393: test-integration] Error 1
+2026-12-22T07:19:05.0172647Z ##[error]Process completed with exit code 2.
+2026-12-22T07:19:05.0323734Z Post job cleanup.
+2026-12-22T07:19:05.0331810Z ##[command]/usr/bin/docker exec  7f3b383d1879bd1ca238f7663049dc21baeabc06a4aa75a0af32e9e6a4ac18e7 sh -c "cat /etc/*release | grep ^ID"
+2026-12-22T07:19:05.2048908Z [command]/usr/bin/git version
+2026-12-22T07:19:05.2085701Z git version 2.47.3
+2026-12-22T07:19:05.2114137Z Copying '/github/home/.gitconfig' to '/__w/_temp/1a6b8de1-e89d-4b75-802f-11876721924d/.gitconfig'
+2026-12-22T07:19:05.2127394Z Temporarily overriding HOME='/__w/_temp/1a6b8de1-e89d-4b75-802f-11876721924d' before making global git config changes
+2026-12-22T07:19:05.2128415Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-22T07:19:05.2133222Z [command]/usr/bin/git config --global --add safe.directory /__w/loki/loki/release
+2026-12-22T07:19:05.2195765Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-22T07:19:05.2226613Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-22T07:19:05.2491208Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-22T07:19:05.2521767Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-22T07:19:05.2783632Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-22T07:19:05.2812722Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-22T07:19:05.3187449Z Stop and remove container: 7a33925b2f2046599b295d77dfc8c9b6_golang1275_3bf4e1
+2026-12-22T07:19:05.3193551Z ##[command]/usr/bin/docker rm --force 7f3b383d1879bd1ca238f7663049dc21baeabc06a4aa75a0af32e9e6a4ac18e7
+2026-12-22T07:19:06.5577087Z 7f3b383d1879bd1ca238f7663049dc21baeabc06a4aa75a0af32e9e6a4ac18e7
+2026-12-22T07:19:06.5605485Z Remove container network: github_network_b2b091cd7f4f470e8e04a3b03bf656d7
+2026-12-22T07:19:06.5609578Z ##[command]/usr/bin/docker network rm github_network_b2b091cd7f4f470e8e04a3b03bf656d7
+2026-12-22T07:19:06.6626912Z github_network_b2b091cd7f4f470e8e04a3b03bf656d7
+2026-12-22T07:19:06.6654412Z A job completed hook has been configured by the self-hosted runner administrator
+2026-12-22T07:19:06.6686952Z ##[group]Run '/opt/actions-runner/hook_job_completed.sh'
+2026-12-22T07:19:06.6704368Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-22T07:19:06.6704807Z ##[endgroup]
+2026-12-22T07:19:06.6749688Z Running job-completed scripts
+2026-12-22T07:19:06.6750064Z Done
+2026-12-22T07:19:06.6805874Z Cleaning up orphan processes

@@ -1,0 +1,30 @@
+… [30 lines elided] …
+FAIL tests/connectivity.service.spec.ts
+  ConnectivityService
+    ✕ výchozí kontrola použije fetch
+  ● ConnectivityService › výchozí kontrola použije fetch
+    TypeError: global.fetch.mockResolvedValue is not a function
+    ^[[0m ^[[90m 70 |^[[39m
+     ^[[90m 71 |^[[39m     it(^[[32m'výchozí kontrola použije fetch'^[[39m^[[33m,^[[39m ^[[36masync^[[39m () ^[[33m=>^[[39m {
+    ^[[31m^[[1m>^[[22m^[[39m^[[90m 72 |^[[39m         (global^[[33m.^[[39mfetch ^[[36mas^[[39m jest^[[33m.^[[39m^[[33mMock^[[39m)^[[33m.^[[39mmockResolvedValue({ ok^[[33m:^[[39m ^[[36mtrue^[[39m })^[[33m;^[[39m
+     ^[[90m    |^[[39m                                     ^[[31m^[[1m^^[[22m^[[39m
+     ^[[90m 73 |^[[39m         ^[[36mconst^[[39m svc ^[[33m=^[[39m ^[[36mnew^[[39m ^[[33mConnectivityService^[[39m()^[[33m;^[[39m
+     ^[[90m 74 |^[[39m         expect(^[[36mawait^[[39m svc^[[33m.^[[39mcheckNow())^[[33m.^[[39mtoBe(^[[36mtrue^[[39m)^[[33m;^[[39m
+     ^[[90m 75 |^[[39m^[[0m
+      at Object.<anonymous> (tests/connectivity.service.spec.ts:72:37)
+  console.warn
+    Prázdný nebo neplatný příkaz po sanitizaci.
+    ^[[0m ^[[90m 81 |^[[39m             ^[[36mconst^[[39m sanitizedCommand ^[[33m=^[[39m ^[[33mValidators^[[39m^[[33m.^[[39msanitizeText(command^[[33m,^[[39m ^[[33mLimits^[[39m^[[33m.^[[39m^[[33mCOMMAND_MAX^[[39m)^[[33m;^[[39m
+     ^[[90m 82 |^[[39m             ^[[36mif^[[39m (^[[33m!^[[39msanitizedCommand) {
+    ^[[31m^[[1m>^[[22m^[[39m^[[90m 83 |^[[39m                 console^[[33m.^[[39mwarn(^[[32m'Prázdný nebo neplatný příkaz po sanitizaci.'^[[39m)^[[33m;^[[39m
+     ^[[90m    |^[[39m                         ^[[31m^[[1m^^[[22m^[[39m
+     ^[[90m 84 |^[[39m                 ^[[36mreturn^[[39m ^[[36mfalse^[[39m^[[33m;^[[39m
+     ^[[90m 85 |^[[39m             }
+     ^[[90m 86 |^[[39m             ^[[36mconst^[[39m lowerCaseCommand ^[[33m=^[[39m sanitizedCommand^[[33m.^[[39mtoLowerCase()^[[33m;^[[39m^[[0m
+      at AssistantService.warn [as processCommand] (app/services/assistant.service.ts:83:25)
+      at Object.<anonymous> (tests/services/assistant.service.spec.ts:125:51)
+PASS tests/services/theme.service.spec.ts
+… [50 lines elided] …
+Test Suites: 5 failed, 10 passed, 15 total
+Tests:       12 failed, 118 passed, 130 total
+… [3 lines elided] …

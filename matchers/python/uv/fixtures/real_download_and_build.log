@@ -1,0 +1,41 @@
+$ docker run -it --rm amazonlinux:2 /bin/bash
+# yum update -y
+# yum install -y tar gzip gcc clang python3-pip
+# curl -LsSf https://astral.sh/uv/install.sh | sh
+# uv --version
+# # uv 0.7.12
+# mkdir test && cd test
+# uv init
+# uv add numpy==2.2.3
+# uv add reverse-geocoder==1.5.1
+  x Failed to download and build `reverse-geocoder==1.5.1`
+  |-> Failed to install requirements from `build-system.requires`
+  |-> Failed to build `numpy==2.3.0`
+  |-> The build backend returned an error
+  `-> Call to `mesonpy.build_wheel` failed (exit status: 1)
+
+      [stdout]
+      + /root/.cache/uv/builds-v0/.tmp8TTmGH/bin/python /root/.cache/uv/sdists-v9/pypi/numpy/2.3.0/A-oyixwjPXghkYgyLarjK/src/vendored-meson/meson/meson.py setup
+      /root/.cache/uv/sdists-v9/pypi/numpy/2.3.0/A-oyixwjPXghkYgyLarjK/src /root/.cache/uv/sdists-v9/pypi/numpy/2.3.0/A-oyixwjPXghkYgyLarjK/src/.mesonpy-dksjqaqm -Dbuildtype=release
+      -Db_ndebug=if-release -Db_vscrt=md --native-file=/root/.cache/uv/sdists-v9/pypi/numpy/2.3.0/A-oyixwjPXghkYgyLarjK/src/.mesonpy-dksjqaqm/meson-python-native-file.ini
+      The Meson build system
+      Version: 1.6.1
+      Source dir: /root/.cache/uv/sdists-v9/pypi/numpy/2.3.0/A-oyixwjPXghkYgyLarjK/src
+      Build dir: /root/.cache/uv/sdists-v9/pypi/numpy/2.3.0/A-oyixwjPXghkYgyLarjK/src/.mesonpy-dksjqaqm
+      Build type: native build
+      Project name: NumPy
+      Project version: 2.3.0
+      C compiler for the host machine: cc (gcc 7.3.1 "cc (GCC) 7.3.1 20180712 (Red Hat 7.3.1-17)")
+      C linker for the host machine: cc ld.bfd 2.29.1-31
+      C++ compiler for the host machine: c++ (gcc 7.3.1 "c++ (GCC) 7.3.1 20180712 (Red Hat 7.3.1-17)")
+      C++ linker for the host machine: c++ ld.bfd 2.29.1-31
+      Cython compiler for the host machine: cython (cython 3.1.2)
+      Host machine cpu family: x86_64
+      Host machine cpu: x86_64
+
+      ../meson.build:28:4: ERROR: Problem encountered: NumPy requires GCC >= 9.3
+
+      A full log can be found at /root/.cache/uv/sdists-v9/pypi/numpy/2.3.0/A-oyixwjPXghkYgyLarjK/src/.mesonpy-dksjqaqm/meson-logs/meson-log.txt
+
+      hint: This usually indicates a problem with the package or the build environment.
+  help: If you want to add the package regardless of the failed resolution, provide the `--frozen` flag to skip locking and syncing.

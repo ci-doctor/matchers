@@ -1,0 +1,492 @@
+2026-12-23T23:02:22.4032332Z Current runner version: '2.338.2'
+2026-12-23T23:02:22.4291531Z ##[group]Runner Image Provisioner
+2026-12-23T23:02:22.4292494Z Hosted Compute Agent
+2026-12-23T23:02:22.4293143Z Version: 20261207.648
+2026-12-23T23:02:22.4293792Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+2026-12-23T23:02:22.4294541Z Build Date: 2026-12-07T12:11:09Z
+2026-12-23T23:02:22.4295158Z Worker ID: {5890cfa2-664a-46c7-b498-1f21b0d691e7}
+2026-12-23T23:02:22.4295828Z Region: eastus2
+2026-12-23T23:02:22.4296322Z Cloud: Azure
+2026-12-23T23:02:22.4296804Z ##[endgroup]
+2026-12-23T23:02:22.4298144Z ##[group]Operating System
+2026-12-23T23:02:22.4298759Z Microsoft Windows Server 2025
+2026-12-23T23:02:22.4299347Z 10.0.26100
+2026-12-23T23:02:22.4299874Z Datacenter
+2026-12-23T23:02:22.4300346Z ##[endgroup]
+2026-12-23T23:02:22.4300880Z ##[group]Runner Image
+2026-12-23T23:02:22.4301416Z Image: windows-2025-vs2026
+2026-12-23T23:02:22.4301980Z Version: 20261213.340.1
+2026-12-23T23:02:22.4303463Z Included Software: https://github.com/actions/runner-images/blob/win25-vs2026/20261213.340/images/windows/Windows2025-VS2026-Readme.md
+2026-12-23T23:02:22.4305377Z Image Release: https://github.com/actions/runner-images/releases/tag/win25-vs2026%2F20261213.340
+2026-12-23T23:02:22.4306586Z ##[endgroup]
+2026-12-23T23:02:22.4307669Z ##[group]GITHUB_TOKEN Permissions
+2026-12-23T23:02:22.4309518Z Contents: read
+2026-12-23T23:02:22.4310101Z Metadata: read
+2026-12-23T23:02:22.4310603Z ##[endgroup]
+2026-12-23T23:02:25.3472634Z ##[endgroup]
+2026-12-23T23:02:25.3473869Z Complete job name: run (graphdriver, external) / integration-test (graphdriver, containerd, ./...)
+2026-12-23T23:02:25.7672083Z ##[group]Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+2026-12-23T23:02:25.7697314Z ##[endgroup]
+2026-12-23T23:02:26.7256188Z ##[endgroup]
+2026-12-23T23:02:26.8309251Z ##[endgroup]
+2026-12-23T23:02:27.2039804Z ##[endgroup]
+2026-12-23T23:02:27.2416818Z ##[endgroup]
+2026-12-23T23:02:30.8675173Z ##[endgroup]
+2026-12-23T23:02:32.4563271Z ##[endgroup]
+2026-12-23T23:02:32.4566076Z ##[endgroup]
+2026-12-23T23:02:37.0954081Z ##[endgroup]
+2026-12-23T23:02:37.2362204Z ##[group]Run actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5
+2026-12-23T23:02:37.2371713Z ##[endgroup]
+2026-12-23T23:02:37.3957145Z ##[endgroup]
+2026-12-23T23:02:43.0255258Z ##[endgroup]
+2026-12-23T23:02:43.0548445Z ##[group]Run New-Item -ItemType Directory -Force -Path bundles -ErrorAction Continue
+2026-12-23T23:02:43.1374681Z ##[endgroup]
+2026-12-23T23:02:48.9678741Z ##[group]Run Get-ChildItem Env: | Out-String
+2026-12-23T23:02:48.9756063Z ##[endgroup]
+2026-12-23T23:02:49.4872296Z ##[group]Run actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+2026-12-23T23:02:49.4878406Z ##[endgroup]
+2026-12-23T23:02:53.6140451Z ##[group]Run New-Item -ItemType "directory" -Path "bundles" -ErrorAction SilentlyContinue
+2026-12-23T23:02:53.6226153Z ##[endgroup]
+2026-12-23T23:02:54.2078060Z ##[group]Run ./.github/actions/setup-windows-test-daemon
+2026-12-23T23:02:54.2084123Z ##[endgroup]
+2026-12-23T23:02:54.2292495Z ##[group]Run if (Get-Service docker -ErrorAction SilentlyContinue) {
+2026-12-23T23:02:54.2377012Z ##[endgroup]
+2026-12-23T23:02:56.9930712Z ##[group]Run Write-Host "Creating service"
+2026-12-23T23:02:57.0108134Z ##[endgroup]
+2026-12-23T23:02:58.8332413Z ##[group]Run $tries=20
+2026-12-23T23:02:58.8419340Z ##[endgroup]
+2026-12-23T23:02:59.3896821Z ##[group]Run & "D:\a\moby\moby\out\docker" info
+2026-12-23T23:02:59.4041365Z ##[endgroup]
+2026-12-23T23:03:05.3706560Z ##[group]Run $maxRetries = 5
+2026-12-23T23:03:05.3797422Z ##[endgroup]
+2026-12-23T23:09:28.1621718Z ##[group]Run & "D:\a\moby\moby\out\docker" images
+2026-12-23T23:09:28.1713636Z ##[endgroup]
+2026-12-23T23:09:28.6398421Z ##[group]Run .\hack\make.ps1 -TestIntegration
+2026-12-23T23:09:28.6485647Z ##[endgroup]
+2026-12-23T23:10:50.5622754Z ##[endgroup]
+2026-12-23T23:13:48.2385940Z ##[endgroup]
+2026-12-23T23:13:51.4376401Z ##[endgroup]
+2026-12-23T23:13:55.2650990Z ##[endgroup]
+2026-12-23T23:13:59.8059791Z ##[endgroup]
+2026-12-23T23:14:04.9070956Z ##[endgroup]
+2026-12-23T23:14:13.6145739Z ##[endgroup]
+2026-12-23T23:14:13.6147760Z ##[endgroup]
+2026-12-23T23:14:16.4853574Z ##[endgroup]
+2026-12-23T23:15:00.9125026Z ##[endgroup]
+2026-12-23T23:15:16.7713343Z ##[endgroup]
+2026-12-23T23:15:16.7715368Z ##[endgroup]
+2026-12-23T23:15:16.7718205Z ##[endgroup]
+2026-12-23T23:15:17.4500375Z ##[endgroup]
+2026-12-23T23:15:17.4516654Z ##[endgroup]
+2026-12-23T23:15:17.5100348Z ##[endgroup]
+2026-12-23T23:15:18.7391727Z ##[endgroup]
+2026-12-23T23:15:59.1422071Z ##[endgroup]
+2026-12-23T23:15:59.1437464Z ##[endgroup]
+2026-12-23T23:16:00.5288340Z ##[endgroup]
+2026-12-23T23:16:00.5296222Z ##[endgroup]
+2026-12-23T23:16:04.9190742Z ##[endgroup]
+2026-12-23T23:16:04.9197837Z ##[endgroup]
+2026-12-23T23:16:04.9207653Z ##[endgroup]
+2026-12-23T23:16:04.9216263Z ##[endgroup]
+2026-12-23T23:16:04.9224784Z ##[endgroup]
+2026-12-23T23:16:04.9234690Z ##[endgroup]
+2026-12-23T23:16:10.9779682Z ##[endgroup]
+2026-12-23T23:16:10.9782641Z ##[endgroup]
+2026-12-23T23:16:10.9789325Z ##[endgroup]
+2026-12-23T23:16:10.9799200Z ##[endgroup]
+2026-12-23T23:16:10.9806034Z ##[endgroup]
+2026-12-23T23:16:10.9811334Z ##[endgroup]
+2026-12-23T23:16:10.9931875Z ##[endgroup]
+2026-12-23T23:16:57.1812777Z ##[endgroup]
+2026-12-23T23:16:58.9246926Z ##[endgroup]
+2026-12-23T23:16:59.5593981Z ##[endgroup]
+2026-12-23T23:16:59.5605715Z ##[endgroup]
+2026-12-23T23:16:59.5618444Z ##[endgroup]
+2026-12-23T23:17:00.9545256Z ##[endgroup]
+2026-12-23T23:17:00.9672290Z ##[endgroup]
+2026-12-23T23:17:00.9683732Z ##[endgroup]
+2026-12-23T23:17:00.9695160Z ##[endgroup]
+2026-12-23T23:17:00.9871133Z ##[endgroup]
+2026-12-23T23:17:01.0255412Z ##[endgroup]
+2026-12-23T23:17:01.0270228Z ##[endgroup]
+2026-12-23T23:17:01.0317254Z ##[endgroup]
+2026-12-23T23:17:01.9482283Z ##[endgroup]
+2026-12-23T23:17:06.5823984Z ##[endgroup]
+2026-12-23T23:17:06.5826642Z ##[endgroup]
+2026-12-23T23:17:06.5829587Z ##[endgroup]
+2026-12-23T23:17:07.2180210Z ##[endgroup]
+2026-12-23T23:17:07.3636768Z ##[endgroup]
+2026-12-23T23:17:07.8028569Z ##[endgroup]
+2026-12-23T23:17:18.9530878Z ##[endgroup]
+2026-12-23T23:17:18.9534693Z ##[endgroup]
+2026-12-23T23:17:18.9537294Z ##[endgroup]
+2026-12-23T23:17:18.9544506Z ##[endgroup]
+2026-12-23T23:17:26.4876686Z ##[endgroup]
+2026-12-23T23:17:28.1389053Z ##[endgroup]
+2026-12-23T23:17:28.1397526Z ##[endgroup]
+2026-12-23T23:17:28.1400362Z ##[endgroup]
+2026-12-23T23:17:28.1404803Z ##[endgroup]
+2026-12-23T23:17:28.1412075Z ##[endgroup]
+2026-12-23T23:17:28.1419439Z ##[endgroup]
+2026-12-23T23:17:33.0262083Z ##[endgroup]
+2026-12-23T23:17:33.0272312Z ##[endgroup]
+2026-12-23T23:17:34.5030909Z ##[endgroup]
+2026-12-23T23:17:35.0097279Z ##[endgroup]
+2026-12-23T23:19:17.3712870Z ##[endgroup]
+2026-12-23T23:19:39.4901899Z ##[endgroup]
+2026-12-23T23:19:39.4907176Z ##[endgroup]
+2026-12-23T23:19:39.4915772Z ##[endgroup]
+2026-12-23T23:20:13.3864635Z ##[endgroup]
+2026-12-23T23:20:13.3871823Z ##[endgroup]
+2026-12-23T23:20:24.5181047Z ##[endgroup]
+2026-12-23T23:20:25.2900800Z ##[endgroup]
+2026-12-23T23:20:29.5892280Z ##[endgroup]
+2026-12-23T23:20:36.3239292Z ##[endgroup]
+2026-12-23T23:20:36.7047228Z ##[endgroup]
+2026-12-23T23:20:39.6528622Z ##[endgroup]
+2026-12-23T23:20:39.6534792Z ##[endgroup]
+2026-12-23T23:20:44.3251320Z ##[endgroup]
+2026-12-23T23:20:44.3256159Z ##[endgroup]
+2026-12-23T23:20:48.9698830Z ##[endgroup]
+2026-12-23T23:21:06.4600533Z ##[endgroup]
+2026-12-23T23:21:06.4611101Z ##[endgroup]
+2026-12-23T23:21:42.8286309Z ##[endgroup]
+2026-12-23T23:21:55.1886165Z   [32mPASS[0m integration/container.TestResize/invalid_size/out_of_range_height (0.00s)
+2026-12-23T23:21:55.1900157Z   [32mPASS[0m integration/container.TestResize/invalid_size/out_of_range_width (0.00s)
+2026-12-23T23:21:56.8578665Z   [32mPASS[0m integration/container.TestResize/invalid_size (4.68s)
+2026-12-23T23:21:57.3064904Z   [32mPASS[0m integration/container.TestResize/invalid_state (0.45s)
+2026-12-23T23:21:57.3117009Z   [32mPASS[0m integration/container.TestResize (9.86s)
+2026-12-23T23:21:57.3130312Z ##[group][33mSKIP[0m integration/container.TestDaemonRestartKillContainers (0.00s)
+2026-12-23T23:21:57.3131022Z     restart_test.go:27: testEnv.DaemonInfo.OSType == "windows"
+2026-12-23T23:21:57.3131486Z 
+2026-12-23T23:21:57.3131991Z ##[endgroup]
+2026-12-23T23:22:32.4326545Z   [32mPASS[0m integration/container.TestContainerRestartStoppedContainer (35.12s)
+2026-12-23T23:22:37.8289203Z   [32mPASS[0m integration/container.TestContainerRestartWithVolumes (5.40s)
+2026-12-23T23:22:37.8319461Z ##[group][33mSKIP[0m integration/container.TestContainerRestartPolicyAfterProcessExit (0.00s)
+2026-12-23T23:22:37.8321790Z     restart_test.go:219: testEnv.DaemonInfo.OSType == "windows" && testEnv.GitHubActions(): Windows GitHub-hosted runners consistently failed with "DuplicateHandle: Access is denied". See https://github.com/moby/moby/pull/43479
+2026-12-23T23:22:37.8323363Z 
+2026-12-23T23:22:37.8323895Z ##[endgroup]
+2026-12-23T23:22:37.8334309Z ##[group][33mSKIP[0m integration/container.TestContainerRestartPolicyUserDefinedNetwork (0.00s)
+2026-12-23T23:22:37.8336117Z     restart_test.go:252: testEnv.DaemonInfo.OSType != "linux"
+2026-12-23T23:22:37.8336632Z 
+2026-12-23T23:22:37.8338046Z ##[endgroup]
+2026-12-23T23:22:41.3233898Z   [32mPASS[0m integration/container.TestContainerRestartPolicyOnFailure/does-not-restart-on-success (3.48s)
+2026-12-23T23:22:52.5230201Z   [32mPASS[0m integration/container.TestContainerRestartPolicyOnFailure/can-restart-after-retries (11.20s)
+2026-12-23T23:22:52.5296719Z   [32mPASS[0m integration/container.TestContainerRestartPolicyOnFailure (14.70s)
+2026-12-23T23:22:59.2107074Z   [32mPASS[0m integration/container.TestContainerWithAutoRemoveCanBeRestarted/kill (6.68s)
+2026-12-23T23:23:04.5615280Z   [32mPASS[0m integration/container.TestContainerWithAutoRemoveCanBeRestarted/stop (5.35s)
+2026-12-23T23:23:04.5674293Z   [32mPASS[0m integration/container.TestContainerWithAutoRemoveCanBeRestarted (12.04s)
+2026-12-23T23:23:11.0163867Z ##[endgroup]
+2026-12-23T23:23:11.0166547Z ##[endgroup]
+2026-12-23T23:23:45.3561570Z ##[endgroup]
+2026-12-23T23:24:53.2725288Z ##[endgroup]
+2026-12-23T23:24:53.2729447Z ##[endgroup]
+2026-12-23T23:24:56.8375641Z ##[endgroup]
+2026-12-23T23:25:00.4285477Z ##[endgroup]
+2026-12-23T23:25:04.0340793Z ##[endgroup]
+2026-12-23T23:25:07.7085736Z ##[endgroup]
+2026-12-23T23:25:30.3825744Z     remove_test.go:117: testEnv.DaemonInfo.OSType == "windows": FIXME: Windows CI does not support multiple daemons yet
+2026-12-23T23:25:30.3826604Z 
+2026-12-23T23:25:30.3827197Z === [33mSKIP[0m: integration/container TestRenameLinkedContainer (0.00s)
+2026-12-23T23:25:30.3828281Z     rename_test.go:22: testEnv.DaemonInfo.OSType == "windows": FIXME
+2026-12-23T23:25:30.3829240Z 
+2026-12-23T23:25:30.3829910Z === [33mSKIP[0m: integration/container TestRenameContainerWithLinkedContainer (0.00s)
+2026-12-23T23:25:30.3831237Z     rename_test.go:188: testEnv.DaemonInfo.OSType == "windows": FIXME
+2026-12-23T23:25:30.3831790Z 
+2026-12-23T23:25:30.3832493Z === [33mSKIP[0m: integration/container TestDaemonRestartKillContainers (0.00s)
+2026-12-23T23:25:30.3833555Z     restart_test.go:27: testEnv.DaemonInfo.OSType == "windows"
+2026-12-23T23:25:30.3834031Z 
+2026-12-23T23:25:30.3834768Z === [33mSKIP[0m: integration/container TestContainerRestartPolicyAfterProcessExit (0.00s)
+2026-12-23T23:25:30.3837190Z     restart_test.go:219: testEnv.DaemonInfo.OSType == "windows" && testEnv.GitHubActions(): Windows GitHub-hosted runners consistently failed with "DuplicateHandle: Access is denied". See https://github.com/moby/moby/pull/43479
+2026-12-23T23:25:30.3838801Z 
+2026-12-23T23:25:30.3839668Z === [33mSKIP[0m: integration/container TestContainerRestartPolicyUserDefinedNetwork (0.00s)
+2026-12-23T23:25:30.3840876Z     restart_test.go:252: testEnv.DaemonInfo.OSType != "linux"
+2026-12-23T23:25:30.3841184Z 
+2026-12-23T23:25:30.3841795Z === [33mSKIP[0m: integration/container TestContainerDieEventRestartingAttribute (0.00s)
+2026-12-23T23:25:30.3842636Z     restart_test.go:573: testEnv.DaemonInfo.OSType == "windows": test requires a Linux shell
+2026-12-23T23:25:30.3843229Z 
+2026-12-23T23:25:30.3843474Z === [33mSKIP[0m: integration/container TestStats (0.00s)
+2026-12-23T23:25:30.3844177Z     stats_test.go:26: !testEnv.DaemonInfo.MemoryLimit
+2026-12-23T23:25:30.3844443Z 
+2026-12-23T23:25:30.3844777Z === [33mSKIP[0m: integration/container TestStopContainerWithTimeout (0.00s)
+2026-12-23T23:25:30.3845265Z     stop_test.go:60: isWindows
+2026-12-23T23:25:33.5663758Z ##[endgroup]
+2026-12-23T23:25:33.5675296Z ##[endgroup]
+2026-12-23T23:25:33.5686661Z ##[endgroup]
+2026-12-23T23:25:33.5700640Z ##[endgroup]
+2026-12-23T23:25:33.5727846Z ##[endgroup]
+2026-12-23T23:25:33.5735082Z ##[endgroup]
+2026-12-23T23:25:33.5742011Z ##[endgroup]
+2026-12-23T23:25:33.5749701Z ##[endgroup]
+2026-12-23T23:25:33.5752674Z ##[endgroup]
+2026-12-23T23:25:33.5757686Z ##[endgroup]
+2026-12-23T23:25:33.5764017Z ##[endgroup]
+2026-12-23T23:25:43.0201901Z ##[endgroup]
+2026-12-23T23:25:43.0210271Z ##[endgroup]
+2026-12-23T23:25:43.0218984Z ##[endgroup]
+2026-12-23T23:25:43.0228550Z ##[endgroup]
+2026-12-23T23:25:52.0349218Z ##[endgroup]
+2026-12-23T23:25:52.0352873Z ##[endgroup]
+2026-12-23T23:25:56.4441736Z ##[endgroup]
+2026-12-23T23:26:00.2814140Z ##[endgroup]
+2026-12-23T23:26:00.2816300Z ##[endgroup]
+2026-12-23T23:26:00.2821914Z ##[endgroup]
+2026-12-23T23:26:01.3750578Z ##[endgroup]
+2026-12-23T23:26:01.3753741Z ##[endgroup]
+2026-12-23T23:26:01.3925870Z ##[endgroup]
+2026-12-23T23:26:01.4217159Z ##[endgroup]
+2026-12-23T23:26:01.4382902Z ##[endgroup]
+2026-12-23T23:26:01.4388632Z ##[endgroup]
+2026-12-23T23:26:01.4395539Z ##[endgroup]
+2026-12-23T23:26:01.4403262Z ##[endgroup]
+2026-12-23T23:26:01.4607638Z ##[endgroup]
+2026-12-23T23:26:01.5410870Z ##[endgroup]
+2026-12-23T23:26:01.5420872Z ##[endgroup]
+2026-12-23T23:26:04.8298245Z ##[endgroup]
+2026-12-23T23:26:08.9980799Z ##[endgroup]
+2026-12-23T23:26:08.9991362Z ##[endgroup]
+2026-12-23T23:26:46.6541785Z ##[endgroup]
+2026-12-23T23:26:47.7401328Z ##[endgroup]
+2026-12-23T23:26:47.7411267Z ##[endgroup]
+2026-12-23T23:26:47.7419599Z ##[endgroup]
+2026-12-23T23:26:47.7428560Z ##[endgroup]
+2026-12-23T23:26:47.7437569Z ##[endgroup]
+2026-12-23T23:26:47.7446855Z ##[endgroup]
+2026-12-23T23:26:47.7455681Z ##[endgroup]
+2026-12-23T23:26:47.7611897Z ##[endgroup]
+2026-12-23T23:26:48.0328002Z ##[endgroup]
+2026-12-23T23:26:50.0355803Z ##[endgroup]
+2026-12-23T23:26:50.0360756Z ##[endgroup]
+2026-12-23T23:26:51.0987708Z ##[endgroup]
+2026-12-23T23:31:39.1910856Z ##[endgroup]
+2026-12-23T23:33:04.6665235Z ##[endgroup]
+2026-12-23T23:34:19.0275393Z ##[endgroup]
+2026-12-23T23:34:19.0279583Z ##[endgroup]
+2026-12-23T23:34:19.0283279Z ##[endgroup]
+2026-12-23T23:34:22.1715350Z ##[endgroup]
+2026-12-23T23:34:22.1720268Z ##[endgroup]
+2026-12-23T23:34:22.1722619Z ##[endgroup]
+2026-12-23T23:34:22.1725176Z ##[endgroup]
+2026-12-23T23:34:22.1727710Z ##[endgroup]
+2026-12-23T23:34:22.1729980Z ##[endgroup]
+2026-12-23T23:34:22.1732071Z ##[endgroup]
+2026-12-23T23:34:22.2668287Z ##[endgroup]
+2026-12-23T23:34:22.2866212Z ##[endgroup]
+2026-12-23T23:34:22.2877709Z ##[endgroup]
+2026-12-23T23:34:22.2903838Z ##[endgroup]
+2026-12-23T23:34:22.2914566Z ##[endgroup]
+2026-12-23T23:34:22.2928941Z ##[endgroup]
+2026-12-23T23:34:22.2939253Z ##[endgroup]
+2026-12-23T23:34:22.2951966Z ##[endgroup]
+2026-12-23T23:34:22.2953783Z ##[endgroup]
+2026-12-23T23:34:22.2963612Z ##[endgroup]
+2026-12-23T23:34:22.2990170Z ##[endgroup]
+2026-12-23T23:34:22.3004274Z ##[endgroup]
+2026-12-23T23:34:22.3017470Z ##[endgroup]
+2026-12-23T23:34:22.3032173Z ##[endgroup]
+2026-12-23T23:34:36.4181381Z ##[endgroup]
+2026-12-23T23:35:08.3996324Z ##[endgroup]
+2026-12-23T23:35:47.5326337Z ##[endgroup]
+2026-12-23T23:35:47.5388368Z ##[endgroup]
+2026-12-23T23:35:47.5392713Z ##[endgroup]
+2026-12-23T23:35:47.5395323Z ##[endgroup]
+2026-12-23T23:35:47.5398809Z ##[endgroup]
+2026-12-23T23:35:47.5402559Z ##[endgroup]
+2026-12-23T23:35:47.5405914Z ##[endgroup]
+2026-12-23T23:36:21.0308352Z ##[endgroup]
+2026-12-23T23:36:21.0313006Z ##[endgroup]
+2026-12-23T23:36:21.0321753Z ##[endgroup]
+2026-12-23T23:36:31.7713635Z ##[endgroup]
+2026-12-23T23:36:31.7720536Z ##[endgroup]
+2026-12-23T23:36:31.7738402Z ##[endgroup]
+2026-12-23T23:36:35.0259389Z ##[endgroup]
+2026-12-23T23:36:39.1091749Z ##[endgroup]
+2026-12-23T23:36:42.0089780Z ##[endgroup]
+2026-12-23T23:36:42.0096823Z ##[endgroup]
+2026-12-23T23:36:42.0106340Z ##[endgroup]
+2026-12-23T23:36:42.0115784Z ##[endgroup]
+2026-12-23T23:36:42.0125333Z ##[endgroup]
+2026-12-23T23:36:42.0134069Z ##[endgroup]
+2026-12-23T23:36:54.2281862Z ##[endgroup]
+2026-12-23T23:36:54.2285854Z ##[endgroup]
+2026-12-23T23:36:54.2289521Z ##[endgroup]
+2026-12-23T23:36:54.2292663Z ##[endgroup]
+2026-12-23T23:36:54.2295811Z ##[endgroup]
+2026-12-23T23:36:54.2298762Z ##[endgroup]
+2026-12-23T23:36:54.2301771Z ##[endgroup]
+2026-12-23T23:36:54.2311055Z ##[endgroup]
+2026-12-23T23:36:54.2320830Z ##[endgroup]
+2026-12-23T23:36:54.2324144Z ##[endgroup]
+2026-12-23T23:36:54.2327345Z ##[endgroup]
+2026-12-23T23:36:54.2331019Z ##[endgroup]
+2026-12-23T23:36:54.2334892Z ##[endgroup]
+2026-12-23T23:36:54.2338226Z ##[endgroup]
+2026-12-23T23:36:54.2341507Z ##[endgroup]
+2026-12-23T23:36:54.2344683Z ##[endgroup]
+2026-12-23T23:36:54.2348224Z ##[endgroup]
+2026-12-23T23:36:54.2351875Z ##[endgroup]
+2026-12-23T23:36:54.2355041Z ##[endgroup]
+2026-12-23T23:36:54.2358256Z ##[endgroup]
+2026-12-23T23:36:54.2361369Z ##[endgroup]
+2026-12-23T23:36:54.2364252Z ##[endgroup]
+2026-12-23T23:36:54.2367641Z ##[endgroup]
+2026-12-23T23:36:58.2788957Z ##[endgroup]
+2026-12-23T23:36:58.2855776Z ##[endgroup]
+2026-12-23T23:36:58.2861615Z ##[endgroup]
+2026-12-23T23:36:58.2940811Z ##[endgroup]
+2026-12-23T23:36:58.2952051Z ##[endgroup]
+2026-12-23T23:36:58.3063413Z ##[endgroup]
+2026-12-23T23:36:58.3074297Z ##[endgroup]
+2026-12-23T23:36:58.3086366Z ##[endgroup]
+2026-12-23T23:36:58.3197976Z ##[endgroup]
+2026-12-23T23:36:58.3306902Z ##[endgroup]
+2026-12-23T23:36:58.3414093Z ##[endgroup]
+2026-12-23T23:36:58.3535052Z ##[endgroup]
+2026-12-23T23:36:58.3537542Z ##[endgroup]
+2026-12-23T23:36:58.3541301Z ##[endgroup]
+2026-12-23T23:36:58.3546299Z ##[endgroup]
+2026-12-23T23:36:58.3549926Z ##[endgroup]
+2026-12-23T23:36:58.3554524Z ##[endgroup]
+2026-12-23T23:36:58.3559661Z ##[endgroup]
+2026-12-23T23:36:58.3666586Z ##[endgroup]
+2026-12-23T23:36:58.3676576Z ##[endgroup]
+2026-12-23T23:36:58.3690610Z ##[endgroup]
+2026-12-23T23:36:58.3706895Z ##[endgroup]
+2026-12-23T23:36:58.3717174Z ##[endgroup]
+2026-12-23T23:36:58.3726301Z ##[endgroup]
+2026-12-23T23:37:00.3376662Z ##[endgroup]
+2026-12-23T23:37:00.3378290Z ##[endgroup]
+2026-12-23T23:37:03.3268926Z ##[endgroup]
+2026-12-23T23:37:03.3280475Z ##[endgroup]
+2026-12-23T23:37:03.3283768Z ##[endgroup]
+2026-12-23T23:37:03.3287023Z ##[endgroup]
+2026-12-23T23:37:03.3402326Z ##[endgroup]
+2026-12-23T23:37:03.3519253Z ##[endgroup]
+2026-12-23T23:37:03.3526918Z ##[endgroup]
+2026-12-23T23:37:03.3537444Z ##[endgroup]
+2026-12-23T23:37:03.3550607Z ##[endgroup]
+2026-12-23T23:37:03.6239423Z ##[endgroup]
+2026-12-23T23:37:03.6242309Z ##[endgroup]
+2026-12-23T23:37:18.5135134Z ##[endgroup]
+2026-12-23T23:37:18.5139097Z ##[endgroup]
+2026-12-23T23:37:18.5144238Z ##[endgroup]
+2026-12-23T23:37:20.8892251Z ##[endgroup]
+2026-12-23T23:37:20.8903936Z ##[endgroup]
+2026-12-23T23:37:20.8916002Z ##[endgroup]
+2026-12-23T23:37:21.4268260Z ##[endgroup]
+2026-12-23T23:37:23.1114370Z ##[endgroup]
+2026-12-23T23:37:23.6030186Z ##[error]Process completed with exit code 1.
+2026-12-23T23:37:23.6811407Z ##[group]Run $ErrorActionPreference = "SilentlyContinue"
+2026-12-23T23:37:23.7011462Z ##[endgroup]
+2026-12-23T23:37:25.3657523Z ##[group]Run New-Item -ItemType Directory -Force -Path ".\bundles" | Out-Null
+2026-12-23T23:37:25.3743993Z ##[endgroup]
+2026-12-23T23:37:30.9345704Z 2026-12-23T23:26:47.7670125Z [Information] debug: handling POST request [request-url=/v1.58/images/create?fromImage=docker.io%2Flibrary%2Fasdfasdf&tag=latest vars=map[version:1.58] module=api traceID=7c4aff561c70bcd6ea66db3ce43b218e spanID=2a71996dad513f0c method=POST]
+2026-12-23T23:37:30.9346845Z 2026-12-23T23:26:47.7767969Z [Information] debug: handling POST request [spanID=066027fab5e5e362 module=api method=POST request-url=/v1.58/images/create?fromImage=docker.io%2Flibrary%2Fasdfasdf vars=map[version:1.58] traceID=7c4aff561c70bcd6ea66db3ce43b218e]
+2026-12-23T23:37:30.9347686Z 2026-12-23T23:26:47.7792490Z [Information] debug: Trying to pull asdfasdf from https://registry-1.docker.io [traceID=7c4aff561c70bcd6ea66db3ce43b218e spanID=19cd7c365186c6cb]
+2026-12-23T23:37:30.9348534Z 2026-12-23T23:26:47.7795452Z [Information] debug: handling POST request [traceID=7c4aff561c70bcd6ea66db3ce43b218e spanID=ca6b3820ae781a44 module=api method=POST request-url=/v1.58/images/create?fromImage=docker.io%2Flibrary%2Fasdfasdf vars=map[version:1.58]]
+2026-12-23T23:37:30.9349341Z 2026-12-23T23:26:47.7796411Z [Information] debug: Trying to pull asdfasdf from https://registry-1.docker.io [spanID=19cd7c365186c6cb traceID=7c4aff561c70bcd6ea66db3ce43b218e]
+2026-12-23T23:37:30.9349889Z 2026-12-23T23:26:47.7924919Z [Information] debug: Trying to pull asdfasdf from https://registry-1.docker.io [traceID=7c4aff561c70bcd6ea66db3ce43b218e spanID=2a71996dad513f0c]
+2026-12-23T23:37:30.9351007Z 2026-12-23T23:26:47.7930717Z [Information] debug: Trying to pull asdfasdf from https://registry-1.docker.io [traceID=7c4aff561c70bcd6ea66db3ce43b218e spanID=2a71996dad513f0c]
+2026-12-23T23:37:30.9351631Z 2026-12-23T23:26:47.8045043Z [Information] debug: Trying to pull asdfasdf from https://registry-1.docker.io [traceID=7c4aff561c70bcd6ea66db3ce43b218e spanID=066027fab5e5e362]
+2026-12-23T23:37:30.9352228Z 2026-12-23T23:26:47.8048607Z [Information] debug: Trying to pull asdfasdf from https://registry-1.docker.io [spanID=066027fab5e5e362 traceID=7c4aff561c70bcd6ea66db3ce43b218e]
+2026-12-23T23:37:30.9353104Z 2026-12-23T23:26:47.8196580Z [Information] debug: Trying to pull asdfasdf from https://registry-1.docker.io [spanID=ca6b3820ae781a44 traceID=7c4aff561c70bcd6ea66db3ce43b218e]
+2026-12-23T23:37:30.9353696Z 2026-12-23T23:26:47.8200007Z [Information] debug: Trying to pull asdfasdf from https://registry-1.docker.io [spanID=ca6b3820ae781a44 traceID=7c4aff561c70bcd6ea66db3ce43b218e]
+2026-12-23T23:37:30.9354441Z 2026-12-23T23:26:47.8714124Z [Error] Not continuing with pull after error [spanID=19cd7c365186c6cb traceID=7c4aff561c70bcd6ea66db3ce43b218e error=errors:
+2026-12-23T23:37:30.9354589Z denied: requested access to the resource is denied
+2026-12-23T23:37:30.9354697Z unauthorized: authentication required
+2026-12-23T23:37:30.9354764Z ]
+2026-12-23T23:37:30.9355166Z 2026-12-23T23:26:47.8717999Z [Information] Ignoring extra error returned from registry [error=unauthorized: authentication required]
+2026-12-23T23:37:30.9356897Z 2026-12-23T23:26:47.8833574Z [Information] debug: error response for POST request [error-response=pull access denied for asdfasdf, repository does not exist or may require 'docker login': denied: requested access to the resource is denied status=404 spanID=19cd7c365186c6cb traceID=7c4aff561c70bcd6ea66db3ce43b218e module=api method=POST request-url=/v1.58/images/create?fromImage=docker.io%2Flibrary%2Fasdfasdf vars=map[version:1.58]]
+2026-12-23T23:37:30.9358121Z 2026-12-23T23:26:47.8846993Z [Information] debug: handling POST request [module=api method=POST request-url=/v1.58/images/create?fromImage=docker.io%2Flibrary%2Fasdfasdf vars=map[version:1.58] traceID=7c4aff561c70bcd6ea66db3ce43b218e spanID=5e147ce4b435de5c]
+2026-12-23T23:37:30.9358363Z 2026-12-23T23:26:47.8938930Z [Error] Not continuing with pull after error [error=errors:
+2026-12-23T23:37:30.9358491Z denied: requested access to the resource is denied
+2026-12-23T23:37:30.9358596Z unauthorized: authentication required
+2026-12-23T23:37:30.9358785Z  traceID=7c4aff561c70bcd6ea66db3ce43b218e spanID=066027fab5e5e362]
+2026-12-23T23:37:30.9359445Z 2026-12-23T23:26:47.8943179Z [Information] Ignoring extra error returned from registry [error=unauthorized: authentication required]
+2026-12-23T23:37:30.9360048Z 2026-12-23T23:26:47.8984276Z [Information] debug: Trying to pull asdfasdf from https://registry-1.docker.io [traceID=7c4aff561c70bcd6ea66db3ce43b218e spanID=5e147ce4b435de5c]
+2026-12-23T23:37:30.9360638Z 2026-12-23T23:26:47.8986507Z [Information] debug: Trying to pull asdfasdf from https://registry-1.docker.io [traceID=7c4aff561c70bcd6ea66db3ce43b218e spanID=5e147ce4b435de5c]
+2026-12-23T23:37:30.9362310Z 2026-12-23T23:26:47.9081285Z [Information] debug: error response for POST request [request-url=/v1.58/images/create?fromImage=docker.io%2Flibrary%2Fasdfasdf vars=map[version:1.58] error-response=pull access denied for asdfasdf, repository does not exist or may require 'docker login': denied: requested access to the resource is denied status=404 module=api traceID=7c4aff561c70bcd6ea66db3ce43b218e spanID=066027fab5e5e362 method=POST]
+2026-12-23T23:37:30.9363443Z 2026-12-23T23:26:47.9094264Z [Information] debug: handling POST request [spanID=e1787455131d03e5 module=api method=POST request-url=/v1.58/images/create?fromImage=docker.io%2Flibrary%2Fasdfasdf&tag=latest vars=map[version:1.58] traceID=7c4aff561c70bcd6ea66db3ce43b218e]
+2026-12-23T23:37:30.9363915Z 2026-12-23T23:26:47.9207298Z [Error] Not continuing with pull after error [traceID=7c4aff561c70bcd6ea66db3ce43b218e spanID=2a71996dad513f0c error=errors:
+2026-12-23T23:37:30.9364584Z denied: requested access to the resource is denied
+2026-12-23T23:37:30.9364744Z unauthorized: authentication required
+2026-12-23T23:37:30.9364813Z ]
+2026-12-23T23:37:30.9365210Z 2026-12-23T23:26:47.9211371Z [Information] Ignoring extra error returned from registry [error=unauthorized: authentication required]
+2026-12-23T23:37:30.9365877Z 2026-12-23T23:26:47.9226480Z [Information] debug: Trying to pull asdfasdf from https://registry-1.docker.io [traceID=7c4aff561c70bcd6ea66db3ce43b218e spanID=e1787455131d03e5]
+2026-12-23T23:37:30.9367076Z 2026-12-23T23:26:47.9228449Z [Information] debug: Trying to pull asdfasdf from https://registry-1.docker.io [spanID=e1787455131d03e5 traceID=7c4aff561c70bcd6ea66db3ce43b218e]
+2026-12-23T23:37:30.9367607Z 2026-12-23T23:26:47.9239851Z [Error] Not continuing with pull after error [traceID=7c4aff561c70bcd6ea66db3ce43b218e spanID=ca6b3820ae781a44 error=errors:
+2026-12-23T23:37:30.9367809Z denied: requested access to the resource is denied
+2026-12-23T23:37:30.9367999Z unauthorized: authentication required
+2026-12-23T23:37:30.9368093Z ]
+2026-12-23T23:37:30.9368611Z 2026-12-23T23:26:47.9243106Z [Information] Ignoring extra error returned from registry [error=unauthorized: authentication required]
+2026-12-23T23:37:30.9370355Z 2026-12-23T23:26:47.9325140Z [Information] debug: error response for POST request [module=api method=POST request-url=/v1.58/images/create?fromImage=docker.io%2Flibrary%2Fasdfasdf&tag=latest vars=map[version:1.58] error-response=pull access denied for asdfasdf, repository does not exist or may require 'docker login': denied: requested access to the resource is denied traceID=7c4aff561c70bcd6ea66db3ce43b218e spanID=2a71996dad513f0c status=404]
+2026-12-23T23:37:30.9372181Z 2026-12-23T23:26:47.9462656Z [Information] debug: error response for POST request [error-response=pull access denied for asdfasdf, repository does not exist or may require 'docker login': denied: requested access to the resource is denied status=404 module=api method=POST request-url=/v1.58/images/create?fromImage=docker.io%2Flibrary%2Fasdfasdf vars=map[version:1.58] traceID=7c4aff561c70bcd6ea66db3ce43b218e spanID=ca6b3820ae781a44]
+2026-12-23T23:37:30.9372558Z 2026-12-23T23:26:47.9790163Z [Error] Not continuing with pull after error [traceID=7c4aff561c70bcd6ea66db3ce43b218e error=errors:
+2026-12-23T23:37:30.9372684Z denied: requested access to the resource is denied
+2026-12-23T23:37:30.9372786Z unauthorized: authentication required
+2026-12-23T23:37:30.9372878Z  spanID=5e147ce4b435de5c]
+2026-12-23T23:37:30.9373538Z 2026-12-23T23:26:47.9795617Z [Information] Ignoring extra error returned from registry [error=unauthorized: authentication required]
+2026-12-23T23:37:30.9375246Z 2026-12-23T23:26:47.9902625Z [Information] debug: error response for POST request [method=POST request-url=/v1.58/images/create?fromImage=docker.io%2Flibrary%2Fasdfasdf vars=map[version:1.58] error-response=pull access denied for asdfasdf, repository does not exist or may require 'docker login': denied: requested access to the resource is denied status=404 traceID=7c4aff561c70bcd6ea66db3ce43b218e spanID=5e147ce4b435de5c module=api]
+2026-12-23T23:37:30.9375801Z 2026-12-23T23:26:48.0109031Z [Error] Not continuing with pull after error [traceID=7c4aff561c70bcd6ea66db3ce43b218e spanID=e1787455131d03e5 error=errors:
+2026-12-23T23:37:30.9375930Z denied: requested access to the resource is denied
+2026-12-23T23:37:30.9376031Z unauthorized: authentication required
+2026-12-23T23:37:30.9376091Z ]
+2026-12-23T23:37:30.9376703Z 2026-12-23T23:26:48.0112916Z [Information] Ignoring extra error returned from registry [error=unauthorized: authentication required]
+2026-12-23T23:37:30.9378878Z 2026-12-23T23:26:48.0234926Z [Information] debug: error response for POST request [status=404 traceID=7c4aff561c70bcd6ea66db3ce43b218e spanID=e1787455131d03e5 module=api method=POST request-url=/v1.58/images/create?fromImage=docker.io%2Flibrary%2Fasdfasdf&tag=latest vars=map[version:1.58] error-response=pull access denied for asdfasdf, repository does not exist or may require 'docker login': denied: requested access to the resource is denied]
+2026-12-23T23:37:30.9379710Z 2026-12-23T23:26:48.0248624Z [Information] debug: handling GET request [request-url=/v1.58/containers/json?all=1 vars=map[version:1.58] traceID=7c4aff561c70bcd6ea66db3ce43b218e spanID=a50251b231c65d21 module=api method=GET]
+2026-12-23T23:37:30.9380667Z 2026-12-23T23:26:48.0257670Z [Information] debug: handling GET request [module=api method=GET spanID=b7b08810b67a9e4e traceID=7c4aff561c70bcd6ea66db3ce43b218e request-url=/v1.58/images/json vars=map[version:1.58]]
+2026-12-23T23:37:30.9381665Z 2026-12-23T23:26:48.0291254Z [Information] debug: handling GET request [traceID=7c4aff561c70bcd6ea66db3ce43b218e spanID=aaee1eaddeaa9c4e module=api method=GET request-url=/v1.58/volumes vars=map[version:1.58]]
+2026-12-23T23:37:30.9382416Z 2026-12-23T23:26:48.0293790Z [Information] debug: VolumeStore.Find [spanID=aaee1eaddeaa9c4e traceID=7c4aff561c70bcd6ea66db3ce43b218e ByType=service.CustomFilter ByValue=0x7ff79cedd440]
+2026-12-23T23:37:30.9383079Z 2026-12-23T23:26:48.0305822Z [Information] debug: handling GET request [traceID=7c4aff561c70bcd6ea66db3ce43b218e spanID=a9c1d62752dc5762 method=GET request-url=/v1.58/networks vars=map[version:1.58] module=api]
+2026-12-23T23:37:30.9384065Z 2026-12-23T23:26:48.0325048Z [Information] debug: handling GET request [traceID=7c4aff561c70bcd6ea66db3ce43b218e spanID=742fa31550320cf9 module=api method=GET request-url=/v1.58/containers/json?all=1 vars=map[version:1.58]]
+2026-12-23T23:37:30.9385034Z 2026-12-23T23:26:48.0332585Z [Information] debug: handling GET request [traceID=7c4aff561c70bcd6ea66db3ce43b218e spanID=1d046f19bf429a3e method=GET request-url=/v1.58/images/json?all=1&filters=%7B%22dangling%22%3A%7B%22false%22%3Atrue%7D%7D vars=map[version:1.58] module=api]
+2026-12-23T23:37:30.9386303Z 2026-12-23T23:26:48.0361565Z [Information] debug: handling GET request [traceID=7c4aff561c70bcd6ea66db3ce43b218e spanID=fd30f8f321dc0b88 request-url=/v1.58/networks vars=map[version:1.58] module=api method=GET]
+2026-12-23T23:37:30.9387583Z 2026-12-23T23:26:48.0369411Z [Information] debug: handling GET request [vars=map[version:1.58] traceID=7c4aff561c70bcd6ea66db3ce43b218e spanID=990b2481b9996a0c module=api method=GET request-url=/v1.58/volumes]
+2026-12-23T23:37:30.9388188Z 2026-12-23T23:26:48.0371270Z [Information] debug: VolumeStore.Find [ByType=service.CustomFilter ByValue=0x7ff79cedd440 traceID=7c4aff561c70bcd6ea66db3ce43b218e spanID=990b2481b9996a0c]
+2026-12-23T23:37:30.9395297Z 2026-12-23T23:26:48.0382796Z [Information] debug: handling POST request [module=api method=POST request-url=/v1.58/containers/create vars=map[version:1.58] form-data={"AttachStderr":false,"AttachStdin":false,"AttachStdout":false,"Cmd":[""],"Domainname":"","Entrypoint":null,"Env":null,"HostConfig":{"AutoRemove":false,"Binds":null,"BlkioDeviceReadBps":null,"BlkioDeviceReadIOps":null,"BlkioDeviceWriteBps":null,"BlkioDeviceWriteIOps":null,"BlkioWeight":0,"BlkioWeightDevice":null,"CapAdd":null,"CapDrop":null,"Cgroup":"","CgroupParent":"","CgroupnsMode":"","ConsoleSize":[0,0],"ContainerIDFile":"","CpuCount":0,"CpuPercent":0,"CpuPeriod":0,"CpuQuota":0,"CpuRealtimePeriod":0,"CpuRealtimeRuntime":0,"CpuShares":0,"CpusetCpus":"","CpusetMems":"","DeviceCgroupRules":null,"DeviceRequests":null,"Devices":null,"Dns":null,"DnsOptions":null,"DnsSearch":null,"ExtraHosts":null,"GroupAdd":null,"IOMaximumBandwidth":0,"IOMaximumIOps":0,"IpcMode":"","Isolation":"","Links":null,"LogConfig":{"Config":null,"Type":""},"MaskedPaths":null,"Memory":0,"MemoryReservation":0,"MemorySwap":0,"MemorySwappiness":null,"NanoCpus":0,"NetworkMode":"","OomKillDisable":null,"OomScoreAdj":0,"PidMode":"","PidsLimit":null,"PortBindings":null,"Privileged":false,"PublishAllPorts":false,"ReadonlyPaths":null,"ReadonlyRootfs":false,"RestartPolicy":{"MaximumRetryCount":0,"Name":""},"SecurityOpt":null,"ShmSize":0,"UTSMode":"","Ulimits":null,"UsernsMode":"","VolumeDriver":"","VolumesFrom":null},"Hostname":"","Image":"busybox","Labels":null,"NetworkingConfig":{"EndpointsConfig":null},"OpenStdin":false,"StdinOnce":false,"Tty":false,"User":"","Volumes":null,"WorkingDir":""} traceID=7c4aff561c70bcd6ea66db3ce43b218e spanID=65d94ca6a626fa2e]
+2026-12-23T23:37:30.9395635Z 2026-12-23T23:26:48.0396838Z [Information] debug: Calling proc (1)
+2026-12-23T23:37:31.3360918Z 2026-12-23T23:37:03.3462209Z [Information] debug: handling GET request [module=api method=GET request-url=/v1.58/containers/json?all=1 vars=map[version:1.58] traceID=cc4d654c27722a915e3946d8f756a84a spanID=601d806366e7ba46]
+2026-12-23T23:37:31.3361569Z 2026-12-23T23:37:03.3468165Z [Information] debug: handling GET request [spanID=97cd17b14a99e085 request-url=/v1.58/images/json vars=map[version:1.58] module=api method=GET traceID=cc4d654c27722a915e3946d8f756a84a]
+2026-12-23T23:37:31.3362221Z 2026-12-23T23:37:03.3495144Z [Information] debug: handling GET request [traceID=cc4d654c27722a915e3946d8f756a84a spanID=375a918925af3aae module=api method=GET request-url=/v1.58/volumes vars=map[version:1.58]]
+2026-12-23T23:37:31.3362803Z 2026-12-23T23:37:03.3496803Z [Information] debug: VolumeStore.Find [spanID=375a918925af3aae traceID=cc4d654c27722a915e3946d8f756a84a ByType=service.CustomFilter ByValue=0x7ff79cedd440]
+2026-12-23T23:37:31.3363452Z 2026-12-23T23:37:03.3505062Z [Information] debug: handling GET request [traceID=cc4d654c27722a915e3946d8f756a84a spanID=69de7f61940d0ff2 request-url=/v1.58/networks vars=map[version:1.58] module=api method=GET]
+2026-12-23T23:37:31.3364378Z 2026-12-23T23:37:03.4967490Z [Information] debug: handling GET request [traceID=cc4d654c27722a915e3946d8f756a84a vars=map[version:1.58] module=api method=GET request-url=/v1.58/containers/json?all=1 spanID=b3c06c94c551244b]
+2026-12-23T23:37:31.3365236Z 2026-12-23T23:37:03.4977775Z [Information] debug: handling GET request [module=api method=GET request-url=/v1.58/images/json?all=1&filters=%7B%22dangling%22%3A%7B%22false%22%3Atrue%7D%7D traceID=cc4d654c27722a915e3946d8f756a84a spanID=3de36d9963abd79a vars=map[version:1.58]]
+2026-12-23T23:37:31.3365885Z 2026-12-23T23:37:03.5008237Z [Information] debug: handling GET request [request-url=/v1.58/networks vars=map[version:1.58] traceID=cc4d654c27722a915e3946d8f756a84a spanID=744cd0a759b9cc77 module=api method=GET]
+2026-12-23T23:37:31.3366522Z 2026-12-23T23:37:03.5018674Z [Information] debug: handling GET request [vars=map[version:1.58] spanID=062003ba06d28785 traceID=cc4d654c27722a915e3946d8f756a84a module=api method=GET request-url=/v1.58/volumes]
+2026-12-23T23:37:31.3367100Z 2026-12-23T23:37:03.5020906Z [Information] debug: VolumeStore.Find [traceID=cc4d654c27722a915e3946d8f756a84a spanID=062003ba06d28785 ByType=service.CustomFilter ByValue=0x7ff79cedd440]
+2026-12-23T23:37:31.3367918Z 2026-12-23T23:37:03.5032737Z [Information] debug: handling POST request [module=api method=POST traceID=cc4d654c27722a915e3946d8f756a84a spanID=3981a202d6d1153e request-url=/v1.58/auth vars=map[version:1.58] form-data={"password":"*****","username":"no-user"}]
+2026-12-23T23:37:31.3369020Z 2026-12-23T23:37:03.5035302Z [Information] debug: attempting v2 login to registry endpoint [traceID=cc4d654c27722a915e3946d8f756a84a spanID=3981a202d6d1153e endpoint=https://registry-1.docker.io/v2/]
+2026-12-23T23:37:31.3370499Z 2026-12-23T23:37:03.5805229Z [Information] debug: error response for POST request [vars=map[version:1.58] error-response=Get "https://registry-1.docker.io/v2/": unauthorized: incorrect username or password module=api method=POST request-url=/v1.58/auth form-data={"password":"*****","username":"no-user"} status=401 traceID=cc4d654c27722a915e3946d8f756a84a spanID=3981a202d6d1153e]
+2026-12-23T23:37:31.3371315Z 2026-12-23T23:37:03.5813253Z [Information] debug: handling GET request [module=api method=GET request-url=/v1.58/containers/json?all=1 traceID=cc4d654c27722a915e3946d8f756a84a spanID=6abb26e692f41834 vars=map[version:1.58]]
+2026-12-23T23:37:31.3371990Z 2026-12-23T23:37:03.5819221Z [Information] debug: handling GET request [spanID=7753f9b54142d24f vars=map[version:1.58] module=api method=GET request-url=/v1.58/images/json traceID=cc4d654c27722a915e3946d8f756a84a]
+2026-12-23T23:37:31.3372665Z 2026-12-23T23:37:03.5846362Z [Information] debug: handling GET request [traceID=cc4d654c27722a915e3946d8f756a84a spanID=1f8360e42c7bae29 vars=map[version:1.58] module=api method=GET request-url=/v1.58/volumes]
+2026-12-23T23:37:31.3373265Z 2026-12-23T23:37:03.5848204Z [Information] debug: VolumeStore.Find [traceID=cc4d654c27722a915e3946d8f756a84a spanID=1f8360e42c7bae29 ByType=service.CustomFilter ByValue=0x7ff79cedd440]
+2026-12-23T23:37:31.3373924Z 2026-12-23T23:37:03.5857451Z [Information] debug: handling GET request [vars=map[version:1.58] module=api traceID=cc4d654c27722a915e3946d8f756a84a spanID=e2b34460af86a50b method=GET request-url=/v1.58/networks]
+2026-12-23T23:37:31.3374621Z 2026-12-23T23:37:03.5866077Z [Information] debug: handling GET request [request-url=/v1.58/containers/json?all=1 vars=map[version:1.58] traceID=cc4d654c27722a915e3946d8f756a84a spanID=0fe5dad49da659a0 module=api method=GET]
+2026-12-23T23:37:31.3375487Z 2026-12-23T23:37:03.5871922Z [Information] debug: handling GET request [traceID=cc4d654c27722a915e3946d8f756a84a spanID=f15f3b747753e6ec module=api method=GET request-url=/v1.58/images/json?all=1&filters=%7B%22dangling%22%3A%7B%22false%22%3Atrue%7D%7D vars=map[version:1.58]]
+2026-12-23T23:37:31.3376150Z 2026-12-23T23:37:03.5899578Z [Information] debug: handling GET request [traceID=cc4d654c27722a915e3946d8f756a84a spanID=5609c09e2dfd95d0 method=GET request-url=/v1.58/networks vars=map[version:1.58] module=api]
+2026-12-23T23:37:31.3376866Z 2026-12-23T23:37:03.5905968Z [Information] debug: handling GET request [traceID=cc4d654c27722a915e3946d8f756a84a spanID=4cd2f39edb9cf0fa module=api method=GET request-url=/v1.58/volumes vars=map[version:1.58]]
+2026-12-23T23:37:31.3377443Z 2026-12-23T23:37:03.5907615Z [Information] debug: VolumeStore.Find [traceID=cc4d654c27722a915e3946d8f756a84a spanID=4cd2f39edb9cf0fa ByType=service.CustomFilter ByValue=0x7ff79cedd440]
+2026-12-23T23:37:31.3378037Z 2026-12-23T23:37:03.5918428Z [Information] debug: handling GET request [vars=map[] traceID=cc4d654c27722a915e3946d8f756a84a spanID=5f18091ffa6ccfb4 module=api method=GET request-url=/_ping]
+2026-12-23T23:37:31.3378733Z 2026-12-23T23:37:03.5924695Z [Information] debug: handling GET request [spanID=2a3af4796e72727c traceID=cc4d654c27722a915e3946d8f756a84a vars=map[version:1.58] module=api method=GET request-url=/v1.58/containers/json?all=1]
+2026-12-23T23:37:31.4335073Z ##[group]Run $svc = Get-Service -DisplayName "OpenTelemetry Collector" -ErrorAction SilentlyContinue
+2026-12-23T23:37:31.4423238Z ##[endgroup]
+2026-12-23T23:37:32.1611181Z ##[group]Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+2026-12-23T23:37:32.1619981Z ##[endgroup]
+2026-12-23T23:37:34.1353333Z Post job cleanup.
+2026-12-23T23:37:35.8449378Z [command]"C:\Program Files\Git\bin\git.exe" config --local --get-all includeif.gitdir:D:/a/moby/moby/.git.path
+2026-12-23T23:37:35.8774622Z D:\a\_temp\git-credentials-d6e06348-8f1d-4289-b485-f7a36afe34cc.config
+2026-12-23T23:37:35.8817693Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset includeif.gitdir:D:/a/moby/moby/.git.path D\:\\a\\_temp\\git\-credentials\-d6e06348\-8f1d\-4289\-b485\-f7a36afe34cc\.config
+2026-12-23T23:37:35.9237131Z [command]"C:\Program Files\Git\bin\git.exe" config --local --get-all includeif.gitdir:D:/a/moby/moby/.git/worktrees/*.path
+2026-12-23T23:37:35.9563963Z D:\a\_temp\git-credentials-d6e06348-8f1d-4289-b485-f7a36afe34cc.config
+2026-12-23T23:37:35.9606443Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset includeif.gitdir:D:/a/moby/moby/.git/worktrees/*.path D\:\\a\\_temp\\git\-credentials\-d6e06348\-8f1d\-4289\-b485\-f7a36afe34cc\.config
+2026-12-23T23:37:35.9991315Z [command]"C:\Program Files\Git\bin\git.exe" config --local --get-all includeif.gitdir:/github/workspace/.git.path
+2026-12-23T23:37:36.0325365Z /github/runner_temp/git-credentials-d6e06348-8f1d-4289-b485-f7a36afe34cc.config
+2026-12-23T23:37:36.0366576Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-d6e06348\-8f1d\-4289\-b485\-f7a36afe34cc\.config
+2026-12-23T23:37:36.0737345Z [command]"C:\Program Files\Git\bin\git.exe" config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-23T23:37:36.1055221Z /github/runner_temp/git-credentials-d6e06348-8f1d-4289-b485-f7a36afe34cc.config
+2026-12-23T23:37:36.1095908Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-d6e06348\-8f1d\-4289\-b485\-f7a36afe34cc\.config
+2026-12-23T23:37:36.1471088Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-23T23:37:36.7117769Z Removing credentials config 'D:\a\_temp\git-credentials-d6e06348-8f1d-4289-b485-f7a36afe34cc.config'
+2026-12-23T23:37:36.7327749Z Cleaning up orphan processes

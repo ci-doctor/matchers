@@ -1,0 +1,25 @@
+… [11 lines elided] …
+  EXTRA_BAZEL_ARGS: 
+2026/12/11 19:45:15 WARN: Could not parse version: gcloud
+panic: runtime error: invalid memory address or nil pointer dereference
+[signal SIGSEGV: segmentation violation code=0x1 addr=0x20 pc=0x6a165f]
+goroutine 1 [running]:
+github.com/hashicorp/go-version.(*Version).bytes(0x0)
+	external/gazelle++go_deps+com_github_hashicorp_go_version/version.go:442 +0x1f
+github.com/hashicorp/go-version.(*Version).String(...)
+	external/gazelle++go_deps+com_github_hashicorp_go_version/version.go:437
+github.com/hashicorp/go-version.(*Version).Compare(0x0, 0xc000331a40)
+	external/gazelle++go_deps+com_github_hashicorp_go_version/version.go:171 +0x2f
+github.com/hashicorp/go-version.(*Version).LessThan(...)
+	external/gazelle++go_deps+com_github_hashicorp_go_version/version.go:377
+github.com/hashicorp/go-version.Collection.Less(...)
+	external/gazelle++go_deps+com_github_hashicorp_go_version/version_collection.go:15
+sort.partition(***0x842700, 0xc0002db338***, 0x0, 0xb6, 0xc0002db320?)
+	GOROOT/src/sort/zsortinterface.go:142 +0xaa
+sort.pdqsort(***0x842700, 0xc0002db338***, 0x18?, 0x745d60?, 0xc0001bb801?)
+	GOROOT/src/sort/zsortinterface.go:114 +0x225
+sort.Sort(***0x842700, 0xc0002db338***)
+	GOROOT/src/sort/sort.go:54 +0x54
+github.com/bazelbuild/bazelisk/versions.GetInAscendingOrder(***0xc00010c408, 0xb6, 0xc0000a0a80?***)
+	versions/versions.go:105 +0x19c
+… [22 lines elided] …

@@ -1,0 +1,26 @@
+(postgres_1.6) $ dbt run -s my_mv
+22:39:27  Running with dbt=1.6.0
+22:39:27  Registered adapter: postgres=1.6.0
+22:39:27  Found 2 models, 0 sources, 0 exposures, 0 metrics, 349 macros, 0 groups, 0 semantic models
+22:39:27  
+22:39:27  Concurrency: 5 threads (target='postgres')
+22:39:27  
+22:39:27  1 of 1 START sql materialized_view model dbt_dbeatty.my_mv ..................... [RUN]
+22:39:27  1 of 1 ERROR creating sql materialized_view model dbt_dbeatty.my_mv ............ [ERROR in 0.09s]
+22:39:28  
+22:39:28  Finished running 1 materialized_view model in 0 hours 0 minutes and 0.27 seconds (0.27s).
+22:39:28  
+22:39:28  Completed with 1 error and 0 warnings:
+22:39:28  
+22:39:28  Compilation Error in model my_mv (models/my_mv.sql)
+22:39:28    Could not parse index config: at path []: Undefined is not of type 'object'
+22:39:28    
+22:39:28    > in macro postgres__get_create_index_sql (macros/adapters.sql)
+22:39:28    > called by macro postgres__update_indexes_on_materialized_view (macros/materializations/materialized_view.sql)
+22:39:28    > called by macro postgres__get_alter_materialized_view_as_sql (macros/materializations/materialized_view.sql)
+22:39:28    > called by macro get_alter_materialized_view_as_sql (macros/materializations/models/materialized_view/alter_materialized_view.sql)
+22:39:28    > called by macro materialized_view_get_build_sql (macros/materializations/models/materialized_view/materialized_view.sql)
+22:39:28    > called by macro materialization_materialized_view_default (macros/materializations/models/materialized_view/materialized_view.sql)
+22:39:28    > called by model my_mv (models/my_mv.sql)
+22:39:28  
+22:39:28  Done. PASS=0 WARN=0 ERROR=1 SKIP=0 TOTAL=1

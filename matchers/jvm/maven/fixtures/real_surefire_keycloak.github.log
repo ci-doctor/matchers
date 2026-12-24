@@ -1,0 +1,255 @@
+﻿2026-12-24T04:09:51.6612094Z Current runner version: '2.338.2'
+2026-12-24T04:09:51.6632343Z ##[group]Runner Image Provisioner
+2026-12-24T04:09:51.6633051Z Hosted Compute Agent
+2026-12-24T04:09:51.6633611Z Version: 20261207.648
+2026-12-24T04:09:51.6634127Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+2026-12-24T04:09:51.6634769Z Build Date: 2026-12-07T12:11:09Z
+2026-12-24T04:09:51.6635338Z Worker ID: {bf82bcb6-be3b-4a20-8ede-2a60e32944a3}
+2026-12-24T04:09:51.6635924Z Region: eastus2
+2026-12-24T04:09:51.6636504Z Cloud: Azure
+2026-12-24T04:09:51.6637182Z ##[endgroup]
+2026-12-24T04:09:51.6638978Z ##[group]Operating System
+2026-12-24T04:09:51.6639692Z Ubuntu
+2026-12-24T04:09:51.6640280Z 26.04.1
+2026-12-24T04:09:51.6640910Z LTS
+2026-12-24T04:09:51.6641499Z ##[endgroup]
+2026-12-24T04:09:51.6642148Z ##[group]Runner Image
+2026-12-24T04:09:51.6642898Z Image: ubuntu-26.04
+2026-12-24T04:09:51.6643561Z Version: 20261214.36.1
+2026-12-24T04:09:51.6645075Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261214.36/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-24T04:09:51.6646977Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261214.36
+2026-12-24T04:09:51.6648384Z ##[endgroup]
+2026-12-24T04:09:51.6649763Z ##[group]GITHUB_TOKEN Permissions
+2026-12-24T04:09:51.6652010Z Contents: read
+2026-12-24T04:09:51.6652767Z Metadata: read
+2026-12-24T04:09:51.6653868Z ##[endgroup]
+2026-12-24T04:09:51.6656386Z Secret source: Actions
+2026-12-24T04:09:51.6657494Z Cache mode: write
+2026-12-24T04:09:51.6658904Z Prepare workflow directory
+2026-12-24T04:09:51.7099321Z Prepare all required actions
+2026-12-24T04:09:51.7180747Z Getting action download info
+2026-12-24T04:09:52.1367075Z ##[group]Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+2026-12-24T04:09:52.1377055Z ##[endgroup]
+2026-12-24T04:09:52.2272213Z ##[endgroup]
+2026-12-24T04:09:52.2341811Z ##[endgroup]
+2026-12-24T04:09:52.2477159Z ##[endgroup]
+2026-12-24T04:09:52.2507530Z ##[endgroup]
+2026-12-24T04:09:52.3559715Z ##[endgroup]
+2026-12-24T04:09:53.6583056Z ##[endgroup]
+2026-12-24T04:09:53.6585217Z ##[endgroup]
+2026-12-24T04:09:54.5031520Z ##[endgroup]
+2026-12-24T04:09:55.0154154Z ##[group]Run ./.github/actions/integration-test-setup
+2026-12-24T04:09:55.0155325Z ##[endgroup]
+2026-12-24T04:09:55.0330533Z ##[group]Run ./.github/actions/update-hosts
+2026-12-24T04:09:55.0330849Z ##[endgroup]
+2026-12-24T04:09:55.0374409Z ##[group]Run printf "\n\n$(cat .github/actions/update-hosts/hosts)" | sudo tee -a /etc/hosts
+2026-12-24T04:09:55.0412325Z ##[endgroup]
+2026-12-24T04:09:55.5885970Z ##[group]Run ./.github/actions/java-setup
+2026-12-24T04:09:55.5886938Z ##[endgroup]
+2026-12-24T04:09:55.5997314Z ##[group]Run actions/setup-java@de7274f081f381c8f8158605e0321c36c376e2e6
+2026-12-24T04:09:55.6002728Z ##[endgroup]
+2026-12-24T04:09:55.6702142Z ##[endgroup]
+2026-12-24T04:09:55.6827148Z ##[group]Run # -B: batch mode, -nsu: don't check for snapshot updates
+2026-12-24T04:09:55.6868783Z ##[endgroup]
+2026-12-24T04:09:55.9970228Z ##[group]Run ./.github/actions/maven-cache
+2026-12-24T04:09:55.9972794Z ##[endgroup]
+2026-12-24T04:09:55.9992802Z ##[group]Run echo "key=mvn-`date -u "+%Y-%U"`" >> $GITHUB_OUTPUT
+2026-12-24T04:09:56.0028745Z ##[endgroup]
+2026-12-24T04:09:56.0176035Z ##[group]Run actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+2026-12-24T04:09:56.0180373Z ##[endgroup]
+2026-12-24T04:10:09.1941612Z ##[group]Run ./.github/actions/node-cache
+2026-12-24T04:10:09.1943837Z ##[endgroup]
+2026-12-24T04:10:09.1983405Z ##[group]Run echo "node=$(cat js/pom.xml | grep '<node.version>' | cut -d '>' -f 2 | cut -d '<' -f 1 | cut -c 2-)" >> $GITHUB_OUTPUT
+2026-12-24T04:10:09.2051599Z ##[endgroup]
+2026-12-24T04:10:09.2289784Z ##[group]Run actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+2026-12-24T04:10:09.2293900Z ##[endgroup]
+2026-12-24T04:10:11.2581720Z ##[group]Run ./.github/actions/pnpm-store-cache
+2026-12-24T04:10:11.2583958Z ##[endgroup]
+2026-12-24T04:10:11.2603048Z ##[group]Run echo "key=pnpm-store-`date -u "+%Y-%U"`" >> $GITHUB_OUTPUT
+2026-12-24T04:10:11.2636446Z ##[endgroup]
+2026-12-24T04:10:11.4712731Z ##[group]Run actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+2026-12-24T04:10:11.4718930Z ##[endgroup]
+2026-12-24T04:10:14.5165603Z ##[group]Run echo "version=$(grep -o '"KIOTA_VERSION": "[^"]*"' js/libs/keycloak-admin-client/package.json | cut -d '"' -f 4)" >> $GITHUB_OUTPUT
+2026-12-24T04:10:14.5206142Z ##[endgroup]
+2026-12-24T04:10:14.6090150Z ##[group]Run actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+2026-12-24T04:10:14.6094037Z ##[endgroup]
+2026-12-24T04:10:15.4204383Z ##[group]Run google/wireit@9d7c2e5346f8ef1b1ab6014c4e96c74e234f7ed5
+2026-12-24T04:10:15.4206861Z ##[endgroup]
+2026-12-24T04:10:15.7649466Z ##[group]Run actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c
+2026-12-24T04:10:15.7653830Z ##[endgroup]
+2026-12-24T04:10:20.7884326Z ##[group]Run if [ "$RUNNER_OS" == "Windows" ]; then
+2026-12-24T04:10:20.7924569Z ##[endgroup]
+2026-12-24T04:10:21.4185847Z ##[group]Run ./mvnw package -f tests/conformance/pom.xml -Dtest=Oid4VciNonHaipTestSuite
+2026-12-24T04:10:21.4224535Z ##[endgroup]
+2026-12-24T04:13:32.7765280Z     "sub" : "developer",
+2026-12-24T04:13:32.7765429Z     "iss" : "https://developer.com"
+2026-12-24T04:13:32.7765545Z   },
+2026-12-24T04:13:32.7765667Z   "time" : 1798085611624
+2026-12-24T04:13:32.7765782Z }, {
+2026-12-24T04:13:32.7766018Z   "_id" : "udzKgM1xg6FP5JA-NurhuBBIWOZcqTq63ebySyn7f6oSr9HA",
+2026-12-24T04:13:32.7766293Z   "msg" : "Credential response does not contain a notification_id field.",
+2026-12-24T04:13:32.7766457Z   "requirements" : [ "OID4VCI-1FINAL-8.3" ],
+2026-12-24T04:13:32.7766599Z   "testId" : "udzKgM1xg6FP5JA",
+2026-12-24T04:13:32.7766831Z   "src" : "VCIExtractNotificationIdFromCredentialResponse",
+2026-12-24T04:13:32.7766960Z   "testOwner" : {
+2026-12-24T04:13:32.7767089Z     "sub" : "developer",
+2026-12-24T04:13:32.7767236Z     "iss" : "https://developer.com"
+2026-12-24T04:13:32.7767346Z   },
+2026-12-24T04:13:32.7767470Z   "time" : 1798085611624
+2026-12-24T04:13:32.7767729Z }, {
+2026-12-24T04:13:32.7768103Z   "_id" : "udzKgM1xg6FP5JA-j5yGwKRKHStqmLjhtYuiiCaPsqEfH9HU",
+2026-12-24T04:13:32.7768243Z   "testId" : "udzKgM1xg6FP5JA",
+2026-12-24T04:13:32.7768399Z   "src" : "oid4vci-1_0-issuer-happy-flow",
+2026-12-24T04:13:32.7768525Z   "testOwner" : {
+2026-12-24T04:13:32.7768653Z     "sub" : "developer",
+2026-12-24T04:13:32.7768800Z     "iss" : "https://developer.com"
+2026-12-24T04:13:32.7768910Z   },
+2026-12-24T04:13:32.7769041Z   "time" : 1798085611624,
+2026-12-24T04:13:32.7769394Z   "msg" : "No notification_id in credential response, skipping attempt to send a notification"
+2026-12-24T04:13:32.7769509Z }, {
+2026-12-24T04:13:32.7769745Z   "_id" : "udzKgM1xg6FP5JA-dsziKe7NiuUSX2wJ7QcvK8LDqhEJCO28",
+2026-12-24T04:13:32.7769899Z   "msg" : "Test has run to completion",
+2026-12-24T04:13:32.7770034Z   "result" : "FINISHED",
+2026-12-24T04:13:32.7770180Z   "testmodule_result" : "FAILED",
+2026-12-24T04:13:32.7770323Z   "testId" : "udzKgM1xg6FP5JA",
+2026-12-24T04:13:32.7770490Z   "src" : "oid4vci-1_0-issuer-happy-flow",
+2026-12-24T04:13:32.7770615Z   "testOwner" : {
+2026-12-24T04:13:32.7770748Z     "sub" : "developer",
+2026-12-24T04:13:32.7770898Z     "iss" : "https://developer.com"
+2026-12-24T04:13:32.7771003Z   },
+2026-12-24T04:13:32.7771132Z   "time" : 1798085611626
+2026-12-24T04:13:32.7771247Z } ]
+2026-12-24T04:13:32.7771896Z 2026-12-24 04:13:32,480 ERROR [testinfo] (main)     FAILED - org.keycloak.tests.conformance.vci.nonhaip.mdoc.IssuerMdocHappyFlowTest / conformance
+2026-12-24T04:13:32.7773992Z 2026-12-24 04:13:32,492 WARN  [managed.keycloak.org.keycloak.protocol.oidc.endpoints.TokenEndpoint.full-scope-allowed] (Thread-447) Client 'temp-admin' in the realm 'master' has 'Full scope allowed' switch enabled. This client switch is deprecated and will be removed in the future. Please update your client settings to disable the switch and configure needed roles, which this client application needs, to the client role scope
+2026-12-24T04:13:33.3621172Z [ERROR] Tests run: 1, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 23.36 s <<< FAILURE! -- in org.keycloak.tests.conformance.vci.nonhaip.mdoc.IssuerMdocHappyFlowTest
+2026-12-24T04:13:33.3627095Z [ERROR] org.keycloak.tests.conformance.suites.Oid4VciNonHaipTestSuite.conformance(ConformanceModuleVariant)[1] -- Time elapsed: 22.49 s <<< FAILURE!
+2026-12-24T04:13:33.3639018Z org.opentest4j.AssertionFailedError: 
+2026-12-24T04:13:33.3639581Z Conformance module failed
+2026-12-24T04:13:33.3640036Z   plan=oid4vci-1_0-issuer-test-plan
+2026-12-24T04:13:33.3641258Z   planVariant={fapi_request_method=unsigned, vci_authorization_code_flow_variant=wallet_initiated, fapi_profile=vci, credential_format=mdoc, client_auth_type=private_key_jwt, sender_constrain=dpop, openid=plain_oauth, fapi_response_mode=plain_response}
+2026-12-24T04:13:33.3642594Z   module=oid4vci-1_0-issuer-happy-flow
+2026-12-24T04:13:33.3643031Z   moduleVariant={}
+2026-12-24T04:13:33.3643399Z   planId=zhAEF5IWd1xcC
+2026-12-24T04:13:33.3643788Z   moduleId=udzKgM1xg6FP5JA
+2026-12-24T04:13:33.3644192Z   status=FINISHED
+2026-12-24T04:13:33.3644542Z   result=FAILED
+2026-12-24T04:13:33.3645624Z   logExcerpt=FAILURE:FetchMdocDsCertificateCrl Unable to retrieve the CRL named by the document signer certificate's CRL distribution point from any of its URIs; an mdoc reader cannot establish the certificate's revocation status
+2026-12-24T04:13:33.3647102Z 	at org.keycloak.tests.conformance.AbstractConformanceTest.conformance(AbstractConformanceTest.java:198)
+2026-12-24T04:13:33.3648142Z 	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+2026-12-24T04:13:33.3648807Z 	at java.base/java.util.Optional.ifPresent(Optional.java:178)
+2026-12-24T04:13:33.3649496Z 	at java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.accept(ForEachOps.java:186)
+2026-12-24T04:13:33.3650280Z 	at java.base/java.util.stream.ReferencePipeline$3$1.accept(ReferencePipeline.java:214)
+2026-12-24T04:13:33.3651039Z 	at java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.accept(ForEachOps.java:186)
+2026-12-24T04:13:33.3652068Z 	at java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.accept(ForEachOps.java:186)
+2026-12-24T04:13:33.3652889Z 	at java.base/java.util.stream.ReferencePipeline$3$1.accept(ReferencePipeline.java:214)
+2026-12-24T04:13:33.3653716Z 	at java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.accept(ForEachOps.java:186)
+2026-12-24T04:13:33.3654528Z 	at java.base/java.util.stream.ReferencePipeline$3$1.accept(ReferencePipeline.java:214)
+2026-12-24T04:13:33.3655402Z 	at java.base/java.util.ArrayList$ArrayListSpliterator.forEachRemaining(ArrayList.java:1716)
+2026-12-24T04:13:33.3656470Z 	at java.base/java.util.stream.AbstractPipeline.copyInto(AbstractPipeline.java:570)
+2026-12-24T04:13:33.3657254Z 	at java.base/java.util.stream.AbstractPipeline.wrapAndCopyInto(AbstractPipeline.java:560)
+2026-12-24T04:13:33.3657759Z 	at java.base/java.util.stream.ForEachOps$ForEachOp.evaluateSequential(ForEachOps.java:153)
+2026-12-24T04:13:33.3658526Z 	at java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.evaluateSequential(ForEachOps.java:176)
+2026-12-24T04:13:33.3659306Z 	at java.base/java.util.stream.AbstractPipeline.evaluate(AbstractPipeline.java:265)
+2026-12-24T04:13:33.3660064Z 	at java.base/java.util.stream.ReferencePipeline.forEach(ReferencePipeline.java:632)
+2026-12-24T04:13:33.3660849Z 	at java.base/java.util.stream.ReferencePipeline$7$1FlatMap.accept(ReferencePipeline.java:293)
+2026-12-24T04:13:33.3661626Z 	at java.base/java.util.stream.ReferencePipeline$3$1.accept(ReferencePipeline.java:214)
+2026-12-24T04:13:33.3662915Z 	at java.base/java.util.stream.ReferencePipeline$3$1.accept(ReferencePipeline.java:214)
+2026-12-24T04:13:33.3663607Z 	at java.base/java.util.stream.ReferencePipeline$3$1.accept(ReferencePipeline.java:214)
+2026-12-24T04:13:33.3664120Z 	at java.base/java.util.Spliterators$ArraySpliterator.forEachRemaining(Spliterators.java:1024)
+2026-12-24T04:13:33.3664630Z 	at java.base/java.util.stream.AbstractPipeline.copyInto(AbstractPipeline.java:570)
+2026-12-24T04:13:33.3665159Z 	at java.base/java.util.stream.AbstractPipeline.wrapAndCopyInto(AbstractPipeline.java:560)
+2026-12-24T04:13:33.3665680Z 	at java.base/java.util.stream.ForEachOps$ForEachOp.evaluateSequential(ForEachOps.java:153)
+2026-12-24T04:13:33.3666220Z 	at java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.evaluateSequential(ForEachOps.java:176)
+2026-12-24T04:13:33.3666723Z 	at java.base/java.util.stream.AbstractPipeline.evaluate(AbstractPipeline.java:265)
+2026-12-24T04:13:33.3667192Z 	at java.base/java.util.stream.ReferencePipeline.forEach(ReferencePipeline.java:632)
+2026-12-24T04:13:33.3667693Z 	at java.base/java.util.stream.ReferencePipeline$7$1FlatMap.accept(ReferencePipeline.java:293)
+2026-12-24T04:13:33.3668451Z 	at java.base/java.util.ArrayList$ArrayListSpliterator.forEachRemaining(ArrayList.java:1716)
+2026-12-24T04:13:33.3668939Z 	at java.base/java.util.stream.AbstractPipeline.copyInto(AbstractPipeline.java:570)
+2026-12-24T04:13:33.3669418Z 	at java.base/java.util.stream.AbstractPipeline.wrapAndCopyInto(AbstractPipeline.java:560)
+2026-12-24T04:13:33.3669925Z 	at java.base/java.util.stream.ForEachOps$ForEachOp.evaluateSequential(ForEachOps.java:153)
+2026-12-24T04:13:33.3670432Z 	at java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.evaluateSequential(ForEachOps.java:176)
+2026-12-24T04:14:51.6280543Z [INFO]   Run 1: PASS
+2026-12-24T04:14:51.6280876Z [INFO]   Run 2: PASS
+2026-12-24T04:14:51.6281176Z [INFO]   Run 3: PASS
+2026-12-24T04:14:51.6281444Z [INFO]   Run 4: PASS
+2026-12-24T04:14:51.6281699Z [INFO]   Run 5: PASS
+2026-12-24T04:14:51.6281956Z [INFO]   Run 6: PASS
+2026-12-24T04:14:51.6282550Z [INFO]   Run 7: PASS
+2026-12-24T04:14:51.6282833Z [INFO]   Run 8: PASS
+2026-12-24T04:14:51.6283129Z [INFO]   Run 9: PASS
+2026-12-24T04:14:51.6283403Z [INFO]   Run 10: PASS
+2026-12-24T04:14:51.6283666Z [INFO]   Run 11: PASS
+2026-12-24T04:14:51.6283931Z [INFO]   Run 12: PASS
+2026-12-24T04:14:51.6284216Z [INFO]   Run 13: PASS
+2026-12-24T04:14:51.6284927Z [ERROR]   Run 14: Oid4VciNonHaipTestSuite.conformance(ConformanceModuleVariant)[1] Conformance module failed
+2026-12-24T04:14:51.6285610Z   plan=oid4vci-1_0-issuer-test-plan
+2026-12-24T04:14:51.6286820Z   planVariant={fapi_request_method=unsigned, vci_authorization_code_flow_variant=wallet_initiated, fapi_profile=vci, credential_format=mdoc, client_auth_type=private_key_jwt, sender_constrain=dpop, openid=plain_oauth, fapi_response_mode=plain_response}
+2026-12-24T04:14:51.6288236Z   module=oid4vci-1_0-issuer-happy-flow
+2026-12-24T04:14:51.6288601Z   moduleVariant={}
+2026-12-24T04:14:51.6288905Z   planId=zhAEF5IWd1xcC
+2026-12-24T04:14:51.6289227Z   moduleId=udzKgM1xg6FP5JA
+2026-12-24T04:14:51.6289563Z   status=FINISHED
+2026-12-24T04:14:51.6289847Z   result=FAILED
+2026-12-24T04:14:51.6290895Z   logExcerpt=FAILURE:FetchMdocDsCertificateCrl Unable to retrieve the CRL named by the document signer certificate's CRL distribution point from any of its URIs; an mdoc reader cannot establish the certificate's revocation status
+2026-12-24T04:14:51.6291899Z [INFO]   Run 15: PASS
+2026-12-24T04:14:51.6292155Z [INFO]   Run 16: PASS
+2026-12-24T04:14:51.6292418Z [INFO]   Run 17: PASS
+2026-12-24T04:14:51.6292688Z [INFO]   Run 18: PASS
+2026-12-24T04:14:51.6292959Z [INFO]   Run 19: PASS
+2026-12-24T04:14:51.6293220Z [INFO]   Run 20: PASS
+2026-12-24T04:14:51.6293496Z [INFO]   Run 21: PASS
+2026-12-24T04:14:51.6293754Z [INFO] 
+2026-12-24T04:14:51.6293980Z [INFO] 
+2026-12-24T04:14:51.6294323Z [ERROR] Tests run: 7, Failures: 1, Errors: 0, Skipped: 1
+2026-12-24T04:14:51.6294713Z [INFO] 
+2026-12-24T04:14:51.6295098Z [INFO] ------------------------------------------------------------------------
+2026-12-24T04:14:51.6295562Z [INFO] BUILD FAILURE
+2026-12-24T04:14:51.6295959Z [INFO] ------------------------------------------------------------------------
+2026-12-24T04:14:51.6296435Z [INFO] Total time:  04:27 min
+2026-12-24T04:14:51.6296774Z [INFO] Finished at: 2026-12-24T04:14:51Z
+2026-12-24T04:14:51.6297257Z [INFO] ------------------------------------------------------------------------
+2026-12-24T04:14:51.6298494Z [ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.5.6:test (default-test) on project keycloak-tests-conformance: There are test failures.
+2026-12-24T04:14:51.6299617Z [ERROR] 
+2026-12-24T04:14:51.6300315Z [ERROR] See /home/runner/work/keycloak/keycloak/tests/conformance/target/surefire-reports for the individual test results.
+2026-12-24T04:14:51.6301296Z [ERROR] See dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.
+2026-12-24T04:14:51.6301867Z [ERROR] -> [Help 1]
+2026-12-24T04:14:51.6302184Z [ERROR] 
+2026-12-24T04:14:51.6302635Z [ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+2026-12-24T04:14:51.6316210Z [ERROR] Re-run Maven using the -X switch to enable full debug logging.
+2026-12-24T04:14:51.6316914Z [ERROR] 
+2026-12-24T04:14:51.6317333Z [ERROR] For more information about the errors and possible solutions, please read the following articles:
+2026-12-24T04:14:51.6317916Z [ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException
+2026-12-24T04:14:51.6684145Z ##[error]Process completed with exit code 1.
+2026-12-24T04:14:51.6789283Z Post job cleanup.
+2026-12-24T04:14:51.6795326Z ##[start-action display=Cache Kiota binary;id=__da7701f3-26a1-47f9-966c-55ed0c49f78f.__actions_cache_2]
+2026-12-24T04:14:51.6797173Z ##[end-action id=__da7701f3-26a1-47f9-966c-55ed0c49f78f.__actions_cache_2;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-12-24T04:14:51.6798879Z ##[start-action display=Cache PNPM store;id=__da7701f3-26a1-47f9-966c-55ed0c49f78f.__actions_cache]
+2026-12-24T04:14:51.8280446Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/keycloak/keycloak
+2026-12-24T04:14:51.8310518Z Removing SSH command configuration
+2026-12-24T04:14:51.8314892Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-24T04:14:51.8343725Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-24T04:14:51.8600693Z Removing HTTP extra header
+2026-12-24T04:14:51.8604594Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-24T04:14:51.8635112Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-24T04:14:51.8893096Z Removing includeIf entries pointing to credentials config files
+2026-12-24T04:14:51.8899973Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-24T04:14:51.8957698Z includeif.gitdir:/home/runner/work/keycloak/keycloak/.git.path
+2026-12-24T04:14:51.8958687Z includeif.gitdir:/home/runner/work/keycloak/keycloak/.git/worktrees/*.path
+2026-12-24T04:14:51.8959309Z includeif.gitdir:/github/workspace/.git.path
+2026-12-24T04:14:51.8959919Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-24T04:14:51.8966092Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/keycloak/keycloak/.git.path
+2026-12-24T04:14:51.8987381Z /home/runner/work/_temp/git-credentials-23e2ef21-7602-4409-af01-960689079192.config
+2026-12-24T04:14:51.8997038Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/keycloak/keycloak/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-23e2ef21\-7602\-4409\-af01\-960689079192\.config
+2026-12-24T04:14:51.9030511Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/keycloak/keycloak/.git/worktrees/*.path
+2026-12-24T04:14:51.9051216Z /home/runner/work/_temp/git-credentials-23e2ef21-7602-4409-af01-960689079192.config
+2026-12-24T04:14:51.9057581Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/keycloak/keycloak/.git/worktrees/*.path \/home\/runner\/work\/_temp\/git\-credentials\-23e2ef21\-7602\-4409\-af01\-960689079192\.config
+2026-12-24T04:14:51.9084662Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+2026-12-24T04:14:51.9103493Z /github/runner_temp/git-credentials-23e2ef21-7602-4409-af01-960689079192.config
+2026-12-24T04:14:51.9109907Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-23e2ef21\-7602\-4409\-af01\-960689079192\.config
+2026-12-24T04:14:51.9137347Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-24T04:14:51.9156319Z /github/runner_temp/git-credentials-23e2ef21-7602-4409-af01-960689079192.config
+2026-12-24T04:14:51.9162688Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-23e2ef21\-7602\-4409\-af01\-960689079192\.config
+2026-12-24T04:14:51.9192095Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-24T04:14:51.9461449Z Removing credentials config '/home/runner/work/_temp/git-credentials-23e2ef21-7602-4409-af01-960689079192.config'
+2026-12-24T04:14:51.9607700Z Cleaning up orphan processes
+2026-12-24T04:14:51.9961601Z Terminate orphan process: pid (2260) (MainThread)

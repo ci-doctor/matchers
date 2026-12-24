@@ -1,0 +1,327 @@
+2026-12-18T18:50:02.6476021Z Current runner version: '2.338.2'
+2026-12-18T18:50:02.6500180Z ##[group]Runner Image Provisioner
+2026-12-18T18:50:02.6500726Z Hosted Compute Agent
+2026-12-18T18:50:02.6501169Z Version: 20261111.635
+2026-12-18T18:50:02.6501569Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-18T18:50:02.6502012Z Build Date: 2026-11-11T01:49:01Z
+2026-12-18T18:50:02.6502459Z Worker ID: {9d802aba-a4b7-4e31-a8b0-790a0ee14bb4}
+2026-12-18T18:50:02.6502890Z Region: eastus2
+2026-12-18T18:50:02.6503308Z Cloud: Azure
+2026-12-18T18:50:02.6503985Z ##[endgroup]
+2026-12-18T18:50:02.6504976Z ##[group]Operating System
+2026-12-18T18:50:02.6505407Z Ubuntu
+2026-12-18T18:50:02.6505737Z 26.04.1
+2026-12-18T18:50:02.6506073Z LTS
+2026-12-18T18:50:02.6506432Z ##[endgroup]
+2026-12-18T18:50:02.6506765Z ##[group]Runner Image
+2026-12-18T18:50:02.6507174Z Image: ubuntu-26.04
+2026-12-18T18:50:02.6507534Z Version: 20261129.15.1
+2026-12-18T18:50:02.6508586Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-18T18:50:02.6509470Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+2026-12-18T18:50:02.6510058Z ##[endgroup]
+2026-12-18T18:50:02.6510798Z ##[group]GITHUB_TOKEN Permissions
+2026-12-18T18:50:02.6512235Z Contents: read
+2026-12-18T18:50:02.6512630Z Metadata: read
+2026-12-18T18:50:02.6512962Z ##[endgroup]
+2026-12-18T18:50:03.6410069Z Complete job name: rails-new-docker
+2026-12-18T18:50:03.7032107Z ##[group]Run actions/checkout@v6
+2026-12-18T18:50:03.7043980Z ##[endgroup]
+2026-12-18T18:50:03.9089851Z ##[endgroup]
+2026-12-18T18:50:03.9113213Z ##[endgroup]
+2026-12-18T18:50:03.9270618Z ##[endgroup]
+2026-12-18T18:50:03.9302264Z ##[endgroup]
+2026-12-18T18:50:04.0392000Z ##[endgroup]
+2026-12-18T18:50:05.5948787Z ##[endgroup]
+2026-12-18T18:50:05.5949947Z ##[endgroup]
+2026-12-18T18:50:05.8429118Z ##[endgroup]
+2026-12-18T18:50:05.8691948Z ##[group]Run rm -f Gemfile.lock
+2026-12-18T18:50:05.8726262Z ##[endgroup]
+2026-12-18T18:50:05.8876736Z ##[group]Run ruby/setup-ruby@v1
+2026-12-18T18:50:05.8879438Z ##[endgroup]
+2026-12-18T18:50:05.9756441Z ##[endgroup]
+2026-12-18T18:50:06.0023496Z ##[endgroup]
+2026-12-18T18:50:06.0028171Z ##[endgroup]
+2026-12-18T18:50:10.6965300Z ##[endgroup]
+2026-12-18T18:50:12.6263629Z ##[group]Run bundle exec railties/exe/rails new $APP_PATH --dev
+2026-12-18T18:50:12.6295373Z ##[endgroup]
+2026-12-18T18:50:48.4705708Z        force  .kamal/secrets
+2026-12-18T18:50:48.4712988Z        force  config/deploy.yml
+2026-12-18T18:50:48.4896068Z        rails  solid_cache:install solid_queue:install solid_cable:install
+2026-12-18T18:50:49.4875780Z       create  config/cache.yml
+2026-12-18T18:50:49.4877176Z       create  db/cache_schema.rb
+2026-12-18T18:50:49.4878734Z         gsub  config/environments/production.rb
+2026-12-18T18:50:49.4901773Z       create  config/queue.yml
+2026-12-18T18:50:49.4903613Z       create  config/recurring.yml
+2026-12-18T18:50:49.4908617Z       create  db/queue_schema.rb
+2026-12-18T18:50:49.4910292Z       create  bin/jobs
+2026-12-18T18:50:49.4914291Z         gsub  config/environments/production.rb
+2026-12-18T18:50:49.4936467Z       create  db/cable_schema.rb
+2026-12-18T18:50:49.4937973Z        force  config/cable.yml
+2026-12-18T18:50:49.5284892Z ##[group]Run podman build -t $APP_NAME \
+2026-12-18T18:50:49.5285136Z [36;1mpodman build -t $APP_NAME \[0m
+2026-12-18T18:50:49.5285307Z [36;1m-v $(pwd):$(pwd) \[0m
+2026-12-18T18:50:49.5285462Z [36;1m-f ./$APP_PATH/Dockerfile \[0m
+2026-12-18T18:50:49.5285614Z [36;1m./$APP_PATH[0m
+2026-12-18T18:50:49.5312978Z shell: /usr/bin/bash -e {0}
+2026-12-18T18:50:49.5313138Z env:
+2026-12-18T18:50:49.5313261Z   APP_NAME: devrails
+2026-12-18T18:50:49.5313398Z   APP_PATH: dev/devrails
+2026-12-18T18:50:49.5313546Z   BUNDLE_WITHOUT: db:job:cable:storage
+2026-12-18T18:50:49.5313705Z ##[endgroup]
+2026-12-18T18:50:50.8874179Z [1/3] STEP 1/4: FROM docker.io/library/ruby:4.0.10-slim AS base
+2026-12-18T18:50:50.8980129Z Trying to pull docker.io/library/ruby:4.0.10-slim...
+2026-12-18T18:50:51.2363360Z Getting image source signatures
+2026-12-18T18:50:51.2366995Z Copying blob sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861
+2026-12-18T18:50:51.2367902Z Copying blob sha256:035b6d40b29ffb5998042fdc743a79162a1ddf8c8f3d892e9c8040ba06d39ee4
+2026-12-18T18:50:51.2368467Z Copying blob sha256:4a56fa27e89618a34a52d62ff583c3a11409bb652e9f7451b0841371ead650d8
+2026-12-18T18:50:51.2373511Z Copying blob sha256:8ac351197c04b8b04b36cdc698e429bdea06c4a64e281db3c1304e22252f7c4a
+2026-12-18T18:50:51.2374028Z Copying blob sha256:c134fc800b031c50a55d87faff082f3ff5afd0eb80ce1d594d6b2dfecd40ee63
+2026-12-18T18:50:52.5878522Z Copying config sha256:8246f2b1f850aed5bc4390367b93568f1bd2b933ce796705f7ea2e7e853dbe9a
+2026-12-18T18:50:52.5897499Z Writing manifest to image destination
+2026-12-18T18:50:52.6244296Z [1/3] STEP 2/4: WORKDIR /rails
+2026-12-18T18:50:52.6518748Z --> dcc340092b2e
+2026-12-18T18:50:52.6551300Z [1/3] STEP 3/4: RUN apt-get update -qq &&     apt-get install --no-install-recommends -y curl libjemalloc2 libvips sqlite3 &&     ln -s /usr/lib/$(uname -m)-linux-gnu/libjemalloc.so.2 /usr/local/lib/libjemalloc.so &&     rm -rf /var/lib/apt/lists /var/cache/apt/archives
+2026-12-18T18:50:54.3168318Z Reading package lists...
+2026-12-18T18:50:54.4368039Z Building dependency tree...
+2026-12-18T18:50:54.4368833Z Reading state information...
+2026-12-18T18:50:54.5574619Z The following additional packages will be installed:
+2026-12-18T18:50:54.5575122Z   adduser dirmngr fontconfig fontconfig-config fonts-dejavu-core
+2026-12-18T18:50:54.5575583Z   fonts-dejavu-mono gnupg gnupg-l10n gpg gpg-agent gpgconf gpgsm
+2026-12-18T18:50:54.5576196Z   imagemagick-7-common libaec0 libarchive13t64 libassuan9 libatomic1
+2026-12-18T18:50:54.5576848Z   libbrotli1 libcairo-gobject2 libcairo2 libcfitsio10t64 libcgif0 libcom-err2
+2026-12-18T18:50:54.5577381Z   libcurl3t64-gnutls libcurl4t64 libdatrie1 libdav1d7 libde265-0 libdeflate0
+2026-12-18T18:50:54.5577991Z   libexif12 libexpat1 libfftw3-double3 libfontconfig1 libfreetype6 libfribidi0
+2026-12-18T18:50:54.5578503Z   libgcrypt20 libgdk-pixbuf-2.0-0 libgdk-pixbuf2.0-common libglib2.0-0t64
+2026-12-18T18:50:54.5579027Z   libgnutls30t64 libgomp1 libgpg-error0 libgpgme11t64 libgpgmepp6t64
+2026-12-18T18:50:54.5579514Z   libgraphite2-3 libgssapi-krb5-2 libharfbuzz0b libhdf5-310
+2026-12-18T18:50:54.5579975Z   libheif-plugin-dav1d libheif-plugin-libde265 libheif1 libhwy1t64 libidn2-0
+2026-12-18T18:50:54.5580448Z   libimagequant0 libimath-3-1-29t64 libjbig0 libjpeg62-turbo libjxl0.11
+2026-12-18T18:50:54.5580904Z   libk5crypto3 libkeyutils1 libkrb5-3 libkrb5support0 libksba8 liblcms2-2
+2026-12-18T18:50:54.5581378Z   libldap2 liblerc4 liblqr-1-0 libltdl7 libmagickcore-7.q16-10 libmatio13
+2026-12-18T18:50:54.5581812Z   libncursesw6 libnghttp2-14 libnghttp3-9 libngtcp2-16
+2026-12-18T18:50:54.5582265Z   libngtcp2-crypto-gnutls8 libnpth0t64 libnspr4 libnss3 libopenexr-3-1-30
+2026-12-18T18:50:54.5582792Z   libopenjp2-7 libopenslide0 libp11-kit0 libpango-1.0-0 libpangocairo-1.0-0
+2026-12-18T18:50:54.5583296Z   libpangoft2-1.0-0 libpixman-1-0 libpng16-16t64 libpoppler-glib8t64
+2026-12-18T18:50:54.5585869Z   libpoppler147 libpsl5t64 libraw23t64 libreadline8t64 librsvg2-2 librtmp1
+2026-12-18T18:50:54.5587209Z   libsasl2-2 libsasl2-modules-db libsharpyuv0 libspng0 libssh2-1t64 libsz2
+2026-12-18T18:50:54.5587793Z   libtasn1-6 libthai-data libthai0 libtiff6 libunistring5 libwebp7
+2026-12-18T18:50:54.5588253Z   libwebpdemux2 libwebpmux3 libx11-6 libx11-data libxau6 libxcb-render0
+2026-12-18T18:50:54.5590388Z   libxcb-shm0 libxcb1 libxdmcp6 libxext6 libxml2 libxrender1 pinentry-curses
+2026-12-18T18:50:54.5591332Z   readline-common shared-mime-info
+2026-12-18T18:50:54.5601167Z Suggested packages:
+2026-12-18T18:50:54.5601432Z   liblocale-gettext-perl perl cron quota dbus-user-session libpam-systemd
+2026-12-18T18:50:54.5601763Z   pinentry-gnome3 tor gpg-wks-server parcimonie xloadimage scdaemon tpm2daemon
+2026-12-18T18:50:54.5602060Z   lrzip libfftw3-bin libfftw3-dev rng-tools low-memory-monitor gnutls-bin
+2026-12-18T18:50:54.5602343Z   krb5-doc krb5-user libheif-plugin-ffmpegdec libheif-plugin-jpegdec
+2026-12-18T18:50:54.5602625Z   libheif-plugin-jpegenc libheif-plugin-j2kdec libheif-plugin-j2kenc
+2026-12-18T18:50:54.5602945Z   libheif-plugin-kvazaar libheif-plugin-rav1e libheif-plugin-svtenc
+2026-12-18T18:50:54.5603232Z   liblcms2-utils libmagickcore-7.q16-10-extra librsvg2-bin nip2 pinentry-doc
+2026-12-18T18:50:54.5603473Z   readline-doc sqlite3-doc
+2026-12-18T18:50:54.5603621Z Recommended packages:
+2026-12-18T18:50:54.5603822Z   bash-completion gnupg-utils gpg-wks-client gpgv libgdk-pixbuf2.0-bin
+2026-12-18T18:50:54.5604094Z   libglib2.0-data xdg-user-dirs libgpg-error-l10n libheif-plugin-x265
+2026-12-18T18:50:54.5604387Z   libheif-plugin-aomenc krb5-locales libldap-common ghostscript
+2026-12-18T18:50:54.5604652Z   fonts-urw-base35 libgpm2 poppler-data publicsuffix librsvg2-common
+2026-12-18T18:50:54.5604865Z   libsasl2-modules
+2026-12-18T18:50:54.9125086Z The following NEW packages will be installed:
+2026-12-18T18:50:54.9125681Z   adduser curl dirmngr fontconfig fontconfig-config fonts-dejavu-core
+2026-12-18T18:50:54.9126533Z   fonts-dejavu-mono gnupg gnupg-l10n gpg gpg-agent gpgconf gpgsm
+2026-12-18T18:50:54.9127870Z   imagemagick-7-common libaec0 libarchive13t64 libassuan9 libatomic1
+2026-12-18T18:50:54.9128558Z   libbrotli1 libcairo-gobject2 libcairo2 libcfitsio10t64 libcgif0 libcom-err2
+2026-12-18T18:50:54.9129122Z   libcurl3t64-gnutls libcurl4t64 libdatrie1 libdav1d7 libde265-0 libdeflate0
+2026-12-18T18:50:54.9129730Z   libexif12 libexpat1 libfftw3-double3 libfontconfig1 libfreetype6 libfribidi0
+2026-12-18T18:50:54.9130623Z   libgcrypt20 libgdk-pixbuf-2.0-0 libgdk-pixbuf2.0-common libglib2.0-0t64
+2026-12-18T18:50:54.9131268Z   libgnutls30t64 libgomp1 libgpg-error0 libgpgme11t64 libgpgmepp6t64
+2026-12-18T18:50:54.9146034Z   libgraphite2-3 libgssapi-krb5-2 libharfbuzz0b libhdf5-310
+2026-12-18T18:50:54.9146525Z   libheif-plugin-dav1d libheif-plugin-libde265 libheif1 libhwy1t64 libidn2-0
+2026-12-18T18:50:54.9147085Z   libimagequant0 libimath-3-1-29t64 libjbig0 libjemalloc2 libjpeg62-turbo
+2026-12-18T18:50:54.9147780Z   libjxl0.11 libk5crypto3 libkeyutils1 libkrb5-3 libkrb5support0 libksba8
+2026-12-18T18:50:54.9148346Z   liblcms2-2 libldap2 liblerc4 liblqr-1-0 libltdl7 libmagickcore-7.q16-10
+2026-12-18T18:50:54.9148857Z   libmatio13 libncursesw6 libnghttp2-14 libnghttp3-9 libngtcp2-16
+2026-12-18T18:50:54.9149397Z   libngtcp2-crypto-gnutls8 libnpth0t64 libnspr4 libnss3 libopenexr-3-1-30
+2026-12-18T18:50:54.9149974Z   libopenjp2-7 libopenslide0 libp11-kit0 libpango-1.0-0 libpangocairo-1.0-0
+2026-12-18T18:50:54.9150511Z   libpangoft2-1.0-0 libpixman-1-0 libpng16-16t64 libpoppler-glib8t64
+2026-12-18T18:50:54.9151029Z   libpoppler147 libpsl5t64 libraw23t64 libreadline8t64 librsvg2-2 librtmp1
+2026-12-18T18:50:54.9151569Z   libsasl2-2 libsasl2-modules-db libsharpyuv0 libspng0 libssh2-1t64 libsz2
+2026-12-18T18:50:54.9152110Z   libtasn1-6 libthai-data libthai0 libtiff6 libunistring5 libvips42t64
+2026-12-18T18:50:54.9152621Z   libwebp7 libwebpdemux2 libwebpmux3 libx11-6 libx11-data libxau6
+2026-12-18T18:50:54.9153142Z   libxcb-render0 libxcb-shm0 libxcb1 libxdmcp6 libxext6 libxml2 libxrender1
+2026-12-18T18:50:54.9154297Z   pinentry-curses readline-common shared-mime-info sqlite3
+2026-12-18T18:50:54.9542958Z 0 upgraded, 125 newly installed, 0 to remove and 8 not upgraded.
+2026-12-18T18:50:54.9543315Z Need to get 41.8 MB of archives.
+2026-12-18T18:50:54.9543526Z After this operation, 136 MB of additional disk space will be used.
+2026-12-18T18:50:54.9543864Z Get:1 http://deb.debian.org/debian trixie/main amd64 libexpat1 amd64 2.9.0-1~deb13u1 [126 kB]
+2026-12-18T18:50:54.9682877Z Get:2 http://deb.debian.org/debian trixie/main amd64 libgomp1 amd64 14.2.0-19 [137 kB]
+2026-12-18T18:50:54.9702357Z Get:3 http://deb.debian.org/debian trixie/main amd64 libfftw3-double3 amd64 3.3.10-2+b1 [781 kB]
+2026-12-18T18:50:54.9814297Z Get:4 http://deb.debian.org/debian trixie/main amd64 libbrotli1 amd64 1.1.0-2+deb13u1 [304 kB]
+2026-12-18T18:50:54.9847002Z Get:5 http://deb.debian.org/debian trixie/main amd64 libpng16-16t64 amd64 1.6.48-1+deb13u6 [283 kB]
+2026-12-18T18:50:54.9876877Z Get:6 http://deb.debian.org/debian trixie/main amd64 libfreetype6 amd64 2.13.3+dfsg-1+deb13u2 [452 kB]
+2026-12-18T18:50:54.9890385Z Get:7 http://deb.debian.org/debian trixie/main amd64 fonts-dejavu-mono all 2.37-8 [489 kB]
+2026-12-18T18:50:54.9914109Z Get:8 http://deb.debian.org/debian trixie/main amd64 fonts-dejavu-core all 2.37-8 [840 kB]
+2026-12-18T18:50:54.9948642Z Get:9 http://deb.debian.org/debian trixie/main amd64 fontconfig-config amd64 2.15.0-2.3 [318 kB]
+2026-12-18T18:50:54.9957080Z Get:10 http://deb.debian.org/debian trixie/main amd64 libfontconfig1 amd64 2.15.0-2.3 [392 kB]
+2026-12-18T18:50:54.9969094Z Get:11 http://deb.debian.org/debian trixie/main amd64 libsharpyuv0 amd64 1.5.0-0.1 [116 kB]
+2026-12-18T18:50:54.9973132Z Get:12 http://deb.debian.org/debian-security trixie-security/main amd64 libde265-0 amd64 1.1.3-0+deb13u1 [202 kB]
+2026-12-18T18:50:54.9976989Z Get:13 http://deb.debian.org/debian-security trixie-security/main amd64 libheif-plugin-libde265 amd64 1.23.7-2~deb13u1 [21.8 kB]
+2026-12-18T18:50:54.9989520Z Get:14 http://deb.debian.org/debian trixie/main amd64 libdav1d7 amd64 1.5.1-1 [559 kB]
+2026-12-18T18:50:54.9995452Z Get:15 http://deb.debian.org/debian-security trixie-security/main amd64 libheif-plugin-dav1d amd64 1.23.7-2~deb13u1 [24.2 kB]
+2026-12-18T18:50:55.0000850Z Get:16 http://deb.debian.org/debian-security trixie-security/main amd64 libheif1 amd64 1.23.7-2~deb13u1 [846 kB]
+2026-12-18T18:50:55.0021603Z Get:17 http://deb.debian.org/debian trixie/main amd64 libjbig0 amd64 2.1-6.1+b2 [32.1 kB]
+2026-12-18T18:50:55.0041233Z Get:18 http://deb.debian.org/debian trixie/main amd64 libjpeg62-turbo amd64 1:2.1.5-4 [168 kB]
+2026-12-18T18:50:55.0049032Z Get:19 http://deb.debian.org/debian trixie/main amd64 liblcms2-2 amd64 2.16-2+deb13u2 [160 kB]
+2026-12-18T18:50:55.0057347Z Get:20 http://deb.debian.org/debian trixie/main amd64 libatomic1 amd64 14.2.0-19 [9308 B]
+2026-12-18T18:50:55.0063033Z Get:21 http://deb.debian.org/debian trixie/main amd64 libglib2.0-0t64 amd64 2.84.4-3~deb13u5 [1521 kB]
+2026-12-18T18:50:55.0103987Z Get:22 http://deb.debian.org/debian trixie/main amd64 liblqr-1-0 amd64 0.4.2-2.1+b2 [29.5 kB]
+2026-12-18T18:50:55.0106316Z Get:23 http://deb.debian.org/debian trixie/main amd64 libltdl7 amd64 2.5.4-4 [416 kB]
+2026-12-18T18:50:55.0118075Z Get:24 http://deb.debian.org/debian trixie/main amd64 libopenjp2-7 amd64 2.5.3-2.1~deb13u2 [205 kB]
+2026-12-18T18:50:55.0126597Z Get:25 http://deb.debian.org/debian trixie/main amd64 libraw23t64 amd64 0.21.4-2+deb13u1 [391 kB]
+2026-12-18T18:50:55.0136605Z Get:26 http://deb.debian.org/debian trixie/main amd64 libdeflate0 amd64 1.23-2 [47.3 kB]
+2026-12-18T18:50:55.0144743Z Get:27 http://deb.debian.org/debian trixie/main amd64 liblerc4 amd64 4.0.0+ds-5 [183 kB]
+2026-12-18T18:50:55.0150236Z Get:28 http://deb.debian.org/debian trixie/main amd64 libwebp7 amd64 1.5.0-0.1 [318 kB]
+2026-12-18T18:50:55.0173419Z Get:29 http://deb.debian.org/debian trixie/main amd64 libtiff6 amd64 4.7.0-3+deb13u3 [345 kB]
+2026-12-18T18:50:55.0181120Z Get:30 http://deb.debian.org/debian trixie/main amd64 libwebpdemux2 amd64 1.5.0-0.1 [113 kB]
+2026-12-18T18:50:55.0213192Z Get:31 http://deb.debian.org/debian trixie/main amd64 libwebpmux3 amd64 1.5.0-0.1 [126 kB]
+2026-12-18T18:50:55.0216489Z Get:32 http://deb.debian.org/debian trixie/main amd64 libxau6 amd64 1:1.0.11-1 [20.4 kB]
+2026-12-18T18:50:55.0220027Z Get:33 http://deb.debian.org/debian trixie/main amd64 libxdmcp6 amd64 1:1.1.5-1 [27.8 kB]
+2026-12-18T18:50:55.0224851Z Get:34 http://deb.debian.org/debian trixie/main amd64 libxcb1 amd64 1.17.0-2+b1 [144 kB]
+2026-12-18T18:50:55.0233286Z Get:35 http://deb.debian.org/debian trixie/main amd64 libx11-data all 2:1.8.12-1 [343 kB]
+2026-12-18T18:50:55.0243185Z Get:36 http://deb.debian.org/debian trixie/main amd64 libx11-6 amd64 2:1.8.12-1 [815 kB]
+2026-12-18T18:50:55.0263026Z Get:37 http://deb.debian.org/debian trixie/main amd64 libxext6 amd64 2:1.3.4-1+b3 [50.4 kB]
+2026-12-18T18:50:55.0265479Z Get:38 http://deb.debian.org/debian trixie/main amd64 libxml2 amd64 2.12.7+dfsg+really2.9.14-2.1+deb13u3 [700 kB]
+2026-12-18T18:51:00.4177818Z Setting up libgnutls30t64:amd64 (3.8.9-3+deb13u4) ...
+2026-12-18T18:51:00.4180270Z Setting up fontconfig (2.15.0-2.3) ...
+2026-12-18T18:51:02.4298091Z Regenerating fonts cache... done.
+2026-12-18T18:51:02.4301530Z Setting up gpg-agent (2.4.7-21+deb13u1+b5) ...
+2026-12-18T18:51:02.6876474Z Setting up gpgsm (2.4.7-21+deb13u1+b5) ...
+2026-12-18T18:51:02.6879984Z Setting up libpango-1.0-0:amd64 (1.56.3-1) ...
+2026-12-18T18:51:02.6883647Z Setting up libpsl5t64:amd64 (0.21.2-1.1+b1) ...
+2026-12-18T18:51:02.6887295Z Setting up libcairo2:amd64 (1.18.4-1+b1) ...
+2026-12-18T18:51:02.6891359Z Setting up dirmngr (2.4.7-21+deb13u1+b5) ...
+2026-12-18T18:51:02.7630397Z Setting up librtmp1:amd64 (2.4+20151223.gitfa8646d.1-2+b5) ...
+2026-12-18T18:51:02.7633481Z Setting up gnupg (2.4.7-21+deb13u1) ...
+2026-12-18T18:51:02.7637018Z Setting up libcairo-gobject2:amd64 (1.18.4-1+b1) ...
+2026-12-18T18:51:02.7640981Z Setting up libgpgme11t64:amd64 (1.24.2-3+deb13u1) ...
+2026-12-18T18:51:02.7645129Z Setting up libpangoft2-1.0-0:amd64 (1.56.3-1) ...
+2026-12-18T18:51:02.7648803Z Setting up libopenslide0 (3.4.1+dfsg-7+deb13u1) ...
+2026-12-18T18:51:02.7652305Z Setting up libngtcp2-crypto-gnutls8:amd64 (1.11.0-1+deb13u1) ...
+2026-12-18T18:51:02.7655978Z Setting up libpangocairo-1.0-0:amd64 (1.56.3-1) ...
+2026-12-18T18:51:02.7659958Z Setting up libgpgmepp6t64:amd64 (1.24.2-3+deb13u1) ...
+2026-12-18T18:51:02.7663649Z Setting up libcurl4t64:amd64 (8.14.1-2+deb13u7) ...
+2026-12-18T18:51:02.7667495Z Setting up libcurl3t64-gnutls:amd64 (8.14.1-2+deb13u7) ...
+2026-12-18T18:51:02.7671385Z Setting up librsvg2-2:amd64 (2.60.0+dfsg-1+deb13u1) ...
+2026-12-18T18:51:02.7675022Z Setting up libcfitsio10t64:amd64 (4.6.2-2) ...
+2026-12-18T18:51:02.7679063Z Setting up libhdf5-310:amd64 (1.14.5+repack-3) ...
+2026-12-18T18:51:02.7682502Z Setting up libmatio13:amd64 (1.5.28-2) ...
+2026-12-18T18:51:02.7686088Z Setting up curl (8.14.1-2+deb13u7) ...
+2026-12-18T18:51:02.7689954Z Setting up libpoppler147:amd64 (25.03.0-5+deb13u4) ...
+2026-12-18T18:51:02.7693520Z Setting up libpoppler-glib8t64:amd64 (25.03.0-5+deb13u4) ...
+2026-12-18T18:51:02.7701463Z Setting up libheif-plugin-libde265:amd64 (1.23.7-2~deb13u1) ...
+2026-12-18T18:51:02.7708258Z Setting up libheif-plugin-dav1d:amd64 (1.23.7-2~deb13u1) ...
+2026-12-18T18:51:02.7712718Z Setting up libheif1:amd64 (1.23.7-2~deb13u1) ...
+2026-12-18T18:51:02.7717462Z Setting up libmagickcore-7.q16-10:amd64 (8:7.1.1.43+dfsg1-1+deb13u15) ...
+2026-12-18T18:51:02.7723126Z Setting up libvips42t64:amd64 (8.16.1-1+deb13u2) ...
+2026-12-18T18:51:02.7728698Z Processing triggers for libc-bin (2.41-12+deb13u5) ...
+2026-12-18T18:51:03.6768977Z --> fd7e73b69510
+2026-12-18T18:51:03.6808561Z [1/3] STEP 4/4: ENV RAILS_ENV="production"     BUNDLE_DEPLOYMENT="1"     BUNDLE_PATH="/usr/local/bundle"     BUNDLE_WITHOUT="development"     LD_PRELOAD="/usr/local/lib/libjemalloc.so"
+2026-12-18T18:51:03.7061744Z --> 31c7e55a3355
+2026-12-18T18:51:03.7062251Z [2/3] STEP 1/7: FROM 31c7e55a3355a28a462a05351769147bf38d4da720b33fcefad808d070910a53 AS build
+2026-12-18T18:51:03.7095796Z [2/3] STEP 2/7: RUN apt-get update -qq &&     apt-get install --no-install-recommends -y build-essential git libvips libyaml-dev pkg-config &&     rm -rf /var/lib/apt/lists /var/cache/apt/archives
+2026-12-18T18:51:05.3809204Z Reading package lists...
+2026-12-18T18:51:05.5257857Z Building dependency tree...
+2026-12-18T18:51:05.5258290Z Reading state information...
+2026-12-18T18:51:05.6583846Z libvips42t64 is already the newest version (8.16.1-1+deb13u2).
+2026-12-18T18:51:05.6584345Z The following additional packages will be installed:
+2026-12-18T18:51:05.6584766Z   binutils binutils-common binutils-x86-64-linux-gnu bzip2 cpp cpp-14
+2026-12-18T18:51:05.6585242Z   cpp-14-x86-64-linux-gnu cpp-x86-64-linux-gnu dpkg-dev g++ g++-14
+2026-12-18T18:51:05.6585661Z   g++-14-x86-64-linux-gnu g++-x86-64-linux-gnu gcc gcc-14
+2026-12-18T18:51:05.6586969Z   gcc-14-x86-64-linux-gnu gcc-x86-64-linux-gnu git-man libasan8 libbinutils
+2026-12-18T18:51:05.6587516Z   libc-bin libc-dev-bin libc6 libc6-dev libcc1-0 libcrypt-dev libctf-nobfd0
+2026-12-18T18:51:05.6588122Z   libctf0 libdpkg-perl liberror-perl libgcc-14-dev libgdbm-compat4t64
+2026-12-18T18:51:05.6588622Z   libgdbm6t64 libgprofng0 libhwasan0 libisl23 libitm1 libjansson4 liblsan0
+2026-12-18T18:51:05.6592769Z   libmpc3 libmpfr6 libperl5.40 libpkgconf3 libquadmath0 libsframe1
+2026-12-18T18:51:05.6594346Z   libstdc++-14-dev libtsan2 libubsan1 linux-libc-dev make patch perl
+2026-12-18T18:51:05.6596812Z   perl-modules-5.40 pkgconf pkgconf-bin rpcsvc-proto xz-utils
+2026-12-18T18:51:05.6606859Z Suggested packages:
+2026-12-18T18:51:05.6607196Z   binutils-doc gprofng-gui binutils-gold bzip2-doc cpp-doc gcc-14-locales
+2026-12-18T18:51:05.6607757Z   cpp-14-doc debian-keyring debian-tag2upload-keyring g++-multilib
+2026-12-18T18:51:05.6608065Z   g++-14-multilib gcc-14-doc gcc-multilib manpages-dev autoconf automake
+2026-12-18T18:51:05.6608341Z   libtool flex bison gdb gcc-doc gcc-14-multilib gdb-x86-64-linux-gnu
+2026-12-18T18:51:05.6608706Z   gettext-base git-doc git-email git-gui gitk gitweb git-cvs git-mediawiki
+2026-12-18T18:51:05.6608970Z   git-svn libc-devtools glibc-doc sensible-utils bzr gdbm-l10n
+2026-12-18T18:51:05.6609248Z   libstdc++-14-doc libyaml-doc make-doc ed diffutils-doc perl-doc
+2026-12-18T18:51:05.6609562Z   libterm-readline-gnu-perl | libterm-readline-perl-perl
+2026-12-18T18:51:05.6609780Z   libtap-harness-archive-perl
+2026-12-18T18:51:05.6609935Z Recommended packages:
+2026-12-18T18:51:05.6610235Z   fakeroot libalgorithm-merge-perl less ssh-client manpages manpages-dev
+2026-12-18T18:51:05.6610496Z   libfile-fcntllock-perl liblocale-gettext-perl netbase
+2026-12-18T18:51:05.8625372Z The following NEW packages will be installed:
+2026-12-18T18:51:05.8625878Z   binutils binutils-common binutils-x86-64-linux-gnu build-essential bzip2 cpp
+2026-12-18T18:51:05.8626426Z   cpp-14 cpp-14-x86-64-linux-gnu cpp-x86-64-linux-gnu dpkg-dev g++ g++-14
+2026-12-18T18:51:05.8626840Z   g++-14-x86-64-linux-gnu g++-x86-64-linux-gnu gcc gcc-14
+2026-12-18T18:51:05.8627893Z   gcc-14-x86-64-linux-gnu gcc-x86-64-linux-gnu git git-man libasan8
+2026-12-18T18:51:05.8628448Z   libbinutils libc-dev-bin libc6-dev libcc1-0 libcrypt-dev libctf-nobfd0
+2026-12-18T18:51:05.8629019Z   libctf0 libdpkg-perl liberror-perl libgcc-14-dev libgdbm-compat4t64
+2026-12-18T18:51:05.8630618Z   libgdbm6t64 libgprofng0 libhwasan0 libisl23 libitm1 libjansson4 liblsan0
+2026-12-18T18:51:05.8635784Z   libmpc3 libmpfr6 libperl5.40 libpkgconf3 libquadmath0 libsframe1
+2026-12-18T18:51:05.8637861Z   libstdc++-14-dev libtsan2 libubsan1 libyaml-dev linux-libc-dev make patch
+2026-12-18T18:51:05.8640424Z   perl perl-modules-5.40 pkg-config pkgconf pkgconf-bin rpcsvc-proto xz-utils
+2026-12-18T18:51:05.8648590Z The following packages will be upgraded:
+2026-12-18T18:51:05.8656134Z   libc-bin libc6
+2026-12-18T18:51:05.9033503Z 2 upgraded, 59 newly installed, 0 to remove and 6 not upgraded.
+2026-12-18T18:51:05.9033796Z Need to get 97.5 MB of archives.
+2026-12-18T18:51:05.9034008Z After this operation, 389 MB of additional disk space will be used.
+2026-12-18T18:51:05.9034382Z Get:1 http://deb.debian.org/debian-security trixie-security/main amd64 libc6 amd64 2.41-12+deb13u6 [2853 kB]
+2026-12-18T18:51:05.9423545Z Get:2 http://deb.debian.org/debian-security trixie-security/main amd64 libc-bin amd64 2.41-12+deb13u6 [640 kB]
+2026-12-18T18:51:05.9434296Z Get:3 http://deb.debian.org/debian trixie/main amd64 bzip2 amd64 1.0.8-6 [40.5 kB]
+2026-12-18T18:51:05.9438840Z Get:4 http://deb.debian.org/debian trixie/main amd64 perl-modules-5.40 all 5.40.1-6+deb13u1 [3014 kB]
+2026-12-18T18:51:05.9515131Z Get:5 http://deb.debian.org/debian trixie/main amd64 libgdbm6t64 amd64 1.24-2 [75.2 kB]
+2026-12-18T18:51:05.9517939Z Get:6 http://deb.debian.org/debian trixie/main amd64 libgdbm-compat4t64 amd64 1.24-2 [50.3 kB]
+2026-12-18T18:51:05.9520264Z Get:7 http://deb.debian.org/debian trixie/main amd64 libperl5.40 amd64 5.40.1-6+deb13u1 [4326 kB]
+2026-12-18T18:51:05.9620690Z Get:8 http://deb.debian.org/debian trixie/main amd64 perl amd64 5.40.1-6+deb13u1 [268 kB]
+2026-12-18T18:51:05.9628504Z Get:9 http://deb.debian.org/debian trixie/main amd64 xz-utils amd64 5.8.1-1+deb13u2 [660 kB]
+2026-12-18T18:51:05.9645569Z Get:10 http://deb.debian.org/debian trixie/main amd64 libsframe1 amd64 2.44-3 [78.4 kB]
+2026-12-18T18:51:05.9648885Z Get:11 http://deb.debian.org/debian trixie/main amd64 binutils-common amd64 2.44-3 [2509 kB]
+2026-12-18T18:51:05.9708039Z Get:12 http://deb.debian.org/debian trixie/main amd64 libbinutils amd64 2.44-3 [534 kB]
+2026-12-18T18:51:05.9720975Z Get:13 http://deb.debian.org/debian trixie/main amd64 libgprofng0 amd64 2.44-3 [808 kB]
+2026-12-18T18:51:05.9741898Z Get:14 http://deb.debian.org/debian trixie/main amd64 libctf-nobfd0 amd64 2.44-3 [156 kB]
+2026-12-18T18:51:05.9747258Z Get:15 http://deb.debian.org/debian trixie/main amd64 libctf0 amd64 2.44-3 [88.6 kB]
+2026-12-18T18:51:05.9754315Z Get:16 http://deb.debian.org/debian trixie/main amd64 libjansson4 amd64 2.14-2+b3 [39.8 kB]
+2026-12-18T18:51:05.9754974Z Get:17 http://deb.debian.org/debian trixie/main amd64 binutils-x86-64-linux-gnu amd64 2.44-3 [1014 kB]
+2026-12-18T18:51:05.9779929Z Get:18 http://deb.debian.org/debian trixie/main amd64 binutils amd64 2.44-3 [265 kB]
+2026-12-18T18:51:05.9787404Z Get:19 http://deb.debian.org/debian-security trixie-security/main amd64 libc-dev-bin amd64 2.41-12+deb13u6 [61.0 kB]
+2026-12-18T18:51:05.9789157Z Get:20 http://deb.debian.org/debian-security trixie-security/main amd64 linux-libc-dev all 6.12.122-1 [3187 kB]
+2026-12-18T18:51:05.9827308Z Get:21 http://deb.debian.org/debian trixie/main amd64 libcrypt-dev amd64 1:4.4.38-1 [119 kB]
+2026-12-18T18:51:05.9831309Z Get:22 http://deb.debian.org/debian trixie/main amd64 rpcsvc-proto amd64 1.4.3-1 [63.3 kB]
+2026-12-18T18:51:05.9834591Z Get:23 http://deb.debian.org/debian-security trixie-security/main amd64 libc6-dev amd64 2.41-12+deb13u6 [1993 kB]
+2026-12-18T18:51:05.9859268Z Get:24 http://deb.debian.org/debian trixie/main amd64 libisl23 amd64 0.27-1 [659 kB]
+2026-12-18T18:51:05.9879122Z Get:25 http://deb.debian.org/debian trixie/main amd64 libmpfr6 amd64 4.2.2-1 [729 kB]
+2026-12-18T18:51:05.9898439Z Get:26 http://deb.debian.org/debian trixie/main amd64 libmpc3 amd64 1.3.1-1+b3 [52.2 kB]
+2026-12-18T18:51:05.9905356Z Get:27 http://deb.debian.org/debian trixie/main amd64 cpp-14-x86-64-linux-gnu amd64 14.2.0-19 [11.0 MB]
+2026-12-18T18:51:06.0159859Z Get:28 http://deb.debian.org/debian trixie/main amd64 cpp-14 amd64 14.2.0-19 [1280 B]
+2026-12-18T18:51:06.0160784Z Get:29 http://deb.debian.org/debian trixie/main amd64 cpp-x86-64-linux-gnu amd64 4:14.2.0-1 [4840 B]
+2026-12-18T18:51:06.0161656Z Get:30 http://deb.debian.org/debian trixie/main amd64 cpp amd64 4:14.2.0-1 [1568 B]
+2026-12-18T18:51:06.0178780Z Get:31 http://deb.debian.org/debian trixie/main amd64 libcc1-0 amd64 14.2.0-19 [42.8 kB]
+2026-12-18T18:51:06.0180594Z Get:32 http://deb.debian.org/debian trixie/main amd64 libitm1 amd64 14.2.0-19 [26.0 kB]
+2026-12-18T18:51:06.0182585Z Get:33 http://deb.debian.org/debian trixie/main amd64 libasan8 amd64 14.2.0-19 [2725 kB]
+2026-12-18T18:51:06.0228441Z Get:34 http://deb.debian.org/debian trixie/main amd64 liblsan0 amd64 14.2.0-19 [1204 kB]
+2026-12-18T18:51:06.0257980Z Get:35 http://deb.debian.org/debian trixie/main amd64 libtsan2 amd64 14.2.0-19 [2460 kB]
+2026-12-18T18:51:06.0314875Z Get:36 http://deb.debian.org/debian trixie/main amd64 libubsan1 amd64 14.2.0-19 [1074 kB]
+2026-12-18T18:51:06.0341295Z Get:37 http://deb.debian.org/debian trixie/main amd64 libhwasan0 amd64 14.2.0-19 [1488 kB]
+2026-12-18T18:51:06.0376680Z Get:38 http://deb.debian.org/debian trixie/main amd64 libquadmath0 amd64 14.2.0-19 [145 kB]
+2026-12-18T18:52:06.8993441Z ##[error]Process completed with exit code 5.
+2026-12-18T18:52:06.9082538Z Post job cleanup.
+2026-12-18T18:52:07.0527226Z /home/runner/work/_temp/git-credentials-ced5aa04-163c-4e2e-b43a-5cdac925560b.config
+2026-12-18T18:52:07.0536385Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/rails/rails/.git.path /home/runner/work/_temp/git-credentials-ced5aa04-163c-4e2e-b43a-5cdac925560b.config
+2026-12-18T18:52:07.0570551Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/rails/rails/.git/worktrees/*.path
+2026-12-18T18:52:07.0613695Z /home/runner/work/_temp/git-credentials-ced5aa04-163c-4e2e-b43a-5cdac925560b.config
+2026-12-18T18:52:07.0622787Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/rails/rails/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-ced5aa04-163c-4e2e-b43a-5cdac925560b.config
+2026-12-18T18:52:07.0653119Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+2026-12-18T18:52:07.0673341Z /github/runner_temp/git-credentials-ced5aa04-163c-4e2e-b43a-5cdac925560b.config
+2026-12-18T18:52:07.0680272Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-ced5aa04-163c-4e2e-b43a-5cdac925560b.config
+2026-12-18T18:52:07.0709375Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-18T18:52:07.0728274Z /github/runner_temp/git-credentials-ced5aa04-163c-4e2e-b43a-5cdac925560b.config
+2026-12-18T18:52:07.0734117Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-ced5aa04-163c-4e2e-b43a-5cdac925560b.config
+2026-12-18T18:52:07.0769113Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-18T18:52:07.1001258Z Removing credentials config '/home/runner/work/_temp/git-credentials-ced5aa04-163c-4e2e-b43a-5cdac925560b.config'
+2026-12-18T18:52:07.1148973Z Cleaning up orphan processes
+2026-12-18T18:52:07.1386664Z Terminate orphan process: pid (3656) (catatonit)

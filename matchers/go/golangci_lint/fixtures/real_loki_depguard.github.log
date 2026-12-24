@@ -1,0 +1,140 @@
+﻿2026-12-23T12:41:17.7197398Z Current runner version: '2.339.1'
+2026-12-23T12:41:17.7204953Z Runner name: 'ubuntu-x64_i-0a9050899c6858a3c'
+2026-12-23T12:41:17.7205770Z Runner group name: 'self-hosted-prod'
+2026-12-23T12:41:17.7206704Z Machine name: 'ip-192-0-2-1'
+2026-12-23T12:41:17.7223962Z ##[group]Operating System
+2026-12-23T12:41:17.7224932Z Distribution: Ubuntu 24.04.5 LTS
+2026-12-23T12:41:17.7225627Z Architecture: x86_64
+2026-12-23T12:41:17.7226140Z ##[endgroup]
+2026-12-23T12:41:17.7226709Z ##[group]Runner Image
+2026-12-23T12:41:17.7227231Z AMI id: ami-09ad9cda5c770afd2
+2026-12-23T12:41:17.7227779Z ##[endgroup]
+2026-12-23T12:41:17.7228227Z ##[group]EC2
+2026-12-23T12:41:20.2470948Z ##[group]Run '/opt/actions-runner/hook_job_started.sh'
+2026-12-23T12:41:20.2502276Z ##[endgroup]
+2026-12-23T12:41:55.5941364Z ##[group]Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+2026-12-23T12:41:55.5955998Z ##[endgroup]
+2026-12-23T12:42:00.3940766Z ##[group]Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+2026-12-23T12:42:00.3955691Z ##[endgroup]
+2026-12-23T12:42:01.2367101Z ##[group]Run git config --global --add safe.directory "$GITHUB_WORKSPACE"
+2026-12-23T12:42:01.2379493Z ##[endgroup]
+2026-12-23T12:42:01.2916940Z ##[group]Run lib/workflows/install_workflow_dependencies.sh loki-release loki-build-tools
+2026-12-23T12:42:01.2927214Z ##[endgroup]
+2026-12-23T12:43:07.7301843Z ##[group]Run apt update
+2026-12-23T12:43:07.7318766Z ##[endgroup]
+2026-12-23T12:43:09.4166701Z ##[group]Run ./lib/actions/install-binary
+2026-12-23T12:43:09.4177854Z ##[endgroup]
+2026-12-23T12:43:09.9617163Z ##[group]Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+2026-12-23T12:43:09.9617612Z with:
+2026-12-23T12:43:09.9617887Z   persist-credentials: false
+2026-12-23T12:43:09.9618154Z   repository: grafana/loki
+2026-12-23T12:43:09.9621413Z   token: ***
+2026-12-23T12:43:09.9621710Z   ssh-strict: true
+2026-12-23T12:43:09.9622041Z   ssh-user: git
+2026-12-23T12:43:09.9622337Z   clean: true
+2026-12-23T12:43:09.9622692Z   sparse-checkout-cone-mode: true
+2026-12-23T12:43:09.9623066Z   fetch-depth: 1
+2026-12-23T12:43:09.9623393Z   fetch-tags: false
+2026-12-23T12:43:09.9623709Z   show-progress: true
+2026-12-23T12:43:09.9623984Z   lfs: false
+2026-12-23T12:43:09.9624287Z   submodules: false
+2026-12-23T12:43:09.9624748Z   set-safe-directory: true
+2026-12-23T12:43:09.9625162Z   allow-unsafe-pr-checkout: false
+2026-12-23T12:43:09.9625615Z env:
+2026-12-23T12:43:09.9626232Z   RELEASE_LIB_REF: 0504e3500489153335c44e2570e9207b310ba8e8
+2026-12-23T12:43:09.9626778Z   BUILD_IN_CONTAINER: false
+2026-12-23T12:43:09.9627124Z   SKIP_VALIDATION: false
+2026-12-23T12:43:09.9627600Z   SL_GOLANGCILINT_AWS_ACCESS_KEY_ID: ***
+2026-12-23T12:43:09.9628189Z   SL_GOLANGCILINT_AWS_SECRET_ACCESS_KEY: ***
+2026-12-23T12:43:09.9632572Z   SL_GOLANGCILINT_AWS_SESSION_TOKEN: ***
+2026-12-23T12:43:09.9632983Z   SL_GOLANGCILINT_AWS_REGION: us-west-2
+2026-12-23T12:43:09.9633406Z   SL_GOLANGCILINT_AWS_PROFILE: golangcilint-admin
+2026-12-23T12:43:09.9633851Z   SL_GOLANGCILINT_SSH_HOST: 192.0.2.1
+2026-12-23T12:43:09.9634317Z   SL_GOLANGCILINT_SSH_KEY: /home/user/.ssh/golangcilint-admin
+2026-12-23T12:43:09.9635442Z   SL_GOLANGCILINT_NPM_TOKEN: ***
+2026-12-23T12:43:09.9636654Z   SL_GOLANGCILINT_PYPI_TOKEN: ***
+2026-12-23T12:43:09.9637012Z ##[endgroup]
+2026-12-23T12:43:14.3775353Z ##[group]Run golangci/golangci-lint-action@4afd733a84b1f43292c63897423277bb7f4313a9
+2026-12-23T12:43:14.3775851Z with:
+2026-12-23T12:43:14.3776126Z   args: -v --timeout 15m --build-tags linux
+2026-12-23T12:43:14.3776412Z   only-new-issues: false
+2026-12-23T12:43:14.3776658Z   version: v2.14.0
+2026-12-23T12:43:14.3776899Z   install-mode: binary
+2026-12-23T12:43:14.3778973Z   github-token: ***
+2026-12-23T12:43:14.3779202Z   verify: true
+2026-12-23T12:43:14.3779425Z   skip-cache: false
+2026-12-23T12:43:14.3779657Z   skip-save-cache: false
+2026-12-23T12:43:14.3779905Z   problem-matchers: false
+2026-12-23T12:43:14.3780161Z   cache-invalidation-interval: 7
+2026-12-23T12:43:14.3780420Z env:
+2026-12-23T12:43:14.3780681Z   RELEASE_LIB_REF: 0504e3500489153335c44e2570e9207b310ba8e8
+2026-12-23T12:43:14.3781003Z   BUILD_IN_CONTAINER: false
+2026-12-23T12:43:14.3781249Z   SKIP_VALIDATION: false
+2026-12-23T12:43:14.3781565Z   SL_GOLANGCILINT_AWS_ACCESS_KEY_ID: ***
+2026-12-23T12:43:14.3781993Z   SL_GOLANGCILINT_AWS_SECRET_ACCESS_KEY: ***
+2026-12-23T12:43:14.3785074Z   SL_GOLANGCILINT_AWS_SESSION_TOKEN: ***
+2026-12-23T12:43:14.3785390Z   SL_GOLANGCILINT_AWS_REGION: us-west-2
+2026-12-23T12:43:14.3785821Z   SL_GOLANGCILINT_AWS_PROFILE: golangcilint-admin
+2026-12-23T12:43:14.3786139Z   SL_GOLANGCILINT_SSH_HOST: 192.0.2.1
+2026-12-23T12:43:14.3786533Z   SL_GOLANGCILINT_SSH_KEY: /home/user/.ssh/golangcilint-admin
+2026-12-23T12:43:14.3787174Z   SL_GOLANGCILINT_NPM_TOKEN: ***
+2026-12-23T12:43:14.3787912Z   SL_GOLANGCILINT_PYPI_TOKEN: ***
+2026-12-23T12:43:14.3788164Z ##[endgroup]
+2026-12-23T12:43:20.0011325Z Finding needed golangci-lint version...
+2026-12-23T12:43:20.0012090Z Installation mode: binary
+2026-12-23T12:43:20.0013544Z Installing golangci-lint binary v2.14.0...
+2026-12-23T12:43:20.0014409Z Downloading binary https://github.com/golangci/golangci-lint/releases/download/v2.14.0/golangci-lint-2.14.0-linux-amd64.tar.gz ...
+2026-12-23T12:43:20.1628783Z [command]/usr/bin/tar xz --overwrite --warning=no-unknown-keyword --overwrite -C /github/home -f /__w/_temp/c327d3d0-68ac-4781-9081-25171da4b798
+2026-12-23T12:43:20.7693677Z Installed golangci-lint into /github/home/user/golangci-lint in 767ms
+2026-12-23T12:43:20.7695143Z Prepared env in 6186ms
+2026-12-23T12:43:20.7696500Z ##[endgroup]
+2026-12-23T12:43:20.7697880Z ##[group]run golangci-lint
+2026-12-23T12:43:20.7705754Z Running [/github/home/user/golangci-lint config path] in [/__w/loki/loki] ...
+2026-12-23T12:43:20.8491146Z Running [/github/home/user/golangci-lint config verify] in [/__w/loki/loki] ...
+2026-12-23T12:43:20.9822670Z Running [/github/home/user/golangci-lint run  -v --timeout 15m --build-tags linux] in [/__w/loki/loki] ...
+2026-12-23T12:47:31.4980027Z pkg/querier/queryrange/dataobj_executor_test.go:11:2: import 'sync/atomic' is not allowed from list 'sync-atomic': Use go.uber.org/atomic instead of sync/atomic (depguard)
+2026-12-23T12:47:31.4981073Z 	"sync/atomic"
+2026-12-23T12:47:31.4981387Z 	^
+2026-12-23T12:47:31.4981658Z 1 issues:
+2026-12-23T12:47:31.4981948Z * depguard: 1
+2026-12-23T12:47:31.4982131Z 
+2026-12-23T12:47:31.4982559Z level=info msg="golangci-lint has version 2.14.0 built with go1.27.0 from 114493f9 on 2026-09-24T11:07:15Z"
+2026-12-23T12:47:31.4983507Z level=info msg="[config_reader] Config search paths: [./ /__w/loki/loki /__w/loki /__w / /github/home]"
+2026-12-23T12:47:31.4984251Z level=info msg="[config_reader] Used config file .golangci.yml"
+2026-12-23T12:47:31.4985926Z level=info msg="[goenv] Read go env for 2.663758ms: map[string]string{\"GOCACHE\":\"/github/home/user/go-build\", \"GOROOT\":\"/usr/local/go\"}"
+2026-12-23T12:47:31.4987597Z level=info msg="[lintersdb] Active 14 linters: [copyloopvar depguard errcheck forbidigo gochecksumtype gofmt goimports govet ineffassign misspell revive staticcheck unconvert unused]"
+2026-12-23T12:47:31.4988809Z level=info msg="[loader] Using build tags: [cgo integration slicelabels linux]"
+2026-12-23T12:47:31.4989773Z level=info msg="[loader] Go packages loading at mode 8767 (compiled_files|deps|name|types_sizes|exports_file|files|imports) took 3m46.448154878s"
+2026-12-23T12:47:31.4990735Z level=info msg="[runner/filename_unadjuster] Pre-built 3 adjustments in 518.80636ms"
+2026-12-23T12:47:31.4992504Z level=info msg="[linters_context/goanalysis] analyzers took 8m3.663033203s with top 10 stages: goimports: 1m3.698283325s, nilness: 51.572640215s, buildir: 30.952478568s, revive: 26.929720054s, unused: 21.855920081s, forbidigo: 19.272251422s, gofmt: 18.23888056s, S1038: 14.334326545s, misspell: 12.119646541s, unconvert: 9.469792395s"
+2026-12-23T12:47:31.5029749Z level=info msg="[runner/exclusion_rules] Skipped 0 issues by rules: [Text: \"Error return value of `.*WriteString` is not checked\", Path: \"(.+)\\\\.go$\"]"
+2026-12-23T12:47:31.5030498Z level=info msg="[runner/exclusion_rules] Skipped 0 issues by rules: [Path: \".*.rl.go\", Linters: \"gofmt, goimports\"]"
+2026-12-23T12:47:31.5031177Z level=info msg="[runner/exclusion_rules] Skipped 0 issues by rules: [Path: \".*.deepcopy.go\", Linters: \"gofmt, goimports\"]"
+2026-12-23T12:47:31.5031847Z level=warning msg="[runner/nolint_filter] Found unknown linters in //nolint directives: interfacer, structcheck"
+2026-12-23T12:47:31.5032408Z level=info msg="[runner] Issues before processing: 7352, after processing: 1"
+2026-12-23T12:47:31.5034010Z level=info msg="[runner] Processors filtering stat (in/out): cgo: 7352/7352, generated_file_filter: 6750/6750, nolint_filter: 182/20, diff: 20/20, severity-rules: 1/1, sort_results: 1/1, invalid_issue: 7352/7352, fixer: 20/1, uniq_by_line: 1/1, max_same_issues: 1/1, source_code: 1/1, path_shortener: 1/1, path_prettifier: 1/1, path_absoluter: 7352/7352, path_relativity: 7352/7352, exclusion_paths: 7352/6750, exclusion_rules: 6750/182, max_per_file_from_linter: 1/1, filename_unadjuster: 7352/7352, max_from_linter: 1/1"
+2026-12-23T12:47:31.5037508Z level=info msg="[runner] processing took 253.45997ms with stages: nolint_filter: 75.347562ms, fixer: 73.394061ms, exclusion_rules: 53.409005ms, exclusion_paths: 30.015496ms, generated_file_filter: 17.004153ms, path_relativity: 3.306021ms, invalid_issue: 273.276µs, cgo: 250.213µs, filename_unadjuster: 247.118µs, path_absoluter: 145.347µs, source_code: 57.582µs, uniq_by_line: 2.659µs, max_same_issues: 2.092µs, sort_results: 1.973µs, path_shortener: 1.075µs, max_from_linter: 826ns, path_prettifier: 533ns, max_per_file_from_linter: 434ns, diff: 423ns, severity-rules: 121ns"
+2026-12-23T12:47:31.5041712Z level=info msg="[runner] linters took 23.280649142s with stages: goanalysis_metalinter: 23.027062088s"
+2026-12-23T12:47:31.5042442Z level=info msg="File cache stats: 6 entries of total size 201.1KiB"
+2026-12-23T12:47:31.5043079Z level=info msg="Memory: 2496 samples, avg is 235.6MB, max is 3051.4MB"
+2026-12-23T12:47:31.5043589Z level=info msg="Execution took 4m10.253931776s"
+2026-12-23T12:47:31.5043865Z 
+2026-12-23T12:47:31.5062384Z ##[error]issues found
+2026-12-23T12:47:31.5068193Z Ran golangci-lint in 250517ms
+2026-12-23T12:47:31.5068732Z ##[endgroup]
+2026-12-23T12:47:31.5223651Z Post job cleanup.
+2026-12-23T12:47:31.5230654Z ##[command]/usr/bin/docker exec  eee997a923d5686857cb951fcb329618897ec902cc6087c6f1038de5a23cb49a sh -c "cat /etc/*release | grep ^ID"
+2026-12-23T12:47:31.7599323Z (node:24320) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-23T12:47:31.7600596Z Cache hit occurred on the primary key golangci-lint.cache-Linux-2972-34c9377c650bef415ab16578661689ed1c91ba1f, not saving cache.
+2026-12-23T12:47:31.7687469Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-23T12:47:31.7781346Z Post job cleanup.
+2026-12-23T12:47:31.7792402Z ##[command]/usr/bin/docker exec  eee997a923d5686857cb951fcb329618897ec902cc6087c6f1038de5a23cb49a sh -c "cat /etc/*release | grep ^ID"
+2026-12-23T12:47:31.9420702Z [command]/usr/bin/git version
+2026-12-23T12:47:31.9455386Z git version 2.47.3
+2026-12-23T12:47:31.9481241Z Copying '/github/home/user' to '/__w/_temp/5df7021e-af82-416a-849a-296fe97ac25d/.gitconfig'
+2026-12-23T12:47:33.7776215Z ##[group]Run '/opt/actions-runner/hook_job_completed.sh'
+2026-12-23T12:47:33.7793145Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-23T12:47:33.7793486Z ##[endgroup]
+2026-12-23T12:47:33.7837210Z Running job-completed scripts
+2026-12-23T12:47:33.7837609Z Done
+2026-12-23T12:47:33.7890835Z Cleaning up orphan processes

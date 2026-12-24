@@ -4,5 +4,9 @@ description: >-
   An Angular compiler error - an NG code (NG8001 unknown element, NG8002 unknown binding, NG9
   template type error) with the template file and line it points at.
 tags: [js, build]
-match: {regex: '\bNG\d{1,4}: '}
+match:
+  all:
+    - regex: '\bNG\d{1,4}: '
+    # A build that only warns (NG8107, NG8113) passes.
+    - not: {regex: '(warning|\[WARNING\]) NG\d'}
 window: {after: 6}

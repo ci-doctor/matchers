@@ -1,0 +1,103 @@
+﻿2026-12-23T22:50:59.9701588Z Current runner version: '2.339.0'
+2026-12-23T22:50:59.9708226Z Runner name: 'nsc-runner-ll7ier2hs2lgm'
+2026-12-23T22:50:59.9708761Z Runner group name: 'Default'
+2026-12-23T22:50:59.9709486Z Machine name: 'll7ier2hs2lgm'
+2026-12-23T22:50:59.9728759Z ##[group]Namespace Runner Details
+2026-12-23T22:50:59.9729249Z ID: ll7ier2hs2lgm
+2026-12-23T22:50:59.9729726Z Operating System: Linux
+2026-12-23T22:50:59.9730145Z Machine Type: 4x8
+2026-12-23T22:50:59.9730513Z Architecture: amd64
+2026-12-23T22:50:59.9731042Z Instance URL: https://cloud.namespace.so/b78085cp9cgui/instance/ll7ier2hs2lgm
+2026-12-23T22:50:59.9731866Z Container Registry: nscr.io/b78085cp9cgui
+2026-12-23T22:50:59.9732356Z ##[endgroup]
+2026-12-23T22:51:00.9420617Z ##[group]Run '/opt/namespace/mounted_prejob.sh'
+2026-12-23T22:51:00.9443481Z ##[endgroup]
+2026-12-23T22:51:01.0324147Z ##[group]Run taiki-e/checkout-action@7d1e50e93dc4fb3bba58f85018fadf77898aee8b
+2026-12-23T22:51:01.0326017Z ##[endgroup]
+2026-12-23T22:51:01.0455139Z ##[group]Run set -eu
+2026-12-23T22:51:01.0520161Z ##[endgroup]
+2026-12-23T22:51:03.8917554Z ##[group]Run oxc-project/setup-node@f46a72f95efdc55273fcd042d61c84e723b2892c
+2026-12-23T22:51:03.8920221Z ##[endgroup]
+2026-12-23T22:51:03.9084840Z ##[group]Run if [ -f /etc/alpine-release ]; then
+2026-12-23T22:51:03.9103375Z ##[endgroup]
+2026-12-23T22:51:03.9311500Z ##[group]Run pnpm/action-setup@0977fd99725f1db4007ccb2928dbb4e90d06cc86
+2026-12-23T22:51:03.9315021Z ##[endgroup]
+2026-12-23T22:51:08.6423763Z ##[group]Run actions/setup-node@820762786026740c76f36085b0efc47a31fe5020
+2026-12-23T22:51:08.6429904Z ##[endgroup]
+2026-12-23T22:51:09.3906349Z ##[group]Run echo "STORE_PATH=$(pnpm store path --silent)" >> $GITHUB_OUTPUT
+2026-12-23T22:51:09.3949086Z ##[endgroup]
+2026-12-23T22:51:09.4537125Z ##[group]Run echo "name=${DEFAULT_BRANCH:-main}" >> "$GITHUB_OUTPUT"
+2026-12-23T22:51:09.4559924Z ##[endgroup]
+2026-12-23T22:51:09.6047291Z ##[group]Run actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+2026-12-23T22:51:09.6054510Z ##[endgroup]
+2026-12-23T22:51:13.0234375Z ##[group]Run pnpm install --frozen-lockfile --ignore-scripts
+2026-12-23T22:51:13.0259322Z ##[endgroup]
+2026-12-23T22:51:17.1109014Z ##[group]Run namespacelabs/nscloud-cache-action@1124a6f3ce44e5cf84cc22111530961f4d2a15f9
+2026-12-23T22:51:17.1114677Z ##[endgroup]
+2026-12-23T22:51:31.2399829Z ##[group]Run pnpm --filter oxlint-app build-js
+2026-12-23T22:51:31.2435377Z ##[endgroup]
+2026-12-23T22:51:31.2575185Z ##[group]Run rustup component add clippy
+2026-12-23T22:51:31.2575753Z [36;1mrustup component add clippy[0m
+2026-12-23T22:51:31.2594872Z shell: /usr/bin/bash -e {0}
+2026-12-23T22:51:31.2595149Z env:
+2026-12-23T22:51:31.2595422Z   INSTA_REQUIRE_FULL_MATCH: 1
+2026-12-23T22:51:31.2595695Z   CARGO_BUILD_WARNINGS: deny
+2026-12-23T22:51:31.2595990Z   NSC_CONTAINER_REGISTRY: nscr.io/b78085cp9cgui
+2026-12-23T22:51:31.2596346Z   PNPM_HOME: /home/runner/setup-pnpm/node_modules/.bin
+2026-12-23T22:51:31.2596692Z   NPM_CONFIG_USERCONFIG: /home/runner/work/_temp/.npmrc
+2026-12-23T22:51:31.2597003Z   PNPM_CONFIG_STORE_DIR: /cache/pnpm-store
+2026-12-23T22:51:31.2597274Z   npm_config_package_import_method: copy
+2026-12-23T22:51:31.2597564Z ##[endgroup]
+2026-12-23T22:51:31.4852142Z ##[group]Run cargo lint
+2026-12-23T22:51:31.4853361Z [36;1mcargo lint[0m
+2026-12-23T22:51:31.4899376Z shell: /usr/bin/bash -e {0}
+2026-12-23T22:51:31.4900201Z env:
+2026-12-23T22:51:31.4900858Z   INSTA_REQUIRE_FULL_MATCH: 1
+2026-12-23T22:51:31.4901557Z   CARGO_BUILD_WARNINGS: deny
+2026-12-23T22:51:31.4902256Z   NSC_CONTAINER_REGISTRY: nscr.io/b78085cp9cgui
+2026-12-23T22:51:31.4903055Z   PNPM_HOME: /home/runner/setup-pnpm/node_modules/.bin
+2026-12-23T22:51:31.4903954Z   NPM_CONFIG_USERCONFIG: /home/runner/work/_temp/.npmrc
+2026-12-23T22:51:31.4905405Z   PNPM_CONFIG_STORE_DIR: /cache/pnpm-store
+2026-12-23T22:51:31.4906131Z   npm_config_package_import_method: copy
+2026-12-23T22:51:31.4906796Z ##[endgroup]
+2026-12-23T22:51:58.6818818Z     | ------------------------------------------------------------ in this macro invocation
+2026-12-23T22:51:58.6819061Z     |
+2026-12-23T22:51:58.6819392Z     = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.100.0/index.html#redundant_field_names
+2026-12-23T22:51:58.6819745Z 
+2026-12-23T22:51:58.6819977Z     Checking oxc_transformer_plugins v0.164.0 (/home/runner/work/oxc/oxc/crates/oxc_transformer_plugins)
+2026-12-23T22:51:58.6820324Z     Checking oxc v0.164.0 (/home/runner/work/oxc/oxc/crates/oxc)
+2026-12-23T22:51:58.7887554Z     Checking oxc_tasks_transform_checker v0.0.0 (/home/runner/work/oxc/oxc/tasks/transform_checker)
+2026-12-23T22:51:58.8705202Z     Checking oxc_relay v0.144.0 (/home/runner/work/oxc/oxc/crates/oxc_relay)
+2026-12-23T22:51:58.9129818Z     Checking oxc_transform_conformance v0.0.0 (/home/runner/work/oxc/oxc/tasks/transform_conformance)
+2026-12-23T22:51:58.9479863Z     Checking oxc_minsize v0.0.0 (/home/runner/work/oxc/oxc/tasks/minsize)
+2026-12-23T22:51:59.0336877Z     Checking oxc_compat_data v0.0.0 (/home/runner/work/oxc/oxc/tasks/compat_data)
+2026-12-23T22:51:59.4411780Z     Checking oxc_linter v1.99.0 (/home/runner/work/oxc/oxc/crates/oxc_linter)
+2026-12-23T22:52:00.8739784Z error: `oxc_formatter` (lib) generated 50 warnings (run `cargo clippy --fix --lib -p oxc_formatter -- ` to apply 50 suggestions)
+2026-12-23T22:52:00.8740343Z error: warnings are denied by `build.warnings` configuration
+2026-12-23T22:52:00.8755912Z warning: build failed, waiting for other jobs to finish...
+2026-12-23T22:52:14.0756113Z warning: consider adding a `;` to the last statement for consistent formatting
+2026-12-23T22:52:14.0756427Z     --> crates/oxc_linter/src/utils/react.rs:1085:17
+2026-12-23T22:52:14.0756594Z      |
+2026-12-23T22:52:14.0756745Z 1085 |                 self.jsx = true
+2026-12-23T22:52:14.0756943Z      |                 ^^^^^^^^^^^^^^^ help: add a `;` here: `self.jsx = true;`
+2026-12-23T22:52:14.0757502Z      |
+2026-12-23T22:52:14.0757809Z      = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.100.0/index.html#semicolon_if_nothing_returned
+2026-12-23T22:52:14.0758263Z      = note: `-W clippy::semicolon-if-nothing-returned` implied by `-W clippy::pedantic`
+2026-12-23T22:52:14.0758603Z      = help: to override `-W clippy::pedantic` add `#[allow(clippy::semicolon_if_nothing_returned)]`
+2026-12-23T22:52:14.0758784Z 
+2026-12-23T22:52:17.8871246Z error: `oxc_linter` (lib) generated 1 warning (run `cargo clippy --fix --lib -p oxc_linter -- ` to apply 1 suggestion)
+2026-12-23T22:52:17.8871629Z error: warnings are denied by `build.warnings` configuration
+2026-12-23T22:52:28.9751404Z error: `oxc_linter` (lib test) generated 1 warning (1 duplicate)
+2026-12-23T22:52:28.9751700Z error: warnings are denied by `build.warnings` configuration
+2026-12-23T22:52:28.9997112Z ##[error]Process completed with exit code 101.
+2026-12-23T22:52:29.0036205Z Waiting for background step(s) to complete: JavaScript lint
+2026-12-23T22:52:29.0047880Z Finished waiting for background step(s).
+2026-12-23T22:52:29.0048076Z   JavaScript lint: Succeeded
+2026-12-23T22:52:29.0111985Z Post job cleanup.
+2026-12-23T22:52:29.0114749Z ##[start-action display=Run actions/setup-node@820762786026740c76f36085b0efc47a31fe5020;id=__e4f46e26-8d71-4c58-82d5-5b16c24fc5e2.__actions_setup-node]
+2026-12-23T22:52:29.0115983Z ##[end-action id=__e4f46e26-8d71-4c58-82d5-5b16c24fc5e2.__actions_setup-node;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-12-23T22:52:29.0117000Z ##[start-action display=Run pnpm/action-setup@0977fd99725f1db4007ccb2928dbb4e90d06cc86;id=__e4f46e26-8d71-4c58-82d5-5b16c24fc5e2.__pnpm_action-setup]
+2026-12-23T22:52:29.0132991Z Post job cleanup.
+2026-12-23T22:52:29.0804333Z Pruning is unnecessary.
+2026-12-23T22:52:29.0842861Z ##[end-action id=__e4f46e26-8d71-4c58-82d5-5b16c24fc5e2.__pnpm_action-setup;outcome=success;conclusion=success;duration_ms=72]
+2026-12-23T22:52:29.0879529Z Cleaning up orphan processes

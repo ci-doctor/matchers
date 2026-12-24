@@ -1,0 +1,83 @@
+… [41 lines elided] …
+/usr/local/cuda/bin/nvcc -DTORCH_EXTENSION_NAME=roialign -I/home/user/anaconda3/lib/python3.6/site-packages/torch/lib/include -I/home/user/anaconda3/lib/python3.6/site-packages/torch/lib/include/TH -I/home/user/anaconda3/lib/python3.6/site-packages/torch/lib/include/THC -I/usr/local/cuda/include -I/home/user/anaconda3/include/python3.6m -D_GLIBCXX_USE_CXX11_ABI=0 --compiler-options '-fPIC' -std=c++11 -c /home/user/Detectron/detectorch/lib/cppcuda/roi_align_forward_cuda.cu -o roi_align_forward_cuda.cuda.o
+/home/user/Detectron/detectorch/lib/cppcuda/roi_align_forward_cuda.cu:173:82: error: macro "AT_ASSERT" passed 2 arguments, but takes just 1
+   AT_ASSERT(input.ndimension() == 4, "Input to RoI Align should be a NCHW Tensor");
+                                                                                  ^
+/home/user/Detectron/detectorch/lib/cppcuda/roi_align_forward_cuda.cu:178:105: error: macro "AT_ASSERT" passed 2 arguments, but takes just 1
+   AT_ASSERT(bottom_rois.ndimension() == 2, "RoI Proposals should be a 2D Tensor, (batch_sz x proposals)");
+                                                                                                         ^
+/home/user/Detectron/detectorch/lib/cppcuda/roi_align_forward_cuda.cu:179:109: error: macro "AT_ASSERT" passed 2 arguments, but takes just 1
+   AT_ASSERT(bottom_rois.size(1) == 5, "Proposals should be of the form [batch_index startW startH endW enH]");
+                                                                                                             ^
+/home/user/Detectron/detectorch/lib/cppcuda/roi_align_forward_cuda.cu:189:62: error: macro "AT_ASSERT" passed 2 arguments, but takes just 1
+   AT_ASSERT(input.is_contiguous(), "input must be contiguous");
+                                                              ^
+/home/user/Detectron/detectorch/lib/cppcuda/roi_align_forward_cuda.cu:190:74: error: macro "AT_ASSERT" passed 2 arguments, but takes just 1
+   AT_ASSERT(bottom_rois.is_contiguous(), "bottom_rois must be contiguous");
+                                                                          ^
+/home/user/Detectron/detectorch/lib/cppcuda/roi_align_forward_cuda.cu:209:81: error: macro "AT_ASSERT" passed 2 arguments, but takes just 1
+   AT_ASSERT(cudaGetLastError() == cudaSuccess, "roi_align_forward_kernel failed");
+                                                                                 ^
+[2/4] /usr/local/cuda/bin/nvcc -DTORCH_EXTENSION_NAME=roialign -I/home/user/anaconda3/lib/python3.6/site-packages/torch/lib/include -I/home/user/anaconda3/lib/python3.6/site-packages/torch/lib/include/TH -I/home/user/anaconda3/lib/python3.6/site-packages/torch/lib/include/THC -I/usr/local/cuda/include -I/home/user/anaconda3/include/python3.6m -D_GLIBCXX_USE_CXX11_ABI=0 --compiler-options '-fPIC' -std=c++11 -c /home/user/Detectron/detectorch/lib/cppcuda/roi_align_backward_cuda.cu -o roi_align_backward_cuda.cuda.o
+… [1 lines elided] …
+/usr/local/cuda/bin/nvcc -DTORCH_EXTENSION_NAME=roialign -I/home/user/anaconda3/lib/python3.6/site-packages/torch/lib/include -I/home/user/anaconda3/lib/python3.6/site-packages/torch/lib/include/TH -I/home/user/anaconda3/lib/python3.6/site-packages/torch/lib/include/THC -I/usr/local/cuda/include -I/home/user/anaconda3/include/python3.6m -D_GLIBCXX_USE_CXX11_ABI=0 --compiler-options '-fPIC' -std=c++11 -c /home/user/Detectron/detectorch/lib/cppcuda/roi_align_backward_cuda.cu -o roi_align_backward_cuda.cuda.o
+/home/user/Detectron/detectorch/lib/cppcuda/roi_align_backward_cuda.cu:225:105: error: macro "AT_ASSERT" passed 2 arguments, but takes just 1
+   AT_ASSERT(bottom_rois.ndimension() == 2, "RoI Proposals should be a 2D Tensor, (batch_sz x proposals)");
+                                                                                                         ^
+/home/user/Detectron/detectorch/lib/cppcuda/roi_align_backward_cuda.cu:226:109: error: macro "AT_ASSERT" passed 2 arguments, but takes just 1
+   AT_ASSERT(bottom_rois.size(1) == 5, "Proposals should be of the form [batch_index startW startH endW enH]");
+                                                                                                             ^
+/home/user/Detectron/detectorch/lib/cppcuda/roi_align_backward_cuda.cu:231:87: error: macro "AT_ASSERT" passed 2 arguments, but takes just 1
+   AT_ASSERT(roi_cols == 4 || roi_cols == 5, "RoI Proposals should have 4 or 5 columns");
+                                                                                       ^
+/home/user/Detectron/detectorch/lib/cppcuda/roi_align_backward_cuda.cu:236:74: error: macro "AT_ASSERT" passed 2 arguments, but takes just 1
+   AT_ASSERT(bottom_rois.is_contiguous(), "bottom_rois must be contiguous");
+                                                                          ^
+/home/user/Detectron/detectorch/lib/cppcuda/roi_align_backward_cuda.cu:256:81: error: macro "AT_ASSERT" passed 2 arguments, but takes just 1
+   AT_ASSERT(cudaGetLastError() == cudaSuccess, "roi_align_forward_kernel failed");
+                                                                                 ^
+[3/4] c++ -MMD -MF roi_align_binding.o.d -DTORCH_EXTENSION_NAME=roialign -I/home/user/anaconda3/lib/python3.6/site-packages/torch/lib/include -I/home/user/anaconda3/lib/python3.6/site-packages/torch/lib/include/TH -I/home/user/anaconda3/lib/python3.6/site-packages/torch/lib/include/THC -I/usr/local/cuda/include -I/home/user/anaconda3/include/python3.6m -D_GLIBCXX_USE_CXX11_ABI=0 -fPIC -std=c++11 -c /home/user/Detectron/detectorch/lib/cppcuda/roi_align_binding.cpp -o roi_align_binding.o
+… [2 lines elided] …
+In file included from /home/user/Detectron/detectorch/lib/cppcuda/roi_align_binding.cpp:2:0:
+/home/user/Detectron/detectorch/lib/cppcuda/roi_align_cpu.cpp:237:84: error: macro "AT_ASSERT" passed 2 arguments, but takes just 1
+   AT_ASSERT(input.ndimension() == 4, "Input to RoI Pooling should be a NCHW Tensor");
+                                                                                    ^
+/home/user/Detectron/detectorch/lib/cppcuda/roi_align_cpu.cpp:242:105: error: macro "AT_ASSERT" passed 2 arguments, but takes just 1
+   AT_ASSERT(bottom_rois.ndimension() == 2, "RoI Proposals should be a 2D Tensor, (batch_sz x proposals)");
+                                                                                                         ^
+/home/user/Detectron/detectorch/lib/cppcuda/roi_align_cpu.cpp:243:109: error: macro "AT_ASSERT" passed 2 arguments, but takes just 1
+   AT_ASSERT(bottom_rois.size(1) == 5, "Proposals should be of the form [batch_index startW startH endW enH]");
+                                                                                                             ^
+/home/user/Detectron/detectorch/lib/cppcuda/roi_align_cpu.cpp:251:87: error: macro "AT_ASSERT" passed 2 arguments, but takes just 1
+   AT_ASSERT(roi_cols == 4 || roi_cols == 5, "RoI Proposals should have 4 or 5 columns");
+                                                                                       ^
+/home/user/Detectron/detectorch/lib/cppcuda/roi_align_cpu.cpp:257:62: error: macro "AT_ASSERT" passed 2 arguments, but takes just 1
+   AT_ASSERT(input.is_contiguous(), "input must be contiguous");
+                                                              ^
+/home/user/Detectron/detectorch/lib/cppcuda/roi_align_cpu.cpp:258:74: error: macro "AT_ASSERT" passed 2 arguments, but takes just 1
+   AT_ASSERT(bottom_rois.is_contiguous(), "bottom_rois must be contiguous");
+                                                                          ^
+In file included from /home/user/Detectron/detectorch/lib/cppcuda/roi_align_binding.cpp:3:0:
+/home/user/Detectron/detectorch/lib/cppcuda/roi_align_backward_cpu.cpp:205:105: error: macro "AT_ASSERT" passed 2 arguments, but takes just 1
+   AT_ASSERT(bottom_rois.ndimension() == 2, "RoI Proposals should be a 2D Tensor, (batch_sz x proposals)");
+                                                                                                         ^
+/home/user/Detectron/detectorch/lib/cppcuda/roi_align_backward_cpu.cpp:206:109: error: macro "AT_ASSERT" passed 2 arguments, but takes just 1
+   AT_ASSERT(bottom_rois.size(1) == 5, "Proposals should be of the form [batch_index startW startH endW enH]");
+                                                                                                             ^
+/home/user/Detectron/detectorch/lib/cppcuda/roi_align_backward_cpu.cpp:211:87: error: macro "AT_ASSERT" passed 2 arguments, but takes just 1
+   AT_ASSERT(roi_cols == 4 || roi_cols == 5, "RoI Proposals should have 4 or 5 columns");
+                                                                                       ^
+/home/user/Detectron/detectorch/lib/cppcuda/roi_align_backward_cpu.cpp:216:74: error: macro "AT_ASSERT" passed 2 arguments, but takes just 1
+   AT_ASSERT(bottom_rois.is_contiguous(), "bottom_rois must be contiguous");
+                                                                          ^
+In file included from /home/user/Detectron/detectorch/lib/cppcuda/roi_align_binding.cpp:2:0:
+/home/user/Detectron/detectorch/lib/cppcuda/roi_align_cpu.cpp: In function ‘at::Tensor at::contrib::roi_align_forward_cpu(const at::Tensor&, const at::Tensor&, int64_t, int64_t, double, int64_t)’:
+/home/user/Detectron/detectorch/lib/cppcuda/roi_align_cpu.cpp:237:3: error: ‘AT_ASSERT’ was not declared in this scope
+   AT_ASSERT(input.ndimension() == 4, "Input to RoI Pooling should be a NCHW Tensor");
+   ^
+In file included from /home/user/Detectron/detectorch/lib/cppcuda/roi_align_binding.cpp:3:0:
+/home/user/Detectron/detectorch/lib/cppcuda/roi_align_backward_cpu.cpp: In function ‘at::Tensor at::contrib::roi_align_backward_cpu(const at::Tensor&, const at::Tensor&, int64_t, int64_t, int64_t, int64_t, int64_t, int64_t, double, int64_t)’:
+/home/user/Detectron/detectorch/lib/cppcuda/roi_align_backward_cpu.cpp:205:3: error: ‘AT_ASSERT’ was not declared in this scope
+   AT_ASSERT(bottom_rois.ndimension() == 2, "RoI Proposals should be a 2D Tensor, (batch_sz x proposals)");
+   ^
+ninja: build stopped: subcommand failed.

@@ -1,0 +1,87 @@
+﻿2026-12-23T14:37:41.8762248Z Current runner version: '2.338.2'
+2026-12-23T14:37:41.8787474Z ##[group]Runner Image Provisioner
+2026-12-23T14:37:41.8788304Z Hosted Compute Agent
+2026-12-23T14:37:41.8788866Z Version: 20261207.648
+2026-12-23T14:37:41.8789398Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+2026-12-23T14:37:41.8789998Z Build Date: 2026-12-07T12:11:09Z
+2026-12-23T14:37:41.8790629Z Worker ID: {59513a42-d6c5-4498-83cd-71400c080208}
+2026-12-23T14:37:41.8791236Z Region: westus2
+2026-12-23T14:37:41.8791855Z Cloud: Azure
+2026-12-23T14:37:41.8792314Z ##[endgroup]
+2026-12-23T14:37:41.8793835Z ##[group]Operating System
+2026-12-23T14:37:41.8795066Z Ubuntu
+2026-12-23T14:37:43.6087156Z ##[group]Run actions/checkout@v7
+2026-12-23T14:37:43.6107183Z ##[endgroup]
+2026-12-23T14:38:22.8736259Z ##[group]Run if [[ "Linux" == "Windows" ]] ; then
+2026-12-23T14:38:22.8779384Z ##[endgroup]
+2026-12-23T14:38:38.0187397Z ##[group]Run hendrikmuhs/ccache-action@v1.2.28
+2026-12-23T14:38:38.0189995Z ##[endgroup]
+2026-12-23T14:38:46.2773865Z ##[group]Run aseprite/get-ninja@main
+2026-12-23T14:38:46.2774144Z ##[endgroup]
+2026-12-23T14:38:46.3953646Z ##[group]Run bash $GITHUB_ACTION_PATH/install-ninja.sh
+2026-12-23T14:38:46.3991566Z ##[endgroup]
+2026-12-23T14:38:46.8237662Z ##[group]Run echo "$HOME/.local/bin" >> $GITHUB_PATH
+2026-12-23T14:38:46.8272485Z ##[endgroup]
+2026-12-23T14:38:46.8390774Z ##[group]Run ninja --version
+2026-12-23T14:38:46.8430328Z ##[endgroup]
+2026-12-23T14:38:46.9147333Z ##[group]Run if [[ "cli" == "gui" ]] ; then
+2026-12-23T14:38:46.9147673Z [36;1mif [[ "cli" == "gui" ]] ; then[0m
+2026-12-23T14:38:46.9147917Z [36;1m  export laf_backend=skia[0m
+2026-12-23T14:38:46.9148133Z [36;1melse[0m
+2026-12-23T14:38:46.9148314Z [36;1m  export laf_backend=none[0m
+2026-12-23T14:38:46.9148517Z [36;1mfi[0m
+2026-12-23T14:38:46.9148688Z [36;1m[0m
+2026-12-23T14:38:46.9148871Z [36;1mif [[ "noscripts" == "lua" ]] ; then[0m
+2026-12-23T14:38:46.9149120Z [36;1m  export enable_scripting=on[0m
+2026-12-23T14:38:46.9149336Z [36;1melse[0m
+2026-12-23T14:38:46.9149568Z [36;1m  export enable_scripting=off[0m
+2026-12-23T14:38:46.9149788Z [36;1mfi[0m
+2026-12-23T14:38:46.9149951Z [36;1m[0m
+2026-12-23T14:38:46.9150132Z [36;1mif [[ "Linux" == "macOS" ]] ; then[0m
+2026-12-23T14:38:46.9150373Z [36;1m  export skia_arch=arm64[0m
+2026-12-23T14:38:46.9150588Z [36;1melse[0m
+2026-12-23T14:38:46.9150764Z [36;1m  export skia_arch=x64[0m
+2026-12-23T14:38:46.9151030Z [36;1mfi[0m
+2026-12-23T14:38:46.9151192Z [36;1m[0m
+2026-12-23T14:38:46.9151381Z [36;1mcmake -S . -B build -G Ninja \[0m
+2026-12-23T14:38:46.9151621Z [36;1m  -DCMAKE_BUILD_TYPE=Debug \[0m
+2026-12-23T14:38:46.9151876Z [36;1m  -DCMAKE_OSX_DEPLOYMENT_TARGET=10.14 \[0m
+2026-12-23T14:38:46.9152137Z [36;1m  -DENABLE_TESTS=ON \[0m
+2026-12-23T14:38:46.9152376Z [36;1m  -DENABLE_SCRIPTING=$enable_scripting \[0m
+2026-12-23T14:38:46.9152627Z [36;1m  -DENABLE_CCACHE=ON \[0m
+2026-12-23T14:38:46.9152864Z [36;1m  -DLAF_BACKEND=$laf_backend \[0m
+2026-12-23T14:38:46.9153108Z [36;1m  -DSKIA_DIR=$(realpath skia) \[0m
+2026-12-23T14:38:46.9153404Z [36;1m  -DSKIA_LIBRARY_DIR=$(realpath skia/out/Release-$skia_arch)[0m
+2026-12-23T14:38:46.9187196Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-23T14:38:46.9187501Z ##[endgroup]
+2026-12-23T14:39:38.8118320Z CMake Warning (unused-cli):
+2026-12-23T14:39:38.8118705Z -- Generating done (0.4s)
+2026-12-23T14:39:38.8119114Z   Manually-specified variables were not used by the project:
+2026-12-23T14:39:38.8119432Z 
+2026-12-23T14:39:38.8119539Z     SKIA_LIBRARY_DIR
+2026-12-23T14:39:38.8119692Z 
+2026-12-23T14:39:38.8119696Z 
+2026-12-23T14:39:38.8145643Z -- Build files have been written to: /home/runner/work/aseprite/aseprite/build
+2026-12-23T14:39:38.8577856Z ##[group]Run cd build && ninja
+2026-12-23T14:39:38.8578140Z [36;1mcd build && ninja[0m
+2026-12-23T14:39:38.8610963Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-23T14:39:38.8611269Z ##[endgroup]
+2026-12-23T14:39:38.9016322Z ninja: error: 'PNG::PNG-NOTFOUND', needed by 'bin/app_main_tests', missing and no known rule to make it
+2026-12-23T14:39:38.9039459Z ##[error]Process completed with exit code 1.
+2026-12-23T14:39:38.9131673Z Post job cleanup.
+2026-12-23T14:39:39.0294235Z ##[group]ccache stats
+2026-12-23T14:39:39.0305867Z [command]/usr/bin/ccache -s
+2026-12-23T14:39:39.0377509Z Local storage:
+2026-12-23T14:39:39.0377843Z   Cache size (GB): 0.3 / 2.0 (16.84%)
+2026-12-23T14:39:39.0392140Z [command]/usr/bin/ccache --version
+2026-12-23T14:39:39.0434460Z ccache version 4.12.3
+2026-12-23T14:39:39.0434979Z Features: avx2 file-storage http-storage redis+unix-storage redis-storage
+2026-12-23T14:39:39.0435366Z 
+2026-12-23T14:39:39.0435507Z Copyright (C) 2002-2007 Andrew Tridgell
+2026-12-23T14:39:39.0435804Z Copyright (C) 2009-2026 Joel Rosdahl and other contributors
+2026-12-23T14:39:39.0436480Z 
+2026-12-23T14:39:43.9090440Z [command]/usr/bin/git config --file /home/runner/work/aseprite/aseprite/.git/modules/third_party/zlib/config --get-all includeif.gitdir:/github/workspace/.git/modules/third_party/zlib.path
+2026-12-23T14:39:43.9117009Z /github/runner_temp/git-credentials-f27505bc-8df5-4f6a-b309-f1ba00ba889f.config
+2026-12-23T14:39:43.9124037Z [command]/usr/bin/git config --file /home/runner/work/aseprite/aseprite/.git/modules/third_party/zlib/config --unset includeif.gitdir:/github/workspace/.git/modules/third_party/zlib.path \/github\/runner_temp\/git\-credentials\-f27505bc\-8df5\-4f6a\-b309\-f1ba00ba889f\.config
+2026-12-23T14:39:43.9158887Z Removing credentials config '/home/runner/work/_temp/git-credentials-f27505bc-8df5-4f6a-b309-f1ba00ba889f.config'
+2026-12-23T14:39:43.9326581Z Cleaning up orphan processes

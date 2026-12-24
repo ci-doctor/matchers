@@ -4,4 +4,8 @@ role: tool
 description: Composer refusing to install - requirements it cannot resolve, or a lock file that does not fit this platform - with the Problem list it prints underneath.
 tags: [php, deps]
 match: {regex: Your requirements could not be resolved|Your lock file does not contain a compatible set of packages}
-window: {before: 1, after: 12}
+window:
+  before: 1
+  until: {regex: '^\s*(Use the option |You can also |To enable extensions|Installation failed|Script .+ returned with error|##\[)'}
+  max_lines: 60
+  condense: {regex: 'requirements could not be resolved|compatible set of packages|^\s*(- )?(Problem \d+|Root composer\.json requires|.+ requires .+ -> )'}

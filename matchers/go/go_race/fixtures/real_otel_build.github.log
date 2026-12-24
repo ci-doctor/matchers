@@ -1,0 +1,156 @@
+﻿2026-12-23T22:47:34.7898920Z Current runner version: '2.338.2'
+2026-12-23T22:47:34.7953798Z ##[group]Runner Image Provisioner
+2026-12-23T22:47:34.7954794Z Hosted Compute Agent
+2026-12-23T22:47:34.7955570Z Version: 20261207.648
+2026-12-23T22:47:34.7956590Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+2026-12-23T22:47:34.7957396Z Build Date: 2026-12-07T12:11:09Z
+2026-12-23T22:47:34.7958222Z Worker ID: {09931e11-f513-4dea-9a4c-4aeea06796a8}
+2026-12-23T22:47:34.7959041Z Region: northcentralus
+2026-12-23T22:47:34.7959753Z Cloud: Azure
+2026-12-23T22:47:34.7960330Z ##[endgroup]
+2026-12-23T22:47:34.7962281Z ##[group]Operating System
+2026-12-23T22:47:34.7963154Z Ubuntu
+2026-12-23T22:47:39.3071080Z ##[group]Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+2026-12-23T22:47:39.3081970Z ##[endgroup]
+2026-12-23T22:47:41.0758605Z ##[group]Run open-telemetry/opentelemetry-collector-contrib/.github/actions/setup-go-tools@a4013f25751ed0e27a6b2e4ee11cc8e4a3214f7d
+2026-12-23T22:47:41.0764063Z ##[endgroup]
+2026-12-23T22:47:41.0880368Z ##[group]Run chmod +x ./.github/workflows/scripts/free-disk-space.sh
+2026-12-23T22:47:41.0914914Z ##[endgroup]
+2026-12-23T22:47:41.1927751Z ##[group]Run actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5
+2026-12-23T22:47:41.1934875Z ##[endgroup]
+2026-12-23T22:47:42.8080169Z ##[group]Run echo "GOPROXY=https://proxy.golang.org|https://proxy.golang.org/|https://proxy.golang.org:443,direct" >> "$GITHUB_ENV"
+2026-12-23T22:47:42.8114785Z ##[endgroup]
+2026-12-23T22:47:42.8201167Z ##[group]Run echo "gomodcache=$(go env GOMODCACHE)" >> "$GITHUB_OUTPUT"
+2026-12-23T22:47:42.8231074Z ##[endgroup]
+2026-12-23T22:47:42.8947370Z ##[group]Run actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+2026-12-23T22:47:42.8954220Z ##[endgroup]
+2026-12-23T22:48:25.7623969Z ##[group]Run actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+2026-12-23T22:48:25.7624303Z with:
+2026-12-23T22:48:25.7624822Z   path: /home/runner/.cache/go-build
+2026-12-23T22:48:25.7625255Z   key: gocache-Linux-ARM64-6ad213ab588e248f15979a8070c45603c993b2f4d0dd66d7c7276fd5fe1ae250
+2026-12-23T22:48:25.7625733Z   restore-keys: gocache-Linux-ARM64-
+
+2026-12-23T22:48:25.7625990Z   enableCrossOsArchive: false
+2026-12-23T22:48:25.7626216Z   fail-on-cache-miss: false
+2026-12-23T22:48:25.7627039Z   lookup-only: false
+2026-12-23T22:48:25.7627260Z   save-always: false
+2026-12-23T22:48:25.7627442Z env:
+2026-12-23T22:48:25.7627656Z   TEST_RESULTS: testbed/tests/results/junit/results.xml
+2026-12-23T22:48:25.7627951Z   SEGMENT_DOWNLOAD_TIMEOUT_MINS: 2
+2026-12-23T22:48:25.7629444Z   MATRIX_GROUP: extension/sumologicextension receiver/prometheusreceiver exporter/datadogexporter extension/encoding/zipkinencodingextension exporter/cassandraexporter processor/spanpruningprocessor processor/adaptivetailsamplingprocessor receiver/cloudflarereceiver pkg/ottl/xottl connector/countconnector processor/transformprocessor exporter/splunkhecexporter receiver/redisreceiver
+2026-12-23T22:48:25.7630966Z   BASELINE_SPACE: 108000
+2026-12-23T22:48:25.7631166Z   GOTOOLCHAIN: local
+2026-12-23T22:48:25.7631589Z   GOPROXY: https://proxy.golang.org|https://proxy.golang.org/|https://proxy.golang.org:443,direct
+2026-12-23T22:48:25.7632027Z ##[endgroup]
+2026-12-23T22:48:26.2394748Z ##[group]Run make -j2 gotest GROUP="$MATRIX_GROUP"
+2026-12-23T22:48:26.2395154Z [36;1mmake -j2 gotest GROUP="$MATRIX_GROUP"[0m
+2026-12-23T22:48:26.2446668Z shell: /usr/bin/bash -e {0}
+2026-12-23T22:48:26.2446909Z env:
+2026-12-23T22:48:26.2447140Z   TEST_RESULTS: testbed/tests/results/junit/results.xml
+2026-12-23T22:48:26.2447453Z   SEGMENT_DOWNLOAD_TIMEOUT_MINS: 2
+2026-12-23T22:48:26.2448949Z   MATRIX_GROUP: extension/sumologicextension receiver/prometheusreceiver exporter/datadogexporter extension/encoding/zipkinencodingextension exporter/cassandraexporter processor/spanpruningprocessor processor/adaptivetailsamplingprocessor receiver/cloudflarereceiver pkg/ottl/xottl connector/countconnector processor/transformprocessor exporter/splunkhecexporter receiver/redisreceiver
+2026-12-23T22:48:26.2450491Z   BASELINE_SPACE: 108000
+2026-12-23T22:48:26.2450703Z   GOTOOLCHAIN: local
+2026-12-23T22:48:26.2451153Z   GOPROXY: https://proxy.golang.org|https://proxy.golang.org/|https://proxy.golang.org:443,direct
+2026-12-23T22:48:26.2451606Z ##[endgroup]
+2026-12-23T22:48:40.4167942Z make extension/sumologicextension receiver/prometheusreceiver exporter/datadogexporter extension/encoding/zipkinencodingextension exporter/cassandraexporter processor/spanpruningprocessor processor/adaptivetailsamplingprocessor receiver/cloudflarereceiver pkg/ottl/xottl connector/countconnector processor/transformprocessor exporter/splunkhecexporter receiver/redisreceiver TARGET="test" GOTESTSUM="/home/runner/.cache/go-build/52/520fdfe21ec7a58ad56720deea1ecb42c17c7504bb1daebf69185ec6b2bd8c74-d/gotestsum"
+2026-12-23T22:48:40.4209645Z make[1]: Entering directory '/home/runner/work/opentelemetry-collector-contrib/opentelemetry-collector-contrib'
+2026-12-23T22:48:42.2875219Z Running target 'test' in module 'extension/sumologicextension' as part of group 'extension/sumologicextension receiver/prometheusreceiver exporter/datadogexporter extension/encoding/zipkinencodingextension exporter/cassandraexporter processor/spanpruningprocessor processor/adaptivetailsamplingprocessor receiver/cloudflarereceiver pkg/ottl/xottl connector/countconnector processor/transformprocessor exporter/splunkhecexporter receiver/redisreceiver'
+2026-12-23T22:48:42.2878753Z Running target 'test' in module 'receiver/prometheusreceiver' as part of group 'extension/sumologicextension receiver/prometheusreceiver exporter/datadogexporter extension/encoding/zipkinencodingextension exporter/cassandraexporter processor/spanpruningprocessor processor/adaptivetailsamplingprocessor receiver/cloudflarereceiver pkg/ottl/xottl connector/countconnector processor/transformprocessor exporter/splunkhecexporter receiver/redisreceiver'
+2026-12-23T22:48:42.2880599Z make --no-print-directory -C extension/sumologicextension test
+2026-12-23T22:48:42.2881038Z make --no-print-directory -C receiver/prometheusreceiver test
+2026-12-23T22:48:42.3275311Z /home/runner/.cache/go-build/52/520fdfe21ec7a58ad56720deea1ecb42c17c7504bb1daebf69185ec6b2bd8c74-d/gotestsum --rerun-fails=1 --packages="./..." -- -race -timeout 900s -parallel 4 --tags=""
+2026-12-23T22:48:42.3392570Z /home/runner/.cache/go-build/52/520fdfe21ec7a58ad56720deea1ecb42c17c7504bb1daebf69185ec6b2bd8c74-d/gotestsum --rerun-fails=1 --packages="./..." -- -race -timeout 900s -parallel 4 --tags=""
+2026-12-23T22:48:42.3587662Z go: downloading github.com/cenkalti/backoff/v7 v7.1.0
+2026-12-23T22:49:30.5160895Z [31m✖[0m  .
+2026-12-23T22:49:30.5169795Z [33m∅[0m  internal/api
+2026-12-23T22:49:30.9378768Z [33m∅[0m  internal/metadata
+2026-12-23T22:49:31.9704322Z [32m✓[0m  internal/procx (1.026s)
+2026-12-23T22:49:31.9767723Z [32m✓[0m  internal/credentials (1.037s)
+2026-12-23T22:49:32.2602487Z 
+2026-12-23T22:49:32.2617899Z [31mERROR [0mrerun aborted because previous run had errors
+2026-12-23T22:49:32.2667152Z make[2]: *** [../../Makefile.Common:143: test] Error 3
+2026-12-23T22:49:32.2667706Z === [31mFailed[0m
+2026-12-23T22:49:32.2669461Z === [31mFAIL[0m: .  (0.00s)
+2026-12-23T22:49:32.2697794Z make[1]: *** [Makefile:309: extension/sumologicextension] Error 2
+2026-12-23T22:49:32.2698782Z FAIL	github.com/open-telemetry/opentelemetry-collector-contrib/extension/sumologicextension [build failed]
+2026-12-23T22:49:32.2724445Z make[1]: *** Waiting for unfinished jobs....
+2026-12-23T22:49:32.2724877Z [35m
+2026-12-23T22:49:32.2757377Z === Errors[0m
+2026-12-23T22:49:32.2809068Z ##[error]./extension.go:145:10: backOff.MaxElapsedTime undefined (type *"github.com/cenkalti/backoff/v7".ExponentialBackOff has no field or method MaxElapsedTime)
+2026-12-23T22:49:32.2816929Z 
+2026-12-23T22:49:32.2818567Z ##[error]./extension.go:269:27: undefined: backoff.PermanentError
+2026-12-23T22:49:32.2819737Z 
+2026-12-23T22:49:32.2820993Z ##[error]./extension.go:271:59: se.backOff.Stop undefined (type *"github.com/cenkalti/backoff/v7".ExponentialBackOff has no field or method Stop)
+2026-12-23T22:49:32.2822284Z 
+2026-12-23T22:49:32.2823014Z ##[error]./extension.go:591:27: undefined: backoff.PermanentError
+2026-12-23T22:49:32.2823985Z 
+2026-12-23T22:49:32.2825196Z ##[error]./extension.go:593:59: se.backOff.Stop undefined (type *"github.com/cenkalti/backoff/v7".ExponentialBackOff has no field or method Stop)
+2026-12-23T22:49:32.2826515Z 
+2026-12-23T22:49:32.2827803Z ##[error]./extension.go:880:5: bo.MaxElapsedTime undefined (type *"github.com/cenkalti/backoff/v7".ExponentialBackOff has no field or method MaxElapsedTime)
+2026-12-23T22:49:32.2829092Z 
+2026-12-23T22:49:32.2829782Z ##[error]./extension.go:900:38: undefined: backoff.PermanentError
+2026-12-23T22:49:32.2830766Z 
+2026-12-23T22:49:32.2831924Z ##[error]./extension.go:906:16: bo.Stop undefined (type *"github.com/cenkalti/backoff/v7".ExponentialBackOff has no field or method Stop)
+2026-12-23T22:49:32.2833158Z 
+2026-12-23T22:49:32.2833942Z 
+2026-12-23T22:49:32.2834301Z DONE 9 tests, 1 failure, 8 errors in 1.460s
+2026-12-23T22:52:02.6778320Z [33m∅[0m  internal/metadata
+2026-12-23T22:52:03.7060752Z [32m✓[0m  internal/sharedpromconfig (1.028s)
+2026-12-23T22:52:04.1957855Z [32m✓[0m  internal/apiserver (1.517s)
+2026-12-23T22:52:04.3596665Z [32m✓[0m  internal (7.132s)
+2026-12-23T22:52:04.9358314Z [32m✓[0m  internal/targetallocator (1.227s)
+2026-12-23T22:52:30.6085553Z [32m✓[0m  . (47.276s)
+2026-12-23T22:52:31.3834389Z 
+2026-12-23T22:52:31.3835102Z === [33mSkipped[0m
+2026-12-23T22:52:31.3835497Z === [33mSKIP[0m: . TestMetricRenaming (0.00s)
+2026-12-23T22:52:31.3942359Z === [33mSKIP[0m: . TestOpenMetricsFail/bad_counter_values_17 (0.00s)
+2026-12-23T22:52:31.3942970Z     metrics_receiver_open_metrics_test.go:105: skipping failing negative OpenMetrics parser tests
+2026-12-23T22:52:31.3943319Z 
+2026-12-23T22:52:31.3943617Z === [33mSKIP[0m: . TestOpenMetricsFail/bad_exemplars_on_unallowed_samples_1 (0.00s)
+2026-12-23T22:52:31.3944288Z     metrics_receiver_open_metrics_test.go:105: skipping failing negative OpenMetrics parser tests
+2026-12-23T22:52:31.3944645Z 
+2026-12-23T22:52:31.3944961Z === [33mSKIP[0m: . TestOpenMetricsFail/bad_missing_or_invalid_labels_for_a_type_6 (0.00s)
+2026-12-23T22:52:31.3945918Z     metrics_receiver_open_metrics_test.go:105: skipping failing negative OpenMetrics parser tests
+2026-12-23T22:52:31.3946550Z 
+2026-12-23T22:52:31.3946706Z DONE 805 tests, 70 skipped in 47.276s
+2026-12-23T22:52:31.3947021Z make: *** [Makefile:218: gotest] Error 2
+2026-12-23T22:52:31.3947545Z make[1]: Leaving directory '/home/runner/work/opentelemetry-collector-contrib/opentelemetry-collector-contrib'
+2026-12-23T22:52:31.3955234Z ##[error]Process completed with exit code 2.
+2026-12-23T22:52:31.4030943Z ##[group]Run if [[ "${TESTS_WITH_JUNIT_OUTCOME}" == "failure" || "${TESTS_OUTCOME}" == "failure" ]]; then
+2026-12-23T22:52:31.4031631Z [36;1mif [[ "${TESTS_WITH_JUNIT_OUTCOME}" == "failure" || "${TESTS_OUTCOME}" == "failure" ]]; then[0m
+2026-12-23T22:52:31.4032091Z [36;1m  echo "Tests failed. Failing workflow."[0m
+2026-12-23T22:52:31.4032365Z [36;1m  exit 1[0m
+2026-12-23T22:52:31.4032546Z [36;1melse[0m
+2026-12-23T22:52:31.4032789Z [36;1m  echo "Tests passed or were skipped. Continuing."[0m
+2026-12-23T22:52:31.4033081Z [36;1mfi[0m
+2026-12-23T22:52:31.4087543Z shell: /usr/bin/bash -e {0}
+2026-12-23T22:52:31.4087796Z env:
+2026-12-23T22:52:31.4088024Z   TEST_RESULTS: testbed/tests/results/junit/results.xml
+2026-12-23T22:52:31.4088333Z   SEGMENT_DOWNLOAD_TIMEOUT_MINS: 2
+2026-12-23T22:52:31.4089898Z   MATRIX_GROUP: extension/sumologicextension receiver/prometheusreceiver exporter/datadogexporter extension/encoding/zipkinencodingextension exporter/cassandraexporter processor/spanpruningprocessor processor/adaptivetailsamplingprocessor receiver/cloudflarereceiver pkg/ottl/xottl connector/countconnector processor/transformprocessor exporter/splunkhecexporter receiver/redisreceiver
+2026-12-23T22:52:31.4091414Z   BASELINE_SPACE: 108000
+2026-12-23T22:52:31.4091962Z   GOTOOLCHAIN: local
+2026-12-23T22:52:31.4092380Z   GOPROXY: https://proxy.golang.org|https://proxy.golang.org/|https://proxy.golang.org:443,direct
+2026-12-23T22:52:31.4092832Z   TESTS_OUTCOME: failure
+2026-12-23T22:52:31.4093053Z   TESTS_WITH_JUNIT_OUTCOME: skipped
+2026-12-23T22:52:31.4093282Z ##[endgroup]
+2026-12-23T22:52:31.4145523Z Tests failed. Failing workflow.
+2026-12-23T22:52:31.4149205Z ##[error]Process completed with exit code 1.
+2026-12-23T22:52:31.4283713Z Post job cleanup.
+2026-12-23T22:52:31.4289129Z ##[start-action display=Restore Go build cache (per OS/arch);id=__596dd83a-1754-4af6-9105-971414f4a3a1.gocache]
+2026-12-23T22:52:31.4291779Z ##[end-action id=__596dd83a-1754-4af6-9105-971414f4a3a1.gocache;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-12-23T22:52:31.4367794Z ##[start-action display=Restore Go module cache (shared across OS/arch);id=__596dd83a-1754-4af6-9105-971414f4a3a1.gomodcache]
+2026-12-23T22:52:31.4370835Z ##[end-action id=__596dd83a-1754-4af6-9105-971414f4a3a1.gomodcache;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-12-23T22:52:31.4372791Z ##[start-action display=Setup Go;id=__596dd83a-1754-4af6-9105-971414f4a3a1.__actions_setup-go]
+2026-12-23T22:52:31.4374853Z ##[end-action id=__596dd83a-1754-4af6-9105-971414f4a3a1.__actions_setup-go;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-12-23T22:52:31.4474865Z Post job cleanup.
+2026-12-23T22:52:31.5285402Z [command]/usr/bin/git version
+2026-12-23T22:52:31.5331178Z git version 2.56.1
+2026-12-23T22:52:31.5369857Z Temporarily overriding HOME='/home/runner/work/_temp/394c9d63-be7d-407f-a05e-0b3e19c0ef55' before making global git config changes
+2026-12-23T22:52:31.5370612Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-23T22:52:31.5859051Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-23T22:52:31.6167690Z Removing includeIf entries pointing to credentials config files
+2026-12-23T22:52:31.6174322Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-23T22:52:31.6211405Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-23T22:52:31.6678354Z Cleaning up orphan processes

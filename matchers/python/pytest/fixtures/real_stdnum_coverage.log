@@ -1,0 +1,53 @@
+=================================== FAILURES ===================================
+___________________ [doctest] test_no_fodselsnummer.doctest ____________________
+085 InvalidComponent: The number does not contain valid birth date information.
+086 >>> fodselsnummer.get_birth_date('45014054018')
+087 Traceback (most recent call last):
+088   ...
+089 InvalidComponent: The birthdate century cannot be determined
+090 >>> fodselsnummer.get_birth_date('82314251342')
+091 Traceback (most recent call last):
+092   ...
+093 InvalidComponent: This number is an FH-number, and does not contain birth date information by design.
+094 >>> fodselsnummer.validate('18103970861')
+Expected:
+    Traceback (most recent call last):
+      ...
+    InvalidComponent: The birth date information is valid, but this person has not been born yet.
+Got:
+    '18103970861'
+
+/home/user/rpmbuild/BUILD/python-stdnum-1.20/tests/test_no_fodselsnummer.doctest:94: DocTestFailure
+____________________ [doctest] test_se_personnummer.doctest ____________________
+059 
+060 >>> personnummer.get_birth_date('8803200420')
+061 datetime.date(1988, 3, 20)
+062 >>> personnummer.get_birth_date('191705120424')
+063 datetime.date(1917, 5, 12)
+064 >>> personnummer.get_birth_date('121212-1212')
+065 datetime.date(2012, 12, 12)
+066 >>> personnummer.get_birth_date('121212+1212')     
+067 datetime.date(1912, 12, 12)
+068 >>> personnummer.get_birth_date('400606+5827')   
+Expected:
+    datetime.date(1840, 6, 6)
+Got:
+    datetime.date(1940, 6, 6)
+
+/home/user/rpmbuild/BUILD/python-stdnum-1.20/tests/test_se_personnummer.doctest:68: DocTestFailure
+
+---------- coverage: platform linux, python 3.9.18-final-0 -----------
+Name                         Stmts   Miss Branch BrPart  Cover   Missing
+------------------------------------------------------------------------
+stdnum/no/fodselsnummer.py      63      1     30      1    98%   126
+stdnum/se/personnummer.py       51      2     14      0    97%   89-90
+------------------------------------------------------------------------
+TOTAL                         7326      3   2527      1    99%
+317 files skipped due to complete coverage.
+Coverage HTML written to dir coverage
+
+FAIL Required test coverage of 100.0% not reached. Total coverage: 99.96%
+=========================== short test summary info ============================
+FAILED tests/test_no_fodselsnummer.doctest::test_no_fodselsnummer.doctest
+FAILED tests/test_se_personnummer.doctest::test_se_personnummer.doctest
+=================== 2 failed, 372 passed, 9 skipped in 7.85s ===================

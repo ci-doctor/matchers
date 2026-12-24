@@ -1,0 +1,25 @@
+… [24 lines elided] …
+googlemock/test/gmock-more-actions_test.cc: In member function 'virtual void testing::gmock_more_actions_test::InvokeArgumentTest_ByExplicitConstReferenceFunction_Test::TestBody()':
+googlemock/test/gmock-more-actions_test.cc:853:40: error: cannot convert 'tuple<bool (*)(double)>' to 'tuple<bool (*)(const double&)>'
+  853 |   EXPECT_TRUE(a.Perform(std::make_tuple(&ReferencesGlobalDouble)));
+      |                         ~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~
+      |                                        |
+… [23 lines elided] …
+                 from googlemock/test/gmock-more-actions_test.cc:34:
+googlemock/test/gmock-more-actions_test.cc:857:41: error: cannot convert 'tuple<bool (*)(double)>' to 'tuple<bool (*)(const double&)>'
+  857 |   EXPECT_FALSE(a.Perform(std::make_tuple(&ReferencesGlobalDouble)));
+      |                          ~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~
+      |                                         |
+… [22 lines elided] …
+googlemock/test/gmock-matchers-containers_test.cc: In function 'const int* testing::gmock_matchers_test::***anonymous***::ReferencingFunction(int)':
+googlemock/test/gmock-matchers-containers_test.cc:1187:54: error: address of local variable 'n' returned [-Werror=return-local-addr]
+ 1187 | const int* ReferencingFunction(const int n) *** return &n; ***
+      |                                                      ^~
+googlemock/test/gmock-matchers-containers_test.cc:1187:42: note: declared here
+… [2 lines elided] …
+googlemock/test/gmock-matchers-containers_test.cc: In member function 'const int* testing::gmock_matchers_test::***anonymous***::ReferencingFunctor::operator()(int)':
+googlemock/test/gmock-matchers-containers_test.cc:1191:48: error: address of local variable 'n' returned [-Werror=return-local-addr]
+ 1191 |   result_type operator()(const int n) *** return &n; ***
+      |                                                ^~
+googlemock/test/gmock-matchers-containers_test.cc:1191:36: note: declared here
+… [24 lines elided] …

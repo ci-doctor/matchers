@@ -1,0 +1,37 @@
+… [9 lines elided] …
+./src/pages/jurnal/index.astro:20:9 lint/style/useTemplate  FIXABLE  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  × Template literals are preferred over string concatenation.
+    19 │ const rows = items.map((e) => ({
+  > 20 │   href: localePath(locale, "jurnal") + "/" + slugOf(e),
+       │         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    21 │   sectionLabel: strings.section.journal,
+    22 │   dateLabel: dateShort(e.data.date ?? e.data.pubDate),
+  i Unsafe fix: Use a template literal.
+… [6 lines elided] …
+./src/pages/poems/index.astro:16:9 lint/style/useTemplate  FIXABLE  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  × Template literals are preferred over string concatenation.
+    15 │ const rows = items.map((e) => ({
+  > 16 │   href: localePath(locale, "poems") + "/" + slugOf(e),
+       │         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    17 │   sectionLabel: strings.section.poems + (e.data.form ? ` · ${e.data.form}` : ""),
+    18 │   dateLabel: dateShort(e.data.pubDate),
+  i Unsafe fix: Use a template literal.
+… [6 lines elided] …
+./src/pages/rss.xml.ts:40:17 lint/style/noUnusedTemplateLiteral  FIXABLE  ━━━━━━━━━━━━━━━━━━━━━━━━━━
+  × Do not use template literals if interpolation and special-character handling are not needed.
+    38 │     site: context.site ?? "https://cyber-pujangga.pages.dev",
+    39 │     items,
+  > 40 │     customData: `<language>ms-my</language>`,
+       │                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    41 │   });
+    42 │ }
+… [7 lines elided] …
+./src/pages/sajak/index.astro:16:9 lint/style/useTemplate  FIXABLE  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  × Template literals are preferred over string concatenation.
+    15 │ const rows = items.map((e) => ({
+  > 16 │   href: localePath(locale, "sajak") + "/" + slugOf(e),
+       │         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    17 │   sectionLabel: strings.section.poems + (e.data.form ? ` · ${e.data.form}` : ""),
+    18 │   dateLabel: dateShort(e.data.pubDate),
+  i Unsafe fix: Use a template literal.
+… [10 lines elided] …

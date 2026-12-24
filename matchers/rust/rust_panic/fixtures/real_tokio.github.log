@@ -1,0 +1,145 @@
+﻿2026-12-24T05:34:19.2319254Z Current runner version: '2.338.2'
+2026-12-24T05:34:19.2345623Z ##[group]Runner Image Provisioner
+2026-12-24T05:34:19.2346581Z Hosted Compute Agent
+2026-12-24T05:34:19.2347159Z Version: 20261207.648
+2026-12-24T05:34:19.2347754Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+2026-12-24T05:34:19.2348434Z Build Date: 2026-12-07T12:11:09Z
+2026-12-24T05:34:19.2349067Z Worker ID: {ce555a69-4db7-49e5-9824-3d8211dd5a35}
+2026-12-24T05:34:19.2349739Z Region: westus3
+2026-12-24T05:34:19.2350263Z Cloud: Azure
+2026-12-24T05:34:19.2350815Z ##[endgroup]
+2026-12-24T05:34:19.2352275Z ##[group]Operating System
+2026-12-24T05:34:19.2352848Z Ubuntu
+2026-12-24T05:34:20.9092231Z ##[group]Run actions/checkout@v7
+2026-12-24T05:34:20.9128800Z ##[endgroup]
+2026-12-24T05:34:21.9884744Z ##[group]Run dtolnay/rust-toolchain@stable
+2026-12-24T05:34:21.9890500Z ##[endgroup]
+2026-12-24T05:34:22.0020625Z ##[group]Run if [[ -z $toolchain ]]; then
+2026-12-24T05:34:22.0069090Z ##[endgroup]
+2026-12-24T05:34:22.0304875Z ##[group]Run echo CARGO_HOME=${CARGO_HOME:-"$HOME/.cargo"} >> $GITHUB_ENV
+2026-12-24T05:34:22.0337717Z ##[endgroup]
+2026-12-24T05:34:22.0445997Z ##[group]Run if ! command -v rustup &>/dev/null; then
+2026-12-24T05:34:22.0481482Z ##[endgroup]
+2026-12-24T05:34:22.0629682Z ##[group]Run set -f  # split targets and components on commas and whitespace, without glob expansion
+2026-12-24T05:34:22.0685290Z ##[endgroup]
+2026-12-24T05:34:22.4493910Z ##[group]Run rustup default "$toolchain" --force-non-host
+2026-12-24T05:34:22.4530510Z ##[endgroup]
+2026-12-24T05:34:22.4778227Z ##[group]Run DATE=$(rustc +"$toolchain" --version --verbose | sed -ne 's/^commit-date: \(20[0-9][0-9]\)-\([01][0-9]\)-\([0-3][0-9]\)$/\1\2\3/p')
+2026-12-24T05:34:22.4814568Z ##[endgroup]
+2026-12-24T05:34:22.5215811Z ##[group]Run if [ -z "${CARGO_INCREMENTAL+set}" ]; then
+2026-12-24T05:34:22.5250029Z ##[endgroup]
+2026-12-24T05:34:22.5348277Z ##[group]Run if [ -z "${CARGO_TERM_COLOR+set}" ]; then
+2026-12-24T05:34:22.5384358Z ##[endgroup]
+2026-12-24T05:34:22.5484288Z ##[group]Run # implemented in 1.66, stabilized in 1.68, made default in 1.70
+2026-12-24T05:34:22.5528383Z ##[endgroup]
+2026-12-24T05:34:22.5868478Z ##[group]Run # https://rust-lang.zulipchat.com/#narrow/stream/246057-t-cargo/topic/timeout.20investigation
+2026-12-24T05:34:22.5904537Z ##[endgroup]
+2026-12-24T05:34:22.6122146Z ##[group]Run rustc +"$toolchain" --version --verbose
+2026-12-24T05:34:22.6157981Z ##[endgroup]
+2026-12-24T05:34:22.6470012Z ##[group]Run Swatinem/rust-cache@v2
+2026-12-24T05:34:22.6470426Z with:
+2026-12-24T05:34:22.6470723Z   prefix-key: v0-rust
+2026-12-24T05:34:22.6471061Z   add-job-id-key: true
+2026-12-24T05:34:22.6471412Z   add-rust-environment-hash-key: true
+2026-12-24T05:34:22.6471779Z   cache-targets: true
+2026-12-24T05:34:22.6472102Z   cache-all-crates: false
+2026-12-24T05:34:22.6472446Z   cache-workspace-crates: false
+2026-12-24T05:34:22.6472778Z   save-if: true
+2026-12-24T05:34:22.6473086Z   cache-provider: github
+2026-12-24T05:34:22.6473406Z   cache-bin: true
+2026-12-24T05:34:22.6473704Z   lookup-only: false
+2026-12-24T05:34:22.6474013Z   cmd-format: {0}
+2026-12-24T05:34:22.6474553Z env:
+2026-12-24T05:34:22.6474876Z   RUSTFLAGS: -Dwarnings
+2026-12-24T05:34:22.6475201Z   RUST_BACKTRACE: 1
+2026-12-24T05:34:22.6475532Z   RUSTUP_WINDOWS_PATH_ADD_BIN: 1
+2026-12-24T05:34:22.6475892Z   rust_stable: stable
+2026-12-24T05:34:22.6476247Z   rust_nightly: nightly-2026-03-01
+2026-12-24T05:34:22.6476695Z   rust_miri_nightly: nightly-2026-08-17
+2026-12-24T05:34:22.6477089Z   rust_emscripten_nightly: nightly-2026-08-17
+2026-12-24T05:34:22.6477471Z   emsdk_version: 7.0.0
+2026-12-24T05:34:22.6477780Z   rust_clippy: 1.95
+2026-12-24T05:34:22.6478087Z   rust_min: 1.85
+2026-12-24T05:34:22.6478411Z   TOKIO_STABLE_FEATURES: full,test-util
+2026-12-24T05:34:22.6478785Z   CARGO_HOME: /home/runner/.cargo
+2026-12-24T05:34:22.6479130Z   CARGO_INCREMENTAL: 0
+2026-12-24T05:34:22.6479471Z   CARGO_TERM_COLOR: always
+2026-12-24T05:34:22.6479793Z ##[endgroup]
+2026-12-24T05:34:25.2355877Z ##[group]Run cargo test -p tests-build --test windows_bindings -- --ignored
+2026-12-24T05:34:25.2356452Z [36;1mcargo test -p tests-build --test windows_bindings -- --ignored[0m
+2026-12-24T05:34:25.2378839Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-24T05:34:25.2379244Z env:
+2026-12-24T05:34:25.2379458Z   RUSTFLAGS: -Dwarnings
+2026-12-24T05:34:25.2379692Z   RUST_BACKTRACE: 1
+2026-12-24T05:34:25.2379922Z   RUSTUP_WINDOWS_PATH_ADD_BIN: 1
+2026-12-24T05:34:25.2380184Z   rust_stable: stable
+2026-12-24T05:34:25.2380440Z   rust_nightly: nightly-2026-03-01
+2026-12-24T05:34:25.2380878Z   rust_miri_nightly: nightly-2026-08-17
+2026-12-24T05:34:25.2381185Z   rust_emscripten_nightly: nightly-2026-08-17
+2026-12-24T05:34:25.2381483Z   emsdk_version: 7.0.0
+2026-12-24T05:34:25.2381712Z   rust_clippy: 1.95
+2026-12-24T05:34:25.2381929Z   rust_min: 1.85
+2026-12-24T05:34:25.2382166Z   TOKIO_STABLE_FEATURES: full,test-util
+2026-12-24T05:34:25.2382493Z   CARGO_HOME: /home/runner/.cargo
+2026-12-24T05:34:25.2382758Z   CARGO_INCREMENTAL: 0
+2026-12-24T05:34:25.2383007Z   CARGO_TERM_COLOR: always
+2026-12-24T05:34:25.2383253Z   CACHE_ON_FAILURE: false
+2026-12-24T05:34:25.2383493Z ##[endgroup]
+2026-12-24T05:34:25.7117864Z [1m[92m      Adding[0m parking_lot v0.12.5 [1m[33m(available: v0.13.0)[0m
+2026-12-24T05:34:25.7186418Z [1m[92m      Adding[0m rand v0.9.5 [1m[33m(available: v0.10.5)[0m
+2026-12-24T05:34:25.7190594Z [1m[92m      Adding[0m rand_chacha v0.9.0 [1m[33m(available: v0.10.1)[0m
+2026-12-24T05:34:25.7508936Z [1m[92m      Adding[0m tracing-mock v0.1.0-beta.1 [1m[33m(available: v0.1.0-beta.3)[0m
+2026-12-24T05:34:25.7970676Z [1m[92m      Adding[0m windows-bindgen v0.103.1 [1m[33m(available: v0.104.0)[0m
+2026-12-24T05:34:25.9265915Z [1m[92m   Compiling[0m tests-build v0.1.0 (/home/runner/work/tokio/tokio/tests-build)
+2026-12-24T05:34:26.9584471Z [1m[92m    Finished[0m `test` profile [unoptimized + debuginfo] target(s) in 1.70s
+2026-12-24T05:34:27.0036256Z [1m[92m     Running[0m tests/windows_bindings.rs (target/debug/build/tests-build/f1b771520cd275e7/out/windows_bindings-f1b771520cd275e7)
+2026-12-24T05:34:27.0069415Z 
+2026-12-24T05:34:27.0069943Z running 1 test
+2026-12-24T05:34:28.8535522Z test generate_windows_bindings ... FAILED
+2026-12-24T05:34:28.8535801Z 
+2026-12-24T05:34:28.8535892Z failures:
+2026-12-24T05:34:28.8536013Z 
+2026-12-24T05:34:28.8536549Z ---- generate_windows_bindings stdout ----
+2026-12-24T05:34:28.8537179Z 
+2026-12-24T05:34:28.8537862Z thread 'generate_windows_bindings' (2507) panicked at tests-build/tests/windows_bindings.rs:52:5:
+2026-12-24T05:34:28.8539157Z Windows bindings were outdated and have been updated; commit the changes
+2026-12-24T05:34:28.8539960Z stack backtrace:
+2026-12-24T05:34:28.8545976Z    0: __rustc::rust_begin_unwind
+2026-12-24T05:34:28.8547466Z              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std/src/panicking.rs:676:5
+2026-12-24T05:34:28.8548335Z    1: core::panicking::panic_fmt
+2026-12-24T05:34:28.8548875Z              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/core/src/panicking.rs:80:14
+2026-12-24T05:34:28.8576517Z    2: windows_bindings::generate_windows_bindings
+2026-12-24T05:34:28.8577442Z              at ./tests/windows_bindings.rs:52:5
+2026-12-24T05:34:28.8578155Z    3: windows_bindings::generate_windows_bindings::{closure#0}
+2026-12-24T05:34:28.8579526Z              at ./tests/windows_bindings.rs:3:31
+2026-12-24T05:34:28.8580193Z    4: <windows_bindings::generate_windows_bindings::{closure#0} as core::ops::function::FnOnce<()>>::call_once
+2026-12-24T05:34:28.8581223Z              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/core/src/ops/function.rs:250:5
+2026-12-24T05:34:28.8582114Z    5: <fn() -> core::result::Result<(), alloc::string::String> as core::ops::function::FnOnce<()>>::call_once
+2026-12-24T05:34:28.8583129Z              at /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/core/src/ops/function.rs:250:5
+2026-12-24T05:34:28.8583906Z note: Some details are omitted, run with `RUST_BACKTRACE=full` for a verbose backtrace.
+2026-12-24T05:34:28.8584540Z 
+2026-12-24T05:34:28.8584780Z 
+2026-12-24T05:34:28.8585111Z failures:
+2026-12-24T05:34:28.8585610Z     generate_windows_bindings
+2026-12-24T05:34:28.8585906Z 
+2026-12-24T05:34:28.8586350Z test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.85s
+2026-12-24T05:34:28.8586919Z 
+2026-12-24T05:34:28.8595563Z [1m[91merror[0m: test failed, to rerun pass `-p tests-build --test windows_bindings`
+2026-12-24T05:34:28.8658978Z ##[error]Process completed with exit code 101.
+2026-12-24T05:34:28.8822313Z Post job cleanup.
+2026-12-24T05:34:28.9782106Z [command]/usr/bin/git version
+2026-12-24T05:34:28.9827919Z git version 2.56.1
+2026-12-24T05:34:28.9868811Z Temporarily overriding HOME='/home/runner/work/_temp/bc520a5b-4e46-4277-966f-6bec37745af9' before making global git config changes
+2026-12-24T05:34:28.9870361Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-24T05:34:28.9876333Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/tokio/tokio
+2026-12-24T05:34:28.9913930Z Removing SSH command configuration
+2026-12-24T05:34:28.9923548Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-24T05:34:28.9968599Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-24T05:34:29.0262327Z Removing HTTP extra header
+2026-12-24T05:34:29.0285735Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-24T05:34:29.0310657Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-24T05:34:29.1021099Z /github/runner_temp/git-credentials-e2bfd2ae-aa66-4cc5-aed5-e8972b8c8b57.config
+2026-12-24T05:34:29.1030046Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-e2bfd2ae\-aa66\-4cc5\-aed5\-e8972b8c8b57\.config
+2026-12-24T05:34:29.1068128Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-24T05:34:29.1351650Z Removing credentials config '/home/runner/work/_temp/git-credentials-e2bfd2ae-aa66-4cc5-aed5-e8972b8c8b57.config'
+2026-12-24T05:34:29.1494987Z Cleaning up orphan processes

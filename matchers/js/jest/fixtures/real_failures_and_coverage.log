@@ -1,0 +1,200 @@
+        ^[[7m   ^[[0m ^[[96m                                      ~~~~~~~~~~~~~~~^[[0m
+        An argument for 'message' was not provided.
+    ^[[96mtests/services/notification.service.spec.ts^[[0m:^[[93m71^[[0m:^[[93m24^[[0m - ^[[91merror^[[0m^[[90m TS2554: ^[[0mExpected 2-3 arguments, but got 1.
+
+    ^[[7m71^[[0m         expect(service.showError('Chyba')!.type).toBe('error');
+    ^[[7m  ^[[0m ^[[91m                       ~~~~~~~~~~~~~~~~~~^[[0m
+
+      ^[[96mapp/services/notification.service.ts^[[0m:^[[93m143^[[0m:^[[93m37^[[0m
+        ^[[7m143^[[0m     public showError(title: string, message: string, duration?: number): Notification | null {
+        ^[[7m   ^[[0m ^[[96m                                    ~~~~~~~~~~~~~~~^[[0m
+        An argument for 'message' was not provided.
+    ^[[96mtests/services/notification.service.spec.ts^[[0m:^[[93m72^[[0m:^[[93m24^[[0m - ^[[91merror^[[0m^[[90m TS2554: ^[[0mExpected 2-3 arguments, but got 1.
+
+    ^[[7m72^[[0m         expect(service.showWarning('Pozor')!.type).toBe('warning');
+    ^[[7m  ^[[0m ^[[91m                       ~~~~~~~~~~~~~~~~~~~~^[[0m
+
+      ^[[96mapp/services/notification.service.ts^[[0m:^[[93m151^[[0m:^[[93m39^[[0m
+        ^[[7m151^[[0m     public showWarning(title: string, message: string, duration?: number): Notification | null {
+        ^[[7m   ^[[0m ^[[96m                                      ~~~~~~~~~~~~~~~^[[0m
+        An argument for 'message' was not provided.
+    ^[[96mtests/services/notification.service.spec.ts^[[0m:^[[93m73^[[0m:^[[93m24^[[0m - ^[[91merror^[[0m^[[90m TS2554: ^[[0mExpected 2-3 arguments, but got 1.
+
+    ^[[7m73^[[0m         expect(service.showInfo('Info')!.type).toBe('info');
+    ^[[7m  ^[[0m ^[[91m                       ~~~~~~~~~~~~~~~~^[[0m
+
+      ^[[96mapp/services/notification.service.ts^[[0m:^[[93m155^[[0m:^[[93m36^[[0m
+        ^[[7m155^[[0m     public showInfo(title: string, message: string, duration?: number): Notification | null {
+        ^[[7m   ^[[0m ^[[96m                                   ~~~~~~~~~~~~~~~^[[0m
+        An argument for 'message' was not provided.
+    ^[[96mtests/services/notification.service.spec.ts^[[0m:^[[93m77^[[0m:^[[93m17^[[0m - ^[[91merror^[[0m^[[90m TS2554: ^[[0mExpected 2-3 arguments, but got 1.
+
+    ^[[7m77^[[0m         service.showSuccess('Ahoj');
+    ^[[7m  ^[[0m ^[[91m                ~~~~~~~~~~~~~~~~~~~^[[0m
+
+      ^[[96mapp/services/notification.service.ts^[[0m:^[[93m135^[[0m:^[[93m39^[[0m
+        ^[[7m135^[[0m     public showSuccess(title: string, message: string, duration?: number): Notification | null {
+        ^[[7m   ^[[0m ^[[96m                                      ~~~~~~~~~~~~~~~^[[0m
+        An argument for 'message' was not provided.
+
+FAIL tests/connectivity.service.spec.ts
+  ConnectivityService
+    ✓ checkNow hlásí offline a po obnově vyvolá connectionRestored (2 ms)
+    ✓ nevyvolá connectionRestored při první úspěšné kontrole (1 ms)
+    ✓ opakovaná ztráta a obnova připojení vyvolá událost víckrát
+    ✓ startMonitoring periodicky kontroluje připojení (3 ms)
+    ✓ dispose zastaví monitorování (13 ms)
+    ✕ výchozí kontrola použije fetch
+
+  ● ConnectivityService › výchozí kontrola použije fetch
+
+    TypeError: global.fetch.mockResolvedValue is not a function
+
+    ^[[0m ^[[90m 70 |^[[39m
+     ^[[90m 71 |^[[39m     it(^[[32m'výchozí kontrola použije fetch'^[[39m^[[33m,^[[39m ^[[36masync^[[39m () ^[[33m=>^[[39m {
+    ^[[31m^[[1m>^[[22m^[[39m^[[90m 72 |^[[39m         (global^[[33m.^[[39mfetch ^[[36mas^[[39m jest^[[33m.^[[39m^[[33mMock^[[39m)^[[33m.^[[39mmockResolvedValue({ ok^[[33m:^[[39m ^[[36mtrue^[[39m })^[[33m;^[[39m
+     ^[[90m    |^[[39m                                     ^[[31m^[[1m^^[[22m^[[39m
+     ^[[90m 73 |^[[39m         ^[[36mconst^[[39m svc ^[[33m=^[[39m ^[[36mnew^[[39m ^[[33mConnectivityService^[[39m()^[[33m;^[[39m
+     ^[[90m 74 |^[[39m         expect(^[[36mawait^[[39m svc^[[33m.^[[39mcheckNow())^[[33m.^[[39mtoBe(^[[36mtrue^[[39m)^[[33m;^[[39m
+     ^[[90m 75 |^[[39m^[[0m
+
+      at Object.<anonymous> (tests/connectivity.service.spec.ts:72:37)
+
+  console.warn
+    Prázdný nebo neplatný příkaz po sanitizaci.
+
+    ^[[0m ^[[90m 81 |^[[39m             ^[[36mconst^[[39m sanitizedCommand ^[[33m=^[[39m ^[[33mValidators^[[39m^[[33m.^[[39msanitizeText(command^[[33m,^[[39m ^[[33mLimits^[[39m^[[33m.^[[39m^[[33mCOMMAND_MAX^[[39m)^[[33m;^[[39m
+     ^[[90m 82 |^[[39m             ^[[36mif^[[39m (^[[33m!^[[39msanitizedCommand) {
+    ^[[31m^[[1m>^[[22m^[[39m^[[90m 83 |^[[39m                 console^[[33m.^[[39mwarn(^[[32m'Prázdný nebo neplatný příkaz po sanitizaci.'^[[39m)^[[33m;^[[39m
+     ^[[90m    |^[[39m                         ^[[31m^[[1m^^[[22m^[[39m
+     ^[[90m 84 |^[[39m                 ^[[36mreturn^[[39m ^[[36mfalse^[[39m^[[33m;^[[39m
+     ^[[90m 85 |^[[39m             }
+     ^[[90m 86 |^[[39m             ^[[36mconst^[[39m lowerCaseCommand ^[[33m=^[[39m sanitizedCommand^[[33m.^[[39mtoLowerCase()^[[33m;^[[39m^[[0m
+
+      at AssistantService.warn [as processCommand] (app/services/assistant.service.ts:83:25)
+      at Object.<anonymous> (tests/services/assistant.service.spec.ts:125:51)
+
+PASS tests/services/theme.service.spec.ts
+  ThemeService
+    ✓ vrátí výchozí nastavení (2 ms)
+    ✓ setMode přepne do tmavého režimu (1 ms)
+    ✓ světlý režim vrací správné CSS třídy (2 ms)
+    ✓ tmavý režim vrací správné CSS třídy (1 ms)
+    ✓ toggleTheme přepne mezi světlým a tmavým režimem (1 ms)
+    ✓ setPrimaryColor a setAccentColor uloží barvy (1 ms)
+    ✓ setAnimations vypne animace
+    ✓ applyTheme aktualizuje CSS proměnné (1 ms)
+
+PASS tests/services/assistant.service.spec.ts (8.183 s)
+  AssistantService
+    processCommand - matchování
+      ✓ vrátí false pro neznámý příkaz (9 ms)
+      ✓ spustí webhook akci přes CommandProcessor (3 ms)
+      ✓ spustí Tasker akci přes CommandProcessor (1 ms)
+      ✓ propaguje neúspěch webhooku (1 ms)
+      ✓ propaguje neúspěch Tasker akce (1 ms)
+      ✓ ignoruje velká/malá písmena (1 ms)
+      ✓ matchuje částečné fráze (1 ms)
+      ✓ vrátí false pro prázdný příkaz (56 ms)
+      ✓ vrátí false při výjimce v settings (1 ms)
+    processCommand - offline fronta
+      ✓ zařadí příkaz do fronty při nedostupné síti (1 ms)
+    processCommand - TTS integrace
+      ✓ promluví při úspěšném příkazu
+      ✓ promluví při neúspěšném příkazu (1 ms)
+      ✓ promluví i pro neznámý příkaz (1 ms)
+      ✓ nehlásí TTS chybu, když je speak odmítnuto (1 ms)
+    processOfflineQueue
+      ✓ online zpracuje frontu přes CommandProcessor executory (2 ms)
+      ✓ vrátí nuly při výjimce (1 ms)
+    getOfflineQueueCount / isOfflineModeActive
+      ✓ deleguje na OfflineService (3 ms)
+
+PASS tests/services/tasker.service.spec.ts
+  TaskerService
+    ✓ bez Androidu hlásí, že Tasker není nainstalován (6 ms)
+    ✓ hlásí false, když Tasker není nainstalován
+    ✓ detekuje nainstalovaný Tasker (1 ms)
+    ✓ executeTask odešle intent do Taskeru (1 ms)
+    ✓ executeTask vrací false při chybě startActivity (1 ms)
+
+PASS tests/services/feedback.service.spec.ts
+  FeedbackService
+    ✓ vytvoří přehrávač v konstruktoru (75 ms)
+    ✓ playStartSound dokončí přehrávání (2 ms)
+    ✓ playStopSound a playErrorSound projdou bez chyby (1 ms)
+    ✓ zastaví přehrávající přehrávač před novým zvukem (1 ms)
+    ✓ dispose uvolní přehrávač (1 ms)
+
+PASS tests/services/translator.service.spec.ts
+  TranslatorService
+    ✓ translate vrátí přeložený text (1 ms)
+    ✓ translate vrátí prázdný řetězec pro prázdný vstup
+    ✓ translate vrátí původní text při API chybě (1 ms)
+    ✓ translate vrátí původní text při výjimce
+    ✓ detectLanguage rozpozná jazyk (1 ms)
+    ✓ detectLanguage vrátí cs jako výchozí při chybě (1 ms)
+    ✓ detectLanguage vrátí cs pro prázdný vstup
+
+PASS tests/services/text-to-speech.service.spec.ts
+  TextToSpeechService
+    ✓ getConfig vrací kompletní konfiguraci (2 ms)
+    ✓ setEnabled přepne stav
+    ✓ setLanguage uloží jazyk
+    ✓ setPitch omezí hodnotu na rozsah 0.5–2.0 (1 ms)
+    ✓ setRate omezí hodnotu na rozsah 0.5–2.0 (1 ms)
+    ✓ speak vrací false, když TTS není inicializované
+    ✓ getAvailableLanguages vrací výchozí seznam bez Androidu (1 ms)
+    ✓ isLanguageAvailable detekuje podporovaný jazyk (3 ms)
+    ✓ dispose nevyhodí chybu bez inicializace (1 ms)
+
+PASS tests/lazy-navigator.spec.ts
+  LazyNavigator
+    ✓ navigate zavolá Frame.topmost().navigate se správným modulem (1 ms)
+    ✓ navigate podporuje vlastní transition (1 ms)
+    ✓ si pamatuje navštívené stránky
+    ✓ resetVisitedPages vyčistí seznam (1 ms)
+
+PASS tests/services/speech-recognition.service.spec.ts
+  SpeechRecognitionService
+    ✓ vytvoří službu bez Androidu bez chyby (1 ms)
+    ✓ startWakeWordDetection a startListening nepropadnou bez Androidu (1 ms)
+    ✓ dispose zastaví a zničí recognizer (1 ms)
+    ✓ notifikace speechResult dorazí k odběrateli (1 ms)
+
+-------------------------------|---------|----------|---------|---------|--------------------------------------------------
+File                           | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s                                
+-------------------------------|---------|----------|---------|---------|--------------------------------------------------
+All files                      |   58.03 |    43.44 |   66.52 |   57.96 |                                                  
+ assistant.service.ts          |   94.59 |    57.14 |     100 |   94.59 | 105,137,158-159                                  
+ cache.service.ts              |   90.29 |    71.42 |     100 |   90.09 | 48-49,122,126,156,171,179-182,250,270            
+ command-processor.ts          |   11.65 |        0 |       0 |   11.65 | 39-283                                           
+ connectivity.service.ts       |   77.14 |       75 |   77.77 |   79.41 | 43-44,61,86-90                                   
+ feedback.service.ts           |   96.96 |      100 |     100 |   96.96 | 79                                               
+ history.service.ts            |   44.82 |     9.52 |      50 |   43.63 | 67-68,75-98,106-108,114-137                      
+ notification.service.ts       |     2.2 |        0 |       0 |    2.22 | 30-358                                           
+ offline.service.ts            |    90.9 |    89.65 |     100 |   90.56 | 76-77,111,139-143,200-201                        
+ service-registry.ts           |   36.36 |       50 |      50 |   36.36 | 36-71                                            
+ settings.service.ts           |   75.24 |    69.69 |   73.07 |   76.53 | 67-69,105-106,147-148,163-164,219-244            
+ speech-recognition.service.ts |   38.33 |    22.22 |      50 |   39.65 | 26-90,96-104,110-117                             
+ tasker.service.ts             |     100 |      100 |     100 |     100 |                                                  
+ text-to-speech.service.ts     |   31.11 |       30 |   60.86 |   31.46 | 33-69,85-100,125,133-168,173-176,183-187,202-215 
+ theme.service.ts              |   85.91 |    81.39 |     100 |    85.5 | 33,43-44,82,141-144,152-153                      
+ translator.service.ts         |    86.2 |       75 |     100 |   85.18 | 34,57-58,67                                      
+-------------------------------|---------|----------|---------|---------|--------------------------------------------------
+
+=============================== Coverage summary ===============================
+Statements   : 58.03% ( 610/1051 )
+Branches     : 43.44% ( 159/366 )
+Functions    : 66.52% ( 155/233 )
+Lines        : 57.96% ( 597/1030 )
+================================================================================
+Jest: "global" coverage threshold for statements (70%) not met: 58.03%
+Jest: "global" coverage threshold for branches (50%) not met: 43.44%
+Jest: "global" coverage threshold for lines (70%) not met: 57.96%
+Jest: "global" coverage threshold for functions (70%) not met: 66.52%
+Test Suites: 5 failed, 10 passed, 15 total
+Tests:       12 failed, 118 passed, 130 total
+Snapshots:   0 total
+Time:        9.713 s
+Ran all test suites.

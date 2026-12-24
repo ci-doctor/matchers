@@ -1,0 +1,427 @@
+… [37 lines elided] …
+  Failed TestMigration [1 m]
+  Error Message:
+   Multiple failures or warnings in test:
+  1) Host threw exception System.AggregateException: One or more errors occurred. (Operation canceled)
+ ---> System.Net.Sockets.SocketException (125): Operation canceled
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.ThrowException(SocketError error, CancellationToken cancellationToken)
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.System.Threading.Tasks.Sources.IValueTaskSource<System.Int32>.GetResult(Int16 token)
+   at System.Threading.Tasks.ValueTask`1.ValueTaskSourceAsTask.<>c.<.cctor>b__4_0(Object state)
+--- End of stack trace from previous location ---
+   at osu.Framework.Platform.GameHost.<>c__DisplayClass142_0.<abortExecutionFromException>b__0()
+   at osu.Framework.Threading.ScheduledDelegate.RunTaskInternal()
+   at osu.Framework.Threading.Scheduler.Update()
+   at osu.Framework.Threading.GameThread.processFrame()
+   at osu.Framework.Platform.ThreadRunner.RunMainLoop()
+   at osu.Framework.Platform.GameHost.windowUpdate()
+   at osu.Framework.Platform.GameHost.Run(Game game)
+   at osu.Game.Tests.ImportTest.<>c__DisplayClass0_0.<LoadOsuIntoHost>b__0() in /home/runner/work/osu/osu/osu.Game.Tests/ImportTest.cs:line 24
+   at System.Threading.ExecutionContext.RunInternal(ExecutionContext executionContext, ContextCallback callback, Object state)
+--- End of stack trace from previous location ---
+   at System.Threading.ExecutionContext.RunInternal(ExecutionContext executionContext, ContextCallback callback, Object state)
+   at System.Threading.Tasks.Task.ExecuteWithThreadLocal(Task& currentTaskSlot, Thread threadPoolThread)
+   --- End of inner exception stack trace ---
+     at osu.Game.Tests.ImportTest.<>c.<LoadOsuIntoHost>b__0_1(Task t) in /home/runner/work/osu/osu/osu.Game.Tests/ImportTest.cs:line 25
+  2)   osu! failed to start in a reasonable amount of time
+Assert.That(condition, Is.True)
+  Expected: True
+  But was:  False
+     at NUnit.Framework.Legacy.ClassicAssert.True(Boolean condition, String message, Object[] args)
+   at osu.Game.Tests.ImportTest.waitForOrAssert(Func`1 result, String failureMessage, Int32 timeout) in /home/runner/work/osu/osu/osu.Game.Tests/ImportTest.cs:line 46
+   at osu.Game.Tests.ImportTest.LoadOsuIntoHost(GameHost host, Boolean withBeatmap) in /home/runner/work/osu/osu/osu.Game.Tests/ImportTest.cs:line 27
+   at osu.Game.Tests.NonVisual.CustomDataDirectoryTest.TestMigration() in /home/runner/work/osu/osu/osu.Game.Tests/NonVisual/CustomDataDirectoryTest.cs:line 111
+  Stack Trace:
+     at NUnit.Framework.Legacy.ClassicAssert.True(Boolean condition, String message, Object[] args)
+   at osu.Game.Tests.ImportTest.waitForOrAssert(Func`1 result, String failureMessage, Int32 timeout) in /home/runner/work/osu/osu/osu.Game.Tests/ImportTest.cs:line 46
+   at osu.Game.Tests.ImportTest.LoadOsuIntoHost(GameHost host, Boolean withBeatmap) in /home/runner/work/osu/osu/osu.Game.Tests/ImportTest.cs:line 27
+   at osu.Game.Tests.NonVisual.CustomDataDirectoryTest.TestMigration() in /home/runner/work/osu/osu/osu.Game.Tests/NonVisual/CustomDataDirectoryTest.cs:line 111
+1)    at osu.Game.Tests.ImportTest.<>c.<LoadOsuIntoHost>b__0_1(Task t) in /home/runner/work/osu/osu/osu.Game.Tests/ImportTest.cs:line 25
+2)    at NUnit.Framework.Legacy.ClassicAssert.True(Boolean condition, String message, Object[] args)
+   at osu.Game.Tests.ImportTest.waitForOrAssert(Func`1 result, String failureMessage, Int32 timeout) in /home/runner/work/osu/osu/osu.Game.Tests/ImportTest.cs:line 46
+   at osu.Game.Tests.ImportTest.LoadOsuIntoHost(GameHost host, Boolean withBeatmap) in /home/runner/work/osu/osu/osu.Game.Tests/ImportTest.cs:line 27
+   at osu.Game.Tests.NonVisual.CustomDataDirectoryTest.TestMigration() in /home/runner/work/osu/osu/osu.Game.Tests/NonVisual/CustomDataDirectoryTest.cs:line 111
+  Standard Output Messages:
+… [53 lines elided] …
+  Failed TestJoinRoomWithManyUsers [112 ms]
+  Error Message:
+   System.AggregateException : One or more errors occurred. (Host threw exception System.AggregateException: One or more errors occurred. (Operation canceled)
+ ---> System.Net.Sockets.SocketException (125): Operation canceled
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.ThrowException(SocketError error, CancellationToken cancellationToken)
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.System.Threading.Tasks.Sources.IValueTaskSource<System.Int32>.GetResult(Int16 token)
+   at System.Threading.Tasks.ValueTask`1.ValueTaskSourceAsTask.<>c.<.cctor>b__4_0(Object state)
+--- End of stack trace from previous location ---
+   at osu.Framework.Platform.GameHost.<>c__DisplayClass142_0.<abortExecutionFromException>b__0()
+   at osu.Framework.Threading.ScheduledDelegate.RunTaskInternal()
+   at osu.Framework.Threading.Scheduler.Update()
+   at osu.Framework.Threading.GameThread.processFrame()
+   at osu.Framework.Platform.ThreadRunner.RunMainLoop()
+   at osu.Framework.Platform.GameHost.windowUpdate()
+   at osu.Framework.Platform.GameHost.Run(Game game)
+   at osu.Game.Tests.ImportTest.<>c__DisplayClass0_0.<LoadOsuIntoHost>b__0() in /home/runner/work/osu/osu/osu.Game.Tests/ImportTest.cs:line 24
+   at System.Threading.ExecutionContext.RunInternal(ExecutionContext executionContext, ContextCallback callback, Object state)
+--- End of stack trace from previous location ---
+   at System.Threading.ExecutionContext.RunInternal(ExecutionContext executionContext, ContextCallback callback, Object state)
+   at System.Threading.Tasks.Task.ExecuteWithThreadLocal(Task& currentTaskSlot, Thread threadPoolThread)
+   --- End of inner exception stack trace ---)
+  InnerExceptions: System.Collections.ObjectModel.ReadOnlyCollection`1[System.Exception]
+  ----> NUnit.Framework.AssertionException : Host threw exception System.AggregateException: One or more errors occurred. (Operation canceled)
+ ---> System.Net.Sockets.SocketException (125): Operation canceled
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.ThrowException(SocketError error, CancellationToken cancellationToken)
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.System.Threading.Tasks.Sources.IValueTaskSource<System.Int32>.GetResult(Int16 token)
+   at System.Threading.Tasks.ValueTask`1.ValueTaskSourceAsTask.<>c.<.cctor>b__4_0(Object state)
+--- End of stack trace from previous location ---
+   at osu.Framework.Platform.GameHost.<>c__DisplayClass142_0.<abortExecutionFromException>b__0()
+   at osu.Framework.Threading.ScheduledDelegate.RunTaskInternal()
+   at osu.Framework.Threading.Scheduler.Update()
+   at osu.Framework.Threading.GameThread.processFrame()
+   at osu.Framework.Platform.ThreadRunner.RunMainLoop()
+   at osu.Framework.Platform.GameHost.windowUpdate()
+   at osu.Framework.Platform.GameHost.Run(Game game)
+   at osu.Game.Tests.ImportTest.<>c__DisplayClass0_0.<LoadOsuIntoHost>b__0() in /home/runner/work/osu/osu/osu.Game.Tests/ImportTest.cs:line 24
+   at System.Threading.ExecutionContext.RunInternal(ExecutionContext executionContext, ContextCallback callback, Object state)
+--- End of stack trace from previous location ---
+   at System.Threading.ExecutionContext.RunInternal(ExecutionContext executionContext, ContextCallback callback, Object state)
+   at System.Threading.Tasks.Task.ExecuteWithThreadLocal(Task& currentTaskSlot, Thread threadPoolThread)
+   --- End of inner exception stack trace ---
+  ResultState: Failed
+  Stack Trace:
+     at NUnit.Framework.Internal.Commands.TestActionCommand.<>c__DisplayClass0_0.<.ctor>b__1(TestExecutionContext context)
+   at NUnit.Framework.Internal.Commands.DelegatingTestCommand.RunTestMethodInThreadAbortSafeZone(TestExecutionContext context, Action action)
+--AssertionException
+   at NUnit.Framework.Assert.ReportFailure(String message)
+   at NUnit.Framework.Assert.Fail(String message)
+   at osu.Game.Tests.ImportTest.<>c.<LoadOsuIntoHost>b__0_1(Task t) in /home/runner/work/osu/osu/osu.Game.Tests/ImportTest.cs:line 25
+   at System.Threading.ExecutionContext.RunFromThreadPoolDispatchLoop(Thread threadPoolThread, ExecutionContext executionContext, ContextCallback callback, Object state)
+--- End of stack trace from previous location ---
+   at System.Threading.ExecutionContext.RunFromThreadPoolDispatchLoop(Thread threadPoolThread, ExecutionContext executionContext, ContextCallback callback, Object state)
+   at System.Threading.Tasks.Task.ExecuteWithThreadLocal(Task& currentTaskSlot, Thread threadPoolThread)
+--- End of stack trace from previous location ---
+   at osu.Framework.Platform.GameHost.<>c__DisplayClass142_0.<abortExecutionFromException>b__0()
+   at osu.Framework.Threading.ScheduledDelegate.RunTaskInternal()
+   at osu.Framework.Threading.Scheduler.Update()
+   at osu.Framework.Threading.GameThread.processFrame()
+   at osu.Framework.Platform.ThreadRunner.RunMainLoop()
+   at osu.Framework.Platform.GameHost.windowUpdate()
+   at osu.Framework.Platform.GameHost.Run(Game game)
+   at osu.Framework.Testing.TestScene.<>c__DisplayClass51_0.<SetupGameHostForNUnit>b__0()
+   at System.Threading.ExecutionContext.RunInternal(ExecutionContext executionContext, ContextCallback callback, Object state)
+--- End of stack trace from previous location ---
+   at System.Threading.ExecutionContext.RunInternal(ExecutionContext executionContext, ContextCallback callback, Object state)
+   at System.Threading.Tasks.Task.ExecuteWithThreadLocal(Task& currentTaskSlot, Thread threadPoolThread)
+1)    at NUnit.Framework.Internal.Commands.TestActionCommand.<>c__DisplayClass0_0.<.ctor>b__1(TestExecutionContext context)
+   at NUnit.Framework.Internal.Commands.DelegatingTestCommand.RunTestMethodInThreadAbortSafeZone(TestExecutionContext context, Action action)
+--AssertionException
+   at NUnit.Framework.Assert.ReportFailure(String message)
+   at NUnit.Framework.Assert.Fail(String message)
+   at osu.Game.Tests.ImportTest.<>c.<LoadOsuIntoHost>b__0_1(Task t) in /home/runner/work/osu/osu/osu.Game.Tests/ImportTest.cs:line 25
+   at System.Threading.ExecutionContext.RunFromThreadPoolDispatchLoop(Thread threadPoolThread, ExecutionContext executionContext, ContextCallback callback, Object state)
+--- End of stack trace from previous location ---
+   at System.Threading.ExecutionContext.RunFromThreadPoolDispatchLoop(Thread threadPoolThread, ExecutionContext executionContext, ContextCallback callback, Object state)
+   at System.Threading.Tasks.Task.ExecuteWithThreadLocal(Task& currentTaskSlot, Thread threadPoolThread)
+--- End of stack trace from previous location ---
+   at osu.Framework.Platform.GameHost.<>c__DisplayClass142_0.<abortExecutionFromException>b__0()
+   at osu.Framework.Threading.ScheduledDelegate.RunTaskInternal()
+   at osu.Framework.Threading.Scheduler.Update()
+   at osu.Framework.Threading.GameThread.processFrame()
+   at osu.Framework.Platform.ThreadRunner.RunMainLoop()
+   at osu.Framework.Platform.GameHost.windowUpdate()
+   at osu.Framework.Platform.GameHost.Run(Game game)
+   at osu.Framework.Testing.TestScene.<>c__DisplayClass51_0.<SetupGameHostForNUnit>b__0()
+   at System.Threading.ExecutionContext.RunInternal(ExecutionContext executionContext, ContextCallback callback, Object state)
+--- End of stack trace from previous location ---
+   at System.Threading.ExecutionContext.RunInternal(ExecutionContext executionContext, ContextCallback callback, Object state)
+   at System.Threading.Tasks.Task.ExecuteWithThreadLocal(Task& currentTaskSlot, Thread threadPoolThread)
+  Standard Output Messages:
+… [8 lines elided] …
+  Failed TestPlayingUsersUpdatedOnJoin [49 ms]
+  Error Message:
+   System.AggregateException : One or more errors occurred. (Host threw exception System.AggregateException: One or more errors occurred. (Operation canceled)
+ ---> System.Net.Sockets.SocketException (125): Operation canceled
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.ThrowException(SocketError error, CancellationToken cancellationToken)
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.System.Threading.Tasks.Sources.IValueTaskSource<System.Int32>.GetResult(Int16 token)
+   at System.Threading.Tasks.ValueTask`1.ValueTaskSourceAsTask.<>c.<.cctor>b__4_0(Object state)
+--- End of stack trace from previous location ---
+   at osu.Framework.Platform.GameHost.<>c__DisplayClass142_0.<abortExecutionFromException>b__0()
+   at osu.Framework.Threading.ScheduledDelegate.RunTaskInternal()
+   at osu.Framework.Threading.Scheduler.Update()
+   at osu.Framework.Threading.GameThread.processFrame()
+   at osu.Framework.Platform.ThreadRunner.RunMainLoop()
+   at osu.Framework.Platform.GameHost.windowUpdate()
+   at osu.Framework.Platform.GameHost.Run(Game game)
+   at osu.Game.Tests.ImportTest.<>c__DisplayClass0_0.<LoadOsuIntoHost>b__0() in /home/runner/work/osu/osu/osu.Game.Tests/ImportTest.cs:line 24
+   at System.Threading.ExecutionContext.RunInternal(ExecutionContext executionContext, ContextCallback callback, Object state)
+--- End of stack trace from previous location ---
+   at System.Threading.ExecutionContext.RunInternal(ExecutionContext executionContext, ContextCallback callback, Object state)
+   at System.Threading.Tasks.Task.ExecuteWithThreadLocal(Task& currentTaskSlot, Thread threadPoolThread)
+   --- End of inner exception stack trace ---)
+  InnerExceptions: System.Collections.ObjectModel.ReadOnlyCollection`1[System.Exception]
+  ----> NUnit.Framework.AssertionException : Host threw exception System.AggregateException: One or more errors occurred. (Operation canceled)
+ ---> System.Net.Sockets.SocketException (125): Operation canceled
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.ThrowException(SocketError error, CancellationToken cancellationToken)
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.System.Threading.Tasks.Sources.IValueTaskSource<System.Int32>.GetResult(Int16 token)
+   at System.Threading.Tasks.ValueTask`1.ValueTaskSourceAsTask.<>c.<.cctor>b__4_0(Object state)
+--- End of stack trace from previous location ---
+   at osu.Framework.Platform.GameHost.<>c__DisplayClass142_0.<abortExecutionFromException>b__0()
+   at osu.Framework.Threading.ScheduledDelegate.RunTaskInternal()
+   at osu.Framework.Threading.Scheduler.Update()
+   at osu.Framework.Threading.GameThread.processFrame()
+   at osu.Framework.Platform.ThreadRunner.RunMainLoop()
+   at osu.Framework.Platform.GameHost.windowUpdate()
+   at osu.Framework.Platform.GameHost.Run(Game game)
+   at osu.Game.Tests.ImportTest.<>c__DisplayClass0_0.<LoadOsuIntoHost>b__0() in /home/runner/work/osu/osu/osu.Game.Tests/ImportTest.cs:line 24
+   at System.Threading.ExecutionContext.RunInternal(ExecutionContext executionContext, ContextCallback callback, Object state)
+--- End of stack trace from previous location ---
+   at System.Threading.ExecutionContext.RunInternal(ExecutionContext executionContext, ContextCallback callback, Object state)
+   at System.Threading.Tasks.Task.ExecuteWithThreadLocal(Task& currentTaskSlot, Thread threadPoolThread)
+   --- End of inner exception stack trace ---
+  ResultState: Failed
+  Stack Trace:
+     at NUnit.Framework.Internal.Commands.TestActionCommand.<>c__DisplayClass0_0.<.ctor>b__1(TestExecutionContext context)
+   at NUnit.Framework.Internal.Commands.DelegatingTestCommand.RunTestMethodInThreadAbortSafeZone(TestExecutionContext context, Action action)
+--AssertionException
+   at NUnit.Framework.Assert.ReportFailure(String message)
+   at NUnit.Framework.Assert.Fail(String message)
+   at osu.Game.Tests.ImportTest.<>c.<LoadOsuIntoHost>b__0_1(Task t) in /home/runner/work/osu/osu/osu.Game.Tests/ImportTest.cs:line 25
+   at System.Threading.ExecutionContext.RunFromThreadPoolDispatchLoop(Thread threadPoolThread, ExecutionContext executionContext, ContextCallback callback, Object state)
+--- End of stack trace from previous location ---
+   at System.Threading.ExecutionContext.RunFromThreadPoolDispatchLoop(Thread threadPoolThread, ExecutionContext executionContext, ContextCallback callback, Object state)
+   at System.Threading.Tasks.Task.ExecuteWithThreadLocal(Task& currentTaskSlot, Thread threadPoolThread)
+--- End of stack trace from previous location ---
+   at osu.Framework.Platform.GameHost.<>c__DisplayClass142_0.<abortExecutionFromException>b__0()
+   at osu.Framework.Threading.ScheduledDelegate.RunTaskInternal()
+   at osu.Framework.Threading.Scheduler.Update()
+   at osu.Framework.Threading.GameThread.processFrame()
+   at osu.Framework.Platform.ThreadRunner.RunMainLoop()
+   at osu.Framework.Platform.GameHost.windowUpdate()
+   at osu.Framework.Platform.GameHost.Run(Game game)
+   at osu.Framework.Testing.TestScene.<>c__DisplayClass51_0.<SetupGameHostForNUnit>b__0()
+   at System.Threading.ExecutionContext.RunInternal(ExecutionContext executionContext, ContextCallback callback, Object state)
+--- End of stack trace from previous location ---
+   at System.Threading.ExecutionContext.RunInternal(ExecutionContext executionContext, ContextCallback callback, Object state)
+   at System.Threading.Tasks.Task.ExecuteWithThreadLocal(Task& currentTaskSlot, Thread threadPoolThread)
+1)    at NUnit.Framework.Internal.Commands.TestActionCommand.<>c__DisplayClass0_0.<.ctor>b__1(TestExecutionContext context)
+   at NUnit.Framework.Internal.Commands.DelegatingTestCommand.RunTestMethodInThreadAbortSafeZone(TestExecutionContext context, Action action)
+--AssertionException
+   at NUnit.Framework.Assert.ReportFailure(String message)
+   at NUnit.Framework.Assert.Fail(String message)
+   at osu.Game.Tests.ImportTest.<>c.<LoadOsuIntoHost>b__0_1(Task t) in /home/runner/work/osu/osu/osu.Game.Tests/ImportTest.cs:line 25
+   at System.Threading.ExecutionContext.RunFromThreadPoolDispatchLoop(Thread threadPoolThread, ExecutionContext executionContext, ContextCallback callback, Object state)
+--- End of stack trace from previous location ---
+   at System.Threading.ExecutionContext.RunFromThreadPoolDispatchLoop(Thread threadPoolThread, ExecutionContext executionContext, ContextCallback callback, Object state)
+   at System.Threading.Tasks.Task.ExecuteWithThreadLocal(Task& currentTaskSlot, Thread threadPoolThread)
+--- End of stack trace from previous location ---
+   at osu.Framework.Platform.GameHost.<>c__DisplayClass142_0.<abortExecutionFromException>b__0()
+   at osu.Framework.Threading.ScheduledDelegate.RunTaskInternal()
+   at osu.Framework.Threading.Scheduler.Update()
+   at osu.Framework.Threading.GameThread.processFrame()
+   at osu.Framework.Platform.ThreadRunner.RunMainLoop()
+   at osu.Framework.Platform.GameHost.windowUpdate()
+   at osu.Framework.Platform.GameHost.Run(Game game)
+   at osu.Framework.Testing.TestScene.<>c__DisplayClass51_0.<SetupGameHostForNUnit>b__0()
+   at System.Threading.ExecutionContext.RunInternal(ExecutionContext executionContext, ContextCallback callback, Object state)
+--- End of stack trace from previous location ---
+   at System.Threading.ExecutionContext.RunInternal(ExecutionContext executionContext, ContextCallback callback, Object state)
+   at System.Threading.Tasks.Task.ExecuteWithThreadLocal(Task& currentTaskSlot, Thread threadPoolThread)
+  Failed TestPlayingUserTracking [1 ms]
+  Error Message:
+   System.AggregateException : One or more errors occurred. (Host threw exception System.AggregateException: One or more errors occurred. (Operation canceled)
+ ---> System.Net.Sockets.SocketException (125): Operation canceled
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.ThrowException(SocketError error, CancellationToken cancellationToken)
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.System.Threading.Tasks.Sources.IValueTaskSource<System.Int32>.GetResult(Int16 token)
+   at System.Threading.Tasks.ValueTask`1.ValueTaskSourceAsTask.<>c.<.cctor>b__4_0(Object state)
+--- End of stack trace from previous location ---
+   at osu.Framework.Platform.GameHost.<>c__DisplayClass142_0.<abortExecutionFromException>b__0()
+   at osu.Framework.Threading.ScheduledDelegate.RunTaskInternal()
+   at osu.Framework.Threading.Scheduler.Update()
+   at osu.Framework.Threading.GameThread.processFrame()
+   at osu.Framework.Platform.ThreadRunner.RunMainLoop()
+   at osu.Framework.Platform.GameHost.windowUpdate()
+   at osu.Framework.Platform.GameHost.Run(Game game)
+   at osu.Game.Tests.ImportTest.<>c__DisplayClass0_0.<LoadOsuIntoHost>b__0() in /home/runner/work/osu/osu/osu.Game.Tests/ImportTest.cs:line 24
+   at System.Threading.ExecutionContext.RunInternal(ExecutionContext executionContext, ContextCallback callback, Object state)
+--- End of stack trace from previous location ---
+   at System.Threading.ExecutionContext.RunInternal(ExecutionContext executionContext, ContextCallback callback, Object state)
+   at System.Threading.Tasks.Task.ExecuteWithThreadLocal(Task& currentTaskSlot, Thread threadPoolThread)
+   --- End of inner exception stack trace ---)
+  InnerExceptions: System.Collections.ObjectModel.ReadOnlyCollection`1[System.Exception]
+  ----> NUnit.Framework.AssertionException : Host threw exception System.AggregateException: One or more errors occurred. (Operation canceled)
+ ---> System.Net.Sockets.SocketException (125): Operation canceled
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.ThrowException(SocketError error, CancellationToken cancellationToken)
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.System.Threading.Tasks.Sources.IValueTaskSource<System.Int32>.GetResult(Int16 token)
+   at System.Threading.Tasks.ValueTask`1.ValueTaskSourceAsTask.<>c.<.cctor>b__4_0(Object state)
+--- End of stack trace from previous location ---
+   at osu.Framework.Platform.GameHost.<>c__DisplayClass142_0.<abortExecutionFromException>b__0()
+   at osu.Framework.Threading.ScheduledDelegate.RunTaskInternal()
+   at osu.Framework.Threading.Scheduler.Update()
+   at osu.Framework.Threading.GameThread.processFrame()
+   at osu.Framework.Platform.ThreadRunner.RunMainLoop()
+   at osu.Framework.Platform.GameHost.windowUpdate()
+   at osu.Framework.Platform.GameHost.Run(Game game)
+   at osu.Game.Tests.ImportTest.<>c__DisplayClass0_0.<LoadOsuIntoHost>b__0() in /home/runner/work/osu/osu/osu.Game.Tests/ImportTest.cs:line 24
+   at System.Threading.ExecutionContext.RunInternal(ExecutionContext executionContext, ContextCallback callback, Object state)
+--- End of stack trace from previous location ---
+   at System.Threading.ExecutionContext.RunInternal(ExecutionContext executionContext, ContextCallback callback, Object state)
+   at System.Threading.Tasks.Task.ExecuteWithThreadLocal(Task& currentTaskSlot, Thread threadPoolThread)
+   --- End of inner exception stack trace ---
+  ResultState: Failed
+  Stack Trace:
+     at NUnit.Framework.Internal.Commands.TestActionCommand.<>c__DisplayClass0_0.<.ctor>b__1(TestExecutionContext context)
+   at NUnit.Framework.Internal.Commands.DelegatingTestCommand.RunTestMethodInThreadAbortSafeZone(TestExecutionContext context, Action action)
+--AssertionException
+   at NUnit.Framework.Assert.ReportFailure(String message)
+   at NUnit.Framework.Assert.Fail(String message)
+   at osu.Game.Tests.ImportTest.<>c.<LoadOsuIntoHost>b__0_1(Task t) in /home/runner/work/osu/osu/osu.Game.Tests/ImportTest.cs:line 25
+   at System.Threading.ExecutionContext.RunFromThreadPoolDispatchLoop(Thread threadPoolThread, ExecutionContext executionContext, ContextCallback callback, Object state)
+--- End of stack trace from previous location ---
+   at System.Threading.ExecutionContext.RunFromThreadPoolDispatchLoop(Thread threadPoolThread, ExecutionContext executionContext, ContextCallback callback, Object state)
+   at System.Threading.Tasks.Task.ExecuteWithThreadLocal(Task& currentTaskSlot, Thread threadPoolThread)
+--- End of stack trace from previous location ---
+   at osu.Framework.Platform.GameHost.<>c__DisplayClass142_0.<abortExecutionFromException>b__0()
+   at osu.Framework.Threading.ScheduledDelegate.RunTaskInternal()
+   at osu.Framework.Threading.Scheduler.Update()
+   at osu.Framework.Threading.GameThread.processFrame()
+   at osu.Framework.Platform.ThreadRunner.RunMainLoop()
+   at osu.Framework.Platform.GameHost.windowUpdate()
+   at osu.Framework.Platform.GameHost.Run(Game game)
+   at osu.Framework.Testing.TestScene.<>c__DisplayClass51_0.<SetupGameHostForNUnit>b__0()
+   at System.Threading.ExecutionContext.RunInternal(ExecutionContext executionContext, ContextCallback callback, Object state)
+--- End of stack trace from previous location ---
+   at System.Threading.ExecutionContext.RunInternal(ExecutionContext executionContext, ContextCallback callback, Object state)
+   at System.Threading.Tasks.Task.ExecuteWithThreadLocal(Task& currentTaskSlot, Thread threadPoolThread)
+1)    at NUnit.Framework.Internal.Commands.TestActionCommand.<>c__DisplayClass0_0.<.ctor>b__1(TestExecutionContext context)
+   at NUnit.Framework.Internal.Commands.DelegatingTestCommand.RunTestMethodInThreadAbortSafeZone(TestExecutionContext context, Action action)
+--AssertionException
+   at NUnit.Framework.Assert.ReportFailure(String message)
+   at NUnit.Framework.Assert.Fail(String message)
+   at osu.Game.Tests.ImportTest.<>c.<LoadOsuIntoHost>b__0_1(Task t) in /home/runner/work/osu/osu/osu.Game.Tests/ImportTest.cs:line 25
+   at System.Threading.ExecutionContext.RunFromThreadPoolDispatchLoop(Thread threadPoolThread, ExecutionContext executionContext, ContextCallback callback, Object state)
+--- End of stack trace from previous location ---
+   at System.Threading.ExecutionContext.RunFromThreadPoolDispatchLoop(Thread threadPoolThread, ExecutionContext executionContext, ContextCallback callback, Object state)
+   at System.Threading.Tasks.Task.ExecuteWithThreadLocal(Task& currentTaskSlot, Thread threadPoolThread)
+--- End of stack trace from previous location ---
+   at osu.Framework.Platform.GameHost.<>c__DisplayClass142_0.<abortExecutionFromException>b__0()
+   at osu.Framework.Threading.ScheduledDelegate.RunTaskInternal()
+   at osu.Framework.Threading.Scheduler.Update()
+   at osu.Framework.Threading.GameThread.processFrame()
+   at osu.Framework.Platform.ThreadRunner.RunMainLoop()
+   at osu.Framework.Platform.GameHost.windowUpdate()
+   at osu.Framework.Platform.GameHost.Run(Game game)
+   at osu.Framework.Testing.TestScene.<>c__DisplayClass51_0.<SetupGameHostForNUnit>b__0()
+   at System.Threading.ExecutionContext.RunInternal(ExecutionContext executionContext, ContextCallback callback, Object state)
+--- End of stack trace from previous location ---
+   at System.Threading.ExecutionContext.RunInternal(ExecutionContext executionContext, ContextCallback callback, Object state)
+   at System.Threading.Tasks.Task.ExecuteWithThreadLocal(Task& currentTaskSlot, Thread threadPoolThread)
+  Failed TestUserAddedOnJoin [< 1 ms]
+  Error Message:
+   System.AggregateException : One or more errors occurred. (Host threw exception System.AggregateException: One or more errors occurred. (Operation canceled)
+ ---> System.Net.Sockets.SocketException (125): Operation canceled
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.ThrowException(SocketError error, CancellationToken cancellationToken)
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.System.Threading.Tasks.Sources.IValueTaskSource<System.Int32>.GetResult(Int16 token)
+   at System.Threading.Tasks.ValueTask`1.ValueTaskSourceAsTask.<>c.<.cctor>b__4_0(Object state)
+--- End of stack trace from previous location ---
+   at osu.Framework.Platform.GameHost.<>c__DisplayClass142_0.<abortExecutionFromException>b__0()
+   at osu.Framework.Threading.ScheduledDelegate.RunTaskInternal()
+   at osu.Framework.Threading.Scheduler.Update()
+   at osu.Framework.Threading.GameThread.processFrame()
+   at osu.Framework.Platform.ThreadRunner.RunMainLoop()
+   at osu.Framework.Platform.GameHost.windowUpdate()
+   at osu.Framework.Platform.GameHost.Run(Game game)
+   at osu.Game.Tests.ImportTest.<>c__DisplayClass0_0.<LoadOsuIntoHost>b__0() in /home/runner/work/osu/osu/osu.Game.Tests/ImportTest.cs:line 24
+   at System.Threading.ExecutionContext.RunInternal(ExecutionContext executionContext, ContextCallback callback, Object state)
+--- End of stack trace from previous location ---
+   at System.Threading.ExecutionContext.RunInternal(ExecutionContext executionContext, ContextCallback callback, Object state)
+   at System.Threading.Tasks.Task.ExecuteWithThreadLocal(Task& currentTaskSlot, Thread threadPoolThread)
+   --- End of inner exception stack trace ---)
+  InnerExceptions: System.Collections.ObjectModel.ReadOnlyCollection`1[System.Exception]
+… [54 lines elided] …
+  Failed TestUserRemovedOnLeave [< 1 ms]
+  Error Message:
+   System.AggregateException : One or more errors occurred. (Host threw exception System.AggregateException: One or more errors occurred. (Operation canceled)
+ ---> System.Net.Sockets.SocketException (125): Operation canceled
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.ThrowException(SocketError error, CancellationToken cancellationToken)
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.System.Threading.Tasks.Sources.IValueTaskSource<System.Int32>.GetResult(Int16 token)
+   at System.Threading.Tasks.ValueTask`1.ValueTaskSourceAsTask.<>c.<.cctor>b__4_0(Object state)
+--- End of stack trace from previous location ---
+   at osu.Framework.Platform.GameHost.<>c__DisplayClass142_0.<abortExecutionFromException>b__0()
+   at osu.Framework.Threading.ScheduledDelegate.RunTaskInternal()
+   at osu.Framework.Threading.Scheduler.Update()
+   at osu.Framework.Threading.GameThread.processFrame()
+   at osu.Framework.Platform.ThreadRunner.RunMainLoop()
+   at osu.Framework.Platform.GameHost.windowUpdate()
+   at osu.Framework.Platform.GameHost.Run(Game game)
+   at osu.Game.Tests.ImportTest.<>c__DisplayClass0_0.<LoadOsuIntoHost>b__0() in /home/runner/work/osu/osu/osu.Game.Tests/ImportTest.cs:line 24
+   at System.Threading.ExecutionContext.RunInternal(ExecutionContext executionContext, ContextCallback callback, Object state)
+--- End of stack trace from previous location ---
+   at System.Threading.ExecutionContext.RunInternal(ExecutionContext executionContext, ContextCallback callback, Object state)
+   at System.Threading.Tasks.Task.ExecuteWithThreadLocal(Task& currentTaskSlot, Thread threadPoolThread)
+   --- End of inner exception stack trace ---)
+  InnerExceptions: System.Collections.ObjectModel.ReadOnlyCollection`1[System.Exception]
+  ----> NUnit.Framework.AssertionException : Host threw exception System.AggregateException: One or more errors occurred. (Operation canceled)
+ ---> System.Net.Sockets.SocketException (125): Operation canceled
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.ThrowException(SocketError error, CancellationToken cancellationToken)
+   at System.Net.Sockets.Socket.AwaitableSocketAsyncEventArgs.System.Threading.Tasks.Sources.IValueTaskSource<System.Int32>.GetResult(Int16 token)
+   at System.Threading.Tasks.ValueTask`1.ValueTaskSourceAsTask.<>c.<.cctor>b__4_0(Object state)
+--- End of stack trace from previous location ---
+   at osu.Framework.Platform.GameHost.<>c__DisplayClass142_0.<abortExecutionFromException>b__0()
+   at osu.Framework.Threading.ScheduledDelegate.RunTaskInternal()
+   at osu.Framework.Threading.Scheduler.Update()
+   at osu.Framework.Threading.GameThread.processFrame()
+   at osu.Framework.Platform.ThreadRunner.RunMainLoop()
+   at osu.Framework.Platform.GameHost.windowUpdate()
+   at osu.Framework.Platform.GameHost.Run(Game game)
+   at osu.Game.Tests.ImportTest.<>c__DisplayClass0_0.<LoadOsuIntoHost>b__0() in /home/runner/work/osu/osu/osu.Game.Tests/ImportTest.cs:line 24
+   at System.Threading.ExecutionContext.RunInternal(ExecutionContext executionContext, ContextCallback callback, Object state)
+--- End of stack trace from previous location ---
+   at System.Threading.ExecutionContext.RunInternal(ExecutionContext executionContext, ContextCallback callback, Object state)
+   at System.Threading.Tasks.Task.ExecuteWithThreadLocal(Task& currentTaskSlot, Thread threadPoolThread)
+   --- End of inner exception stack trace ---
+  ResultState: Failed
+  Stack Trace:
+     at NUnit.Framework.Internal.Commands.TestActionCommand.<>c__DisplayClass0_0.<.ctor>b__1(TestExecutionContext context)
+   at NUnit.Framework.Internal.Commands.DelegatingTestCommand.RunTestMethodInThreadAbortSafeZone(TestExecutionContext context, Action action)
+--AssertionException
+   at NUnit.Framework.Assert.ReportFailure(String message)
+   at NUnit.Framework.Assert.Fail(String message)
+   at osu.Game.Tests.ImportTest.<>c.<LoadOsuIntoHost>b__0_1(Task t) in /home/runner/work/osu/osu/osu.Game.Tests/ImportTest.cs:line 25
+   at System.Threading.ExecutionContext.RunFromThreadPoolDispatchLoop(Thread threadPoolThread, ExecutionContext executionContext, ContextCallback callback, Object state)
+--- End of stack trace from previous location ---
+   at System.Threading.ExecutionContext.RunFromThreadPoolDispatchLoop(Thread threadPoolThread, ExecutionContext executionContext, ContextCallback callback, Object state)
+   at System.Threading.Tasks.Task.ExecuteWithThreadLocal(Task& currentTaskSlot, Thread threadPoolThread)
+--- End of stack trace from previous location ---
+   at osu.Framework.Platform.GameHost.<>c__DisplayClass142_0.<abortExecutionFromException>b__0()
+   at osu.Framework.Threading.ScheduledDelegate.RunTaskInternal()
+   at osu.Framework.Threading.Scheduler.Update()
+   at osu.Framework.Threading.GameThread.processFrame()
+   at osu.Framework.Platform.ThreadRunner.RunMainLoop()
+   at osu.Framework.Platform.GameHost.windowUpdate()
+   at osu.Framework.Platform.GameHost.Run(Game game)
+   at osu.Framework.Testing.TestScene.<>c__DisplayClass51_0.<SetupGameHostForNUnit>b__0()
+   at System.Threading.ExecutionContext.RunInternal(ExecutionContext executionContext, ContextCallback callback, Object state)
+--- End of stack trace from previous location ---
+   at System.Threading.ExecutionContext.RunInternal(ExecutionContext executionContext, ContextCallback callback, Object state)
+   at System.Threading.Tasks.Task.ExecuteWithThreadLocal(Task& currentTaskSlot, Thread threadPoolThread)
+1)    at NUnit.Framework.Internal.Commands.TestActionCommand.<>c__DisplayClass0_0.<.ctor>b__1(TestExecutionContext context)
+   at NUnit.Framework.Internal.Commands.DelegatingTestCommand.RunTestMethodInThreadAbortSafeZone(TestExecutionContext context, Action action)
+--AssertionException
+   at NUnit.Framework.Assert.ReportFailure(String message)
+   at NUnit.Framework.Assert.Fail(String message)
+   at osu.Game.Tests.ImportTest.<>c.<LoadOsuIntoHost>b__0_1(Task t) in /home/runner/work/osu/osu/osu.Game.Tests/ImportTest.cs:line 25
+   at System.Threading.ExecutionContext.RunFromThreadPoolDispatchLoop(Thread threadPoolThread, ExecutionContext executionContext, ContextCallback callback, Object state)
+--- End of stack trace from previous location ---
+   at System.Threading.ExecutionContext.RunFromThreadPoolDispatchLoop(Thread threadPoolThread, ExecutionContext executionContext, ContextCallback callback, Object state)
+   at System.Threading.Tasks.Task.ExecuteWithThreadLocal(Task& currentTaskSlot, Thread threadPoolThread)
+--- End of stack trace from previous location ---
+   at osu.Framework.Platform.GameHost.<>c__DisplayClass142_0.<abortExecutionFromException>b__0()
+   at osu.Framework.Threading.ScheduledDelegate.RunTaskInternal()
+   at osu.Framework.Threading.Scheduler.Update()
+   at osu.Framework.Threading.GameThread.processFrame()
+   at osu.Framework.Platform.ThreadRunner.RunMainLoop()
+   at osu.Framework.Platform.GameHost.windowUpdate()
+   at osu.Framework.Platform.GameHost.Run(Game game)
+   at osu.Framework.Testing.TestScene.<>c__DisplayClass51_0.<SetupGameHostForNUnit>b__0()
+   at System.Threading.ExecutionContext.RunInternal(ExecutionContext executionContext, ContextCallback callback, Object state)
+--- End of stack trace from previous location ---
+   at System.Threading.ExecutionContext.RunInternal(ExecutionContext executionContext, ContextCallback callback, Object state)
+   at System.Threading.Tasks.Task.ExecuteWithThreadLocal(Task& currentTaskSlot, Thread threadPoolThread)
+  Skipped TestTime(1000) [< 1 ms]
+… [15 lines elided] …

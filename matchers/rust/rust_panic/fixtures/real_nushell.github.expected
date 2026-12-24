@@ -1,0 +1,23 @@
+… [40 lines elided] …
+running 530 tests
+group default, running 522 tests
+thread 'kitest-worker-14' (11072) panicked at crates/nu-cli/src/repl.rs:2601:9:
+'foo/' was not parsed into an auto-cd operation
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+direct-menu
+group deps[nu], running 8 tests
+test result: ok. 530 passed; 0 failed; 0 ignored; 0 filtered out; across 2 groups, finished in 0.28s
+     Running tests/main.rs (target/ci/deps/tests-d1120ff4c2dd3ba1)
+required cargo binaries: checking target dir
+    Finished target dir is `/actions-runner/_work/nushell/nushell/target`
+… [28 lines elided] …
+failures:
+---- filesystem::umv::tests::same_filesystem_hard_links_do_not_require_single_batch stdout ----
+thread 'kitest-worker-25' (29) panicked at crates/nu-command/src/filesystem/umv.rs:845:13:
+assertion failed: !should_move_as_single_batch(&[a, link], &target, false, &move_options())
+failures:
+    filesystem::umv::tests::same_filesystem_hard_links_do_not_require_single_batch
+test result: FAILED. 1254 passed; 1 failed; 2 ignored; 0 filtered out; across 4 groups, finished in 1.49s
+error: test failed, to rerun pass `-p nu-command --lib`
+Caused by:
+  process didn't exit successfully: `/actions-runner/_work/nushell/nushell/target/ci/deps/nu_command-2189fd46d778d65e` (exit status: 1)

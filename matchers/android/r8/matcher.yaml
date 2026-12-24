@@ -4,5 +4,7 @@ description: >-
   R8 or D8 failing a release build - missing classes R8 needs keep rules for, a dex over the
   65536-method limit, or R8 compilation failing on a class it names.
 tags: [android, build]
-match: {regex: '^ERROR: (.+: )?(R8|D8): |^ERROR: Missing classes detected while running R8'}
-window: {after: 2}
+match: {regex: '^ERROR:{1,2} ?((.+: )?(R8|D8): |Missing classes detected while running R8)|^D8: Cannot fit requested classes|^AGPBI: \{"kind":"error","text":"Missing classes detected while running R8'}
+window:
+  while: {regex: '^(ERROR: R8: )?Missing class |^com\.android\.|^The number of method|^Learn how|^Caused by: '}
+  max_lines: 40

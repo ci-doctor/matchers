@@ -1,0 +1,28 @@
+… [21 lines elided] …
+error: large size difference between variants
+   --> crates/tauri-utils/src/resources.rs:147:1
+    |
+147 | /   enum ResourcePathsInnerIter {
+148 | | /   Walk {
+149 | | |     iter: walkdir::IntoIter,
+150 | | |     /// The key of map when [`ResourcePathsIter::pattern_iter`] is a [`PatternIter::Map`],
+151 | | |     /// used for determining [`Resource::target`]
+152 | | |     current_pattern: Option<PathBuf>,
+153 | | |   },
+    | | |___- the largest variant contains at least 408 bytes
+154 | | /   Glob {
+155 | | |     iter: glob::Paths,
+156 | | |   },
+    | | |___- the second-largest variant contains at least 88 bytes
+157 | |   }
+    | |___^ the entire enum is at least 408 bytes
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.100.0/index.html#large_enum_variant
+    = note: `-D clippy::large-enum-variant` implied by `-D warnings`
+    = help: to override `-D warnings` add `#[allow(clippy::large_enum_variant)]`
+help: consider boxing the large fields or introducing indirection in some other way to reduce the total size of the enum
+    |
+149 -     iter: walkdir::IntoIter,
+149 +     iter: Box<walkdir::IntoIter>,
+    |
+… [2 lines elided] …

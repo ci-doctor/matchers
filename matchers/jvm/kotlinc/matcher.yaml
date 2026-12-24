@@ -9,4 +9,9 @@ variants:
     match: {regex: '^e: (file://)?\S+\.kts?:\d+:\d+:? '}
   k1:
     match: {regex: '^e: \S+\.kts?: \(\d+, \d+\): '}
+  werror:
+    match: {regex: '^e: warnings found and -Werror specified$'}
+    window: {before: 3, after: 2}
+  other:
+    match: {regex: '^e: (\[\w+\] |\S.*\.kotlin_module: )'}
 window: {after: 1}

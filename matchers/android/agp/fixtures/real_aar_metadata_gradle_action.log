@@ -1,0 +1,80 @@
+> Task :core-data:processDebugManifest
+> Task :core-model:processDebugManifest
+> Task :core-network:extractDeepLinksDebug FROM-CACHE
+> Task :core-data:mapDebugSourceSetPaths
+> Task :core-database:mapDebugSourceSetPaths
+> Task :core-network:processDebugManifest
+> Task :core-model:mapDebugSourceSetPaths
+> Task :core-model:compileDebugLibraryResources
+> Task :core-data:compileDebugLibraryResources
+> Task :core-data:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :core-database:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :core-model:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :core-database:compileDebugLibraryResources
+> Task :core-network:mapDebugSourceSetPaths
+> Task :core-network:compileDebugLibraryResources FROM-CACHE
+> Task :core-network:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :core-network:javaPreCompileDebug
+> Task :core-data:javaPreCompileDebug
+> Task :core-data:generateDebugAssets UP-TO-DATE
+> Task :core-data:mergeDebugAssets
+> Task :core-network:generateDebugAssets UP-TO-DATE
+> Task :core-network:mergeDebugAssets
+> Task :core-database:generateDebugAssets UP-TO-DATE
+> Task :core-database:javaPreCompileDebug
+> Task :core-data:mergeDebugJniLibFolders
+> Task :core-database:mergeDebugAssets
+> Task :core-data:mergeDebugNativeLibs NO-SOURCE
+> Task :core-data:copyDebugJniLibsProjectOnly
+> Task :core-database:mergeDebugJniLibFolders
+> Task :core-network:mergeDebugJniLibFolders
+> Task :core-database:mergeDebugNativeLibs NO-SOURCE
+> Task :core-network:mergeDebugNativeLibs NO-SOURCE
+> Task :core-database:copyDebugJniLibsProjectOnly
+> Task :core-network:copyDebugJniLibsProjectOnly
+> Task :core-database:checkDebugAarMetadata
+> Task :app:preBuild UP-TO-DATE
+> Task :app:preDebugBuild UP-TO-DATE
+> Task :core-data:stripDebugDebugSymbols NO-SOURCE
+> Task :app:mergeDebugNativeDebugMetadata NO-SOURCE
+> Task :app:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :core-data:copyDebugJniLibsProjectAndLocalJars
+> Task :core-data:checkDebugAarMetadata FAILED
+> Task :core-data:extractDeepLinksForAarDebug
+> Task :core-data:prepareDebugArtProfile
+> Task :app:dataBindingMergeDependencyArtifactsDebug
+> Task :core-model:kspDebugKotlin
+
+[Incubating] Problems report is available at: file:///home/runner/work/_temp/real-app/app/build/reports/problems/problems-report.html
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':core-data:checkDebugAarMetadata' (registered by plugin 'com.android.internal.library').
+> A failure occurred while executing com.android.build.gradle.internal.tasks.CheckAarMetadataWorkAction
+   > An issue was found when checking AAR metadata:
+     
+       1.  Dependency 'com.squareup.okhttp3:okhttp-android:5.5.1' requires libraries and applications that
+           depend on it to compile against version 37 or later of the
+           Android APIs.
+     
+           :core-data is currently compiled against android-36.
+     
+           Recommended action: Update this project to use a newer compileSdk
+           of at least 37, for example 37.2.
+     
+           Note that updating a library or application's compileSdk (which
+           allows newer APIs to be used) can be done separately from updating
+           targetSdk (which opts the app in to new runtime behavior) and
+           minSdk (which determines which devices the app can be installed
+           on).
+
+* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --info or --debug option to get more log output.
+> Run with --scan to get full insights from a Build Scan (powered by Develocity).
+> Get more help at https://help.gradle.org.
+
+BUILD FAILED in 10s
+67 actionable tasks: 54 executed, 10 from cache, 3 up-to-date
+kotlin: build failed: .

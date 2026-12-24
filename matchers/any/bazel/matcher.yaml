@@ -6,14 +6,17 @@ outputs:
   build:
     role: wrapper
     description: >-
-      Bazel naming the action that failed (`ERROR: BUILD.bazel:12:11: Compiling x failed`). A
-      wrapper - the compiler output under it is the cause.
-    match: {regex: '^ERROR: \S+:\d+:\d+: .* failed'}
-    window: {after: 8}
+      Bazel naming the action that failed (`ERROR: BUILD.bazel:12:11: Compiling x failed`),
+      where the compiler output under it is the cause, or a package or target it cannot load.
+    match: {regex: '^(\(\d\d:\d\d:\d\d\) )?ERROR: (\S+:\d+:\d+:? .*( failed|no such (package|target) )|no such (package|target) |Analysis of target .* failed|Evaluation of query .* failed)'}
+    window:
+      while: {not: {regex: '^(\(\d\d:\d\d:\d\d\) |ERROR: |INFO: |FAILED: |Target //|//\S+\s+(PASSED|FAILED|TIMEOUT)|Loading: |Analyzing: |\[[\d,]+ / [\d,]+\])'}}
+      max_lines: 40
+      condense: {regex: '(?i)^(\(\d\d:\d\d:\d\d\) )?ERROR: |\b(error|undefined|cannot|not found)\b'}
   test:
     role: wrapper
     description: >-
       Bazel naming a test target that failed (`//pkg:target FAILED in 0.4s`). A wrapper - the
       test log it points to holds the cause.
     match: {regex: '^//\S+\s+FAILED in \d'}
-    window: {after: 1}
+    window: {while: {regex: '^\s+\S'}, max_lines: 3}
