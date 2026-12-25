@@ -1,0 +1,28 @@
+… [399 lines elided] …
+Node-Selectors:              <none>
+Tolerations:                 node.kubernetes.io/not-ready:NoExecute op=Exists for 300s
+                             node.kubernetes.io/unreachable:NoExecute op=Exists for 300s
+Events:
+  Type     Reason     Age                     From               Message
+  ----     ------     ----                    ----               -------
+  Normal   Scheduled  10m                     default-scheduler  Successfully assigned authentik-916ac392-1663-4df1-b910-0707152d36c7/authentik-wn1i00w5e3-worker-85c445b6b6-fl46g to chart-testing-control-plane
+  Normal   Pulling    7m5s (x5 over 10m)      kubelet            spec.containers{worker}: Pulling image "ghcr.io/goauthentik/server:2026.5.10"
+  Warning  Failed     7m5s (x5 over 10m)      kubelet            spec.containers{worker}: Failed to pull image "ghcr.io/goauthentik/server:2026.5.10": rpc error: code = NotFound desc = failed to pull and unpack image "ghcr.io/goauthentik/server:2026.5.10": failed to resolve reference "ghcr.io/goauthentik/server:2026.5.10": ghcr.io/goauthentik/server:2026.5.10: not found
+  Warning  Failed     7m5s (x5 over 10m)      kubelet            spec.containers{worker}: Error: ErrImagePull
+  Warning  Failed     4m49s (x20 over 9m59s)  kubelet            spec.containers{worker}: Error: ImagePullBackOff
+  Normal   BackOff    4m34s (x21 over 9m59s)  kubelet            spec.containers{worker}: Back-off pulling image "ghcr.io/goauthentik/server:2026.5.10"
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+<== Description of pod authentik-wn1i00w5e3-worker-85c445b6b6-fl46g
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+------------------------------------------------------------------------------------------------------------------------
+==> Logs of container authentik-wn1i00w5e3-worker-85c445b6b6-fl46g
+------------------------------------------------------------------------------------------------------------------------
+Error from server (BadRequest): container "worker" in pod "authentik-wn1i00w5e3-worker-85c445b6b6-fl46g" is waiting to start: trying and failing to pull image
+Error printing details: failed waiting for process: exit status 1
+========================================================================================================================
+Deleting release "authentik-wn1i00w5e3"...
+release "authentik-wn1i00w5e3" uninstalled
+Error: failed installing charts: failed processing charts
+------------------------------------------------------------------------------------------------------------------------
+ ✖︎ authentik => (version: "2026.5.10", path: "charts/authentik") > failed waiting for process: exit status 1
+… [2 lines elided] …

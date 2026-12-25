@@ -1,0 +1,36 @@
+… [634 lines elided] …
+    raise exc
+conda_libmamba_solver.conda_build_exceptions.ExplainedDependencyNeedsBuildingError: Unsatisfiable dependencies for platform linux-64: {MatchSpec("mpb==1.11.0=mpi_mpich_hc694aa6_11"), MatchSpec("hdf5=1.10.5")}
+Encountered problems while solving:
+  - package mpb-1.11.0-mpi_mpich_hc694aa6_11 requires hdf5 1.10.5.*, but none of the providers can be installed
+Could not solve for environment specs
+The following packages are incompatible
+├─ fftw =*,=3 mpi_mpich_* is installable with the potential options
+│  ├─ fftw 3.3.10, which can be installed;
+│  ├─ fftw 3.3.11 would require
+│  │  └─ mpich >=5.0,<6.0a0 *, which can be installed;
+│  ├─ fftw 3.3.9, which can be installed;
+│  └─ fftw 3.3.8, which can be installed;
+├─ hdf5 =*,=2 mpi_mpich_* is installable with the potential options
+│  ├─ hdf5 2.1.0 would require
+│  │  └─ mpich >=4.3,<5.0a0 *, which conflicts with any installable versions previously reported;
+│  └─ hdf5 [2.1.0|2.2.0] would require
+│     └─ mpich >=5.0,<6.0a0 *, which can be installed;
+└─ mpb >=1.11 mpi_mpich_* is not installable because there are no viable options
+   ├─ mpb [1.11.0|1.11.1] would require
+   │  └─ hdf5 >=1.10.5,<1.10.6.0a0 mpi_mpich_*, which conflicts with any installable versions previously reported;
+   ├─ mpb 1.11.0 would require
+   │  └─ hdf5 =1.10.5 *, which conflicts with any installable versions previously reported;
+   ├─ mpb 1.11.1 would require
+   │  ├─ fftw >=3.3.9,<4.0a0 * with the potential options
+   │  │  ├─ fftw 3.3.10, which can be installed;
+   │  │  ├─ fftw 3.3.10 conflicts with any installable versions previously reported;
+   │  │  ├─ fftw 3.3.11, which can be installed (as previously explained);
+   │  │  ├─ fftw 3.3.11 conflicts with any installable versions previously reported;
+   │  │  ├─ fftw 3.3.9, which can be installed;
+   │  │  └─ fftw 3.3.9 conflicts with any installable versions previously reported;
+   │  └─ hdf5 >=1.12.1,<1.12.2.0a0 mpi_mpich_*, which conflicts with any installable versions previously reported;
+   ├─ mpb 1.11.1 would require
+   │  ├─ fftw >=3.3.10,<4.0a0 * with the potential options
+   │  │  ├─ fftw 3.3.10, which can be installed;
+… [33 lines elided] …

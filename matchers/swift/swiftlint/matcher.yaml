@@ -1,0 +1,22 @@
+schema: 1
+id: swiftlint
+role: gate
+description: >-
+  SwiftLint's error-level violations with their rule, and its closing count (serious means
+  error-level). Style and code-smell rules, not compile errors. Under GitHub's reporter the log
+  shows the message without the file.
+tags: [swift, ios, lint]
+variants:
+  violation:
+    match:
+      any:
+        - {regex: '\.swift:\d+(:\d+)?: error: .+ \(\w+\)$'}
+        - all:
+            - {regex: '^##\[error\].+ \([a-z_]+\)( +\(×\d+\))?$'}
+            - {preceded_by: {regex: "^Linting '.+' \\(\\d+/\\d+\\)$", within: 5}}
+    window: {after: 0}
+  count:
+    match: {regex: '^Done linting! Found \d+ violations?, [1-9]\d* serious in \d+ files?\.'}
+    window:
+      while: {regex: '^##\[error\]([^P]|P[^r]|Pr[^o])'}  # not the runner's "Process completed"
+      max_lines: 60

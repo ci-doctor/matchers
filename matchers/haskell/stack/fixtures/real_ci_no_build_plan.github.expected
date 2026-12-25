@@ -1,0 +1,24 @@
+… [147 lines elided] …
+}
+Installing GHC ...
+Installed GHC.
+Error: [S-4804]
+       Stack failed to construct a build plan.
+       While constructing the build plan, Stack encountered the following errors. The 'Stack
+       configuration' refers to the set of package versions specified by the snapshot (after any
+       dropped packages, or pruned GHC boot packages; if a boot package is replaced, Stack prunes
+       all other such packages that depend on it) and any extra-deps:
+       In the dependencies for monad-control-1.0.3.1:
+         * transformers-compat must match >=0.3 && <0.8, but transformers-compat-0.8 is in the Stack
+           configuration (latest matching version is 0.7.2).
+       The above is/are needed due to zip-writer-0.1.0.0 -> monad-control-1.0.3.1
+       Some different approaches to resolving some or all of this:
+         * To ignore all version constraints and build anyway, pass --allow-newer, or, in
+           /home/runner/.stack/config.yaml (global configuration) or
+           /home/runner/work/zip-writer/zip-writer/stack.yaml (project-level configuration), set
+           allow-newer: true.
+         * To ignore certain version constraints and build anyway, also add these package names
+           under allow-newer-deps: monad-control.
+         * Recommended action: try adding the following to your extra-deps in
+           /home/runner/work/zip-writer/zip-writer/stack.yaml (project-level configuration):
+           - transformers-compat-0.7.2@sha256:044fb9955f63ee138fcebedfdcbe54afe741f2d5892a2d0bdf3a8052bd342643,5601

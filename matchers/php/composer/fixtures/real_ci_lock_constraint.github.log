@@ -1,0 +1,164 @@
+﻿2026-12-24T04:41:44.4548535Z Current runner version: '2.338.2'
+2026-12-24T04:41:44.4567497Z ##[group]Runner Image Provisioner
+2026-12-24T04:41:44.4568302Z Hosted Compute Agent
+2026-12-24T04:41:44.4568839Z Version: 20261207.648
+2026-12-24T04:41:44.4569412Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+2026-12-24T04:41:44.4570002Z Build Date: 2026-12-07T12:11:09Z
+2026-12-24T04:41:44.4570543Z Worker ID: {978f1cf0-481a-4ef2-91ab-ec077be33a69}
+2026-12-24T04:41:44.4571136Z Region: centralus
+2026-12-24T04:41:45.7214929Z ##[group]Run actions/checkout@v7.0.1
+2026-12-24T04:41:45.7215911Z with:
+2026-12-24T04:41:45.7216407Z   repository: gsteel/dont-pay-late
+2026-12-24T04:41:45.7220292Z   token: ***
+2026-12-24T04:41:45.7220808Z   ssh-strict: true
+2026-12-24T04:41:45.7221316Z   ssh-user: git
+2026-12-24T04:41:45.7230714Z ##[endgroup]
+2026-12-24T04:41:46.5609269Z ##[group]Run shivammathur/setup-php@2.41.0
+2026-12-24T04:41:46.5610413Z with:
+2026-12-24T04:41:46.5611190Z   php-version: 8.4
+2026-12-24T04:41:46.5612832Z   extensions: bcmath,ctype,curl,intl,json,libxml,mbstring,opcache,pcov,redis,sockets,xmlreader
+2026-12-24T04:41:46.5614789Z   tools: cs2pr
+2026-12-24T04:41:46.5615673Z   ini-file: production
+2026-12-24T04:41:46.5630395Z ##[endgroup]
+2026-12-24T04:41:48.8309945Z ##[group]Run ramsey/composer-install@4.0.0
+2026-12-24T04:41:48.8310309Z with:
+2026-12-24T04:41:48.8310568Z   dependency-versions: locked
+2026-12-24T04:41:48.8310881Z   require-lock-file: false
+2026-12-24T04:41:48.8311147Z   composer-filename: composer
+2026-12-24T04:41:48.8311385Z env:
+2026-12-24T04:41:48.8313689Z ##[endgroup]
+2026-12-24T04:41:48.8369587Z ##[start-action display=Determine PHP version;id=__ramsey_composer-install.php]
+2026-12-24T04:41:48.8410411Z ##[group]Run ${GITHUB_ACTION_PATH}/bin/php_version.sh
+2026-12-24T04:41:48.8411020Z [36;1m${GITHUB_ACTION_PATH}/bin/php_version.sh[0m
+2026-12-24T04:41:48.8439194Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-24T04:41:48.8439585Z env:
+2026-12-24T04:41:48.8440058Z   php_extensions: bcmath,ctype,curl,intl,json,libxml,mbstring,opcache,pcov,redis,sockets,xmlreader
+2026-12-24T04:41:48.8440587Z   default_php: 8.4
+2026-12-24T04:41:48.8442036Z ##[endgroup]
+2026-12-24T04:41:48.9199290Z ##[end-action id=__ramsey_composer-install.php;outcome=success;conclusion=success;duration_ms=82]
+2026-12-24T04:41:48.9205297Z ##[start-action display=Determine whether we should ignore caching;id=__ramsey_composer-install.should-cache]
+2026-12-24T04:41:48.9260742Z ##[group]Run ${GITHUB_ACTION_PATH}/bin/should_cache.sh ""
+2026-12-24T04:41:48.9261311Z [36;1m${GITHUB_ACTION_PATH}/bin/should_cache.sh ""[0m
+2026-12-24T04:41:48.9287423Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-24T04:41:48.9287982Z env:
+2026-12-24T04:41:48.9288531Z   php_extensions: bcmath,ctype,curl,intl,json,libxml,mbstring,opcache,pcov,redis,sockets,xmlreader
+2026-12-24T04:41:48.9289152Z   default_php: 8.4
+2026-12-24T04:41:48.9290862Z ##[endgroup]
+2026-12-24T04:41:48.9374724Z ##[end-action id=__ramsey_composer-install.should-cache;outcome=success;conclusion=success;duration_ms=16]
+2026-12-24T04:41:48.9377708Z ##[start-action display=Determine Composer paths;id=__ramsey_composer-install.composer]
+2026-12-24T04:41:48.9408168Z ##[group]Run ${GITHUB_ACTION_PATH}/bin/composer_paths.sh \
+2026-12-24T04:41:48.9408758Z [36;1m${GITHUB_ACTION_PATH}/bin/composer_paths.sh \[0m
+2026-12-24T04:41:48.9409194Z [36;1m  "" \[0m
+2026-12-24T04:41:48.9409477Z [36;1m  "" \[0m
+2026-12-24T04:41:48.9409756Z [36;1m  "/usr/bin/php" \[0m
+2026-12-24T04:41:48.9410089Z [36;1m  "composer"[0m
+2026-12-24T04:41:48.9439118Z ##[endgroup]
+2026-12-24T04:41:49.7258458Z ##[end-action id=__ramsey_composer-install.composer;outcome=success;conclusion=success;duration_ms=787]
+2026-12-24T04:41:49.7261123Z ##[start-action display=Determine cache key;id=__ramsey_composer-install.cache-key]
+2026-12-24T04:41:49.8020817Z ##[group]Run ${GITHUB_ACTION_PATH}/bin/cache_key.sh \
+2026-12-24T04:41:49.8021272Z [36;1m${GITHUB_ACTION_PATH}/bin/cache_key.sh \[0m
+2026-12-24T04:41:49.8021628Z [36;1m  "Linux" \[0m
+2026-12-24T04:41:49.8021897Z [36;1m  "8.4.29" \[0m
+2026-12-24T04:41:49.8022174Z [36;1m  "locked" \[0m
+2026-12-24T04:41:49.8022414Z [36;1m  "" \[0m
+2026-12-24T04:41:49.8044507Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-24T04:41:49.8044901Z env:
+2026-12-24T04:41:49.8045362Z   php_extensions: bcmath,ctype,curl,intl,json,libxml,mbstring,opcache,pcov,redis,sockets,xmlreader
+2026-12-24T04:41:49.8045880Z   default_php: 8.4
+2026-12-24T04:41:49.8046130Z   REDIS_HOST: 127.0.0.1
+2026-12-24T04:41:49.8046431Z   COMPOSER_PROCESS_TIMEOUT: 0
+2026-12-24T04:41:49.8046717Z   COMPOSER_NO_INTERACTION: 1
+2026-12-24T04:41:49.8047013Z   COMPOSER_NO_AUDIT: 1
+2026-12-24T04:41:49.8047321Z ##[endgroup]
+2026-12-24T04:41:49.8232775Z ##[end-action id=__ramsey_composer-install.cache-key;outcome=success;conclusion=success;duration_ms=97]
+2026-12-24T04:41:49.8235519Z ##[start-action display=Cache Composer dependencies;id=__ramsey_composer-install.__actions_cache]
+2026-12-24T04:41:49.8300741Z ##[group]Run actions/cache@cdf6c1fa76f9f475f3d7449005a359c84ca0f306
+2026-12-24T04:41:49.8301132Z with:
+2026-12-24T04:41:49.8301452Z   path: /home/runner/.cache/composer
+2026-12-24T04:41:49.8302240Z   key: Linux-php-8.4.29-composer-locked-00000000000000000000000000000000
+2026-12-24T04:41:49.8303092Z   restore-keys: Linux-php-8.4.29-composer-locked-
+
+2026-12-24T04:41:49.8303421Z   enableCrossOsArchive: false
+2026-12-24T04:41:49.8303736Z   fail-on-cache-miss: false
+2026-12-24T04:41:49.8304014Z   lookup-only: false
+2026-12-24T04:41:49.8304590Z   save-always: false
+2026-12-24T04:41:49.8304854Z env:
+2026-12-24T04:41:49.8305288Z   php_extensions: bcmath,ctype,curl,intl,json,libxml,mbstring,opcache,pcov,redis,sockets,xmlreader
+2026-12-24T04:41:49.8305903Z   default_php: 8.4
+2026-12-24T04:41:49.8306306Z   REDIS_HOST: 127.0.0.1
+2026-12-24T04:41:49.8306664Z   COMPOSER_PROCESS_TIMEOUT: 0
+2026-12-24T04:41:49.8307130Z   COMPOSER_NO_INTERACTION: 1
+2026-12-24T04:41:49.8307449Z   COMPOSER_NO_AUDIT: 1
+2026-12-24T04:41:49.8307867Z   CACHE_RESTORE_KEY: Linux-php-8.4.29-composer-locked-
+2026-12-24T04:41:49.8308325Z ##[endgroup]
+2026-12-24T04:41:50.0726978Z Cache hit for restore-key: Linux-php-8.4.29-composer-locked-00000000000000000000000000000000
+2026-12-24T04:41:50.7319708Z Received 17076122 of 17076122 (100.0%), 33.3 MBs/sec
+2026-12-24T04:41:50.7320508Z Cache Size: ~16 MB (17076122 B)
+2026-12-24T04:41:50.7349441Z [command]/usr/bin/tar -xf /home/runner/work/_temp/c8eb5e23-faeb-4507-827d-beea3df3dd24/cache.tzst -P -C /home/runner/work/dont-pay-late/dont-pay-late --use-compress-program unzstd
+2026-12-24T04:41:50.7620333Z Cache restored successfully
+2026-12-24T04:41:50.7696448Z Cache restored from key: Linux-php-8.4.29-composer-locked-00000000000000000000000000000000
+2026-12-24T04:41:50.7750191Z ##[end-action id=__ramsey_composer-install.__actions_cache;outcome=success;conclusion=success;duration_ms=951]
+2026-12-24T04:41:50.7753037Z ##[start-action display=Install Composer dependencies;id=__ramsey_composer-install.__run]
+2026-12-24T04:41:50.8113552Z ##[group]Run ${GITHUB_ACTION_PATH}/bin/composer_install.sh \
+2026-12-24T04:41:50.8114462Z [36;1m${GITHUB_ACTION_PATH}/bin/composer_install.sh \[0m
+2026-12-24T04:41:50.8114977Z [36;1m  "locked" \[0m
+2026-12-24T04:41:50.8115377Z [36;1m  "" \[0m
+2026-12-24T04:41:50.8115696Z [36;1m  "" \[0m
+2026-12-24T04:41:50.8116087Z [36;1m  "/usr/bin/php" \[0m
+2026-12-24T04:41:50.8116596Z [36;1m  "/opt/hostedtoolcache/setup-php/tools/composer" \[0m
+2026-12-24T04:41:50.8117167Z [36;1m  "./composer.lock" \[0m
+2026-12-24T04:41:50.8117715Z [36;1m  "false" \[0m
+2026-12-24T04:41:50.8118085Z [36;1m  "composer" \[0m
+2026-12-24T04:41:50.8139273Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-24T04:41:50.8139719Z env:
+2026-12-24T04:41:50.8140185Z   php_extensions: bcmath,ctype,curl,intl,json,libxml,mbstring,opcache,pcov,redis,sockets,xmlreader
+2026-12-24T04:41:50.8140688Z   default_php: 8.4
+2026-12-24T04:41:50.8141032Z   REDIS_HOST: 127.0.0.1
+2026-12-24T04:41:50.8141297Z   COMPOSER_PROCESS_TIMEOUT: 0
+2026-12-24T04:41:50.8141625Z   COMPOSER_NO_INTERACTION: 1
+2026-12-24T04:41:50.8141910Z   COMPOSER_NO_AUDIT: 1
+2026-12-24T04:41:50.8142288Z   CACHE_RESTORE_KEY: Linux-php-8.4.29-composer-locked-
+2026-12-24T04:41:50.8142620Z ##[endgroup]
+2026-12-24T04:41:51.1375576Z [32mInstalling dependencies from lock file (including require-dev)[39m
+2026-12-24T04:41:51.1563198Z [32mVerifying lock file contents can be installed on current platform.[39m
+2026-12-24T04:41:51.1924658Z [30;43mWarning: The lock file is not up to date with the latest changes in composer.json. You may be getting outdated dependencies. It is recommended that you run `composer update` or `composer update [39;49m[30;43m<package name>[39;49m[30;43m`.[39;49m
+2026-12-24T04:41:51.1986478Z - Required (in require-dev) package "psalm/plugin-phpunit" is in the lock file as "0.22.2" but that does not satisfy your constraint "^1.3.9".
+2026-12-24T04:41:51.1987680Z This usually happens when composer files are incorrectly merged or the composer.json file is manually edited.
+2026-12-24T04:41:51.1988566Z Read more about correctly resolving merge conflicts https://getcomposer.org/doc/articles/resolving-merge-conflicts.md
+2026-12-24T04:41:51.1989359Z and prefer using the "require" command over editing the composer.json file directly https://getcomposer.org/doc/03-cli.md#require--r
+2026-12-24T04:41:51.2129453Z ##[error]Process completed with exit code 4.
+2026-12-24T04:41:51.2136358Z ##[end-action id=__ramsey_composer-install.__run;outcome=failure;conclusion=failure;duration_ms=438]
+2026-12-24T04:41:51.2259439Z Post job cleanup.
+2026-12-24T04:41:51.2263251Z ##[start-action display=Cache Composer dependencies;id=__8cef4e73-1e52-44df-a3dc-006b7301e7fd.__actions_cache]
+2026-12-24T04:41:51.2267019Z ##[end-action id=__8cef4e73-1e52-44df-a3dc-006b7301e7fd.__actions_cache;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-12-24T04:41:51.2546690Z Post job cleanup.
+2026-12-24T04:41:51.3289480Z [command]/usr/bin/git version
+2026-12-24T04:41:51.3318244Z git version 2.56.1
+2026-12-24T04:41:51.3343253Z Temporarily overriding HOME='/home/runner/work/_temp/a1ab3e6c-b21c-4cf2-adb8-c5be034179b8' before making global git config changes
+2026-12-24T04:41:51.3344258Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-24T04:41:51.3347389Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/dont-pay-late/dont-pay-late
+2026-12-24T04:41:51.3372867Z Removing SSH command configuration
+2026-12-24T04:41:51.3377856Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-24T04:41:51.3403588Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-24T04:41:51.3598978Z Removing HTTP extra header
+2026-12-24T04:41:51.3602703Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-24T04:41:51.3626260Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-24T04:41:51.3806546Z Removing includeIf entries pointing to credentials config files
+2026-12-24T04:41:51.3811545Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-24T04:41:51.3828190Z includeif.gitdir:/home/runner/work/dont-pay-late/dont-pay-late/.git.path
+2026-12-24T04:41:51.3828876Z includeif.gitdir:/home/runner/work/dont-pay-late/dont-pay-late/.git/worktrees/*.path
+2026-12-24T04:41:51.3829442Z includeif.gitdir:/github/workspace/.git.path
+2026-12-24T04:41:51.3829851Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-24T04:41:51.3835422Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/dont-pay-late/dont-pay-late/.git.path
+2026-12-24T04:41:51.3851996Z /home/runner/work/_temp/git-credentials-774a7441-198e-4f02-a2a6-eef549bc3280.config
+2026-12-24T04:41:51.3859942Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/dont-pay-late/dont-pay-late/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-774a7441\-198e\-4f02\-a2a6\-eef549bc3280\.config
+2026-12-24T04:41:51.3893547Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/dont-pay-late/dont-pay-late/.git/worktrees/*.path
+2026-12-24T04:41:51.3910136Z /home/runner/work/_temp/git-credentials-774a7441-198e-4f02-a2a6-eef549bc3280.config
+2026-12-24T04:41:51.3917012Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/dont-pay-late/dont-pay-late/.git/worktrees/*.path \/home\/runner\/work\/_temp\/git\-credentials\-774a7441\-198e\-4f02\-a2a6\-eef549bc3280\.config
+2026-12-24T04:41:51.3941376Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+2026-12-24T04:41:51.3988008Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-24T04:41:51.4004017Z /github/runner_temp/git-credentials-774a7441-198e-4f02-a2a6-eef549bc3280.config
+2026-12-24T04:41:51.4009013Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-774a7441\-198e\-4f02\-a2a6\-eef549bc3280\.config
+2026-12-24T04:41:51.4036243Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-24T04:41:51.4217080Z Removing credentials config '/home/runner/work/_temp/git-credentials-774a7441-198e-4f02-a2a6-eef549bc3280.config'
+2026-12-24T04:41:51.4331476Z Cleaning up orphan processes

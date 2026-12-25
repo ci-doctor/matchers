@@ -1,0 +1,223 @@
+… [35 lines elided] …
+BulkIngesterTest > endToEndTest() FAILED
+    org.testcontainers.containers.ContainerLaunchException: Container startup failed for image docker.elastic.co/elasticsearch/elasticsearch:9.5.8-SNAPSHOT
+        at app//org.testcontainers.containers.GenericContainer.doStart(GenericContainer.java:351)
+        at app//org.testcontainers.containers.GenericContainer.start(GenericContainer.java:322)
+        at app//co.elastic.clients.elasticsearch.ElasticsearchTestServer.start(ElasticsearchTestServer.java:189)
+        at app//co.elastic.clients.elasticsearch.ElasticsearchTestServer.global(ElasticsearchTestServer.java:92)
+        at app//co.elastic.clients.elasticsearch.ElasticsearchTestServer.global(ElasticsearchTestServer.java:64)
+        at app//co.elastic.clients.elasticsearch._helpers.bulk.BulkIngesterTest.endToEndTest(BulkIngesterTest.java:544)
+        Caused by:
+        org.rnorth.ducttape.RetryCountExceededException: Retry limit hit with exception
+            at app//org.rnorth.ducttape.unreliables.Unreliables.retryUntilSuccess(Unreliables.java:88)
+            at app//org.testcontainers.containers.GenericContainer.doStart(GenericContainer.java:336)
+            ... 5 more
+            Caused by:
+            org.testcontainers.containers.ContainerLaunchException: Could not create/start container
+                at app//org.testcontainers.containers.GenericContainer.tryStart(GenericContainer.java:556)
+                at app//org.testcontainers.containers.GenericContainer.lambda$doStart$0(GenericContainer.java:346)
+                at app//org.rnorth.ducttape.unreliables.Unreliables.retryUntilSuccess(Unreliables.java:81)
+                ... 6 more
+                Caused by:
+                org.testcontainers.containers.ContainerLaunchException: Timed out waiting for log output matching '.*("message":\s?"started[\s?|"].*|] started
+                $)'
+                    at app//org.testcontainers.containers.wait.strategy.LogMessageWaitStrategy.waitUntilReady(LogMessageWaitStrategy.java:47)
+                    at app//org.testcontainers.containers.wait.strategy.AbstractWaitStrategy.waitUntilReady(AbstractWaitStrategy.java:52)
+                    at app//org.testcontainers.containers.GenericContainer.waitUntilContainerStarted(GenericContainer.java:909)
+                    at app//org.testcontainers.containers.GenericContainer.tryStart(GenericContainer.java:492)
+                    ... 8 more
+… [6 lines elided] …
+EsqlAdapterEndToEndTest > initializationError FAILED
+    java.lang.NullPointerException: Cannot invoke "String.length()" because "this.input" is null
+        at java.base/java.net.URI$Parser.parse(URI.java:3167)
+        at java.base/java.net.URI.<init>(URI.java:623)
+        at co.elastic.clients.transport.ElasticsearchTransportConfig$AbstractBuilder.host(ElasticsearchTransportConfig.java:228)
+        at co.elastic.clients.elasticsearch.ElasticsearchTestClient.lambda$createClient$0(ElasticsearchTestClient.java:69)
+        at co.elastic.clients.elasticsearch.ElasticsearchClient.of(ElasticsearchClient.java:198)
+        at co.elastic.clients.elasticsearch.ElasticsearchTestClient.createClient(ElasticsearchTestClient.java:68)
+        at co.elastic.clients.elasticsearch._helpers.esql.EsqlAdapterEndToEndTest.setup(EsqlAdapterEndToEndTest.java:58)
+… [12 lines elided] …
+Base64VectorTest > initializationError FAILED
+    java.lang.NullPointerException: Cannot invoke "String.length()" because "this.input" is null
+        at java.base/java.net.URI$Parser.parse(URI.java:3167)
+        at java.base/java.net.URI.<init>(URI.java:623)
+        at co.elastic.clients.transport.ElasticsearchTransportConfig$AbstractBuilder.host(ElasticsearchTransportConfig.java:228)
+        at co.elastic.clients.elasticsearch.ElasticsearchTestClient.lambda$createClient$0(ElasticsearchTestClient.java:69)
+        at co.elastic.clients.elasticsearch.ElasticsearchClient.of(ElasticsearchClient.java:198)
+        at co.elastic.clients.elasticsearch.ElasticsearchTestClient.createClient(ElasticsearchTestClient.java:68)
+        at co.elastic.clients.elasticsearch._helpers.vector.Base64VectorTest.setup(Base64VectorTest.java:45)
+RequestTest > errorResponse() FAILED
+    java.lang.NullPointerException: Cannot invoke "co.elastic.clients.elasticsearch.ElasticsearchClient.exists(java.util.function.Function)" because "co.elastic.clients.elasticsearch.end_to_end.RequestTest.client" is null
+        at co.elastic.clients.elasticsearch.end_to_end.RequestTest.errorResponse(RequestTest.java:323)
+RequestTest > testCount() FAILED
+    java.lang.NullPointerException: Cannot invoke "co.elastic.clients.elasticsearch.ElasticsearchClient.count()" because "co.elastic.clients.elasticsearch.end_to_end.RequestTest.client" is null
+        at co.elastic.clients.elasticsearch.end_to_end.RequestTest.testCount(RequestTest.java:78)
+RequestTest > testBuildTime() FAILED
+    java.lang.NullPointerException: Cannot invoke "co.elastic.clients.elasticsearch.ElasticsearchClient.info()" because "co.elastic.clients.elasticsearch.end_to_end.RequestTest.client" is null
+        at co.elastic.clients.elasticsearch.end_to_end.RequestTest.testBuildTime(RequestTest.java:83)
+RequestTest > testMappingWithType() FAILED
+    java.lang.NullPointerException: Cannot invoke "co.elastic.clients.elasticsearch.ElasticsearchClient.index(java.util.function.Function)" because "co.elastic.clients.elasticsearch.end_to_end.RequestTest.client" is null
+        at co.elastic.clients.elasticsearch.end_to_end.RequestTest.testMappingWithType(RequestTest.java:246)
+RequestTest > testIndexCreation() FAILED
+    java.lang.NullPointerException: Cannot invoke "co.elastic.clients.elasticsearch.ElasticsearchClient._transport()" because "co.elastic.clients.elasticsearch.end_to_end.RequestTest.client" is null
+        at co.elastic.clients.elasticsearch.end_to_end.RequestTest.testIndexCreation(RequestTest.java:91)
+RequestTest > testBinaryDataIngestion() FAILED
+    java.lang.NullPointerException: Cannot invoke "co.elastic.clients.elasticsearch.ElasticsearchClient.index(java.util.function.Function)" because "co.elastic.clients.elasticsearch.end_to_end.RequestTest.client" is null
+        at co.elastic.clients.elasticsearch.end_to_end.RequestTest.testBinaryDataIngestion(RequestTest.java:211)
+RequestTest > testBulkRequest() FAILED
+    java.lang.NullPointerException: Cannot invoke "co.elastic.clients.elasticsearch.ElasticsearchClient.bulk(java.util.function.Function)" because "co.elastic.clients.elasticsearch.end_to_end.RequestTest.client" is null
+        at co.elastic.clients.elasticsearch.end_to_end.RequestTest.testBulkRequest(RequestTest.java:272)
+RequestTest > testRefresh() FAILED
+    java.lang.NullPointerException: Cannot invoke "co.elastic.clients.elasticsearch.ElasticsearchClient.index(java.util.function.Function)" because "co.elastic.clients.elasticsearch.end_to_end.RequestTest.client" is null
+        at co.elastic.clients.elasticsearch.end_to_end.RequestTest.testRefresh(RequestTest.java:312)
+RequestTest > testErrorStatusCodeWithValidResponse() FAILED
+    java.lang.NullPointerException: Cannot invoke "co.elastic.clients.elasticsearch.ElasticsearchClient.clearScroll(java.util.function.Function)" because "co.elastic.clients.elasticsearch.end_to_end.RequestTest.client" is null
+        at co.elastic.clients.elasticsearch.end_to_end.RequestTest.testErrorStatusCodeWithValidResponse(RequestTest.java:359)
+RequestTest > testCatRequest() FAILED
+    java.lang.NullPointerException: Cannot invoke "co.elastic.clients.elasticsearch.ElasticsearchClient.cat()" because "co.elastic.clients.elasticsearch.end_to_end.RequestTest.client" is null
+        at co.elastic.clients.elasticsearch.end_to_end.RequestTest.testCatRequest(RequestTest.java:259)
+RequestTest > testDefaultIndexSettings() FAILED
+    java.lang.NullPointerException: Cannot invoke "co.elastic.clients.elasticsearch.ElasticsearchClient.index(java.util.function.Function)" because "co.elastic.clients.elasticsearch.end_to_end.RequestTest.client" is null
+        at co.elastic.clients.elasticsearch.end_to_end.RequestTest.testDefaultIndexSettings(RequestTest.java:436)
+RequestTest > testGetMapping() FAILED
+    java.lang.NullPointerException: Cannot invoke "co.elastic.clients.elasticsearch.ElasticsearchClient.indices()" because "co.elastic.clients.elasticsearch.end_to_end.RequestTest.client" is null
+        at co.elastic.clients.elasticsearch.end_to_end.RequestTest.testGetMapping(RequestTest.java:412)
+RequestTest > testSearchAggregation() FAILED
+    java.lang.NullPointerException: Cannot invoke "co.elastic.clients.elasticsearch.ElasticsearchClient.create(java.util.function.Function)" because "co.elastic.clients.elasticsearch.end_to_end.RequestTest.client" is null
+        at co.elastic.clients.elasticsearch.end_to_end.RequestTest.testSearchAggregation(RequestTest.java:373)
+RequestTest > testValueBodyResponse() FAILED
+    java.lang.NullPointerException: Cannot invoke "co.elastic.clients.elasticsearch.ElasticsearchClient.indices()" because "co.elastic.clients.elasticsearch.end_to_end.RequestTest.client" is null
+        at co.elastic.clients.elasticsearch.end_to_end.RequestTest.testValueBodyResponse(RequestTest.java:448)
+RequestTest > testDataIngestion() FAILED
+    java.lang.NullPointerException: Cannot invoke "co.elastic.clients.elasticsearch.ElasticsearchClient.indices()" because "co.elastic.clients.elasticsearch.end_to_end.RequestTest.client" is null
+        at co.elastic.clients.elasticsearch.end_to_end.RequestTest.testDataIngestion(RequestTest.java:117)
+… [22 lines elided] …
+SpecIssuesTest > i0298_runtimeMappings() FAILED
+    java.lang.NullPointerException: Cannot invoke "co.elastic.clients.elasticsearch.ElasticsearchClient.index(java.util.function.Function)" because "client" is null
+        at co.elastic.clients.elasticsearch.spec_issues.SpecIssuesTest.i0298_runtimeMappings(SpecIssuesTest.java:116)
+… [2 lines elided] …
+SpecIssuesTest > gettingVersionFromNodes() FAILED
+    java.lang.NullPointerException: Cannot invoke "co.elastic.clients.elasticsearch.ElasticsearchClient.nodes()" because the return value of "co.elastic.clients.elasticsearch.ElasticsearchTestServer.client()" is null
+        at co.elastic.clients.elasticsearch.spec_issues.SpecIssuesTest.gettingVersionFromNodes(SpecIssuesTest.java:327)
+… [2 lines elided] …
+SpecIssuesTest > i0166_multiFieldMapping() FAILED
+    java.lang.NullPointerException: Cannot invoke "co.elastic.clients.elasticsearch.ElasticsearchClient.index(java.util.function.Function)" because "client" is null
+        at co.elastic.clients.elasticsearch.spec_issues.SpecIssuesTest.i0166_multiFieldMapping(SpecIssuesTest.java:244)
+… [2 lines elided] …
+SpecIssuesTest > i0056_hitsMetadataTotal() FAILED
+    java.lang.NullPointerException: Cannot invoke "co.elastic.clients.elasticsearch.ElasticsearchClient.search(java.util.function.Function, java.lang.Class)" because the return value of "co.elastic.clients.elasticsearch.ElasticsearchTestServer.client()" is null
+        at co.elastic.clients.elasticsearch.spec_issues.SpecIssuesTest.i0056_hitsMetadataTotal(SpecIssuesTest.java:320)
+… [26 lines elided] …
+TransportUtilsTest > testCaFingerprint() FAILED
+    java.lang.IllegalStateException: copyFileFromContainer can only be used when the Container is created.
+        at org.testcontainers.containers.ContainerState.copyFileFromContainer(ContainerState.java:406)
+        at org.testcontainers.elasticsearch.ElasticsearchContainer.caCertAsBytes(ElasticsearchContainer.java:155)
+        at co.elastic.clients.transport.TransportUtilsTest.testCaFingerprint(TransportUtilsTest.java:55)
+… [2 lines elided] …
+TransportUtilsTest > testInsecureContext() FAILED
+    java.lang.NullPointerException: Cannot invoke "String.length()" because "this.input" is null
+        at java.base/java.net.URI$Parser.parse(URI.java:3167)
+        at java.base/java.net.URI.<init>(URI.java:623)
+        at co.elastic.clients.transport.ElasticsearchTransportConfig$AbstractBuilder.host(ElasticsearchTransportConfig.java:228)
+        at co.elastic.clients.elasticsearch.ElasticsearchTestClient.lambda$createClient$0(ElasticsearchTestClient.java:69)
+        at co.elastic.clients.elasticsearch.ElasticsearchClient.of(ElasticsearchClient.java:198)
+        at co.elastic.clients.elasticsearch.ElasticsearchTestClient.createClient(ElasticsearchTestClient.java:68)
+        at co.elastic.clients.transport.TransportUtilsTest.checkConnection(TransportUtilsTest.java:86)
+        at co.elastic.clients.transport.TransportUtilsTest.testInsecureContext(TransportUtilsTest.java:81)
+… [2 lines elided] …
+TransportUtilsTest > testInvalidFingerprint() FAILED
+    org.opentest4j.AssertionFailedError: Unexpected exception type thrown ==> expected: <javax.net.ssl.SSLHandshakeException> but was: <java.lang.NullPointerException>
+        at app//org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:65)
+        at app//org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:37)
+        at app//org.junit.jupiter.api.Assertions.assertThrows(Assertions.java:3082)
+        at app//co.elastic.clients.transport.TransportUtilsTest.testInvalidFingerprint(TransportUtilsTest.java:72)
+        Caused by:
+        java.lang.NullPointerException: Cannot invoke "String.length()" because "this.input" is null
+            at java.base/java.net.URI$Parser.parse(URI.java:3167)
+            at java.base/java.net.URI.<init>(URI.java:623)
+            at co.elastic.clients.transport.ElasticsearchTransportConfig$AbstractBuilder.host(ElasticsearchTransportConfig.java:228)
+            at co.elastic.clients.elasticsearch.ElasticsearchTestClient.lambda$createClient$0(ElasticsearchTestClient.java:69)
+            at co.elastic.clients.elasticsearch.ElasticsearchClient.of(ElasticsearchClient.java:198)
+            at co.elastic.clients.elasticsearch.ElasticsearchTestClient.createClient(ElasticsearchTestClient.java:68)
+            at co.elastic.clients.transport.TransportUtilsTest.checkConnection(TransportUtilsTest.java:86)
+            at co.elastic.clients.transport.TransportUtilsTest.lambda$testInvalidFingerprint$1(TransportUtilsTest.java:74)
+            at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:55)
+            ... 3 more
+… [2 lines elided] …
+TransportUtilsTest > testNoSslContext() FAILED
+    org.opentest4j.AssertionFailedError: Unexpected exception type thrown ==> expected: <javax.net.ssl.SSLHandshakeException> but was: <java.lang.NullPointerException>
+        at app//org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:65)
+        at app//org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:37)
+        at app//org.junit.jupiter.api.Assertions.assertThrows(Assertions.java:3082)
+        at app//co.elastic.clients.transport.TransportUtilsTest.testNoSslContext(TransportUtilsTest.java:39)
+        Caused by:
+        java.lang.NullPointerException: Cannot invoke "String.length()" because "this.input" is null
+            at java.base/java.net.URI$Parser.parse(URI.java:3167)
+            at java.base/java.net.URI.<init>(URI.java:623)
+            at co.elastic.clients.transport.ElasticsearchTransportConfig$AbstractBuilder.host(ElasticsearchTransportConfig.java:228)
+            at co.elastic.clients.elasticsearch.ElasticsearchTestClient.lambda$createClient$0(ElasticsearchTestClient.java:69)
+            at co.elastic.clients.elasticsearch.ElasticsearchClient.of(ElasticsearchClient.java:198)
+            at co.elastic.clients.elasticsearch.ElasticsearchTestClient.createClient(ElasticsearchTestClient.java:68)
+            at co.elastic.clients.transport.TransportUtilsTest.checkConnection(TransportUtilsTest.java:86)
+            at co.elastic.clients.transport.TransportUtilsTest.lambda$testNoSslContext$0(TransportUtilsTest.java:41)
+            at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:55)
+            ... 3 more
+TransportUtilsTest > testCaCertificate() FAILED
+    java.lang.IllegalStateException: copyFileFromContainer can only be used when the Container is created.
+        at org.testcontainers.containers.ContainerState.copyFileFromContainer(ContainerState.java:406)
+        at org.testcontainers.elasticsearch.ElasticsearchContainer.caCertAsBytes(ElasticsearchContainer.java:155)
+        at co.elastic.clients.transport.TransportUtilsTest.testCaCertificate(TransportUtilsTest.java:47)
+… [2 lines elided] …
+BinaryEndpointTest > convertJsonToBinaryEndpoint() FAILED
+    java.lang.NullPointerException: Cannot invoke "co.elastic.clients.elasticsearch.ElasticsearchClient._transportOptions()" because "esClient" is null
+        at co.elastic.clients.transport.endpoints.BinaryEndpointTest.convertJsonToBinaryEndpoint(BinaryEndpointTest.java:109)
+… [6 lines elided] …
+TextEndpointTest > initializationError FAILED
+    java.lang.NullPointerException: Cannot invoke "String.length()" because "this.input" is null
+        at java.base/java.net.URI$Parser.parse(URI.java:3167)
+        at java.base/java.net.URI.<init>(URI.java:623)
+        at co.elastic.clients.transport.ElasticsearchTransportConfig$AbstractBuilder.host(ElasticsearchTransportConfig.java:228)
+        at co.elastic.clients.elasticsearch.ElasticsearchTestClient.lambda$createClient$0(ElasticsearchTestClient.java:69)
+        at co.elastic.clients.elasticsearch.ElasticsearchClient.of(ElasticsearchClient.java:198)
+        at co.elastic.clients.elasticsearch.ElasticsearchTestClient.createClient(ElasticsearchTestClient.java:68)
+        at co.elastic.clients.transport.endpoints.TextEndpointTest.setup(TextEndpointTest.java:39)
+… [47 lines elided] …
+TransportUtilsTest > testCaFingerprint() FAILED
+    java.lang.IllegalStateException: copyFileFromContainer can only be used when the Container is created.
+        at org.testcontainers.containers.ContainerState.copyFileFromContainer(ContainerState.java:406)
+        at org.testcontainers.elasticsearch.ElasticsearchContainer.caCertAsBytes(ElasticsearchContainer.java:155)
+        at co.elastic.clients.transport.rest5_client.TransportUtilsTest.testCaFingerprint(TransportUtilsTest.java:64)
+TransportUtilsTest > testInvalidFingerprint() FAILED
+    org.opentest4j.AssertionFailedError: Unexpected exception type thrown ==> expected: <javax.net.ssl.SSLHandshakeException> but was: <java.lang.IllegalStateException>
+        at app//org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:65)
+        at app//org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:37)
+        at app//org.junit.jupiter.api.Assertions.assertThrows(Assertions.java:3082)
+        at app//co.elastic.clients.transport.rest5_client.TransportUtilsTest.testInvalidFingerprint(TransportUtilsTest.java:81)
+        Caused by:
+        java.lang.IllegalStateException: Mapped port can only be obtained after the container is started
+            at org.testcontainers.shaded.com.google.common.base.Preconditions.checkState(Preconditions.java:513)
+            at org.testcontainers.containers.ContainerState.getMappedPort(ContainerState.java:161)
+            at co.elastic.clients.transport.rest5_client.TransportUtilsTest.checkConnection(TransportUtilsTest.java:95)
+            at co.elastic.clients.transport.rest5_client.TransportUtilsTest.lambda$testInvalidFingerprint$1(TransportUtilsTest.java:83)
+            at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:55)
+            ... 3 more
+TransportUtilsTest > testNoSslContext() FAILED
+    org.opentest4j.AssertionFailedError: Unexpected exception type thrown ==> expected: <javax.net.ssl.SSLHandshakeException> but was: <java.lang.IllegalStateException>
+        at app//org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:65)
+        at app//org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:37)
+        at app//org.junit.jupiter.api.Assertions.assertThrows(Assertions.java:3082)
+        at app//co.elastic.clients.transport.rest5_client.TransportUtilsTest.testNoSslContext(TransportUtilsTest.java:48)
+        Caused by:
+        java.lang.IllegalStateException: Mapped port can only be obtained after the container is started
+            at org.testcontainers.shaded.com.google.common.base.Preconditions.checkState(Preconditions.java:513)
+            at org.testcontainers.containers.ContainerState.getMappedPort(ContainerState.java:161)
+            at co.elastic.clients.transport.rest5_client.TransportUtilsTest.checkConnection(TransportUtilsTest.java:95)
+            at co.elastic.clients.transport.rest5_client.TransportUtilsTest.lambda$testNoSslContext$0(TransportUtilsTest.java:50)
+            at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:55)
+            ... 3 more
+TransportUtilsTest > testCaCertificate() FAILED
+    java.lang.IllegalStateException: copyFileFromContainer can only be used when the Container is created.
+        at org.testcontainers.containers.ContainerState.copyFileFromContainer(ContainerState.java:406)
+        at org.testcontainers.elasticsearch.ElasticsearchContainer.caCertAsBytes(ElasticsearchContainer.java:155)
+        at co.elastic.clients.transport.rest5_client.TransportUtilsTest.testCaCertificate(TransportUtilsTest.java:56)
+… [51 lines elided] …

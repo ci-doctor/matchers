@@ -1,0 +1,20 @@
+schema: 1
+id: ansible_lint
+role: gate
+description: >-
+  ansible-lint - playbooks or roles breaking its rules, a count per rule and then each finding as
+  rule[tag]: message with its file:line. Lint findings, not a failed deploy.
+tags: [iac, lint]
+variants:
+  summary:
+    match: {regex: '^Failed: \d+ failure\(s\), \d+ warning\(s\) (in|on) \d+ files'}
+    window:
+      from: {regex: '^# Rule Violation Summary', within: 60}
+  finding:
+    match:
+      all:
+        - regex: '^[a-z][a-z\d-]+(\[[\w-]+\])?: \S'
+        - followed_by: {regex: '^\S+:\d+', within: 1}
+        - preceded_by: {regex: '^Failed: \d+ failure\(s\), \d+ warning\(s\) (in|on) \d+ files', within: 100}
+        - not: {regex: '# ignored$'}
+    window: {after: 1}

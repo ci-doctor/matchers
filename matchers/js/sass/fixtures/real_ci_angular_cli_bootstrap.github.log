@@ -1,0 +1,631 @@
+﻿2026-12-23T21:57:20.2321648Z Current runner version: '2.338.2'
+2026-12-23T21:57:20.2346788Z ##[group]Runner Image Provisioner
+2026-12-23T21:57:20.2347720Z Hosted Compute Agent
+2026-12-23T21:57:20.2348323Z Version: 20261207.648
+2026-12-23T21:57:20.2348983Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+2026-12-23T21:57:20.2349759Z Build Date: 2026-12-07T12:11:09Z
+2026-12-23T21:57:20.2350446Z Worker ID: {866ed66d-a3ae-4d49-b51c-a2662b370a2d}
+2026-12-23T21:57:20.2351130Z Region: centralus
+2026-12-23T21:57:23.0142620Z ##[group]Run angular/dev-infra/github-actions/npm/checkout-and-setup-node@e06a4b5d27accc1c6a1c73501d8585b17ddf9b52
+2026-12-23T21:57:23.0145028Z with:
+2026-12-23T21:57:23.0146118Z   node-version-file-path: .nvmrc
+2026-12-23T21:57:23.0147300Z   disable-package-manager-cache: false
+2026-12-23T21:57:23.0148532Z   cache-dependency-path: pnpm-lock.yaml
+2026-12-23T21:57:23.0149707Z   clean: true
+2026-12-23T21:57:23.0151837Z ##[endgroup]
+2026-12-23T21:57:23.0227293Z ##[start-action display=Run git config --global core.autocrlf false;id=__angular_dev-infra.__run]
+2026-12-23T21:57:23.0306500Z ##[group]Run git config --global core.autocrlf false
+2026-12-23T21:57:23.0307968Z [36;1mgit config --global core.autocrlf false[0m
+2026-12-23T21:57:23.0309261Z [36;1mgit config --global core.eol lf[0m
+2026-12-23T21:57:23.0370064Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-23T21:57:23.0372552Z ##[endgroup]
+2026-12-23T21:57:23.0693660Z ##[end-action id=__angular_dev-infra.__run;outcome=success;conclusion=success;duration_ms=46]
+2026-12-23T21:57:23.0702141Z ##[start-action display=Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1;id=__angular_dev-infra.__actions_checkout]
+2026-12-23T21:57:23.0942326Z ##[group]Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+2026-12-23T21:57:23.0943798Z with:
+2026-12-23T21:57:23.0944626Z   filter: blob:none
+2026-12-23T21:57:23.0945561Z   persist-credentials: false
+2026-12-23T21:57:23.0947038Z   clean: true
+2026-12-23T21:57:23.0947952Z   repository: angular/angular-cli
+2026-12-23T21:57:23.0967365Z ##[endgroup]
+2026-12-23T21:57:24.5121544Z ##[end-action id=__angular_dev-infra.__actions_checkout;outcome=success;conclusion=success;duration_ms=1441]
+2026-12-23T21:57:24.5124961Z ##[start-action display=Run PM=$(jq -r '.packageManager | match("^(npm|pnpm|yarn)@").captures[0%5D.string' package.json || echo "");id=__angular_dev-infra.packageManager]
+2026-12-23T21:57:24.5181429Z ##[group]Run PM=$(jq -r '.packageManager | match("^(npm|pnpm|yarn)@").captures[0].string' package.json || echo "")
+2026-12-23T21:57:24.5182385Z [36;1mPM=$(jq -r '.packageManager | match("^(npm|pnpm|yarn)@").captures[0].string' package.json || echo "")[0m
+2026-12-23T21:57:24.5182981Z [36;1mecho "PACKAGE_MANAGER=$PM" >> "$GITHUB_OUTPUT"[0m
+2026-12-23T21:57:24.5183324Z [36;1mif [ "$PM" == "pnpm" ]; then[0m
+2026-12-23T21:57:24.5183674Z [36;1m  echo "CACHE_MANAGER_VALUE=pnpm" >> "$GITHUB_OUTPUT"[0m
+2026-12-23T21:57:24.5184022Z [36;1mfi[0m
+2026-12-23T21:57:24.5219540Z ##[endgroup]
+2026-12-23T21:57:24.5330041Z ##[end-action id=__angular_dev-infra.packageManager;outcome=success;conclusion=success;duration_ms=20]
+2026-12-23T21:57:24.5334989Z ##[start-action display=Run pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115;id=__angular_dev-infra.__pnpm_action-setup]
+2026-12-23T21:57:24.5396228Z ##[group]Run pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115
+2026-12-23T21:57:24.5396653Z with:
+2026-12-23T21:57:24.5396856Z   run_install: false
+2026-12-23T21:57:24.5397096Z   cache_dependency_path: pnpm-lock.yaml
+2026-12-23T21:57:24.5397367Z   cache: true
+2026-12-23T21:57:24.5397566Z   dest: ~/setup-pnpm
+2026-12-23T21:57:24.5398265Z ##[endgroup]
+2026-12-23T21:57:35.3509213Z ##[end-action id=__angular_dev-infra.__pnpm_action-setup;outcome=success;conclusion=success;duration_ms=10817]
+2026-12-23T21:57:35.3512251Z ##[start-action display=Run actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce;id=__angular_dev-infra.__actions_setup-node]
+2026-12-23T21:57:35.3576402Z ##[group]Run actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+2026-12-23T21:57:35.3576822Z with:
+2026-12-23T21:57:35.3577258Z   node-version-file: .nvmrc
+2026-12-23T21:57:35.3577517Z   package-manager-cache: false
+2026-12-23T21:57:35.3577805Z   check-latest: false
+2026-12-23T21:57:35.3578027Z   allow-alpha: false
+2026-12-23T21:57:35.3581554Z ##[endgroup]
+2026-12-23T21:57:35.9591319Z ##[end-action id=__angular_dev-infra.__actions_setup-node;outcome=success;conclusion=success;duration_ms=607]
+2026-12-23T21:57:35.9593864Z ##[start-action display=Register problem matchers;id=__angular_dev-infra.__run_2]
+2026-12-23T21:57:35.9615521Z ##[group]Run echo "::add-matcher::$GITHUB_ACTION_PATH/matchers.json"
+2026-12-23T21:57:35.9616457Z [36;1mecho "::add-matcher::$GITHUB_ACTION_PATH/matchers.json"[0m
+2026-12-23T21:57:35.9658297Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-23T21:57:35.9658651Z env:
+2026-12-23T21:57:35.9658921Z   PNPM_HOME: /home/runner/setup-pnpm/node_modules/.bin
+2026-12-23T21:57:35.9659238Z ##[endgroup]
+2026-12-23T21:57:35.9738950Z ##[end-action id=__angular_dev-infra.__run_2;outcome=success;conclusion=success;duration_ms=14]
+2026-12-23T21:57:35.9851038Z ##[group]Run pnpm install --frozen-lockfile
+2026-12-23T21:57:35.9851435Z [36;1mpnpm install --frozen-lockfile[0m
+2026-12-23T21:57:35.9887947Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-23T21:57:35.9888289Z env:
+2026-12-23T21:57:35.9888549Z   PNPM_HOME: /home/runner/setup-pnpm/node_modules/.bin
+2026-12-23T21:57:35.9888885Z ##[endgroup]
+2026-12-23T21:57:40.5892224Z ##[group]Run angular/dev-infra/github-actions/bazel/setup@e06a4b5d27accc1c6a1c73501d8585b17ddf9b52
+2026-12-23T21:57:40.5892737Z with:
+2026-12-23T21:57:40.5892948Z   bazelrc: .bazelrc.user
+2026-12-23T21:57:40.5893173Z env:
+2026-12-23T21:57:40.5893436Z   PNPM_HOME: /home/runner/setup-pnpm/node_modules/.bin
+2026-12-23T21:57:40.5893758Z ##[endgroup]
+2026-12-23T21:57:40.5898824Z ##[start-action display=Configure action caching for bazel version downloaded by bazelisk;id=__angular_dev-infra_2.__actions_cache]
+2026-12-23T21:57:45.7073517Z ##[group]Run actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+2026-12-23T21:57:45.7073878Z with:
+2026-12-23T21:57:45.7074116Z   path: ~/.cache/bazelisk
+~/AppData/Local/bazelisk
+
+2026-12-23T21:57:45.7074623Z   key: bazel-version-Linux-00000000000000000000000000000000
+2026-12-23T21:57:45.7077167Z ##[endgroup]
+2026-12-23T21:57:47.1356466Z ##[end-action id=__angular_dev-infra_2.__actions_cache;outcome=success;conclusion=success;duration_ms=6545]
+2026-12-23T21:57:47.1360459Z ##[start-action display=Setup CI bazelrc config;id=__angular_dev-infra_2.__run]
+2026-12-23T21:57:47.1380770Z ##[group]Run node $GITHUB_ACTION_PATH/setup-ci-bazelrc.mjs
+2026-12-23T21:57:47.1381207Z [36;1mnode $GITHUB_ACTION_PATH/setup-ci-bazelrc.mjs[0m
+2026-12-23T21:57:47.1417456Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-23T21:57:47.1417806Z env:
+2026-12-23T21:57:47.1418067Z   PNPM_HOME: /home/runner/setup-pnpm/node_modules/.bin
+2026-12-23T21:57:47.1418396Z   BAZELRC_PATH: .bazelrc.user
+2026-12-23T21:57:47.1418644Z ##[endgroup]
+2026-12-23T21:57:47.1829591Z ##[end-action id=__angular_dev-infra_2.__run;outcome=success;conclusion=success;duration_ms=46]
+2026-12-23T21:57:47.1832120Z ##[start-action display=Configure action caching for bazel repository cache;id=__angular_dev-infra_2.__actions_cache_2]
+2026-12-23T21:57:57.3820355Z ##[group]Run actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+2026-12-23T21:57:57.3820746Z with:
+2026-12-23T21:57:57.3820961Z   path: ~/.cache/bazel_repo_cache
+2026-12-23T21:57:57.3821725Z   key: bazel-cache-Linux--00000000000000000000000000000000
+2026-12-23T21:57:57.3822294Z   restore-keys: bazel-cache-Linux-
+
+2026-12-23T21:57:57.3824099Z ##[endgroup]
+2026-12-23T21:58:06.2251100Z ##[end-action id=__angular_dev-infra_2.__actions_cache_2;outcome=success;conclusion=success;duration_ms=19041]
+2026-12-23T21:58:06.2539644Z ##[group]Run angular/dev-infra/github-actions/bazel/configure-remote@e06a4b5d27accc1c6a1c73501d8585b17ddf9b52
+2026-12-23T21:58:06.2540619Z with:
+2026-12-23T21:58:06.2540955Z   bazelrc: .bazelrc.user
+2026-12-23T21:58:06.2541372Z   allow_windows_rbe: false
+2026-12-23T21:58:06.2541793Z env:
+2026-12-23T21:58:06.2542218Z   PNPM_HOME: /home/runner/setup-pnpm/node_modules/.bin
+2026-12-23T21:58:06.2542760Z ##[endgroup]
+2026-12-23T21:58:06.3961332Z ##[group]Run pnpm bazel test --test_env=E2E_SHARD_TOTAL=6 --test_env=E2E_SHARD_INDEX=5 --config=e2e //tests:e2e.esbuild_node22
+2026-12-23T21:58:06.3962845Z [36;1mpnpm bazel test --test_env=E2E_SHARD_TOTAL=6 --test_env=E2E_SHARD_INDEX=5 --config=e2e //tests:e2e.esbuild_node22[0m
+2026-12-23T21:58:06.4010388Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-23T21:58:06.4010966Z env:
+2026-12-23T21:58:06.4011382Z   PNPM_HOME: /home/runner/setup-pnpm/node_modules/.bin
+2026-12-23T21:58:06.4012302Z   GOOGLE_APPLICATION_CREDENTIALS: /home/runner/.config/gcloud/application_default_credentials.json
+2026-12-23T21:58:06.4013849Z ##[endgroup]
+2026-12-23T21:58:34.8723414Z [32mAnalyzing:[0m target //tests:e2e.esbuild_node22 (732 packages loaded, 13851 targets configured)
+2026-12-23T21:58:34.8729114Z 
+2026-12-23T21:58:35.8765431Z [32mAnalyzing:[0m target //tests:e2e.esbuild_node22 (817 packages loaded, 14632 targets configured)
+2026-12-23T21:58:35.8770469Z 
+2026-12-23T21:58:36.8829612Z [32mAnalyzing:[0m target //tests:e2e.esbuild_node22 (877 packages loaded, 15411 targets configured)
+2026-12-23T21:58:36.8843240Z 
+2026-12-23T21:58:37.8812824Z [32mAnalyzing:[0m target //tests:e2e.esbuild_node22 (983 packages loaded, 15908 targets configured)
+2026-12-23T21:58:37.8827278Z 
+2026-12-23T21:58:38.8833544Z [32mAnalyzing:[0m target //tests:e2e.esbuild_node22 (1083 packages loaded, 16296 targets configured)
+2026-12-23T21:58:38.8852911Z 
+2026-12-23T21:58:39.9013884Z [32mAnalyzing:[0m target //tests:e2e.esbuild_node22 (1187 packages loaded, 16728 targets configured)
+2026-12-23T21:58:39.9046520Z 
+2026-12-23T21:58:40.9047748Z [32mAnalyzing:[0m target //tests:e2e.esbuild_node22 (1246 packages loaded, 17259 targets configured)
+2026-12-23T21:58:40.9117843Z 
+2026-12-23T21:58:41.9123075Z [32mAnalyzing:[0m target //tests:e2e.esbuild_node22 (1310 packages loaded, 17678 targets configured)
+2026-12-23T21:58:41.9146439Z 
+2026-12-23T21:58:42.9698262Z [32mAnalyzing:[0m target //tests:e2e.esbuild_node22 (1387 packages loaded, 18868 targets configured)
+2026-12-23T21:58:42.9716336Z 
+2026-12-23T21:58:44.0319525Z [32mINFO: [0mAnalyzed target //tests:e2e.esbuild_node22 (1391 packages loaded, 22379 targets configured).
+2026-12-23T21:58:44.0626594Z [32m[1 / 1][0m no actions running
+2026-12-23T21:58:45.2445013Z [32m[1,807 / 5,146][0m Extracting npm package @types/node@22.20.8; 0s processwrapper-sandbox ... (105 actions, 12 running)
+2026-12-23T21:58:46.0768085Z [32m[4,761 / 7,804][0m [Sched] Extracting npm package @types/node@22.20.8 ... (149 actions, 7 running)
+2026-12-23T21:58:47.0703119Z [32m[5,252 / 7,815][0m [Sched] Extracting npm package semver@7.8.6 ... (150 actions, 15 running)
+2026-12-23T21:58:48.0726987Z [32m[5,475 / 7,834][0m Creating runfiles tree bazel-out/k8-fastbuild/bin/tests/e2e.esbuild_node22_/e2e.esbuild_node22.runfiles; 2s local ... (150 actions, 8 running)
+2026-12-23T21:58:49.0719467Z [32m[5,711 / 7,899][0m [Sched] Extracting npm package @inquirer/ansi@3.0.0 ... (150 actions, 6 running)
+2026-12-23T21:58:50.0788397Z [32m[5,986 / 7,899][0m [Sched] Extracting npm package @babel/compat-data@8.1.5 [for tool] ... (150 actions, 4 running)
+2026-12-23T21:58:51.0867877Z [32m[6,163 / 7,899][0m [Sched] Extracting npm package async@3.2.6 ... (150 actions, 5 running)
+2026-12-23T21:58:52.0869275Z [32m[6,280 / 7,899][0m Extracting npm package @angular/common@22.4.0-next.2(@angular/core@22.4.0-next.2(@angular/compiler@22.4.0-next.2)(rxjs@7.8.2)(zone.js@0.16.4))(rxjs@7.8.2); 1s processwrapper-sandbox ... (150 actions, 11 running)
+2026-12-23T21:58:53.0846625Z [32m[6,613 / 7,899][0m [Sched] Extracting npm package events-universal@1.0.1 ... (150 actions, 4 running)
+2026-12-23T21:58:54.0968503Z [32m[6,825 / 7,899][0m [Sched] Extracting npm package cosmiconfig@9.0.2(typescript@6.0.3) ... (150 actions, 5 running)
+2026-12-23T21:58:55.1009370Z [32m[7,093 / 7,899][0m [Sched] Jq packages/angular_devkit/core/substituted/package.json ... (150 actions, 6 running)
+2026-12-23T21:58:56.1038035Z [32m[7,412 / 7,899][0m [Sched] Action packages/angular/build/substituted_final/package.json ... (150 actions, 9 running)
+2026-12-23T21:58:57.1074449Z [32m[7,617 / 7,899][0m [Sched] Jq packages/ngtools/webpack/_basic_substitutions_stamp.json ... (150 actions, 4 running)
+2026-12-23T21:58:58.1137923Z [32m[7,787 / 7,899][0m [Sched] Extracting npm package tinybench@6.2.5 ... (37 actions, 4 running)
+2026-12-23T21:58:59.1179142Z [32m[7,845 / 7,899][0m [Sched] Jq packages/ngtools/webpack/substituted/package.json ... (8 actions, 1 running)
+2026-12-23T21:59:00.2457992Z [32m[7,870 / 7,899][0m [Sched] Action packages/ngtools/webpack/substituted_final/package.json ... (3 actions, 0 running)
+2026-12-23T21:59:01.2460866Z [32m[7,876 / 7,899][0m [Prepa] Copying files to directory packages/schematics/angular/npm_package
+2026-12-23T21:59:02.2914126Z [32m[7,887 / 7,899][0m Action packages/angular/build/substituted/src/utils/supported-browsers.js; 0s remote, remote-cache ... (5 actions, 0 running)
+2026-12-23T21:59:03.6172234Z [32m[7,888 / 7,899][0m [Sched] Action packages/angular/build/substituted/src/tools/esbuild/target.js ... (4 actions, 1 running)
+2026-12-23T21:59:04.7066011Z [32m[7,895 / 7,899][0m Compiling TS: @@//packages/angular_devkit/build_angular:build_angular; 0s remote
+2026-12-23T21:59:06.2469400Z [32m[7,896 / 7,899][0m [Sched] Action packages/angular_devkit/build_angular/substituted/src/utils/normalize-cache.js
+2026-12-23T21:59:07.4225399Z [32m[7,899 / 7,903][0m [Sched] Testing //tests:e2e.esbuild_node22 (shard 3 of 4) ... (4 actions, 1 running)
+2026-12-23T21:59:09.2476286Z [32m[7,899 / 7,903][0m Testing //tests:e2e.esbuild_node22 (shard 1 of 4); 1s remote-cache, processwrapper-sandbox ... (4 actions running)
+2026-12-23T21:59:17.7263822Z [32m[7,899 / 7,903][0m Testing //tests:e2e.esbuild_node22 (shard 1 of 4); 10s remote-cache, processwrapper-sandbox ... (4 actions running)
+2026-12-23T21:59:47.7120930Z [32m[7,899 / 7,903][0m Testing //tests:e2e.esbuild_node22 (shard 1 of 4); 40s remote-cache, processwrapper-sandbox ... (4 actions running)
+2026-12-23T22:00:47.7364188Z [32m[7,899 / 7,903][0m Testing //tests:e2e.esbuild_node22 (shard 1 of 4); 100s remote-cache, processwrapper-sandbox ... (4 actions running)
+2026-12-23T22:01:47.7572991Z [32m[7,899 / 7,903][0m Testing //tests:e2e.esbuild_node22 (shard 1 of 4); 160s remote-cache, processwrapper-sandbox ... (4 actions running)
+2026-12-23T22:02:47.7760074Z [32m[7,899 / 7,903][0m Testing //tests:e2e.esbuild_node22 (shard 1 of 4); 220s remote-cache, processwrapper-sandbox ... (4 actions running)
+2026-12-23T22:02:48.4639431Z [31m[1mFAIL: [0m//tests:e2e.esbuild_node22 (shard 1 of 4) (Exit 1) (see /home/runner/.cache/bazel/_bazel_runner/f47b8283cc0f5922f9455b06771398a1/execroot/_main/bazel-out/k8-fastbuild/testlogs/tests/e2e.esbuild_node22/shard_1_of_4/test_attempts/attempt_1.log)
+2026-12-23T22:02:49.3289386Z [32m[7,899 / 7,903][0m Testing //tests:e2e.esbuild_node22 (shard 1 of 4); 221s remote-cache, processwrapper-sandbox ... (4 actions running)
+2026-12-23T22:03:29.1748722Z [32m[7,899 / 7,903][0m Testing //tests:e2e.esbuild_node22 (shard 1 of 4); 261s remote-cache, processwrapper-sandbox ... (4 actions running)
+2026-12-23T22:03:30.3454578Z [32m[7,900 / 7,903][0m Testing //tests:e2e.esbuild_node22 (shard 1 of 4); 262s remote-cache, processwrapper-sandbox ... (3 actions running)
+2026-12-23T22:03:36.6137092Z [32m[7,900 / 7,903][0m Testing //tests:e2e.esbuild_node22 (shard 1 of 4); 269s remote-cache, processwrapper-sandbox ... (3 actions running)
+2026-12-23T22:03:38.3468385Z [32m[7,902 / 7,903][0m Testing //tests:e2e.esbuild_node22 (shard 1 of 4); 270s remote-cache, processwrapper-sandbox
+2026-12-23T22:03:47.7991453Z [32m[7,902 / 7,903][0m Testing //tests:e2e.esbuild_node22 (shard 1 of 4); 280s remote-cache, processwrapper-sandbox
+2026-12-23T22:04:17.8059460Z [32m[7,902 / 7,903][0m Testing //tests:e2e.esbuild_node22 (shard 1 of 4); 310s remote-cache, processwrapper-sandbox
+2026-12-23T22:04:49.7302706Z [32m[7,902 / 7,903][0m Testing //tests:e2e.esbuild_node22 (shard 1 of 4); 342s remote-cache, processwrapper-sandbox
+2026-12-23T22:04:49.9408008Z [31m[1mFAIL: [0m//tests:e2e.esbuild_node22 (shard 1 of 4) (Exit 1) (see /home/runner/.cache/bazel/_bazel_runner/f47b8283cc0f5922f9455b06771398a1/execroot/_main/bazel-out/k8-fastbuild/testlogs/tests/e2e.esbuild_node22/shard_1_of_4/test.log)
+2026-12-23T22:04:49.9423318Z 
+2026-12-23T22:04:49.9424485Z [31m[1mFAILED: [0m//tests:e2e.esbuild_node22 (Summary)
+2026-12-23T22:04:49.9427026Z       /home/runner/.cache/bazel/_bazel_runner/f47b8283cc0f5922f9455b06771398a1/execroot/_main/bazel-out/k8-fastbuild/testlogs/tests/e2e.esbuild_node22/shard_1_of_4/test.log
+2026-12-23T22:04:49.9428838Z       /home/runner/.cache/bazel/_bazel_runner/f47b8283cc0f5922f9455b06771398a1/execroot/_main/bazel-out/k8-fastbuild/testlogs/tests/e2e.esbuild_node22/shard_1_of_4/test_attempts/attempt_1.log
+2026-12-23T22:04:49.9430591Z [32mINFO: [0mFrom Testing //tests:e2e.esbuild_node22 (shard 1 of 4):
+2026-12-23T22:04:49.9435524Z ==================== Test output for //tests:e2e.esbuild_node22 (shard 1 of 4):
+2026-12-23T22:04:49.9436895Z Running with shard configuration:
+2026-12-23T22:04:49.9437590Z Total shards: 24, current shard: 20
+2026-12-23T22:04:49.9438200Z Running shard 20 of 24
+2026-12-23T22:04:49.9438675Z Running 6 tests (157 total)
+2026-12-23T22:04:49.9438937Z Tests:
+2026-12-23T22:04:49.9439465Z  tests/build/config-file-fallback.js
+2026-12-23T22:04:49.9440164Z  tests/build/prerender/http-requests-assets.js
+2026-12-23T22:04:49.9440835Z  tests/build/styles/bootstrap.js
+2026-12-23T22:04:49.9441445Z  tests/commands/add/add-vitest-browser.js
+2026-12-23T22:04:49.9442111Z  tests/i18n/ivy-localize-sourcelocale.js
+2026-12-23T22:04:49.9442738Z  tests/vitest/browser-coverage-sourcemaps.js
+2026-12-23T22:04:49.9443544Z warn --- you are using Node.js v22.22.3, Verdaccio recommends Node.js v24 or higher, please consider upgrading your Node.js distribution
+2026-12-23T22:04:49.9444644Z warn --- http address - http://localhost:33203/ - verdaccio/6.11.4
+2026-12-23T22:04:49.9446238Z   Using "/home/runner/.cache/bazel/_bazel_runner/f47b8283cc0f5922f9455b06771398a1/sandbox/processwrapper-sandbox/2833/execroot/_main/_tmp/e32b89f762fb8aec700eb8dd7a862ffc/angular-cli-e2e-fnhcXN" as temporary directory for a new project.
+2026-12-23T22:04:49.9448186Z Running setup "setup/001-npm-sandbox" (1 of 4)...
+2026-12-23T22:04:49.9450509Z   Using "/home/runner/.cache/bazel/_bazel_runner/f47b8283cc0f5922f9455b06771398a1/sandbox/processwrapper-sandbox/2833/execroot/_main/_tmp/e32b89f762fb8aec700eb8dd7a862ffc/angular-cli-e2e-fnhcXN/npm-global" as e2e test global npm bin dir.
+2026-12-23T22:04:49.9453907Z   Using "/home/runner/.cache/bazel/_bazel_runner/f47b8283cc0f5922f9455b06771398a1/sandbox/processwrapper-sandbox/2833/execroot/_main/_tmp/e32b89f762fb8aec700eb8dd7a862ffc/angular-cli-e2e-fnhcXN/yarn-global" as e2e test global yarn bin dir.
+2026-12-23T22:04:49.9456033Z ----
+2026-12-23T22:04:49.9456555Z Setup "setup/001-npm-sandbox" took 0.02s...
+2026-12-23T22:04:49.9456945Z 
+2026-12-23T22:04:49.9457309Z Running setup "setup/010-local-publish" (2 of 4)...
+2026-12-23T22:04:49.9458165Z ==========================================================================================
+2026-12-23T22:04:49.9459341Z Running `npm "publish" "--tag" "next" "packages/angular/build/npm_package_archive.tgz"` [silent]...
+2026-12-23T22:04:49.9462064Z CWD: /home/runner/.cache/bazel/_bazel_runner/f47b8283cc0f5922f9455b06771398a1/sandbox/processwrapper-sandbox/2833/execroot/_main/bazel-out/k8-fastbuild/bin/tests/e2e.esbuild_node22_/e2e.esbuild_node22.runfiles/_main
+2026-12-23T22:04:49.9464194Z ==========================================================================================
+2026-12-23T22:04:49.9465329Z Running `npm "publish" "--tag" "next" "packages/angular/cli/npm_package_archive.tgz"` [silent]...
+2026-12-23T22:04:49.9467924Z CWD: /home/runner/.cache/bazel/_bazel_runner/f47b8283cc0f5922f9455b06771398a1/sandbox/processwrapper-sandbox/2833/execroot/_main/bazel-out/k8-fastbuild/bin/tests/e2e.esbuild_node22_/e2e.esbuild_node22.runfiles/_main
+2026-12-23T22:04:49.9469872Z ==========================================================================================
+2026-12-23T22:04:49.9471028Z Running `npm "publish" "--tag" "next" "packages/angular/create/npm_package_archive.tgz"` [silent]...
+2026-12-23T22:04:49.9473474Z CWD: /home/runner/.cache/bazel/_bazel_runner/f47b8283cc0f5922f9455b06771398a1/sandbox/processwrapper-sandbox/2833/execroot/_main/bazel-out/k8-fastbuild/bin/tests/e2e.esbuild_node22_/e2e.esbuild_node22.runfiles/_main
+2026-12-23T22:04:49.9475407Z ==========================================================================================
+2026-12-23T22:04:49.9476813Z Running `npm "publish" "--tag" "next" "packages/angular/ssr/npm_package_archive.tgz"` [silent]...
+2026-12-23T22:04:49.9479245Z CWD: /home/runner/.cache/bazel/_bazel_runner/f47b8283cc0f5922f9455b06771398a1/sandbox/processwrapper-sandbox/2833/execroot/_main/bazel-out/k8-fastbuild/bin/tests/e2e.esbuild_node22_/e2e.esbuild_node22.runfiles/_main
+2026-12-23T22:04:49.9481196Z ==========================================================================================
+2026-12-23T22:04:49.9482339Z Running `npm "publish" "--tag" "next" "packages/angular/pwa/npm_package_archive.tgz"` [silent]...
+2026-12-23T22:04:49.9484815Z CWD: /home/runner/.cache/bazel/_bazel_runner/f47b8283cc0f5922f9455b06771398a1/sandbox/processwrapper-sandbox/2833/execroot/_main/bazel-out/k8-fastbuild/bin/tests/e2e.esbuild_node22_/e2e.esbuild_node22.runfiles/_main
+2026-12-23T22:04:49.9486943Z ==========================================================================================
+2026-12-23T22:04:49.9488200Z Running `npm "publish" "--tag" "next" "packages/angular_devkit/architect/npm_package_archive.tgz"` [silent]...
+2026-12-23T22:04:49.9490724Z CWD: /home/runner/.cache/bazel/_bazel_runner/f47b8283cc0f5922f9455b06771398a1/sandbox/processwrapper-sandbox/2833/execroot/_main/bazel-out/k8-fastbuild/bin/tests/e2e.esbuild_node22_/e2e.esbuild_node22.runfiles/_main
+2026-12-23T22:04:49.9492896Z ==========================================================================================
+2026-12-23T22:04:49.9494191Z Running `npm "publish" "--tag" "next" "packages/angular_devkit/build_angular/npm_package_archive.tgz"` [silent]...
+2026-12-23T22:04:49.9496903Z CWD: /home/runner/.cache/bazel/_bazel_runner/f47b8283cc0f5922f9455b06771398a1/sandbox/processwrapper-sandbox/2833/execroot/_main/bazel-out/k8-fastbuild/bin/tests/e2e.esbuild_node22_/e2e.esbuild_node22.runfiles/_main
+2026-12-23T22:04:49.9499435Z warn --- you are using Node.js v22.22.3, Verdaccio recommends Node.js v24 or higher, please consider upgrading your Node.js distribution
+2026-12-23T22:04:49.9500779Z ==========================================================================================
+2026-12-23T22:04:49.9502060Z Running `npm "publish" "--tag" "next" "packages/angular_devkit/build_webpack/npm_package_archive.tgz"` [silent]...
+2026-12-23T22:04:49.9504630Z CWD: /home/runner/.cache/bazel/_bazel_runner/f47b8283cc0f5922f9455b06771398a1/sandbox/processwrapper-sandbox/2833/execroot/_main/bazel-out/k8-fastbuild/bin/tests/e2e.esbuild_node22_/e2e.esbuild_node22.runfiles/_main
+2026-12-23T22:04:49.9506749Z ==========================================================================================
+2026-12-23T22:04:49.9508223Z Running `npm "publish" "--tag" "next" "packages/angular_devkit/core/npm_package_archive.tgz"` [silent]...
+2026-12-23T22:04:49.9510756Z CWD: /home/runner/.cache/bazel/_bazel_runner/f47b8283cc0f5922f9455b06771398a1/sandbox/processwrapper-sandbox/2833/execroot/_main/bazel-out/k8-fastbuild/bin/tests/e2e.esbuild_node22_/e2e.esbuild_node22.runfiles/_main
+2026-12-23T22:04:49.9512764Z warn --- http address - http://localhost:41179/ - verdaccio/6.11.4
+2026-12-23T22:04:49.9513705Z ==========================================================================================
+2026-12-23T22:04:49.9514972Z Running `npm "publish" "--tag" "next" "packages/angular_devkit/schematics/npm_package_archive.tgz"` [silent]...
+2026-12-23T22:04:49.9517666Z CWD: /home/runner/.cache/bazel/_bazel_runner/f47b8283cc0f5922f9455b06771398a1/sandbox/processwrapper-sandbox/2833/execroot/_main/bazel-out/k8-fastbuild/bin/tests/e2e.esbuild_node22_/e2e.esbuild_node22.runfiles/_main
+2026-12-23T22:04:49.9519537Z ==========================================================================================
+2026-12-23T22:04:49.9520272Z Running `npm "publish" "--tag" "next" "packages/angular_devkit/schematics_cli/npm_package_archive.tgz"` [silent]...
+2026-12-23T22:04:49.9521649Z CWD: /home/runner/.cache/bazel/_bazel_runner/f47b8283cc0f5922f9455b06771398a1/sandbox/processwrapper-sandbox/2833/execroot/_main/bazel-out/k8-fastbuild/bin/tests/e2e.esbuild_node22_/e2e.esbuild_node22.runfiles/_main
+2026-12-23T22:04:49.9522706Z ==========================================================================================
+2026-12-23T22:04:49.9523360Z Running `npm "publish" "--tag" "next" "packages/ngtools/webpack/npm_package_archive.tgz"` [silent]...
+2026-12-23T22:04:49.9524688Z CWD: /home/runner/.cache/bazel/_bazel_runner/f47b8283cc0f5922f9455b06771398a1/sandbox/processwrapper-sandbox/2833/execroot/_main/bazel-out/k8-fastbuild/bin/tests/e2e.esbuild_node22_/e2e.esbuild_node22.runfiles/_main
+2026-12-23T22:04:49.9526221Z ==========================================================================================
+2026-12-23T22:04:49.9527550Z Running `npm "publish" "--tag" "next" "packages/schematics/angular/npm_package_archive.tgz"` [silent]...
+2026-12-23T22:04:49.9529999Z CWD: /home/runner/.cache/bazel/_bazel_runner/f47b8283cc0f5922f9455b06771398a1/sandbox/processwrapper-sandbox/2833/execroot/_main/bazel-out/k8-fastbuild/bin/tests/e2e.esbuild_node22_/e2e.esbuild_node22.runfiles/_main
+2026-12-23T22:04:49.9531610Z ----
+2026-12-23T22:04:49.9531934Z Setup "setup/010-local-publish" took 16.37s...
+2026-12-23T22:04:49.9532171Z 
+2026-12-23T22:04:49.9532380Z Running setup "setup/100-global-cli" (3 of 4)...
+2026-12-23T22:04:49.9532852Z ==========================================================================================
+2026-12-23T22:04:49.9536940Z Running `npm "install" "--global" "--registry=http://localhost:33203" "@angular/cli" "npm@12.0.2"` [silent]...
+2026-12-23T22:04:49.9539400Z CWD: /home/runner/.cache/bazel/_bazel_runner/f47b8283cc0f5922f9455b06771398a1/sandbox/processwrapper-sandbox/2833/execroot/_main/bazel-out/k8-fastbuild/bin/tests/e2e.esbuild_node22_/e2e.esbuild_node22.runfiles/_main
+2026-12-23T22:04:49.9540993Z ----
+2026-12-23T22:04:49.9541306Z Setup "setup/100-global-cli" took 24.68s...
+2026-12-23T22:04:49.9541539Z 
+2026-12-23T22:04:49.9541787Z Running setup "setup/200-create-project-dir" (4 of 4)...
+2026-12-23T22:04:49.9882166Z   ✔ Loading package information
+2026-12-23T22:04:49.9882669Z   ❯ Installing package
+2026-12-23T22:04:49.9883136Z   ✔ Installing package
+2026-12-23T22:04:49.9883613Z   CREATE src/main.server.ts (292 bytes)
+2026-12-23T22:04:49.9884239Z   CREATE src/app/app.config.server.ts (426 bytes)
+2026-12-23T22:04:49.9884925Z   CREATE src/app/app.routes.server.ts (166 bytes)
+2026-12-23T22:04:49.9885526Z   CREATE src/server.ts (1609 bytes)
+2026-12-23T22:04:49.9886251Z   UPDATE angular.json (2586 bytes)
+2026-12-23T22:04:49.9886808Z   UPDATE tsconfig.app.json (416 bytes)
+2026-12-23T22:04:49.9887361Z   UPDATE package.json (1380 bytes)
+2026-12-23T22:04:49.9887923Z   UPDATE src/app/app.config.ts (406 bytes)
+2026-12-23T22:04:49.9888710Z ==========================================================================================
+2026-12-23T22:04:49.9889414Z Running `npm "install"` [silent]...
+2026-12-23T22:04:49.9891455Z CWD: /home/runner/.cache/bazel/_bazel_runner/f47b8283cc0f5922f9455b06771398a1/sandbox/processwrapper-sandbox/2833/execroot/_main/_tmp/e32b89f762fb8aec700eb8dd7a862ffc/angular-cli-e2e-fnhcXN/e2e-test/test-project
+2026-12-23T22:04:49.9893333Z ==========================================================================================
+2026-12-23T22:04:49.9894088Z Running `ng "generate" "component" "home"`...
+2026-12-23T22:04:49.9896403Z CWD: /home/runner/.cache/bazel/_bazel_runner/f47b8283cc0f5922f9455b06771398a1/sandbox/processwrapper-sandbox/2833/execroot/_main/_tmp/e32b89f762fb8aec700eb8dd7a862ffc/angular-cli-e2e-fnhcXN/e2e-test/test-project
+2026-12-23T22:04:49.9898120Z   CREATE src/app/home/home.css (0 bytes)
+2026-12-23T22:04:49.9898744Z   CREATE src/app/home/home.spec.ts (518 bytes)
+2026-12-23T22:04:49.9899544Z   CREATE src/app/home/home.ts (177 bytes)
+2026-12-23T22:04:49.9900127Z   CREATE src/app/home/home.html (19 bytes)
+2026-12-23T22:04:49.9900903Z ==========================================================================================
+2026-12-23T22:04:49.9901845Z Running `ng "build" "--configuration=production" "--prerender"` [silent]...
+2026-12-23T22:04:49.9904074Z CWD: /home/runner/.cache/bazel/_bazel_runner/f47b8283cc0f5922f9455b06771398a1/sandbox/processwrapper-sandbox/2833/execroot/_main/_tmp/e32b89f762fb8aec700eb8dd7a862ffc/angular-cli-e2e-fnhcXN/e2e-test/test-project
+2026-12-23T22:04:49.9906125Z ==========================================================================================
+2026-12-23T22:04:49.9906886Z Running `/usr/bin/git "clean" "-df"` [silent]...
+2026-12-23T22:04:49.9909025Z CWD: /home/runner/.cache/bazel/_bazel_runner/f47b8283cc0f5922f9455b06771398a1/sandbox/processwrapper-sandbox/2833/execroot/_main/_tmp/e32b89f762fb8aec700eb8dd7a862ffc/angular-cli-e2e-fnhcXN/e2e-test/test-project
+2026-12-23T22:04:49.9910930Z ==========================================================================================
+2026-12-23T22:04:49.9911705Z Running `/usr/bin/git "reset" "--hard"` [silent]...
+2026-12-23T22:04:49.9913936Z CWD: /home/runner/.cache/bazel/_bazel_runner/f47b8283cc0f5922f9455b06771398a1/sandbox/processwrapper-sandbox/2833/execroot/_main/_tmp/e32b89f762fb8aec700eb8dd7a862ffc/angular-cli-e2e-fnhcXN/e2e-test/test-project
+2026-12-23T22:04:49.9915536Z ----
+2026-12-23T22:04:49.9916350Z Test "tests/build/prerender/http-requests-assets" took 36.86s...
+2026-12-23T22:04:49.9916859Z 
+2026-12-23T22:04:49.9917376Z Running test "tests/build/styles/bootstrap" (3 of 6) [20:24] (69/157)...
+2026-12-23T22:04:49.9918328Z ==========================================================================================
+2026-12-23T22:04:49.9919100Z Running `npm "install" "bootstrap@5"` [silent]...
+2026-12-23T22:04:49.9921190Z CWD: /home/runner/.cache/bazel/_bazel_runner/f47b8283cc0f5922f9455b06771398a1/sandbox/processwrapper-sandbox/2833/execroot/_main/_tmp/e32b89f762fb8aec700eb8dd7a862ffc/angular-cli-e2e-fnhcXN/e2e-test/test-project
+2026-12-23T22:04:49.9923096Z ==========================================================================================
+2026-12-23T22:04:49.9923781Z Running `ng "build"` [silent]...
+2026-12-23T22:04:49.9925956Z CWD: /home/runner/.cache/bazel/_bazel_runner/f47b8283cc0f5922f9455b06771398a1/sandbox/processwrapper-sandbox/2833/execroot/_main/_tmp/e32b89f762fb8aec700eb8dd7a862ffc/angular-cli-e2e-fnhcXN/e2e-test/test-project
+2026-12-23T22:04:49.9927890Z Test Process error Error: Process exit error - "ng build": 1...
+2026-12-23T22:04:49.9928379Z 
+2026-12-23T22:04:49.9928544Z STDOUT:
+2026-12-23T22:04:49.9929367Z Application bundle generation failed. [5.351 seconds] - 2026-12-23T22:02:36.462Z
+2026-12-23T22:04:49.9929962Z 
+2026-12-23T22:04:49.9929974Z 
+2026-12-23T22:04:49.9929986Z 
+2026-12-23T22:04:49.9930144Z STDERR:
+2026-12-23T22:04:49.9932980Z Warning: Failed to detect linux-musl, fallback to linux-gnu: /home/runner/.cache/bazel/_bazel_runner/f47b8283cc0f5922f9455b06771398a1/sandbox/processwrapper-sandbox/2833/execroot/_main/bazel-out/k8-fastbuild/bin/tests/e2e.esbuild_node22_/e2e.esbuild_node22.runfiles/aspect_rules_js+/js/private/node_bin/node is not an ELF file.
+2026-12-23T22:04:49.9935624Z ▲ [WARNING] Deprecation [plugin angular-sass]
+2026-12-23T22:04:49.9936247Z 
+2026-12-23T22:04:49.9936466Z     src/styles.scss:2:14:
+2026-12-23T22:04:49.9937117Z       2 │       @import 'bootstrap/scss/bootstrap';
+2026-12-23T22:04:49.9937726Z         ╵               ^
+2026-12-23T22:04:49.9937995Z 
+2026-12-23T22:04:49.9938007Z 
+2026-12-23T22:04:49.9938476Z   Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+2026-12-23T22:04:49.9939166Z   
+2026-12-23T22:04:49.9939763Z   More info and automated migrator: https://sass-lang.com/d/import
+2026-12-23T22:04:49.9940272Z 
+2026-12-23T22:04:49.9940620Z   The plugin "angular-sass" was triggered by this import
+2026-12-23T22:04:49.9941050Z 
+2026-12-23T22:04:49.9941530Z     angular:styles/global:styles:1:8:
+2026-12-23T22:04:49.9942175Z       1 │ @import "src/styles.scss";
+2026-12-23T22:04:49.9942770Z         ╵         ~~~~~~~~~~~~~~~~~
+2026-12-23T22:04:49.9943068Z 
+2026-12-23T22:04:49.9943081Z 
+2026-12-23T22:04:49.9943575Z ✘ [ERROR] Error: Undefined operation "red(#0d6efd) > 0".
+2026-12-23T22:04:49.9944181Z     ╷
+2026-12-23T22:04:49.9945100Z 263 │   $sign: if($dividend > 0 and $divisor > 0 or $dividend < 0 and $divisor < 0, 1, -1);
+2026-12-23T22:04:49.9946138Z     │             ^^^^^^^^^^^^^
+2026-12-23T22:04:49.9946600Z     ╵
+2026-12-23T22:04:49.9947142Z   ../../../../../../bootstrap/scss/_functions.scss 263:13  divide()
+2026-12-23T22:04:49.9947969Z   ../../../../../../bootstrap/scss/_functions.scss 191:16  luminance()
+2026-12-23T22:04:49.9948835Z   ../../../../../../bootstrap/scss/_functions.scss 174:8   contrast-ratio()
+2026-12-23T22:04:49.9949730Z   ../../../../../../bootstrap/scss/_functions.scss 159:22  color-contrast()
+2026-12-23T22:04:49.9950581Z   ../../../../../../bootstrap/scss/_variables.scss 846:42  @import
+2026-12-23T22:04:49.9951367Z   ../../../../../../bootstrap/scss/bootstrap.scss 8:9      @import
+2026-12-23T22:04:49.9952323Z   ../../../../../../../src/styles.scss 2:15                root stylesheet [plugin angular-sass]
+2026-12-23T22:04:49.9952915Z 
+2026-12-23T22:04:49.9953248Z     node_modules/bootstrap/scss/_functions.scss:263:12:
+2026-12-23T22:04:49.9954374Z       263 │   $sign: if($dividend > 0 and $divisor > 0 or $dividend < 0 and $...
+2026-12-23T22:04:49.9955098Z           ╵             ^
+2026-12-23T22:04:49.9955353Z 
+2026-12-23T22:04:49.9955365Z 
+2026-12-23T22:04:49.9955693Z   The plugin "angular-sass" was triggered by this import
+2026-12-23T22:04:49.9956352Z 
+2026-12-23T22:04:49.9956516Z     angular:styles/global:styles:1:8:
+2026-12-23T22:04:49.9957108Z       1 │ @import "src/styles.scss";
+2026-12-23T22:04:49.9957607Z         ╵         ~~~~~~~~~~~~~~~~~
+2026-12-23T22:04:49.9957947Z 
+2026-12-23T22:04:49.9957961Z 
+2026-12-23T22:04:49.9957994Z 
+2026-12-23T22:04:49.9958005Z 
+2026-12-23T22:04:49.9960095Z     at _exec (/home/runner/.cache/bazel/_bazel_runner/f47b8283cc0f5922f9455b06771398a1/sandbox/processwrapper-sandbox/2833/execroot/_main/bazel-out/k8-fastbuild/bin/tests/e2e.esbuild_node22_/e2e.esbuild_node22.runfiles/_main/tests/runner_bundled_out/process-Cb5WGDeh.js:172:20)
+2026-12-23T22:04:49.9964221Z     at silentNg (/home/runner/.cache/bazel/_bazel_runner/f47b8283cc0f5922f9455b06771398a1/sandbox/processwrapper-sandbox/2833/execroot/_main/bazel-out/k8-fastbuild/bin/tests/e2e.esbuild_node22_/e2e.esbuild_node22.runfiles/_main/tests/runner_bundled_out/process-Cb5WGDeh.js:410:13)
+2026-12-23T22:04:49.9968456Z     at ng (/home/runner/.cache/bazel/_bazel_runner/f47b8283cc0f5922f9455b06771398a1/sandbox/processwrapper-sandbox/2833/execroot/_main/bazel-out/k8-fastbuild/bin/tests/e2e.esbuild_node22_/e2e.esbuild_node22.runfiles/_main/tests/runner_bundled_out/process-Cb5WGDeh.js:400:17)
+2026-12-23T22:04:49.9972553Z     at default_1 (/home/runner/.cache/bazel/_bazel_runner/f47b8283cc0f5922f9455b06771398a1/sandbox/processwrapper-sandbox/2833/execroot/_main/bazel-out/k8-fastbuild/bin/tests/e2e.esbuild_node22_/e2e.esbuild_node22.runfiles/_main/tests/runner_bundled_out/e2e/tests/build/styles/bootstrap.js:46:29)
+2026-12-23T22:04:49.9976882Z     at async /home/runner/.cache/bazel/_bazel_runner/f47b8283cc0f5922f9455b06771398a1/sandbox/processwrapper-sandbox/2833/execroot/_main/bazel-out/k8-fastbuild/bin/tests/e2e.esbuild_node22_/e2e.esbuild_node22.runfiles/_main/tests/runner_bundled_out/e2e/utils/test_process.js:41:10
+2026-12-23T22:04:49.9978856Z 
+2026-12-23T22:04:49.9978870Z 
+2026-12-23T22:04:49.9979238Z Test "tests/build/styles/bootstrap" failed...
+2026-12-23T22:04:49.9984361Z Process error - "/home/runner/.cache/bazel/_bazel_runner/f47b8283cc0f5922f9455b06771398a1/sandbox/processwrapper-sandbox/2833/execroot/_main/bazel-out/k8-fastbuild/bin/tests/e2e.esbuild_node22_/e2e.esbuild_node22.runfiles/_main/tests/runner_bundled_out/e2e/utils/test_process.js,/home/runner/.cache/bazel/_bazel_runner/f47b8283cc0f5922f9455b06771398a1/sandbox/processwrapper-sandbox/2833/execroot/_main/bazel-out/k8-fastbuild/bin/tests/e2e.esbuild_node22_/e2e.esbuild_node22.runfiles/_main/tests/runner_bundled_out/e2e/tests/build/styles/bootstrap
+2026-12-23T22:04:49.9987713Z ================================================================================
+2026-12-23T22:04:49.9988255Z ==================== Test output for //tests:e2e.esbuild_node22 (shard 1 of 4):
+2026-12-23T22:04:49.9988709Z Running with shard configuration:
+2026-12-23T22:04:49.9989067Z Total shards: 24, current shard: 20
+2026-12-23T22:04:49.9989375Z Running shard 20 of 24
+2026-12-23T22:04:49.9989648Z Running 6 tests (157 total)
+2026-12-23T22:04:49.9989893Z Tests:
+2026-12-23T22:04:49.9990149Z  tests/build/config-file-fallback.js
+2026-12-23T22:04:49.9990514Z  tests/build/prerender/http-requests-assets.js
+2026-12-23T22:04:49.9990872Z  tests/build/styles/bootstrap.js
+2026-12-23T22:04:49.9991202Z  tests/commands/add/add-vitest-browser.js
+2026-12-23T22:04:49.9991559Z  tests/i18n/ivy-localize-sourcelocale.js
+2026-12-23T22:04:49.9991928Z  tests/vitest/browser-coverage-sourcemaps.js
+2026-12-23T22:04:49.9992712Z warn --- you are using Node.js v22.22.3, Verdaccio recommends Node.js v24 or higher, please consider upgrading your Node.js distribution
+2026-12-23T22:04:49.9993677Z warn --- http address - http://localhost:35155/ - verdaccio/6.11.4
+2026-12-23T22:04:49.9995067Z   Using "/home/runner/.cache/bazel/_bazel_runner/f47b8283cc0f5922f9455b06771398a1/sandbox/processwrapper-sandbox/2837/execroot/_main/_tmp/e32b89f762fb8aec700eb8dd7a862ffc/angular-cli-e2e-LdN3YX" as temporary directory for a new project.
+2026-12-23T22:04:49.9996506Z Running setup "setup/001-npm-sandbox" (1 of 4)...
+2026-12-23T22:04:49.9997665Z   Using "/home/runner/.cache/bazel/_bazel_runner/f47b8283cc0f5922f9455b06771398a1/sandbox/processwrapper-sandbox/2837/execroot/_main/_tmp/e32b89f762fb8aec700eb8dd7a862ffc/angular-cli-e2e-LdN3YX/npm-global" as e2e test global npm bin dir.
+2026-12-23T22:04:49.9999479Z   Using "/home/runner/.cache/bazel/_bazel_runner/f47b8283cc0f5922f9455b06771398a1/sandbox/processwrapper-sandbox/2837/execroot/_main/_tmp/e32b89f762fb8aec700eb8dd7a862ffc/angular-cli-e2e-LdN3YX/yarn-global" as e2e test global yarn bin dir.
+2026-12-23T22:04:50.0000462Z ----
+2026-12-23T22:04:50.0000746Z Setup "setup/001-npm-sandbox" took 0.01s...
+2026-12-23T22:04:50.0000962Z 
+2026-12-23T22:04:50.0001174Z Running setup "setup/010-local-publish" (2 of 4)...
+2026-12-23T22:04:50.0002096Z ==========================================================================================
+2026-12-23T22:04:50.0003382Z Running `npm "publish" "--tag" "next" "packages/angular/build/npm_package_archive.tgz"` [silent]...
+2026-12-23T22:04:50.0006205Z CWD: /home/runner/.cache/bazel/_bazel_runner/f47b8283cc0f5922f9455b06771398a1/sandbox/processwrapper-sandbox/2837/execroot/_main/bazel-out/k8-fastbuild/bin/tests/e2e.esbuild_node22_/e2e.esbuild_node22.runfiles/_main
+2026-12-23T22:04:50.0008409Z ==========================================================================================
+2026-12-23T22:04:50.0009690Z Running `npm "publish" "--tag" "next" "packages/angular/cli/npm_package_archive.tgz"` [silent]...
+2026-12-23T22:04:50.0012346Z CWD: /home/runner/.cache/bazel/_bazel_runner/f47b8283cc0f5922f9455b06771398a1/sandbox/processwrapper-sandbox/2837/execroot/_main/bazel-out/k8-fastbuild/bin/tests/e2e.esbuild_node22_/e2e.esbuild_node22.runfiles/_main
+2026-12-23T22:04:50.0014470Z ==========================================================================================
+2026-12-23T22:04:50.0015962Z Running `npm "publish" "--tag" "next" "packages/angular/create/npm_package_archive.tgz"` [silent]...
+2026-12-23T22:04:50.0018537Z CWD: /home/runner/.cache/bazel/_bazel_runner/f47b8283cc0f5922f9455b06771398a1/sandbox/processwrapper-sandbox/2837/execroot/_main/bazel-out/k8-fastbuild/bin/tests/e2e.esbuild_node22_/e2e.esbuild_node22.runfiles/_main
+2026-12-23T22:04:50.0020617Z ==========================================================================================
+2026-12-23T22:04:50.0022090Z Running `npm "publish" "--tag" "next" "packages/angular/ssr/npm_package_archive.tgz"` [silent]...
+2026-12-23T22:04:50.0024597Z CWD: /home/runner/.cache/bazel/_bazel_runner/f47b8283cc0f5922f9455b06771398a1/sandbox/processwrapper-sandbox/2837/execroot/_main/bazel-out/k8-fastbuild/bin/tests/e2e.esbuild_node22_/e2e.esbuild_node22.runfiles/_main
+2026-12-23T22:04:50.0026825Z ==========================================================================================
+2026-12-23T22:04:50.0028034Z Running `npm "publish" "--tag" "next" "packages/angular/pwa/npm_package_archive.tgz"` [silent]...
+2026-12-23T22:04:50.0030562Z CWD: /home/runner/.cache/bazel/_bazel_runner/f47b8283cc0f5922f9455b06771398a1/sandbox/processwrapper-sandbox/2837/execroot/_main/bazel-out/k8-fastbuild/bin/tests/e2e.esbuild_node22_/e2e.esbuild_node22.runfiles/_main
+2026-12-23T22:04:50.0032541Z ==========================================================================================
+2026-12-23T22:04:50.0033898Z Running `npm "publish" "--tag" "next" "packages/angular_devkit/architect/npm_package_archive.tgz"` [silent]...
+2026-12-23T22:04:50.0036682Z CWD: /home/runner/.cache/bazel/_bazel_runner/f47b8283cc0f5922f9455b06771398a1/sandbox/processwrapper-sandbox/2837/execroot/_main/bazel-out/k8-fastbuild/bin/tests/e2e.esbuild_node22_/e2e.esbuild_node22.runfiles/_main
+2026-12-23T22:04:50.0038873Z ==========================================================================================
+2026-12-23T22:04:50.0040240Z Running `npm "publish" "--tag" "next" "packages/angular_devkit/build_angular/npm_package_archive.tgz"` [silent]...
+2026-12-23T22:04:50.0042831Z CWD: /home/runner/.cache/bazel/_bazel_runner/f47b8283cc0f5922f9455b06771398a1/sandbox/processwrapper-sandbox/2837/execroot/_main/bazel-out/k8-fastbuild/bin/tests/e2e.esbuild_node22_/e2e.esbuild_node22.runfiles/_main
+2026-12-23T22:04:50.0044820Z ==========================================================================================
+2026-12-23T22:04:50.0046358Z Running `npm "publish" "--tag" "next" "packages/angular_devkit/build_webpack/npm_package_archive.tgz"` [silent]...
+2026-12-23T22:04:50.0049007Z CWD: /home/runner/.cache/bazel/_bazel_runner/f47b8283cc0f5922f9455b06771398a1/sandbox/processwrapper-sandbox/2837/execroot/_main/bazel-out/k8-fastbuild/bin/tests/e2e.esbuild_node22_/e2e.esbuild_node22.runfiles/_main
+2026-12-23T22:04:50.0051015Z ==========================================================================================
+2026-12-23T22:04:50.0052245Z Running `npm "publish" "--tag" "next" "packages/angular_devkit/core/npm_package_archive.tgz"` [silent]...
+2026-12-23T22:04:50.0054790Z CWD: /home/runner/.cache/bazel/_bazel_runner/f47b8283cc0f5922f9455b06771398a1/sandbox/processwrapper-sandbox/2837/execroot/_main/bazel-out/k8-fastbuild/bin/tests/e2e.esbuild_node22_/e2e.esbuild_node22.runfiles/_main
+2026-12-23T22:04:50.0056964Z ==========================================================================================
+2026-12-23T22:04:50.0058292Z Running `npm "publish" "--tag" "next" "packages/angular_devkit/schematics/npm_package_archive.tgz"` [silent]...
+2026-12-23T22:04:50.0060886Z CWD: /home/runner/.cache/bazel/_bazel_runner/f47b8283cc0f5922f9455b06771398a1/sandbox/processwrapper-sandbox/2837/execroot/_main/bazel-out/k8-fastbuild/bin/tests/e2e.esbuild_node22_/e2e.esbuild_node22.runfiles/_main
+2026-12-23T22:04:50.0063462Z warn --- you are using Node.js v22.22.3, Verdaccio recommends Node.js v24 or higher, please consider upgrading your Node.js distribution
+2026-12-23T22:04:50.0064907Z warn --- http address - http://localhost:38823/ - verdaccio/6.11.4
+2026-12-23T22:04:50.0066136Z ==========================================================================================
+2026-12-23T22:04:50.0067490Z Running `npm "publish" "--tag" "next" "packages/angular_devkit/schematics_cli/npm_package_archive.tgz"` [silent]...
+2026-12-23T22:04:50.0070439Z CWD: /home/runner/.cache/bazel/_bazel_runner/f47b8283cc0f5922f9455b06771398a1/sandbox/processwrapper-sandbox/2837/execroot/_main/bazel-out/k8-fastbuild/bin/tests/e2e.esbuild_node22_/e2e.esbuild_node22.runfiles/_main
+2026-12-23T22:04:50.0072661Z ==========================================================================================
+2026-12-23T22:04:50.0073888Z Running `npm "publish" "--tag" "next" "packages/ngtools/webpack/npm_package_archive.tgz"` [silent]...
+2026-12-23T22:04:50.0076627Z CWD: /home/runner/.cache/bazel/_bazel_runner/f47b8283cc0f5922f9455b06771398a1/sandbox/processwrapper-sandbox/2837/execroot/_main/bazel-out/k8-fastbuild/bin/tests/e2e.esbuild_node22_/e2e.esbuild_node22.runfiles/_main
+2026-12-23T22:04:50.0078607Z ==========================================================================================
+2026-12-23T22:04:50.0079850Z Running `npm "publish" "--tag" "next" "packages/schematics/angular/npm_package_archive.tgz"` [silent]...
+2026-12-23T22:04:50.0082397Z CWD: /home/runner/.cache/bazel/_bazel_runner/f47b8283cc0f5922f9455b06771398a1/sandbox/processwrapper-sandbox/2837/execroot/_main/bazel-out/k8-fastbuild/bin/tests/e2e.esbuild_node22_/e2e.esbuild_node22.runfiles/_main
+2026-12-23T22:04:50.0084100Z ----
+2026-12-23T22:04:50.0084630Z Setup "setup/010-local-publish" took 6.04s...
+2026-12-23T22:04:50.0085037Z 
+2026-12-23T22:04:50.0085400Z Running setup "setup/100-global-cli" (3 of 4)...
+2026-12-23T22:04:50.0086358Z ==========================================================================================
+2026-12-23T22:04:50.0087723Z Running `npm "install" "--global" "--registry=http://localhost:35155" "@angular/cli" "npm@12.0.2"` [silent]...
+2026-12-23T22:04:50.0090117Z CWD: /home/runner/.cache/bazel/_bazel_runner/f47b8283cc0f5922f9455b06771398a1/sandbox/processwrapper-sandbox/2837/execroot/_main/bazel-out/k8-fastbuild/bin/tests/e2e.esbuild_node22_/e2e.esbuild_node22.runfiles/_main
+2026-12-23T22:04:50.0091868Z ----
+2026-12-23T22:04:50.0092400Z Setup "setup/100-global-cli" took 26.22s...
+2026-12-23T22:04:50.0092798Z 
+2026-12-23T22:04:50.0093224Z Running setup "setup/200-create-project-dir" (4 of 4)...
+2026-12-23T22:04:50.0095534Z   Using "/home/runner/.cache/bazel/_bazel_runner/f47b8283cc0f5922f9455b06771398a1/sandbox/processwrapper-sandbox/2837/execroot/_main/_tmp/e32b89f762fb8aec700eb8dd7a862ffc/angular-cli-e2e-LdN3YX/e2e-test" as temporary directory for a new project.
+2026-12-23T22:04:50.0097643Z ----
+2026-12-23T22:04:50.0098214Z Setup "setup/200-create-project-dir" took 0.00s...
+2026-12-23T22:04:50.0098644Z 
+2026-12-23T22:04:50.0099136Z Running initializer "initialize/300-log-environment" (1 of 2)...
+2026-12-23T22:04:50.0099842Z Environment:
+2026-12-23T22:04:50.0113379Z   LEGACY_CLI__package-tars: {"@angular/build":{"path":"packages/angular/build/npm_package_archive.tgz","name":"@angular/build","version":"22.4.0-next.1"},"@angular/cli":{"path":"packages/angular/cli/npm_package_archive.tgz","name":"@angular/cli","version":"22.4.0-next.1"},"@angular/create":{"path":"packages/angular/create/npm_package_archive.tgz","name":"@angular/create","version":"22.4.0-next.1"},"@angular/ssr":{"path":"packages/angular/ssr/npm_package_archive.tgz","name":"@angular/ssr","version":"22.4.0-next.1"},"@angular/pwa":{"path":"packages/angular/pwa/npm_package_archive.tgz","name":"@angular/pwa","version":"22.4.0-next.1"},"@angular-devkit/architect":{"path":"packages/angular_devkit/architect/npm_package_archive.tgz","name":"@angular-devkit/architect","version":"0.2204.0-next.1"},"@angular-devkit/build-angular":{"path":"packages/angular_devkit/build_angular/npm_package_archive.tgz","name":"@angular-devkit/build-angular","version":"22.4.0-next.1"},"@angular-devkit/build-webpack":{"path":"packages/angular_devkit/build_webpack/npm_package_archive.tgz","name":"@angular-devkit/build-webpack","version":"0.2204.0-next.1"},"@angular-devkit/core":{"path":"packages/angular_devkit/core/npm_package_archive.tgz","name":"@angular-devkit/core","version":"22.4.0-next.1"},"@angular-devkit/schematics":{"path":"packages/angular_devkit/schematics/npm_package_archive.tgz","name":"@angular-devkit/schematics","version":"22.4.0-next.1"},"@angular-devkit/schematics-cli":{"path":"packages/angular_devkit/schematics_cli/npm_package_archive.tgz","name":"@angular-devkit/schematics-cli","version":"22.4.0-next.1"},"@ngtools/webpack":{"path":"packages/ngtools/webpack/npm_package_archive.tgz","name":"@ngtools/webpack","version":"22.4.0-next.1"},"@schematics/angular":{"path":"packages/schematics/angular/npm_package_archive.tgz","name":"@schematics/angular","version":"22.4.0-next.1"}}
+2026-12-23T22:04:50.0126483Z   LEGACY_CLI__projects-root: "/home/runner/.cache/bazel/_bazel_runner/f47b8283cc0f5922f9455b06771398a1/sandbox/processwrapper-sandbox/2837/execroot/_main/_tmp/e32b89f762fb8aec700eb8dd7a862ffc/angular-cli-e2e-LdN3YX/e2e-test"
+2026-12-23T22:04:50.0128574Z   LEGACY_CLI__package-secure-registry: "http://localhost:38823"
+2026-12-23T22:04:50.0389141Z   CREATE src/main.server.ts (292 bytes)
+2026-12-23T22:04:50.0389841Z   CREATE src/app/app.config.server.ts (426 bytes)
+2026-12-23T22:04:50.0390601Z   CREATE src/app/app.routes.server.ts (166 bytes)
+2026-12-23T22:04:50.0391290Z   CREATE src/server.ts (1609 bytes)
+2026-12-23T22:04:50.0391892Z   UPDATE angular.json (2586 bytes)
+2026-12-23T22:04:50.0392510Z   UPDATE tsconfig.app.json (416 bytes)
+2026-12-23T22:04:50.0393126Z   UPDATE package.json (1380 bytes)
+2026-12-23T22:04:50.0393747Z   UPDATE src/app/app.config.ts (406 bytes)
+2026-12-23T22:04:50.0394672Z ==========================================================================================
+2026-12-23T22:04:50.0395370Z Running `npm "install"` [silent]...
+2026-12-23T22:04:50.0397590Z CWD: /home/runner/.cache/bazel/_bazel_runner/f47b8283cc0f5922f9455b06771398a1/sandbox/processwrapper-sandbox/2837/execroot/_main/_tmp/e32b89f762fb8aec700eb8dd7a862ffc/angular-cli-e2e-LdN3YX/e2e-test/test-project
+2026-12-23T22:04:50.0399490Z ==========================================================================================
+2026-12-23T22:04:50.0400228Z Running `ng "generate" "component" "home"`...
+2026-12-23T22:04:50.0402526Z CWD: /home/runner/.cache/bazel/_bazel_runner/f47b8283cc0f5922f9455b06771398a1/sandbox/processwrapper-sandbox/2837/execroot/_main/_tmp/e32b89f762fb8aec700eb8dd7a862ffc/angular-cli-e2e-LdN3YX/e2e-test/test-project
+2026-12-23T22:04:50.0404454Z   CREATE src/app/home/home.css (0 bytes)
+2026-12-23T22:04:50.0405175Z   CREATE src/app/home/home.spec.ts (518 bytes)
+2026-12-23T22:04:50.0406551Z   CREATE src/app/home/home.ts (177 bytes)
+2026-12-23T22:04:50.0407266Z   CREATE src/app/home/home.html (19 bytes)
+2026-12-23T22:04:50.0408143Z ==========================================================================================
+2026-12-23T22:04:50.0409233Z Running `ng "build" "--configuration=production" "--prerender"` [silent]...
+2026-12-23T22:04:50.0411659Z CWD: /home/runner/.cache/bazel/_bazel_runner/f47b8283cc0f5922f9455b06771398a1/sandbox/processwrapper-sandbox/2837/execroot/_main/_tmp/e32b89f762fb8aec700eb8dd7a862ffc/angular-cli-e2e-LdN3YX/e2e-test/test-project
+2026-12-23T22:04:50.0413712Z ==========================================================================================
+2026-12-23T22:04:50.0414540Z Running `/usr/bin/git "clean" "-df"` [silent]...
+2026-12-23T22:04:50.0417072Z CWD: /home/runner/.cache/bazel/_bazel_runner/f47b8283cc0f5922f9455b06771398a1/sandbox/processwrapper-sandbox/2837/execroot/_main/_tmp/e32b89f762fb8aec700eb8dd7a862ffc/angular-cli-e2e-LdN3YX/e2e-test/test-project
+2026-12-23T22:04:50.0419073Z ==========================================================================================
+2026-12-23T22:04:50.0419905Z Running `/usr/bin/git "reset" "--hard"` [silent]...
+2026-12-23T22:04:50.0422094Z CWD: /home/runner/.cache/bazel/_bazel_runner/f47b8283cc0f5922f9455b06771398a1/sandbox/processwrapper-sandbox/2837/execroot/_main/_tmp/e32b89f762fb8aec700eb8dd7a862ffc/angular-cli-e2e-LdN3YX/e2e-test/test-project
+2026-12-23T22:04:50.0423819Z ----
+2026-12-23T22:04:50.0424499Z Test "tests/build/prerender/http-requests-assets" took 14.89s...
+2026-12-23T22:04:50.0425026Z 
+2026-12-23T22:04:50.0425573Z Running test "tests/build/styles/bootstrap" (3 of 6) [20:24] (69/157)...
+2026-12-23T22:04:50.0427134Z ==========================================================================================
+2026-12-23T22:04:50.0427926Z Running `npm "install" "bootstrap@5"` [silent]...
+2026-12-23T22:04:50.0430024Z CWD: /home/runner/.cache/bazel/_bazel_runner/f47b8283cc0f5922f9455b06771398a1/sandbox/processwrapper-sandbox/2837/execroot/_main/_tmp/e32b89f762fb8aec700eb8dd7a862ffc/angular-cli-e2e-LdN3YX/e2e-test/test-project
+2026-12-23T22:04:50.0431906Z ==========================================================================================
+2026-12-23T22:04:50.0432590Z Running `ng "build"` [silent]...
+2026-12-23T22:04:50.0433386Z [32mINFO: [0mFound 1 test target...
+2026-12-23T22:04:50.0434047Z Target //tests:e2e.esbuild_node22 up-to-date:
+2026-12-23T22:04:50.0434761Z   dist/bin/tests/e2e.esbuild_node22_/e2e.esbuild_node22
+2026-12-23T22:04:50.0437617Z CWD: /home/runner/.cache/bazel/_bazel_runner/f47b8283cc0f5922f9455b06771398a1/sandbox/processwrapper-sandbox/2837/execroot/_main/_tmp/e32b89f762fb8aec700eb8dd7a862ffc/angular-cli-e2e-LdN3YX/e2e-test/test-project
+2026-12-23T22:04:50.0439584Z Test Process error Error: Process exit error - "ng build": 1...
+2026-12-23T22:04:50.0440074Z 
+2026-12-23T22:04:50.0440230Z STDOUT:
+2026-12-23T22:04:50.0441033Z Application bundle generation failed. [1.979 seconds] - 2026-12-23T22:04:46.390Z
+2026-12-23T22:04:50.0441618Z 
+2026-12-23T22:04:50.0441813Z 
+2026-12-23T22:04:50.0441828Z 
+2026-12-23T22:04:50.0441992Z STDERR:
+2026-12-23T22:04:50.0444808Z Warning: Failed to detect linux-musl, fallback to linux-gnu: /home/runner/.cache/bazel/_bazel_runner/f47b8283cc0f5922f9455b06771398a1/sandbox/processwrapper-sandbox/2837/execroot/_main/bazel-out/k8-fastbuild/bin/tests/e2e.esbuild_node22_/e2e.esbuild_node22.runfiles/aspect_rules_js+/js/private/node_bin/node is not an ELF file.
+2026-12-23T22:04:50.0447563Z ▲ [WARNING] Deprecation [plugin angular-sass]
+2026-12-23T22:04:50.0447951Z 
+2026-12-23T22:04:50.0448145Z     src/styles.scss:2:14:
+2026-12-23T22:04:50.0448797Z       2 │       @import 'bootstrap/scss/bootstrap';
+2026-12-23T22:04:50.0449394Z         ╵               ^
+2026-12-23T22:04:50.0449650Z 
+2026-12-23T22:04:50.0449663Z 
+2026-12-23T22:04:50.0450117Z   Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+2026-12-23T22:04:50.0450788Z   
+2026-12-23T22:04:50.0451379Z   More info and automated migrator: https://sass-lang.com/d/import
+2026-12-23T22:04:50.0451892Z 
+2026-12-23T22:04:50.0452236Z   The plugin "angular-sass" was triggered by this import
+2026-12-23T22:04:50.0452661Z 
+2026-12-23T22:04:50.0452905Z     angular:styles/global:styles:1:8:
+2026-12-23T22:04:50.0453539Z       1 │ @import "src/styles.scss";
+2026-12-23T22:04:50.0454124Z         ╵         ~~~~~~~~~~~~~~~~~
+2026-12-23T22:04:50.0454436Z 
+2026-12-23T22:04:50.0454449Z 
+2026-12-23T22:04:50.0454929Z ✘ [ERROR] Error: Undefined operation "red(#0d6efd) > 0".
+2026-12-23T22:04:50.0455519Z     ╷
+2026-12-23T22:04:50.0456891Z 263 │   $sign: if($dividend > 0 and $divisor > 0 or $dividend < 0 and $divisor < 0, 1, -1);
+2026-12-23T22:04:50.0457763Z     │             ^^^^^^^^^^^^^
+2026-12-23T22:04:50.0458210Z     ╵
+2026-12-23T22:04:50.0458739Z   ../../../../../../bootstrap/scss/_functions.scss 263:13  divide()
+2026-12-23T22:04:50.0459556Z   ../../../../../../bootstrap/scss/_functions.scss 191:16  luminance()
+2026-12-23T22:04:50.0460421Z   ../../../../../../bootstrap/scss/_functions.scss 174:8   contrast-ratio()
+2026-12-23T22:04:50.0461298Z   ../../../../../../bootstrap/scss/_functions.scss 159:22  color-contrast()
+2026-12-23T22:04:50.0462130Z   ../../../../../../bootstrap/scss/_variables.scss 846:42  @import
+2026-12-23T22:04:50.0462894Z   ../../../../../../bootstrap/scss/bootstrap.scss 8:9      @import
+2026-12-23T22:04:50.0463823Z   ../../../../../../../src/styles.scss 2:15                root stylesheet [plugin angular-sass]
+2026-12-23T22:04:50.0464434Z 
+2026-12-23T22:04:50.0464768Z     node_modules/bootstrap/scss/_functions.scss:263:12:
+2026-12-23T22:04:50.0465964Z       263 │   $sign: if($dividend > 0 and $divisor > 0 or $dividend < 0 and $...
+2026-12-23T22:04:50.0468586Z           ╵             ^
+2026-12-23T22:04:50.0468900Z 
+2026-12-23T22:04:50.0468915Z 
+2026-12-23T22:04:50.0469321Z   The plugin "angular-sass" was triggered by this import
+2026-12-23T22:04:50.0469807Z 
+2026-12-23T22:04:50.0470094Z     angular:styles/global:styles:1:8:
+2026-12-23T22:04:50.0470822Z       1 │ @import "src/styles.scss";
+2026-12-23T22:04:50.0471497Z         ╵         ~~~~~~~~~~~~~~~~~
+2026-12-23T22:04:50.0471835Z 
+2026-12-23T22:04:50.0471849Z 
+2026-12-23T22:04:50.0471862Z 
+2026-12-23T22:04:50.0471873Z 
+2026-12-23T22:04:50.0473967Z     at _exec (/home/runner/.cache/bazel/_bazel_runner/f47b8283cc0f5922f9455b06771398a1/sandbox/processwrapper-sandbox/2837/execroot/_main/bazel-out/k8-fastbuild/bin/tests/e2e.esbuild_node22_/e2e.esbuild_node22.runfiles/_main/tests/runner_bundled_out/process-Cb5WGDeh.js:172:20)
+2026-12-23T22:04:50.0478234Z     at silentNg (/home/runner/.cache/bazel/_bazel_runner/f47b8283cc0f5922f9455b06771398a1/sandbox/processwrapper-sandbox/2837/execroot/_main/bazel-out/k8-fastbuild/bin/tests/e2e.esbuild_node22_/e2e.esbuild_node22.runfiles/_main/tests/runner_bundled_out/process-Cb5WGDeh.js:410:13)
+2026-12-23T22:04:50.0482619Z     at ng (/home/runner/.cache/bazel/_bazel_runner/f47b8283cc0f5922f9455b06771398a1/sandbox/processwrapper-sandbox/2837/execroot/_main/bazel-out/k8-fastbuild/bin/tests/e2e.esbuild_node22_/e2e.esbuild_node22.runfiles/_main/tests/runner_bundled_out/process-Cb5WGDeh.js:400:17)
+2026-12-23T22:04:50.0486926Z     at default_1 (/home/runner/.cache/bazel/_bazel_runner/f47b8283cc0f5922f9455b06771398a1/sandbox/processwrapper-sandbox/2837/execroot/_main/bazel-out/k8-fastbuild/bin/tests/e2e.esbuild_node22_/e2e.esbuild_node22.runfiles/_main/tests/runner_bundled_out/e2e/tests/build/styles/bootstrap.js:46:29)
+2026-12-23T22:04:50.0491129Z     at async /home/runner/.cache/bazel/_bazel_runner/f47b8283cc0f5922f9455b06771398a1/sandbox/processwrapper-sandbox/2837/execroot/_main/bazel-out/k8-fastbuild/bin/tests/e2e.esbuild_node22_/e2e.esbuild_node22.runfiles/_main/tests/runner_bundled_out/e2e/utils/test_process.js:41:10
+2026-12-23T22:04:50.0493141Z 
+2026-12-23T22:04:50.0493156Z 
+2026-12-23T22:04:50.0493537Z Test "tests/build/styles/bootstrap" failed...
+2026-12-23T22:04:50.0499294Z Process error - "/home/runner/.cache/bazel/_bazel_runner/f47b8283cc0f5922f9455b06771398a1/sandbox/processwrapper-sandbox/2837/execroot/_main/bazel-out/k8-fastbuild/bin/tests/e2e.esbuild_node22_/e2e.esbuild_node22.runfiles/_main/tests/runner_bundled_out/e2e/utils/test_process.js,/home/runner/.cache/bazel/_bazel_runner/f47b8283cc0f5922f9455b06771398a1/sandbox/processwrapper-sandbox/2837/execroot/_main/bazel-out/k8-fastbuild/bin/tests/e2e.esbuild_node22_/e2e.esbuild_node22.runfiles/_main/tests/runner_bundled_out/e2e/tests/build/styles/bootstrap
+2026-12-23T22:04:50.0501563Z ================================================================================
+2026-12-23T22:04:50.1210969Z [32mINFO: [0mElapsed time: 403.522s, Critical Path: 359.05s
+2026-12-23T22:04:50.1215012Z [32mINFO: [0m5877 processes: 5 action cache hit, 1412 remote cache hit, 3036 internal, 1384 processwrapper-sandbox, 45 remote.
+2026-12-23T22:04:50.1217224Z [32mINFO: [0mBuild completed, 1 test FAILED, 5877 total actions
+2026-12-23T22:04:50.1218220Z [32mINFO:[0m 
+2026-12-23T22:04:50.1254679Z //tests:e2e.esbuild_node22                                               [0m[31m[1mFAILED[0m in 2 out of 5 in 267.0s
+2026-12-23T22:04:50.1256331Z   Stats over 5 runs: max = 267.0s, min = 120.4s, avg = 226.3s, dev = 55.9s
+2026-12-23T22:04:50.1258277Z   /home/runner/.cache/bazel/_bazel_runner/f47b8283cc0f5922f9455b06771398a1/execroot/_main/bazel-out/k8-fastbuild/testlogs/tests/e2e.esbuild_node22/shard_1_of_4/test.log
+2026-12-23T22:04:50.1261040Z   /home/runner/.cache/bazel/_bazel_runner/f47b8283cc0f5922f9455b06771398a1/execroot/_main/bazel-out/k8-fastbuild/testlogs/tests/e2e.esbuild_node22/shard_1_of_4/test_attempts/attempt_1.log
+2026-12-23T22:04:50.1278035Z 
+2026-12-23T22:04:50.1279184Z Executed 1 out of 1 test: [0m[31m[1m1 fails locally[0m.
+2026-12-23T22:04:50.1280893Z There were tests whose specified size is too big. Use the --test_verbose_timeout_warnings command line option to see which ones these are.
+2026-12-23T22:04:50.4136832Z [32mINFO: [0mBuild Event Protocol files produced successfully.
+2026-12-23T22:04:50.4370351Z [0m[ELIFECYCLE] Command failed with exit code 3.
+2026-12-23T22:04:50.4425654Z ##[error]Process completed with exit code 3.
+2026-12-23T22:04:50.4519262Z Post job cleanup.
+2026-12-23T22:04:50.4954447Z ##[error]▲ [WARNING] Deprecation [plugin angular-sass]
+    src/styles.scss:2:14:
+      2 │       @import 'bootstrap/scss/bootstrap';
+        ╵               ^
+  Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+  More info and automated migrator: https://sass-lang.com/d/import
+  The plugin "angular-sass" was triggered by this import
+    angular:styles/global:styles:1:8:
+      1 │ @import "src/styles.scss";
+        ╵         ~~~~~~~~~~~~~~~~~
+✘ [ERROR] Error: Undefined operation "red(#0d6efd) > 0".
+    ╷
+263 │   $sign: if($dividend > 0 and $divisor > 0 or $dividend < 0 and $divisor < 0, 1, -1);
+    │             ^^^^^^^^^^^^^
+    ╵
+  ../../../../../../bootstrap/scss/_functions.scss 263:13  divide()
+  ../../../../../../bootstrap/scss/_functions.scss 191:16  luminance()
+  ../../../../../../bootstrap/scss/_functions.scss 174:8   contrast-ratio()
+  ../../../../../../bootstrap/scss/_functions.scss 159:22  color-contrast()
+  ../../../../../../bootstrap/scss/_variables.scss 846:42  @import
+  ../../../../../../bootstrap/scss/bootstrap.scss 8:9      @import
+  ../../../../../../../src/styles.scss 2:15                root stylesheet [plugin angular-sass]
+    node_modules/bootstrap/scss/_functions.scss:263:12:
+      263 │   $sign: if($dividend > 0 and $divisor > 0 or $dividend < 0 and $...
+          ╵             ^
+  The plugin "angular-sass" was triggered by this import
+    angular:styles/global:styles:1:8:
+      1 │ @import "src/styles.scss";
+        ╵         ~~~~~~~~~~~~~~~~~
+    at _exec (/home/runner/.cache/bazel/_bazel_runner/f47b8283cc0f5922f9455b06771398a1/sandbox/processwrapper-sandbox/2837/execroot/_main/bazel-out/k8-fastbuild/bin/tests/e2e.esbuild_node22_/e2e.esbuild_node22.runfiles/_main/tests/runner_bundled_out/process-Cb5WGDeh.js:172:20)
+    at silentNg (/home/runner/.cache/bazel/_bazel_runner/f47b8283cc0f5922f9455b06771398a1/sandbox/processwrapper-sandbox/2837/execroot/_main/bazel-out/k8-fastbuild/bin/tests/e2e.esbuild_node22_/e2e.esbuild_node22.runfiles/_main/tests/runner_bundled_out/process-Cb5WGDeh.js:410:13)
+    at ng (/home/runner/.cache/bazel/_bazel_runner/f47b8283cc0f5922f9455b06771398a1/sandbox/processwrapper-sandbox/2837/execroot/_main/bazel-out/k8-fastbuild/bin/tests/e2e.esbuild_node22_/e2e.esbuild_node22.runfiles/_main/tests/runner_bundled_out/process-Cb5WGDeh.js:400:17)
+    at default_1 (/home/runner/.cache/bazel/_bazel_runner/f47b8283cc0f5922f9455b06771398a1/sandbox/processwrapper-sandbox/2837/execroot/_main/bazel-out/k8-fastbuild/bin/tests/e2e.esbuild_node22_/e2e.esbuild_node22.runfiles/_main/tests/runner_bundled_out/e2e/tests/build/styles/bootstrap.js:46:29)
+    at async /home/runner/.cache/bazel/_bazel_runner/f47b8283cc0f5922f9455b06771398a1/sandbox/processwrapper-sandbox/2837/execroot/_main/bazel-out/k8-fastbuild/bin/tests/e2e.esbuild_node22_/e2e.esbuild_node22.runfiles/_main/tests/runner_bundled_out/e2e/utils/test_process.js:41:10
+Test "tests/build/styles/bootstrap" failed...
+Process error - "/home/runner/.cache/bazel/_bazel_runner/f47b8283cc0f5922f9455b06771398a1/sandbox/processwrapper-sandbox/2837/execroot/_main/bazel-out/k8-fastbuild/bin/tests/e2e.esbuild_node22_/e2e.esbuild_node22.runfiles/_main/tests/runner_bundled_out/e2e/utils/test_process.js,/home/runner/.cache/bazel/_bazel_runner/f47b8283cc0f5922f9455b06771398a1/sandbox/processwrapper-sandbox/2837/execroot/_main/bazel-out/k8-fastbuild/bin/tests/e2e.esbuild_node22_/e2e.esbuild_node22.runfiles/_main/tests/runner_bundled_out/e2e/tests/build/styles/bootstrap
+2026-12-23T22:04:50.5054070Z Post job cleanup.
+2026-12-23T22:04:50.5058570Z ##[start-action display=Configure action caching for bazel repository cache;id=__aa971870-acf0-4baf-b29d-f0ee4cfe1262.__actions_cache_2]
+2026-12-23T22:04:50.5061932Z ##[end-action id=__aa971870-acf0-4baf-b29d-f0ee4cfe1262.__actions_cache_2;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-12-23T22:04:50.5064301Z ##[start-action display=Configure action caching for bazel version downloaded by bazelisk;id=__aa971870-acf0-4baf-b29d-f0ee4cfe1262.__actions_cache]
+2026-12-23T22:04:50.5066907Z ##[end-action id=__aa971870-acf0-4baf-b29d-f0ee4cfe1262.__actions_cache;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-12-23T22:04:50.5155510Z Post job cleanup.
+2026-12-23T22:04:50.5160142Z ##[start-action display=Run actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce;id=__a70e87c3-c313-40be-abb1-113a1f2191e5.__actions_setup-node]
+2026-12-23T22:04:50.5162462Z ##[end-action id=__a70e87c3-c313-40be-abb1-113a1f2191e5.__actions_setup-node;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-12-23T22:04:50.5164703Z ##[start-action display=Run pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115;id=__a70e87c3-c313-40be-abb1-113a1f2191e5.__pnpm_action-setup]
+2026-12-23T22:04:50.5201977Z Post job cleanup.
+2026-12-23T22:04:50.6810249Z Pruning is unnecessary.
+2026-12-23T22:04:50.6815470Z Cache hit occurred on the primary key pnpm-cache-Linux-x64-7ccb2f960b16bf9b247a0a3f1ff73850520288af61646bbb848c5a9c4d663db4, not saving cache.
+2026-12-23T22:04:50.6893054Z ##[end-action id=__a70e87c3-c313-40be-abb1-113a1f2191e5.__pnpm_action-setup;outcome=success;conclusion=success;duration_ms=172]
+2026-12-23T22:04:50.6912239Z ##[start-action display=Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1;id=__a70e87c3-c313-40be-abb1-113a1f2191e5.__actions_checkout]
+2026-12-23T22:04:50.6974628Z Post job cleanup.
+2026-12-23T22:04:50.7882679Z [command]/usr/bin/git version
+2026-12-23T22:04:50.7924108Z git version 2.56.1
+2026-12-23T22:04:50.7954459Z Copying '/home/runner/.gitconfig' to '/home/runner/work/_temp/98943b0f-651b-4c4e-b87c-6247f5c538b0/.gitconfig'
+2026-12-23T22:04:50.7963947Z Temporarily overriding HOME='/home/runner/work/_temp/98943b0f-651b-4c4e-b87c-6247f5c538b0' before making global git config changes
+2026-12-23T22:04:50.7965342Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-23T22:04:50.7969164Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/angular-cli/angular-cli
+2026-12-23T22:04:50.8007072Z Removing SSH command configuration
+2026-12-23T22:04:50.8013362Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-23T22:04:50.8049756Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-23T22:04:50.8349941Z Removing HTTP extra header
+2026-12-23T22:04:50.8355470Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-23T22:04:50.8392521Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-23T22:04:50.8679992Z Removing includeIf entries pointing to credentials config files
+2026-12-23T22:04:50.8688941Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-23T22:04:50.8733729Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-23T22:04:50.9148635Z ##[end-action id=__a70e87c3-c313-40be-abb1-113a1f2191e5.__actions_checkout;outcome=success;conclusion=success;duration_ms=223]
+2026-12-23T22:04:50.9243764Z Cleaning up orphan processes
+2026-12-23T22:04:50.9624305Z Terminate orphan process: pid (2839) (java.lang=ALL-UNNAMED)

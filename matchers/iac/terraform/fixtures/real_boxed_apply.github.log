@@ -1,0 +1,323 @@
+2026-12-22T11:12:43.4037596Z Current runner version: '2.338.2'
+2026-12-22T11:12:43.4065369Z ##[group]Runner Image Provisioner
+2026-12-22T11:12:43.4066489Z Hosted Compute Agent
+2026-12-22T11:12:43.4067119Z Version: 20261207.648
+2026-12-22T11:12:43.4068247Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+2026-12-22T11:12:43.4069038Z Build Date: 2026-12-07T12:11:09Z
+2026-12-22T11:12:43.4069778Z Worker ID: {008b0bc2-9d59-4226-828c-f19607fbc81e}
+2026-12-22T11:12:43.4070518Z Region: eastus
+2026-12-22T11:12:43.4071092Z Cloud: Azure
+2026-12-22T11:12:43.4071674Z ##[endgroup]
+2026-12-22T11:12:43.4073317Z ##[group]Operating System
+2026-12-22T11:12:43.4074045Z Ubuntu
+2026-12-22T11:12:43.4074603Z 26.04.1
+2026-12-22T11:12:43.4075135Z LTS
+2026-12-22T11:12:43.4075701Z ##[endgroup]
+2026-12-22T11:12:43.4076248Z ##[group]Runner Image
+2026-12-22T11:12:43.4076925Z Image: ubuntu-26.04
+2026-12-22T11:12:43.4077850Z Version: 20261214.36.1
+2026-12-22T11:12:43.4079217Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261214.36/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-22T11:12:43.4080795Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261214.36
+2026-12-22T11:12:43.4081856Z ##[endgroup]
+2026-12-22T11:12:43.4083209Z ##[group]GITHUB_TOKEN Permissions
+2026-12-22T11:12:43.4085607Z Contents: read
+2026-12-22T11:12:43.4086370Z Metadata: read
+2026-12-22T11:12:43.4087163Z PullRequests: write
+2026-12-22T11:12:43.4088213Z ##[endgroup]
+2026-12-22T11:12:45.4057521Z ##[endgroup]
+2026-12-22T11:12:45.4058769Z Complete job name: terraform (development, plan_apply, root) / plan root
+2026-12-22T11:12:45.5088002Z ##[group]Run echo "application=nomis"
+2026-12-22T11:12:45.5146553Z ##[endgroup]
+2026-12-22T11:12:45.5603715Z ##[group]Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+2026-12-22T11:12:45.5632551Z ##[endgroup]
+2026-12-22T11:12:45.6711295Z ##[endgroup]
+2026-12-22T11:12:45.6807974Z ##[endgroup]
+2026-12-22T11:12:45.7032811Z ##[endgroup]
+2026-12-22T11:12:45.7072423Z ##[endgroup]
+2026-12-22T11:12:45.8414897Z ##[endgroup]
+2026-12-22T11:12:47.0245122Z ##[endgroup]
+2026-12-22T11:12:47.0249870Z ##[endgroup]
+2026-12-22T11:12:47.5137124Z ##[endgroup]
+2026-12-22T11:12:47.6002455Z ##[group]Run SKIP_PLAN_EVALUATOR=$(jq -c '.' "${GITHUB_WORKSPACE}/${SKIP_PLAN_EVALUATOR_FILE}")
+2026-12-22T11:12:47.6059293Z ##[endgroup]
+2026-12-22T11:12:47.6506566Z ##[group]Run ministryofjustice/modernisation-platform-github-actions/decrypt-secrets@5ec14e836f3de882a84f1c0b919645846a9d4f8e
+2026-12-22T11:12:47.6574684Z ##[endgroup]
+2026-12-22T11:12:47.6675667Z ##[group]Run mask_plain_secret() {
+2026-12-22T11:12:47.6839632Z [36;1mmask_plain_secret "$nuke_account_ids_decrypt"[0m
+2026-12-22T11:12:47.6840233Z [36;1mwrite_env_var "NUKE_ACCOUNT_IDS" "$nuke_account_ids_decrypt"[0m
+2026-12-22T11:12:47.6840650Z [36;1mfi[0m
+2026-12-22T11:12:47.6840885Z [36;1m[0m
+2026-12-22T11:12:47.6841123Z [36;1mif [ -n "" ]; then[0m
+2026-12-22T11:12:47.6841922Z [36;1mnuke_rebuild_account_ids_decrypt=$(gpg --decrypt --quiet --batch --passphrase "***" --output - <(echo "" | base64 --decode))[0m
+2026-12-22T11:12:47.6842609Z [36;1mmask_plain_secret "$nuke_rebuild_account_ids_decrypt"[0m
+2026-12-22T11:12:47.6843137Z [36;1mwrite_env_var "NUKE_REBUILD_ACCOUNT_IDS" "$nuke_rebuild_account_ids_decrypt"[0m
+2026-12-22T11:12:47.6843596Z [36;1mfi[0m
+2026-12-22T11:12:47.6843830Z [36;1m[0m
+2026-12-22T11:12:47.6844081Z [36;1mif [ -n "" ]; then[0m
+2026-12-22T11:12:47.6844865Z [36;1mnuke_account_blocklist_decrypt=$(gpg --decrypt --quiet --batch --passphrase "***" --output - <(echo "" | base64 --decode))[0m
+2026-12-22T11:12:47.6845549Z [36;1mmask_plain_secret "$nuke_account_blocklist_decrypt"[0m
+2026-12-22T11:12:47.6846074Z [36;1mwrite_env_var "NUKE_ACCOUNT_BLOCKLIST" "$nuke_account_blocklist_decrypt"[0m
+2026-12-22T11:12:47.6846518Z [36;1mfi[0m
+2026-12-22T11:12:47.6846752Z [36;1m[0m
+2026-12-22T11:12:47.6846989Z [36;1mif [ -n "" ]; then[0m
+2026-12-22T11:12:47.6847921Z [36;1mmp_github_app_client_id_decrypt=$(gpg --decrypt --quiet --batch --passphrase "***" --output - <(echo "" | base64 --decode))[0m
+2026-12-22T11:12:47.6848609Z [36;1mmask_plain_secret "$mp_github_app_client_id_decrypt"[0m
+2026-12-22T11:12:47.6849129Z [36;1mwrite_env_var "MP_GITHUB_APP_CLIENT_ID" "$mp_github_app_client_id_decrypt"[0m
+2026-12-22T11:12:47.6849720Z [36;1mfi[0m
+2026-12-22T11:12:47.6849952Z [36;1m[0m
+2026-12-22T11:12:47.6850301Z [36;1m# Note - use this method where the input is plain text and not json[0m
+2026-12-22T11:12:47.6850735Z [36;1mif [ -n "" ]; then[0m
+2026-12-22T11:12:47.6851016Z [36;1m  set +x[0m
+2026-12-22T11:12:47.6851783Z [36;1m  mp_github_app_private_key_decrypt=$(gpg --decrypt --quiet --batch --passphrase "***" --output - <(echo "" | base64 --decode))[0m
+2026-12-22T11:12:47.6852495Z [36;1m  mask_plain_secret "$mp_github_app_private_key_decrypt"[0m
+2026-12-22T11:12:47.6853049Z [36;1m  write_env_var "MP_GITHUB_APP_PRIVATE_KEY" "$mp_github_app_private_key_decrypt"[0m
+2026-12-22T11:12:47.6853505Z [36;1mfi[0m
+2026-12-22T11:12:47.6895663Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-22T11:12:47.6896077Z env:
+2026-12-22T11:12:47.6896348Z   ACCOUNT_NAME: nomis-development
+2026-12-22T11:12:47.6896687Z   WORKSPACE_NAME: nomis-development
+2026-12-22T11:12:47.6899120Z   SKIP_PLAN_EVALUATOR: ["cloud-platform-development","cloud-platform-preproduction","cloud-platform-nonlive","cloud-platform-live","data-platform-development","data-platform-test","data-platform-preproduction","data-platform-production","laa-workspaces-development","laa-new-workspaces-development","container-platform-octo-nonlive","container-platform-octo-live","container-platform-laa-nonlive","container-platform-laa-live","container-platform-hmpps-nonlive","container-platform-hmpps-live","container-platform-cd-nonlive","container-platform-cd-live"]
+2026-12-22T11:12:47.6901520Z   SKIP_PLAN_EVALUATOR_FILE: .github/config/skip-plan-evaluator-workspaces.json
+2026-12-22T11:12:47.6901984Z ##[endgroup]
+2026-12-22T11:12:47.9982929Z ##[end-action id=__ministryofjustice_modernisation-platform-github-actions.__run;outcome=success;conclusion=success;duration_ms=334]
+2026-12-22T11:12:48.0025420Z ##[group]Run echo "GITHUB_TOKEN=$GITHUB_CI_USER_ENVIRONMENTS_REPO_PAT" >> $GITHUB_ENV
+2026-12-22T11:12:48.0026098Z [36;1mecho "GITHUB_TOKEN=$GITHUB_CI_USER_ENVIRONMENTS_REPO_PAT" >> $GITHUB_ENV[0m
+2026-12-22T11:12:48.0064845Z shell: /usr/bin/bash -e {0}
+2026-12-22T11:12:48.0065144Z env:
+2026-12-22T11:12:48.0065381Z   ACCOUNT_NAME: nomis-development
+2026-12-22T11:12:48.0065691Z   WORKSPACE_NAME: nomis-development
+2026-12-22T11:12:48.0068252Z   SKIP_PLAN_EVALUATOR: ["cloud-platform-development","cloud-platform-preproduction","cloud-platform-nonlive","cloud-platform-live","data-platform-development","data-platform-test","data-platform-preproduction","data-platform-production","laa-workspaces-development","laa-new-workspaces-development","container-platform-octo-nonlive","container-platform-octo-live","container-platform-laa-nonlive","container-platform-laa-live","container-platform-hmpps-nonlive","container-platform-hmpps-live","container-platform-cd-nonlive","container-platform-cd-live"]
+2026-12-22T11:12:48.0070709Z   SKIP_PLAN_EVALUATOR_FILE: .github/config/skip-plan-evaluator-workspaces.json
+2026-12-22T11:12:48.0118830Z   ENVIRONMENT_MANAGEMENT: ***
+2026-12-22T11:12:48.0119656Z   GITHUB_CI_USER_ENVIRONMENTS_REPO_PAT: ***
+2026-12-22T11:12:48.0119977Z ##[endgroup]
+2026-12-22T11:12:48.0226276Z ##[group]Run ACCOUNT_NUMBER=$(jq -r -e --arg account_name "${ACCOUNT_NAME}" '.account_ids[$account_name]' <<< $ENVIRONMENT_MANAGEMENT)
+2026-12-22T11:12:48.0227514Z [36;1mACCOUNT_NUMBER=$(jq -r -e --arg account_name "${ACCOUNT_NAME}" '.account_ids[$account_name]' <<< $ENVIRONMENT_MANAGEMENT)[0m
+2026-12-22T11:12:48.0228146Z [36;1mecho "::add-mask::$ACCOUNT_NUMBER"[0m
+2026-12-22T11:12:48.0228529Z [36;1mecho "ACCOUNT_NUMBER=${ACCOUNT_NUMBER}" >> $GITHUB_ENV[0m
+2026-12-22T11:12:48.0268288Z shell: /usr/bin/bash -e {0}
+2026-12-22T11:12:48.0268574Z env:
+2026-12-22T11:12:48.0268809Z   ACCOUNT_NAME: nomis-development
+2026-12-22T11:12:48.0269112Z   WORKSPACE_NAME: nomis-development
+2026-12-22T11:12:48.0271417Z   SKIP_PLAN_EVALUATOR: ["cloud-platform-development","cloud-platform-preproduction","cloud-platform-nonlive","cloud-platform-live","data-platform-development","data-platform-test","data-platform-preproduction","data-platform-production","laa-workspaces-development","laa-new-workspaces-development","container-platform-octo-nonlive","container-platform-octo-live","container-platform-laa-nonlive","container-platform-laa-live","container-platform-hmpps-nonlive","container-platform-hmpps-live","container-platform-cd-nonlive","container-platform-cd-live"]
+2026-12-22T11:12:48.0274019Z   SKIP_PLAN_EVALUATOR_FILE: .github/config/skip-plan-evaluator-workspaces.json
+2026-12-22T11:12:48.0322438Z   ENVIRONMENT_MANAGEMENT: ***
+2026-12-22T11:12:48.0323193Z   GITHUB_CI_USER_ENVIRONMENTS_REPO_PAT: ***
+2026-12-22T11:12:48.0323806Z   GITHUB_TOKEN: ***
+2026-12-22T11:12:48.0324039Z ##[endgroup]
+2026-12-22T11:12:48.0459689Z ##[group]Run BACKEND_NUMBER=$(jq -r -e '.modernisation_platform_account_id' <<< $ENVIRONMENT_MANAGEMENT)
+2026-12-22T11:12:48.0460465Z [36;1mBACKEND_NUMBER=$(jq -r -e '.modernisation_platform_account_id' <<< $ENVIRONMENT_MANAGEMENT)[0m
+2026-12-22T11:12:48.0461020Z [36;1mecho "::add-mask::$BACKEND_NUMBER"[0m
+2026-12-22T11:12:48.0461410Z [36;1mecho "BACKEND_NUMBER=${BACKEND_NUMBER}" >> $GITHUB_ENV[0m
+2026-12-22T11:12:48.0499246Z shell: /usr/bin/bash -e {0}
+2026-12-22T11:12:48.0499524Z env:
+2026-12-22T11:12:48.0499757Z   ACCOUNT_NAME: nomis-development
+2026-12-22T11:12:48.0500081Z   WORKSPACE_NAME: nomis-development
+2026-12-22T11:12:48.0516656Z   SKIP_PLAN_EVALUATOR: ["cloud-platform-development","cloud-platform-preproduction","cloud-platform-nonlive","cloud-platform-live","data-platform-development","data-platform-test","data-platform-preproduction","data-platform-production","laa-workspaces-development","laa-new-workspaces-development","container-platform-octo-nonlive","container-platform-octo-live","container-platform-laa-nonlive","container-platform-laa-live","container-platform-hmpps-nonlive","container-platform-hmpps-live","container-platform-cd-nonlive","container-platform-cd-live"]
+2026-12-22T11:12:48.0519457Z   SKIP_PLAN_EVALUATOR_FILE: .github/config/skip-plan-evaluator-workspaces.json
+2026-12-22T11:12:48.0568439Z   ENVIRONMENT_MANAGEMENT: ***
+2026-12-22T11:12:48.0569176Z   GITHUB_CI_USER_ENVIRONMENTS_REPO_PAT: ***
+2026-12-22T11:12:48.0569798Z   GITHUB_TOKEN: ***
+2026-12-22T11:12:48.0570091Z   ACCOUNT_NUMBER: ***
+2026-12-22T11:12:48.0570337Z ##[endgroup]
+2026-12-22T11:12:48.0801184Z ##[group]Run aws-actions/configure-aws-credentials@e1253824e5c10ff9df46874f81ed3ec929e19cfd
+2026-12-22T11:12:48.0801736Z with:
+2026-12-22T11:12:48.0802132Z   role-to-assume: arn:aws:iam::***:role/github-actions-plan
+2026-12-22T11:12:48.0802562Z   role-session-name: githubactionsplanrolesession
+2026-12-22T11:12:48.0802909Z   aws-region: eu-west-2
+2026-12-22T11:12:48.0803178Z   audience: sts.amazonaws.com
+2026-12-22T11:12:48.0803444Z env:
+2026-12-22T11:12:48.0803669Z   ACCOUNT_NAME: nomis-development
+2026-12-22T11:12:48.0803993Z   WORKSPACE_NAME: nomis-development
+2026-12-22T11:12:48.0806268Z   SKIP_PLAN_EVALUATOR: ["cloud-platform-development","cloud-platform-preproduction","cloud-platform-nonlive","cloud-platform-live","data-platform-development","data-platform-test","data-platform-preproduction","data-platform-production","laa-workspaces-development","laa-new-workspaces-development","container-platform-octo-nonlive","container-platform-octo-live","container-platform-laa-nonlive","container-platform-laa-live","container-platform-hmpps-nonlive","container-platform-hmpps-live","container-platform-cd-nonlive","container-platform-cd-live"]
+2026-12-22T11:12:48.0808906Z   SKIP_PLAN_EVALUATOR_FILE: .github/config/skip-plan-evaluator-workspaces.json
+2026-12-22T11:12:48.0857071Z   ENVIRONMENT_MANAGEMENT: ***
+2026-12-22T11:12:48.0857997Z   GITHUB_CI_USER_ENVIRONMENTS_REPO_PAT: ***
+2026-12-22T11:12:48.0858619Z   GITHUB_TOKEN: ***
+2026-12-22T11:12:48.0858887Z   ACCOUNT_NUMBER: ***
+2026-12-22T11:12:48.0859177Z   BACKEND_NUMBER: ***
+2026-12-22T11:12:48.0859414Z ##[endgroup]
+2026-12-22T11:12:48.3166246Z Assuming role with OIDC
+2026-12-22T11:12:48.6680127Z Authenticated as assumedRoleId AROAUYVLKPTGX3HKJ7EEQ:githubactionsplanrolesession
+2026-12-22T11:12:48.9496001Z ##[group]Run hashicorp/setup-terraform@dfe3c3f87815947d99a8997f908cb6525fc44e9e
+2026-12-22T11:12:48.9496494Z with:
+2026-12-22T11:12:48.9496744Z   terraform_version: ~1
+2026-12-22T11:12:48.9497021Z   terraform_wrapper: false
+2026-12-22T11:12:48.9497663Z   cli_config_credentials_hostname: app.terraform.io
+2026-12-22T11:12:48.9498000Z env:
+2026-12-22T11:12:48.9498236Z   ACCOUNT_NAME: nomis-development
+2026-12-22T11:12:48.9498538Z   WORKSPACE_NAME: nomis-development
+2026-12-22T11:12:48.9500777Z   SKIP_PLAN_EVALUATOR: ["cloud-platform-development","cloud-platform-preproduction","cloud-platform-nonlive","cloud-platform-live","data-platform-development","data-platform-test","data-platform-preproduction","data-platform-production","laa-workspaces-development","laa-new-workspaces-development","container-platform-octo-nonlive","container-platform-octo-live","container-platform-laa-nonlive","container-platform-laa-live","container-platform-hmpps-nonlive","container-platform-hmpps-live","container-platform-cd-nonlive","container-platform-cd-live"]
+2026-12-22T11:12:48.9503117Z   SKIP_PLAN_EVALUATOR_FILE: .github/config/skip-plan-evaluator-workspaces.json
+2026-12-22T11:12:48.9550245Z   ENVIRONMENT_MANAGEMENT: ***
+2026-12-22T11:12:48.9550961Z   GITHUB_CI_USER_ENVIRONMENTS_REPO_PAT: ***
+2026-12-22T11:12:48.9551586Z   GITHUB_TOKEN: ***
+2026-12-22T11:12:48.9551857Z   ACCOUNT_NUMBER: ***
+2026-12-22T11:12:48.9552125Z   BACKEND_NUMBER: ***
+2026-12-22T11:12:48.9552394Z   AWS_DEFAULT_REGION: eu-west-2
+2026-12-22T11:12:48.9552683Z   AWS_REGION: eu-west-2
+2026-12-22T11:12:48.9552968Z   AWS_ACCESS_KEY_ID: ***
+2026-12-22T11:12:48.9553333Z   AWS_SECRET_ACCESS_KEY: ***
+2026-12-22T11:12:48.9558667Z   AWS_SESSION_TOKEN: ***
+2026-12-22T11:12:48.9558940Z ##[endgroup]
+2026-12-22T11:12:49.4115513Z [command]/usr/bin/unzip -o -q /home/runner/work/_temp/2b29581c-c7d3-4397-a908-8f9e1dd1d36c
+2026-12-22T11:12:50.2271525Z ##[group]Run terraform --version
+2026-12-22T11:12:50.2271941Z [36;1mterraform --version[0m
+2026-12-22T11:12:50.2272251Z [36;1mecho "terraform init"[0m
+2026-12-22T11:12:50.2272536Z [36;1mterraform init[0m
+2026-12-22T11:12:50.2310245Z shell: /usr/bin/bash -e {0}
+2026-12-22T11:12:50.2310541Z env:
+2026-12-22T11:12:50.2310791Z   ACCOUNT_NAME: nomis-development
+2026-12-22T11:12:50.2311110Z   WORKSPACE_NAME: nomis-development
+2026-12-22T11:12:50.2313448Z   SKIP_PLAN_EVALUATOR: ["cloud-platform-development","cloud-platform-preproduction","cloud-platform-nonlive","cloud-platform-live","data-platform-development","data-platform-test","data-platform-preproduction","data-platform-production","laa-workspaces-development","laa-new-workspaces-development","container-platform-octo-nonlive","container-platform-octo-live","container-platform-laa-nonlive","container-platform-laa-live","container-platform-hmpps-nonlive","container-platform-hmpps-live","container-platform-cd-nonlive","container-platform-cd-live"]
+2026-12-22T11:12:50.2316004Z   SKIP_PLAN_EVALUATOR_FILE: .github/config/skip-plan-evaluator-workspaces.json
+2026-12-22T11:12:50.2365389Z   ENVIRONMENT_MANAGEMENT: ***
+2026-12-22T11:12:50.2366182Z   GITHUB_CI_USER_ENVIRONMENTS_REPO_PAT: ***
+2026-12-22T11:12:50.2366800Z   GITHUB_TOKEN: ***
+2026-12-22T11:12:50.2367067Z   ACCOUNT_NUMBER: ***
+2026-12-22T11:12:50.2367563Z   BACKEND_NUMBER: ***
+2026-12-22T11:12:50.2367849Z   AWS_DEFAULT_REGION: eu-west-2
+2026-12-22T11:12:50.2368141Z   AWS_REGION: eu-west-2
+2026-12-22T11:12:50.2368424Z   AWS_ACCESS_KEY_ID: ***
+2026-12-22T11:12:50.2368785Z   AWS_SECRET_ACCESS_KEY: ***
+2026-12-22T11:12:50.2373888Z   AWS_SESSION_TOKEN: ***
+2026-12-22T11:12:50.2374153Z ##[endgroup]
+2026-12-22T11:12:50.3618779Z Terraform v1.17.3
+2026-12-22T11:12:50.3619238Z on linux_amd64
+2026-12-22T11:12:50.3619565Z 
+2026-12-22T11:12:50.3638025Z terraform init
+2026-12-22T11:12:50.4423022Z [0m[1mInitializing the backend...[0m
+2026-12-22T11:12:51.1065519Z [0m[32m
+2026-12-22T11:12:51.1066539Z Successfully configured the backend "s3"! Terraform will automatically
+2026-12-22T11:12:51.1068398Z use this backend unless the backend configuration changes.[0m
+2026-12-22T11:12:51.1069291Z 
+2026-12-22T11:12:51.4542975Z [0m[1mInitializing modules...[0m
+2026-12-22T11:12:51.4662164Z - ip_addresses in ../../modules/ip_addresses
+2026-12-22T11:12:51.4746869Z - environment in ../../modules/environment
+2026-12-22T11:12:51.5142000Z - baseline_presets in ../../modules/baseline_presets
+2026-12-22T11:12:51.5422972Z - baseline in ../../modules/baseline
+2026-12-22T11:12:51.5479835Z - baseline.cloudwatch_dashboard in ../../modules/cloudwatch_dashboard
+2026-12-22T11:12:51.5511227Z - baseline.lb_listener in ../../modules/lb_listener
+2026-12-22T11:12:51.5566143Z - baseline.cost_usage_report in ../../modules/cost_usage_report
+2026-12-22T11:12:51.5577079Z Downloading git::https://github.com/ministryofjustice/modernisation-platform-terraform-s3-bucket?ref=v9.0.1 for baseline.s3_bucket...
+2026-12-22T11:12:51.6308920Z Downloading git::https://github.com/ministryofjustice/modernisation-platform-terraform-ec2-instance.git?ref=c533f11ab922bcb066992526a6959cb1cf907740 for baseline.ec2_instance...
+2026-12-22T11:12:51.9079393Z - baseline.ec2_instance in .terraform/modules/baseline.ec2_instance
+2026-12-22T11:12:51.9085490Z Downloading git::https://github.com/ministryofjustice/modernisation-platform-terraform-loadbalancer.git?ref=4d29aaf30e88ef37e951e8065cf1fb8db23a7d6d for baseline.lb...
+2026-12-22T11:12:52.6167548Z - baseline.lb in .terraform/modules/baseline.lb
+2026-12-22T11:12:52.6188335Z - baseline.schedule_alarms_lambda in ../../modules/schedule_alarms_lambda
+2026-12-22T11:12:52.6192399Z Downloading git::https://github.com/ministryofjustice/modernisation-platform-terraform-aws-data-firehose.git?ref=v3.0.0 for baseline.data_firehose...
+2026-12-22T11:12:52.8476595Z - baseline.data_firehose in .terraform/modules/baseline.data_firehose
+2026-12-22T11:12:52.8481538Z Downloading git::https://github.com/ministryofjustice/modernisation-platform-terraform-ec2-autoscaling-group.git?ref=289442f0af6f7473985265d9fc656285ae08c78a for baseline.ec2_autoscaling_group...
+2026-12-22T11:12:53.1799304Z - baseline.ec2_autoscaling_group in .terraform/modules/baseline.ec2_autoscaling_group
+2026-12-22T11:12:53.1802656Z Downloading git::https://github.com/ministryofjustice/modernisation-platform-terraform-bastion-linux.git?ref=v5.0.0 for baseline.bastion_linux...
+2026-12-22T11:12:53.4588383Z - baseline.bastion_linux in .terraform/modules/baseline.bastion_linux
+2026-12-22T11:12:53.4606402Z - baseline.fsx_windows in ../../modules/fsx_windows
+2026-12-22T11:12:53.4626085Z - baseline.acm_certificate in ../../modules/acm_certificate
+2026-12-22T11:12:53.4641885Z - baseline.efs in ../../modules/efs
+2026-12-22T11:12:53.4682266Z Downloading git::https://github.com/ministryofjustice/modernisation-platform-terraform-s3-bucket.git?ref=v9.0.0 for baseline.cost_usage_report.s3_bucket...
+2026-12-22T11:12:53.5213987Z Downloading git::https://github.com/ministryofjustice/modernisation-platform-terraform-s3-bucket.git?ref=9facf9fc8f8b8e3f93ffbda822028534b9a75399 for baseline.lb.s3-bucket...
+2026-12-22T11:12:53.5747164Z Downloading git::https://github.com/ministryofjustice/modernisation-platform-terraform-s3-bucket.git?ref=9facf9fc8f8b8e3f93ffbda822028534b9a75399 for baseline.bastion_linux.s3-bucket...
+2026-12-22T11:12:53.6366895Z [31m╷[0m[0m
+2026-12-22T11:12:53.6367939Z [31m│[0m [0m[1m[31mError: [0m[0m[1mFailed to download module[0m
+2026-12-22T11:12:53.6368655Z [31m│[0m [0m
+2026-12-22T11:12:53.6369182Z [31m│[0m [0m[0m  on .terraform/modules/baseline.bastion_linux/main.tf line 110:
+2026-12-22T11:12:53.6369924Z [31m│[0m [0m 110: [4mmodule "s3-bucket"[0m {[0m
+2026-12-22T11:12:53.6370396Z [31m│[0m [0m
+2026-12-22T11:12:53.6370892Z [31m│[0m [0mCould not download module "s3-bucket"
+2026-12-22T11:12:53.6371516Z [31m│[0m [0m(.terraform/modules/baseline.bastion_linux/main.tf:110) source code from
+2026-12-22T11:12:53.6373056Z [31m│[0m [0m"git::https://github.com/ministryofjustice/modernisation-platform-terraform-s3-bucket.git?ref=9facf9fc8f8b8e3f93ffbda822028534b9a75399":
+2026-12-22T11:12:53.6374221Z [31m│[0m [0merror downloading
+2026-12-22T11:12:53.6375194Z [31m│[0m [0m'https://github.com/ministryofjustice/modernisation-platform-terraform-s3-bucket.git?ref=9facf9fc8f8b8e3f93ffbda822028534b9a75399':
+2026-12-22T11:12:53.6376115Z [31m│[0m [0m/usr/bin/git exited with 128: Cloning into
+2026-12-22T11:12:53.6376762Z [31m│[0m [0m'.terraform/modules/baseline.bastion_linux.s3-bucket'...
+2026-12-22T11:12:53.6377853Z [31m│[0m [0mfatal: could not read Username for 'https://github.com': No such device or
+2026-12-22T11:12:53.6378542Z [31m│[0m [0maddress
+2026-12-22T11:12:53.6378963Z [31m│[0m [0m
+2026-12-22T11:12:53.6407178Z [31m╵[0m[0m
+2026-12-22T11:12:53.6415524Z [31m╷[0m[0m
+2026-12-22T11:12:53.6415960Z [31m│[0m [0m[1m[31mError: [0m[0m[1mFailed to download module[0m
+2026-12-22T11:12:53.6416382Z [31m│[0m [0m
+2026-12-22T11:12:53.6416784Z [31m│[0m [0m[0m  on .terraform/modules/baseline.lb/main.tf line 9:
+2026-12-22T11:12:53.6417479Z [31m│[0m [0m   9: [4mmodule "s3-bucket"[0m {[0m
+2026-12-22T11:12:53.6417854Z [31m│[0m [0m
+2026-12-22T11:12:53.6418185Z [31m│[0m [0mCould not download module "s3-bucket"
+2026-12-22T11:12:53.6418672Z [31m│[0m [0m(.terraform/modules/baseline.lb/main.tf:9) source code from
+2026-12-22T11:12:53.6419701Z [31m│[0m [0m"git::https://github.com/ministryofjustice/modernisation-platform-terraform-s3-bucket.git?ref=9facf9fc8f8b8e3f93ffbda822028534b9a75399":
+2026-12-22T11:12:53.6420451Z [31m│[0m [0merror downloading
+2026-12-22T11:12:53.6421479Z [31m│[0m [0m'https://github.com/ministryofjustice/modernisation-platform-terraform-s3-bucket.git?ref=9facf9fc8f8b8e3f93ffbda822028534b9a75399':
+2026-12-22T11:12:53.6422328Z [31m│[0m [0m/usr/bin/git exited with 128: Cloning into
+2026-12-22T11:12:53.6422788Z [31m│[0m [0m'.terraform/modules/baseline.lb.s3-bucket'...
+2026-12-22T11:12:53.6423603Z [31m│[0m [0mfatal: could not read Username for 'https://github.com': No such device or
+2026-12-22T11:12:53.6424123Z [31m│[0m [0maddress
+2026-12-22T11:12:53.6424395Z [31m│[0m [0m
+2026-12-22T11:12:53.6424653Z [31m╵[0m[0m
+2026-12-22T11:12:53.6425254Z [31m╷[0m[0m
+2026-12-22T11:12:53.6426041Z [31m│[0m [0m[1m[31mError: [0m[0m[1mFailed to download module[0m
+2026-12-22T11:12:53.6426687Z [31m│[0m [0m
+2026-12-22T11:12:53.6427646Z [31m│[0m [0m[0m  on ../../modules/baseline/s3_bucket.tf line 29:
+2026-12-22T11:12:53.6428420Z [31m│[0m [0m  29: [4mmodule "s3_bucket"[0m {[0m
+2026-12-22T11:12:53.6428994Z [31m│[0m [0m
+2026-12-22T11:12:53.6429699Z [31m│[0m [0mCould not download module "s3_bucket"
+2026-12-22T11:12:53.6430480Z [31m│[0m [0m(../../modules/baseline/s3_bucket.tf:29) source code from
+2026-12-22T11:12:53.6431590Z [31m│[0m [0m"git::https://github.com/ministryofjustice/modernisation-platform-terraform-s3-bucket?ref=v9.0.1":
+2026-12-22T11:12:53.6432580Z [31m│[0m [0merror downloading
+2026-12-22T11:12:53.6433562Z [31m│[0m [0m'https://github.com/ministryofjustice/modernisation-platform-terraform-s3-bucket?ref=v9.0.1':
+2026-12-22T11:12:53.6434508Z [31m│[0m [0m/usr/bin/git exited with 128: Cloning into
+2026-12-22T11:12:53.6435257Z [31m│[0m [0m'.terraform/modules/baseline.s3_bucket'...
+2026-12-22T11:12:53.6436144Z [31m│[0m [0mfatal: could not read Username for 'https://github.com': No such device or
+2026-12-22T11:12:53.6436865Z [31m│[0m [0maddress
+2026-12-22T11:12:53.6437786Z [31m│[0m [0m
+2026-12-22T11:12:53.6438083Z [31m╵[0m[0m
+2026-12-22T11:12:53.6554108Z [31m╷[0m[0m
+2026-12-22T11:12:53.6554575Z [31m│[0m [0m[1m[31mError: [0m[0m[1mFailed to download module[0m
+2026-12-22T11:12:53.6554996Z [31m│[0m [0m
+2026-12-22T11:12:53.6555380Z [31m│[0m [0m[0m  on ../../modules/cost_usage_report/main.tf line 18:
+2026-12-22T11:12:53.6555844Z [31m│[0m [0m  18: [4mmodule "s3_bucket"[0m {[0m
+2026-12-22T11:12:53.6556200Z [31m│[0m [0m
+2026-12-22T11:12:53.6556543Z [31m│[0m [0mCould not download module "s3_bucket"
+2026-12-22T11:12:53.6557683Z [31m│[0m [0m(../../modules/cost_usage_report/main.tf:18) source code from
+2026-12-22T11:12:53.6558613Z [31m│[0m [0m"git::https://github.com/ministryofjustice/modernisation-platform-terraform-s3-bucket.git?ref=v9.0.0":
+2026-12-22T11:12:53.6559267Z [31m│[0m [0merror downloading
+2026-12-22T11:12:53.6559894Z [31m│[0m [0m'https://github.com/ministryofjustice/modernisation-platform-terraform-s3-bucket.git?ref=v9.0.0':
+2026-12-22T11:12:53.6560576Z [31m│[0m [0m/usr/bin/git exited with 128: Cloning into
+2026-12-22T11:12:53.6561115Z [31m│[0m [0m'.terraform/modules/baseline.cost_usage_report.s3_bucket'...
+2026-12-22T11:12:53.6561730Z [31m│[0m [0mfatal: could not read Username for 'https://github.com': No such device or
+2026-12-22T11:12:53.6562213Z [31m│[0m [0maddress
+2026-12-22T11:12:53.6562474Z [31m│[0m [0m
+2026-12-22T11:12:53.6562726Z [31m╵[0m[0m
+2026-12-22T11:12:53.6621621Z ##[error]Process completed with exit code 1.
+2026-12-22T11:12:53.6824232Z Post job cleanup.
+2026-12-22T11:12:53.7631965Z Post job cleanup.
+2026-12-22T11:12:53.8550757Z [command]/usr/bin/git version
+2026-12-22T11:12:53.8597453Z git version 2.56.1
+2026-12-22T11:12:53.8636318Z Temporarily overriding HOME='/home/runner/work/_temp/9e50f1cc-380f-46e1-90f3-989e3b360e74' before making global git config changes
+2026-12-22T11:12:53.8637848Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-22T11:12:53.8643403Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/modernisation-platform-environments/modernisation-platform-environments
+2026-12-22T11:12:53.8682513Z Removing SSH command configuration
+2026-12-22T11:12:53.8690191Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-22T11:12:53.8731705Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-22T11:12:53.9041802Z Removing HTTP extra header
+2026-12-22T11:12:53.9047806Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-22T11:12:53.9090795Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-22T11:12:53.9392471Z Removing includeIf entries pointing to credentials config files
+2026-12-22T11:12:53.9399637Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-22T11:12:53.9429398Z includeif.gitdir:/home/runner/work/modernisation-platform-environments/modernisation-platform-environments/.git.path
+2026-12-22T11:12:53.9430531Z includeif.gitdir:/home/runner/work/modernisation-platform-environments/modernisation-platform-environments/.git/worktrees/*.path
+2026-12-22T11:12:53.9431251Z includeif.gitdir:/github/workspace/.git.path
+2026-12-22T11:12:53.9431714Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-22T11:12:53.9439505Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/modernisation-platform-environments/modernisation-platform-environments/.git.path
+2026-12-22T11:12:53.9464997Z /home/runner/work/_temp/git-credentials-d6f8077e-e80c-423f-a2e9-316f60dbfe3c.config
+2026-12-22T11:12:53.9475858Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/modernisation-platform-environments/modernisation-platform-environments/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-d6f8077e\-e80c\-423f\-a2e9\-316f60dbfe3c\.config
+2026-12-22T11:12:53.9516426Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/modernisation-platform-environments/modernisation-platform-environments/.git/worktrees/*.path
+2026-12-22T11:12:53.9542167Z /home/runner/work/_temp/git-credentials-d6f8077e-e80c-423f-a2e9-316f60dbfe3c.config
+2026-12-22T11:12:53.9554933Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/modernisation-platform-environments/modernisation-platform-environments/.git/worktrees/*.path \/home\/runner\/work\/_temp\/git\-credentials\-d6f8077e\-e80c\-423f\-a2e9\-316f60dbfe3c\.config
+2026-12-22T11:12:53.9597634Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+2026-12-22T11:12:53.9624781Z /github/runner_temp/git-credentials-d6f8077e-e80c-423f-a2e9-316f60dbfe3c.config
+2026-12-22T11:12:53.9635264Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-d6f8077e\-e80c\-423f\-a2e9\-316f60dbfe3c\.config
+2026-12-22T11:12:53.9676481Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-22T11:12:53.9705833Z /github/runner_temp/git-credentials-d6f8077e-e80c-423f-a2e9-316f60dbfe3c.config
+2026-12-22T11:12:53.9716624Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-d6f8077e\-e80c\-423f\-a2e9\-316f60dbfe3c\.config
+2026-12-22T11:12:53.9757845Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-22T11:12:54.0098633Z Removing credentials config '/home/runner/work/_temp/git-credentials-d6f8077e-e80c-423f-a2e9-316f60dbfe3c.config'
+2026-12-22T11:12:54.0312966Z Evaluate and set job outputs
+2026-12-22T11:12:54.0319350Z Cleaning up orphan processes

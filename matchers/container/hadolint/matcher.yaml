@@ -1,0 +1,9 @@
+schema: 1
+id: hadolint
+role: gate
+description: >-
+  hadolint, the Dockerfile linter - `Dockerfile:12 DL3008 warning: ...`, a style or safety rule the
+  Dockerfile breaks (SC codes are ShellCheck on its RUN lines). The image itself may build fine.
+tags: [container, lint]
+match: {regex: '^(##\[(error|warning)\])?\S+:\d+ (DL|SC)\d{4} (error|warning|info|style): '}
+window: {after: 0}

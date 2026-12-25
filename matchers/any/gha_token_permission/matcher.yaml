@@ -1,0 +1,12 @@
+schema: 1
+id: gha_token_permission
+role: issue
+description: >-
+  GitHub's API refusing the workflow's token (403) - the job lacks a `permissions:` entry, or
+  runs for a fork or Dependabot pull request, whose token is read-only. Not a code bug.
+tags: [any, ci, github-actions]
+match:
+  all:
+    - regex: 'Resource not accessible by integration'
+    - not: {regex: '^##\[warning\]'}
+window: {before: 2, after: 3}

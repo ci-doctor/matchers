@@ -1,0 +1,39 @@
+schema: 1
+id: dart_test
+description: >-
+  A failed Dart or Flutter test (dart test, flutter test) - the test's name, what it expected, the
+  actual value and the stack. Failed to load means the test file did not compile or its setup threw.
+tags: [dart, flutter, test]
+variants:
+  flutter:
+    match: {regex: '^══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞'}
+    window:
+      until: {regex: '^═{20,}$'}
+      max_lines: 80
+      condense: {regex: '╡ EXCEPTION|^The following|^\s*(Expected|Actual|Which): |\.dart(:| line )\d+|^The test description was|^ {2}\S'}
+  expanded:
+    match: {regex: '^\d+:\d\d \+\d+( ~\d+)? -\d+: .+ \[E\]$'}
+    window:
+      until: {regex: '^\d+:\d\d \+\d+( ~\d+)? -\d+: |^═'}
+      max_lines: 60
+      condense: {regex: '\[E\]$|^\s*(Expected|Actual|Which): |(Exception|Error)\b|\.dart \d+:\d+'}
+  load:
+    match: {regex: '^\s*Failed to load ".+\.dart":'}
+    window:
+      until: {regex: '^\.$|^(✅|❌)|^\d+:\d\d \+\d+'}
+      max_lines: 40
+      condense: {regex: 'Failed to load|Error: '}
+  # The GitHub reporter puts the test's name in a ##[group] title, which the log view drops.
+  expect:
+    match: {regex: '^\s*package:matcher\s+expect(Later)?$'}
+    window:
+      from: {regex: '^\s*Expected: ', within: 40}
+      until: {regex: '\bmain\.<fn>'}
+      max_lines: 60
+      condense: {regex: '^\s*(Expected|Actual|Which): |\.dart \d+:\d+'}
+  timeout:
+    match: {regex: '^\s*TimeoutException after .+: Test timed out after '}
+    window: {before: 1, after: 2}
+  summary:
+    match: {regex: '^##\[error\]\d+ tests? passed, [1-9]\d* failed'}
+    window: {after: 0}

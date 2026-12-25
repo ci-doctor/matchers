@@ -1,0 +1,12 @@
+schema: 1
+id: spotless
+role: gate
+description: >-
+  Spotless check for Gradle or Maven, a formatting gate - the files that are not formatted, with the
+  diff it wants. No code is wrong; spotlessApply (or mvn spotless:apply) fixes it.
+tags: [jvm, format]
+match: {regex: 'The following files had format violations:$'}
+window:
+  until: {regex: 'Run .*spotless:?Apply|spotless:apply|^\* Try:'}
+  max_lines: 100
+  condense: {regex: 'format violations:|^(\[ERROR\])? {4,6}\S.*\.\w+$|Violations also present in|spotless:?[aA]pply'}

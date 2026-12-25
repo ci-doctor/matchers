@@ -1,0 +1,27 @@
+schema: 1
+id: nix_build
+description: >-
+  Nix - a derivation whose builder failed (`Cannot build ... .drv`, then the last lines of its
+  build log, lines starting with `>`), a wrong fixed-output hash, or an expression that does not evaluate.
+tags: [nix, build]
+define:
+  E: '^(##\[error\])?\s*error: '
+variants:
+  build:
+    match: {regex: "%{E}(Cannot build '/nix/store/|builder for '/nix/store/.*' failed|failed to build attribute )"}
+    window:
+      while: {regex: '^\s|^\s*$'}
+      max_lines: 60
+      condense: {regex: '^\S|Reason: |> .*([Ee]rror|ERROR|FAIL|[Ff]ailed)'}
+  hash:
+    match: {regex: "%{E}hash mismatch in fixed-output derivation '"}
+    window: {after: 3}
+  eval:
+    match:
+      all:
+        - regex: '^error:$'
+        - followed_by: {regex: '^\s+… while ', within: 2}  # a cache that is down says `… substituter`, and nix goes on
+    window:
+      while: {regex: '^\s|^error:$|^\s*$'}
+      max_lines: 300
+      condense: {regex: '… |error: |^\s+at '}

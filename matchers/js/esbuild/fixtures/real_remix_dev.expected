@@ -1,0 +1,31 @@
+… [6 lines elided] …
+✘ [ERROR] Build failed with 4 errors:
+node_modules/.pnpm/@architect+functions@8.1.6/node_modules/@architect/functions/src/tables/legacy.js:16:25: ERROR: Could not resolve "@aws-sdk/client-dynamodb"
+node_modules/.pnpm/@architect+functions@8.1.6/node_modules/@architect/functions/src/tables/legacy.js:18:28: ERROR: Could not resolve "@aws-sdk/lib-dynamodb"
+node_modules/.pnpm/@architect+functions@8.1.6/node_modules/@architect/functions/src/tables/legacy.js:24:25: ERROR: Could not resolve "aws-sdk/clients/dynamodb"
+node_modules/.pnpm/@architect+functions@8.1.6/node_modules/@architect/functions/src/tables/legacy.js:57:40: ERROR: Could not resolve "@smithy/node-http-handler" [plugin css-bundle-plugin]
+    app/root.tsx:20:30:
+      20 │ import { cssBundleHref } from "@remix-run/css-bundle";
+         ╵                               ~~~~~~~~~~~~~~~~~~~~~~~
+  This error came from the "onLoad" callback registered here:
+… [6 lines elided] …
+✘ [ERROR] Could not resolve "@aws-sdk/client-dynamodb"
+    node_modules/.pnpm/@architect+functions@8.1.6/node_modules/@architect/functions/src/tables/legacy.js:16:25:
+      16 │     let dynamo = require('@aws-sdk/client-dynamodb')
+         ╵                          ~~~~~~~~~~~~~~~~~~~~~~~~~~
+  You can mark the path "@aws-sdk/client-dynamodb" as external to exclude it from the bundle, which will remove this error. You can also surround this "require" call with a try/catch block to handle this failure at run-time instead of bundle-time.
+✘ [ERROR] Could not resolve "@aws-sdk/lib-dynamodb"
+    node_modules/.pnpm/@architect+functions@8.1.6/node_modules/@architect/functions/src/tables/legacy.js:18:28:
+      18 │     let docclient = require('@aws-sdk/lib-dynamodb')
+         ╵                             ~~~~~~~~~~~~~~~~~~~~~~~
+  You can mark the path "@aws-sdk/lib-dynamodb" as external to exclude it from the bundle, which will remove this error. You can also surround this "require" call with a try/catch block to handle this failure at run-time instead of bundle-time.
+✘ [ERROR] Could not resolve "aws-sdk/clients/dynamodb"
+    node_modules/.pnpm/@architect+functions@8.1.6/node_modules/@architect/functions/src/tables/legacy.js:24:25:
+      24 │     let dynamo = require('aws-sdk/clients/dynamodb')
+         ╵                          ~~~~~~~~~~~~~~~~~~~~~~~~~~
+  You can mark the path "aws-sdk/clients/dynamodb" as external to exclude it from the bundle, which will remove this error. You can also surround this "require" call with a try/catch block to handle this failure at run-time instead of bundle-time.
+✘ [ERROR] Could not resolve "@smithy/node-http-handler"
+    node_modules/.pnpm/@architect+functions@8.1.6/node_modules/@architect/functions/src/tables/legacy.js:57:40:
+      57 │       let { NodeHttpHandler } = require('@smithy/node-http-handler')
+         ╵                                         ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  You can mark the path "@smithy/node-http-handler" as external to exclude it from the bundle, which will remove this error. You can also surround this "require" call with a try/catch block to handle this failure at run-time instead of bundle-time.

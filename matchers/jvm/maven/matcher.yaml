@@ -11,15 +11,21 @@ outputs:
       Maven naming the plugin goal that failed (`Failed to execute goal <plugin>: <reason>`). A
       wrapper - the compiler or test output above it is the cause.
     match: {template: '[ERROR] Failed to execute goal '}
+    window:
+      while: {regex: '^\[ERROR\] (dependency: |\t)'}
+      max_lines: 30
   compiler:
     description: >-
       A compile error Maven relays - `[ERROR] /path/File.java:[62,38] <message>`, with javac's
       symbol and location lines under it. The code does not compile.
-    match: {regex: '^\[ERROR\] %{SRC}:\[\d+,\d+\] '}
+    match: {regex: '^\[ERROR\] (%{SRC}:\[\d+,\d+\]|\[Error\] %{SRC}:\d+:) '}
     window: {after: 2}
   surefire:
     description: >-
       A failing JUnit test under Maven Surefire or Failsafe - `<<< FAILURE!` names the test, and
       the assertion and stack frames under it show the cause.
     match: {regex: '<<< (FAILURE|ERROR)!'}
-    window: {after: 6}
+    window:
+      while: {not: {regex: '\[(INFO|ERROR|WARNING|WARN)\]|^(Results ?:|Running |Tests run:)'}}
+      max_lines: 30
+      condense: {not: {regex: '\sat [\w.$/@]+\('}}

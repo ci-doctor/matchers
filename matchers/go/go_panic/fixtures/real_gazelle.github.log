@@ -1,0 +1,104 @@
+﻿2026-12-11T19:44:44.9119226Z Current runner version: '2.338.2'
+2026-12-11T19:44:44.9144578Z ##[group]Runner Image Provisioner
+2026-12-11T19:44:44.9145628Z Hosted Compute Agent
+2026-12-11T19:44:44.9146359Z Version: 20261111.635
+2026-12-11T19:44:44.9147416Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-11T19:44:44.9148142Z Build Date: 2026-11-11T01:49:01Z
+2026-12-11T19:44:44.9148907Z Worker ID: ***f8d902a4-7437-4f97-803b-64306591c589***
+2026-12-11T19:44:44.9149612Z Region: eastus
+2026-12-11T19:44:44.9150163Z Cloud: Azure
+2026-12-11T19:44:44.9150700Z ##[endgroup]
+2026-12-11T19:44:44.9151870Z ##[group]Operating System
+2026-12-11T19:44:44.9152484Z Ubuntu
+2026-12-11T19:44:54.4003849Z ##[group]Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0
+2026-12-11T19:44:54.4010016Z ##[endgroup]
+2026-12-11T19:44:55.3758314Z ##[group]Run echo "SCHEDULE_BAZEL_ARGS=--cache_test_results=no" >> "$GITHUB_ENV"
+2026-12-11T19:44:55.3763585Z ##[endgroup]
+2026-12-11T19:44:55.4316911Z ##[group]Run bazel-contrib/setup-bazel@c5acdfb288317d0b5c0bbd7a396a3dc868bb0f86
+2026-12-11T19:44:55.4332254Z ##[endgroup]
+2026-12-11T19:45:05.9275089Z ##[group]Run bazel fetch //... --define=absl=1
+2026-12-11T19:45:05.9275586Z [36;1mbazel fetch //... --define=absl=1[0m
+2026-12-11T19:45:05.9276159Z shell: bash --noprofile --norc -e -o pipefail ***0***
+2026-12-11T19:45:05.9276818Z env:
+2026-12-11T19:45:05.9277170Z   MSYS2_ARG_CONV_EXCL: *
+2026-12-11T19:45:05.9277488Z   USE_BAZEL_VERSION: 9.x
+2026-12-11T19:45:05.9277848Z   SCHEDULE_BAZEL_ARGS: --cache_test_results=no
+2026-12-11T19:45:05.9279770Z   BAZELISK_GITHUB_TOKEN: ***
+2026-12-11T19:45:05.9280118Z ##[endgroup]
+2026-12-11T19:45:15.5942688Z ##[group]Run bazel test ... "--config=$***BAZEL_TOOLCHAIN***" "--cxxopt=$***CXXOPT_STD***" "--host_cxxopt=$***CXXOPT_STD***" "--compilation_mode=$***COMPILATION_MODE***" "--define=absl=$***ABSL_ENABLED***" $***EXTRA_BAZEL_ARGS*** $***SCHEDULE_BAZEL_ARGS***
+2026-12-11T19:45:15.5944896Z [36;1mbazel test ... "--config=$***BAZEL_TOOLCHAIN***" "--cxxopt=$***CXXOPT_STD***" "--host_cxxopt=$***CXXOPT_STD***" "--compilation_mode=$***COMPILATION_MODE***" "--define=absl=$***ABSL_ENABLED***" $***EXTRA_BAZEL_ARGS*** $***SCHEDULE_BAZEL_ARGS***[0m
+2026-12-11T19:45:15.5946668Z shell: bash --noprofile --norc -e -o pipefail ***0***
+2026-12-11T19:45:15.5947280Z env:
+2026-12-11T19:45:15.5947731Z   MSYS2_ARG_CONV_EXCL: *
+2026-12-11T19:45:15.5948239Z   USE_BAZEL_VERSION: 9.x
+2026-12-11T19:45:15.5948754Z   SCHEDULE_BAZEL_ARGS: --cache_test_results=no
+2026-12-11T19:45:15.5951889Z   BAZELISK_GITHUB_TOKEN: ***
+2026-12-11T19:45:15.5952409Z   BAZEL_TOOLCHAIN: libstdc++
+2026-12-11T19:45:15.5953095Z   CXXOPT_STD: -std=c++20
+2026-12-11T19:45:15.5953652Z   COMPILATION_MODE: fastbuild
+2026-12-11T19:45:15.5954173Z   ABSL_ENABLED: 0
+2026-12-11T19:45:15.5954592Z   EXTRA_BAZEL_ARGS: 
+2026-12-11T19:45:15.5955104Z ##[endgroup]
+2026-12-11T19:45:15.8821200Z 2026/12/11 19:45:15 WARN: Could not parse version: gcloud
+2026-12-11T19:45:15.8844273Z panic: runtime error: invalid memory address or nil pointer dereference
+2026-12-11T19:45:15.8845120Z [signal SIGSEGV: segmentation violation code=0x1 addr=0x20 pc=0x6a165f]
+2026-12-11T19:45:15.8845660Z 
+2026-12-11T19:45:15.8845976Z goroutine 1 [running]:
+2026-12-11T19:45:15.8846702Z github.com/hashicorp/go-version.(*Version).bytes(0x0)
+2026-12-11T19:45:15.8847273Z 	external/gazelle++go_deps+com_github_hashicorp_go_version/version.go:442 +0x1f
+2026-12-11T19:45:15.8847852Z github.com/hashicorp/go-version.(*Version).String(...)
+2026-12-11T19:45:15.8848365Z 	external/gazelle++go_deps+com_github_hashicorp_go_version/version.go:437
+2026-12-11T19:45:15.8848896Z github.com/hashicorp/go-version.(*Version).Compare(0x0, 0xc000331a40)
+2026-12-11T19:45:15.8849443Z 	external/gazelle++go_deps+com_github_hashicorp_go_version/version.go:171 +0x2f
+2026-12-11T19:45:15.8850047Z github.com/hashicorp/go-version.(*Version).LessThan(...)
+2026-12-11T19:45:15.8850669Z 	external/gazelle++go_deps+com_github_hashicorp_go_version/version.go:377
+2026-12-11T19:45:15.8851375Z github.com/hashicorp/go-version.Collection.Less(...)
+2026-12-11T19:45:15.8852049Z 	external/gazelle++go_deps+com_github_hashicorp_go_version/version_collection.go:15
+2026-12-11T19:45:15.8852941Z sort.partition(***0x842700, 0xc0002db338***, 0x0, 0xb6, 0xc0002db320?)
+2026-12-11T19:45:15.8853422Z 	GOROOT/src/sort/zsortinterface.go:142 +0xaa
+2026-12-11T19:45:15.8853888Z sort.pdqsort(***0x842700, 0xc0002db338***, 0x18?, 0x745d60?, 0xc0001bb801?)
+2026-12-11T19:45:15.8854486Z 	GOROOT/src/sort/zsortinterface.go:114 +0x225
+2026-12-11T19:45:15.8854993Z sort.Sort(***0x842700, 0xc0002db338***)
+2026-12-11T19:45:15.8855443Z 	GOROOT/src/sort/sort.go:54 +0x54
+2026-12-11T19:45:15.8856241Z github.com/bazelbuild/bazelisk/versions.GetInAscendingOrder(***0xc00010c408, 0xb6, 0xc0000a0a80?***)
+2026-12-11T19:45:15.8856945Z 	versions/versions.go:105 +0x19c
+2026-12-11T19:45:15.8857427Z github.com/bazelbuild/bazelisk/repositories.getVersionHistoryFromGCS()
+2026-12-11T19:45:15.8857904Z 	repositories/gcs.go:60 +0x72
+2026-12-11T19:45:15.8858493Z github.com/bazelbuild/bazelisk/repositories.(*GCSRepo).GetLTSVersions(0xaba1c0, ***0x6?, 0x3000000000da2c0?***, 0xc0000e00f0)
+2026-12-11T19:45:15.8859235Z 	repositories/gcs.go:35 +0x25
+2026-12-11T19:45:15.8859834Z github.com/bazelbuild/bazelisk/core.(*Repositories).resolveLTS.func2(***0xc0000d2220?, 0xc0000e00f0?***)
+2026-12-11T19:45:15.8860599Z 	core/repositories.go:146 +0x31
+2026-12-11T19:45:15.8861454Z github.com/bazelbuild/bazelisk/core.resolvePotentiallyRelativeVersion(***0xc0000d2220?, 0xc0000ad650?***, 0xc0000a0b88?, 0xc0000b0800)
+2026-12-11T19:45:15.8862242Z 	core/repositories.go:194 +0x36
+2026-12-11T19:45:15.8863920Z github.com/bazelbuild/bazelisk/core.(*Repositories).resolveLTS(0xc0000ea2d0, ***0xc0000d2220, 0x1c***, 0xc0000b0800, ***0x83f5c0, 0xc0000e00d8***)
+2026-12-11T19:45:15.8864678Z 	core/repositories.go:148 +0xd7
+2026-12-11T19:45:15.8865889Z github.com/bazelbuild/bazelisk/core.(*Repositories).ResolveVersion(0xc0000ea2d0, ***0xc0000d2220, 0x1c***, ***0x7ba25b?, 0xc0000d2220?***, ***0xc000016012, 0x3***, ***0x83f5c0, 0xc0000e00d8***)
+2026-12-11T19:45:15.8867000Z 	core/repositories.go:92 +0x15c
+2026-12-11T19:45:15.8867796Z github.com/bazelbuild/bazelisk/core.downloadBazel(***0xc000016012?, 0xc0000e00d8?***, ***0xc0000d2220, 0x1c***, 0xc0000ea2d0, ***0x83f5c0, 0xc0000e00d8***)
+2026-12-11T19:45:15.8868621Z 	core/core.go:482 +0xfa
+2026-12-11T19:45:15.8869323Z github.com/bazelbuild/bazelisk/core.GetBazelInstallation(0xc0000ea2d0, ***0x83f5c0, 0xc0000e00d8***)
+2026-12-11T19:45:15.8869980Z 	core/core.go:320 +0x34f
+2026-12-11T19:45:15.8871065Z github.com/bazelbuild/bazelisk/core.RunOrExecBazeliskWithArgsFuncAndConfigAndOutAndErr(0x7d97b8, 0xc0000ea2d0, ***0x83f5c0, 0xc0000e00d8***, ***0x0, 0x0***, ***0x0, 0x0***, 0x1)
+2026-12-11T19:45:15.8871934Z 	core/core.go:167 +0x11f
+2026-12-11T19:45:15.8872536Z github.com/bazelbuild/bazelisk/core.ExecBazeliskWithArgsFuncAndConfig(...)
+2026-12-11T19:45:15.8873371Z 	core/core.go:146
+2026-12-11T19:45:15.8873853Z main.main()
+2026-12-11T19:45:15.8874237Z 	bazelisk.go:33 +0xdf
+2026-12-11T19:45:15.8895991Z ##[error]Process completed with exit code 2.
+2026-12-11T19:45:15.8992084Z Post job cleanup.
+2026-12-11T19:45:15.9006982Z ##[command]/usr/bin/docker exec  2665ebe727f87f88aa247282280d79ad80ba4c745b4edc4d4fe643bc8c365421 sh -c "cat /etc/*release | grep ^ID"
+2026-12-11T19:45:16.1263754Z Post job cleanup.
+2026-12-11T19:45:16.1273085Z ##[command]/usr/bin/docker exec  2665ebe727f87f88aa247282280d79ad80ba4c745b4edc4d4fe643bc8c365421 sh -c "cat /etc/*release | grep ^ID"
+2026-12-11T19:45:16.2620562Z [command]/usr/bin/git version
+2026-12-11T19:45:16.2655866Z git version 2.47.3
+2026-12-11T19:45:16.2682641Z Temporarily overriding HOME='/__w/_temp/f64d3ee4-8327-4418-b91a-5b4fb0a9c238' before making global git config changes
+2026-12-11T19:45:16.2683524Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-11T19:45:16.2686040Z [command]/usr/bin/git config --global --add safe.directory /__w/googletest/googletest
+2026-12-11T19:45:16.2707050Z Removing SSH command configuration
+2026-12-11T19:45:16.2710519Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-11T19:45:16.2736302Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-11T19:45:19.6974241Z 2665ebe727f87f88aa247282280d79ad80ba4c745b4edc4d4fe643bc8c365421
+2026-12-11T19:45:19.7004439Z Remove container network: github_network_4c664522401c4b60ae59a7ac7c387c83
+2026-12-11T19:45:19.7008293Z ##[command]/usr/bin/docker network rm github_network_4c664522401c4b60ae59a7ac7c387c83
+2026-12-11T19:45:19.7723461Z github_network_4c664522401c4b60ae59a7ac7c387c83
+2026-12-11T19:45:19.7794977Z Cleaning up orphan processes

@@ -1,0 +1,135 @@
+﻿2026-12-15T03:59:11.9464221Z Current runner version: '2.338.2'
+2026-12-15T03:59:11.9483979Z ##[group]Runner Image Provisioner
+2026-12-15T03:59:11.9484660Z Hosted Compute Agent
+2026-12-15T03:59:11.9485453Z Version: 20261111.635
+2026-12-15T03:59:11.9486003Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-15T03:59:11.9486588Z Build Date: 2026-11-11T01:49:01Z
+2026-12-15T03:59:11.9487277Z Worker ID: {e5e40954-9aa2-49c5-9011-996cc2dd42c2}
+2026-12-15T03:59:11.9487842Z Region: eastus2
+2026-12-15T03:59:18.1663859Z ##[group]Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+2026-12-15T03:59:18.1664449Z with:
+2026-12-15T03:59:18.1664687Z   repository: kaanmuar/kaanmuar.github.io
+2026-12-15T03:59:18.1666771Z   token: ***
+2026-12-15T03:59:18.1666992Z   ssh-strict: true
+2026-12-15T03:59:18.1667217Z   ssh-user: git
+2026-12-15T03:59:18.1671220Z ##[endgroup]
+2026-12-15T03:59:38.7616142Z ##[group]Run actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+2026-12-15T03:59:38.7616462Z with:
+2026-12-15T03:59:38.7616625Z   node-version: 22
+2026-12-15T03:59:38.7616817Z   check-latest: false
+2026-12-15T03:59:38.7616994Z   allow-alpha: false
+2026-12-15T03:59:38.7618760Z   token: ***
+2026-12-15T03:59:38.7620125Z ##[endgroup]
+2026-12-15T03:59:39.2991055Z ##[group]Run set -euo pipefail
+2026-12-15T03:59:39.2991356Z [36;1mset -euo pipefail[0m
+2026-12-15T03:59:39.2991567Z [36;1mruns="$LH_RUNS"[0m
+2026-12-15T03:59:39.2991754Z [36;1mcase "$runs" in[0m
+2026-12-15T03:59:39.2991953Z [36;1m  1|2|3) ;;[0m
+2026-12-15T03:59:39.2992201Z [36;1m  *) echo "::error::runs must be 1, 2, or 3"; exit 1 ;;[0m
+2026-12-15T03:59:39.3036055Z env:
+2026-12-15T03:59:39.3036219Z   TARGET: live
+2026-12-15T03:59:39.3036393Z   URLS_INPUT: 
+2026-12-15T03:59:39.3036551Z   LH_RUNS: 1
+2026-12-15T03:59:39.3036720Z   LHCI_SERVER_URL: 
+2026-12-15T03:59:39.3036903Z   LHCI_SERVER_TOKEN: 
+2026-12-15T03:59:39.3037077Z ##[endgroup]
+2026-12-15T03:59:39.3174457Z ##[group]Run treosh/lighthouse-ci-action@f7e634c1119b73c70851271c2182a2be93d762a1
+2026-12-15T03:59:39.3174790Z with:
+2026-12-15T03:59:39.3174979Z   configPath: ./lighthouse/lighthouserc.json
+2026-12-15T03:59:39.3175425Z   budgetPath: ./lighthouse/budget.json
+2026-12-15T03:59:39.3175857Z   urls: https://carlosandmunoz.com/
+https://carlosandmunoz.com/qa-lab.html
+https://carlosandmunoz.com/qa-review.html
+2026-12-15T03:59:39.3176260Z   runs: 1
+2026-12-15T03:59:39.3176425Z   uploadArtifacts: true
+2026-12-15T03:59:39.3176623Z   artifactName: lighthouse-results
+2026-12-15T03:59:39.3176827Z env:
+2026-12-15T03:59:39.3176976Z   TARGET: live
+2026-12-15T03:59:39.3177147Z   URLS_INPUT: 
+2026-12-15T03:59:39.3177309Z   LH_RUNS: 1
+2026-12-15T03:59:39.3177472Z   LHCI_SERVER_URL: 
+2026-12-15T03:59:39.3177644Z   LHCI_SERVER_TOKEN: 
+2026-12-15T03:59:39.3177829Z ##[endgroup]
+2026-12-15T03:59:39.7835742Z /home/runner/work/_actions/treosh/lighthouse-ci-action/f7e634c1119b73c70851271c2182a2be93d762a1/node_modules/@lhci/cli/src/cli.js
+2026-12-15T03:59:39.7837336Z ##[group]Action config
+2026-12-15T03:59:39.7838851Z Input args: {
+2026-12-15T03:59:39.7839221Z   "urls": [
+2026-12-15T03:59:39.7839568Z     "https://carlosandmunoz.com/",
+2026-12-15T03:59:39.7840024Z     "https://carlosandmunoz.com/qa-lab.html",
+2026-12-15T03:59:39.7840478Z     "https://carlosandmunoz.com/qa-review.html"
+2026-12-15T03:59:39.7840838Z   ],
+2026-12-15T03:59:39.7841068Z   "runs": 1,
+2026-12-15T03:59:39.7841335Z   "staticDistDir": null,
+2026-12-15T03:59:39.7841707Z   "budgetPath": "./lighthouse/budget.json",
+2026-12-15T03:59:39.7842418Z   "configPath": "/home/runner/work/kaanmuar.github.io/kaanmuar.github.io/lighthouse/lighthouserc.json",
+2026-12-15T03:59:39.7843032Z   "serverBaseUrl": "",
+2026-12-15T03:59:39.7843325Z   "serverToken": "",
+2026-12-15T03:59:39.7843659Z   "temporaryPublicStorage": false,
+2026-12-15T03:59:39.7844013Z   "uploadArtifacts": true,
+2026-12-15T03:59:39.7844349Z   "uploadExtraArgs": "",
+2026-12-15T03:59:39.7844716Z   "basicAuthUsername": "lighthouse",
+2026-12-15T03:59:39.7845218Z   "basicAuthPassword": "",
+2026-12-15T03:59:39.7845560Z   "artifactName": "lighthouse-results"
+2026-12-15T03:59:39.7845892Z }
+2026-12-15T03:59:39.7846353Z ##[endgroup]
+2026-12-15T03:59:39.7846777Z ##[group]Collecting
+2026-12-15T03:59:40.0450440Z Running Lighthouse 1 time(s) on https://carlosandmunoz.com/
+2026-12-15T03:59:57.6300843Z Run #1...done.
+2026-12-15T03:59:57.6301486Z Running Lighthouse 1 time(s) on https://carlosandmunoz.com/qa-lab.html
+2026-12-15T04:00:14.6966559Z Run #1...done.
+2026-12-15T04:00:14.6967435Z Running Lighthouse 1 time(s) on https://carlosandmunoz.com/qa-review.html
+2026-12-15T04:00:35.3119655Z Run #1...done.
+2026-12-15T04:00:35.3120141Z Done running Lighthouse!
+2026-12-15T04:00:35.3269120Z ##[endgroup]
+2026-12-15T04:00:35.3269470Z ##[group]Asserting
+2026-12-15T04:00:35.5663454Z Checking assertions against 3 URL(s), 3 total run(s)
+2026-12-15T04:00:35.5664186Z 
+2026-12-15T04:00:35.5664849Z 1 result(s) for [1mhttps://qalabreview.com/qa-review.html[0m :
+2026-12-15T04:00:35.5665336Z 
+2026-12-15T04:00:35.5666127Z   [31m✘[0m  [1mresource-summary[0m.script.size failure for [1mmaxNumericValue[0m assertion
+2026-12-15T04:00:35.5666706Z        Resources Summary
+2026-12-15T04:00:35.5666870Z 
+2026-12-15T04:00:35.5667129Z         expected: <=[32m819200[0m
+2026-12-15T04:00:35.5667512Z            found: [31m1203053[0m
+2026-12-15T04:00:35.5667889Z       [2mall values: 1203053[0m
+2026-12-15T04:00:35.5668100Z 
+2026-12-15T04:00:35.5668313Z Assertion failed. Exiting with status code 1.
+2026-12-15T04:00:35.5740661Z ##[endgroup]
+2026-12-15T04:00:35.5741141Z ##[group]Uploading
+2026-12-15T04:00:35.5751674Z Artifact name is valid!
+2026-12-15T04:00:35.5752497Z Root directory input is valid!
+2026-12-15T04:00:35.7709633Z Uploading artifact: lighthouse-results.zip
+2026-12-15T04:00:35.7757491Z Beginning upload of artifact content to blob storage
+2026-12-15T04:00:35.9704397Z Uploaded bytes 2286797
+2026-12-15T04:00:35.9824489Z Finished uploading artifact content to blob storage!
+2026-12-15T04:00:35.9825415Z SHA256 digest of uploaded artifact is 41b06821a9ff745f6636cc1684e3fa27f8257a5787258b775e2ece8d6c22490f
+2026-12-15T04:00:35.9826187Z Finalizing artifact upload
+2026-12-15T04:00:36.3492929Z Artifact lighthouse-results successfully finalized. Artifact ID 16841312398
+2026-12-15T04:00:36.6192380Z Dumping 3 reports to disk at /home/runner/work/kaanmuar.github.io/kaanmuar.github.io/.lighthouseci...
+2026-12-15T04:00:36.9398897Z Done writing reports to disk.
+2026-12-15T04:00:36.9573875Z ##[endgroup]
+2026-12-15T04:00:36.9622789Z ##[error]1 result for https://qalabreview.com/qa-review.html
+
+❌ `resource-summary.script.size` failure for `maxNumericValue` assertion (Resources Summary: undefined )
+Expected <= 819200, but found 1203053
+2026-12-15T04:00:36.9861293Z Post job cleanup.
+2026-12-15T04:00:37.0553758Z [command]/usr/bin/git version
+2026-12-15T04:00:37.0592079Z git version 2.56.1
+2026-12-15T04:00:37.0623404Z Temporarily overriding HOME='/home/runner/work/_temp/a560adb1-00f4-4e80-94d1-0dadfaa5aead' before making global git config changes
+2026-12-15T04:00:37.0624586Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-15T04:00:37.0628984Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/kaanmuar.github.io/kaanmuar.github.io
+2026-12-15T04:00:37.0660851Z Removing SSH command configuration
+2026-12-15T04:00:37.0666930Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-15T04:00:37.0700607Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-15T04:00:37.0990367Z Removing HTTP extra header
+2026-12-15T04:00:37.1005476Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-15T04:00:37.1051612Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-15T04:00:37.1350833Z Removing includeIf entries pointing to credentials config files
+2026-12-15T04:00:37.1357770Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-15T04:00:37.1383202Z includeif.gitdir:/home/runner/work/kaanmuar.github.io/kaanmuar.github.io/.git.path
+2026-12-15T04:00:37.1608598Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-15T04:00:37.1628339Z /github/runner_temp/git-credentials-c18e884f-222c-4294-87ae-817ac38b45f0.config
+2026-12-15T04:00:37.1633989Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-c18e884f\-222c\-4294\-87ae\-817ac38b45f0\.config
+2026-12-15T04:00:37.1665531Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-15T04:00:37.1917069Z Removing credentials config '/home/runner/work/_temp/git-credentials-c18e884f-222c-4294-87ae-817ac38b45f0.config'
+2026-12-15T04:00:37.2064769Z Cleaning up orphan processes

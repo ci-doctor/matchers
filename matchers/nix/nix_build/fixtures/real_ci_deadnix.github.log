@@ -1,0 +1,182 @@
+﻿2026-12-24T11:41:23.3175377Z Current runner version: '2.338.2'
+2026-12-24T11:41:23.3203712Z ##[group]Runner Image Provisioner
+2026-12-24T11:41:23.3204753Z Hosted Compute Agent
+2026-12-24T11:41:23.3205384Z Version: 20261207.648
+2026-12-24T11:41:23.3206011Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+2026-12-24T11:41:23.3206831Z Build Date: 2026-12-07T12:11:09Z
+2026-12-24T11:41:23.3207552Z Worker ID: {99cc1f18-ac52-4956-a4ad-14b67f77718f}
+2026-12-24T11:41:23.3208311Z Region: westus
+2026-12-24T11:41:29.0259445Z [ -z "${PS1-}" ] && return
+2026-12-24T11:41:29.0259598Z 
+2026-12-24T11:41:29.0259767Z # check the window size after each command and, if necessary,
+2026-12-24T11:41:29.0260396Z # update the values of LINES and COLUMNS.
+2026-12-24T11:41:29.0260865Z shopt -s checkwinsize
+2026-12-24T11:41:29.0261111Z 
+2026-12-24T11:41:29.0261479Z # set variable identifying the chroot you work in (used in the prompt below)
+2026-12-24T11:41:29.0262308Z if [ -z "${debian_chroot:-}" ] && [ -r /etc/debian_chroot ]; then
+2026-12-24T11:41:29.0263123Z     debian_chroot=$(< /etc/debian_chroot)
+2026-12-24T11:41:29.0263574Z fi
+2026-12-24T11:41:29.0263741Z 
+2026-12-24T11:41:29.0264062Z # set a fancy prompt (non-color, overwrite the one in /etc/profile)
+2026-12-24T11:41:29.0264904Z # but only if not SUDOing and have SUDO_PS1 set; then assume smart user.
+2026-12-24T11:41:29.0265660Z if ! [ -n "${SUDO_USER-}" -a -n "${SUDO_PS1-}" ]; then
+2026-12-24T11:41:29.0266241Z   PS1='${debian_chroot:+($debian_chroot)}\u@\h:\w\$ '
+2026-12-24T11:41:29.0266699Z fi
+2026-12-24T11:41:29.0266927Z 
+2026-12-24T11:41:29.0267082Z case "$TERM" in
+2026-12-24T11:41:29.0267447Z xterm*|vte*|gnome*)
+2026-12-24T11:41:29.0267891Z     for _hook in /etc/profile.d/vte*.sh; do : ; done
+2026-12-24T11:41:29.0268375Z     if [ -r $_hook ]; then
+2026-12-24T11:41:29.0268759Z         . $_hook
+2026-12-24T11:41:29.0268989Z     fi
+2026-12-24T11:41:29.0269181Z     unset _hook
+2026-12-24T11:41:29.0269379Z     ;;
+2026-12-24T11:41:29.0269842Z xterm*|rxvt*)
+2026-12-24T11:41:29.0270206Z     # Commented out, don't overwrite xterm -T "title" -n "icontitle" by default.
+2026-12-24T11:41:29.0270692Z     # If this is an xterm set the title to user@host:dir
+2026-12-24T11:41:29.0271137Z     #PROMPT_COMMAND='echo -ne "\033]0;${USER}@${HOSTNAME}: ${PWD}\007"'
+2026-12-24T11:41:29.0271602Z     ;;
+2026-12-24T11:41:29.0271898Z *)
+2026-12-24T11:41:29.0272183Z     ;;
+2026-12-24T11:41:29.0272442Z esac
+2026-12-24T11:41:29.0272598Z 
+2026-12-24T11:41:29.0273129Z # enable bash completion in interactive shells
+2026-12-24T11:41:29.0273679Z #if ! shopt -oq posix; then
+2026-12-24T11:41:29.0274215Z #  if [ -f /usr/share/bash-completion/bash_completion ]; then
+2026-12-24T11:41:29.0275053Z #    . /usr/share/bash-completion/bash_completion
+2026-12-24T11:41:29.0275668Z #  elif [ -f /etc/bash_completion ]; then
+2026-12-24T11:41:29.0275944Z #    . /etc/bash_completion
+2026-12-24T11:41:29.0276176Z #  fi
+2026-12-24T11:41:29.0276346Z #fi
+2026-12-24T11:41:29.0276452Z 
+2026-12-24T11:41:29.0276607Z # if the command-not-found package is installed, use it
+2026-12-24T11:41:29.0277117Z if [ -x /usr/lib/command-not-found ] || [ -x /usr/share/command-not-found/command-not-found ]; then
+2026-12-24T11:41:29.0277578Z 	function command_not_found_handle {
+2026-12-24T11:41:29.0277914Z 	        # check because c-n-f could've been removed in the meantime
+2026-12-24T11:41:29.0278284Z                 if [ -x /usr/lib/command-not-found ]; then
+2026-12-24T11:41:29.0278593Z 		   /usr/lib/command-not-found -- "$1"
+2026-12-24T11:41:29.0278853Z                    return $?
+2026-12-24T11:41:29.0279174Z                 elif [ -x /usr/share/command-not-found/command-not-found ]; then
+2026-12-24T11:41:29.0279588Z 		   /usr/share/command-not-found/command-not-found -- "$1"
+2026-12-24T11:41:29.0280117Z                    return $?
+2026-12-24T11:41:29.0280324Z 		else
+2026-12-24T11:41:29.0280532Z 		   printf "%s: command not found\n" "$1" >&2
+2026-12-24T11:41:29.0280803Z 		   return 127
+2026-12-24T11:41:29.0280988Z 		fi
+2026-12-24T11:41:29.0281148Z 	}
+2026-12-24T11:41:29.0281303Z fi
+2026-12-24T11:41:29.0281396Z 
+2026-12-24T11:41:29.0281565Z # Source profile.d even though "it's meant to be for login shells
+2026-12-24T11:41:29.0281987Z # only". This is commented out by default, for not cluttering the
+2026-12-24T11:41:29.0282398Z # shell with things a user might not expect.  Please see above
+2026-12-24T11:41:29.0283080Z # for the explict hooks for bash-completion and command-not-found.
+2026-12-24T11:41:29.0283366Z 
+2026-12-24T11:41:29.0283466Z #if [ -d /etc/profile.d ]; then
+2026-12-24T11:41:29.0283720Z #  for _i in /etc/profile.d/*.sh; do
+2026-12-24T11:41:29.0283972Z #    if [ -r $_i ]; then
+2026-12-24T11:41:29.0284176Z #      . $_i
+2026-12-24T11:41:29.0284365Z #    fi
+2026-12-24T11:41:29.0284531Z #  done
+2026-12-24T11:41:29.0284695Z #  unset _i
+2026-12-24T11:41:29.0284865Z #fi
+2026-12-24T11:41:29.0304802Z 
+2026-12-24T11:41:29.0305837Z [32m~~> Setting up shell profiles for Fish with conf.d/nix.fish inside /etc/fish /usr/local/etc/fish /opt/homebrew/etc/fish /opt/local/etc/fish
+2026-12-24T11:41:29.0529535Z [0m
+2026-12-24T11:41:29.0529878Z [32m~~> Setting up the default profile
+2026-12-24T11:41:29.0874687Z installing 'nix-2.36.1'
+2026-12-24T11:41:29.1046369Z building '/nix/store/8wxx1lcbj8ag109443s63ghzd1ck0bql-user-environment.drv'...
+2026-12-24T11:41:29.1559765Z installing 'nix-manual-2.36.1-man'
+2026-12-24T11:41:29.1730950Z building '/nix/store/wgxjms2igs58h6mb2dsqwarsywxv1ah0-user-environment.drv'...
+2026-12-24T11:41:29.2259737Z installing 'nss-cacert-3.131.1'
+2026-12-24T11:41:29.2434220Z building '/nix/store/cya49j5g3hfr1wf8lj61vzli0j19444h-user-environment.drv'...
+2026-12-24T11:41:29.2761780Z [0m
+2026-12-24T11:41:29.2762468Z [32m~~> Setting up the nix-daemon systemd service
+2026-12-24T11:41:29.3338162Z Created symlink '/etc/systemd/system/nix-daemon.service' → '/nix/var/nix/profiles/default/lib/systemd/system/nix-daemon.service'.
+2026-12-24T11:41:29.6635464Z Created symlink '/etc/systemd/system/nix-daemon.socket' → '/nix/var/nix/profiles/default/lib/systemd/system/nix-daemon.socket'.
+2026-12-24T11:41:29.6637557Z Created symlink '/etc/systemd/system/sockets.target.wants/nix-daemon.socket' → '/nix/var/nix/profiles/default/lib/systemd/system/nix-daemon.socket'.
+2026-12-24T11:41:30.3379939Z [0m[32mAlright! We're done!
+2026-12-24T11:41:30.3421467Z [0mTry it! Open a new terminal, and type:
+2026-12-24T11:41:30.3422070Z 
+2026-12-24T11:41:30.3422585Z   $ nix-shell -p nix-info --run "nix-info -m"
+2026-12-24T11:41:30.3423391Z 
+2026-12-24T11:41:30.3423886Z Thank you for using this installer. If you have any feedback or need
+2026-12-24T11:41:30.3424729Z help, don't hesitate:
+2026-12-24T11:41:30.3425133Z 
+2026-12-24T11:41:30.3425424Z You can open an issue at
+2026-12-24T11:41:30.3426300Z https://github.com/NixOS/nix/issues/new?labels=installer&template=installer.md
+2026-12-24T11:41:30.3427070Z 
+2026-12-24T11:41:30.3427624Z Or get in touch with the community: https://nixos.org/community
+2026-12-24T11:41:30.3467192Z 
+2026-12-24T11:41:30.3468299Z [34m---- Reminders -----------------------------------------------------------------
+2026-12-24T11:41:30.3469084Z [0m[34m[ 1 ][0m
+2026-12-24T11:41:30.3469583Z Nix won't work in active shell sessions until you restart them.
+2026-12-24T11:41:30.3470021Z 
+2026-12-24T11:41:30.4242043Z ##[endgroup]
+2026-12-24T11:41:30.4285643Z ##[end-action id=__pschmitt_ci-workflows.__cachix_install-nix-action.__run;outcome=success;conclusion=success;duration_ms=3859]
+2026-12-24T11:41:30.4298354Z ##[end-action id=__pschmitt_ci-workflows.__cachix_install-nix-action;outcome=success;conclusion=success;duration_ms=3872]
+2026-12-24T11:41:30.4357472Z ##[group]Run inputs=()
+2026-12-24T11:41:30.4357762Z [36;1minputs=()[0m
+2026-12-24T11:41:30.4358187Z [36;1mif [[ -f flake.nix ]][0m
+2026-12-24T11:41:30.4358429Z [36;1mthen[0m
+2026-12-24T11:41:30.4358650Z [36;1m  inputs=(--inputs-from .)[0m
+2026-12-24T11:41:30.4358903Z [36;1mfi[0m
+2026-12-24T11:41:30.4359094Z [36;1m[0m
+2026-12-24T11:41:30.4359317Z [36;1mnix shell "${inputs[@]}" nixpkgs#deadnix \[0m
+2026-12-24T11:41:30.4359671Z [36;1m  --command printenv PATH >> "$GITHUB_PATH"[0m
+2026-12-24T11:41:30.4401295Z shell: /usr/bin/bash -e {0}
+2026-12-24T11:41:30.4401561Z env:
+2026-12-24T11:41:30.4401774Z   TMPDIR: /home/runner/work/_temp
+2026-12-24T11:41:30.4402139Z   NIX_PROFILES: /nix/var/nix/profiles/default /home/runner/.nix-profile
+2026-12-24T11:41:30.4402567Z   NIX_SSL_CERT_FILE: /etc/ssl/certs/ca-certificates.crt
+2026-12-24T11:41:30.4403067Z ##[endgroup]
+2026-12-24T11:41:30.8380691Z unpacking 'github:horriblename/hyprgrass/ea826d73c1c3e00e8332e11d90da10afbecdefbb?narHash=sha256-jFm6gaPzP4bDw64wQ8555vQM5ynNL1DMVHKmuy4Rk0Y%3D' into the Git cache...
+2026-12-24T11:41:31.3984886Z copying path '/nix/store/5q9z4gxizaxcifgzyvg7nzccqi2chxm5-source' from 'https://cache.nixos.org'...
+2026-12-24T11:41:39.0719966Z this path will be fetched (514.4 KiB download, 1.6 MiB unpacked):
+2026-12-24T11:41:39.0720505Z   /nix/store/k1zsv1i9qagb4fa0z492vq2mkajd3czd-deadnix-1.3.2
+2026-12-24T11:41:39.0725590Z copying path '/nix/store/k1zsv1i9qagb4fa0z492vq2mkajd3czd-deadnix-1.3.2' from 'https://cache.nixos.org'...
+2026-12-24T11:41:39.1044389Z ##[group]Run git ls-files -z '*.nix' | xargs -0 -r deadnix --fail
+2026-12-24T11:41:39.1044909Z [36;1mgit ls-files -z '*.nix' | xargs -0 -r deadnix --fail[0m
+2026-12-24T11:41:39.1082603Z shell: /usr/bin/bash -e {0}
+2026-12-24T11:41:39.1083128Z env:
+2026-12-24T11:41:39.1083383Z   TMPDIR: /home/runner/work/_temp
+2026-12-24T11:41:39.1083753Z   NIX_PROFILES: /nix/var/nix/profiles/default /home/runner/.nix-profile
+2026-12-24T11:41:39.1084180Z   NIX_SSL_CERT_FILE: /etc/ssl/certs/ca-certificates.crt
+2026-12-24T11:41:39.1084487Z ##[endgroup]
+2026-12-24T11:41:39.1446654Z [33mWarning:[0m Unused declarations were found.
+2026-12-24T11:41:39.1447850Z    [38;5;246m╭[0m[38;5;246m─[0m[38;5;246m[[0mhome-manager/devel/ai/antigravity.nix:4:3[38;5;246m][0m
+2026-12-24T11:41:39.1448966Z  [38;5;246m4 │[0m[38;5;249m [0m[38;5;249m [0m[35ml[0m[35mi[0m[35mb[0m[38;5;249m,[0m
+2026-12-24T11:41:39.1449901Z  [38;5;240m  │[0m   [35m╰[0m[35m─[0m[35m─[0m Unused lambda pattern: lib
+2026-12-24T11:41:39.2562435Z ##[error]Process completed with exit code 123.
+2026-12-24T11:41:39.2699013Z Post job cleanup.
+2026-12-24T11:41:39.3619364Z [command]/usr/bin/git version
+2026-12-24T11:41:39.3666716Z git version 2.56.1
+2026-12-24T11:41:39.3705612Z Temporarily overriding HOME='/home/runner/work/_temp/a0a9a1ae-ab09-4bff-9972-1ce866b03075' before making global git config changes
+2026-12-24T11:41:39.3706960Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-24T11:41:39.3711111Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/nixos-config/nixos-config
+2026-12-24T11:41:39.3751325Z Removing SSH command configuration
+2026-12-24T11:41:39.3758211Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-24T11:41:39.3799256Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-24T11:41:39.4186126Z Removing HTTP extra header
+2026-12-24T11:41:39.4213172Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-24T11:41:39.4220036Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-24T11:41:39.4553299Z Removing includeIf entries pointing to credentials config files
+2026-12-24T11:41:39.4559849Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-24T11:41:39.4589950Z includeif.gitdir:/home/runner/work/nixos-config/nixos-config/.git.path
+2026-12-24T11:41:39.4591021Z includeif.gitdir:/home/runner/work/nixos-config/nixos-config/.git/worktrees/*.path
+2026-12-24T11:41:39.4592030Z includeif.gitdir:/github/workspace/.git.path
+2026-12-24T11:41:39.4593167Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-24T11:41:39.4599216Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/nixos-config/nixos-config/.git.path
+2026-12-24T11:41:39.4628118Z /home/runner/work/_temp/git-credentials-17ef6333-8654-4d4b-9637-9ea4e87ca5f5.config
+2026-12-24T11:41:39.4639042Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/nixos-config/nixos-config/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-17ef6333\-8654\-4d4b\-9637\-9ea4e87ca5f5\.config
+2026-12-24T11:41:39.4677489Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/nixos-config/nixos-config/.git/worktrees/*.path
+2026-12-24T11:41:39.4701394Z /home/runner/work/_temp/git-credentials-17ef6333-8654-4d4b-9637-9ea4e87ca5f5.config
+2026-12-24T11:41:39.4711324Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/nixos-config/nixos-config/.git/worktrees/*.path \/home\/runner\/work\/_temp\/git\-credentials\-17ef6333\-8654\-4d4b\-9637\-9ea4e87ca5f5\.config
+2026-12-24T11:41:39.4746288Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+2026-12-24T11:41:39.4770364Z /github/runner_temp/git-credentials-17ef6333-8654-4d4b-9637-9ea4e87ca5f5.config
+2026-12-24T11:41:39.4779171Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-17ef6333\-8654\-4d4b\-9637\-9ea4e87ca5f5\.config
+2026-12-24T11:41:39.4812105Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-24T11:41:39.4835616Z /github/runner_temp/git-credentials-17ef6333-8654-4d4b-9637-9ea4e87ca5f5.config
+2026-12-24T11:41:39.4844978Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-17ef6333\-8654\-4d4b\-9637\-9ea4e87ca5f5\.config
+2026-12-24T11:41:39.4881789Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-24T11:41:39.5160318Z Removing credentials config '/home/runner/work/_temp/git-credentials-17ef6333-8654-4d4b-9637-9ea4e87ca5f5.config'
+2026-12-24T11:41:39.5313273Z Cleaning up orphan processes

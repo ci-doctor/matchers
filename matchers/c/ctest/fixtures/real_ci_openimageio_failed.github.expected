@@ -1,0 +1,156 @@
+… [154 lines elided] …
+130/228 Test #122: python-imagebuf .........................***Failed    4.50 sec
+Comparing "out.tif" and "ref/out.tif"
+PASS
+Comparing "outtuple.tif" and "ref/outtuple.tif"
+PASS
+Comparing "outarray.tif" and "ref/outarray.tif"
+PASS
+Comparing "outarrayB.tif" and "ref/outarrayB.tif"
+PASS
+Comparing "outarrayH.tif" and "ref/outarrayH.tif"
+PASS
+Comparing "perchan.exr" and "ref/perchan.exr"
+PASS
+Comparing "multipart.exr" and "ref/multipart.exr"
+PASS
+command = C:/hostedtoolcache/windows/Python/3.12.10/x64/python3.exe src/test_imagebuf.py > out.txt ;
+comparisons are ['ref/out.tif']
+comparing out.tif to ref/out.tif
+PASS: out.tif matches ref/out.tif
+comparisons are ['ref/outtuple.tif']
+comparing outtuple.tif to ref/outtuple.tif
+PASS: outtuple.tif matches ref/outtuple.tif
+comparisons are ['ref/outarray.tif']
+comparing outarray.tif to ref/outarray.tif
+PASS: outarray.tif matches ref/outarray.tif
+comparisons are ['ref/outarrayB.tif']
+comparing outarrayB.tif to ref/outarrayB.tif
+PASS: outarrayB.tif matches ref/outarrayB.tif
+comparisons are ['ref/outarrayH.tif']
+comparing outarrayH.tif to ref/outarrayH.tif
+PASS: outarrayH.tif matches ref/outarrayH.tif
+comparisons are ['ref/perchan.exr']
+comparing perchan.exr to ref/perchan.exr
+PASS: perchan.exr matches ref/perchan.exr
+comparisons are ['ref/multipart.exr']
+comparing multipart.exr to ref/multipart.exr
+PASS: multipart.exr matches ref/multipart.exr
+comparisons are ['ref/out.txt']
+comparing out.txt to ref/out.txt
+Diff out.txt vs ref/out.txt was:
+-------
+--- out.txt	Mon Dec 21 02:48:32 2026
++++ ref/out.txt	Mon Dec 21 02:38:37 2026
+@@ -267,7 +267,13 @@
+   get_pixels(UNKNOWN) rejected with ValueError
+ Testing ImageBuf pickling
+-Unknown exception: bad cast
++  ImageBuf pickle round trip (all protocols): ok
++  uninitialized ImageBuf pickle round trip: ok
++  file ImageBuf pickle round trip: ok
++  deep ImageBuf pickle round trip: ok
++  thumbnail ImageBuf pickle round trip: ok
++
++Done.
+ Comparing "out.tif" and "ref/out.tif"
+ PASS
+ Comparing "outtuple.tif" and "ref/outtuple.tif"
+NO MATCH for out.txt
+FAIL out.txt
+-----out.txt----->
+Constructing to be a writable 320x240,4 UINT16:
+  resolution 320x240+0+0
+  untiled
+  4 channels: ('R', 'G', 'B', 'A')
+  format =  uint16
+  alpha channel =  3
+  z channel =  -1
+  deep =  False
+Resetting to be a writable 640x480,3 Float:
+  resolution 640x480+0+0
+  untiled
+  3 channels: ('R', 'G', 'B')
+  format =  float
+  alpha channel =  -1
+  z channel =  -1
+  deep =  False
+Constructing with ImageBuf(spec, zero):
+  zero=True pixel (0,0): (0.0, 0.0, 0.0)
+  zero=False then setpixel (0,0): (0.25, 0.5, 0.75)
+Constructing from a bare numpy array:
+ from 3D, shape is float 0 2 0 3 0 1 0 4
+  resolution 2x3+0+0
+  untiled
+  4 channels: ('R', 'G', 'B', 'A')
+  format =  float
+  alpha channel =  3
+  z channel =  -1
+  deep =  False
+  pixel (0,1) = 0.3 0 0.8 1
+ from 2D uint8, shape is uint8 0 2 0 3 0 1 0 1
+ from 4D, shape is float 0 2 0 2 0 2 0 4
+ from 0-d array has_error: True
+Testing read of ../common/textures/grid.tx:
+miplevel: 0  /  11
+channels: 4
+name: ../common/textures/grid.tx
+file_format_name: tiff
+deep: False
+orientation: 1
+oriented x,y,width,height: 0 0 1024 1024
+oriented full x,y,width,height: 0 0 1024 1024
+xyz beg/end: 0 1024 0 1024 0 1
+xyz min/max: 0 1023 0 1023 0 0
+setting full res...
+roi = 0 1024 0 1024 0 1 0 4
+full roi = 0 2048 0 2048 0 1 0 4
+setting full roi again, as ROI...
+Changing origin...
+Printing the whole spec to be sure:
+  resolution 1024x1024+15+20
+  tile size  64x64x1
+  4 channels: ('R', 'G', 'B', 'A')
+  format =  uint8
+  alpha channel =  3
+  z channel =  -1
+  deep =  False
+  oiio:BitsPerSample = 8
+  Orientation = 1
+  XResolution = 72.0
+  YResolution = 72.0
+  ResolutionUnit = "in"
+  Software = "OpenImageIO 1.5.7dev : maketx -filter lanczos3 --resize grid.tif -o grid.tx"
+  DateTime = "2014:11:29 23:20:23"
+  DocumentName = "g.tif"
+  textureformat = "Plain Texture"
+  wrapmodes = "black,black"
+  fovcot = 1.0
+  tiff:Compression = 8
+  tiff:PhotometricInterpretation = 2
+  tiff:PlanarConfiguration = 1
+  planarconfig = "contig"
+  compression = "zip"
+  PixelAspectRatio = 1.0
+  oiio:miplevels = 11
+  oiio:AverageColor = "0.608983,0.608434,0.608728,1"
+  oiio:SHA-1 = "233A1D3412A54A5F49814AB7BFFD04F56F46D3D7"
+  oiio:SourceFileFormat = "tiff"
+  oiio:SourcePath = "../common/textures/grid.tx"
+Resetting to a different MIP level:
+  resolution 256x256+0+0
+  tile size  64x64x1
+  4 channels: ('R', 'G', 'B', 'A')
+  format =  uint8
+  alpha channel =  3
+  z channel =  -1
+  deep =  False
+  oiio:BitsPerSample = 8
+  Orientation = 1
+  XResolution = 72.0
+  YResolution = 72.0
+… [635 lines elided] …
+The following tests FAILED:
+	122 - python-imagebuf (Failed)
+Errors while running CTest
+… [3 lines elided] …

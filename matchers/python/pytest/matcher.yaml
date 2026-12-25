@@ -2,6 +2,8 @@ schema: 1
 id: pytest
 description: pytest - failing tests, modules that could not be collected, crashed xdist workers, and a coverage bar the run did not reach.
 tags: [python, test]
+define:
+  END: '^(=+ )?\d+ (passed|failed|errors?|skipped|deselected|xfailed|xpassed|warnings?)\b.* in [\d.]+s\b'  # -q drops the =
 outputs:
   failures:
     description: >-
@@ -9,25 +11,36 @@ outputs:
       summary. The assertion and traceback name the cause.
     match: {regex: '^=+ FAILURES =+'}
     window:
-      until: {regex: '^=+ short test summary'}
+      until: {regex: '^=+ short test summary|%{END}'}
       max_lines: 500
       condense: {regex: '^(E |>|_{3,} |\S+:\d+: )'}
   errors:
     description: >-
       pytest's `=== ERRORS ===` block - a test module that failed to import, or a fixture that
       raised. Those tests never ran; the error is in setup, not in an assertion.
-    match: {regex: '^=+ ERRORS =+'}
-    window:
-      until: {regex: '^=+ short test summary'}
-      max_lines: 500
-      condense: {regex: '^(E |>|_{3,} |\S+:\d+: )'}
+    variants:
+      block:
+        match: {regex: '^=+ ERRORS =+'}
+        window:
+          until: {regex: '^=+ short test summary|%{END}'}
+          max_lines: 500
+          condense: {regex: '^(E |>|_{3,} |\S+:\d+: )'}
+      conftest:  # no session starts, so there is no ERRORS block
+        match: {regex: '^ImportError while loading conftest '}
+        window:
+          while: {regex: '^(E |\s|\S+:\d+: in )'}
+          max_lines: 100
+          condense: {regex: '^(E |\S+:\d+: )'}
   summary:
     description: >-
       pytest's short test summary - one FAILED or ERROR line per test with its exception, then
       the final count. The complete list of what failed, even when the tracebacks above are cut.
-    match: {regex: '^=+ short test summary info =+'}
+    match:
+      all:
+        - regex: '^=+ short test summary info =+'
+        - followed_by: {regex: '^(FAILED|ERROR) |^(=+ )?(\d+ \w+, )*\d+ (failed|errors?)\b', within: 500}  # -rs lists skips on a passing run too
     window:
-      until: {regex: '^=+ .*\bin [\d.]+s\b'}
+      until: {regex: '%{END}'}
       max_lines: 500
   coverage:
     role: gate

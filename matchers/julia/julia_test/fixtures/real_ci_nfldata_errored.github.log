@@ -1,0 +1,339 @@
+﻿2026-12-24T22:05:11.5878230Z Current runner version: '2.338.2'
+2026-12-24T22:05:11.5901856Z ##[group]Runner Image Provisioner
+2026-12-24T22:05:11.5902697Z Hosted Compute Agent
+2026-12-24T22:05:11.5903211Z Version: 20261207.648
+2026-12-24T22:05:11.5903854Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+2026-12-24T22:05:11.5904504Z Build Date: 2026-12-07T12:11:09Z
+2026-12-24T22:05:11.5905129Z Worker ID: {853fd9b3-b94c-430d-a464-72f6f024bb2b}
+2026-12-24T22:05:11.5905784Z Region: westus3
+2026-12-24T22:05:31.1980522Z ##[group]Run # Run the package tests
+2026-12-24T22:05:31.1980850Z [36;1m# Run the package tests[0m
+2026-12-24T22:05:31.1981093Z [36;1m[0m
+2026-12-24T22:05:31.1981387Z [36;1m# On Windows the executable is julia.exe, elsewhere it is julia[0m
+2026-12-24T22:05:31.1981739Z [36;1mjulia_bin=julia[0m
+2026-12-24T22:05:31.1982018Z [36;1m[[ "Linux" == "Windows" ]] && julia_bin=julia.exe[0m
+2026-12-24T22:05:31.1982308Z [36;1m[0m
+2026-12-24T22:05:31.1982644Z [36;1m# Optionally set the optimization level (empty means use the Julia default)[0m
+2026-12-24T22:05:31.1983037Z [36;1mopt_flag=()[0m
+2026-12-24T22:05:31.1983331Z [36;1m[[ -n "${OPTIMIZE}" ]] && opt_flag=( "--optimize=${OPTIMIZE}" )[0m
+2026-12-24T22:05:31.1983656Z [36;1m[0m
+2026-12-24T22:05:31.1983889Z [36;1m# The Julia command that will be executed[0m
+2026-12-24T22:05:31.1984544Z [36;1mjulia_cmd=( "${julia_bin:?}" --color=yes --inline=yes "${opt_flag[@]}" --project=@. -e 'include(joinpath(ENV["GITHUB_ACTION_PATH"], "test_harness.jl"))' --  )[0m
+2026-12-24T22:05:31.1985134Z [36;1m[0m
+2026-12-24T22:05:31.1985463Z [36;1m# Use the separately downloaded bounds-checked stdlib package images, if any[0m
+2026-12-24T22:05:36.8087712Z   [90m[56f22d72] [39mArtifacts
+2026-12-24T22:05:36.8088056Z   [90m[ade2ca70] [39mDates
+2026-12-24T22:05:36.8088388Z   [90m[f43a241f] [39mDownloads v1.6.0
+2026-12-24T22:05:36.8088734Z   [90m[8dfed614] [39mTest
+2026-12-24T22:05:36.8089318Z   [90m[4ec0a83e] [39mUnicode
+2026-12-24T22:05:36.8090050Z [32m[1m      Status[22m[39m `/tmp/jl_fmsXMf/Manifest.toml`
+2026-12-24T22:05:36.8297237Z   [90m[1520ce14] [39mAbstractTrees v0.4.5
+2026-12-24T22:05:36.8297916Z   [90m[7d9f7c33] [39mAccessors v0.1.46
+2026-12-24T22:05:36.8298487Z   [90m[dce04be8] [39mArgCheck v2.5.0
+2026-12-24T22:05:36.8299185Z   [90m[4c555306] [39mArrayLayouts v1.16.2
+2026-12-24T22:05:36.8299803Z   [90m[198e06fe] [39mBangBang v0.4.9
+2026-12-24T22:05:36.8300404Z   [90m[9718e550] [39mBaselet v0.1.1
+2026-12-24T22:05:36.8300968Z   [90m[d1d4a3ce] [39mBitFlags v0.1.12
+2026-12-24T22:05:36.8301588Z   [90m[c3b6d118] [39mBitIntegers v0.3.8
+2026-12-24T22:05:36.8302253Z [33m⌅[39m [90m[336ed68f] [39mCSV v0.10.17
+2026-12-24T22:05:36.8302934Z   [90m[0b6fb165] [39mChunkCodecCore v1.0.2
+2026-12-24T22:05:36.8303640Z   [90m[653b0ff7] [39mChunkCodecLibBrotli v1.0.0
+2026-12-24T22:05:36.8304376Z   [90m[7e9cc85e] [39mChunkCodecLibLz4 v1.1.0
+2026-12-24T22:05:36.8305118Z   [90m[eac87354] [39mChunkCodecLibSnappy v1.0.0
+2026-12-24T22:05:36.8305883Z   [90m[4c0bbee4] [39mChunkCodecLibZlib v1.1.0
+2026-12-24T22:05:36.8306605Z   [90m[55437552] [39mChunkCodecLibZstd v1.0.0
+2026-12-24T22:05:36.8307270Z   [90m[944b1d66] [39mCodecZlib v0.7.9
+2026-12-24T22:05:36.8307897Z   [90m[34da2185] [39mCompat v4.18.1
+2026-12-24T22:05:36.8308549Z   [90m[a33af91c] [39mCompositionsBase v0.1.2
+2026-12-24T22:05:36.8309833Z   [90m[f0e56b4a] [39mConcurrentUtilities v2.8.0
+2026-12-24T22:05:36.8310563Z   [90m[187b0558] [39mConstructionBase v1.6.1
+2026-12-24T22:05:36.8311284Z   [90m[a8cc5b0e] [39mCrayons v4.2.0
+2026-12-24T22:05:36.8311903Z   [90m[9a962f9c] [39mDataAPI v1.16.0
+2026-12-24T22:05:36.8312529Z   [90m[a93c6f00] [39mDataFrames v1.8.3
+2026-12-24T22:05:36.8313204Z   [90m[864edb3b] [39mDataStructures v0.19.7
+2026-12-24T22:05:36.8313918Z   [90m[e2d170a0] [39mDataValueInterfaces v1.0.0
+2026-12-24T22:05:36.8314607Z   [90m[55939f99] [39mDecFP v1.4.3
+2026-12-24T22:05:36.8315246Z   [90m[244e2a9f] [39mDefineSingletons v0.1.2
+2026-12-24T22:05:36.8315998Z   [90m[ffbed154] [39mDocStringExtensions v0.10.2
+2026-12-24T22:05:36.8316754Z   [90m[460bff9d] [39mExceptionUnwrapping v0.1.12
+2026-12-24T22:05:36.8317441Z   [90m[5207ad80] [39mFNVHash v0.1.0
+2026-12-24T22:05:36.8318072Z   [90m[48062228] [39mFilePathsBase v0.9.25
+2026-12-24T22:05:36.8318728Z   [90m[1a297f60] [39mFillArrays v1.19.0
+2026-12-24T22:05:36.8319568Z [33m⌅[39m [90m[cd3eb016] [39mHTTP v1.11.1
+2026-12-24T22:05:36.8320271Z   [90m[22cec73e] [39mInitialValues v0.3.1
+2026-12-24T22:05:36.8321017Z [33m⌅[39m [90m[842dd82b] [39mInlineStrings v1.4.6
+2026-12-24T22:05:36.8321900Z   [90m[3587e190] [39mInverseFunctions v0.1.18
+2026-12-24T22:05:36.8322625Z   [90m[41ab1584] [39mInvertedIndices v1.3.1
+2026-12-24T22:05:36.8323350Z   [90m[92d709cd] [39mIrrationalConstants v0.2.7
+2026-12-24T22:05:36.8324163Z   [90m[82899510] [39mIteratorInterfaceExtensions v1.0.0
+2026-12-24T22:05:36.8324919Z   [90m[692b3bcd] [39mJLLWrappers v1.8.0
+2026-12-24T22:05:36.8325556Z   [90m[682c06a0] [39mJSON v1.14.0
+2026-12-24T22:05:36.8326367Z   [90m[b964fa9f] [39mLaTeXStrings v1.4.1
+2026-12-24T22:05:36.8327093Z   [90m[5078a376] [39mLazyArrays v2.14.14
+2026-12-24T22:05:36.8327720Z   [90m[a4a7f996] [39mLightBSON v1.7.0
+2026-12-24T22:05:36.8328397Z   [90m[2ab3a3ac] [39mLogExpFunctions v1.0.6
+2026-12-24T22:05:36.8329344Z   [90m[e6f89c97] [39mLoggingExtras v1.3.0
+2026-12-24T22:05:36.8330017Z   [90m[1914dd2f] [39mMacroTools v0.5.17
+2026-12-24T22:05:36.8330651Z   [90m[739be429] [39mMbedTLS v1.2.0
+2026-12-24T22:05:36.8331317Z   [90m[128add7d] [39mMicroCollections v0.2.0
+2026-12-24T22:05:36.8331993Z   [90m[e1d29d7a] [39mMissings v1.2.1
+2026-12-24T22:05:36.8332805Z   [90m[38e18452] [39mNFLData v1.2.2 `~/work/NFLData.jl/NFLData.jl`
+2026-12-24T22:05:36.8333593Z   [90m[4d8831e6] [39mOpenSSL v1.12.0
+2026-12-24T22:05:36.8334292Z   [90m[bac558e1] [39mOrderedCollections v2.0.3
+2026-12-24T22:05:36.8334971Z   [90m[98572fba] [39mParquet2 v0.2.37
+2026-12-24T22:05:36.8335661Z [33m⌅[39m [90m[69de0a69] [39mParsers v2.8.11
+2026-12-24T22:05:36.8336365Z   [90m[2dfb63ee] [39mPooledArrays v1.4.3
+2026-12-24T22:05:36.8337118Z [33m⌅[39m [90m[aea7be01] [39mPrecompileTools v1.2.1
+2026-12-24T22:05:36.8337862Z   [90m[21216c6a] [39mPreferences v1.6.1
+2026-12-24T22:05:36.8338514Z   [90m[08abe8d2] [39mPrettyTables v3.5.1
+2026-12-24T22:05:36.8339254Z   [90m[189a3867] [39mReexport v1.2.2
+2026-12-24T22:05:36.8339942Z   [90m[6c6a2e73] [39mScratch v1.3.0
+2026-12-24T22:05:36.8340596Z   [90m[91c51154] [39mSentinelArrays v1.4.11
+2026-12-24T22:05:36.8341252Z   [90m[efcf1570] [39mSetfield v1.2.0
+2026-12-24T22:05:36.8341938Z   [90m[777ac1f9] [39mSimpleBufferStream v1.2.0
+2026-12-24T22:05:36.8342679Z   [90m[a2af1166] [39mSortingAlgorithms v1.2.3
+2026-12-24T22:05:36.8343405Z   [90m[276daf66] [39mSpecialFunctions v2.9.2
+2026-12-24T22:05:36.8344121Z   [90m[171d559e] [39mSplittablesBase v0.1.15
+2026-12-24T22:05:36.8344884Z   [90m[90137ffa] [39mStaticArrays v1.9.26
+2026-12-24T22:05:36.8345563Z   [90m[1e83bf80] [39mStaticArraysCore v1.4.5
+2026-12-24T22:05:36.8345983Z   [90m[892a3eda] [39mStringManipulation v0.6.1
+2026-12-24T22:05:36.8346382Z   [90m[856f2bd8] [39mStructTypes v1.11.1
+2026-12-24T22:05:36.8346755Z   [90m[ec057cc2] [39mStructUtils v2.12.1
+2026-12-24T22:05:36.8347144Z   [90m[f489334b] [39mStyledStrings v1.0.3
+2026-12-24T22:05:36.8347712Z   [90m[ab02a1b2] [39mTableOperations v1.3.0
+2026-12-24T22:05:36.8348109Z   [90m[3783bdb8] [39mTableTraits v1.0.1
+2026-12-24T22:05:36.8348482Z   [90m[bd369af6] [39mTables v1.14.0
+2026-12-24T22:05:36.8348835Z   [90m[9be31aac] [39mThrift2 v0.2.2
+2026-12-24T22:05:36.8349759Z   [90m[3bb67fe8] [39mTranscodingStreams v0.11.3
+2026-12-24T22:05:36.8350359Z   [90m[28d57a85] [39mTransducers v0.4.85
+2026-12-24T22:05:36.8350969Z   [90m[5c2747f8] [39mURIs v1.8.0
+2026-12-24T22:05:36.8351541Z   [90m[c4a57d5a] [39mUnsafeArrays v1.0.9
+2026-12-24T22:05:36.8352283Z [33m⌅[39m [90m[ea10d353] [39mWeakRefStrings v1.4.3
+2026-12-24T22:05:36.8353046Z   [90m[76eceee3] [39mWorkerUtilities v1.6.1
+2026-12-24T22:05:36.8353753Z   [90m[47200ebd] [39mDecFP_jll v2.0.400+0
+2026-12-24T22:05:36.8354434Z   [90m[5ced341a] [39mLz4_jll v1.11.1+0
+2026-12-24T22:05:36.8355082Z   [90m[458c3c95] [39mOpenSSL_jll v3.5.1001+0
+2026-12-24T22:05:36.8355724Z   [90m[efe28fd5] [39mOpenSpecFun_jll v0.5.6+0
+2026-12-24T22:05:36.8356359Z   [90m[3161d3a3] [39mZstd_jll v1.6.0+1
+2026-12-24T22:05:36.8356986Z   [90m[4611771a] [39mbrotli_jll v1.2.1+1
+2026-12-24T22:05:36.8357575Z   [90m[fe1e1685] [39msnappy_jll v1.2.3+0
+2026-12-24T22:05:36.8358198Z   [90m[0dad84c5] [39mArgTools v1.1.1
+2026-12-24T22:05:36.8358796Z   [90m[56f22d72] [39mArtifacts
+2026-12-24T22:05:36.8359581Z   [90m[2a0f44e3] [39mBase64
+2026-12-24T22:05:36.8360139Z   [90m[ade2ca70] [39mDates
+2026-12-24T22:05:36.8360679Z   [90m[8ba89e20] [39mDistributed
+2026-12-24T22:05:36.8361267Z   [90m[f43a241f] [39mDownloads v1.6.0
+2026-12-24T22:05:36.8361861Z   [90m[7b1f6079] [39mFileWatching
+2026-12-24T22:05:36.8362312Z   [90m[9fa8497b] [39mFuture
+2026-12-24T22:05:36.8363043Z   [90m[b77e0a4c] [39mInteractiveUtils
+2026-12-24T22:05:36.8363487Z   [90m[b27032c2] [39mLibCURL v0.6.4
+2026-12-24T22:05:36.8363925Z   [90m[8f399da3] [39mLibdl
+2026-12-24T22:05:36.8364363Z   [90m[37e2e46d] [39mLinearAlgebra
+2026-12-24T22:05:36.8364860Z   [90m[56ddb016] [39mLogging
+2026-12-24T22:05:36.8365331Z   [90m[d6f4376e] [39mMarkdown
+2026-12-24T22:05:36.8365761Z   [90m[a63ad114] [39mMmap
+2026-12-24T22:05:36.8366225Z   [90m[ca575930] [39mNetworkOptions v1.2.0
+2026-12-24T22:05:36.8366719Z   [90m[de0858da] [39mPrintf
+2026-12-24T22:05:36.8367137Z   [90m[3fa0cd96] [39mREPL
+2026-12-24T22:05:36.8367562Z   [90m[9a3f8284] [39mRandom
+2026-12-24T22:05:36.8367969Z   [90m[ea8e919c] [39mSHA v0.7.0
+2026-12-24T22:05:36.8368298Z   [90m[9e88b42a] [39mSerialization
+2026-12-24T22:05:36.8368587Z   [90m[6462fe0b] [39mSockets
+2026-12-24T22:05:36.8368876Z   [90m[2f01184e] [39mSparseArrays v1.10.0
+2026-12-24T22:05:36.8369438Z   [90m[10745b16] [39mStatistics v1.10.0
+2026-12-24T22:05:36.8369755Z   [90m[fa267f1f] [39mTOML v1.0.3
+2026-12-24T22:05:36.8370092Z   [90m[8dfed614] [39mTest
+2026-12-24T22:05:36.8370347Z   [90m[cf7118a7] [39mUUIDs
+2026-12-24T22:05:36.8370616Z   [90m[4ec0a83e] [39mUnicode
+2026-12-24T22:05:36.8370961Z   [90m[e66e0078] [39mCompilerSupportLibraries_jll v1.1.2+1
+2026-12-24T22:05:36.8371335Z   [90m[deac9b47] [39mLibCURL_jll v8.7.1+0
+2026-12-24T22:05:36.8371656Z   [90m[29816b5a] [39mLibSSH2_jll v1.11.0+1
+2026-12-24T22:05:36.8371990Z   [90m[c8ffd9c3] [39mMbedTLS_jll v2.28.1010+0
+2026-12-24T22:05:36.8372364Z   [90m[14a3606d] [39mMozillaCACerts_jll v2026.10.20
+2026-12-24T22:05:36.8372714Z   [90m[4536629a] [39mOpenBLAS_jll v0.3.23+5
+2026-12-24T22:05:36.8373033Z   [90m[05823500] [39mOpenLibm_jll v0.8.5+0
+2026-12-24T22:05:36.8373362Z   [90m[bea87d4a] [39mSuiteSparse_jll v7.2.1+1
+2026-12-24T22:05:36.8373676Z   [90m[83775a58] [39mZlib_jll v1.3.2+0
+2026-12-24T22:05:36.8374012Z   [90m[8e850b90] [39mlibblastrampoline_jll v5.11.0+0
+2026-12-24T22:05:36.8374362Z   [90m[8e850ede] [39mnghttp2_jll v1.70.0+0
+2026-12-24T22:05:36.8375085Z [36m[1m        Info[22m[39m Packages marked with [33m⌅[39m have new versions available but compatibility constraints restrict them from upgrading.
+2026-12-24T22:05:39.3901075Z [32m[1mPrecompiling[22m[39m packages...
+2026-12-24T22:05:44.5822475Z    5182.1 ms[32m  ✓ [39mNFLData
+2026-12-24T22:05:44.5823195Z   1 dependency successfully precompiled in 6 seconds. 125 already precompiled.
+2026-12-24T22:05:44.6023800Z [32m[1m     Testing[22m[39m Running tests...
+2026-12-24T22:06:29.5534513Z load_ff_rankings: [91m[1mError During Test[22m[39m at [39m[1m/home/runner/work/NFLData.jl/NFLData.jl/test/runtests.jl:51[22m
+2026-12-24T22:06:29.5562806Z   Test threw exception
+2026-12-24T22:06:29.5732877Z   Expression: (size(load_ff_rankings("draft")))[1] > 0
+2026-12-24T22:06:29.5836240Z   RequestError: HTTP/2 503 while requesting https://github.com/dynastyprocess/data/raw/master/files/db_fpecr_latest.csv
+2026-12-24T22:06:29.5837127Z   Stacktrace:
+2026-12-24T22:06:29.5837813Z     [1] [0m[1m#3[22m
+2026-12-24T22:06:29.5839191Z   [90m    @[39m [90m/opt/hostedtoolcache/julia/1.10.14/x64/share/julia/stdlib/v1.10/Downloads/src/[39m[90m[4mDownloads.jl:271[24m[39m[90m [inlined][39m
+2026-12-24T22:06:29.5851825Z     [2] [0m[1mopen[22m[0m[1m([22m[90mf[39m::[0mDownloads.var"#3#4"[90m{Nothing, Vector{Pair{String, String}}, Float64, Nothing, Bool, Nothing, Nothing, String}[39m, [90margs[39m::[0mString; [90mkwargs[39m::[0m@Kwargs[90m{write::Bool, lock::Bool}[39m[0m[1m)[22m
+2026-12-24T22:06:29.5853143Z   [90m    @[39m [90mBase[39m [90m./[39m[90m[4mio.jl:396[24m[39m
+2026-12-24T22:06:29.5853593Z     [3] [0m[1mopen_nolock[22m
+2026-12-24T22:06:29.5854424Z   [90m    @[39m [90m/opt/hostedtoolcache/julia/1.10.14/x64/share/julia/stdlib/v1.10/ArgTools/src/[39m[90m[4mArgTools.jl:35[24m[39m[90m [inlined][39m
+2026-12-24T22:06:29.5855475Z     [4] [0m[1marg_write[22m[0m[1m([22m[90mf[39m::[0mFunction, [90marg[39m::[0mString[0m[1m)[22m
+2026-12-24T22:06:29.5856902Z   [90m    @[39m [35mArgTools[39m [90m/opt/hostedtoolcache/julia/1.10.14/x64/share/julia/stdlib/v1.10/ArgTools/src/[39m[90m[4mArgTools.jl:103[24m[39m
+2026-12-24T22:06:29.5857644Z     [5] [0m[1m#download#2[22m
+2026-12-24T22:06:29.5858472Z   [90m    @[39m [90m/opt/hostedtoolcache/julia/1.10.14/x64/share/julia/stdlib/v1.10/Downloads/src/[39m[90m[4mDownloads.jl:258[24m[39m[90m [inlined][39m
+2026-12-24T22:06:29.5859770Z     [6] [0m[1mdownload[22m[0m[1m([22m[90murl[39m::[0mString, [90moutput[39m::[0mString[0m[1m)[22m
+2026-12-24T22:06:29.5860770Z   [90m    @[39m [36mDownloads[39m [90m/opt/hostedtoolcache/julia/1.10.14/x64/share/julia/stdlib/v1.10/Downloads/src/[39m[90m[4mDownloads.jl:247[24m[39m
+2026-12-24T22:06:29.5861827Z     [7] [0m[1mfrom_url[22m[0m[1m([22m[90murl[39m::[0mString; [90mfile_type[39m::[0mString[0m[1m)[22m
+2026-12-24T22:06:29.5862725Z   [90m    @[39m [32mNFLData.ffverse.getdata[39m [90m~/work/NFLData.jl/NFLData.jl/src/[39m[90m[4mgetdata.jl:84[24m[39m
+2026-12-24T22:06:29.5863351Z     [8] [0m[1mfrom_url[22m
+2026-12-24T22:06:29.5863938Z   [90m    @[39m [90m~/work/NFLData.jl/NFLData.jl/src/[39m[90m[4mgetdata.jl:77[24m[39m[90m [inlined][39m
+2026-12-24T22:06:29.5864717Z     [9] [0m[1mload_ff_rankings[22m[0m[1m([22m[90mtype[39m::[0mString[0m[1m)[22m
+2026-12-24T22:06:29.5865500Z   [90m    @[39m [32mNFLData.ffverse[39m [90m~/work/NFLData.jl/NFLData.jl/src/[39m[90m[4mffverse.jl:37[24m[39m
+2026-12-24T22:06:29.5866105Z    [10] [0m[1mmacro expansion[22m
+2026-12-24T22:06:29.5866895Z   [90m    @[39m [90m/opt/hostedtoolcache/julia/1.10.14/x64/share/julia/stdlib/v1.10/Test/src/[39m[90m[4mTest.jl:670[24m[39m[90m [inlined][39m
+2026-12-24T22:06:29.5867603Z    [11] [0m[1mmacro expansion[22m
+2026-12-24T22:06:29.5868204Z   [90m    @[39m [90m~/work/NFLData.jl/NFLData.jl/test/[39m[90m[4mruntests.jl:51[24m[39m[90m [inlined][39m
+2026-12-24T22:06:29.5868787Z    [12] [0m[1mmacro expansion[22m
+2026-12-24T22:06:29.5869632Z   [90m    @[39m [90m/opt/hostedtoolcache/julia/1.10.14/x64/share/julia/stdlib/v1.10/Test/src/[39m[90m[4mTest.jl:1582[24m[39m[90m [inlined][39m
+2026-12-24T22:06:29.5870338Z    [13] [0m[1mmacro expansion[22m
+2026-12-24T22:06:29.5871076Z   [90m    @[39m [90m~/work/NFLData.jl/NFLData.jl/test/[39m[90m[4mruntests.jl:51[24m[39m[90m [inlined][39m
+2026-12-24T22:06:29.5871665Z    [14] [0m[1mmacro expansion[22m
+2026-12-24T22:06:29.5872429Z   [90m    @[39m [90m/opt/hostedtoolcache/julia/1.10.14/x64/share/julia/stdlib/v1.10/Test/src/[39m[90m[4mTest.jl:1582[24m[39m[90m [inlined][39m
+2026-12-24T22:06:29.5873090Z    [15] top-level scope
+2026-12-24T22:06:29.5907103Z   [90m    @[39m [90m~/work/NFLData.jl/NFLData.jl/test/[39m[90m[4mruntests.jl:9[24m[39m
+2026-12-24T22:06:31.3699512Z load_ff_rankings: [91m[1mError During Test[22m[39m at [39m[1m/home/runner/work/NFLData.jl/NFLData.jl/test/runtests.jl:53[22m
+2026-12-24T22:06:31.3700425Z   Test threw exception
+2026-12-24T22:06:31.3700852Z   Expression: (size(load_ff_rankings("all")))[1] > 0
+2026-12-24T22:06:31.3701709Z   RequestError: HTTP/2 503 while requesting https://github.com/dynastyprocess/data/raw/master/files/db_fpecr.parquet
+2026-12-24T22:06:31.3702490Z   Stacktrace:
+2026-12-24T22:06:31.3702921Z     [1] [0m[1m#3[22m
+2026-12-24T22:06:31.3704011Z   [90m    @[39m [90m/opt/hostedtoolcache/julia/1.10.14/x64/share/julia/stdlib/v1.10/Downloads/src/[39m[90m[4mDownloads.jl:271[24m[39m[90m [inlined][39m
+2026-12-24T22:06:31.3706645Z     [2] [0m[1mopen[22m[0m[1m([22m[90mf[39m::[0mDownloads.var"#3#4"[90m{Nothing, Vector{Pair{String, String}}, Float64, Nothing, Bool, Nothing, Nothing, String}[39m, [90margs[39m::[0mString; [90mkwargs[39m::[0m@Kwargs[90m{write::Bool, lock::Bool}[39m[0m[1m)[22m
+2026-12-24T22:06:31.3708643Z   [90m    @[39m [90mBase[39m [90m./[39m[90m[4mio.jl:396[24m[39m
+2026-12-24T22:06:31.3709974Z     [3] [0m[1mopen_nolock[22m
+2026-12-24T22:06:31.3711088Z   [90m    @[39m [90m/opt/hostedtoolcache/julia/1.10.14/x64/share/julia/stdlib/v1.10/ArgTools/src/[39m[90m[4mArgTools.jl:35[24m[39m[90m [inlined][39m
+2026-12-24T22:06:31.3712857Z     [4] [0m[1marg_write[22m[0m[1m([22m[90mf[39m::[0mFunction, [90marg[39m::[0mString[0m[1m)[22m
+2026-12-24T22:06:31.3714432Z   [90m    @[39m [35mArgTools[39m [90m/opt/hostedtoolcache/julia/1.10.14/x64/share/julia/stdlib/v1.10/ArgTools/src/[39m[90m[4mArgTools.jl:103[24m[39m
+2026-12-24T22:06:31.3715622Z     [5] [0m[1m#download#2[22m
+2026-12-24T22:06:31.3716943Z   [90m    @[39m [90m/opt/hostedtoolcache/julia/1.10.14/x64/share/julia/stdlib/v1.10/Downloads/src/[39m[90m[4mDownloads.jl:258[24m[39m[90m [inlined][39m
+2026-12-24T22:06:31.3718599Z     [6] [0m[1mdownload[22m[0m[1m([22m[90murl[39m::[0mString, [90moutput[39m::[0mString[0m[1m)[22m
+2026-12-24T22:06:31.3720441Z   [90m    @[39m [36mDownloads[39m [90m/opt/hostedtoolcache/julia/1.10.14/x64/share/julia/stdlib/v1.10/Downloads/src/[39m[90m[4mDownloads.jl:247[24m[39m
+2026-12-24T22:06:31.3722170Z     [7] [0m[1mfrom_url[22m[0m[1m([22m[90murl[39m::[0mString; [90mfile_type[39m::[0mString[0m[1m)[22m
+2026-12-24T22:06:31.3723622Z   [90m    @[39m [32mNFLData.ffverse.getdata[39m [90m~/work/NFLData.jl/NFLData.jl/src/[39m[90m[4mgetdata.jl:84[24m[39m
+2026-12-24T22:06:31.3724601Z     [8] [0m[1mfrom_url[22m
+2026-12-24T22:06:31.3725413Z   [90m    @[39m [90m~/work/NFLData.jl/NFLData.jl/src/[39m[90m[4mgetdata.jl:77[24m[39m[90m [inlined][39m
+2026-12-24T22:06:31.3726555Z     [9] [0m[1mload_ff_rankings[22m[0m[1m([22m[90mtype[39m::[0mString[0m[1m)[22m
+2026-12-24T22:06:31.3727717Z   [90m    @[39m [32mNFLData.ffverse[39m [90m~/work/NFLData.jl/NFLData.jl/src/[39m[90m[4mffverse.jl:41[24m[39m
+2026-12-24T22:06:31.3728646Z    [10] [0m[1mmacro expansion[22m
+2026-12-24T22:06:31.3730013Z   [90m    @[39m [90m/opt/hostedtoolcache/julia/1.10.14/x64/share/julia/stdlib/v1.10/Test/src/[39m[90m[4mTest.jl:670[24m[39m[90m [inlined][39m
+2026-12-24T22:06:31.3731123Z    [11] [0m[1mmacro expansion[22m
+2026-12-24T22:06:31.3732042Z   [90m    @[39m [90m~/work/NFLData.jl/NFLData.jl/test/[39m[90m[4mruntests.jl:53[24m[39m[90m [inlined][39m
+2026-12-24T22:06:31.3733282Z    [12] [0m[1mmacro expansion[22m
+2026-12-24T22:06:31.3734502Z   [90m    @[39m [90m/opt/hostedtoolcache/julia/1.10.14/x64/share/julia/stdlib/v1.10/Test/src/[39m[90m[4mTest.jl:1582[24m[39m[90m [inlined][39m
+2026-12-24T22:06:31.3735556Z    [13] [0m[1mmacro expansion[22m
+2026-12-24T22:06:31.3736433Z   [90m    @[39m [90m~/work/NFLData.jl/NFLData.jl/test/[39m[90m[4mruntests.jl:51[24m[39m[90m [inlined][39m
+2026-12-24T22:06:31.3737247Z    [14] [0m[1mmacro expansion[22m
+2026-12-24T22:06:31.3738318Z   [90m    @[39m [90m/opt/hostedtoolcache/julia/1.10.14/x64/share/julia/stdlib/v1.10/Test/src/[39m[90m[4mTest.jl:1582[24m[39m[90m [inlined][39m
+2026-12-24T22:06:31.3739530Z    [15] top-level scope
+2026-12-24T22:06:31.3740252Z   [90m    @[39m [90m~/work/NFLData.jl/NFLData.jl/test/[39m[90m[4mruntests.jl:9[24m[39m
+2026-12-24T22:06:52.1167158Z load_teams: [91m[1mError During Test[22m[39m at [39m[1m/home/runner/work/NFLData.jl/NFLData.jl/test/runtests.jl:119[22m
+2026-12-24T22:06:52.1167901Z   Test threw exception
+2026-12-24T22:06:52.1168409Z   Expression: (size(load_teams()))[1] > 0
+2026-12-24T22:06:52.1169602Z   RequestError: HTTP/2 503 while requesting https://github.com/nflverse/nflverse-pbp/raw/master/teams_colors_logos.csv
+2026-12-24T22:06:52.1170722Z   Stacktrace:
+2026-12-24T22:06:52.1171236Z     [1] [0m[1m#3[22m
+2026-12-24T22:06:52.1172415Z   [90m    @[39m [90m/opt/hostedtoolcache/julia/1.10.14/x64/share/julia/stdlib/v1.10/Downloads/src/[39m[90m[4mDownloads.jl:271[24m[39m[90m [inlined][39m
+2026-12-24T22:06:52.1174224Z     [2] [0m[1mopen[22m[0m[1m([22m[90mf[39m::[0mDownloads.var"#3#4"[90m{Nothing, Vector{Pair{String, String}}, Float64, Nothing, Bool, Nothing, Nothing, String}[39m, [90margs[39m::[0mString; [90mkwargs[39m::[0m@Kwargs[90m{write::Bool, lock::Bool}[39m[0m[1m)[22m
+2026-12-24T22:06:52.1175906Z   [90m    @[39m [90mBase[39m [90m./[39m[90m[4mio.jl:396[24m[39m
+2026-12-24T22:06:52.1176379Z     [3] [0m[1mopen_nolock[22m
+2026-12-24T22:06:52.1177199Z   [90m    @[39m [90m/opt/hostedtoolcache/julia/1.10.14/x64/share/julia/stdlib/v1.10/ArgTools/src/[39m[90m[4mArgTools.jl:35[24m[39m[90m [inlined][39m
+2026-12-24T22:06:52.1178222Z     [4] [0m[1marg_write[22m[0m[1m([22m[90mf[39m::[0mFunction, [90marg[39m::[0mString[0m[1m)[22m
+2026-12-24T22:06:52.1179420Z   [90m    @[39m [35mArgTools[39m [90m/opt/hostedtoolcache/julia/1.10.14/x64/share/julia/stdlib/v1.10/ArgTools/src/[39m[90m[4mArgTools.jl:103[24m[39m
+2026-12-24T22:06:52.1180190Z     [5] [0m[1m#download#2[22m
+2026-12-24T22:06:52.1180993Z   [90m    @[39m [90m/opt/hostedtoolcache/julia/1.10.14/x64/share/julia/stdlib/v1.10/Downloads/src/[39m[90m[4mDownloads.jl:258[24m[39m[90m [inlined][39m
+2026-12-24T22:06:52.1182024Z     [6] [0m[1mdownload[22m[0m[1m([22m[90murl[39m::[0mString, [90moutput[39m::[0mString[0m[1m)[22m
+2026-12-24T22:06:52.1183051Z   [90m    @[39m [36mDownloads[39m [90m/opt/hostedtoolcache/julia/1.10.14/x64/share/julia/stdlib/v1.10/Downloads/src/[39m[90m[4mDownloads.jl:247[24m[39m
+2026-12-24T22:06:52.1184071Z     [7] [0m[1mfrom_url[22m[0m[1m([22m[90murl[39m::[0mString; [90mfile_type[39m::[0mString[0m[1m)[22m
+2026-12-24T22:06:52.1184984Z   [90m    @[39m [32mNFLData.rosters.getdata[39m [90m~/work/NFLData.jl/NFLData.jl/src/[39m[90m[4mgetdata.jl:84[24m[39m
+2026-12-24T22:06:52.1185633Z     [8] [0m[1mfrom_url[22m
+2026-12-24T22:06:52.1186214Z   [90m    @[39m [90m~/work/NFLData.jl/NFLData.jl/src/[39m[90m[4mgetdata.jl:77[24m[39m[90m [inlined][39m
+2026-12-24T22:06:52.1186775Z     [9] [0m[1mload_teams[22m
+2026-12-24T22:06:52.1187366Z   [90m    @[39m [90m~/work/NFLData.jl/NFLData.jl/src/[39m[90m[4mrosters.jl:114[24m[39m[90m [inlined][39m
+2026-12-24T22:06:52.1188014Z    [10] [0m[1mload_teams[22m[0m[1m([22m[0m[1m)[22m
+2026-12-24T22:06:52.1188706Z   [90m    @[39m [32mNFLData.rosters[39m [90m~/work/NFLData.jl/NFLData.jl/src/[39m[90m[4mrosters.jl:114[24m[39m
+2026-12-24T22:06:52.1189617Z    [11] [0m[1mmacro expansion[22m
+2026-12-24T22:06:52.1190409Z   [90m    @[39m [90m/opt/hostedtoolcache/julia/1.10.14/x64/share/julia/stdlib/v1.10/Test/src/[39m[90m[4mTest.jl:670[24m[39m[90m [inlined][39m
+2026-12-24T22:06:52.1191135Z    [12] [0m[1mmacro expansion[22m
+2026-12-24T22:06:52.1191755Z   [90m    @[39m [90m~/work/NFLData.jl/NFLData.jl/test/[39m[90m[4mruntests.jl:119[24m[39m[90m [inlined][39m
+2026-12-24T22:06:52.1192341Z    [13] [0m[1mmacro expansion[22m
+2026-12-24T22:06:52.1193117Z   [90m    @[39m [90m/opt/hostedtoolcache/julia/1.10.14/x64/share/julia/stdlib/v1.10/Test/src/[39m[90m[4mTest.jl:1582[24m[39m[90m [inlined][39m
+2026-12-24T22:06:52.1193829Z    [14] [0m[1mmacro expansion[22m
+2026-12-24T22:06:52.1194441Z   [90m    @[39m [90m~/work/NFLData.jl/NFLData.jl/test/[39m[90m[4mruntests.jl:119[24m[39m[90m [inlined][39m
+2026-12-24T22:06:52.1195010Z    [15] [0m[1mmacro expansion[22m
+2026-12-24T22:06:52.1195777Z   [90m    @[39m [90m/opt/hostedtoolcache/julia/1.10.14/x64/share/julia/stdlib/v1.10/Test/src/[39m[90m[4mTest.jl:1582[24m[39m[90m [inlined][39m
+2026-12-24T22:06:52.1196456Z    [16] top-level scope
+2026-12-24T22:06:52.1196962Z   [90m    @[39m [90m~/work/NFLData.jl/NFLData.jl/test/[39m[90m[4mruntests.jl:9[24m[39m
+2026-12-24T22:06:56.0988433Z [0m[1mTest Summary:         | [22m[32m[1mPass  [22m[39m[91m[1mError  [22m[39m[36m[1mTotal  [22m[39m[0m[1m Time[22m
+2026-12-24T22:06:56.1022075Z NFLData.jl            | [32m  81  [39m[91m    3  [39m[36m   84  [39m[0m55.8s
+2026-12-24T22:06:56.1023140Z   from_url            | [32m   3  [39m       [36m    3  [39m[0m12.5s
+2026-12-24T22:06:56.1024602Z   current_week        | [32m   4  [39m       [36m    4  [39m[0m 2.3s
+2026-12-24T22:06:56.1025534Z   most_recent_season  | [32m   1  [39m       [36m    1  [39m[0m 0.0s
+2026-12-24T22:06:56.1026494Z   load_players        | [32m   1  [39m       [36m    1  [39m[0m 0.1s
+2026-12-24T22:06:56.1027407Z   load_pbp            | [32m   3  [39m       [36m    3  [39m[0m 7.5s
+2026-12-24T22:06:56.1028282Z   load_contracts      | [32m   1  [39m       [36m    1  [39m[0m 0.5s
+2026-12-24T22:06:56.1029413Z   load_draft_picks    | [32m   1  [39m       [36m    1  [39m[0m 1.2s
+2026-12-24T22:06:56.1030290Z   load_combine        | [32m   4  [39m       [36m    4  [39m[0m 1.0s
+2026-12-24T22:06:56.1031143Z   load_espn_qbr       | [32m   2  [39m       [36m    2  [39m[0m 0.9s
+2026-12-24T22:06:56.1032192Z   load_ff_playerids   | [32m   1  [39m       [36m    1  [39m[0m 1.9s
+2026-12-24T22:06:56.1033268Z   load_ff_rankings    | [32m   1  [39m[91m    2  [39m[36m    3  [39m[0m 3.2s
+2026-12-24T22:06:56.1034255Z   load_ff_opportunity | [32m   6  [39m       [36m    6  [39m[0m 1.8s
+2026-12-24T22:06:56.1035303Z   load_ftn_charting   | [32m   3  [39m       [36m    3  [39m[0m 1.5s
+2026-12-24T22:06:56.1036178Z   load_injuries       | [32m   3  [39m       [36m    3  [39m[0m 0.8s
+2026-12-24T22:06:56.1037139Z   load_nextgen_stats  | [32m   3  [39m       [36m    3  [39m[0m 0.6s
+2026-12-24T22:06:56.1037835Z   load_officials      | [32m   1  [39m       [36m    1  [39m[0m 0.3s
+2026-12-24T22:06:56.1038372Z   load_participation  | [32m   3  [39m       [36m    3  [39m[0m 9.3s
+2026-12-24T22:06:56.1038922Z   load_pfr_advstats   | [32m   6  [39m       [36m    6  [39m[0m 1.8s
+2026-12-24T22:06:56.1039660Z   load_player_stats   | [32m   3  [39m       [36m    3  [39m[0m 1.5s
+2026-12-24T22:06:56.1040188Z   load_rosters        | [32m   4  [39m       [36m    4  [39m[0m 1.7s
+2026-12-24T22:06:56.1040730Z   load_rosters_weekly | [32m   3  [39m       [36m    3  [39m[0m 0.6s
+2026-12-24T22:06:56.1041258Z   load_schedules      | [32m   1  [39m       [36m    1  [39m[0m 0.0s
+2026-12-24T22:06:56.1041788Z   load_snap_counts    | [32m   3  [39m       [36m    3  [39m[0m 0.5s
+2026-12-24T22:06:56.1042298Z   load_teams          |       [91m    1  [39m[36m    1  [39m[0m 0.4s
+2026-12-24T22:06:56.1042963Z   load_trades         | [32m   1  [39m       [36m    1  [39m[0m 1.6s
+2026-12-24T22:06:56.1043489Z   nflverse_game_id    | [32m   2  [39m       [36m    2  [39m[0m 0.5s
+2026-12-24T22:06:56.1044017Z   clean_team_abbrs    | [32m   6  [39m       [36m    6  [39m[0m 0.1s
+2026-12-24T22:06:56.1044545Z   clean_player_names  | [32m   7  [39m       [36m    7  [39m[0m 0.3s
+2026-12-24T22:06:56.1045072Z   clear_cache         | [32m   2  [39m       [36m    2  [39m[0m 0.1s
+2026-12-24T22:06:56.1045587Z   caching disbaled    | [32m   2  [39m       [36m    2  [39m[0m 1.3s
+2026-12-24T22:06:56.4110560Z [91m[1mERROR: [22m[39mLoadError: [91mSome tests did not pass: 81 passed, 0 failed, 3 errored, 0 broken.[39m
+2026-12-24T22:06:56.4111348Z in expression starting at /home/runner/work/NFLData.jl/NFLData.jl/test/runtests.jl:8
+2026-12-24T22:06:56.6128609Z Package NFLData errored during testing
+2026-12-24T22:06:56.6143247Z ##[error]Process completed with exit code 1.
+2026-12-24T22:06:56.6151275Z ##[end-action id=__julia-actions_julia-runtest.__run_3;outcome=failure;conclusion=failure;duration_ms=85418]
+2026-12-24T22:06:56.6269793Z Post job cleanup.
+2026-12-24T22:06:56.7653710Z Job status: failure, save-always: true
+2026-12-24T22:06:56.7655087Z Saving cache with key: julia-cache;workflow=CI;job=test;os=Linux;version=1.10;os=ubuntu-latest;arch=x64;run_id=51675178226;run_attempt=1
+2026-12-24T22:06:56.7674197Z (node:2458) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-24T22:06:56.7675236Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-24T22:06:56.8120371Z [command]/usr/bin/tar --posix -cf cache.tzst --exclude cache.tzst -P -C /home/runner/work/NFLData.jl/NFLData.jl --files-from manifest.txt --use-compress-program zstdmt
+2026-12-24T22:06:58.6078241Z Sent 39059456 of 57287878 (68.2%), 37.3 MBs/sec
+2026-12-24T22:06:58.9612751Z Sent 57287878 of 57287878 (100.0%), 40.4 MBs/sec
+2026-12-24T22:06:59.1966699Z Cache saved successfully
+2026-12-24T22:06:59.1967187Z Running Pkg.gc() and cleaning up old caches...
+2026-12-24T22:06:59.1987711Z [command]/opt/hostedtoolcache/julia/1.10.14/x64/bin/julia /home/runner/work/_actions/julia-actions/cache/v3/handle_caches.jl rm nflverse/NFLData.jl julia-cache;workflow=CI;job=test;os=Linux;version=1.10;os=ubuntu-latest;arch=x64; refs/pull/52/merge true
+2026-12-24T22:06:59.9960768Z       Active manifest files: 1 found
+2026-12-24T22:07:00.0042894Z       Active artifact files: 8 found
+2026-12-24T22:07:00.0053570Z       Active scratchspaces: 0 found
+2026-12-24T22:07:00.0069776Z      Deleted no artifacts, repos, packages or scratchspaces
+2026-12-24T22:07:00.8969795Z Post job cleanup.
+2026-12-24T22:07:00.9831503Z [command]/usr/bin/git version
+2026-12-24T22:07:00.9881894Z git version 2.56.1
+2026-12-24T22:07:00.9925692Z Temporarily overriding HOME='/home/runner/work/_temp/51b10fb1-1a7c-44a8-ba9b-4b18bf9370af' before making global git config changes
+2026-12-24T22:07:00.9927241Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-24T22:07:00.9932076Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/NFLData.jl/NFLData.jl
+2026-12-24T22:07:00.9966268Z Removing SSH command configuration
+2026-12-24T22:07:00.9974149Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-24T22:07:01.0008849Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-24T22:07:01.0272671Z Removing HTTP extra header
+2026-12-24T22:07:01.0273800Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-24T22:07:01.0831344Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-24T22:07:01.0848823Z /github/runner_temp/git-credentials-a855cbc6-b08e-40c9-9054-4ff60eb29114.config
+2026-12-24T22:07:01.0856020Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-a855cbc6\-b08e\-40c9\-9054\-4ff60eb29114\.config
+2026-12-24T22:07:01.0883335Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-24T22:07:01.1091941Z Removing credentials config '/home/runner/work/_temp/git-credentials-a855cbc6-b08e-40c9-9054-4ff60eb29114.config'
+2026-12-24T22:07:01.1219806Z Cleaning up orphan processes

@@ -1,0 +1,180 @@
+﻿2026-12-21T08:12:43.4352345Z Current runner version: '2.338.2'
+2026-12-21T08:12:43.4379985Z ##[group]Runner Image Provisioner
+2026-12-21T08:12:43.4380938Z Hosted Compute Agent
+2026-12-21T08:12:43.4381549Z Version: 20261207.648
+2026-12-21T08:12:43.4382438Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+2026-12-21T08:12:43.4383185Z Build Date: 2026-12-07T12:11:09Z
+2026-12-21T08:12:43.4383906Z Worker ID: {db8dff4a-db9d-4d7a-a86a-dfac8de941f0}
+2026-12-21T08:12:43.4384706Z Region: westus3
+2026-12-21T08:12:49.2213360Z [36;1mif [ -z "${CARGO_TERM_COLOR+set}" ]; then[0m
+2026-12-21T08:12:49.2213718Z [36;1m  echo CARGO_TERM_COLOR=always >> $GITHUB_ENV[0m
+2026-12-21T08:12:49.2214016Z [36;1mfi[0m
+2026-12-21T08:12:49.2251876Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-21T08:12:49.2252266Z env:
+2026-12-21T08:12:49.2252485Z   CARGO_HOME: /home/runner/.cargo
+2026-12-21T08:12:49.2252755Z   CARGO_INCREMENTAL: 0
+2026-12-21T08:12:49.2252980Z ##[endgroup]
+2026-12-21T08:12:49.2320745Z ##[end-action id=__dtolnay_rust-toolchain.__run_7;outcome=success;conclusion=success;duration_ms=13]
+2026-12-21T08:12:49.2326273Z ##[start-action display=Run : enable Cargo sparse registry;id=__dtolnay_rust-toolchain.__run_8]
+2026-12-21T08:12:49.2355546Z ##[group]Run : enable Cargo sparse registry
+2026-12-21T08:12:49.2355887Z [36;1m: enable Cargo sparse registry[0m
+2026-12-21T08:12:49.2356253Z [36;1m# implemented in 1.66, stabilized in 1.68, made default in 1.70[0m
+2026-12-21T08:12:49.2357147Z [36;1mif [ -z "${CARGO_REGISTRIES_CRATES_IO_PROTOCOL+set}" -o -f "/home/runner/work/_temp"/.implicit_cargo_registries_crates_io_protocol ]; then[0m
+2026-12-21T08:12:49.2357886Z [36;1m  if rustc +stable --version --verbose | grep -q '^release: 1\.6[89]\.'; then[0m
+2026-12-21T08:12:49.2358475Z [36;1m    touch "/home/runner/work/_temp"/.implicit_cargo_registries_crates_io_protocol || true[0m
+2026-12-21T08:12:49.2359023Z [36;1m    echo CARGO_REGISTRIES_CRATES_IO_PROTOCOL=sparse >> $GITHUB_ENV[0m
+2026-12-21T08:12:49.2359530Z [36;1m  elif rustc +stable --version --verbose | grep -q '^release: 1\.6[67]\.'; then[0m
+2026-12-21T08:12:49.2360125Z [36;1m    touch "/home/runner/work/_temp"/.implicit_cargo_registries_crates_io_protocol || true[0m
+2026-12-21T08:12:49.2360647Z [36;1m    echo CARGO_REGISTRIES_CRATES_IO_PROTOCOL=git >> $GITHUB_ENV[0m
+2026-12-21T08:12:49.2361001Z [36;1m  fi[0m
+2026-12-21T08:12:49.2361192Z [36;1mfi[0m
+2026-12-21T08:12:49.2395915Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-21T08:12:49.2396281Z env:
+2026-12-21T08:12:49.2396486Z   CARGO_HOME: /home/runner/.cargo
+2026-12-21T08:12:49.2396745Z   CARGO_INCREMENTAL: 0
+2026-12-21T08:12:49.2396973Z   CARGO_TERM_COLOR: always
+2026-12-21T08:12:49.2397201Z ##[endgroup]
+2026-12-21T08:12:49.2735367Z ##[end-action id=__dtolnay_rust-toolchain.__run_8;outcome=success;conclusion=success;duration_ms=40]
+2026-12-21T08:12:49.2740314Z ##[start-action display=Run : work around spurious network errors in curl 8.0;id=__dtolnay_rust-toolchain.__run_9]
+2026-12-21T08:12:49.2771297Z ##[group]Run : work around spurious network errors in curl 8.0
+2026-12-21T08:12:49.2772231Z [36;1m: work around spurious network errors in curl 8.0[0m
+2026-12-21T08:12:49.2772856Z [36;1m# https://rust-lang.zulipchat.com/#narrow/stream/246057-t-cargo/topic/timeout.20investigation[0m
+2026-12-21T08:12:49.2773489Z [36;1mif rustc +stable --version --verbose | grep -q '^release: 1\.7[01]\.'; then[0m
+2026-12-21T08:12:49.2773956Z [36;1m  echo CARGO_HTTP_MULTIPLEXING=false >> $GITHUB_ENV[0m
+2026-12-21T08:12:49.2774292Z [36;1mfi[0m
+2026-12-21T08:12:49.2811022Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-21T08:12:49.2811399Z env:
+2026-12-21T08:12:49.2811615Z   CARGO_HOME: /home/runner/.cargo
+2026-12-21T08:12:49.2812144Z   CARGO_INCREMENTAL: 0
+2026-12-21T08:12:49.2812388Z   CARGO_TERM_COLOR: always
+2026-12-21T08:12:49.2812625Z ##[endgroup]
+2026-12-21T08:12:49.3026132Z ##[end-action id=__dtolnay_rust-toolchain.__run_9;outcome=success;conclusion=success;duration_ms=28]
+2026-12-21T08:12:49.3031016Z ##[start-action display=Run rustc +stable --version --verbose;id=__dtolnay_rust-toolchain.__run_10]
+2026-12-21T08:12:49.3061226Z ##[group]Run rustc +stable --version --verbose
+2026-12-21T08:12:49.3061592Z [36;1mrustc +stable --version --verbose[0m
+2026-12-21T08:12:49.3098627Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-21T08:12:49.3098998Z env:
+2026-12-21T08:12:49.3099220Z   CARGO_HOME: /home/runner/.cargo
+2026-12-21T08:12:49.3099522Z   CARGO_INCREMENTAL: 0
+2026-12-21T08:12:49.3099759Z   CARGO_TERM_COLOR: always
+2026-12-21T08:12:49.3099997Z ##[endgroup]
+2026-12-21T08:12:49.3279627Z rustc 1.100.1 (20ddd0171 2026-11-25)
+2026-12-21T08:12:49.3280521Z binary: rustc
+2026-12-21T08:12:49.3281192Z commit-hash: 20ddd01716a87c0fcf06ae4752d85a4abc15bcdf
+2026-12-21T08:12:49.3282216Z commit-date: 2026-11-25
+2026-12-21T08:12:49.3282821Z host: x86_64-unknown-linux-gnu
+2026-12-21T08:12:49.3283450Z release: 1.100.1
+2026-12-21T08:12:49.3284001Z LLVM version: 23.1.5
+2026-12-21T08:12:49.3306755Z ##[end-action id=__dtolnay_rust-toolchain.__run_10;outcome=success;conclusion=success;duration_ms=27]
+2026-12-21T08:12:49.3463001Z ##[group]Run taiki-e/install-action@3a3daafd3b7f23b8f65d9f5ba2db203fb59b79e2
+2026-12-21T08:12:49.3463467Z with:
+2026-12-21T08:12:49.3463677Z   tool: cargo-audit
+2026-12-21T08:12:49.3463894Z   fallback: none
+2026-12-21T08:12:49.3464104Z   checksum: true
+2026-12-21T08:12:49.3464306Z env:
+2026-12-21T08:12:49.3464723Z   CARGO_HOME: /home/runner/.cargo
+2026-12-21T08:12:49.3464995Z   CARGO_INCREMENTAL: 0
+2026-12-21T08:12:49.3465223Z   CARGO_TERM_COLOR: always
+2026-12-21T08:12:49.3465459Z ##[endgroup]
+2026-12-21T08:12:49.3475600Z ##[start-action display=Run bail() {;id=__taiki-e_install-action.__run]
+2026-12-21T08:12:49.3525357Z ##[group]Run bail() {
+2026-12-21T08:12:49.3525672Z [36;1mbail() {[0m
+2026-12-21T08:12:49.3525955Z [36;1m  printf '::error::install-action: %s\n' "$*"[0m
+2026-12-21T08:12:49.3526272Z [36;1m  exit 1[0m
+2026-12-21T08:12:49.3526475Z [36;1m}[0m
+2026-12-21T08:12:49.3526884Z [36;1m# If /bin/sh is dash, environment variable containing % is not imported, but is fine[0m
+2026-12-21T08:12:49.3527422Z [36;1m# because it also means that it will not be exposed to subprocess.[0m
+2026-12-21T08:12:49.3527849Z [36;1mif /usr/bin/env | grep -Eq '^BASH_FUNC_'; then[0m
+2026-12-21T08:12:49.3528398Z [36;1m  bail 'bash function injection via BASH_FUNC_ environment variable is not allowed for security reasons'[0m
+2026-12-21T08:12:49.3528907Z [36;1mfi[0m
+2026-12-21T08:12:49.3529140Z [36;1mif ! command -v bash >/dev/null; then[0m
+2026-12-21T08:12:49.3529506Z [36;1m  if grep -Eq '^ID=alpine' /etc/os-release; then[0m
+2026-12-21T08:12:49.3529950Z [36;1m    printf '::group::Install packages required for install-action (bash)\n'[0m
+2026-12-21T08:12:49.3530386Z [36;1m    # NB: sync with apk_install in main.sh[0m
+2026-12-21T08:12:49.3530707Z [36;1m    if command -v sudo >/dev/null; then[0m
+2026-12-21T08:12:49.3531017Z [36;1m      sudo apk --no-cache add bash[0m
+2026-12-21T08:12:49.3531332Z [36;1m    elif command -v doas >/dev/null; then[0m
+2026-12-21T08:12:49.3531651Z [36;1m      doas apk --no-cache add bash[0m
+2026-12-21T08:12:49.3532202Z [36;1m    else[0m
+2026-12-21T08:12:49.3532423Z [36;1m      apk --no-cache add bash[0m
+2026-12-21T08:12:49.3532684Z [36;1m    fi[0m
+2026-12-21T08:12:49.3532902Z [36;1m    printf '::endgroup::\n'[0m
+2026-12-21T08:12:49.3533154Z [36;1m  else[0m
+2026-12-21T08:12:49.3533395Z [36;1m    bail 'this action requires bash'[0m
+2026-12-21T08:12:49.3533670Z [36;1m  fi[0m
+2026-12-21T08:12:49.3533862Z [36;1mfi[0m
+2026-12-21T08:12:49.3534150Z [36;1mbash --noprofile --norc "${GITHUB_ACTION_PATH:?}/main.sh"[0m
+2026-12-21T08:12:49.3535301Z shell: /usr/bin/env -u ENV -u BASH_ENV -u CDPATH -u SHELLOPTS -u BASHOPTS /bin/sh -eu {0}
+2026-12-21T08:12:49.3535766Z env:
+2026-12-21T08:12:49.3535974Z   CARGO_HOME: /home/runner/.cargo
+2026-12-21T08:12:49.3536237Z   CARGO_INCREMENTAL: 0
+2026-12-21T08:12:49.3536463Z   CARGO_TERM_COLOR: always
+2026-12-21T08:12:49.3536714Z   INPUT_TOOL: cargo-audit
+2026-12-21T08:12:49.3536960Z   INPUT_CHECKSUM: true
+2026-12-21T08:12:49.3537197Z   INPUT_FALLBACK: none
+2026-12-21T08:12:49.3537419Z   DEFAULT_GITHUB_TOKEN: 
+2026-12-21T08:12:49.3537811Z   ACTION_USER_AGENT: taiki-e/install-action (3a3daafd3b7f23b8f65d9f5ba2db203fb59b79e2)
+2026-12-21T08:12:49.3538237Z   RUNNER_OS: Linux
+2026-12-21T08:12:49.3538462Z   RUNNER_ARCH: X64
+2026-12-21T08:12:49.3538684Z ##[endgroup]
+2026-12-21T08:12:49.3722438Z info: host platform: x86_64_linux
+2026-12-21T08:12:49.3895974Z info: installing cargo-audit@latest
+2026-12-21T08:12:49.4114418Z info: downloading https://github.com/rustsec/rustsec/releases/download/cargo-audit/v0.22.2/cargo-audit-x86_64-unknown-linux-musl-v0.22.2.tgz
+2026-12-21T08:12:49.7028495Z info: verifying sha256 checksum for cargo-audit-x86_64-unknown-linux-musl-v0.22.2.tgz
+2026-12-21T08:12:49.8004886Z info: cargo-audit installed at /home/runner/.cargo/bin/cargo-audit
+2026-12-21T08:12:49.8007934Z + cargo-audit audit --version
+2026-12-21T08:12:49.8020175Z cargo-audit-audit 0.22.2
+2026-12-21T08:12:49.8023300Z 
+2026-12-21T08:12:49.8037863Z ##[end-action id=__taiki-e_install-action.__run;outcome=success;conclusion=success;duration_ms=456]
+2026-12-21T08:12:49.8045400Z ##[start-action display=Run Set-StrictMode -Version Latest;id=__taiki-e_install-action.__run_2]
+2026-12-21T08:12:49.8049675Z ##[end-action id=__taiki-e_install-action.__run_2;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-12-21T08:12:49.8081048Z ##[group]Run cargo audit
+2026-12-21T08:12:49.8081358Z [36;1mcargo audit[0m
+2026-12-21T08:12:49.8119794Z shell: /usr/bin/bash -e {0}
+2026-12-21T08:12:49.8120055Z env:
+2026-12-21T08:12:49.8120265Z   CARGO_HOME: /home/runner/.cargo
+2026-12-21T08:12:49.8120531Z   CARGO_INCREMENTAL: 0
+2026-12-21T08:12:49.8120762Z   CARGO_TERM_COLOR: always
+2026-12-21T08:12:49.8121001Z ##[endgroup]
+2026-12-21T08:12:49.8233661Z info: syncing channel updates for 1.97.1-x86_64-unknown-linux-gnu
+2026-12-21T08:12:49.9077482Z info: latest update on 2026-07-16 for version 1.97.1 (8bab26f4f 2026-07-14)
+2026-12-21T08:12:49.9078067Z info: downloading 5 components
+2026-12-21T08:12:58.4740690Z warn: the missing active toolchain `1.97.1-x86_64-unknown-linux-gnu` has been auto-installed
+2026-12-21T08:12:58.4741618Z warn: this might cause rustup commands to take longer time to finish than expected
+2026-12-21T08:12:58.4742797Z info: you may opt out with `RUSTUP_AUTO_INSTALL=0` or `rustup set auto-install disable`
+2026-12-21T08:12:58.5116908Z [0m[0m[1m[32m    Fetching[0m advisory database from `https://github.com/RustSec/advisory-db.git`
+2026-12-21T08:13:03.5393594Z [0m[0m[1m[32m      Loaded[0m 1667 security advisories (from /home/runner/.cargo/advisory-db)
+2026-12-21T08:13:03.5394806Z [0m[0m[1m[32m    Updating[0m crates.io index
+2026-12-21T08:13:03.5553091Z [0m[0m[1m[32m    Scanning[0m Cargo.lock for vulnerabilities (76 crate dependencies)
+2026-12-21T08:13:03.7530660Z [0m[0m[1m[31mCrate:    [0m libsqlite3-sys
+2026-12-21T08:13:03.7531403Z [0m[0m[1m[31mVersion:  [0m 0.38.2
+2026-12-21T08:13:03.7532427Z [0m[0m[1m[31mTitle:    [0m `libsqlite3-sys` via C SQLite CVE-2026-119375
+2026-12-21T08:13:03.7533211Z [0m[0m[1m[31mDate:     [0m 2026-10-30
+2026-12-21T08:13:03.7533812Z [0m[0m[1m[31mID:       [0m RUSTSEC-2026-0459
+2026-12-21T08:13:03.7534626Z [0m[0m[1m[31mURL:      [0m https://rustsec.org/advisories/RUSTSEC-2026-0459
+2026-12-21T08:13:03.7535394Z [0m[0m[1m[31mSeverity: [0m 6.8 (medium)
+2026-12-21T08:13:03.7535990Z [0m[0m[1m[31mSolution: [0m Upgrade to >=0.39.0
+2026-12-21T08:13:03.7536336Z 
+2026-12-21T08:13:03.7536599Z [0m[0m[1m[33mCrate:    [0m pin-project-lite
+2026-12-21T08:13:03.7537148Z [0m[0m[1m[33mVersion:  [0m 0.2.17
+2026-12-21T08:13:03.7537641Z [0m[0m[1m[33mWarning:  [0m yanked
+2026-12-21T08:13:03.7537932Z 
+2026-12-21T08:13:03.7538489Z [0m[0m[1m[31merror:[0m 1 vulnerability found!
+2026-12-21T08:13:03.7539116Z [0m[0m[1m[33mwarning:[0m 1 allowed warning found
+2026-12-21T08:13:03.7569046Z ##[error]Process completed with exit code 1.
+2026-12-21T08:13:03.7685582Z Post job cleanup.
+2026-12-21T08:13:03.8588421Z [command]/usr/bin/git version
+2026-12-21T08:13:03.8641011Z git version 2.56.1
+2026-12-21T08:13:03.8685510Z Temporarily overriding HOME='/home/runner/work/_temp/65d47cba-f14b-4648-89c5-873ca2265fae' before making global git config changes
+2026-12-21T08:13:03.8687037Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-21T08:13:03.8690944Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/porukka/porukka
+2026-12-21T08:13:03.8729863Z Removing SSH command configuration
+2026-12-21T08:13:03.8736821Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-21T08:13:03.8777756Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-21T08:13:03.9080872Z Removing HTTP extra header
+2026-12-21T08:13:03.9087808Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-21T08:13:03.9129208Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-21T08:13:03.9470034Z Removing includeIf entries pointing to credentials config files
+2026-12-21T08:13:03.9476012Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-21T08:13:03.9522438Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-21T08:13:04.0001548Z Cleaning up orphan processes

@@ -1,0 +1,27 @@
+schema: 1
+id: npm_audit
+role: gate
+description: >-
+  npm audit or pnpm audit failing the job because an installed package has a published advisory. No
+  code or test broke - upgrade the named package, or its parent when only a breaking fix exists.
+tags: [js, security, deps]
+variants:
+  npm:
+    match: {regex: '^# npm audit report$'}
+    window:
+      until: {regex: '^\d+ (\w+ severity )?vulnerabilit(y|ies)\b'}
+      max_lines: 400
+      condense: {regex: '^(\S+  \S.*|Severity: .*|fix available .*|No fix available|Will install .*|\d+ (\w+ severity )?vulnerabilit.*)$'}
+  pnpm:  # one table per advisory
+    match: {regex: '^│ (info|low|moderate|high|critical) +│ '}
+    window:
+      before: 1
+      until: {regex: '^└─'}
+      max_lines: 60
+      condense: {regex: '^│ (info|low|moderate|high|critical|Package|Vulnerable versions|Patched versions) '}
+  pnpm_summary:
+    match:
+      all:
+        - regex: '^\d+ vulnerabilities found$'
+        - followed_by: {regex: '^Severity: \d+ \w+', within: 1}
+    window: {after: 1}

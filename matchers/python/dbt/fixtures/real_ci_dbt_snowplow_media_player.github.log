@@ -1,0 +1,203 @@
+﻿2026-12-21T20:53:02.9335139Z Current runner version: '2.338.2'
+2026-12-21T20:53:02.9353339Z ##[group]Runner Image Provisioner
+2026-12-21T20:53:02.9353888Z Hosted Compute Agent
+2026-12-21T20:53:02.9354375Z Version: 20261207.648
+2026-12-21T20:53:02.9354783Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+2026-12-21T20:53:02.9355270Z Build Date: 2026-12-07T12:11:09Z
+2026-12-21T20:53:02.9355798Z Worker ID: {ba09f18c-1a1e-4a40-93f8-f3dee153a1f4}
+2026-12-21T20:53:02.9356251Z Region: eastus2
+2026-12-21T20:53:30.1101754Z [36;1m  fi[0m
+2026-12-21T20:53:30.1101945Z [36;1m  if nc -z *** ***; then[0m
+2026-12-21T20:53:30.1102123Z [36;1m    echo "Redshift tunnel ready."[0m
+2026-12-21T20:53:30.1102490Z [36;1m    exit 0[0m
+2026-12-21T20:53:30.1102703Z [36;1m  fi[0m
+2026-12-21T20:53:30.1102909Z [36;1m  sleep 2[0m
+2026-12-21T20:53:30.1103104Z [36;1mdone[0m
+2026-12-21T20:53:30.1103247Z [36;1mkill "$pid" 2>/dev/null || true[0m
+2026-12-21T20:53:30.1103506Z [36;1mtunnel_error "Timed out waiting for the Redshift tunnel after 60 seconds."[0m
+2026-12-21T20:53:30.1134078Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-21T20:53:30.1134289Z env:
+2026-12-21T20:53:30.1134429Z   DBT_PROFILES_DIR: ./ci
+2026-12-21T20:53:30.1134605Z   REDSHIFT_TEST_HOST: ***
+2026-12-21T20:53:30.1134770Z   REDSHIFT_TEST_USER: ***
+2026-12-21T20:53:30.1134975Z   REDSHIFT_TEST_PASS: ***
+2026-12-21T20:53:30.1135139Z   REDSHIFT_TEST_DBNAME: ***
+2026-12-21T20:53:30.1135308Z   REDSHIFT_TEST_PORT: ***
+2026-12-21T20:53:30.1135464Z   SCHEMA_SUFFIX: 1
+2026-12-21T20:53:30.1135607Z   DEFAULT_TARGET: redshift
+2026-12-21T20:53:30.1135804Z   pythonLocation: /opt/hostedtoolcache/Python/3.10.22/x64
+2026-12-21T20:53:30.1136067Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.10.22/x64/lib/pkgconfig
+2026-12-21T20:53:30.1136329Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.10.22/x64
+2026-12-21T20:53:30.1136690Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.10.22/x64
+2026-12-21T20:53:30.1136929Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.10.22/x64
+2026-12-21T20:53:30.1137174Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.10.22/x64/lib
+2026-12-21T20:53:30.1137402Z   AWS_ACCESS_KEY_ID: ***
+2026-12-21T20:53:30.1137608Z   AWS_SECRET_ACCESS_KEY: ***
+2026-12-21T20:53:30.1140471Z   AWS_SESSION_TOKEN: ***
+2026-12-21T20:53:30.1140632Z ##[endgroup]
+2026-12-21T20:53:34.1291944Z Connection to *** (127.0.0.1) *** port [tcp/*] succeeded!
+2026-12-21T20:53:34.1294108Z Redshift tunnel ready.
+2026-12-21T20:53:34.1301246Z ##[end-action id=__snowplow_dbt-snowplow-utils.__run_3;outcome=success;conclusion=success;duration_ms=4022]
+2026-12-21T20:53:34.1329959Z ##[group]Run dbt run-operation cleanup_redshift_ci --target redshift
+2026-12-21T20:53:34.1330271Z [36;1mdbt run-operation cleanup_redshift_ci --target redshift[0m
+2026-12-21T20:53:34.1360524Z shell: /usr/bin/bash -e {0}
+2026-12-21T20:53:34.1360698Z env:
+2026-12-21T20:53:34.1360838Z   DBT_PROFILES_DIR: ./ci
+2026-12-21T20:53:34.1361024Z   REDSHIFT_TEST_HOST: ***
+2026-12-21T20:53:34.1361188Z   REDSHIFT_TEST_USER: ***
+2026-12-21T20:53:34.1361395Z   REDSHIFT_TEST_PASS: ***
+2026-12-21T20:53:34.1361560Z   REDSHIFT_TEST_DBNAME: ***
+2026-12-21T20:53:34.1361720Z   REDSHIFT_TEST_PORT: ***
+2026-12-21T20:53:34.1361878Z   SCHEMA_SUFFIX: 1
+2026-12-21T20:53:34.1362025Z   DEFAULT_TARGET: redshift
+2026-12-21T20:53:34.1362349Z   pythonLocation: /opt/hostedtoolcache/Python/3.10.22/x64
+2026-12-21T20:53:34.1362618Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.10.22/x64/lib/pkgconfig
+2026-12-21T20:53:34.1362883Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.10.22/x64
+2026-12-21T20:53:34.1363158Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.10.22/x64
+2026-12-21T20:53:34.1363392Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.10.22/x64
+2026-12-21T20:53:34.1363634Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.10.22/x64/lib
+2026-12-21T20:53:34.1363848Z ##[endgroup]
+2026-12-21T20:53:35.0939858Z [0m20:53:35  Running with dbt=1.12.8
+2026-12-21T20:53:35.5061901Z [0m20:53:35  Registered adapter: redshift=1.11.2
+2026-12-21T20:53:35.6139069Z [0m20:53:35  Unable to do partial parsing because saved manifest not found. Starting full parse.
+2026-12-21T20:53:38.1652368Z [0m20:53:38  [[33mWARNING[0m]: The number of arguments in the yaml for macro get_value_by_target_type does not match the jinja definition.
+2026-12-21T20:53:38.1670483Z [0m20:53:38  [[33mWARNING[0m]: The number of arguments in the yaml for macro is_run_with_new_events does not match the jinja definition.
+2026-12-21T20:53:38.1787349Z [0m20:53:38  [[33mWARNING[0m]: The number of arguments in the yaml for macro get_field does not match the jinja definition.
+2026-12-21T20:53:38.6547810Z [0m20:53:38  Found 26 models, 18 seeds, 6 operations, 45 data tests, 1 source, 895 macros
+2026-12-21T20:53:49.9812577Z [0m20:53:49  Dropping Redshift integration schema: gh_sp_media_player_dbt_1
+2026-12-21T20:53:52.7075748Z [0m20:53:52  Dropping Redshift integration schema: gh_sp_media_player_dbt_1_snplw_media_player_int_tests
+2026-12-21T20:53:53.9759178Z [0m20:53:53  Dropping Redshift integration schema: gh_sp_media_player_dbt_1_snowplow_manifest
+2026-12-21T20:53:54.9793564Z [0m20:53:54  Dropping Redshift integration schema: gh_sp_media_player_dbt_1_scratch
+2026-12-21T20:53:55.9653901Z [0m20:53:55  Dropping Redshift integration schema: gh_sp_media_player_dbt_1_derived
+2026-12-21T20:53:56.9559499Z [0m20:53:56  Dropping Redshift integration schema: gh_sp_media_player_dbt_1_dbt_test__audit
+2026-12-21T20:53:58.4034111Z ##[group]Run ./.scripts/integration_tests.sh -d redshift
+2026-12-21T20:53:58.4034394Z [36;1m./.scripts/integration_tests.sh -d redshift[0m
+2026-12-21T20:53:58.4065008Z shell: /usr/bin/bash -e {0}
+2026-12-21T20:53:58.4065180Z env:
+2026-12-21T20:53:58.4065325Z   DBT_PROFILES_DIR: ./ci
+2026-12-21T20:53:58.4065541Z   REDSHIFT_TEST_HOST: ***
+2026-12-21T20:53:58.4065886Z   REDSHIFT_TEST_USER: ***
+2026-12-21T20:53:58.4066089Z   REDSHIFT_TEST_PASS: ***
+2026-12-21T20:53:58.4066256Z   REDSHIFT_TEST_DBNAME: ***
+2026-12-21T20:53:58.4066426Z   REDSHIFT_TEST_PORT: ***
+2026-12-21T20:53:58.4066574Z   SCHEMA_SUFFIX: 1
+2026-12-21T20:53:58.4066725Z   DEFAULT_TARGET: redshift
+2026-12-21T20:53:58.4066921Z   pythonLocation: /opt/hostedtoolcache/Python/3.10.22/x64
+2026-12-21T20:53:58.4067181Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.10.22/x64/lib/pkgconfig
+2026-12-21T20:53:58.4067444Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.10.22/x64
+2026-12-21T20:53:58.4067711Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.10.22/x64
+2026-12-21T20:53:58.4067949Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.10.22/x64
+2026-12-21T20:53:58.4068195Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.10.22/x64/lib
+2026-12-21T20:53:58.4068408Z ##[endgroup]
+2026-12-21T20:53:58.4157744Z Snowplow media player integration tests: Seeding data
+2026-12-21T20:53:59.4086221Z [0m20:53:59  Running with dbt=1.12.8
+2026-12-21T20:53:59.8239892Z [0m20:53:59  Registered adapter: redshift=1.11.2
+2026-12-21T20:54:00.4341070Z [0m20:54:00  Found 26 models, 18 seeds, 6 operations, 45 data tests, 1 source, 895 macros
+2026-12-21T20:54:00.4366142Z [0m20:54:00  
+2026-12-21T20:54:00.4369578Z [0m20:54:00  Concurrency: 4 threads (target='redshift')
+2026-12-21T20:54:00.4372410Z [0m20:54:00  
+2026-12-21T20:54:06.9182525Z [0m20:54:06  1 of 4 START hook: snowplow_media_player.on-run-start.0 ........................ [RUN]
+2026-12-21T20:54:06.9186008Z [0m20:54:06  1 of 4 OK hook: snowplow_media_player.on-run-start.0 ........................... [[32mOK[0m in 0.01s]
+2026-12-21T20:54:06.9455556Z [0m20:54:06  2 of 4 START hook: snowplow_media_player.on-run-start.1 ........................ [RUN]
+2026-12-21T20:54:06.9475817Z [0m20:54:06  2 of 4 OK hook: snowplow_media_player.on-run-start.1 ........................... [[32mOK[0m in 0.03s]
+2026-12-21T20:54:06.9561197Z [0m20:54:06  3 of 4 START hook: snowplow_media_player.on-run-start.2 ........................ [RUN]
+2026-12-21T20:54:06.9564875Z [0m20:54:06  3 of 4 OK hook: snowplow_media_player.on-run-start.2 ........................... [[32mOK[0m in 0.01s]
+2026-12-21T20:54:06.9619520Z [0m20:54:06  4 of 4 START hook: snowplow_media_player.on-run-start.3 ........................ [RUN]
+2026-12-21T20:54:06.9624044Z [0m20:54:06  4 of 4 OK hook: snowplow_media_player.on-run-start.3 ........................... [[32mOK[0m in 0.01s]
+2026-12-21T20:54:06.9627297Z [0m20:54:06  
+2026-12-21T20:54:06.9683600Z [0m20:54:06  1 of 18 START seed file gh_sp_media_player_dbt_1_snplw_media_player_int_tests.com_snowplowanalytics_mobile_screen_1  [RUN]
+2026-12-21T20:54:06.9692074Z [0m20:54:06  2 of 18 START seed file gh_sp_media_player_dbt_1_snplw_media_player_int_tests.com_snowplowanalytics_snowplow_client_session_1  [RUN]
+2026-12-21T20:54:06.9695725Z [0m20:54:06  3 of 18 START seed file gh_sp_media_player_dbt_1_snplw_media_player_int_tests.com_snowplowanalytics_snowplow_media_ad_1  [RUN]
+2026-12-21T20:54:06.9700040Z [0m20:54:06  4 of 18 START seed file gh_sp_media_player_dbt_1_snplw_media_player_int_tests.com_snowplowanalytics_snowplow_media_ad_break_1  [RUN]
+2026-12-21T20:54:15.1451263Z [0m20:54:15  3 of 18 OK loaded seed file gh_sp_media_player_dbt_1_snplw_media_player_int_tests.com_snowplowanalytics_snowplow_media_ad_1  [[32mCREATE 748[0m in 8.17s]
+2026-12-21T20:54:15.1464326Z [0m20:54:15  5 of 18 START seed file gh_sp_media_player_dbt_1_snplw_media_player_int_tests.com_snowplowanalytics_snowplow_media_ad_quartile_event_1  [RUN]
+2026-12-21T20:54:15.9159225Z [0m20:54:15  4 of 18 OK loaded seed file gh_sp_media_player_dbt_1_snplw_media_player_int_tests.com_snowplowanalytics_snowplow_media_ad_break_1  [[32mCREATE 906[0m in 8.94s]
+2026-12-21T20:54:15.9171697Z [0m20:54:15  6 of 18 START seed file gh_sp_media_player_dbt_1_snplw_media_player_int_tests.com_snowplowanalytics_snowplow_media_player_1  [RUN]
+2026-12-21T20:54:16.9451129Z [0m20:54:16  1 of 18 OK loaded seed file gh_sp_media_player_dbt_1_snplw_media_player_int_tests.com_snowplowanalytics_mobile_screen_1  [[32mCREATE 1003[0m in 9.97s]
+2026-12-21T20:54:16.9463703Z [0m20:54:16  7 of 18 START seed file gh_sp_media_player_dbt_1_snplw_media_player_int_tests.com_snowplowanalytics_snowplow_media_player_2  [RUN]
+2026-12-21T20:54:18.0966110Z [0m20:54:18  2 of 18 OK loaded seed file gh_sp_media_player_dbt_1_snplw_media_player_int_tests.com_snowplowanalytics_snowplow_client_session_1  [[32mCREATE 1003[0m in 11.13s]
+2026-12-21T20:54:18.0978177Z [0m20:54:18  8 of 18 START seed file gh_sp_media_player_dbt_1_snplw_media_player_int_tests.com_snowplowanalytics_snowplow_media_player_event_1  [RUN]
+2026-12-21T20:54:18.8154556Z [0m20:54:18  5 of 18 OK loaded seed file gh_sp_media_player_dbt_1_snplw_media_player_int_tests.com_snowplowanalytics_snowplow_media_ad_quartile_event_1  [[32mCREATE 274[0m in 3.67s]
+2026-12-21T20:54:18.8168340Z [0m20:54:18  9 of 18 START seed file gh_sp_media_player_dbt_1_snplw_media_player_int_tests.com_snowplowanalytics_snowplow_media_session_1  [RUN]
+2026-12-21T20:54:25.0917007Z [0m20:54:25  6 of 18 OK loaded seed file gh_sp_media_player_dbt_1_snplw_media_player_int_tests.com_snowplowanalytics_snowplow_media_player_1  [[32mCREATE 868[0m in 9.17s]
+2026-12-21T20:54:25.0930768Z [0m20:54:25  10 of 18 START seed file gh_sp_media_player_dbt_1_snplw_media_player_int_tests.com_snowplowanalytics_snowplow_web_page_1  [RUN]
+2026-12-21T20:54:26.1903014Z [0m20:54:26  8 of 18 OK loaded seed file gh_sp_media_player_dbt_1_snplw_media_player_int_tests.com_snowplowanalytics_snowplow_media_player_event_1  [[32mCREATE 868[0m in 8.09s]
+2026-12-21T20:54:26.1915341Z [0m20:54:26  11 of 18 START seed file gh_sp_media_player_dbt_1_snplw_media_player_int_tests.com_youtube_youtube_1  [RUN]
+2026-12-21T20:54:35.6584468Z [0m20:54:35  7 of 18 OK loaded seed file gh_sp_media_player_dbt_1_snplw_media_player_int_tests.com_snowplowanalytics_snowplow_media_player_2  [[32mCREATE 1962[0m in 18.71s]
+2026-12-21T20:54:35.6596579Z [0m20:54:35  12 of 18 START seed file gh_sp_media_player_dbt_1_snplw_media_player_int_tests.org_whatwg_media_element_1  [RUN]
+2026-12-21T20:54:37.1169086Z [0m20:54:37  11 of 18 OK loaded seed file gh_sp_media_player_dbt_1_snplw_media_player_int_tests.com_youtube_youtube_1  [[32mCREATE 744[0m in 10.92s]
+2026-12-21T20:54:37.1181362Z [0m20:54:37  13 of 18 START seed file gh_sp_media_player_dbt_1_snplw_media_player_int_tests.org_whatwg_video_element_1  [RUN]
+2026-12-21T20:54:37.5337776Z [0m20:54:37  10 of 18 OK loaded seed file gh_sp_media_player_dbt_1_snplw_media_player_int_tests.com_snowplowanalytics_snowplow_web_page_1  [[32mCREATE 1654[0m in 12.44s]
+2026-12-21T20:54:37.5349453Z [0m20:54:37  14 of 18 START seed file gh_sp_media_player_dbt_1_snplw_media_player_int_tests.snowplow_media_player_base_expected  [RUN]
+2026-12-21T20:54:38.7504403Z [0m20:54:38  12 of 18 OK loaded seed file gh_sp_media_player_dbt_1_snplw_media_player_int_tests.org_whatwg_media_element_1  [[32mCREATE 64[0m in 3.09s]
+2026-12-21T20:54:38.7516741Z [0m20:54:38  15 of 18 START seed file gh_sp_media_player_dbt_1_snplw_media_player_int_tests.snowplow_media_player_events  [RUN]
+2026-12-21T20:54:40.0151929Z [0m20:54:40  13 of 18 OK loaded seed file gh_sp_media_player_dbt_1_snplw_media_player_int_tests.org_whatwg_video_element_1  [[32mCREATE 64[0m in 2.90s]
+2026-12-21T20:54:40.1187522Z [0m20:54:40  16 of 18 START seed file gh_sp_media_player_dbt_1_snplw_media_player_int_tests.snowplow_media_player_media_ad_views_expected  [RUN]
+2026-12-21T20:54:40.9106045Z [0m20:54:40  9 of 18 OK loaded seed file gh_sp_media_player_dbt_1_snplw_media_player_int_tests.com_snowplowanalytics_snowplow_media_session_1  [[32mCREATE 1962[0m in 22.09s]
+2026-12-21T20:54:40.9534996Z [0m20:54:40  17 of 18 START seed file gh_sp_media_player_dbt_1_snplw_media_player_int_tests.snowplow_media_player_media_ads_expected  [RUN]
+2026-12-21T20:54:41.4738026Z [0m20:54:41  14 of 18 OK loaded seed file gh_sp_media_player_dbt_1_snplw_media_player_int_tests.snowplow_media_player_base_expected  [[32mCREATE 100[0m in 3.94s]
+2026-12-21T20:54:41.4750768Z [0m20:54:41  18 of 18 START seed file gh_sp_media_player_dbt_1_snplw_media_player_int_tests.snowplow_media_player_media_stats_expected  [RUN]
+2026-12-21T20:54:43.8244042Z [0m20:54:43  17 of 18 OK loaded seed file gh_sp_media_player_dbt_1_snplw_media_player_int_tests.snowplow_media_player_media_ads_expected  [[32mCREATE 8[0m in 2.87s]
+2026-12-21T20:54:44.7538436Z [0m20:54:44  18 of 18 OK loaded seed file gh_sp_media_player_dbt_1_snplw_media_player_int_tests.snowplow_media_player_media_stats_expected  [[32mCREATE 9[0m in 3.28s]
+2026-12-21T20:54:45.1593170Z [0m20:54:45  16 of 18 OK loaded seed file gh_sp_media_player_dbt_1_snplw_media_player_int_tests.snowplow_media_player_media_ad_views_expected  [[32mCREATE 178[0m in 5.03s]
+2026-12-21T20:54:46.9945447Z [0m20:54:46  15 of 18 ERROR loading seed file gh_sp_media_player_dbt_1_snplw_media_player_int_tests.snowplow_media_player_events  [[31mERROR[0m in 8.24s]
+2026-12-21T20:54:46.9970315Z [0m20:54:46  
+2026-12-21T20:54:47.8407581Z [0m20:54:47  
+2026-12-21T20:54:47.8410301Z [0m20:54:47  [33mExited because of keyboard interrupt[0m
+2026-12-21T20:54:47.8413445Z [0m20:54:47  
+2026-12-21T20:54:47.8417153Z [0m20:54:47  [[31mERROR[0m]: in seed snowplow_media_player_events (data/source/snowplow_media_player_events.csv)
+2026-12-21T20:54:47.8420271Z [0m20:54:47    Database Error in seed snowplow_media_player_events (data/source/snowplow_media_player_events.csv)
+2026-12-21T20:54:47.8420772Z   Query reached usage limit
+2026-12-21T20:54:47.8423134Z [0m20:54:47  
+2026-12-21T20:54:47.8426333Z [0m20:54:47  Done. PASS=21 WARN=0 ERROR=1 SKIP=0 NO-OP=0 REUSED=0 TOTAL=22
+2026-12-21T20:54:47.8441116Z [0m20:54:47  
+2026-12-21T20:54:47.8444395Z [0m20:54:47  Finished running 4 project hooks, 18 seeds in 0 hours 0 minutes and 47.41 seconds (47.41s).
+2026-12-21T20:54:47.8448342Z [0m20:54:47  [[31mERROR[0m]: Encountered an error:
+2026-12-21T20:54:47.8448630Z Database Error
+2026-12-21T20:54:47.8448850Z   Query reached usage limit
+2026-12-21T20:54:48.2800240Z ##[error]Process completed with exit code 1.
+2026-12-21T20:54:48.2842838Z ##[group]Run dbt run-operation cleanup_redshift_ci --target redshift
+2026-12-21T20:54:48.2843166Z [36;1mdbt run-operation cleanup_redshift_ci --target redshift[0m
+2026-12-21T20:54:48.2874035Z shell: /usr/bin/bash -e {0}
+2026-12-21T20:54:48.2874212Z env:
+2026-12-21T20:54:48.2874348Z   DBT_PROFILES_DIR: ./ci
+2026-12-21T20:54:48.2874561Z   REDSHIFT_TEST_HOST: ***
+2026-12-21T20:54:48.2874725Z   REDSHIFT_TEST_USER: ***
+2026-12-21T20:54:48.2874929Z   REDSHIFT_TEST_PASS: ***
+2026-12-21T20:54:48.2875097Z   REDSHIFT_TEST_DBNAME: ***
+2026-12-21T20:54:48.2875264Z   REDSHIFT_TEST_PORT: ***
+2026-12-21T20:54:48.2875417Z   SCHEMA_SUFFIX: 1
+2026-12-21T20:54:48.2875569Z   DEFAULT_TARGET: redshift
+2026-12-21T20:54:48.2875766Z   pythonLocation: /opt/hostedtoolcache/Python/3.10.22/x64
+2026-12-21T20:54:48.2876028Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.10.22/x64/lib/pkgconfig
+2026-12-21T20:54:48.2876313Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.10.22/x64
+2026-12-21T20:54:48.2876574Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.10.22/x64
+2026-12-21T20:54:48.2876820Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.10.22/x64
+2026-12-21T20:54:48.2877074Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.10.22/x64/lib
+2026-12-21T20:54:48.2877287Z ##[endgroup]
+2026-12-21T20:54:49.3212143Z [0m20:54:49  Running with dbt=1.12.8
+2026-12-21T20:54:49.7457516Z [0m20:54:49  Registered adapter: redshift=1.11.2
+2026-12-21T20:54:50.3765479Z [0m20:54:50  Found 26 models, 18 seeds, 6 operations, 45 data tests, 1 source, 895 macros
+2026-12-21T20:54:51.2252610Z [0m20:54:51  [[31mERROR[0m]: Encountered an error while running operation: Database Error
+2026-12-21T20:54:51.2252941Z   Query reached usage limit
+2026-12-21T20:54:51.6039460Z ##[error]Process completed with exit code 1.
+2026-12-21T20:54:51.7033591Z Post job cleanup.
+2026-12-21T20:54:51.7037408Z ##[start-action display=Assume the Redshift CI role;id=__18429e7e-8292-4854-9a55-0211d761f2a3.aws]
+2026-12-21T20:54:51.7091086Z Post job cleanup.
+2026-12-21T20:54:51.7656583Z ##[end-action id=__18429e7e-8292-4854-9a55-0211d761f2a3.aws;outcome=success;conclusion=success;duration_ms=61]
+2026-12-21T20:54:51.7722612Z Post job cleanup.
+2026-12-21T20:54:51.8296814Z [command]/usr/bin/git version
+2026-12-21T20:54:51.8328192Z git version 2.56.1
+2026-12-21T20:54:51.8351820Z Temporarily overriding HOME='/home/runner/work/_temp/48a6f223-4691-4d2c-ac1c-86da4e65544f' before making global git config changes
+2026-12-21T20:54:51.8352390Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-21T20:54:51.8356140Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/dbt-snowplow-media-player/dbt-snowplow-media-player
+2026-12-21T20:54:51.8388400Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-21T20:54:51.8417101Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-21T20:54:51.8651297Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-21T20:54:51.8681251Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-21T20:54:51.8925953Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-21T20:54:51.8954730Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-21T20:54:51.9337436Z Cleaning up orphan processes
+2026-12-21T20:54:51.9626293Z Terminate orphan process: pid (2407) (aws)
+2026-12-21T20:54:51.9746167Z Terminate orphan process: pid (2434) (session-manager-plugin)
+2026-12-21T20:54:51.9790300Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/cache@v3, actions/setup-python@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

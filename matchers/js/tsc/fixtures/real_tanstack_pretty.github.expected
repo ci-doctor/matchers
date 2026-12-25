@@ -1,0 +1,16 @@
+… [58 lines elided] …
+> tsc -p ./tsconfig.json --noEmit
+retention.ts:8:57 - error TS2344: Type '"onCleanup"' does not satisfy the constraint '"shouldStream"'.
+8   serverSsr?: Pick<NonNullable<AnyRouter['serverSsr']>, 'onCleanup'>
+                                                          ~~~~~~~~~~~
+retention.ts:46:5 - error TS18046: 'ssr.onCleanup' is of type 'unknown'.
+46     ssr.onCleanup((done) => {
+       ~~~~~~~~~~~~~
+retention.ts:46:20 - error TS7006: Parameter 'done' implicitly has an 'any' type.
+46     ssr.onCleanup((done) => {
+                      ~~~~
+retention.ts:117:42 - error TS2345: Argument of type '() => Awaitable<AnyRouter>' is not assignable to parameter of type '() => Promise<Router> | Router'.
+  Type 'Awaitable<AnyRouter>' is not assignable to type 'Promise<Router> | Router'.
+    Type 'AnyRouter' is not assignable to type 'Promise<Router> | Router'.
+      Type 'RouterCore<any, any, any, any, any>' is not assignable to type 'Router'.
+… [48 lines elided] …

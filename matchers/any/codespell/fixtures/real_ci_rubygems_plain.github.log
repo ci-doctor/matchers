@@ -1,0 +1,167 @@
+﻿2026-12-24T02:29:20.2108800Z Current runner version: '2.338.2'
+2026-12-24T02:29:20.2138960Z ##[group]Runner Image Provisioner
+2026-12-24T02:29:20.2139971Z Hosted Compute Agent
+2026-12-24T02:29:20.2140590Z Version: 20261111.635
+2026-12-24T02:29:20.2141245Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-24T02:29:20.2142088Z Build Date: 2026-11-11T01:49:01Z
+2026-12-24T02:29:20.2142902Z Worker ID: {120a06de-85ed-4d16-a6c7-52ecd8d1bac5}
+2026-12-24T02:29:20.2143754Z Region: eastus2
+2026-12-24T02:29:24.1063290Z ##[endgroup]
+2026-12-24T02:29:24.1069483Z [command]/usr/bin/git sparse-checkout disable
+2026-12-24T02:29:24.1125130Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-24T02:29:24.1150883Z ##[group]Checking out the ref
+2026-12-24T02:29:24.1153972Z [command]/usr/bin/git checkout --progress --force refs/remotes/pull/10284/merge
+2026-12-24T02:29:24.3194337Z Note: switching to 'refs/remotes/pull/10284/merge'.
+2026-12-24T02:29:24.3194797Z 
+2026-12-24T02:29:24.3195097Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-24T02:29:24.3195741Z changes and commit them, and you can discard any commits you make in this
+2026-12-24T02:29:24.3196355Z state without impacting any branches by switching back to a branch.
+2026-12-24T02:29:24.3196650Z 
+2026-12-24T02:29:24.3197057Z If you want to create a new branch to retain commits you create, you may
+2026-12-24T02:29:24.3197532Z do so (now or later) by using -c with the switch command. Example:
+2026-12-24T02:29:24.3197755Z 
+2026-12-24T02:29:24.3197925Z   git switch -c <new-branch-name>
+2026-12-24T02:29:24.3198316Z 
+2026-12-24T02:29:24.3198499Z Or undo this operation with:
+2026-12-24T02:29:24.3198850Z 
+2026-12-24T02:29:24.3198975Z   git switch -
+2026-12-24T02:29:24.3199222Z 
+2026-12-24T02:29:24.3199501Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-24T02:29:24.3199924Z 
+2026-12-24T02:29:24.3200411Z HEAD is now at 82408b7 Merge e5f3363538d33c95d503904c002337c50a63c6ea into e3a6040a88d7f40f121247bb73ccad320a3a0a2d
+2026-12-24T02:29:24.3212029Z ##[endgroup]
+2026-12-24T02:29:24.3256602Z [command]/usr/bin/git log -1 --format=%H
+2026-12-24T02:29:24.3279975Z 82408b7b385f01a7315ccce46160fc136fe423a0
+2026-12-24T02:29:24.3289333Z ##[group]Removing auth
+2026-12-24T02:29:24.3290131Z Removing SSH command configuration
+2026-12-24T02:29:24.3293536Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-24T02:29:24.3319464Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-24T02:29:24.3490555Z Removing HTTP extra header
+2026-12-24T02:29:24.3492903Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-24T02:29:24.3517478Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-24T02:29:24.3681749Z Removing includeIf entries pointing to credentials config files
+2026-12-24T02:29:24.3684791Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-24T02:29:24.3706496Z includeif.gitdir:/home/runner/work/rubygems/rubygems/.git.path
+2026-12-24T02:29:24.3707209Z includeif.gitdir:/home/runner/work/rubygems/rubygems/.git/worktrees/*.path
+2026-12-24T02:29:24.3707822Z includeif.gitdir:/github/workspace/.git.path
+2026-12-24T02:29:24.3708499Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-24T02:29:24.3713794Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/rubygems/rubygems/.git.path
+2026-12-24T02:29:24.3731819Z /home/runner/work/_temp/git-credentials-04445964-31bb-4451-95c6-da7665bedda6.config
+2026-12-24T02:29:24.3740383Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/rubygems/rubygems/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-04445964\-31bb\-4451\-95c6\-da7665bedda6\.config
+2026-12-24T02:29:24.3777616Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/rubygems/rubygems/.git/worktrees/*.path
+2026-12-24T02:29:24.3795812Z /home/runner/work/_temp/git-credentials-04445964-31bb-4451-95c6-da7665bedda6.config
+2026-12-24T02:29:24.3801945Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/rubygems/rubygems/.git/worktrees/*.path \/home\/runner\/work\/_temp\/git\-credentials\-04445964\-31bb\-4451\-95c6\-da7665bedda6\.config
+2026-12-24T02:29:24.3829350Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+2026-12-24T02:29:24.3846405Z /github/runner_temp/git-credentials-04445964-31bb-4451-95c6-da7665bedda6.config
+2026-12-24T02:29:24.3852566Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-04445964\-31bb\-4451\-95c6\-da7665bedda6\.config
+2026-12-24T02:29:24.3882719Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-24T02:29:24.3901726Z /github/runner_temp/git-credentials-04445964-31bb-4451-95c6-da7665bedda6.config
+2026-12-24T02:29:24.3908358Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-04445964\-31bb\-4451\-95c6\-da7665bedda6\.config
+2026-12-24T02:29:24.3935255Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-24T02:29:24.4096794Z Removing credentials config '/home/runner/work/_temp/git-credentials-04445964-31bb-4451-95c6-da7665bedda6.config'
+2026-12-24T02:29:24.4107968Z ##[endgroup]
+2026-12-24T02:29:24.4387858Z ##[group]Run astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d
+2026-12-24T02:29:24.4388625Z with:
+2026-12-24T02:29:24.4389003Z   python-version: 3.13
+2026-12-24T02:29:24.4389328Z   activate-environment: true
+2026-12-24T02:29:24.4389629Z   no-project: false
+2026-12-24T02:29:24.4389982Z   working-directory: /home/runner/work/rubygems/rubygems
+2026-12-24T02:29:24.4390348Z   require-checksums: false
+2026-12-24T02:29:24.4392716Z   github-token: ***
+2026-12-24T02:29:24.4392995Z   enable-cache: auto
+2026-12-24T02:29:24.4393557Z   cache-dependency-glob: **/*requirements*.txt
+**/*requirements*.in
+**/*constraints*.txt
+**/*constraints*.in
+**/pyproject.toml
+**/uv.lock
+**/*.py.lock
+
+2026-12-24T02:29:24.4394158Z   restore-cache: true
+2026-12-24T02:29:24.4394429Z   save-cache: auto
+2026-12-24T02:29:24.4394672Z   prune-cache: false
+2026-12-24T02:29:24.4394987Z   cache-python: false
+2026-12-24T02:29:24.4395273Z   ignore-nothing-to-cache: false
+2026-12-24T02:29:24.4395689Z   ignore-empty-workdir: false
+2026-12-24T02:29:24.4396010Z   download-from-astral-mirror: true
+2026-12-24T02:29:24.4396391Z   add-problem-matchers: true
+2026-12-24T02:29:24.4396674Z   quiet: false
+2026-12-24T02:29:24.4396925Z   resolution-strategy: highest
+2026-12-24T02:29:24.4397239Z ##[endgroup]
+2026-12-24T02:29:24.5744171Z Trying to find version for uv in: /home/runner/work/rubygems/rubygems/uv.toml
+2026-12-24T02:29:24.5744981Z Could not find file: /home/runner/work/rubygems/rubygems/uv.toml
+2026-12-24T02:29:24.5745779Z Trying to find version for uv in: /home/runner/work/rubygems/rubygems/pyproject.toml
+2026-12-24T02:29:24.5746338Z Could not find file: /home/runner/work/rubygems/rubygems/pyproject.toml
+2026-12-24T02:29:24.5747026Z Could not determine uv version from uv.toml or pyproject.toml. Falling back to latest.
+2026-12-24T02:29:24.5748373Z Fetching manifest data from https://releases.astral.sh/github/versions/main/v1/uv.ndjson ...
+2026-12-24T02:29:24.6665638Z Downloading uv from "https://releases.astral.sh/github/uv/releases/download/0.14.0/uv-x86_64-unknown-linux-gnu.tar.gz" ...
+2026-12-24T02:29:24.8377024Z [command]/usr/bin/tar xz --warning=no-unknown-keyword --overwrite -C /home/runner/work/_temp/e3606ea1-b836-4f41-917a-f484ebd03073 -f /home/runner/work/_temp/e4396026-a883-4a10-ad1b-6aadfd0fd49a
+2026-12-24T02:29:25.2384131Z Added /home/runner/.local/bin to the path
+2026-12-24T02:29:25.2386527Z Added /opt/hostedtoolcache/uv/0.14.0/x86_64 to the path
+2026-12-24T02:29:25.2387369Z Set UV_PYTHON_INSTALL_DIR to /home/runner/work/_temp/uv-python-dir
+2026-12-24T02:29:25.2388198Z Added /home/runner/work/_temp/uv-python-dir to the path
+2026-12-24T02:29:25.2389093Z Set UV_PYTHON to 3.13
+2026-12-24T02:29:25.2389753Z Creating and activating python venv at /home/runner/work/rubygems/rubygems/.venv...
+2026-12-24T02:29:25.2411211Z [command]/opt/hostedtoolcache/uv/0.14.0/x86_64/uv venv /home/runner/work/rubygems/rubygems/.venv --directory /home/runner/work/rubygems/rubygems --clear
+2026-12-24T02:29:25.4233914Z Downloading cpython-3.13.18-linux-x86_64-gnu (download) (30.2MiB)
+2026-12-24T02:29:25.9333224Z  Downloaded cpython-3.13.18-linux-x86_64-gnu (download)
+2026-12-24T02:29:26.0637478Z Using CPython 3.13.18
+2026-12-24T02:29:26.0638236Z Creating virtual environment at: .venv
+2026-12-24T02:29:26.0640308Z Activate with: .venv/bin/activate
+2026-12-24T02:29:26.0698900Z Set UV_CACHE_DIR to /home/runner/work/_temp/setup-uv-cache
+2026-12-24T02:29:26.0699421Z Successfully installed uv version 0.14.0
+2026-12-24T02:29:26.2042358Z Searching files using cache dependency glob: /home/runner/work/rubygems/rubygems/**/*requirements*.txt,/home/runner/work/rubygems/rubygems/**/*requirements*.in,/home/runner/work/rubygems/rubygems/**/*constraints*.txt,/home/runner/work/rubygems/rubygems/**/*constraints*.in,/home/runner/work/rubygems/rubygems/**/pyproject.toml,/home/runner/work/rubygems/rubygems/**/uv.lock,/home/runner/work/rubygems/rubygems/**/*.py.lock
+2026-12-24T02:29:26.2187509Z /home/runner/work/rubygems/rubygems/.github/workflows/lint/requirements.in
+2026-12-24T02:29:26.5132597Z Found 1 files to hash.
+2026-12-24T02:29:26.5190278Z Trying to restore cache from GitHub Actions cache with key: setup-uv-2-x86_64-unknown-linux-gnu-ubuntu-24.04-3.13-00000000000000000000000000000000
+2026-12-24T02:29:26.6049832Z Cache hit for: setup-uv-2-x86_64-unknown-linux-gnu-ubuntu-24.04-3.13-fd8e3807637f6ffaecf91f4988e202099ad51cf03ddcc452a491b38bc2de3c10
+2026-12-24T02:29:26.7777201Z Received 7770453 of 7770453 (100.0%), 60.2 MBs/sec
+2026-12-24T02:29:26.7777944Z Cache Size: ~7 MB (7770453 B)
+2026-12-24T02:29:26.7799319Z [command]/usr/bin/tar -xf /home/runner/work/_temp/f2b4a55b-b05a-46df-90bf-ddcf6f704a17/cache.tzst -P -C /home/runner/work/rubygems/rubygems --use-compress-program unzstd
+2026-12-24T02:29:26.8142629Z Cache restored successfully
+2026-12-24T02:29:26.8148587Z cache restored from GitHub Actions cache with key: setup-uv-2-x86_64-unknown-linux-gnu-ubuntu-24.04-3.13-00000000000000000000000000000000
+2026-12-24T02:29:26.9267089Z ##[group]Run uv pip install -r .github/workflows/lint/pylock.toml
+2026-12-24T02:29:26.9267662Z [36;1muv pip install -r .github/workflows/lint/pylock.toml[0m
+2026-12-24T02:29:26.9301590Z shell: /usr/bin/bash -e {0}
+2026-12-24T02:29:26.9301891Z env:
+2026-12-24T02:29:26.9302308Z   UV_PYTHON_INSTALL_DIR: /home/runner/work/_temp/uv-python-dir
+2026-12-24T02:29:26.9302743Z   UV_PYTHON: 3.13
+2026-12-24T02:29:26.9303062Z   VIRTUAL_ENV: /home/runner/work/rubygems/rubygems/.venv
+2026-12-24T02:29:26.9303430Z   UV_CACHE_DIR: /home/runner/work/_temp/setup-uv-cache
+2026-12-24T02:29:26.9303727Z ##[endgroup]
+2026-12-24T02:29:26.9428623Z warning: The `--pylock` option is experimental and may change without warning. Pass `--preview-features pylock` to disable this warning.
+2026-12-24T02:29:27.0715083Z Prepared 5 packages in 0.76ms
+2026-12-24T02:29:27.0752575Z Installed 5 packages in 3ms
+2026-12-24T02:29:27.0753064Z  + codespell==2.4.1
+2026-12-24T02:29:27.0753703Z  + pathspec==0.12.1
+2026-12-24T02:29:27.0754357Z  + pyyaml==6.0.2
+2026-12-24T02:29:27.0754668Z  + yamllint==1.37.1
+2026-12-24T02:29:27.0754997Z  + zizmor==1.11.0
+2026-12-24T02:29:27.0827263Z ##[group]Run codespell
+2026-12-24T02:29:27.0827594Z [36;1mcodespell[0m
+2026-12-24T02:29:27.0855941Z shell: /usr/bin/bash -e {0}
+2026-12-24T02:29:27.0856297Z env:
+2026-12-24T02:29:27.0856839Z   UV_PYTHON_INSTALL_DIR: /home/runner/work/_temp/uv-python-dir
+2026-12-24T02:29:27.0857197Z   UV_PYTHON: 3.13
+2026-12-24T02:29:27.0857514Z   VIRTUAL_ENV: /home/runner/work/rubygems/rubygems/.venv
+2026-12-24T02:29:27.0857883Z   UV_CACHE_DIR: /home/runner/work/_temp/setup-uv-cache
+2026-12-24T02:29:27.0858438Z ##[endgroup]
+2026-12-24T02:29:27.8849131Z ./spec/bundler/settings_spec.rb:52: caf ==> calf
+2026-12-24T02:29:27.8849731Z ./spec/bundler/settings_spec.rb:53: caf ==> calf
+2026-12-24T02:29:27.8932668Z ##[error]Process completed with exit code 65.
+2026-12-24T02:29:27.9083125Z Post job cleanup.
+2026-12-24T02:29:27.9813626Z [command]/usr/bin/git version
+2026-12-24T02:29:27.9843975Z git version 2.56.1
+2026-12-24T02:29:27.9870163Z Temporarily overriding HOME='/home/runner/work/_temp/c8c8ffb1-0c50-41f7-a37c-4dbfe2f2019c' before making global git config changes
+2026-12-24T02:29:27.9871105Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-24T02:29:27.9873911Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/rubygems/rubygems
+2026-12-24T02:29:27.9900913Z Removing SSH command configuration
+2026-12-24T02:29:27.9906513Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-24T02:29:27.9932375Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-24T02:29:28.0099279Z Removing HTTP extra header
+2026-12-24T02:29:28.0103508Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-24T02:29:28.0127060Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-24T02:29:28.0291012Z Removing includeIf entries pointing to credentials config files
+2026-12-24T02:29:28.0295758Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-24T02:29:28.0320192Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-24T02:29:28.0604434Z Cleaning up orphan processes

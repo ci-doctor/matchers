@@ -1,0 +1,528 @@
+﻿2026-11-29T13:51:57.2397095Z Current runner version: '2.338.2'
+2026-11-29T13:51:57.2417752Z ##[group]Runner Image Provisioner
+2026-11-29T13:51:57.2418722Z Hosted Compute Agent
+2026-11-29T13:51:57.2419348Z Version: 20261111.635
+2026-11-29T13:51:57.2419954Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-11-29T13:51:57.2420555Z Build Date: 2026-11-11T01:49:01Z
+2026-11-29T13:51:57.2421121Z Worker ID: {aeb09398-b518-4436-987d-ed585ed8485d}
+2026-11-29T13:51:57.2421716Z Region: centralus
+2026-11-29T13:52:27.0313233Z   create tests/test-helper.js
+2026-11-29T13:52:27.0313470Z   create tests/unit/.gitkeep
+2026-11-29T13:52:27.0313715Z   create vite.config.mjs
+2026-11-29T13:52:27.0313899Z 
+2026-11-29T13:52:27.0314097Z Installing packages... This might take a couple of minutes.
+2026-11-29T13:52:27.0314458Z npm: Installing dependencies ...
+2026-11-29T13:52:27.0314721Z npm: Installed dependencies
+2026-11-29T13:52:27.0314872Z 
+2026-11-29T13:52:27.0314987Z Initializing git repository.
+2026-11-29T13:52:27.0315296Z Git: successfully initialized.
+2026-11-29T13:52:27.0315449Z 
+2026-11-29T13:52:27.0315605Z Successfully created project super-rentals.
+2026-11-29T13:52:27.0315877Z Get started by typing:
+2026-11-29T13:52:27.0316010Z 
+2026-11-29T13:52:27.0316105Z   $ cd super-rentals
+2026-11-29T13:52:27.0316314Z   $ npm start
+2026-11-29T13:52:27.0316430Z 
+2026-11-29T13:52:27.0316521Z Happy coding!
+2026-11-29T13:52:27.0316627Z 
+2026-11-29T13:52:27.0316721Z $ git apply -
+2026-11-29T13:52:27.0316926Z --- a/index.html
+2026-11-29T13:52:27.0317153Z +++ b/index.html
+2026-11-29T13:52:27.0317361Z @@ -13,2 +13,19 @@
+2026-11-29T13:52:27.0317579Z  
+2026-11-29T13:52:27.0317761Z +    <script>
+2026-11-29T13:52:27.0318106Z +      // if we take a screenshot with ?deterministic we turn off animations
+2026-11-29T13:52:27.0318696Z +      // to make screenshots more deterministic and reduce diffs
+2026-11-29T13:52:27.0319129Z +      if (window.location.search.indexOf('deterministic') >= 0) {
+2026-11-29T13:52:27.0319505Z +        let style = document.createElement('style');
+2026-11-29T13:52:27.0319773Z +
+2026-11-29T13:52:27.0320044Z +        style.appendChild(document.createTextNode(`
+2026-11-29T13:52:27.0320389Z +          *, *::before, *::after {
+2026-11-29T13:52:27.0320840Z +            transition-delay: 0s !important;
+2026-11-29T13:52:27.0321281Z +            transition-duration: 0s !important;
+2026-11-29T13:52:27.0321642Z +          }
+2026-11-29T13:52:27.0321880Z +        `));
+2026-11-29T13:52:27.0322113Z +
+2026-11-29T13:52:27.0322401Z +        document.head.appendChild(style);
+2026-11-29T13:52:27.0322756Z +      }
+2026-11-29T13:52:27.0323026Z +    </script>
+2026-11-29T13:52:27.0323299Z +
+2026-11-29T13:52:27.0323579Z      {{content-for "head-footer"}}
+2026-11-29T13:52:27.0336783Z $ git apply -
+2026-11-29T13:52:27.0337145Z --- a/config/environment.js
+2026-11-29T13:52:27.0337463Z +++ b/config/environment.js
+2026-11-29T13:52:27.0337692Z @@ -9,2 +9,3 @@
+2026-11-29T13:52:27.0337898Z      EmberENV: {
+2026-11-29T13:52:27.0338194Z +      RAISE_ON_DEPRECATION: true,
+2026-11-29T13:52:27.0338695Z        EXTEND_PROTOTYPES: false,
+2026-11-29T13:52:27.0368157Z $ cat - > public/_redirects
+2026-11-29T13:52:27.0368852Z /* /index.html 200
+2026-11-29T13:52:27.0371898Z $ git apply -
+2026-11-29T13:52:27.0372252Z --- a/.prettierignore
+2026-11-29T13:52:27.0372592Z +++ b/.prettierignore
+2026-11-29T13:52:27.0372805Z @@ -1 +1,2 @@
+2026-11-29T13:52:27.0372991Z +**/*.gjs
+2026-11-29T13:52:27.0373195Z  # unconventional js
+2026-11-29T13:52:27.0400074Z $ if [ -n "$EMBER_SOURCE_TARBALL" ]; then pnpm i --save-dev "ember-source@$EMBER_SOURCE_TARBALL"; fi
+2026-11-29T13:52:27.0415404Z 
+2026-11-29T13:52:27.0416349Z $ pnpm i --save-dev concurrently
+2026-11-29T13:52:27.1692156Z ✓ Lockfile passes supply-chain policies (verified 198ms ago)
+2026-11-29T13:52:27.1692838Z Lockfile is up to date, resolution step is skipped
+2026-11-29T13:52:27.1693359Z Done in 109ms using pnpm v12.15.0
+2026-11-29T13:52:27.1693631Z 
+2026-11-29T13:52:27.1693820Z $ git add package.json
+2026-11-29T13:52:27.1724996Z 
+2026-11-29T13:52:27.1725796Z $ git add pnpm-lock.yaml
+2026-11-29T13:52:27.1753855Z 
+2026-11-29T13:52:27.1754964Z $ git apply -
+2026-11-29T13:52:27.1755327Z --- a/app/deprecation-workflow.js
+2026-11-29T13:52:27.1755670Z +++ b/app/deprecation-workflow.js
+2026-11-29T13:52:27.1756032Z @@ -22,2 +22,9 @@ setupDeprecationWorkflow({
+2026-11-29T13:52:27.1756421Z      /* { handler: 'silence', matchId: 'template-action' }, */
+2026-11-29T13:52:27.1756729Z +    /**
+2026-11-29T13:52:27.1757017Z +     * TODO: actually fix these deprecations
+2026-11-29T13:52:27.1757532Z +     * this change to ember-cli-deprecation-workflow is hidden so people wont
+2026-11-29T13:52:27.1757972Z +     * see this in the tutorial.
+2026-11-29T13:52:27.1758225Z +     */
+2026-11-29T13:52:27.1758785Z +    { handler: 'silence', matchId: 'ember-data:deprecate-legacy-imports' },
+2026-11-29T13:52:27.1759412Z +    { handler: 'silence', matchId: 'warp-drive.deprecate-tracking-package' },
+2026-11-29T13:52:27.1759728Z    ],
+2026-11-29T13:52:27.1783311Z $ pnpm test
+2026-11-29T13:52:35.0006286Z [36mvite v8.4.0 [32mbuilding client environment for development...[36m[39m
+2026-11-29T13:52:35.0007107Z $ vite build --mode development && testem ci --port 0
+2026-11-29T13:52:35.0007986Z <script src="/@embroider/virtual/vendor.js"> in "/index.html" can't be bundled without type="module" attribute
+2026-11-29T13:52:35.0009159Z <script src="/testem.js"> in "/tests/index.html" can't be bundled without type="module" attribute
+2026-11-29T13:52:35.0009974Z <script src="/@embroider/virtual/vendor.js"> in "/tests/index.html" can't be bundled without type="module" attribute
+2026-11-29T13:52:35.0010951Z <script src="/@embroider/virtual/test-support.js"> in "/tests/index.html" can't be bundled without type="module" attribute
+2026-11-29T13:52:35.0011476Z 
+2026-11-29T13:52:35.0011933Z /@embroider/virtual/app.css doesn't exist at build time, it will remain unchanged to be resolved at runtime
+2026-11-29T13:52:35.0012430Z [33m[plugin builtin:vite-reporter] 
+2026-11-29T13:52:35.0012799Z (!) Some chunks are larger than 500 kB after minification. Consider:
+2026-11-29T13:52:35.0013200Z - Using dynamic import() to code-split the application
+2026-11-29T13:52:35.0013826Z - Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+2026-11-29T13:52:35.0014704Z - Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.[39m
+2026-11-29T13:52:35.0015787Z [33m[PLUGIN_TIMINGS] JavaScript callbacks ran for 3.4s of the 3.6s build (96%).
+2026-11-29T13:52:35.0016235Z 
+2026-11-29T13:52:35.0016420Z   total  %build  calls    avg   max  callback
+2026-11-29T13:52:35.0017091Z    1.2s     35%      5  248ms  1.2s  plugin vite:css · transform
+2026-11-29T13:52:35.0017715Z       -       -   1323      -     -  plugin embroider-resolver · resolveId
+2026-11-29T13:52:35.0018358Z       -       -    301      -     -  plugin babel · transform
+2026-11-29T13:52:35.0019150Z       -       -      5      -     -  plugin vite:css-post · renderChunk
+2026-11-29T13:52:35.0019703Z   … and 1 more callback without a time
+2026-11-29T13:52:35.0019958Z 
+2026-11-29T13:52:35.0020373Z A "-" means calls of that hook overlapped, so their times include other work.
+2026-11-29T13:52:35.0021054Z To see how much CPU time that hook uses, run the build with `node --cpu-prof`.
+2026-11-29T13:52:35.0021408Z 
+2026-11-29T13:52:35.0021760Z Learn more at https://rolldown.rs/reference/InputOptions.checks#bundlertimings
+2026-11-29T13:52:35.0022211Z [39m
+2026-11-29T13:52:35.0022332Z 
+2026-11-29T13:52:35.0022457Z Building
+2026-11-29T13:52:35.0022748Z Environment: development
+2026-11-29T13:52:35.0023241Z building... 
+2026-11-29T13:52:35.0023432Z cleaning up
+2026-11-29T13:52:35.0023630Z cleaning up...
+2026-11-29T13:52:35.0024226Z Built project successfully. Stored in "/home/runner/work/super-rentals-tutorial/super-rentals-tutorial/dist/code/super-rentals/tmp/compat-prebuild".
+2026-11-29T13:52:35.0024745Z transforming...
+2026-11-29T13:52:35.0024994Z ✓ 308 modules transformed.
+2026-11-29T13:52:35.0025228Z rendering chunks...
+2026-11-29T13:52:35.0025435Z computing gzip size...
+2026-11-29T13:52:35.0025875Z dist/assets/embroider-virtual-vendor-FZ9pEbul.js          0.34 kB
+2026-11-29T13:52:35.0026315Z dist/assets/embroider-virtual-test-support-D8T8Uzkl.js    0.46 kB
+2026-11-29T13:52:35.0026714Z dist/testem.js                                            0.67 kB
+2026-11-29T13:52:35.0027177Z dist/tests/index.html                                     1.84 kB │ gzip:   0.81 kB
+2026-11-29T13:52:35.0027651Z dist/index.html                                           1.86 kB │ gzip:   0.91 kB
+2026-11-29T13:52:35.0028067Z dist/ember-welcome-page/construction.png                 91.11 kB
+2026-11-29T13:52:35.0029107Z dist/assets/embroider-virtual-vendor-B_SY1GJM.css         0.00 kB │ gzip:   0.02 kB
+2026-11-29T13:52:35.0029702Z dist/assets/embroider-virtual-app-BhnpFSdG.css            0.11 kB │ gzip:   0.12 kB
+2026-11-29T13:52:35.0030241Z dist/assets/app-B85jO3oc.css                              2.31 kB │ gzip:   0.61 kB
+2026-11-29T13:52:35.0030763Z dist/assets/tests-CIHMCq19.css                            7.07 kB │ gzip:   2.25 kB
+2026-11-29T13:52:35.0031265Z dist/assets/main-CEyWDDpb.js                              0.05 kB │ gzip:   0.07 kB
+2026-11-29T13:52:35.0031793Z dist/assets/rolldown-runtime-BLXQ4ufn.js                  0.77 kB │ gzip:   0.44 kB
+2026-11-29T13:52:35.0032322Z dist/assets/modules-4-12-BvZmOPK4.js                     28.48 kB │ gzip:   9.88 kB
+2026-11-29T13:52:35.0032837Z dist/assets/tests-C7AQHRyZ.js                           125.96 kB │ gzip:  38.37 kB
+2026-11-29T13:52:35.0033341Z dist/assets/app-BtUw8Go9.js                             703.04 kB │ gzip: 214.52 kB
+2026-11-29T13:52:35.0033575Z 
+2026-11-29T13:52:35.0033804Z [32m✓ built in 5.30s[39m
+2026-11-29T13:52:35.0034255Z ok 1 Chrome 158.0 - [2 ms] - ember-qunit: Ember.onerror validation: Ember.onerror is functioning properly
+2026-11-29T13:52:35.0034562Z 
+2026-11-29T13:52:35.0034646Z 1..1
+2026-11-29T13:52:35.0034823Z # tests 1
+2026-11-29T13:52:35.0035002Z # pass  1
+2026-11-29T13:52:35.0035182Z # skip  0
+2026-11-29T13:52:35.0035354Z # todo  0
+2026-11-29T13:52:35.0035521Z # fail  0
+2026-11-29T13:52:35.0035617Z 
+2026-11-29T13:52:35.0035689Z # ok
+2026-11-29T13:52:35.0035783Z 
+2026-11-29T13:52:35.0035886Z $ git add .prettierignore
+2026-11-29T13:52:35.0047367Z 
+2026-11-29T13:52:35.0047669Z $ git add index.html
+2026-11-29T13:52:35.0080779Z 
+2026-11-29T13:52:35.0081363Z $ git add app/deprecation-workflow.js
+2026-11-29T13:52:35.0111951Z 
+2026-11-29T13:52:35.0112509Z $ git add config/environment.js
+2026-11-29T13:52:35.0141689Z 
+2026-11-29T13:52:35.0142142Z $ git add public/_redirects
+2026-11-29T13:52:35.0170703Z 
+2026-11-29T13:52:35.0171101Z $ git add tests/index.html
+2026-11-29T13:52:35.0196877Z 
+2026-11-29T13:52:35.0197333Z $ git commit --amend --no-edit
+2026-11-29T13:52:35.0268832Z [master 57d6841] Initial Commit from Ember CLI v7.5.0-beta.1
+2026-11-29T13:52:35.0269345Z  Date: Sun Nov 29 13:52:27 2026 +0000
+2026-11-29T13:52:35.0269769Z  42 files changed, 11637 insertions(+)
+2026-11-29T13:52:35.0270036Z  create mode 100644 .editorconfig
+2026-11-29T13:52:35.0270320Z  create mode 100644 .ember-cli
+2026-11-29T13:52:35.0270572Z  create mode 100644 .env.development
+2026-11-29T13:52:35.0270853Z  create mode 100644 .github/workflows/ci.yml
+2026-11-29T13:52:35.0271117Z  create mode 100644 .gitignore
+2026-11-29T13:52:35.0271370Z  create mode 100644 .prettierignore
+2026-11-29T13:52:35.0271669Z  create mode 100644 .prettierrc.mjs
+2026-11-29T13:53:07.4841045Z       await new Promise(r => setTimeout(r, 500));
+2026-11-29T13:53:07.4841293Z     }
+2026-11-29T13:53:07.4841465Z   }
+2026-11-29T13:53:07.4841667Z   await browser.close();
+2026-11-29T13:53:07.4841923Z }
+2026-11-29T13:53:07.4842075Z 
+2026-11-29T13:53:07.4842196Z main().catch(error => {
+2026-11-29T13:53:07.4842415Z   console.error(error);
+2026-11-29T13:53:07.4842640Z   process.exit(1);
+2026-11-29T13:53:07.4842843Z });
+2026-11-29T13:53:08.5586941Z 
+2026-11-29T13:53:08.5587822Z Screenshot generated: /images/tutorial/part-1/building-pages/about-with-link@2x.png
+2026-11-29T13:53:08.5588344Z 
+2026-11-29T13:53:08.5591039Z 
+2026-11-29T13:53:08.5591997Z Generating screenshot: /home/runner/work/super-rentals-tutorial/super-rentals-tutorial/dist/assets/images/tutorial/part-1/building-pages/contact-with-link@2x.png
+2026-11-29T13:53:08.5592782Z 
+2026-11-29T13:53:08.5592937Z $ node -
+2026-11-29T13:53:08.5593290Z const puppeteer = require('puppeteer');
+2026-11-29T13:53:08.5593731Z const NAVIGATION_TIMEOUT = 180000;
+2026-11-29T13:53:08.5594139Z const MAX_NAVIGATION_RETRIES = 6;
+2026-11-29T13:53:08.5594575Z const RETRYABLE_NAVIGATION_ERRORS = [
+2026-11-29T13:53:08.5594837Z   'Navigation timeout',
+2026-11-29T13:53:08.5595118Z   'net::ERR_CONNECTION_REFUSED',
+2026-11-29T13:53:08.5595467Z   'net::ERR_CONNECTION_RESET',
+2026-11-29T13:53:08.5595701Z   'net::ERR_ABORTED',
+2026-11-29T13:53:08.5595951Z   'ERR_HTTP_RESPONSE_CODE_FAILURE'
+2026-11-29T13:53:08.5596186Z ];
+2026-11-29T13:53:08.5596290Z 
+2026-11-29T13:53:08.5596420Z function retryDelay(attempt) {
+2026-11-29T13:53:08.5597040Z   return Math.min(500 * Math.pow(2, attempt), 5000);
+2026-11-29T13:53:08.5597307Z }
+2026-11-29T13:53:08.5597400Z 
+2026-11-29T13:53:08.5597504Z async function main() {
+2026-11-29T13:53:08.5597755Z   let browser = await puppeteer.launch();
+2026-11-29T13:53:08.5598031Z   let page = await browser.newPage();
+2026-11-29T13:53:08.5598347Z   page.setDefaultNavigationTimeout(NAVIGATION_TIMEOUT);
+2026-11-29T13:53:08.5598930Z   await page.setViewport({"width":1024,"height":100,"deviceScaleFactor":2});
+2026-11-29T13:53:08.5599286Z 
+2026-11-29T13:53:08.5599528Z   for (let _attempt = 0; _attempt < MAX_NAVIGATION_RETRIES; _attempt++) {
+2026-11-29T13:53:08.5600037Z     try {
+2026-11-29T13:53:08.5600905Z       await page.goto("http://localhost:4200/getting-in-touch?deterministic", { waitUntil: 'domcontentloaded', timeout: NAVIGATION_TIMEOUT });
+2026-11-29T13:53:08.5601551Z       break;
+2026-11-29T13:53:08.5601816Z     } catch (e) {
+2026-11-29T13:53:08.5602161Z       let message = e instanceof Error ? e.message : String(e);
+2026-11-29T13:53:08.5602729Z       let shouldRetry = RETRYABLE_NAVIGATION_ERRORS.some(pattern => message.includes(pattern));
+2026-11-29T13:53:08.5603202Z       if (_attempt === MAX_NAVIGATION_RETRIES - 1 || !shouldRetry) throw e;
+2026-11-29T13:53:08.5603496Z       try {
+2026-11-29T13:53:08.5603697Z         await page.close();
+2026-11-29T13:53:08.5603920Z       } catch (closeError) {
+2026-11-29T13:53:08.5604315Z         let closeMessage = closeError instanceof Error ? closeError.message : String(closeError);
+2026-11-29T13:53:08.5604776Z         if (!closeMessage.includes('Target closed')) throw closeError;
+2026-11-29T13:53:08.5605069Z       }
+2026-11-29T13:53:08.5605279Z       page = await browser.newPage();
+2026-11-29T13:53:08.5605601Z       page.setDefaultNavigationTimeout(NAVIGATION_TIMEOUT);
+2026-11-29T13:53:08.5606049Z       await page.setViewport({"width":1024,"height":100,"deviceScaleFactor":2});
+2026-11-29T13:53:08.5606455Z       await new Promise(r => setTimeout(r, retryDelay(_attempt)));
+2026-11-29T13:53:08.5606740Z     }
+2026-11-29T13:53:08.5606909Z   }
+2026-11-29T13:53:08.5607012Z 
+2026-11-29T13:53:08.5607152Z   for (let _attempt = 0; _attempt < 3; _attempt++) {
+2026-11-29T13:53:08.5607409Z     try {
+2026-11-29T13:53:08.5607619Z       await page.evaluate(async () => {
+2026-11-29T13:53:08.5607931Z         for (let img of document.querySelectorAll('img')) {
+2026-11-29T13:53:08.5608223Z           if (!img.complete) {
+2026-11-29T13:53:08.5608692Z             await new Promise((resolve, reject) => {
+2026-11-29T13:53:08.5609135Z               img.onload = resolve;
+2026-11-29T13:53:08.5609454Z               img.onerror = () => reject(`failed to load ${img.src}`);
+2026-11-29T13:53:08.5609737Z             });
+2026-11-29T13:53:08.5609977Z           } else if(img.naturalHeight === 0) {
+2026-11-29T13:53:08.5610303Z             return Promise.reject(`failed to load ${img.src}`);
+2026-11-29T13:53:08.5610579Z           }
+2026-11-29T13:53:08.5610755Z         }
+2026-11-29T13:53:08.5610927Z       });
+2026-11-29T13:53:08.5611111Z       break;
+2026-11-29T13:53:08.5611295Z     } catch (e) {
+2026-11-29T13:53:08.5611566Z       let shouldRetry =
+2026-11-29T13:53:08.5611976Z         String(e).includes('Cannot find context with specified id') ||
+2026-11-29T13:53:08.5612511Z         String(e).includes('Execution context was destroyed');
+2026-11-29T13:53:08.5612702Z 
+2026-11-29T13:53:08.5612823Z       if (_attempt === 2 || !shouldRetry) {
+2026-11-29T13:53:08.5613068Z         throw e;
+2026-11-29T13:53:08.5613260Z       }
+2026-11-29T13:53:08.5613362Z 
+2026-11-29T13:53:08.5613495Z       await new Promise(r => setTimeout(r, 500));
+2026-11-29T13:53:08.5613742Z     }
+2026-11-29T13:53:08.5613915Z   }
+2026-11-29T13:53:08.5614237Z   await page.waitForFunction(() => document.documentElement.clientWidth > 0);
+2026-11-29T13:53:08.5614499Z 
+2026-11-29T13:53:08.5614636Z   for (let _attempt = 0; _attempt < 3; _attempt++) {
+2026-11-29T13:53:08.5614892Z     try {
+2026-11-29T13:53:08.5615588Z       await page.screenshot({"path":"/home/runner/work/super-rentals-tutorial/super-rentals-tutorial/dist/assets/images/tutorial/part-1/building-pages/contact-with-link@2x.png","type":"png","fullPage":true});
+2026-11-29T13:53:08.5616407Z       break;
+2026-11-29T13:53:08.5616595Z     } catch (e) {
+2026-11-29T13:53:08.5616802Z       let shouldRetry =
+2026-11-29T13:53:08.5617095Z         String(e).includes('Cannot take screenshot with 0 width') ||
+2026-11-29T13:53:08.5617476Z         String(e).includes('Cannot find context with specified id') ||
+2026-11-29T13:53:08.5617913Z         String(e).includes('Execution context was destroyed');
+2026-11-29T13:53:08.5618107Z 
+2026-11-29T13:53:08.5618226Z       if (_attempt === 2 || !shouldRetry) {
+2026-11-29T13:53:08.5618996Z         throw e;
+2026-11-29T13:53:08.5619296Z       }
+2026-11-29T13:53:08.5619411Z 
+2026-11-29T13:53:08.5619584Z       await new Promise(r => setTimeout(r, 500));
+2026-11-29T13:53:08.5619985Z     }
+2026-11-29T13:53:08.5620155Z   }
+2026-11-29T13:53:08.5620343Z   await browser.close();
+2026-11-29T13:53:08.5620564Z }
+2026-11-29T13:53:08.5620662Z 
+2026-11-29T13:53:08.5620759Z main().catch(error => {
+2026-11-29T13:53:08.5620971Z   console.error(error);
+2026-11-29T13:53:08.5621172Z   process.exit(1);
+2026-11-29T13:53:08.5621359Z });
+2026-11-29T13:53:09.5620338Z 
+2026-11-29T13:53:09.5621488Z Screenshot generated: /images/tutorial/part-1/building-pages/contact-with-link@2x.png
+2026-11-29T13:53:09.5621862Z 
+2026-11-29T13:53:09.5622005Z $ git add app/templates/index.gjs
+2026-11-29T13:53:09.5660019Z 
+2026-11-29T13:53:09.5660652Z $ git add app/templates/about.gjs
+2026-11-29T13:53:09.5692056Z 
+2026-11-29T13:53:09.5692528Z $ git add app/templates/contact.gjs
+2026-11-29T13:53:09.5723397Z 
+2026-11-29T13:53:09.5742797Z $ kill 4238
+2026-11-29T13:53:09.5772695Z $ pnpm test
+2026-11-29T13:53:16.5198308Z $ git commit -m "Chapter 2"
+2026-11-29T13:53:16.5324284Z ##[endgroup]
+2026-11-29T13:53:16.5325000Z ##[group]Processing src/markdown/tutorial/part-1/03-automated-testing.md
+2026-11-29T13:53:16.5389197Z $ npm start
+2026-11-29T13:53:18.9534905Z $ ember generate acceptance-test super-rentals
+2026-11-29T13:53:21.6667448Z installing acceptance-test
+2026-11-29T13:53:21.6667984Z   create tests/acceptance/super-rentals-test.js
+2026-11-29T13:53:21.6668307Z 
+2026-11-29T13:53:21.6668702Z Running "lint:fix" script...
+2026-11-29T13:53:21.6668940Z 
+2026-11-29T13:53:21.6669202Z $ git add tests/acceptance/super-rentals-test.js
+2026-11-29T13:53:21.6707234Z 
+2026-11-29T13:53:21.6708826Z $ git apply -
+2026-11-29T13:53:21.6709384Z --- a/tests/acceptance/super-rentals-test.js
+2026-11-29T13:53:21.6709890Z +++ b/tests/acceptance/super-rentals-test.js
+2026-11-29T13:53:21.6710273Z @@ -1,3 +1,3 @@
+2026-11-29T13:53:21.6710621Z  import { module, test } from 'qunit';
+2026-11-29T13:53:21.6711159Z -import { visit, currentURL } from '@ember/test-helpers';
+2026-11-29T13:53:21.6711780Z +import { click, visit, currentURL } from '@ember/test-helpers';
+2026-11-29T13:53:21.6712399Z  import { setupApplicationTest } from 'super-rentals/tests/helpers';
+2026-11-29T13:53:21.6712840Z @@ -7,6 +7,12 @@
+2026-11-29T13:53:21.6713003Z 
+2026-11-29T13:53:21.6713244Z -  test('visiting /super-rentals', async function (assert) {
+2026-11-29T13:53:21.6713684Z -    await visit('/super-rentals');
+2026-11-29T13:53:21.6714004Z -
+2026-11-29T13:53:21.6714381Z -    assert.strictEqual(currentURL(), '/super-rentals');
+2026-11-29T13:53:21.6714829Z +  test('visiting /', async function (assert) {
+2026-11-29T13:53:21.6715264Z +    await visit('/');
+2026-11-29T13:53:21.6715691Z +
+2026-11-29T13:53:21.6715995Z +    assert.strictEqual(currentURL(), '/');
+2026-11-29T13:53:21.6716685Z +    assert.dom('h2').hasText('Welcome to Super Rentals!');
+2026-11-29T13:53:21.6717130Z +
+2026-11-29T13:53:21.6717414Z +    assert.dom('.jumbo a.button').hasText('About Us');
+2026-11-29T13:53:21.6717717Z +    await click('.jumbo a.button');
+2026-11-29T13:53:21.6717949Z +
+2026-11-29T13:53:21.6718185Z +    assert.strictEqual(currentURL(), '/about');
+2026-11-29T13:53:21.6718430Z    });
+2026-11-29T13:53:21.6769907Z $ pnpm test
+2026-11-29T13:53:28.7047296Z $ vite build --mode development && testem ci --port 0
+2026-11-29T13:53:28.7048281Z <script src="/@embroider/virtual/vendor.js"> in "/index.html" can't be bundled without type="module" attribute
+2026-11-29T13:53:28.7049344Z <script src="/testem.js"> in "/tests/index.html" can't be bundled without type="module" attribute
+2026-11-29T13:53:28.7050022Z <script src="/@embroider/virtual/vendor.js"> in "/tests/index.html" can't be bundled without type="module" attribute
+2026-11-29T13:53:28.7051021Z <script src="/@embroider/virtual/test-support.js"> in "/tests/index.html" can't be bundled without type="module" attribute
+2026-11-29T13:53:28.7051384Z 
+2026-11-29T13:53:28.7051702Z /@embroider/virtual/app.css doesn't exist at build time, it will remain unchanged to be resolved at runtime
+2026-11-29T13:53:28.7052373Z [33m[plugin builtin:vite-reporter] 
+2026-11-29T13:53:28.7052730Z (!) Some chunks are larger than 500 kB after minification. Consider:
+2026-11-29T13:53:28.7053122Z - Using dynamic import() to code-split the application
+2026-11-29T13:53:28.7053855Z - Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+2026-11-29T14:02:43.2529816Z +
+2026-11-29T14:02:43.2530297Z +    assert.strictEqual(tweetParam('hashtags'), 'foo,bar,baz');
+2026-11-29T14:02:43.2531163Z +  });
+2026-11-29T14:02:43.2531406Z +
+2026-11-29T14:02:43.2531823Z +  test('it supports passing @via', async function (assert) {
+2026-11-29T14:02:43.2532285Z +    await render(<template>
+2026-11-29T14:02:43.2532765Z +      <ShareButton @via="emberjs">Tweet this!</ShareButton>
+2026-11-29T14:02:43.2533168Z +    </template>);
+2026-11-29T14:02:43.2533405Z +
+2026-11-29T14:02:43.2533755Z +    assert.strictEqual(tweetParam('via'), 'emberjs');
+2026-11-29T14:02:43.2534117Z    });
+2026-11-29T14:02:43.2534341Z +
+2026-11-29T14:02:43.2534977Z +  test('it supports adding extra classes', async function (assert) {
+2026-11-29T14:02:43.2535433Z +    await render(<template>
+2026-11-29T14:02:43.2535917Z +      <ShareButton class="extra things">Tweet this!</ShareButton>
+2026-11-29T14:02:43.2536359Z +    </template>);
+2026-11-29T14:02:43.2536631Z +
+2026-11-29T14:02:43.2536860Z +    assert
+2026-11-29T14:02:43.2537097Z +      .dom('a')
+2026-11-29T14:02:43.2537381Z +      .hasClass('share')
+2026-11-29T14:02:43.2537702Z +      .hasClass('button')
+2026-11-29T14:02:43.2538030Z +      .hasClass('extra')
+2026-11-29T14:02:43.2538315Z +      .hasClass('things');
+2026-11-29T14:02:43.2538852Z +  });
+2026-11-29T14:02:43.2539080Z +
+2026-11-29T14:02:43.2539623Z +  test('the target, rel and href attributes cannot be overridden', async function (assert) {
+2026-11-29T14:02:43.2540179Z +    await render(<template>
+2026-11-29T14:02:43.2540691Z +      <ShareButton target="_self" rel="" href="/">Not a Tweet!</ShareButton>
+2026-11-29T14:02:43.2541180Z +    </template>);
+2026-11-29T14:02:43.2541468Z +
+2026-11-29T14:02:43.2541644Z +    assert
+2026-11-29T14:02:43.2541822Z +      .dom('a')
+2026-11-29T14:02:43.2542063Z +      .hasAttribute('target', '_blank')
+2026-11-29T14:02:43.2542541Z +      .hasAttribute('rel', 'external nofollow noopener noreferrer')
+2026-11-29T14:02:43.2543030Z +      .hasAttribute('href', /^https:\/\/twitter\.com\/intent\/tweet/);
+2026-11-29T14:02:43.2543323Z +   });
+2026-11-29T14:02:43.2543495Z +
+2026-11-29T14:02:43.2543657Z  });
+2026-11-29T14:02:43.2576056Z $ pnpm test
+2026-11-29T14:02:53.8424291Z $ vite build --mode development && testem ci --port 0
+2026-11-29T14:02:53.8425270Z <script src="/@embroider/virtual/vendor.js"> in "/index.html" can't be bundled without type="module" attribute
+2026-11-29T14:02:53.8426305Z <script src="/testem.js"> in "/tests/index.html" can't be bundled without type="module" attribute
+2026-11-29T14:02:53.8427180Z <script src="/@embroider/virtual/vendor.js"> in "/tests/index.html" can't be bundled without type="module" attribute
+2026-11-29T14:02:53.8427934Z <script src="/@embroider/virtual/test-support.js"> in "/tests/index.html" can't be bundled without type="module" attribute
+2026-11-29T14:02:53.8428310Z 
+2026-11-29T14:02:53.8428931Z /@embroider/virtual/app.css doesn't exist at build time, it will remain unchanged to be resolved at runtime
+2026-11-29T14:02:53.8429600Z [33m[plugin builtin:vite-reporter] 
+2026-11-29T14:02:53.8429956Z (!) Some chunks are larger than 500 kB after minification. Consider:
+2026-11-29T14:02:53.8430356Z - Using dynamic import() to code-split the application
+2026-11-29T14:02:53.8430968Z - Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+2026-11-29T14:02:53.8431653Z - Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.[39m
+2026-11-29T14:02:53.8432374Z [33m[PLUGIN_TIMINGS] JavaScript callbacks ran for 5.7s of the 6.0s build (94%).
+2026-11-29T14:02:53.8432692Z 
+2026-11-29T14:02:53.8432834Z   total  %build  calls  avg  max  callback
+2026-11-29T14:02:53.8433238Z       -       -   1449    -    -  plugin embroider-resolver · resolveId
+2026-11-29T14:02:53.8433625Z       -       -    324    -    -  plugin babel · transform
+2026-11-29T14:02:53.8433982Z       -       -      5    -    -  plugin vite:css · transform
+2026-11-29T14:02:53.8434318Z   … and 2 more callbacks without a time
+2026-11-29T14:02:53.8434478Z 
+2026-11-29T14:02:53.8434701Z A "-" means calls of that hook overlapped, so their times include other work.
+2026-11-29T14:02:53.8435413Z To see how much CPU time that hook uses, run the build with `node --cpu-prof`.
+2026-11-29T14:02:53.8435652Z 
+2026-11-29T14:02:53.8435893Z Learn more at https://rolldown.rs/reference/InputOptions.checks#bundlertimings
+2026-11-29T14:02:53.8436234Z [39m
+2026-11-29T14:02:53.8436342Z 
+2026-11-29T14:02:53.8436643Z [36mvite v8.4.0 [32mbuilding client environment for development...[36m[39m
+2026-11-29T14:02:53.8436998Z Building
+2026-11-29T14:02:53.8437304Z Environment: development
+2026-11-29T14:02:53.8437531Z building... 
+2026-11-29T14:02:53.8437720Z cleaning up
+2026-11-29T14:02:53.8437909Z cleaning up...
+2026-11-29T14:02:53.8438925Z Built project successfully. Stored in "/home/runner/work/super-rentals-tutorial/super-rentals-tutorial/dist/code/super-rentals/tmp/compat-prebuild".
+2026-11-29T14:02:53.8439456Z transforming...
+2026-11-29T14:02:53.8439723Z ✓ 331 modules transformed.
+2026-11-29T14:02:53.8439966Z rendering chunks...
+2026-11-29T14:02:53.8440212Z computing gzip size...
+2026-11-29T14:02:53.8440568Z dist/assets/embroider-virtual-vendor-FZ9pEbul.js            0.34 kB
+2026-11-29T14:02:53.8441050Z dist/assets/embroider-virtual-test-support-D8T8Uzkl.js      0.46 kB
+2026-11-29T14:02:53.8441476Z dist/testem.js                                              0.67 kB
+2026-11-29T14:02:53.8441925Z dist/index.html                                             1.95 kB │ gzip:   0.96 kB
+2026-11-29T14:02:53.8442414Z dist/tests/index.html                                       2.01 kB │ gzip:   0.88 kB
+2026-11-29T14:02:53.8442830Z dist/ember-welcome-page/construction.png                   91.11 kB
+2026-11-29T14:02:53.8443357Z dist/assets/embroider-virtual-vendor-B_SY1GJM.css           0.00 kB │ gzip:   0.02 kB
+2026-11-29T14:02:53.8443929Z dist/assets/embroider-virtual-app-Bg3B9RZQ.css              6.64 kB │ gzip:   1.94 kB
+2026-11-29T14:02:53.8444477Z dist/assets/tests-CIHMCq19.css                              7.07 kB │ gzip:   2.25 kB
+2026-11-29T14:02:53.8444985Z dist/assets/app-qvkd0SPb.css                               71.33 kB │ gzip:  10.25 kB
+2026-11-29T14:02:53.8445502Z dist/assets/main-DiRdjpHS.js                                0.05 kB │ gzip:   0.07 kB
+2026-11-29T14:02:53.8446016Z dist/assets/destroyable-eY3Gaeec.js                         0.44 kB │ gzip:   0.26 kB
+2026-11-29T14:02:53.8446566Z dist/assets/rolldown-runtime-BLXQ4ufn.js                    0.77 kB │ gzip:   0.44 kB
+2026-11-29T14:02:53.8447107Z dist/assets/modules-4-12-B6BmGJnH.js                       28.53 kB │ gzip:   9.89 kB
+2026-11-29T14:02:53.8447636Z dist/assets/tests-B_yKasrA.js                             151.75 kB │ gzip:  45.45 kB
+2026-11-29T14:02:53.8448127Z dist/assets/app-C0_YJRNn.js                             1,793.16 kB │ gzip: 514.85 kB
+2026-11-29T14:02:53.8448357Z 
+2026-11-29T14:02:53.8448618Z [32m✓ built in 7.61s[39m
+2026-11-29T14:02:53.8448969Z ok 1 Chrome 158.0 - [142 ms] - Acceptance | super rentals: visiting /
+2026-11-29T14:02:53.8449451Z ok 2 Chrome 158.0 - [92 ms] - Acceptance | super rentals: viewing the details of a rental property
+2026-11-29T14:02:53.8449807Z     ---
+2026-11-29T14:02:53.8450000Z         browser log: |
+2026-11-29T14:02:53.8450251Z             {"type":"error","text":"[object Object]"}
+2026-11-29T14:02:53.8450541Z             {"type":"error","text":"[object Object]"}
+2026-11-29T14:02:53.8450786Z     ...
+2026-11-29T14:02:53.8451141Z ok 3 Chrome 158.0 - [42 ms] - Acceptance | super rentals: visiting /rentals/grand-old-mansion
+2026-11-29T14:02:53.8451612Z ok 4 Chrome 158.0 - [29 ms] - Acceptance | super rentals: visiting /about
+2026-11-29T14:02:53.8452045Z ok 5 Chrome 158.0 - [36 ms] - Acceptance | super rentals: visiting /getting-in-touch
+2026-11-29T14:02:53.8452514Z ok 6 Chrome 158.0 - [102 ms] - Acceptance | super rentals: navigating using the nav-bar
+2026-11-29T14:02:53.8452829Z     ---
+2026-11-29T14:02:53.8453015Z         browser log: |
+2026-11-29T14:02:53.8453259Z             {"type":"error","text":"[object Object]"}
+2026-11-29T14:02:53.8453549Z             {"type":"error","text":"[object Object]"}
+2026-11-29T14:02:53.8453946Z             {"type":"error","text":"[object Object]"}
+2026-11-29T14:02:53.8454233Z             {"type":"error","text":"[object Object]"}
+2026-11-29T14:02:53.8454473Z     ...
+2026-11-29T14:02:53.8454921Z ok 7 Chrome 158.0 - [34 ms] - Integration | Component | jumbo: it renders the content inside a jumbo header with a tomster
+2026-11-29T14:02:53.8455557Z ok 8 Chrome 158.0 - [108 ms] - Integration | Component | map: it renders a map for the specified parameters
+2026-11-29T14:02:53.8456236Z ok 9 Chrome 158.0 - [88 ms] - Integration | Component | map: it updates the style when the dimensions change
+2026-11-29T14:02:53.8456616Z     ---
+2026-11-29T14:02:53.8456796Z         browser log: |
+2026-11-29T14:02:53.8457043Z             {"type":"error","text":"[object Object]"}
+2026-11-29T14:02:53.8457328Z             {"type":"error","text":"[object Object]"}
+2026-11-29T14:02:53.8457572Z     ...
+2026-11-29T14:02:53.8457924Z ok 10 Chrome 158.0 - [79 ms] - Integration | Component | map: the attributes can be customized
+2026-11-29T14:02:53.8458616Z ok 11 Chrome 158.0 - [104 ms] - Integration | Component | rental/detailed: it renders a header with a share button
+2026-11-29T14:02:53.8459078Z     ---
+2026-11-29T14:02:53.8459265Z         browser log: |
+2026-11-29T14:02:53.8459507Z             {"type":"error","text":"[object Object]"}
+2026-11-29T14:02:53.8459794Z             {"type":"error","text":"[object Object]"}
+2026-11-29T14:02:53.8460042Z     ...
+2026-11-29T14:02:53.8460508Z ok 12 Chrome 158.0 - [116 ms] - Integration | Component | rental/detailed: it renders detailed information about a rental property
+2026-11-29T14:02:53.8461120Z ok 13 Chrome 158.0 - [30 ms] - Integration | Component | rental/image: it renders the given image
+2026-11-29T14:02:53.8461684Z ok 14 Chrome 158.0 - [39 ms] - Integration | Component | rental/image: clicking on the component toggles its size
+2026-11-29T14:02:53.8462286Z ok 15 Chrome 158.0 - [79 ms] - Integration | Component | rental: it renders information about a rental property
+2026-11-29T14:02:53.8462800Z ok 16 Chrome 158.0 - [30 ms] - Integration | Component | share-button: basic usage
+2026-11-29T14:02:53.8463292Z ok 17 Chrome 158.0 - [29 ms] - Integration | Component | share-button: it supports passing @text
+2026-11-29T14:02:53.8463820Z ok 18 Chrome 158.0 - [29 ms] - Integration | Component | share-button: it supports passing @hashtags
+2026-11-29T14:02:53.8464591Z ok 19 Chrome 158.0 - [30 ms] - Integration | Component | share-button: it supports passing @via
+2026-11-29T14:02:53.8465227Z ok 20 Chrome 158.0 - [30 ms] - Integration | Component | share-button: it supports adding extra classes
+2026-11-29T14:02:53.8465969Z ok 21 Chrome 158.0 - [30 ms] - Integration | Component | share-button: the target, rel and href attributes cannot be overridden
+2026-11-29T14:02:53.8466835Z ok 22 Chrome 158.0 - [0 ms] - ember-qunit: Ember.onerror validation: Ember.onerror is functioning properly
+2026-11-29T14:02:53.8467209Z 
+2026-11-29T14:02:53.8467295Z 1..22
+2026-11-29T14:02:53.8467477Z # tests 22
+2026-11-29T14:02:53.8467733Z # pass  22
+2026-11-29T14:02:53.8467978Z # skip  0
+2026-11-29T14:02:53.8468186Z # todo  0
+2026-11-29T14:02:53.8468405Z # fail  0
+2026-11-29T14:02:53.8468623Z 
+2026-11-29T14:02:53.8468722Z # ok
+2026-11-29T14:02:53.8468855Z 
+2026-11-29T14:02:53.8469134Z $ git add tests/integration/components/share-button-test.gjs
+2026-11-29T14:02:53.8469500Z 
+2026-11-29T14:02:53.8469505Z 
+2026-11-29T14:02:53.8470024Z Generating screenshot: /home/runner/work/super-rentals-tutorial/super-rentals-tutorial/dist/assets/images/tutorial/part-2/service-injection/pass-2@2x.png
+2026-11-29T14:02:53.8470480Z 
+2026-11-29T14:02:53.8470557Z $ node -
+2026-11-29T14:02:53.8470795Z const puppeteer = require('puppeteer');
+2026-11-29T14:02:53.8471075Z const NAVIGATION_TIMEOUT = 180000;
+2026-11-29T14:02:53.8471348Z const MAX_NAVIGATION_RETRIES = 6;
+2026-11-29T14:02:53.8471615Z const RETRYABLE_NAVIGATION_ERRORS = [
+2026-11-29T14:02:53.8471864Z   'Navigation timeout',
+2026-11-29T14:02:53.8472233Z   'net::ERR_CONNECTION_REFUSED',
+2026-11-29T14:02:53.8472489Z   'net::ERR_CONNECTION_RESET',
+2026-11-29T14:02:53.8472711Z   'net::ERR_ABORTED',
+2026-11-29T14:02:53.8472933Z   'ERR_HTTP_RESPONSE_CODE_FAILURE'
+2026-11-29T14:02:53.8473164Z ];
+2026-11-29T14:02:53.8473263Z 
+2026-11-29T14:02:53.8473381Z function retryDelay(attempt) {
+2026-11-29T14:02:53.8473667Z   return Math.min(500 * Math.pow(2, attempt), 5000);
+2026-11-29T14:02:53.8473918Z }
+2026-11-29T14:02:53.8474013Z 
+2026-11-29T14:02:53.8474215Z async function main() {
+2026-11-29T14:02:53.8474595Z   let browser = await puppeteer.launch();
+2026-11-29T14:03:23.0857104Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-11-29T14:03:23.0879148Z /github/runner_temp/git-credentials-d299802b-39a1-40f1-86e0-2a5ba415e79c.config
+2026-11-29T14:03:23.0884862Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-d299802b-39a1-40f1-86e0-2a5ba415e79c.config
+2026-11-29T14:03:23.0911625Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-11-29T14:03:23.1097824Z Removing credentials config '/home/runner/work/_temp/git-credentials-d299802b-39a1-40f1-86e0-2a5ba415e79c.config'
+2026-11-29T14:03:23.1219233Z Cleaning up orphan processes

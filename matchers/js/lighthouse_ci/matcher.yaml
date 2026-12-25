@@ -1,0 +1,14 @@
+schema: 1
+id: lighthouse_ci
+role: gate
+description: >-
+  Lighthouse CI (lhci) - page audits below the budget set in lighthouserc (expected against
+  found, one run per value), or a page Chrome could not load, which measured nothing.
+tags: [js, performance, a11y]
+variants:
+  assertion:
+    match: {regex: '^\s*✘\s+\S+ failure for \w+ assertion'}
+    window: {after: 6}
+  collect:
+    match: {regex: '^Runtime error encountered: |^(##\[error\])?LHCI ''\w+'' has encountered a problem'}
+    window: {before: 1, after: 2}

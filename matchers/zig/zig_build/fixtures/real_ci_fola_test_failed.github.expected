@@ -1,0 +1,76 @@
+… [54 lines elided] …
+error: 'root.test.e2e: ConditionVariable wakes waiters in order, never takes its own signal, and ends on Thread#wakeup' failed:
+       ====== expected this output: =========
+       [0, 1, 2]
+       false
+       :woken
+       ␃
+       ======== instead found this: =========
+       [0, 2, 1]
+       false
+       :woken
+       ␃
+       ======================================
+       First difference occurs on line 1:
+       expected:
+       [0, 1, 2]
+           ^ ('\x31')
+       found:
+       [0, 2, 1]
+           ^ ('\x32')
+       /home/runner/work/_temp/97fd6e16-dc38-476b-a1c9-115d332472df/zig-x86_64-linux-0.16.0/lib/std/testing.zig:682:9: 0x13d4d25 in expectEqualStrings (std.zig)
+               return error.TestExpectedEqual;
+               ^
+       /home/runner/work/fola/fola/src/root.zig:7882:5: 0x2419390 in test.e2e: ConditionVariable wakes waiters in order, never takes its own signal, and ends on Thread#wakeup (root.zig)
+           try std.testing.expectEqualStrings("[0, 1, 2]\nfalse\n:woken\n", try evalPrinted(gpa, arena_state.allocator(),
+           ^
+… [3 lines elided] …
+error: 'vm.vm_e2e_test.test.e2e VM: collection errors match the tree-walker (issue #215)' failed:
+       expected error.ArgumentError, found .{ .value = .{ .array = .{ .items = { ... }, .capacity = 1 } }, .output = {  } }
+       /home/runner/work/_temp/97fd6e16-dc38-476b-a1c9-115d332472df/zig-x86_64-linux-0.16.0/lib/std/testing.zig:65:9: 0x25091e6 in expectError__anon_586793 (std.zig)
+               return error.TestExpectedError;
+               ^
+       /home/runner/work/fola/fola/src/vm/vm_e2e_test.zig:2347:5: 0x250d37d in test.e2e VM: collection errors match the tree-walker (issue #215) (vm_test_entry.zig)
+           try testing.expectError(error.ArgumentError, runTreeWalker(arena.allocator(), "[1][0, 1]\n"));
+           ^
+error: 'vm.vm_e2e_test.test.e2e VM: top-level defs are private methods of Object' failed:
+       ====== expected this output: =========
+       8
+       10
+       12
+       2
+       4
+       14
+       private method 'helper' called for an instance of Widget
+       private method 'helper' called for an instance of Integer
+       private method 'helper' called for nil
+       ␃
+       ======== instead found this: =========
+       8
+       10
+       12
+       2
+       4
+       14
+       private method 'helper' called for an instance of Widget
+       ␃
+       ======================================
+       First difference occurs on line 8:
+       expected:
+       private method 'helper' called for an instance of Integer
+       ^ ('\x70')
+       found:
+       ^ (end of string)
+       /home/runner/work/_temp/97fd6e16-dc38-476b-a1c9-115d332472df/zig-x86_64-linux-0.16.0/lib/std/testing.zig:682:9: 0x13cce55 in expectEqualStrings (std.zig)
+               return error.TestExpectedEqual;
+               ^
+       /home/runner/work/fola/fola/src/vm/vm_e2e_test.zig:4244:5: 0x24f9436 in test.e2e VM: top-level defs are private methods of Object (vm_test_entry.zig)
+           try testing.expectEqualStrings(
+           ^
+failed command: ./.zig-cache/o/9ec880a2a3a94ff2e38cd6c406943dd4/test --cache-dir=./.zig-cache --seed=0xcf78ec37 --listen=-
+Build Summary: 123/126 steps succeeded (2 failed); 3326/3329 tests passed (3 failed)
+test transitive failure
++- run test 815 pass, 1 fail (816 total)
++- run test 818 pass, 2 fail (820 total)
+error: the following build command failed with exit code 1:
+.zig-cache/o/21ab374ef9442cf940f86dc20c35ff67/build /home/runner/work/_temp/97fd6e16-dc38-476b-a1c9-115d332472df/zig-x86_64-linux-0.16.0/zig /home/runner/work/_temp/97fd6e16-dc38-476b-a1c9-115d332472df/zig-x86_64-linux-0.16.0/lib /home/runner/work/fola/fola .zig-cache .zig-cache --seed 0xcf78ec37 -Z22212d8f3661c80d test

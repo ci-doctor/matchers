@@ -1,0 +1,188 @@
+﻿2026-12-09T11:34:39.2644949Z Current runner version: '2.338.2'
+2026-12-09T11:34:39.2675249Z ##[group]Runner Image Provisioner
+2026-12-09T11:34:39.2676461Z Hosted Compute Agent
+2026-12-09T11:34:39.2677160Z Version: 20261111.635
+2026-12-09T11:34:39.2677933Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-09T11:34:39.2678854Z Build Date: 2026-11-11T01:49:01Z
+2026-12-09T11:34:39.2679922Z Worker ID: {4fe1105f-154f-496c-87fe-75c12f9d465b}
+2026-12-09T11:34:39.2680796Z Region: westus
+2026-12-09T11:38:52.3048823Z [36;1mecho "::group::llvm-profdata"[0m
+2026-12-09T11:38:52.3049674Z [36;1m[0m
+2026-12-09T11:38:52.3050005Z [36;1mHOST_TUPLE="$(rustc --print host-tuple)"[0m
+2026-12-09T11:38:52.3050699Z [36;1mmapfile -t TEST_BIN < <(cargo test --no-run 2>&1 | grep Executable | cut -d '(' -f 2 | cut -d ')' -f 1)[0m
+2026-12-09T11:38:52.3051562Z [36;1mmapfile -t OBJECT_ARGS < <(printf '%s\n' "${TEST_BIN[@]}" | xargs -i echo --object={})[0m
+2026-12-09T11:38:52.3052147Z [36;1m[0m
+2026-12-09T11:38:52.3052591Z [36;1mmapfile -t PROFILES < <(find "${LLVM_PROFILE_PATH}" -name 'default_*.profraw')[0m
+2026-12-09T11:38:52.3053139Z [36;1m[0m
+2026-12-09T11:38:52.3053561Z [36;1mTEMP_PATH="$(rustc --print sysroot)/lib/rustlib/${HOST_TUPLE}/bin:$PATH"[0m
+2026-12-09T11:38:52.3054109Z [36;1mexport PATH="${TEMP_PATH}"[0m
+2026-12-09T11:38:52.3054461Z [36;1m[0m
+2026-12-09T11:38:52.3054733Z [36;1mllvm-profdata merge \[0m
+2026-12-09T11:38:52.3055086Z [36;1m    --sparse \[0m
+2026-12-09T11:38:52.3055452Z [36;1m    --output="${LLVM_PROFILE_PATH}/default.profdata" \[0m
+2026-12-09T11:38:52.3055839Z [36;1m    "${PROFILES[@]}"[0m
+2026-12-09T11:38:52.3056118Z [36;1m[0m
+2026-12-09T11:38:52.3056344Z [36;1mllvm-cov export \[0m
+2026-12-09T11:38:52.3056680Z [36;1m    --ignore-filename-regex='library/std/src' \[0m
+2026-12-09T11:38:52.3057113Z [36;1m    --ignore-filename-regex='cargo/registry/src' \[0m
+2026-12-09T11:38:52.3057687Z [36;1m    "${OBJECT_ARGS[@]}" \[0m
+2026-12-09T11:38:52.3058087Z [36;1m    --instr-profile="${LLVM_PROFILE_PATH}/default.profdata" \[0m
+2026-12-09T11:38:52.3058506Z [36;1m    --format=lcov \[0m
+2026-12-09T11:38:52.3058853Z [36;1m    > "${LLVM_PROFILE_PATH}/coverage.lcov"[0m
+2026-12-09T11:38:52.3059666Z [36;1m[0m
+2026-12-09T11:38:52.3060060Z [36;1mecho "coverage_bin=${LLVM_PROFILE_PATH}/coverage.lcov" >> "${GITHUB_OUTPUT}"[0m
+2026-12-09T11:38:52.3060574Z [36;1m[0m
+2026-12-09T11:38:52.3060824Z [36;1mecho "::endgroup::"[0m
+2026-12-09T11:38:52.3094770Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-09T11:38:52.3095164Z env:
+2026-12-09T11:38:52.3095408Z   CARGO_TERM_COLOR: always
+2026-12-09T11:38:52.3095712Z   RUSTFLAGS: -C instrument-coverage
+2026-12-09T11:38:52.3096254Z   LLVM_PROFILE_PATH: /home/runner/work/markdown-memo-rs/markdown-memo-rs/src-tauri/target/profiles
+2026-12-09T11:38:52.3096791Z ##[endgroup]
+2026-12-09T11:38:52.3157540Z ##[group]llvm-profdata
+2026-12-09T11:38:55.5945099Z ##[endgroup]
+2026-12-09T11:38:55.5955284Z ##[end-action id=__9506hqwy_actions_4.coverage;outcome=success;conclusion=success;duration_ms=3292]
+2026-12-09T11:38:55.5958210Z ##[start-action display=Install ReportGenerator;id=__9506hqwy_actions_4.__run_3]
+2026-12-09T11:38:55.5982449Z ##[group]Run echo "::group::dotnet tool install"
+2026-12-09T11:38:55.5982897Z [36;1mecho "::group::dotnet tool install"[0m
+2026-12-09T11:38:55.5983386Z [36;1mdotnet tool install -g dotnet-reportgenerator-globaltool[0m
+2026-12-09T11:38:55.5983851Z [36;1mecho "::endgroup::"[0m
+2026-12-09T11:38:55.6017805Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-09T11:38:55.6018229Z env:
+2026-12-09T11:38:55.6018494Z   CARGO_TERM_COLOR: always
+2026-12-09T11:38:55.6018791Z ##[endgroup]
+2026-12-09T11:38:55.6083427Z ##[group]dotnet tool install
+2026-12-09T11:39:03.2016465Z You can invoke the tool using the following command: reportgenerator
+2026-12-09T11:39:03.2017715Z Tool 'dotnet-reportgenerator-globaltool' (version '5.6.3') was successfully installed.
+2026-12-09T11:39:03.4862849Z ##[endgroup]
+2026-12-09T11:39:03.4875777Z ##[end-action id=__9506hqwy_actions_4.__run_3;outcome=success;conclusion=success;duration_ms=7891]
+2026-12-09T11:39:03.4882119Z ##[start-action display=Generate Coverage Summary Report;id=__9506hqwy_actions_4.__run_4]
+2026-12-09T11:39:03.4908433Z ##[group]Run echo "::group::reportgenerator summary"
+2026-12-09T11:39:03.4908972Z [36;1mecho "::group::reportgenerator summary"[0m
+2026-12-09T11:39:03.4910060Z [36;1mreportgenerator -reports:"${COVERAGE_BIN}" -targetdir:"${OUTPUT_PATH}" -reporttypes:"MarkdownSummaryGithub;TextSummary"[0m
+2026-12-09T11:39:03.4910862Z [36;1mecho "::endgroup::"[0m
+2026-12-09T11:39:03.4911207Z [36;1m[0m
+2026-12-09T11:39:03.4911508Z [36;1mcat "${OUTPUT_PATH}/Summary.txt"[0m
+2026-12-09T11:39:03.4912065Z [36;1mcat "${OUTPUT_PATH}/SummaryGithub.md" > "${GITHUB_STEP_SUMMARY}"[0m
+2026-12-09T11:39:03.4946351Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-09T11:39:03.4946796Z env:
+2026-12-09T11:39:03.4947046Z   CARGO_TERM_COLOR: always
+2026-12-09T11:39:03.4947640Z   COVERAGE_BIN: /home/runner/work/markdown-memo-rs/markdown-memo-rs/src-tauri/target/profiles/coverage.lcov
+2026-12-09T11:39:03.4948453Z   OUTPUT_PATH: /home/runner/work/markdown-memo-rs/markdown-memo-rs/src-tauri/artifacts
+2026-12-09T11:39:03.4948971Z ##[endgroup]
+2026-12-09T11:39:03.5010462Z ##[group]reportgenerator summary
+2026-12-09T11:39:03.5493611Z 2026-12-09T11:39:03: Arguments
+2026-12-09T11:39:03.5494849Z 2026-12-09T11:39:03:  -reports:/home/runner/work/markdown-memo-rs/markdown-memo-rs/src-tauri/target/profiles/coverage.lcov
+2026-12-09T11:39:03.5496358Z 2026-12-09T11:39:03:  -targetdir:/home/runner/work/markdown-memo-rs/markdown-memo-rs/src-tauri/artifacts
+2026-12-09T11:39:03.5497158Z 2026-12-09T11:39:03:  -reporttypes:MarkdownSummaryGithub;TextSummary
+2026-12-09T11:39:03.7335396Z 2026-12-09T11:39:03: Writing report file '/home/runner/work/markdown-memo-rs/markdown-memo-rs/src-tauri/artifacts/SummaryGithub.md'
+2026-12-09T11:39:03.7406889Z 2026-12-09T11:39:03: Writing report file '/home/runner/work/markdown-memo-rs/markdown-memo-rs/src-tauri/artifacts/Summary.txt'
+2026-12-09T11:39:03.7484125Z 2026-12-09T11:39:03: Report generation took 0.1 seconds
+2026-12-09T11:39:03.7544180Z ##[endgroup]
+2026-12-09T11:39:03.7577271Z Summary
+2026-12-09T11:39:03.7577689Z   Generated on: 12/09/2026 - 11:39:03
+2026-12-09T11:39:03.7578166Z   Parser: LCov
+2026-12-09T11:39:03.7578518Z   Assemblies: 1
+2026-12-09T11:39:03.7578853Z   Classes: 5
+2026-12-09T11:39:03.7579412Z   Files: 5
+2026-12-09T11:39:03.7579747Z   Line coverage: 88.8%
+2026-12-09T11:39:03.7580128Z   Covered lines: 718
+2026-12-09T11:39:03.7580498Z   Uncovered lines: 90
+2026-12-09T11:39:03.7580862Z   Coverable lines: 808
+2026-12-09T11:39:03.7581220Z   Total lines: 1247
+2026-12-09T11:39:03.7581594Z   Method coverage: 43.6% (45 of 103)
+2026-12-09T11:39:03.7582062Z   Full method coverage: 72.8% (75 of 103)
+2026-12-09T11:39:03.7582927Z   Covered methods: 45
+2026-12-09T11:39:03.7583309Z   Fully covered methods: 75
+2026-12-09T11:39:03.7583709Z   Total methods: 103
+2026-12-09T11:39:03.7583937Z 
+2026-12-09T11:39:03.7584192Z Default                                                                        88.8%
+2026-12-09T11:39:03.7585014Z   /home/runner/work/markdown-memo-rs/markdown-memo-rs/src-tauri/src/api.rs       98%
+2026-12-09T11:39:03.7585946Z   /home/runner/work/markdown-memo-rs/markdown-memo-rs/src-tauri/src/db.rs      96.7%
+2026-12-09T11:39:03.7586853Z   /home/runner/work/markdown-memo-rs/markdown-memo-rs/src-tauri/src/error.rs      0%
+2026-12-09T11:39:03.7587758Z   /home/runner/work/markdown-memo-rs/markdown-memo-rs/src-tauri/src/lib.rs        0%
+2026-12-09T11:39:03.7588662Z   /home/runner/work/markdown-memo-rs/markdown-memo-rs/src-tauri/src/main.rs       0%
+2026-12-09T11:39:03.7648083Z ##[end-action id=__9506hqwy_actions_4.__run_4;outcome=success;conclusion=success;duration_ms=276]
+2026-12-09T11:39:03.7653319Z ##[start-action display=Generate Coverage HTML Report;id=__9506hqwy_actions_4.html]
+2026-12-09T11:39:03.7682094Z ##[group]Run echo "::group::reportgenerator html"
+2026-12-09T11:39:03.7682746Z [36;1mecho "::group::reportgenerator html"[0m
+2026-12-09T11:39:03.7683333Z [36;1mOUTPUT_DIR=$(mktemp -d)[0m
+2026-12-09T11:39:03.7683925Z [36;1mecho "coverage_path=${OUTPUT_DIR}" >> "${GITHUB_OUTPUT}"[0m
+2026-12-09T11:39:03.7684517Z [36;1m[0m
+2026-12-09T11:39:03.7685163Z [36;1mreportgenerator -reports:"${COVERAGE_BIN}" -targetdir:"${OUTPUT_DIR}" -reporttypes:"Html"[0m
+2026-12-09T11:39:03.7685953Z [36;1mecho "::endgroup::"[0m
+2026-12-09T11:39:03.7721529Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-09T11:39:03.7722130Z env:
+2026-12-09T11:39:03.7722711Z   CARGO_TERM_COLOR: always
+2026-12-09T11:39:03.7723525Z   COVERAGE_BIN: /home/runner/work/markdown-memo-rs/markdown-memo-rs/src-tauri/target/profiles/coverage.lcov
+2026-12-09T11:39:03.7724465Z ##[endgroup]
+2026-12-09T11:39:03.7792523Z ##[group]reportgenerator html
+2026-12-09T11:39:03.8267174Z 2026-12-09T11:39:03: Arguments
+2026-12-09T11:39:03.8269331Z 2026-12-09T11:39:03:  -reports:/home/runner/work/markdown-memo-rs/markdown-memo-rs/src-tauri/target/profiles/coverage.lcov
+2026-12-09T11:39:03.8271557Z 2026-12-09T11:39:03:  -targetdir:/tmp/tmp.aTZvcHpBtj
+2026-12-09T11:39:03.8272700Z 2026-12-09T11:39:03:  -reporttypes:Html
+2026-12-09T11:39:04.0276475Z 2026-12-09T11:39:04: Writing report file '/tmp/tmp.aTZvcHpBtj/index.html'
+2026-12-09T11:39:04.0608800Z 2026-12-09T11:39:04: Report generation took 0.1 seconds
+2026-12-09T11:39:04.0676013Z ##[endgroup]
+2026-12-09T11:39:04.0690537Z ##[end-action id=__9506hqwy_actions_4.html;outcome=success;conclusion=success;duration_ms=303]
+2026-12-09T11:39:04.0698998Z ##[start-action display=Archive Coverage HTML Report;id=__9506hqwy_actions_4.__run_5]
+2026-12-09T11:39:04.0741784Z ##[group]Run echo "::group::tar"
+2026-12-09T11:39:04.0742603Z [36;1mecho "::group::tar"[0m
+2026-12-09T11:39:04.0743460Z [36;1mtar -zcf "${DOC_FILE_PATH}" -- *[0m
+2026-12-09T11:39:04.0744495Z [36;1mecho "::endgroup::"[0m
+2026-12-09T11:39:04.0787315Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-09T11:39:04.0787786Z env:
+2026-12-09T11:39:04.0788253Z   CARGO_TERM_COLOR: always
+2026-12-09T11:39:04.0788871Z   DOC_FILE_PATH: /home/runner/work/markdown-memo-rs/markdown-memo-rs/src-tauri/artifacts/coverage.tar.gz
+2026-12-09T11:39:04.0789708Z ##[endgroup]
+2026-12-09T11:39:04.0856543Z ##[group]tar
+2026-12-09T11:39:04.1103485Z ##[endgroup]
+2026-12-09T11:39:04.1114541Z ##[end-action id=__9506hqwy_actions_4.__run_5;outcome=success;conclusion=success;duration_ms=41]
+2026-12-09T11:39:04.1162152Z ##[group]Run bun run tauri build --debug
+2026-12-09T11:39:04.1162787Z [36;1mbun run tauri build --debug[0m
+2026-12-09T11:39:04.1196803Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-09T11:39:04.1197230Z env:
+2026-12-09T11:39:04.1197482Z   CARGO_TERM_COLOR: always
+2026-12-09T11:39:04.1197777Z ##[endgroup]
+2026-12-09T11:39:04.1303101Z $ tauri build --debug
+2026-12-09T11:39:04.2185965Z         Info Looking up installed tauri packages to check mismatched versions...
+2026-12-09T11:39:06.7943036Z Found version mismatched Tauri packages. Make sure the NPM package and Rust crate versions are on the same major/minor releases:
+2026-12-09T11:39:06.7944992Z tauri (v2.12.7) : @tauri-apps/api (v2.13.0)
+2026-12-09T11:39:06.7946182Z        Error Found version mismatched Tauri packages. Make sure the NPM package and Rust crate versions are on the same major/minor releases:
+2026-12-09T11:39:06.7947360Z tauri (v2.12.7) : @tauri-apps/api (v2.13.0)
+2026-12-09T11:39:06.8006634Z error: script "tauri" exited with code 1
+2026-12-09T11:39:06.8031122Z ##[error]Process completed with exit code 1.
+2026-12-09T11:39:06.8163564Z Post job cleanup.
+2026-12-09T11:39:06.9180783Z [command]/usr/bin/git version
+2026-12-09T11:39:06.9237017Z git version 2.56.1
+2026-12-09T11:39:06.9270696Z Copying '/home/runner/.gitconfig' to '/home/runner/work/_temp/2fde5c96-e4de-4ff6-8564-b9e8c348ba8e/.gitconfig'
+2026-12-09T11:39:06.9281737Z Temporarily overriding HOME='/home/runner/work/_temp/2fde5c96-e4de-4ff6-8564-b9e8c348ba8e' before making global git config changes
+2026-12-09T11:39:06.9285402Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-09T11:39:06.9290852Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/markdown-memo-rs/markdown-memo-rs
+2026-12-09T11:39:06.9342982Z Removing SSH command configuration
+2026-12-09T11:39:06.9352141Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-09T11:39:06.9406903Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-09T11:39:06.9794607Z Removing HTTP extra header
+2026-12-09T11:39:06.9801530Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-09T11:39:06.9866289Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-09T11:39:07.0283423Z Removing includeIf entries pointing to credentials config files
+2026-12-09T11:39:07.0291066Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-09T11:39:07.0325826Z includeif.gitdir:/home/runner/work/markdown-memo-rs/markdown-memo-rs/.git.path
+2026-12-09T11:39:07.0327599Z includeif.gitdir:/home/runner/work/markdown-memo-rs/markdown-memo-rs/.git/worktrees/*.path
+2026-12-09T11:39:07.0328934Z includeif.gitdir:/github/workspace/.git.path
+2026-12-09T11:39:07.0330122Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-09T11:39:07.0338281Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/markdown-memo-rs/markdown-memo-rs/.git.path
+2026-12-09T11:39:07.0368875Z /home/runner/work/_temp/git-credentials-6b126957-67a5-4f60-a055-8f472f336324.config
+2026-12-09T11:39:07.0395801Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/markdown-memo-rs/markdown-memo-rs/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-6b126957\-67a5\-4f60\-a055\-8f472f336324\.config
+2026-12-09T11:39:07.0446325Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/markdown-memo-rs/markdown-memo-rs/.git/worktrees/*.path
+2026-12-09T11:39:07.0478188Z /home/runner/work/_temp/git-credentials-6b126957-67a5-4f60-a055-8f472f336324.config
+2026-12-09T11:39:07.0488763Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/markdown-memo-rs/markdown-memo-rs/.git/worktrees/*.path \/home\/runner\/work\/_temp\/git\-credentials\-6b126957\-67a5\-4f60\-a055\-8f472f336324\.config
+2026-12-09T11:39:07.0531038Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+2026-12-09T11:39:07.0561943Z /github/runner_temp/git-credentials-6b126957-67a5-4f60-a055-8f472f336324.config
+2026-12-09T11:39:07.0572649Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-6b126957\-67a5\-4f60\-a055\-8f472f336324\.config
+2026-12-09T11:39:07.0616160Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-09T11:39:07.0645960Z /github/runner_temp/git-credentials-6b126957-67a5-4f60-a055-8f472f336324.config
+2026-12-09T11:39:07.0656369Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-6b126957\-67a5\-4f60\-a055\-8f472f336324\.config
+2026-12-09T11:39:07.0699525Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-09T11:39:07.1008833Z Removing credentials config '/home/runner/work/_temp/git-credentials-6b126957-67a5-4f60-a055-8f472f336324.config'
+2026-12-09T11:39:07.1177031Z Cleaning up orphan processes

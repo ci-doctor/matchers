@@ -1,0 +1,12 @@
+schema: 1
+id: moon
+role: wrapper
+description: >-
+  The moon monorepo task runner naming a task that failed (fail RunTask, or Task project:task failed to
+  run). A wrapper - that task's own output, prefixed project:task |, is the cause.
+tags: [js, build]
+match:
+  any:
+    - regex: '^fail RunTask\(\S+:\S+\)'
+    - regex: '^\s*× Task \S+:\S+ failed to run\.'
+window: {after: 1}

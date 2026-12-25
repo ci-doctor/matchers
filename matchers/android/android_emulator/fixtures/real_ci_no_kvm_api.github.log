@@ -1,0 +1,337 @@
+﻿2026-11-20T08:16:23.0914354Z Current runner version: '2.338.2'
+2026-11-20T08:16:23.0935984Z ##[group]Runner Image Provisioner
+2026-11-20T08:16:23.0936810Z Hosted Compute Agent
+2026-11-20T08:16:23.0937304Z Version: 20261103.629
+2026-11-20T08:16:23.0937825Z Commit: 15dbd9ccb5dbf34fae002b6ed1a2670f52df37bc
+2026-11-20T08:16:23.0938524Z Build Date: 2026-11-03T17:26:59Z
+2026-11-20T08:16:23.0939098Z Worker ID: {840b8c09-ee60-4ca4-8b57-6d38cc113cb3}
+2026-11-20T08:16:23.0939712Z Region: southcentralus
+2026-11-20T08:16:24.8094073Z Complete job name: Launch game on Android emulator
+2026-11-20T08:16:24.8778561Z ##[group]Run actions/download-artifact@v4
+2026-11-20T08:16:24.8779523Z with:
+2026-11-20T08:16:24.8780109Z   name: mushoke-tensei-debug
+2026-11-20T08:16:24.8780773Z   path: app-apk
+2026-11-20T08:16:24.8781523Z   merge-multiple: false
+2026-11-20T08:16:24.8782195Z   repository: cbferz/mushoke-tensei-android
+2026-11-20T08:16:24.8782910Z   run-id: 44700904002
+2026-11-20T08:16:24.8783648Z ##[endgroup]
+2026-11-20T08:16:25.2509790Z Downloading single artifact
+2026-11-20T08:16:25.2586595Z (node:1965) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-11-20T08:16:25.2590461Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-11-20T08:16:25.4933915Z Preparing to download the following artifacts:
+2026-11-20T08:16:25.4937158Z - mushoke-tensei-debug (ID: 14612861549, Size: 366518611, Expected Digest: sha256:00000000000000000000000000000000)
+2026-11-20T08:16:25.6525720Z Redirecting to blob download url: https://productionresultssa17.blob.core.windows.net/actions-results/cb6d0742-e49f-8a63-9ad7-6b2448d8698c/workflow-job-run-ebdb7ba6-d072-5544-a0cf-e97dd01c2da5/artifacts/6af652b8e14c133b58fc1add74606df01b9eac848f8e5965d6ff54c313fdd473.zip
+2026-11-20T08:16:25.6538908Z Starting download of artifact to: /home/runner/work/mushoke-tensei-android/mushoke-tensei-android/app-apk
+2026-11-20T08:16:25.8456754Z (node:1965) [DEP0005] DeprecationWarning: Buffer() is deprecated due to security and usability issues. Please use the Buffer.alloc(), Buffer.allocUnsafe(), or Buffer.from() methods instead.
+2026-11-20T08:16:30.9300330Z SHA256 digest of downloaded artifact is 3a4acf35c801aaa458976fa9e6122c9fdb659c18d308ac45421f85f2eb33624f
+2026-11-20T08:16:30.9311684Z Artifact download completed successfully.
+2026-11-20T08:16:30.9321664Z Total of 1 artifact(s) downloaded
+2026-11-20T08:16:30.9323031Z Download artifact has finished successfully
+2026-11-20T08:16:30.9571771Z ##[group]Run reactivecircus/android-emulator-runner@v2
+2026-11-20T08:16:30.9572102Z with:
+2026-11-20T08:16:30.9572291Z   api-level: 30
+2026-11-20T08:16:30.9572512Z   target: google_apis
+2026-11-20T08:16:30.9572712Z   arch: x86_64
+2026-11-20T08:16:30.9572998Z   profile: pixel_2
+2026-11-20T08:16:30.9573207Z   disable-animations: true
+2026-11-20T08:16:30.9573573Z   emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim
+2026-11-20T08:16:30.9575197Z   script: set -eux
+adb wait-for-device
+until [ "$(adb shell getprop sys.boot_completed | tr -d '\r')" = "1" ]; do sleep 2; done
+adb install app-apk/app-debug.apk
+adb logcat -c
+adb shell am start -n com.cbferz.mushokutensei.debug/com.cbferz.mushokutensei.MainActivity
+sleep 10
+adb shell pidof com.cbferz.mushokutensei.debug
+adb shell input tap 960 826
+sleep 30
+adb shell pidof com.cbferz.mushokutensei.debug
+adb logcat -d -v threadtime > emulator-smoke-log.txt
+echo "App remained alive after startup and entering the game."
+
+2026-11-20T08:16:30.9576688Z   cores: 2
+2026-11-20T08:16:30.9576885Z   avd-name: test
+2026-11-20T08:16:30.9577087Z   force-avd-creation: true
+2026-11-20T08:16:30.9577311Z   emulator-boot-timeout: 600
+2026-11-20T08:16:30.9577536Z   emulator-port: 5554
+2026-11-20T08:16:30.9577755Z   disable-spellchecker: false
+2026-11-20T08:16:30.9577991Z   disable-linux-hw-accel: auto
+2026-11-20T08:16:30.9578223Z   enable-hw-keyboard: false
+2026-11-20T08:16:30.9578437Z   channel: stable
+2026-11-20T08:16:30.9578640Z ##[endgroup]
+2026-11-20T08:16:31.0109998Z ##[group]Configure emulator
+2026-11-20T08:16:31.0111532Z You're running a Linux VM where hardware acceleration is not available. Please consider using a macOS VM instead to take advantage of native hardware acceleration support provided by HAXM.
+2026-11-20T08:16:31.0119830Z API level: 30
+2026-11-20T08:16:31.0120365Z System image API level: 30
+2026-11-20T08:16:31.0121437Z target: google_apis
+2026-11-20T08:16:31.0121950Z CPU architecture: x86_64
+2026-11-20T08:16:31.0122464Z Hardware profile: pixel_2
+2026-11-20T08:16:31.0123112Z Cores: 2
+2026-11-20T08:16:31.0123576Z RAM size: 
+2026-11-20T08:16:31.0124567Z Heap size: 
+2026-11-20T08:16:31.0125343Z SD card path or size: 
+2026-11-20T08:16:31.0126314Z Disk size: 
+2026-11-20T08:16:31.0126891Z AVD name: test
+2026-11-20T08:16:31.0127853Z force avd creation: true
+2026-11-20T08:16:31.0128716Z Emulator boot timeout: 600
+2026-11-20T08:16:31.0130121Z emulator port: 5554
+2026-11-20T08:16:31.0131135Z emulator options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim
+2026-11-20T08:16:31.0132853Z disable animations: true
+2026-11-20T08:16:31.0133462Z disable spellchecker: false
+2026-11-20T08:16:31.0134044Z disable Linux hardware acceleration: true
+2026-11-20T08:16:31.0134974Z enable hardware keyboard: false
+2026-11-20T08:16:31.0135513Z Channel: 0 (stable)
+2026-11-20T08:16:31.0136137Z Script:
+2026-11-20T08:16:31.0138415Z set -eux
+2026-11-20T08:16:31.0138708Z adb wait-for-device
+2026-11-20T08:16:31.0139281Z until [ "$(adb shell getprop sys.boot_completed | tr -d '\r')" = "1" ]; do sleep 2; done
+2026-11-20T08:16:31.0139901Z adb install app-apk/app-debug.apk
+2026-11-20T08:16:31.0140271Z adb logcat -c
+2026-11-20T08:16:31.0140828Z adb shell am start -n com.cbferz.mushokutensei.debug/com.cbferz.mushokutensei.MainActivity
+2026-11-20T08:16:31.0141661Z sleep 10
+2026-11-20T08:16:31.0142013Z adb shell pidof com.cbferz.mushokutensei.debug
+2026-11-20T08:16:31.0142441Z adb shell input tap 960 826
+2026-11-20T08:16:31.0142776Z sleep 30
+2026-11-20T08:16:31.0143108Z adb shell pidof com.cbferz.mushokutensei.debug
+2026-11-20T08:16:31.0143620Z adb logcat -d -v threadtime > emulator-smoke-log.txt
+2026-11-20T08:16:31.0144180Z echo "App remained alive after startup and entering the game."
+2026-11-20T08:16:31.0144681Z Pre emulator launch script:
+2026-11-20T08:16:31.0145421Z ##[endgroup]
+2026-11-20T08:16:31.0145983Z ##[group]Install Android SDK
+2026-11-20T08:16:31.0235796Z [command]/usr/bin/sh -c \yes | sdkmanager --licenses > /dev/null
+2026-11-20T08:16:39.0503568Z Installing latest build tools, platform tools, and platform.
+2026-11-20T08:16:39.0534877Z [command]/usr/bin/sh -c \sdkmanager --install 'build-tools;37.0.0' platform-tools 'platforms;android-30'> /dev/null
+2026-11-20T08:16:48.7032924Z Installing latest emulator.
+2026-11-20T08:16:48.7044788Z [command]/usr/bin/sh -c \sdkmanager --install emulator --channel=0 > /dev/null
+2026-11-20T08:17:04.2278140Z Installing system images.
+2026-11-20T08:17:04.2290235Z [command]/usr/bin/sh -c \sdkmanager --install 'system-images;android-30;google_apis;x86_64' --channel=0 > /dev/null
+2026-11-20T08:17:59.2333429Z ##[endgroup]
+2026-11-20T08:17:59.2334585Z ##[group]Create AVD
+2026-11-20T08:17:59.2335880Z Creating AVD.
+2026-11-20T08:17:59.2355196Z [command]/usr/bin/sh -c \echo no | avdmanager create avd --force -n test --package 'system-images;android-30;google_apis;x86_64' --device 'pixel_2'
+2026-11-20T08:18:00.1673759Z Loading local repository...                                                     
+2026-11-20T08:18:00.2587376Z [=========                              ] 25% Loading local repository...       
+2026-11-20T08:18:00.2592126Z Auto-selecting single ABI x86_64
+2026-11-20T08:18:00.8469126Z [command]/usr/bin/sh -c \printf 'hw.cpu.ncore=2\n' >> /home/runner/.android/avd/test.avd/config.ini
+2026-11-20T08:18:00.8493470Z ##[endgroup]
+2026-11-20T08:18:00.8494754Z ##[group]Launch Emulator
+2026-11-20T08:18:00.8495453Z Disabling Linux hardware acceleration.
+2026-11-20T08:18:00.8496278Z Starting emulator.
+2026-11-20T08:18:00.8505082Z [command]/usr/bin/sh -c \/usr/local/lib/android/sdk/emulator/emulator -port 5554 -avd test -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -accel off &
+2026-11-20T08:18:00.8623590Z INFO         | Android emulator version 37.3.10.0 (build_id 16970787) (CL:N/A)
+2026-11-20T08:18:00.8626927Z INFO         | Graphics backend: gfxstream
+2026-11-20T08:18:00.8627822Z INFO         | Found systemPath /usr/local/lib/android/sdk/system-images/android-30/google_apis/x86_64/
+2026-11-20T08:18:01.0253590Z INFO         | Saving last run QEMU version for the AVD to 2
+2026-11-20T08:18:01.0254536Z WARNING      | Please update the emulator to one that supports the feature(s): Vulkan
+2026-11-20T08:18:01.0255390Z ##############################################################################
+2026-11-20T08:18:01.0256033Z ##                        WARNING - ACTION REQUIRED                         ##
+2026-11-20T08:18:01.0256767Z ##  Consider using the '-metrics-collection' flag to help improve the       ##
+2026-11-20T08:18:01.0257564Z ##  emulator by sending anonymized usage data. Or use the '-no-metrics'     ##
+2026-11-20T08:18:01.0258444Z ##  flag to bypass this warning and turn off the metrics collection.        ##
+2026-11-20T08:18:01.0259432Z ##  In a future release this warning will turn into a one-time blocking     ##
+2026-11-20T08:18:01.0260324Z ##  prompt to ask for explicit user input regarding metrics collection.     ##
+2026-11-20T08:18:01.0261140Z ##                                                                          ##
+2026-11-20T08:18:01.0261846Z ##  Please see '-help-metrics-collection' for more details. You can use     ##
+2026-11-20T08:18:01.0262656Z ##  '-metrics-to-file' or '-metrics-to-console' flags to see what type of   ##
+2026-11-20T08:18:01.0263462Z ##  data is being collected by emulator as part of usage statistics.        ##
+2026-11-20T08:18:01.0264120Z ##############################################################################
+2026-11-20T08:18:01.0264686Z INFO         | Guest GLES Driver: Auto (ext controls)
+2026-11-20T08:18:01.0265389Z INFO         | emuglConfig_init: vulkan_mode_selected:swiftshader gles_mode_selected:swiftshader
+2026-11-20T08:18:01.0266111Z INFO         | Checking system compatibility:
+2026-11-20T08:18:01.0266641Z INFO         |   Checking: hasSufficientDiskSpace
+2026-11-20T08:18:01.0267241Z INFO         |      Ok: Disk space requirements to run avd: `test` are met
+2026-11-20T08:18:01.0267839Z INFO         |   Checking: hasSufficientHwGpu
+2026-11-20T08:18:01.0268878Z INFO         |      Ok: Hardware GPU compatibility checks are not required
+2026-11-20T08:18:01.0269468Z INFO         |   Checking: hasSufficientSystem
+2026-11-20T08:18:01.0270165Z INFO         |      Warning: AVD 'test' will run more smoothly with 4 CPU cores (currently using 2)
+2026-11-20T08:18:01.0271163Z USER_WARNING | AVD 'test' will run more smoothly with 4 CPU cores (currently using 2).
+2026-11-20T08:18:01.0272424Z WARNING      | Feature QuickbootFileBacked is disabled due to stability issues, if you really want that, the environment variable ANDROID_EMU_FORCE_QUICKBOOT_FILE_BACKED need to set to 1
+2026-11-20T08:18:01.0274045Z ERROR        | Software CPU emulation (-accel off) is not supported. A hardware CPU accelerator is required (or set ANDROID_I_WANT_MY_TCG=yes to force TCG software emulation).
+2026-11-20T08:18:01.0420525Z [command]/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell getprop sys.boot_completed
+2026-11-20T08:18:01.0453433Z * daemon not running; starting now at tcp:5037
+2026-11-20T08:18:01.0484647Z * daemon started successfully
+2026-11-20T08:18:01.0495983Z The process '/usr/local/lib/android/sdk/platform-tools/adb' failed with exit code 1
+2026-11-20T08:18:01.0498184Z adb: device 'emulator-5554' not found
+2026-11-20T08:18:03.0538329Z [command]/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell getprop sys.boot_completed
+2026-11-20T08:18:03.0563157Z adb: device 'emulator-5554' not found
+2026-11-20T08:18:03.0566564Z The process '/usr/local/lib/android/sdk/platform-tools/adb' failed with exit code 1
+2026-11-20T08:18:05.0610080Z [command]/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell getprop sys.boot_completed
+2026-11-20T08:18:05.0633967Z adb: device 'emulator-5554' not found
+2026-11-20T08:18:05.0636077Z The process '/usr/local/lib/android/sdk/platform-tools/adb' failed with exit code 1
+2026-11-20T08:18:07.0676376Z [command]/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell getprop sys.boot_completed
+2026-11-20T08:18:07.0706412Z adb: device 'emulator-5554' not found
+2026-11-20T08:18:07.0710626Z The process '/usr/local/lib/android/sdk/platform-tools/adb' failed with exit code 1
+2026-11-20T08:18:09.0727352Z [command]/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell getprop sys.boot_completed
+2026-11-20T08:18:09.0762085Z adb: device 'emulator-5554' not found
+2026-11-20T08:18:09.0765171Z The process '/usr/local/lib/android/sdk/platform-tools/adb' failed with exit code 1
+2026-11-20T08:18:11.0802425Z [command]/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell getprop sys.boot_completed
+2026-11-20T08:18:11.0833052Z adb: device 'emulator-5554' not found
+2026-11-20T08:18:11.0835529Z The process '/usr/local/lib/android/sdk/platform-tools/adb' failed with exit code 1
+2026-11-20T08:18:13.0878381Z [command]/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell getprop sys.boot_completed
+2026-11-20T08:18:13.0909813Z adb: device 'emulator-5554' not found
+2026-11-20T08:18:13.0917932Z The process '/usr/local/lib/android/sdk/platform-tools/adb' failed with exit code 1
+2026-11-20T08:18:15.0960204Z [command]/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell getprop sys.boot_completed
+2026-11-20T08:18:15.0991219Z adb: device 'emulator-5554' not found
+2026-11-20T08:18:15.0996509Z The process '/usr/local/lib/android/sdk/platform-tools/adb' failed with exit code 1
+2026-11-20T08:18:17.1011464Z [command]/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell getprop sys.boot_completed
+2026-11-20T08:18:17.1042710Z adb: device 'emulator-5554' not found
+2026-11-20T08:18:17.1045439Z The process '/usr/local/lib/android/sdk/platform-tools/adb' failed with exit code 1
+2026-11-20T08:18:19.1081244Z [command]/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell getprop sys.boot_completed
+2026-11-20T08:26:34.7119866Z adb: device 'emulator-5554' not found
+2026-11-20T08:26:34.7122597Z The process '/usr/local/lib/android/sdk/platform-tools/adb' failed with exit code 1
+2026-11-20T08:26:36.7155683Z [command]/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell getprop sys.boot_completed
+2026-11-20T08:26:36.7185846Z adb: device 'emulator-5554' not found
+2026-11-20T08:26:36.7189582Z The process '/usr/local/lib/android/sdk/platform-tools/adb' failed with exit code 1
+2026-11-20T08:26:38.7206729Z [command]/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell getprop sys.boot_completed
+2026-11-20T08:26:38.7236740Z adb: device 'emulator-5554' not found
+2026-11-20T08:26:38.7240271Z The process '/usr/local/lib/android/sdk/platform-tools/adb' failed with exit code 1
+2026-11-20T08:26:40.7264060Z [command]/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell getprop sys.boot_completed
+2026-11-20T08:26:40.7294086Z adb: device 'emulator-5554' not found
+2026-11-20T08:26:40.7297710Z The process '/usr/local/lib/android/sdk/platform-tools/adb' failed with exit code 1
+2026-11-20T08:26:42.7331008Z [command]/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell getprop sys.boot_completed
+2026-11-20T08:26:42.7363048Z adb: device 'emulator-5554' not found
+2026-11-20T08:26:42.7365328Z The process '/usr/local/lib/android/sdk/platform-tools/adb' failed with exit code 1
+2026-11-20T08:26:44.7402439Z [command]/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell getprop sys.boot_completed
+2026-11-20T08:26:44.7423917Z adb: device 'emulator-5554' not found
+2026-11-20T08:26:44.7427169Z The process '/usr/local/lib/android/sdk/platform-tools/adb' failed with exit code 1
+2026-11-20T08:26:46.7460143Z [command]/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell getprop sys.boot_completed
+2026-11-20T08:26:46.7491549Z adb: device 'emulator-5554' not found
+2026-11-20T08:26:46.7494305Z The process '/usr/local/lib/android/sdk/platform-tools/adb' failed with exit code 1
+2026-11-20T08:26:48.7517843Z [command]/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell getprop sys.boot_completed
+2026-11-20T08:26:48.7549753Z adb: device 'emulator-5554' not found
+2026-11-20T08:26:48.7552396Z The process '/usr/local/lib/android/sdk/platform-tools/adb' failed with exit code 1
+2026-11-20T08:26:50.7589036Z [command]/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell getprop sys.boot_completed
+2026-11-20T08:26:50.7622732Z adb: device 'emulator-5554' not found
+2026-11-20T08:26:50.7625335Z The process '/usr/local/lib/android/sdk/platform-tools/adb' failed with exit code 1
+2026-11-20T08:26:52.7658092Z [command]/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell getprop sys.boot_completed
+2026-11-20T08:26:52.7689880Z adb: device 'emulator-5554' not found
+2026-11-20T08:26:52.7692331Z The process '/usr/local/lib/android/sdk/platform-tools/adb' failed with exit code 1
+2026-11-20T08:26:54.7716794Z [command]/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell getprop sys.boot_completed
+2026-11-20T08:26:54.7749935Z adb: device 'emulator-5554' not found
+2026-11-20T08:26:54.7752616Z The process '/usr/local/lib/android/sdk/platform-tools/adb' failed with exit code 1
+2026-11-20T08:26:56.7780717Z [command]/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell getprop sys.boot_completed
+2026-11-20T08:26:56.7812170Z adb: device 'emulator-5554' not found
+2026-11-20T08:26:56.7814680Z The process '/usr/local/lib/android/sdk/platform-tools/adb' failed with exit code 1
+2026-11-20T08:26:58.7847635Z [command]/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell getprop sys.boot_completed
+2026-11-20T08:26:58.7879922Z adb: device 'emulator-5554' not found
+2026-11-20T08:26:58.7881971Z The process '/usr/local/lib/android/sdk/platform-tools/adb' failed with exit code 1
+2026-11-20T08:27:00.7924492Z [command]/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell getprop sys.boot_completed
+2026-11-20T08:27:00.7950656Z The process '/usr/local/lib/android/sdk/platform-tools/adb' failed with exit code 1
+2026-11-20T08:27:00.7951363Z adb: device 'emulator-5554' not found
+2026-11-20T08:27:02.7978109Z [command]/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell getprop sys.boot_completed
+2026-11-20T08:27:02.8010324Z adb: device 'emulator-5554' not found
+2026-11-20T08:27:02.8012535Z The process '/usr/local/lib/android/sdk/platform-tools/adb' failed with exit code 1
+2026-11-20T08:27:04.8044141Z [command]/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell getprop sys.boot_completed
+2026-11-20T08:27:04.8076196Z adb: device 'emulator-5554' not found
+2026-11-20T08:27:04.8078546Z The process '/usr/local/lib/android/sdk/platform-tools/adb' failed with exit code 1
+2026-11-20T08:27:06.8122198Z [command]/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell getprop sys.boot_completed
+2026-11-20T08:27:06.8153208Z adb: device 'emulator-5554' not found
+2026-11-20T08:27:06.8156633Z The process '/usr/local/lib/android/sdk/platform-tools/adb' failed with exit code 1
+2026-11-20T08:27:08.8201732Z [command]/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell getprop sys.boot_completed
+2026-11-20T08:27:08.8225256Z adb: device 'emulator-5554' not found
+2026-11-20T08:27:08.8227686Z The process '/usr/local/lib/android/sdk/platform-tools/adb' failed with exit code 1
+2026-11-20T08:27:10.8269966Z [command]/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell getprop sys.boot_completed
+2026-11-20T08:27:10.8293761Z adb: device 'emulator-5554' not found
+2026-11-20T08:27:10.8295752Z The process '/usr/local/lib/android/sdk/platform-tools/adb' failed with exit code 1
+2026-11-20T08:27:12.8328926Z [command]/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell getprop sys.boot_completed
+2026-11-20T08:27:12.8354366Z The process '/usr/local/lib/android/sdk/platform-tools/adb' failed with exit code 1
+2026-11-20T08:27:12.8354929Z adb: device 'emulator-5554' not found
+2026-11-20T08:27:14.8371139Z [command]/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell getprop sys.boot_completed
+2026-11-20T08:27:14.8402873Z adb: device 'emulator-5554' not found
+2026-11-20T08:27:14.8406390Z The process '/usr/local/lib/android/sdk/platform-tools/adb' failed with exit code 1
+2026-11-20T08:27:16.8442879Z [command]/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell getprop sys.boot_completed
+2026-11-20T08:27:16.8466624Z adb: device 'emulator-5554' not found
+2026-11-20T08:27:16.8468656Z The process '/usr/local/lib/android/sdk/platform-tools/adb' failed with exit code 1
+2026-11-20T08:27:18.8502501Z [command]/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell getprop sys.boot_completed
+2026-11-20T08:27:18.8534582Z adb: device 'emulator-5554' not found
+2026-11-20T08:27:18.8537010Z The process '/usr/local/lib/android/sdk/platform-tools/adb' failed with exit code 1
+2026-11-20T08:27:20.8560649Z [command]/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell getprop sys.boot_completed
+2026-11-20T08:27:20.8592714Z adb: device 'emulator-5554' not found
+2026-11-20T08:27:20.8595048Z The process '/usr/local/lib/android/sdk/platform-tools/adb' failed with exit code 1
+2026-11-20T08:27:22.8632451Z [command]/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell getprop sys.boot_completed
+2026-11-20T08:27:22.8658982Z adb: device 'emulator-5554' not found
+2026-11-20T08:27:22.8661574Z The process '/usr/local/lib/android/sdk/platform-tools/adb' failed with exit code 1
+2026-11-20T08:27:24.8684473Z [command]/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell getprop sys.boot_completed
+2026-11-20T08:27:24.8716326Z adb: device 'emulator-5554' not found
+2026-11-20T08:27:24.8718056Z The process '/usr/local/lib/android/sdk/platform-tools/adb' failed with exit code 1
+2026-11-20T08:27:26.8750603Z [command]/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell getprop sys.boot_completed
+2026-11-20T08:27:26.8781683Z adb: device 'emulator-5554' not found
+2026-11-20T08:27:26.8785199Z The process '/usr/local/lib/android/sdk/platform-tools/adb' failed with exit code 1
+2026-11-20T08:27:28.8813719Z [command]/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell getprop sys.boot_completed
+2026-11-20T08:27:28.8846197Z adb: device 'emulator-5554' not found
+2026-11-20T08:27:28.8847123Z The process '/usr/local/lib/android/sdk/platform-tools/adb' failed with exit code 1
+2026-11-20T08:27:30.8879279Z [command]/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell getprop sys.boot_completed
+2026-11-20T08:27:30.8917484Z adb: device 'emulator-5554' not found
+2026-11-20T08:27:30.8920762Z The process '/usr/local/lib/android/sdk/platform-tools/adb' failed with exit code 1
+2026-11-20T08:27:32.8962526Z [command]/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell getprop sys.boot_completed
+2026-11-20T08:27:32.8994705Z adb: device 'emulator-5554' not found
+2026-11-20T08:27:32.8997108Z The process '/usr/local/lib/android/sdk/platform-tools/adb' failed with exit code 1
+2026-11-20T08:27:34.9027770Z [command]/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell getprop sys.boot_completed
+2026-11-20T08:27:34.9059765Z adb: device 'emulator-5554' not found
+2026-11-20T08:27:34.9061986Z The process '/usr/local/lib/android/sdk/platform-tools/adb' failed with exit code 1
+2026-11-20T08:27:36.9117484Z [command]/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell getprop sys.boot_completed
+2026-11-20T08:27:36.9151687Z The process '/usr/local/lib/android/sdk/platform-tools/adb' failed with exit code 1
+2026-11-20T08:27:36.9152332Z adb: device 'emulator-5554' not found
+2026-11-20T08:27:38.9174952Z [command]/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell getprop sys.boot_completed
+2026-11-20T08:27:38.9206738Z adb: device 'emulator-5554' not found
+2026-11-20T08:27:38.9209178Z The process '/usr/local/lib/android/sdk/platform-tools/adb' failed with exit code 1
+2026-11-20T08:27:40.9247697Z [command]/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell getprop sys.boot_completed
+2026-11-20T08:27:40.9278579Z adb: device 'emulator-5554' not found
+2026-11-20T08:27:40.9281132Z The process '/usr/local/lib/android/sdk/platform-tools/adb' failed with exit code 1
+2026-11-20T08:27:42.9313794Z [command]/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell getprop sys.boot_completed
+2026-11-20T08:27:42.9345261Z adb: device 'emulator-5554' not found
+2026-11-20T08:27:42.9347631Z The process '/usr/local/lib/android/sdk/platform-tools/adb' failed with exit code 1
+2026-11-20T08:27:44.9351402Z [command]/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell getprop sys.boot_completed
+2026-11-20T08:27:44.9383396Z adb: device 'emulator-5554' not found
+2026-11-20T08:27:44.9386095Z The process '/usr/local/lib/android/sdk/platform-tools/adb' failed with exit code 1
+2026-11-20T08:27:46.9422208Z [command]/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell getprop sys.boot_completed
+2026-11-20T08:27:46.9452098Z adb: device 'emulator-5554' not found
+2026-11-20T08:27:46.9455593Z The process '/usr/local/lib/android/sdk/platform-tools/adb' failed with exit code 1
+2026-11-20T08:27:48.9488346Z [command]/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell getprop sys.boot_completed
+2026-11-20T08:27:48.9518461Z adb: device 'emulator-5554' not found
+2026-11-20T08:27:48.9522143Z The process '/usr/local/lib/android/sdk/platform-tools/adb' failed with exit code 1
+2026-11-20T08:27:50.9554755Z [command]/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell getprop sys.boot_completed
+2026-11-20T08:27:50.9584664Z adb: device 'emulator-5554' not found
+2026-11-20T08:27:50.9588156Z The process '/usr/local/lib/android/sdk/platform-tools/adb' failed with exit code 1
+2026-11-20T08:27:52.9605508Z [command]/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell getprop sys.boot_completed
+2026-11-20T08:27:52.9637596Z adb: device 'emulator-5554' not found
+2026-11-20T08:27:52.9639907Z The process '/usr/local/lib/android/sdk/platform-tools/adb' failed with exit code 1
+2026-11-20T08:27:54.9674801Z [command]/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell getprop sys.boot_completed
+2026-11-20T08:27:54.9706733Z adb: device 'emulator-5554' not found
+2026-11-20T08:27:54.9708959Z The process '/usr/local/lib/android/sdk/platform-tools/adb' failed with exit code 1
+2026-11-20T08:27:56.9734582Z [command]/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell getprop sys.boot_completed
+2026-11-20T08:27:56.9766961Z adb: device 'emulator-5554' not found
+2026-11-20T08:27:56.9769464Z The process '/usr/local/lib/android/sdk/platform-tools/adb' failed with exit code 1
+2026-11-20T08:27:58.9814909Z [command]/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell getprop sys.boot_completed
+2026-11-20T08:27:58.9837021Z adb: device 'emulator-5554' not found
+2026-11-20T08:27:58.9839460Z The process '/usr/local/lib/android/sdk/platform-tools/adb' failed with exit code 1
+2026-11-20T08:28:00.9853877Z [command]/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell getprop sys.boot_completed
+2026-11-20T08:28:00.9883694Z adb: device 'emulator-5554' not found
+2026-11-20T08:28:00.9887330Z The process '/usr/local/lib/android/sdk/platform-tools/adb' failed with exit code 1
+2026-11-20T08:28:02.9929530Z [command]/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell getprop sys.boot_completed
+2026-11-20T08:28:02.9952582Z adb: device 'emulator-5554' not found
+2026-11-20T08:28:02.9954642Z The process '/usr/local/lib/android/sdk/platform-tools/adb' failed with exit code 1
+2026-11-20T08:28:02.9955749Z ##[endgroup]
+2026-11-20T08:28:02.9962113Z ##[group]Terminate Emulator
+2026-11-20T08:28:02.9973907Z [command]/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 emu kill
+2026-11-20T08:28:02.9996861Z error: could not connect to TCP port 5554: Connection refused
+2026-11-20T08:28:02.9998050Z The process '/usr/local/lib/android/sdk/platform-tools/adb' failed with exit code 1
+2026-11-20T08:28:02.9999070Z ##[endgroup]
+2026-11-20T08:28:03.0020139Z ##[error]Timeout waiting for emulator to boot.
+2026-11-20T08:28:03.0147000Z ##[group]Run actions/upload-artifact@v4
+2026-11-20T08:28:03.0147246Z with:
+2026-11-20T08:28:03.0147428Z   name: emulator-smoke-log
+2026-11-20T08:28:03.0147645Z   path: emulator-smoke-log.txt
+2026-11-20T08:28:03.0147896Z   if-no-files-found: ignore
+2026-11-20T08:28:03.0148098Z   compression-level: 6
+2026-11-20T08:28:03.0148290Z   overwrite: false
+2026-11-20T08:28:03.0148476Z   include-hidden-files: false
+2026-11-20T08:28:03.0148684Z env:
+2026-11-20T08:28:03.0148870Z   ANDROID_AVD_HOME: /home/runner/.android/avd
+2026-11-20T08:28:03.0149107Z ##[endgroup]
+2026-11-20T08:28:03.1666818Z (node:2861) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-11-20T08:28:03.1679179Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-11-20T08:28:03.1720353Z No files were found with the provided path: emulator-smoke-log.txt. No artifacts will be uploaded.
+2026-11-20T08:28:03.2067361Z Cleaning up orphan processes
+2026-11-20T08:28:03.2616252Z Terminate orphan process: pid (2422) (adb)
+2026-11-20T08:28:03.2677521Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/download-artifact@v4, actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

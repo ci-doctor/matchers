@@ -1,0 +1,67 @@
+… [38 lines elided] …
+[error] -- [E008] Not Found Error: /home/runner/work/scala3/scala3/compiler/src/dotty/tools/dotc/CompilationUnit.scala:200:64 
+[error] 200 |    val info = if source.exists then CompilationUnitInfo(source.file) else null
+[error]     |                                                         ^^^^^^^^^^^
+[error]     |value file is not a member of dotty.tools.dotc.util.SourceFile - did you mean source.jfile?
+[error] -- [E008] Not Found Error: /home/runner/work/scala3/scala3/compiler/src/dotty/tools/dotc/interactive/LogicalPackagesProvider.scala:83:46 
+[error] 83 |        currentPackage.enterSource(sourceFile.file.nn)
+[error]    |                                   ^^^^^^^^^^^^^^^
+[error]    |value file is not a member of dotty.tools.dotc.util.SourceFile - did you mean sourceFile.jfile?
+[error] -- [E006] Not Found Error: /home/runner/work/scala3/scala3/compiler/src/dotty/tools/dotc/printing/SyntaxHighlighting.scala:209:32 
+[error] 209 |        val parser = new Parser(source)
+[error]     |                                ^^^^^^
+[error]     |                              Not found: source - did you mean Double?
+[error]     |
+… [1 lines elided] …
+[error] -- [E008] Not Found Error: /home/runner/work/scala3/scala3/compiler/src/dotty/tools/dotc/sbt/ExtractAPI.scala:136:24 
+[error] 136 |      assert(sourceFile.file != null, s"unexpected null file for $sourceFile")
+[error]     |             ^^^^^^^^^^^^^^^
+[error]     |value file is not a member of dotty.tools.dotc.util.SourceFile - did you mean sourceFile.jfile?
+[error] -- [E008] Not Found Error: /home/runner/work/scala3/scala3/compiler/src/dotty/tools/dotc/sbt/ExtractAPI.scala:137:17 
+[error] 137 |      sourceFile.file.getOrCreateSiblingWithExtension("inc").writeLines(classes.map(c => DefaultShowAPI(c)), Codec.UTF8, append = true)
+[error]     |      ^^^^^^^^^^^^^^^
+[error]     |value file is not a member of dotty.tools.dotc.util.SourceFile - did you mean sourceFile.jfile?
+[error] -- [E008] Not Found Error: /home/runner/work/scala3/scala3/compiler/src/dotty/tools/dotc/sbt/ExtractDependencies.scala:518:42 
+[error] 518 |    val file = ctx.compilationUnit.source.file
+[error]     |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[error]     |value file is not a member of dotty.tools.dotc.util.SourceFile - did you mean source.jfile?
+[error] -- [E008] Not Found Error: /home/runner/work/scala3/scala3/compiler/src/dotty/tools/dotc/transform/Pickler.scala:563:62 
+[error] 563 |        val unpickler = new DottyUnpickler(bytes, unit.source.file, isBestEffortTasty = false)
+[error]     |                                                  ^^^^^^^^^^^^^^^^
+[error]     |value file is not a member of dotty.tools.dotc.util.SourceFile - did you mean source.jfile?
+[error] -- [E008] Not Found Error: /home/runner/work/scala3/scala3/compiler/src/dotty/tools/dotc/transform/Pickler.scala:566:41 
+[error] 566 |          if resolveCheck && unit.source.file != null then
+[error]     |                             ^^^^^^^^^^^^^^^^
+[error]     |value file is not a member of dotty.tools.dotc.util.SourceFile - did you mean source.jfile?
+[error] -- [E008] Not Found Error: /home/runner/work/scala3/scala3/compiler/src/dotty/tools/dotc/transform/Pickler.scala:567:24 
+[error] 567 |            unit.source.file.parent.getFile(s"${cls.name.mangledString}.tastycheck")
+[error]     |            ^^^^^^^^^^^^^^^^
+[error]     |value file is not a member of dotty.tools.dotc.util.SourceFile - did you mean source.jfile?
+[error] -- [E007] Type Mismatch Error: /home/runner/work/scala3/scala3/compiler/src/dotty/tools/dotc/transform/Pickler.scala:576:11 
+[error] 576 |        if unpickler.unpickler.nameAtRef.exists(_ == nme.FromJavaObject) then
+[error]     |           ^^^^^^^^^
+[error]     |Found:    (unpickler : Nothing)
+[error]     |Required: ?{ unpickler: ? }
+… [5 lines elided] …
+[error] -- [E007] Type Mismatch Error: /home/runner/work/scala3/scala3/compiler/src/dotty/tools/dotc/transform/Pickler.scala:578:22 
+[error] 578 |      val unpickled = unpickler.rootTrees
+[error]     |                      ^^^^^^^^^
+[error]     |Found:    (unpickler : Nothing)
+[error]     |Required: ?{ rootTrees: ? }
+… [4 lines elided] …
+[error] -- [E007] Type Mismatch Error: /home/runner/work/scala3/scala3/compiler/src/dotty/tools/dotc/transform/Pickler.scala:584:30 
+[error] 584 |          val checkContents = check.readText(Codec.UTF8)
+[error]     |                              ^^^^^
+[error]     |Found:    (check : Nothing)
+[error]     |Required: ?{ readText: ? }
+… [4 lines elided] …
+[error] -- [E008] Not Found Error: /home/runner/work/scala3/scala3/compiler/src/dotty/tools/dotc/typer/Namer.scala:156:58 
+[error] 156 |              || preExisting.associatedFile != ctx.source.file)
+[error]     |                                               ^^^^^^^^^^^^^^^
+[error]     |value file is not a member of dotty.tools.dotc.util.SourceFile - did you mean SourceFile.jfile?
+[error] -- [E008] Not Found Error: /home/runner/work/scala3/scala3/compiler/src/dotty/tools/dotc/typer/Namer.scala:433:107 
+[error] 433 |          lateCompile && !member.isCompleted && member.symbol.associatedFile == ctx.compilationUnit.source.file
+[error]     |                                                                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[error]     |value file is not a member of dotty.tools.dotc.util.SourceFile - did you mean source.jfile?
+[error] 14 errors found
+… [2 lines elided] …

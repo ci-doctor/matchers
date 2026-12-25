@@ -1,0 +1,74 @@
+﻿2026-12-20T12:39:33.2574196Z Current runner version: '2.338.2'
+2026-12-20T12:39:33.2592492Z ##[group]Runner Image Provisioner
+2026-12-20T12:39:33.2593162Z Hosted Compute Agent
+2026-12-20T12:39:33.2593625Z Version: 20261207.648
+2026-12-20T12:39:33.2593996Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+2026-12-20T12:39:33.2594496Z Build Date: 2026-12-07T12:11:09Z
+2026-12-20T12:39:33.2594899Z Worker ID: {10f7b98e-6f58-4243-8898-5e32762e3801}
+2026-12-20T12:39:33.2595299Z Region: centralus
+2026-12-20T12:39:33.2595672Z Cloud: Azure
+2026-12-20T12:39:33.2596003Z ##[endgroup]
+2026-12-20T12:39:33.2596861Z ##[group]Operating System
+2026-12-20T12:39:33.2597232Z Ubuntu
+2026-12-20T12:39:35.5018447Z ##[group]Run step-security/harden-runner@46b06cea07f9e64621fdf066ba77ac6915163d43
+2026-12-20T12:39:35.5021913Z ##[endgroup]
+2026-12-20T12:39:39.8798730Z ##[group]Run step-security/harden-runner@46b06cea07f9e64621fdf066ba77ac6915163d43
+2026-12-20T12:39:39.8802901Z ##[endgroup]
+2026-12-20T12:39:39.9458130Z ##[group]Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+2026-12-20T12:39:39.9462220Z ##[endgroup]
+2026-12-20T12:39:40.8836090Z ##[group]Run goreleaser/goreleaser-action@a4f02ab5355a589de60d917a659ce617ed19b3de
+2026-12-20T12:39:40.8837596Z ##[endgroup]
+2026-12-20T12:39:42.5527229Z ##[group]Run actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e
+2026-12-20T12:39:42.5529739Z ##[endgroup]
+2026-12-20T12:39:50.8434291Z ##[group]Run go install github.com/caddyserver/xcaddy/cmd/xcaddy@latest
+2026-12-20T12:39:50.8434662Z [36;1mgo install github.com/caddyserver/xcaddy/cmd/xcaddy@latest[0m
+2026-12-20T12:39:50.8434886Z [36;1mxcaddy version[0m
+2026-12-20T12:39:50.8468797Z shell: /usr/bin/bash -e {0}
+2026-12-20T12:39:50.8468960Z env:
+2026-12-20T12:39:50.8469099Z   GOFLAGS: -tags=nobadger,nomysql,nopgx
+2026-12-20T12:39:50.8469265Z   GOTOOLCHAIN: local
+2026-12-20T12:39:50.8469401Z ##[endgroup]
+2026-12-20T12:39:53.2259078Z ##[group]Run goreleaser/goreleaser-action@a4f02ab5355a589de60d917a659ce617ed19b3de
+2026-12-20T12:39:53.2259504Z with:
+2026-12-20T12:39:53.2259708Z   version: latest
+2026-12-20T12:39:53.2259930Z   args: build --single-target --snapshot
+2026-12-20T12:39:53.2260191Z   distribution: goreleaser
+2026-12-20T12:39:53.2260409Z   workdir: .
+2026-12-20T12:39:53.2260594Z   install-only: false
+2026-12-20T12:39:53.2260785Z env:
+2026-12-20T12:39:53.2260969Z   GOFLAGS: -tags=nobadger,nomysql,nopgx
+2026-12-20T12:39:53.2261220Z   GOTOOLCHAIN: local
+2026-12-20T12:39:53.2261446Z   TAG: 3e254bc56fcaaf09ee25f59a0d170212a8ccd42f
+2026-12-20T12:39:53.2261626Z ##[endgroup]
+2026-12-20T12:40:18.5074008Z [1;94m    •[m running                                        [1;94mhook[m=/bin/sh -c 'mv /tmp/buildenv_*/*.syso caddy-build'
+2026-12-20T12:40:18.5101330Z [1;94m    •[m running                                        [1;94mhook[m=go mod edit -require=github.com/caddyserver/caddy/v2@3e254bc56fcaaf09ee25f59a0d170212a8ccd42f ./caddy-build/go.mod
+2026-12-20T12:40:18.5143115Z [1;94m    •[m running                                        [1;94mhook[m=/bin/sh -c 'cd ./caddy-build && go mod tidy'
+2026-12-20T12:40:21.1112904Z [1;94m    •[m running                                        [1;94mhook[m=/bin/sh -c 'cd ./caddy-build && go mod vendor'
+2026-12-20T12:40:22.0221880Z [1;94m    •[m running                                        [1;94mhook[m=git clone --depth 1 https://github.com/caddyserver/dist caddy-dist
+2026-12-20T12:40:22.3315634Z [1;94m    •[m running                                        [1;94mhook[m=mkdir -p caddy-dist/man
+2026-12-20T12:40:22.3344553Z [1;94m    •[m running                                        [1;94mhook[m=go mod download
+2026-12-20T12:40:22.3596879Z [1;94m    •[m running                                        [1;94mhook[m=go run cmd/caddy/main.go manpage --directory ./caddy-dist/man
+2026-12-20T12:40:49.1258632Z [1;94m      •[m [3;2mtook: 27s[m
+2026-12-20T12:40:49.1259027Z [1;94m      •[m [3;2mtook: 56s[m
+2026-12-20T12:40:49.1260623Z [1;91m  ⨯[m build failed after 55s                           [1;91merror[m=exit status 1 [1;91mmessage[m=hook failed: command failed [1;91mcmd[m=go
+2026-12-20T12:40:49.1261243Z     [1;91moutput[m=
+2026-12-20T12:40:49.1261614Z   [1;91m  │ [m# github.com/caddyserver/caddy/v2/modules/caddytls
+2026-12-20T12:40:49.1273355Z ##[error]  [1;91m  │ [mmodules/caddytls/tls.go:615:12: ap.magic.ExpectNames undefined (type *certmagic.Config has no field or method ExpectNames)
+2026-12-20T12:40:49.1298004Z ##[error]The process '/opt/hostedtoolcache/goreleaser-checksum/2.20.6/x64/goreleaser' failed with exit code 1
+2026-12-20T12:40:49.1436340Z Post job cleanup.
+2026-12-20T12:40:49.2046436Z [command]/usr/bin/git version
+2026-12-20T12:40:49.2083611Z git version 2.56.1
+2026-12-20T12:40:49.2107883Z Temporarily overriding HOME='/home/runner/work/_temp/abd50c5e-e479-4c53-8589-4753f0512185' before making global git config changes
+2026-12-20T12:40:49.2108892Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-20T12:40:49.2111921Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/caddy/caddy
+2026-12-20T12:40:49.2149335Z Removing SSH command configuration
+2026-12-20T12:40:49.2164511Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-20T12:40:49.2190357Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-20T12:40:49.2442816Z Removing HTTP extra header
+2026-12-20T12:40:49.2447345Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-20T12:40:49.2480476Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-20T12:40:50.4205032Z Dec 20 12:39:39 runnervmee2he agentservice[2112]: 2026/12/20 12:39:39 INFO RingBuffer created module=armour size=16384
+2026-12-20T12:40:50.4205691Z Dec 20 12:39:39 runnervmee2he agentservice[2112]: 2026/12/20 12:39:39 INFO Listening for events module=armour
+2026-12-20T12:40:50.4206376Z Dec 20 12:39:39 runnervmee2he agentservice[2112]: 2026/12/20 12:39:39 INFO [LOCKDOWN] Runner.Worker PID set module=armour pid=1969
+2026-12-20T12:40:50.4206794Z 
+2026-12-20T12:40:50.4290221Z Cleaning up orphan processes

@@ -1,0 +1,15 @@
+WARNING: DATA RACE
+Write at 0x00000999d668 by goroutine 154652:
+  github.com/yetone/magpie/internal/gateway.TestRealtimeHeldToKeyLimit()
+      internal/gateway/realtime_test.go:371 +0xbe
+  testing.tRunner()
+      /home/user/sdk/go/src/testing/testing.go:2036 +0x21c
+  testing.(*T).Run.gowrap1()
+      /home/user/sdk/go/src/testing/testing.go:2101 +0x38
+Previous read at 0x00000999d668 by goroutine 154611:
+  github.com/yetone/magpie/internal/gateway.(*Server).realtime.func3()
+      internal/gateway/realtime.go:292 +0x95
+Goroutine 154652 (running) created at:
+  testing.(*T).Run()
+      /home/user/sdk/go/src/testing/testing.go:2101 +0xb12
+  testing.runTests.func1()

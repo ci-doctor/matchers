@@ -1,0 +1,193 @@
+﻿2026-12-24T09:39:48.6151075Z Current runner version: '2.338.2'
+2026-12-24T09:39:48.6177047Z ##[group]Runner Image Provisioner
+2026-12-24T09:39:48.6177998Z Hosted Compute Agent
+2026-12-24T09:39:48.6178595Z Version: 20261207.648
+2026-12-24T09:39:48.6179378Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+2026-12-24T09:39:48.6180100Z Build Date: 2026-12-07T12:11:09Z
+2026-12-24T09:39:48.6180797Z Worker ID: {3fd003d2-6e16-45d1-8cbe-8cedb0c714a0}
+2026-12-24T09:39:48.6181572Z Region: northcentralus
+2026-12-24T09:39:50.4006557Z ##[group]Run PostgREST/postgrest/.github/actions/setup-nix@fa20fa72bf5bc1f5751eba9164605a6995c7ed7d
+2026-12-24T09:39:50.4009019Z with:
+2026-12-24T09:39:50.4011845Z   tools: tests.testSpec.bin tests.testObservability.bin tests.testHasql.bin tests.testIO.bin tests.testBigSchema.bin withTools.oriole-18.bin cabalTools.update.bin
+2026-12-24T09:39:50.4015079Z   fetch-depth: 1
+2026-12-24T09:39:50.4016602Z ##[endgroup]
+2026-12-24T09:39:50.4139841Z ##[start-action display=Run nixbuild/nix-quick-install-action@e0ea8f6061c766e5c1d927cea8be769a1c5108a9;id=__self.__nixbuild_nix-quick-install-action]
+2026-12-24T09:39:50.4341415Z ##[group]Run nixbuild/nix-quick-install-action@e0ea8f6061c766e5c1d927cea8be769a1c5108a9
+2026-12-24T09:39:50.4343569Z with:
+2026-12-24T09:39:50.4344799Z   nix_conf: always-allow-substitutes = true
+max-jobs = auto
+2026-12-24T09:39:50.4346330Z   nix_version: 2.36.0
+2026-12-24T09:39:50.4355408Z   github_access_token: ***
+2026-12-24T09:39:50.4358910Z ##[endgroup]
+2026-12-24T09:39:50.4465988Z ##[start-action display=Install Nix in single-user mode;id=__self.__nixbuild_nix-quick-install-action.__run]
+2026-12-24T09:39:50.4537340Z ##[group]Run /home/runner/work/_actions/nixbuild/nix-quick-install-action/e0ea8f6061c766e5c1d927cea8be769a1c5108a9/nix-quick-install.sh
+2026-12-24T09:39:50.4541063Z [36;1m/home/runner/work/_actions/nixbuild/nix-quick-install-action/e0ea8f6061c766e5c1d927cea8be769a1c5108a9/nix-quick-install.sh[0m
+2026-12-24T09:39:50.4590164Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-24T09:39:50.4591966Z env:
+2026-12-24T09:39:50.4594063Z   RELEASE_FILE: /home/runner/work/_actions/nixbuild/nix-quick-install-action/e0ea8f6061c766e5c1d927cea8be769a1c5108a9/RELEASE
+2026-12-24T09:39:50.4596303Z   NIX_VERSION: 2.36.0
+2026-12-24T09:39:50.4610682Z ##[endgroup]
+2026-12-24T09:39:51.1905876Z ##[end-action id=__self.__nixbuild_nix-quick-install-action.__run;outcome=success;conclusion=success;duration_ms=743]
+2026-12-24T09:39:51.1931199Z ##[end-action id=__self.__nixbuild_nix-quick-install-action;outcome=success;conclusion=success;duration_ms=778]
+2026-12-24T09:39:51.1940166Z ##[start-action display=Run cachix/cachix-action@982fc1dcbd6f7b2fc2fffb14df5755bd482f4a1d;id=__self.__cachix_cachix-action]
+2026-12-24T09:39:51.2089617Z ##[group]Run cachix/cachix-action@982fc1dcbd6f7b2fc2fffb14df5755bd482f4a1d
+2026-12-24T09:39:51.2091152Z with:
+2026-12-24T09:39:51.2091944Z   name: postgrest
+2026-12-24T09:39:51.2092950Z   skipPush: true
+2026-12-24T09:39:51.2093813Z   useDaemon: true
+2026-12-24T09:39:51.2094724Z   skipAddingSubstituter: false
+2026-12-24T09:39:51.2101231Z ##[endgroup]
+2026-12-24T09:39:52.1015188Z ##[end-action id=__self.__cachix_cachix-action;outcome=success;conclusion=success;duration_ms=907]
+2026-12-24T09:39:52.1019879Z ##[start-action display=Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1;id=__self.__actions_checkout]
+2026-12-24T09:39:52.1132977Z ##[group]Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+2026-12-24T09:39:52.1133460Z with:
+2026-12-24T09:39:52.1133730Z   persist-credentials: false
+2026-12-24T09:39:52.1134037Z   fetch-depth: 1
+2026-12-24T09:39:52.1134317Z   repository: PostgREST/postgrest
+2026-12-24T09:39:52.1136945Z   token: ***
+2026-12-24T09:39:52.1141665Z ##[endgroup]
+2026-12-24T09:39:53.5683245Z ##[end-action id=__self.__actions_checkout;outcome=success;conclusion=success;duration_ms=1466]
+2026-12-24T09:39:53.5688170Z ##[start-action display=Run nix-env -f default.nix -iA $TOOLS;id=__self.__run]
+2026-12-24T09:39:53.5726205Z ##[group]Run nix-env -f default.nix -iA $TOOLS
+2026-12-24T09:39:53.5726566Z [36;1mnix-env -f default.nix -iA $TOOLS[0m
+2026-12-24T09:39:53.5765041Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-24T09:39:53.5765398Z env:
+2026-12-24T09:39:53.5765714Z   NIX_PROFILES: /nix/var/nix/profiles/default /home/runner/.nix-profile
+2026-12-24T09:39:53.5766196Z   NIX_USER_PROFILE_DIR: /nix/var/nix/profiles/per-user/runner
+2026-12-24T09:39:53.5795135Z ##[endgroup]
+2026-12-24T09:40:38.3567703Z ##[end-action id=__self.__run;outcome=success;conclusion=success;duration_ms=44787]
+2026-12-24T09:40:38.3673858Z ##[group]Run postgrest-cabal-update
+2026-12-24T09:40:38.3674455Z [36;1mpostgrest-cabal-update[0m
+2026-12-24T09:40:38.3807281Z shell: /usr/bin/script -qec "bash --noprofile --norc -eo pipefail {0}"
+2026-12-24T09:40:38.3807911Z env:
+2026-12-24T09:40:38.3808386Z   NIX_PROFILES: /nix/var/nix/profiles/default /home/runner/.nix-profile
+2026-12-24T09:40:38.3809357Z   NIX_USER_PROFILE_DIR: /nix/var/nix/profiles/per-user/runner
+2026-12-24T09:40:38.3810485Z ##[endgroup]
+2026-12-24T09:41:01.9814550Z ##[group]Run postgrest-with-oriole-18 postgrest-test-spec
+2026-12-24T09:41:01.9815021Z [36;1mpostgrest-with-oriole-18 postgrest-test-spec[0m
+2026-12-24T09:41:01.9877048Z shell: /usr/bin/script -qec "bash --noprofile --norc -eo pipefail {0}"
+2026-12-24T09:41:01.9877489Z env:
+2026-12-24T09:41:01.9877817Z   NIX_PROFILES: /nix/var/nix/profiles/default /home/runner/.nix-profile
+2026-12-24T09:41:01.9878319Z   NIX_USER_PROFILE_DIR: /nix/var/nix/profiles/per-user/runner
+2026-12-24T09:41:01.9879093Z ##[endgroup]
+2026-12-24T09:42:35.3467803Z       does not persist delete [[32m✔[0m]
+2026-12-24T09:42:35.3478387Z       raises immediate constraints [[32m✔[0m]
+2026-12-24T09:42:35.3488957Z       raises deferred constraints [[32m✔[0m]
+2026-12-24T09:42:35.3489565Z     Prefer tx=commit
+2026-12-24T09:42:35.3499279Z       responds to GET [[32m✔[0m]
+2026-12-24T09:42:35.3509401Z       responds to HEAD [[32m✔[0m]
+2026-12-24T09:42:35.3519048Z       responds to GET on RPC [[32m✔[0m]
+2026-12-24T09:42:35.3528911Z       responds to POST on RPC [[32m✔[0m]
+2026-12-24T09:42:35.3547787Z       does not persist post [[32m✔[0m]
+2026-12-24T09:42:35.3566697Z       does not persist put [[32m✔[0m]
+2026-12-24T09:42:35.3592883Z       does not persist patch [[32m✔[0m]
+2026-12-24T09:42:35.3611515Z       does not persist delete [[32m✔[0m]
+2026-12-24T09:42:35.3621943Z       raises immediate constraints [[32m✔[0m]
+2026-12-24T09:42:35.3632455Z       raises deferred constraints [[32m✔[0m]
+2026-12-24T09:42:35.3633236Z     Prefer tx=rollback
+2026-12-24T09:42:35.3643327Z       responds to GET [[32m✔[0m]
+2026-12-24T09:42:35.3653061Z       responds to HEAD [[32m✔[0m]
+2026-12-24T09:42:35.3663192Z       responds to GET on RPC [[32m✔[0m]
+2026-12-24T09:42:35.3673152Z       responds to POST on RPC [[32m✔[0m]
+2026-12-24T09:42:35.3692409Z       does not persist post [[32m✔[0m]
+2026-12-24T09:42:35.3711117Z       does not persist put [[32m✔[0m]
+2026-12-24T09:42:35.3737163Z       does not persist patch [[32m✔[0m]
+2026-12-24T09:42:35.3756499Z       does not persist delete [[32m✔[0m]
+2026-12-24T09:42:35.3765880Z       raises immediate constraints [[32m✔[0m]
+2026-12-24T09:42:35.3776586Z       raises deferred constraints [[32m✔[0m]
+2026-12-24T09:42:35.3777278Z Feature.Query.PgSafeUpdateSpec.spec
+2026-12-24T09:42:35.3777887Z   Enabling pg-safeupdate
+2026-12-24T09:42:35.3778311Z     Full table update
+2026-12-24T09:42:35.3796423Z       does not update and throws error if no condition is present [[32m✔[0m]
+2026-12-24T09:42:35.3811275Z       allows full table update if a filter is present [[32m✔[0m]
+2026-12-24T09:42:35.3811960Z     Full table delete
+2026-12-24T09:42:35.3821541Z       does not delete and throws error if no condition is present [[32m✔[0m]
+2026-12-24T09:42:35.3834242Z       allows full table delete if a filter is present [[32m✔[0m]
+2026-12-24T09:42:35.3834792Z 
+2026-12-24T09:42:35.3835040Z Failures:
+2026-12-24T09:42:35.3835215Z 
+2026-12-24T09:42:35.3835654Z [36m  test/spec/Feature/Query/PlanSpec.hs:531:19: [0m
+2026-12-24T09:42:35.3851404Z   1) Feature.Query.PlanSpec.spec, function call costs, index usage, should use an index for a json arrow operator filter
+2026-12-24T09:42:35.3858397Z [31m       predicate failed on: "Aggregate  (cost=8.30..8.32 rows=1 width=144)\n  ->  Custom Scan (o_scan) on bets  (cost=0.28..8.29 rows=1 width=68)\n        Forward index scan of: bets_data_json\n        Conds: ((data_json ->> 'contractId'::text) = '1'::text)\n"[0m
+2026-12-24T09:42:35.3859316Z 
+2026-12-24T09:42:35.3859886Z   To rerun use: --match "/Feature.Query.PlanSpec.spec/function call costs/index usage/should use an index for a json arrow operator filter/" --seed 104047258
+2026-12-24T09:42:35.3860472Z 
+2026-12-24T09:42:35.3860683Z [36m  test/spec/Feature/Query/PlanSpec.hs:544:19: [0m
+2026-12-24T09:42:35.3861335Z   2) Feature.Query.PlanSpec.spec, function call costs, index usage, should use an index for a jsonb arrow operator filter
+2026-12-24T09:42:35.3863270Z [31m       predicate failed on: "Aggregate  (cost=8.30..8.32 rows=1 width=144)\n  ->  Custom Scan (o_scan) on bets  (cost=0.28..8.29 rows=1 width=68)\n        Forward index scan of: bets_data_jsonb\n        Conds: ((data_jsonb ->> 'contractId'::text) = '1'::text)\n"[0m
+2026-12-24T09:42:35.3864437Z 
+2026-12-24T09:42:35.3864956Z   To rerun use: --match "/Feature.Query.PlanSpec.spec/function call costs/index usage/should use an index for a jsonb arrow operator filter/" --seed 104047258
+2026-12-24T09:42:35.3865569Z 
+2026-12-24T09:42:35.3865791Z [36m  test/spec/Feature/Query/PlanSpec.hs:557:19: [0m
+2026-12-24T09:42:35.3866434Z   3) Feature.Query.PlanSpec.spec, function call costs, index usage, should use an index for ordering on a json arrow operator
+2026-12-24T09:42:35.3868023Z [31m       predicate failed on: "Aggregate  (cost=86.83..86.85 rows=1 width=144)\n  ->  Sort  (cost=69.33..71.83 rows=1000 width=100)\n        Sort Key: ((bets.data_json ->> 'contractId'::text))\n        ->  Seq Scan on bets  (cost=0.00..19.50 rows=1000 width=100)\n"[0m
+2026-12-24T09:42:35.3868829Z 
+2026-12-24T09:42:35.3869353Z   To rerun use: --match "/Feature.Query.PlanSpec.spec/function call costs/index usage/should use an index for ordering on a json arrow operator/" --seed 104047258
+2026-12-24T09:42:35.3869956Z 
+2026-12-24T09:42:35.3870174Z [36m  test/spec/Feature/Query/PlanSpec.hs:570:19: [0m
+2026-12-24T09:42:35.3871010Z   4) Feature.Query.PlanSpec.spec, function call costs, index usage, should use an index for ordering on a jsonb arrow operator
+2026-12-24T09:42:35.3873914Z [31m       predicate failed on: "Aggregate  (cost=86.83..86.85 rows=1 width=144)\n  ->  Sort  (cost=69.33..71.83 rows=1000 width=100)\n        Sort Key: ((bets.data_jsonb ->> 'contractId'::text))\n        ->  Seq Scan on bets  (cost=0.00..19.50 rows=1000 width=100)\n"[0m
+2026-12-24T09:42:35.3874790Z 
+2026-12-24T09:42:35.3875320Z   To rerun use: --match "/Feature.Query.PlanSpec.spec/function call costs/index usage/should use an index for ordering on a jsonb arrow operator/" --seed 104047258
+2026-12-24T09:42:35.3875929Z 
+2026-12-24T09:42:35.3876025Z Randomized with seed 104047258
+2026-12-24T09:42:35.3876195Z 
+2026-12-24T09:42:35.3876294Z Finished in 22.2136 seconds
+2026-12-24T09:42:35.3876644Z [31m1359 examples, 4 failures, 1 pending[0m
+2026-12-24T09:42:35.4218834Z Temporary directory kept at: /tmp/postgrest-with-pg-19-jLL
+2026-12-24T09:42:35.6947583Z Temporary directory kept at: /tmp/postgrest-with-oriole-18-BCg
+2026-12-24T09:42:35.7073349Z ##[error]Process completed with exit code 1.
+2026-12-24T09:42:35.7128386Z ##[group]Run postgrest-with-oriole-18 postgrest-test-observability
+2026-12-24T09:42:35.7128935Z [36;1mpostgrest-with-oriole-18 postgrest-test-observability[0m
+2026-12-24T09:42:35.7191144Z shell: /usr/bin/script -qec "bash --noprofile --norc -eo pipefail {0}"
+2026-12-24T09:42:35.7191554Z env:
+2026-12-24T09:42:35.7191867Z   NIX_PROFILES: /nix/var/nix/profiles/default /home/runner/.nix-profile
+2026-12-24T09:42:35.7192356Z   NIX_USER_PROFILE_DIR: /nix/var/nix/profiles/per-user/runner
+2026-12-24T09:42:35.7192925Z   NIX_SSL_CERT_FILE: /etc/ssl/certs/ca-certificates.crt
+2026-12-24T09:42:35.7193281Z ##[endgroup]
+2026-12-24T09:42:36.4146829Z postgrest-with-oriole-18: You can connect with: psql 'postgres:///postgres?host=/tmp/postgrest-with-oriole-18-AaU/socket' -U postgres
+2026-12-24T09:42:36.4148968Z postgrest-with-oriole-18: You can tail the logs with: tail -f /tmp/postgrest-with-oriole-18-AaU/db.log
+2026-12-24T09:42:36.5420671Z postgrest-with-pg-19: Loading fixtures under the postgres role... done in 0s. Running command...
+2026-12-24T09:42:36.7704668Z Build profile: -w ghc-9.12.3 -O1
+2026-12-24T09:42:36.7705279Z In order, the following will be built (use -v for more details):
+2026-12-24T09:42:36.7707092Z  - postgrest-17 (test:observability) (first run)
+2026-12-24T09:42:37.3803645Z Configuring test suite 'observability' for postgrest-17...
+2026-12-24T09:42:37.4748125Z Preprocessing test suite 'observability' for postgrest-17...
+2026-12-24T09:42:37.4764263Z Building test suite 'observability' for postgrest-17...
+2026-12-24T09:42:37.5885093Z [1 of 6] Compiling ObsHelper        ( test/observability/ObsHelper.hs, dist-newstyle/build/x86_64-linux/ghc-9.12.3/postgrest-17/t/observability/build/observability/observability-tmp/ObsHelper.o, dist-newstyle/build/x86_64-linux/ghc-9.12.3/postgrest-17/t/observability/build/observability/observability-tmp/ObsHelper.dyn_o )
+2026-12-24T09:42:38.4351057Z [2 of 6] Compiling Observation.JwtCacheSpec ( test/observability/Observation/JwtCacheSpec.hs, dist-newstyle/build/x86_64-linux/ghc-9.12.3/postgrest-17/t/observability/build/observability/observability-tmp/Observation/JwtCacheSpec.o, dist-newstyle/build/x86_64-linux/ghc-9.12.3/postgrest-17/t/observability/build/observability/observability-tmp/Observation/JwtCacheSpec.dyn_o )
+2026-12-24T09:42:39.5973844Z [3 of 6] Compiling Observation.MetricsSpec ( test/observability/Observation/MetricsSpec.hs, dist-newstyle/build/x86_64-linux/ghc-9.12.3/postgrest-17/t/observability/build/observability/observability-tmp/Observation/MetricsSpec.o, dist-newstyle/build/x86_64-linux/ghc-9.12.3/postgrest-17/t/observability/build/observability/observability-tmp/Observation/MetricsSpec.dyn_o )
+2026-12-24T09:42:39.5979305Z [4 of 6] Compiling Observation.PoolSpec ( test/observability/Observation/PoolSpec.hs, dist-newstyle/build/x86_64-linux/ghc-9.12.3/postgrest-17/t/observability/build/observability/observability-tmp/Observation/PoolSpec.o, dist-newstyle/build/x86_64-linux/ghc-9.12.3/postgrest-17/t/observability/build/observability/observability-tmp/Observation/PoolSpec.dyn_o )
+2026-12-24T09:42:39.5984374Z [5 of 6] Compiling Observation.SchemaCacheSpec ( test/observability/Observation/SchemaCacheSpec.hs, dist-newstyle/build/x86_64-linux/ghc-9.12.3/postgrest-17/t/observability/build/observability/observability-tmp/Observation/SchemaCacheSpec.o, dist-newstyle/build/x86_64-linux/ghc-9.12.3/postgrest-17/t/observability/build/observability/observability-tmp/Observation/SchemaCacheSpec.dyn_o )
+2026-12-24T09:42:39.5988964Z [6 of 6] Compiling Main             ( test/observability/Main.hs, dist-newstyle/build/x86_64-linux/ghc-9.12.3/postgrest-17/t/observability/build/observability/observability-tmp/Main.o, dist-newstyle/build/x86_64-linux/ghc-9.12.3/postgrest-17/t/observability/build/observability/observability-tmp/Main.dyn_o )
+2026-12-24T09:42:40.3707522Z [7 of 7] Linking dist-newstyle/build/x86_64-linux/ghc-9.12.3/postgrest-17/t/observability/build/observability/observability
+2026-12-24T09:42:47.0821887Z ##[group]Run postgrest-with-oriole-18 postgrest-test-hasql
+2026-12-24T09:42:47.0822373Z [36;1mpostgrest-with-oriole-18 postgrest-test-hasql[0m
+2026-12-24T09:42:47.0884338Z shell: /usr/bin/script -qec "bash --noprofile --norc -eo pipefail {0}"
+2026-12-24T09:42:47.0884735Z env:
+2026-12-24T09:42:47.0885040Z   NIX_PROFILES: /nix/var/nix/profiles/default /home/runner/.nix-profile
+2026-12-24T09:42:47.0885533Z   NIX_USER_PROFILE_DIR: /nix/var/nix/profiles/per-user/runner
+2026-12-24T09:42:47.0886259Z ##[endgroup]
+2026-12-24T09:43:01.6146230Z ##[group]Run postgrest-with-oriole-18 postgrest-test-io -vv
+2026-12-24T09:43:01.6146743Z [36;1mpostgrest-with-oriole-18 postgrest-test-io -vv[0m
+2026-12-24T09:43:01.6208059Z shell: /usr/bin/script -qec "bash --noprofile --norc -eo pipefail {0}"
+2026-12-24T09:43:01.6208465Z env:
+2026-12-24T09:43:01.6208773Z   NIX_PROFILES: /nix/var/nix/profiles/default /home/runner/.nix-profile
+2026-12-24T09:43:01.6209251Z   NIX_USER_PROFILE_DIR: /nix/var/nix/profiles/per-user/runner
+2026-12-24T09:43:01.6210163Z ##[endgroup]
+2026-12-24T09:47:05.6011793Z ##[group]Run postgrest-with-oriole-18 postgrest-test-big-schema -vv
+2026-12-24T09:47:05.6012365Z [36;1mpostgrest-with-oriole-18 postgrest-test-big-schema -vv[0m
+2026-12-24T09:47:05.6074843Z shell: /usr/bin/script -qec "bash --noprofile --norc -eo pipefail {0}"
+2026-12-24T09:47:05.6075268Z env:
+2026-12-24T09:47:05.6075614Z   NIX_PROFILES: /nix/var/nix/profiles/default /home/runner/.nix-profile
+2026-12-24T09:47:05.6076120Z   NIX_USER_PROFILE_DIR: /nix/var/nix/profiles/per-user/runner
+2026-12-24T09:47:05.6076893Z ##[endgroup]
+2026-12-24T09:47:49.9863083Z ##[start-action display=Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1;id=__c344267a-3ac4-48fd-a454-f2a13b76f089.__actions_checkout]
+2026-12-24T09:47:50.2041073Z ##[end-action id=__c344267a-3ac4-48fd-a454-f2a13b76f089.__actions_checkout;outcome=success;conclusion=success;duration_ms=217]
+2026-12-24T09:47:50.2045018Z ##[start-action display=Run cachix/cachix-action@982fc1dcbd6f7b2fc2fffb14df5755bd482f4a1d;id=__c344267a-3ac4-48fd-a454-f2a13b76f089.__cachix_cachix-action]
+2026-12-24T09:47:50.2801817Z ##[group]Cachix: push
+2026-12-24T09:47:50.2802571Z Pushing is disabled.
+2026-12-24T09:47:50.2803213Z skipPush is enabled.
+2026-12-24T09:47:50.2803928Z ##[endgroup]
+2026-12-24T09:47:50.2866309Z ##[end-action id=__c344267a-3ac4-48fd-a454-f2a13b76f089.__cachix_cachix-action;outcome=success;conclusion=success;duration_ms=82]
+2026-12-24T09:47:50.2927411Z Cleaning up orphan processes

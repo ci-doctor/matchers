@@ -1,0 +1,106 @@
+ERROR in ./src/createTag.ts 17:13-36
+Module not found: Error: Can't resolve '@tiptap/core' in 'D:\gitee\open-source-project\ssml-tag-editor-master\src'
+resolve '@tiptap/core' in 'D:\gitee\open-source-project\ssml-tag-editor-master\src'
+  Parsed request is a module
+  using description file: D:\gitee\open-source-project\ssml-tag-editor-master\package.json (relative path: ./src)
+    Field 'browser' doesn't contain a valid alias configuration
+    resolve as module
+      D:\gitee\open-source-project\ssml-tag-editor-master\src\node_modules doesn't exist or is not a directory
+      looking for modules in D:\gitee\open-source-project\ssml-tag-editor-master\node_modules
+        single file module
+          using description file: D:\gitee\open-source-project\ssml-tag-editor-master\package.json (relative path: ./node_modules/@tiptap/core)
+            no extension
+              Field 'browser' doesn't contain a valid alias configuration
+              D:\gitee\open-source-project\ssml-tag-editor-master\node_modules\@tiptap\core doesn't exist
+            .tsx
+              Field 'browser' doesn't contain a valid alias configuration
+              D:\gitee\open-source-project\ssml-tag-editor-master\node_modules\@tiptap\core.tsx doesn't exist
+            .ts
+              Field 'browser' doesn't contain a valid alias configuration
+              D:\gitee\open-source-project\ssml-tag-editor-master\node_modules\@tiptap\core.ts doesn't exist
+            .js
+              Field 'browser' doesn't contain a valid alias configuration
+              D:\gitee\open-source-project\ssml-tag-editor-master\node_modules\@tiptap\core.js doesn't exist
+        D:\gitee\open-source-project\ssml-tag-editor-master\node_modules\@tiptap\core doesn't exist
+      D:\gitee\open-source-project\node_modules doesn't exist or is not a directory
+      D:\gitee\node_modules doesn't exist or is not a directory
+      D:\node_modules doesn't exist or is not a directory
+ @ ./src/extensions/sayAs/index.tsx 42:18-44
+ @ ./src/editor.tsx 37:14-43
+ @ ./src/index.ts 25:13-32 26:31-50
+ @ ./demo/app.tsx 32:27-50
+
+webpack 5.93.0 compiled with 1 error in 5212 ms
+Type-checking in progress...
+ERROR in ./src/createTag.ts:1:39
+TS2307: Cannot find module '@tiptap/core' or its corresponding type declarations.
+  > 1 | import { mergeAttributes, Node } from '@tiptap/core';
+      |                                       ^^^^^^^^^^^^^^
+    2 | import { ReactNodeViewRenderer } from '@tiptap/react';
+    3 | import { Command } from '@tiptap/core';
+    4 | import { IReactNodeProps } from './types';
+
+ERROR in ./src/createTag.ts:3:25
+TS2307: Cannot find module '@tiptap/core' or its corresponding type declarations.
+    1 | import { mergeAttributes, Node } from '@tiptap/core';
+    2 | import { ReactNodeViewRenderer } from '@tiptap/react';
+  > 3 | import { Command } from '@tiptap/core';
+      |                         ^^^^^^^^^^^^^^
+    4 | import { IReactNodeProps } from './types';
+    5 |
+    6 | declare module '@tiptap/core' {
+
+ERROR in ./src/createTag.ts:6:16
+TS2664: Invalid module name in augmentation, module '@tiptap/core' cannot be found.
+    4 | import { IReactNodeProps } from './types';
+    5 |
+  > 6 | declare module '@tiptap/core' {
+      |                ^^^^^^^^^^^^^^
+    7 |     interface Commands<ReturnType> {
+    8 |         customExtension: {
+    9 |             [key: string]: ((text: string, attrs: Record<string, string>) => Command) | undefined;
+
+ERROR in ./src/helper.ts:1:44
+TS2307: Cannot find module '@tiptap/core' or its corresponding type declarations.
+  > 1 | import { Range, Editor, JSONContent } from '@tiptap/core';
+      |                                            ^^^^^^^^^^^^^^
+    2 | import { getSelectionText, isSSMLTag, getNodeSSML } from './utils';
+    3 |
+    4 | export const useEditorHelper = (editor: Editor | null) => {
+
+ERROR in ./src/types.ts:1:44
+TS2307: Cannot find module '@tiptap/core' or its corresponding type declarations.
+  > 1 | import { Range, Editor, JSONContent } from '@tiptap/core';
+      |                                            ^^^^^^^^^^^^^^
+    2 | export type { Range, Editor, JSONContent } from '@tiptap/core';
+    3 |
+    4 | export interface IProps {
+
+ERROR in ./src/types.ts:2:49
+TS2307: Cannot find module '@tiptap/core' or its corresponding type declarations.
+    1 | import { Range, Editor, JSONContent } from '@tiptap/core';
+  > 2 | export type { Range, Editor, JSONContent } from '@tiptap/core';
+      |                                                 ^^^^^^^^^^^^^^
+    3 |
+    4 | export interface IProps {
+    5 |     placeholder?: string;
+
+ERROR in ./src/utils/index.ts:1:29
+TS2307: Cannot find module '@tiptap/core' or its corresponding type declarations.
+  > 1 | import { JSONContent } from '@tiptap/core';
+      |                             ^^^^^^^^^^^^^^
+    2 |
+    3 | export enum KEY_CODE {
+    4 |     KEY_BACKSPACE = 8,
+
+ERROR in ./src/utils/index.ts:78:16
+TS2503: Cannot find namespace 'NodeJS'.
+    76 |
+    77 | export function throttle<T extends any[]>(func: (...args: T) => void, interval: number): (...args: T) => void {
+  > 78 |     let timer: NodeJS.Timeout | null = null;
+       |                ^^^^^^
+    79 |     let previous = 0;
+    80 |     let lastArgs: T | null = null;
+    81 |
+
+Found 8 errors in 7382 ms.

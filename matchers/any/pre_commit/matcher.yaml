@@ -6,4 +6,7 @@ description: >-
   changed. A wrapper - the hook's own output under it is the cause.
 tags: [any, lint]
 match: {regex: '^\S.*\.{4,}Failed$'}
-window: {after: 10}
+window:
+  while: {not: {regex: '\.{3,}(\(no files to check\))?(Passed|Failed|Skipped)$|^pre-commit hook\(s\) made changes|^hint: Some hooks made changes|^All changes made by hooks|^make(\[\d+\])?: \*\*\* '}}
+  max_lines: 250
+  condense: {regex: '(?i)Failed$|^- (hook id|exit code|files were)|\berror\b|^\S+:\d+|^\s*--> |^Fixing '}

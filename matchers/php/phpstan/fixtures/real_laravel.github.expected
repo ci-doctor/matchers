@@ -1,0 +1,15 @@
+vendor/bin/phpstan --configuration="phpstan.src.neon.dist" --no-progress
+shell: /usr/bin/bash -e {0}
+env:
+  COMPOSER_PROCESS_TIMEOUT: 0
+  COMPOSER_NO_INTERACTION: 1
+  COMPOSER_NO_AUDIT: 1
+##[error]Variable $path on left side of ?? always exists and is not nullable.
+🪪  nullCoalesce.variable: https://phpstan.org/error-identifiers/nullCoalesce.variable
+ ------ ---------------------------------------------------------------------- 
+  Line   Illuminate/View/Compilers/Compiler.php                                
+ ------ ---------------------------------------------------------------------- 
+  102    Variable $path on left side of ?? always exists and is not nullable.  
+         🪪  nullCoalesce.variable                                             
+ ------ ---------------------------------------------------------------------- 
+ [ERROR] Found 1 error                                                          

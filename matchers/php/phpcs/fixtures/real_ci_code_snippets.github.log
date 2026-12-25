@@ -1,0 +1,189 @@
+﻿2026-11-28T11:16:07.4426176Z Current runner version: '2.338.2'
+2026-11-28T11:16:07.4428847Z Runner name: 'blacksmith-2vcpu-ubuntu-2404-zhsoaeswgsk7msns'
+2026-11-28T11:16:07.4429368Z Runner group name: 'blacksmith scale sets - blacksmith-2vcpu-ubuntu-2404'
+2026-11-28T11:16:07.4429979Z Machine name: 'ip-172-31-73-130'
+2026-11-28T11:16:07.4431101Z ##[group]GITHUB_TOKEN Permissions
+2026-11-28T11:16:07.4432078Z Contents: read
+2026-11-28T11:16:07.4432361Z Metadata: read
+2026-11-28T11:16:07.4432637Z ##[endgroup]
+2026-11-28T11:16:17.0767804Z npm warn deprecated uuid@9.0.1: uuid@10 and below is no longer supported.  For ESM codebases, update to uuid@latest.  For CommonJS codebases, use uuid@11 (but be aware this version will likely be deprecated in 2028).
+2026-11-28T11:16:17.4543785Z npm warn deprecated glob@11.1.0: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
+2026-11-28T11:16:17.5205196Z npm warn deprecated glob@10.5.0: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
+2026-11-28T11:16:22.8863597Z 
+2026-11-28T11:16:22.8864209Z > code-snippets@4.1.1 prepare
+2026-11-28T11:16:22.8865198Z > git config core.hooksPath .githooks || true
+2026-11-28T11:16:22.8865406Z 
+2026-11-28T11:16:22.8956923Z 
+2026-11-28T11:16:22.8957421Z added 1115 packages, and audited 1116 packages in 9s
+2026-11-28T11:16:22.8957716Z 
+2026-11-28T11:16:22.8961793Z 276 packages are looking for funding
+2026-11-28T11:16:22.8962086Z   run `npm fund` for details
+2026-11-28T11:16:22.9240484Z 
+2026-11-28T11:16:22.9240784Z 42 vulnerabilities (2 low, 16 moderate, 23 high, 1 critical)
+2026-11-28T11:16:22.9240939Z 
+2026-11-28T11:16:22.9241084Z To address issues that do not require attention, run:
+2026-11-28T11:16:22.9241300Z   npm audit fix
+2026-11-28T11:16:22.9241392Z 
+2026-11-28T11:16:22.9241503Z To address all issues (including breaking changes), run:
+2026-11-28T11:16:22.9241683Z   npm audit fix --force
+2026-11-28T11:16:22.9241778Z 
+2026-11-28T11:16:22.9241907Z Run `npm audit` for details.
+2026-11-28T11:16:22.9428828Z ##[group]Run codesnippetspro/setup-php@v2
+2026-11-28T11:16:22.9429020Z with:
+2026-11-28T11:16:22.9429146Z   php-version: 8.2
+2026-11-28T11:16:22.9429271Z   ini-file: production
+2026-11-28T11:16:22.9430519Z   github-token: ***
+2026-11-28T11:16:22.9430629Z env:
+2026-11-28T11:16:22.9430739Z   BLACKSMITH_RUNNER_MESSAGE_WAIT_MS: 668
+2026-11-28T11:16:22.9430891Z   BLACKSMITH_RUNNER_ACQUIRE_JOB_MS: 856
+2026-11-28T11:16:22.9431053Z   GITHUB_REPO_NAME: codesnippetspro/code-snippets
+2026-11-28T11:16:22.9431206Z ##[endgroup]
+2026-11-28T11:16:22.9808178Z [command]/usr/bin/bash /home/runner/_work/_actions/codesnippetspro/setup-php/v2/src/scripts/run.sh
+2026-11-28T11:16:23.3719112Z 
+2026-11-28T11:16:23.3731181Z [90;1m==> [0m[37;1mSetup PHP[0m
+2026-11-28T11:16:37.6007483Z [32;1m✓ [0m[34;1mPHP [0m[90;1mInstalled PHP 8.2.36[0m
+2026-11-28T11:16:37.6007919Z 
+2026-11-28T11:16:37.6008137Z [90;1m==> [0m[37;1mSetup Tools[0m
+2026-11-28T11:16:37.9415837Z [32;1m✓ [0m[34;1mcomposer [0m[90;1mAdded composer 2.11.3[0m
+2026-11-28T11:16:37.9423427Z 
+2026-11-28T11:16:37.9423923Z [90;1m==> [0m[37;1mSponsor setup-php[0m
+2026-11-28T11:16:37.9424535Z [32;1m✓ [0m[34;1msetup-php [0m[90;1mhttps://setup-php.com/sponsor[0m
+2026-11-28T11:16:37.9532694Z ##[group]Run set -euo pipefail
+2026-11-28T11:16:37.9532877Z [36;1mset -euo pipefail[0m
+2026-11-28T11:16:37.9533032Z [36;1mtmpfile=$(mktemp)[0m
+2026-11-28T11:16:37.9533189Z [36;1mif [ -f "src/composer.lock" ]; then[0m
+2026-11-28T11:16:37.9533386Z [36;1m  cat "src/composer.lock" >> "$tmpfile"[0m
+2026-11-28T11:16:37.9533568Z [36;1mfi[0m
+2026-11-28T11:16:37.9533701Z [36;1mif [ -s "$tmpfile" ]; then[0m
+2026-11-28T11:16:37.9533898Z [36;1m  deps_hash=$(shasum -a 1 "$tmpfile" | awk '{print $1}' | cut -c1-8)[0m
+2026-11-28T11:16:37.9534086Z [36;1melse[0m
+2026-11-28T11:16:37.9534236Z [36;1m  deps_hash=$(echo "${GITHUB_SHA:-unknown}" | cut -c1-8)[0m
+2026-11-28T11:16:37.9534419Z [36;1mfi[0m
+2026-11-28T11:16:37.9534561Z [36;1mecho "deps_hash=$deps_hash" >> "$GITHUB_OUTPUT"[0m
+2026-11-28T11:16:37.9550258Z shell: /usr/bin/bash -e {0}
+2026-11-28T11:16:37.9550395Z env:
+2026-11-28T11:16:37.9550512Z   BLACKSMITH_RUNNER_MESSAGE_WAIT_MS: 668
+2026-11-28T11:16:37.9550690Z   BLACKSMITH_RUNNER_ACQUIRE_JOB_MS: 856
+2026-11-28T11:16:37.9550855Z   GITHUB_REPO_NAME: codesnippetspro/code-snippets
+2026-11-28T11:16:37.9551026Z   RUNNER_TOOL_CACHE: /opt/hostedtoolcache
+2026-11-28T11:16:37.9551180Z   COMPOSER_PROCESS_TIMEOUT: 0
+2026-11-28T11:16:37.9551322Z   COMPOSER_NO_INTERACTION: 1
+2026-11-28T11:16:37.9551453Z   COMPOSER_NO_AUDIT: 1
+2026-11-28T11:16:37.9551596Z ##[endgroup]
+2026-11-28T11:16:37.9717749Z ##[group]Run actions/cache/restore@v4
+2026-11-28T11:16:37.9717902Z with:
+2026-11-28T11:16:37.9718011Z   path: src/vendor
+2026-11-28T11:16:37.9718143Z   key: Linux-php-8.2-composer-3bf85e4c
+2026-11-28T11:16:37.9718298Z   restore-keys: Linux-php-8.2-composer-
+
+2026-11-28T11:16:37.9718470Z   enableCrossOsArchive: false
+2026-11-28T11:16:37.9718608Z   fail-on-cache-miss: false
+2026-11-28T11:16:37.9718780Z   lookup-only: false
+2026-11-28T11:16:37.9718894Z env:
+2026-11-28T11:16:37.9719007Z   BLACKSMITH_RUNNER_MESSAGE_WAIT_MS: 668
+2026-11-28T11:16:37.9719154Z   BLACKSMITH_RUNNER_ACQUIRE_JOB_MS: 856
+2026-11-28T11:16:37.9719315Z   GITHUB_REPO_NAME: codesnippetspro/code-snippets
+2026-11-28T11:16:37.9719478Z   RUNNER_TOOL_CACHE: /opt/hostedtoolcache
+2026-11-28T11:16:37.9719623Z   COMPOSER_PROCESS_TIMEOUT: 0
+2026-11-28T11:16:37.9719756Z   COMPOSER_NO_INTERACTION: 1
+2026-11-28T11:16:37.9719885Z   COMPOSER_NO_AUDIT: 1
+2026-11-28T11:16:37.9719999Z ##[endgroup]
+2026-11-28T11:16:38.0239238Z (node:18232) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-11-28T11:16:38.0239767Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-11-28T11:16:38.2210499Z Cache hit for: Linux-php-8.2-composer-3bf85e4c
+2026-11-28T11:16:38.2261464Z (node:18232) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-11-28T11:16:38.2490593Z Received 2718520 of 2718520 (100.0%), 199.4 MBs/sec
+2026-11-28T11:16:38.2510968Z Cache Size: ~3 MB (2718520 B)
+2026-11-28T11:16:38.2522382Z [command]/usr/bin/tar -xf /home/runner/_work/_temp/736ceb5b-cae9-4599-86a3-b278d2114773/cache.tzst -P -C /home/runner/_work/code-snippets/code-snippets --use-compress-program unzstd
+2026-11-28T11:16:38.2963607Z Cache restored successfully
+2026-11-28T11:16:38.3022496Z Cache restored from key: Linux-php-8.2-composer-3bf85e4c
+2026-11-28T11:16:38.3081096Z ##[group]Run npm run lint:styles
+2026-11-28T11:16:38.3081263Z [36;1mnpm run lint:styles[0m
+2026-11-28T11:16:38.3100853Z shell: /usr/bin/bash -e {0}
+2026-11-28T11:16:38.3100986Z env:
+2026-11-28T11:16:38.3101108Z   BLACKSMITH_RUNNER_MESSAGE_WAIT_MS: 668
+2026-11-28T11:16:38.3101389Z   BLACKSMITH_RUNNER_ACQUIRE_JOB_MS: 856
+2026-11-28T11:16:38.3101787Z   GITHUB_REPO_NAME: codesnippetspro/code-snippets
+2026-11-28T11:16:38.3101954Z   RUNNER_TOOL_CACHE: /opt/hostedtoolcache
+2026-11-28T11:16:38.3102108Z   COMPOSER_PROCESS_TIMEOUT: 0
+2026-11-28T11:16:38.3102399Z   COMPOSER_NO_INTERACTION: 1
+2026-11-28T11:16:38.3102534Z   COMPOSER_NO_AUDIT: 1
+2026-11-28T11:16:38.3102655Z ##[endgroup]
+2026-11-28T11:16:38.3591855Z 
+2026-11-28T11:16:38.3592351Z > code-snippets@4.1.1 lint:styles
+2026-11-28T11:16:38.3592730Z > stylelint 'src/css/**/*.scss'
+2026-11-28T11:16:38.3592911Z 
+2026-11-28T11:16:39.7323188Z ##[group]Run npm run lint:js
+2026-11-28T11:16:39.7323378Z [36;1mnpm run lint:js[0m
+2026-11-28T11:16:39.7339637Z shell: /usr/bin/bash -e {0}
+2026-11-28T11:16:39.7339771Z env:
+2026-11-28T11:16:39.7339890Z   BLACKSMITH_RUNNER_MESSAGE_WAIT_MS: 668
+2026-11-28T11:16:39.7340041Z   BLACKSMITH_RUNNER_ACQUIRE_JOB_MS: 856
+2026-11-28T11:16:39.7340221Z   GITHUB_REPO_NAME: codesnippetspro/code-snippets
+2026-11-28T11:16:39.7340389Z   RUNNER_TOOL_CACHE: /opt/hostedtoolcache
+2026-11-28T11:16:39.7340544Z   COMPOSER_PROCESS_TIMEOUT: 0
+2026-11-28T11:16:39.7340679Z   COMPOSER_NO_INTERACTION: 1
+2026-11-28T11:16:39.7340808Z   COMPOSER_NO_AUDIT: 1
+2026-11-28T11:16:39.7340926Z ##[endgroup]
+2026-11-28T11:16:39.7885923Z 
+2026-11-28T11:16:39.7895864Z > code-snippets@4.1.1 lint:js
+2026-11-28T11:16:39.7904155Z > eslint .
+2026-11-28T11:16:39.7912680Z 
+2026-11-28T11:16:53.2593980Z ##[group]Run npm run lint:php
+2026-11-28T11:16:53.2594218Z [36;1mnpm run lint:php[0m
+2026-11-28T11:16:53.2609634Z shell: /usr/bin/bash -e {0}
+2026-11-28T11:16:53.2609767Z env:
+2026-11-28T11:16:53.2609889Z   BLACKSMITH_RUNNER_MESSAGE_WAIT_MS: 668
+2026-11-28T11:16:53.2610042Z   BLACKSMITH_RUNNER_ACQUIRE_JOB_MS: 856
+2026-11-28T11:16:53.2610208Z   GITHUB_REPO_NAME: codesnippetspro/code-snippets
+2026-11-28T11:16:53.2610373Z   RUNNER_TOOL_CACHE: /opt/hostedtoolcache
+2026-11-28T11:16:53.2610527Z   COMPOSER_PROCESS_TIMEOUT: 0
+2026-11-28T11:16:53.2610665Z   COMPOSER_NO_INTERACTION: 1
+2026-11-28T11:16:53.2610796Z   COMPOSER_NO_AUDIT: 1
+2026-11-28T11:16:53.2610916Z ##[endgroup]
+2026-11-28T11:16:53.3152190Z 
+2026-11-28T11:16:53.3169163Z > code-snippets@4.1.1 lint:php
+2026-11-28T11:16:53.3169591Z > src/vendor/bin/phpcs -s --colors --standard=phpcs.xml src/php tests
+2026-11-28T11:16:53.3169853Z 
+2026-11-28T11:16:59.0992567Z 
+2026-11-28T11:16:59.0993823Z [1mFILE: ...work/code-snippets/code-snippets/tests/unit/Client/Welcome_Client_Test.php[0m
+2026-11-28T11:16:59.0995155Z --------------------------------------------------------------------------------
+2026-11-28T11:16:59.0995744Z [1mFOUND 2 ERRORS AFFECTING 2 LINES[0m
+2026-11-28T11:16:59.0996135Z --------------------------------------------------------------------------------
+2026-11-28T11:16:59.0996651Z  20 | [31mERROR[0m | [1mComment missing for @throws tag in function comment[0m
+2026-11-28T11:16:59.0997087Z     |       | (Squiz.Commenting.FunctionComment.EmptyThrows)
+2026-11-28T11:16:59.0997559Z  60 | [31mERROR[0m | [1mComment missing for @throws tag in function comment[0m
+2026-11-28T11:16:59.0998019Z     |       | (Squiz.Commenting.FunctionComment.EmptyThrows)
+2026-11-28T11:16:59.0998449Z --------------------------------------------------------------------------------
+2026-11-28T11:16:59.0998699Z 
+2026-11-28T11:16:59.0998840Z Time: 5.77 secs; Memory: 42MB
+2026-11-28T11:16:59.0999031Z 
+2026-11-28T11:16:59.1090354Z ##[error]Process completed with exit code 1.
+2026-11-28T11:16:59.1152628Z Post job cleanup.
+2026-11-28T11:16:59.1609102Z [command]/usr/local/bin/git version
+2026-11-28T11:16:59.1646386Z git version 2.55.0
+2026-11-28T11:16:59.1657505Z Temporarily overriding HOME='/home/runner/_work/_temp/f0d7d6b0-3510-4cf3-b975-12094e537b7f' before making global git config changes
+2026-11-28T11:16:59.1659109Z Adding repository directory to the temporary git global config as a safe directory
+2026-11-28T11:16:59.1661133Z [command]/usr/local/bin/git config --global --add safe.directory /home/runner/_work/code-snippets/code-snippets
+2026-11-28T11:16:59.1687922Z [command]/usr/local/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-28T11:16:59.1712382Z [command]/usr/local/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-28T11:16:59.1814252Z [command]/usr/local/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-28T11:16:59.1835413Z http.https://github.com/.extraheader
+2026-11-28T11:16:59.1841802Z [command]/usr/local/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-11-28T11:16:59.1868127Z [command]/usr/local/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-28T11:16:59.1971590Z [command]/usr/local/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-28T11:16:59.1996228Z [command]/usr/local/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-11-28T11:16:59.2171094Z A job completed hook has been configured by the self-hosted runner administrator
+2026-11-28T11:16:59.2192147Z ##[group]Run '/job_completed.sh'
+2026-11-28T11:16:59.2204071Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-11-28T11:16:59.2204271Z env:
+2026-11-28T11:16:59.2204395Z   BLACKSMITH_RUNNER_MESSAGE_WAIT_MS: 668
+2026-11-28T11:16:59.2204554Z   BLACKSMITH_RUNNER_ACQUIRE_JOB_MS: 856
+2026-11-28T11:16:59.2204708Z   BLACKSMITH_CHECK_RUN_ID: 140960738501
+2026-11-28T11:16:59.2204893Z   BLACKSMITH_JOB_DISPLAY_NAME: lint / stylelint, eslint, phpcs
+2026-11-28T11:16:59.2205083Z   GITHUB_ACTIONS_CACHE_MODE: write
+2026-11-28T11:16:59.2205228Z ##[endgroup]
+2026-11-28T11:16:59.2290436Z Docker container cache not activated, skipping hash computation.
+2026-11-28T11:16:59.2513947Z No active SSH sessions detected. Proceeding with shutdown immediately.
+2026-11-28T11:16:59.2568321Z Cleaning up orphan processes
+2026-11-28T11:16:59.2972852Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/cache/restore@v4, actions/checkout@v4, actions/setup-node@v4, codesnippetspro/setup-php@v2. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

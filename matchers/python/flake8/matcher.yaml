@@ -12,3 +12,4 @@ match:
   all:
     - template: '$FILE:$NUM:$NUM: $CODE '
     - not: {followed_by: {regex: '^Found \d+ errors?\.', within: 500}}  # ruff check prints the same lines, then this
+    - not: {preceded_by: {regex: '\bruff check\b|hook id: ruff', within: 500}}  # its github format has no Found line

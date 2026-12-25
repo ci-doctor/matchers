@@ -11,9 +11,10 @@ outputs:
       conflict:
         match:
           all:
-            - regex: 'version solving failed\.$'
-            - preceded_by: {regex: '^Updating dependencies$|SolverProblemError', within: 60}
-        window: {before: 8}
+            - regex: 'version solving failed\.\s*$'
+            - preceded_by: {regex: '^\s*Updating dependencies$|SolverProblemError|\bpoetry (add|install|lock|show|sync|update)\b', within: 60}  # Dart's pub words it the same
+        window:
+          from: {regex: '^\s*Resolving dependencies\.\.\.|SolverProblemError', within: 60}
       python:
         match: {regex: "^The current project's supported Python range .+ is not compatible with some of the required packages"}
         window: {after: 4}

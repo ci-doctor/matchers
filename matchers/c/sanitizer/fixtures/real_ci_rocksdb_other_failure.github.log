@@ -1,0 +1,200 @@
+﻿2026-12-23T15:50:39.2828086Z Current runner version: '2.338.2'
+2026-12-23T15:50:39.2834663Z Runner name: '32-core-ubuntu-1083658020'
+2026-12-23T15:50:39.2835442Z Runner group name: 'default'
+2026-12-23T15:50:39.2852528Z ##[group]Runner Image Provisioner
+2026-12-23T15:50:39.2853270Z Hosted Compute Agent
+2026-12-23T15:50:39.2853867Z Version: 20261207.648
+2026-12-23T15:50:39.2854546Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+2026-12-23T15:50:39.2855226Z Build Date: 2026-12-07T12:11:09Z
+2026-12-23T15:51:25.6782466Z ##[group]Run COMPILE_WITH_TSAN=1 CC=clang-21 CXX=clang++-21 ROCKSDB_DISABLE_ALIGNED_NEW=1 USE_CLANG=1 make V=1 -j32 check
+2026-12-23T15:51:25.6783183Z [36;1mCOMPILE_WITH_TSAN=1 CC=clang-21 CXX=clang++-21 ROCKSDB_DISABLE_ALIGNED_NEW=1 USE_CLANG=1 make V=1 -j32 check[0m
+2026-12-23T15:51:25.6783707Z shell: sh -e {0}
+2026-12-23T15:51:25.6783906Z env:
+2026-12-23T15:51:25.6784082Z   ONLY_JOB: 
+2026-12-23T15:51:25.6784291Z   GTEST_THROW_ON_FAILURE: 0
+2026-12-23T15:51:25.6784518Z   SKIP_FORMAT_BUCK_CHECKS: 1
+2026-12-23T15:51:25.6784736Z   GTEST_COLOR: 1
+2026-12-23T15:51:25.6784927Z   CTEST_OUTPUT_ON_FAILURE: 1
+2026-12-23T15:51:25.6785339Z   ZLIB_DOWNLOAD_PREFIX: https://github.com/meta/rocksdb/releases/download/third-party-deps/zlib-
+2026-12-23T15:51:25.6785903Z   BZIP2_DOWNLOAD_PREFIX: https://github.com/meta/rocksdb/releases/download/third-party-deps/bzip2-
+2026-12-23T15:51:25.6786802Z   SNAPPY_DOWNLOAD_PREFIX: https://github.com/meta/rocksdb/releases/download/third-party-deps/snappy-
+2026-12-23T15:51:25.6787554Z   LZ4_DOWNLOAD_PREFIX: https://github.com/meta/rocksdb/releases/download/third-party-deps/lz4-
+2026-12-23T15:51:25.6788103Z   ZSTD_DOWNLOAD_PREFIX: https://github.com/meta/rocksdb/releases/download/third-party-deps/zstd-
+2026-12-23T15:51:25.6788553Z   CCACHE_DIR: /home/runner/work/rocksdb/rocksdb/.ccache
+2026-12-23T15:55:26.9137634Z   Generating 1 shards for write_controller_test (4 tests, shard_size=10)
+2026-12-23T15:55:26.9178708Z   Generating 256 shards for transaction_test (3616 tests, shard_size=10)
+2026-12-23T15:55:26.9227139Z   Generating 48 shards for write_committed_transaction_ts_test (480 tests, shard_size=10)
+2026-12-23T15:55:26.9233524Z   Generating 2 shards for write_prepared_transaction_seqno_test (15 tests, shard_size=10)
+2026-12-23T15:55:26.9261943Z   Generating 13 shards for write_callback_test (129 tests, shard_size=10)
+2026-12-23T15:55:26.9295579Z   Generating 23 shards for write_unprepared_transaction_test (224 tests, shard_size=10)
+2026-12-23T15:55:26.9391019Z   Generating 93 shards for write_prepared_transaction_test (929 tests, shard_size=10)
+2026-12-23T15:55:27.0476448Z   Generating 256 shards for table_test (10055 tests, shard_size=10)
+2026-12-23T15:55:27.1261548Z make[2]: Leaving directory '/__w/rocksdb/rocksdb'
+2026-12-23T15:55:27.1284174Z make[1]: Leaving directory '/__w/rocksdb/rocksdb'
+2026-12-23T15:55:27.1301672Z if test "100%" != 1                                  \
+2026-12-23T15:55:27.1302169Z     && (build_tools/gnu_parallel --gnu --help 2>/dev/null) |                    \
+2026-12-23T15:55:27.1302627Z         grep -q 'GNU Parallel';                                 \
+2026-12-23T15:55:27.1302996Z then                                                            \
+2026-12-23T15:55:27.1303323Z     make gen_check_scripts;                                  \
+2026-12-23T15:55:27.1303641Z     make T="$t" check_0;                       \
+2026-12-23T15:55:27.1303925Z else                                                            \
+2026-12-23T15:55:27.1318342Z     for t in  cache_test  cache_reservation_manager_test  compressed_secondary_cache_test  lru_cache_test  s3fifo_cache_test  tiered_secondary_cache_test  blob_counting_iterator_test  blob_file_addition_test  blob_file_builder_test  blob_file_cache_test  blob_file_garbage_test  blob_file_reader_test  blob_garbage_meter_test  blob_source_test  db_blob_basic_test  db_blob_direct_write_test  db_blob_compaction_test  db_blob_corruption_test  db_blob_index_test  column_family_test  compact_files_test  clipping_iterator_test  compaction_iterator_test  compaction_job_test  compaction_job_stats_test  compaction_picker_test  compaction_service_test  tiered_compaction_test  comparator_db_test  corruption_test  cuckoo_table_db_test  db_basic_test  db_block_cache_test  db_bloom_filter_test  db_compaction_abort_test  db_compaction_filter_test  db_compaction_test  db_clip_test  db_split_merge_test  db_dynamic_level_test  db_encryption_test  db_etc2_test  db_etc3_test  db_flush_test  db_follower_test  db_readonly_with_timestamp_test  db_with_timestamp_basic_test  import_column_family_test  db_inplace_update_test  db_io_failure_test  db_iter_test  db_iter_stress_test  db_iterator_test  db_kv_checksum_test  db_log_iter_test  db_memtable_test  db_merge_operator_test  db_merge_operand_test  db_open_with_config_test  db_options_test  db_properties_test  db_range_del_test  db_rate_limiter_test  db_secondary_test  db_sst_test  db_statistics_test  db_table_properties_test  db_tailing_iter_test  db_test  db_logical_block_size_cache_test  db_universal_compaction_test  db_wal_test  db_with_timestamp_compaction_test  db_write_buffer_manager_test  db_write_test  dbformat_test  deletefile_test  error_handler_fs_test  external_sst_file_basic_test  external_sst_file_test  fault_injection_test  file_indexer_test  filename_test  flush_job_test  listener_test  log_test  manual_compaction_test  memtable_list_test  merge_helper_test  merge_test  multi_cf_iterator_test  obsolete_files_test  options_file_test  perf_context_test  periodic_task_scheduler_test  plain_table_db_test  prefix_test  repair_test  range_del_aggregator_test  range_tombstone_fragmenter_test  seqno_time_test  table_properties_collector_test  version_builder_test  version_edit_test  version_set_test  wal_manager_test  db_lazy_entity_test  db_wide_basic_test  db_wide_blob_direct_write_test  wide_column_serialization_test  wide_columns_helper_test  write_batch_test  write_callback_test  write_controller_test  db_stress_structured_key_value_test  env_basic_test  env_test  io_posix_test  mock_env_test  delete_scheduler_test  prefetch_test  random_access_file_reader_test  auto_roll_logger_test  env_logger_test  event_logger_test  arena_test  memory_allocator_test  inlineskiplist_test  skiplist_test  write_buffer_manager_test  histogram_test  iostats_context_test  statistics_test  stats_history_test  configurable_test  customizable_test  options_settable_test  options_test  block_based_table_reader_test  block_test  builtin_index_factory_test  data_block_hash_index_test  full_filter_block_test  partitioned_filter_block_test  cleanable_test  cuckoo_table_builder_test  cuckoo_table_reader_test  merger_test  sst_file_reader_test  table_test  block_fetcher_test  testutil_test  compression_test  block_cache_trace_analyzer_test  io_tracer_parser_test  ldb_cmd_test  reduce_levels_test  sst_dump_test  trace_analyzer_test  block_cache_tracer_test  io_tracer_test  autovector_test  bloom_test  coding_test  crc32c_test  defer_test  dynamic_bloom_test  filelock_test  file_reader_writer_test  hash_test  heap_test  interval_test  io_dispatcher_test  random_test  rate_limiter_test  repeatable_thread_test  ribbon_test  slice_test  slice_transform_test  timer_queue_test  timer_test  thread_list_test  thread_local_test  udt_util_test  work_queue_test  agg_merge_test  backup_engine_test  blob_db_test  cassandra_format_test  cassandra_functional_test  cassandra_row_merge_test  cassandra_serialize_test  checkpoint_test  live_tuner_test  copy_engine_test  sorted_run_builder_test  env_timed_test  fault_injection_fs_test  memory_test  stringappend_test  object_registry_test  option_change_migration_test  options_util_test  hash_table_test  persistent_cache_test  cache_simulator_test  sim_cache_test  compact_for_tiering_collector_test  compact_on_deletion_collector_test  optimistic_transaction_test  range_locking_test  transaction_test  point_lock_manager_test  point_lock_manager_stress_test  write_prepared_transaction_test  write_prepared_transaction_seqno_test  write_unprepared_transaction_test  write_committed_transaction_ts_test  timestamped_snapshot_test  ttl_test  trie_index_db_test  trie_index_test  types_util_test  util_merge_operators_test  write_batch_with_index_test  c_test ; do                                       \
+2026-12-23T15:55:27.1332850Z       echo "===== Running $t (`date`)"; ./$t || exit 1; done;          \
+2026-12-23T15:55:27.1333392Z     for t in check-all-python ldb_tests db_crashtest_tests rocksdb_dump_test; do                                 \
+2026-12-23T15:55:27.1333899Z       echo "===== Running $t (`date`)"; make $t || exit 1; done;    \
+2026-12-23T15:55:27.1334219Z fi
+2026-12-23T15:55:27.1930836Z make[1]: Entering directory '/__w/rocksdb/rocksdb'
+2026-12-23T15:55:27.1946621Z $DEBUG_LEVEL is 1, $LIB_MODE is shared
+2026-12-23T15:55:30.2715494Z Makefile:194: Warning: Compiling in debug mode. Don't use the resulting binary in production
+2026-12-23T15:55:30.3482447Z Linux 07610f4fd3e5 7.0.0-1024-azure #25-Ubuntu SMP PREEMPT Wed Dec  2 14:21:04 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux
+2026-12-23T15:55:30.3666951Z Ubuntu clang version 21.1.8 (++20251221032922+2078da43e25a-1~exp1~20251221153059.70) Target: x86_64-pc-linux-gnu Thread model: posix InstalledDir: /usr/lib/llvm-21/bin
+2026-12-23T15:55:30.3863224Z Ubuntu clang version 21.1.8 (++20251221032922+2078da43e25a-1~exp1~20251221153059.70) Target: x86_64-pc-linux-gnu Thread model: posix InstalledDir: /usr/lib/llvm-21/bin
+2026-12-23T15:55:30.3910665Z Using ccache: /usr/bin/ccache
+2026-12-23T15:55:30.5586833Z mkdir -p t; \
+2026-12-23T15:55:30.5587219Z idx=0; \
+2026-12-23T15:55:30.5587597Z for tgt in check-all-python ldb_tests db_crashtest_tests rocksdb_dump_test; do \
+2026-12-23T15:55:30.5588083Z 	if [ -z "3" ] || [ $(( idx % 3 )) -eq 1 ]; then \
+2026-12-23T15:55:30.5588382Z 		s=t/run-$tgt; \
+2026-12-23T15:55:30.5588598Z 		printf '%s\n' \
+2026-12-23T15:55:30.5588806Z 			'#!/bin/sh' \
+2026-12-23T15:55:30.5589059Z 			'# Generated by `make gen_check_scripts`.' \
+2026-12-23T15:55:30.5589337Z 			"t=$tgt" \
+2026-12-23T15:55:30.5589662Z 			'# Drop the parent jobserver from MAKEFLAGS (its fds are lost through' \
+2026-12-23T15:55:30.5590541Z 			'# gnu_parallel, causing a spurious warning); keep overrides after "--".' \
+2026-12-23T15:55:30.5591153Z 			'MAKEFLAGS=$(printf "%s" "$MAKEFLAGS" | sed -e "s/ --jobserver-auth=[^ ]*//g" -e "s/ --jobserver-fds=[^ ]*//g" -e "s/ -j[0-9]*//g")' \
+2026-12-23T15:55:30.5591648Z 			'export MAKEFLAGS' \
+2026-12-23T15:55:30.5591936Z 			'echo; echo "[----------]"; echo "[ RUN      ] >>> make $t <<<"' \
+2026-12-23T15:55:30.5592343Z 			'make --no-print-directory ROCKSDB_RECURSIVE_MAKE_SAME_CONFIG=1 "$t"' \
+2026-12-23T15:55:30.5592676Z 			'rc=$?' \
+2026-12-23T15:55:30.5592876Z 			'if [ "$rc" = 0 ]; then' \
+2026-12-23T15:55:30.5593103Z 			'  echo "[       OK ] >>> make $t <<<"' \
+2026-12-23T15:55:30.5593351Z 			'else' \
+2026-12-23T15:55:30.5593537Z 			'  echo "[  FAILED  ] >>> make $t <<<"' \
+2026-12-23T15:55:30.5593775Z 			'fi' \
+2026-12-23T15:55:30.5593953Z 			'echo "[----------]"' \
+2026-12-23T15:55:30.5594160Z 			'exit $rc' \
+2026-12-23T15:55:30.5594352Z 			> $s; \
+2026-12-23T15:55:30.5594541Z 		chmod a=rx $s; \
+2026-12-23T15:55:30.5594733Z 	fi; \
+2026-12-23T15:55:30.5594912Z 	idx=$((idx + 1)); \
+2026-12-23T15:55:30.5595107Z done
+2026-12-23T15:55:30.5625624Z make[1]: Leaving directory '/__w/rocksdb/rocksdb'
+2026-12-23T15:55:30.5653972Z make[1]: Entering directory '/__w/rocksdb/rocksdb'
+2026-12-23T15:55:30.5669658Z $DEBUG_LEVEL is 1, $LIB_MODE is shared
+2026-12-23T15:55:33.6180640Z Makefile:194: Warning: Compiling in debug mode. Don't use the resulting binary in production
+2026-12-23T15:55:33.6965473Z Linux 07610f4fd3e5 7.0.0-1024-azure #25-Ubuntu SMP PREEMPT Wed Dec  2 14:21:04 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux
+2026-12-23T15:55:33.7149346Z Ubuntu clang version 21.1.8 (++20251221032922+2078da43e25a-1~exp1~20251221153059.70) Target: x86_64-pc-linux-gnu Thread model: posix InstalledDir: /usr/lib/llvm-21/bin
+2026-12-23T15:55:33.7346567Z Ubuntu clang version 21.1.8 (++20251221032922+2078da43e25a-1~exp1~20251221153059.70) Target: x86_64-pc-linux-gnu Thread model: posix InstalledDir: /usr/lib/llvm-21/bin
+2026-12-23T15:55:33.7393511Z Using ccache: /usr/bin/ccache
+2026-12-23T15:55:33.9070332Z 
+2026-12-23T15:55:33.9071308Z To monitor subtest <duration,pass/fail,name>,
+2026-12-23T15:55:33.9071679Z   run "make watch-log" in a separate window
+2026-12-23T15:55:33.9071880Z 
+2026-12-23T15:55:34.1957318Z 
+2026-12-23T15:55:34.1958125Z Computers / CPU cores / Max jobs to run
+2026-12-23T15:55:34.1958792Z 1:local / 32 / 32
+2026-12-23T15:55:34.1959013Z 
+2026-12-23T15:55:34.1959427Z Computer:jobs running/jobs completed/%of started jobs/Average seconds to complete
+2026-12-23T15:55:34.1960191Z ETA: 0s Left: 1082 AVG: 0.00s  local:32/0/100%/0.0s 
+2026-12-23T15:56:04.0138115Z ETA: 0s Left: 901 AVG: 0.00s  local:32/181/100%/0.2s 
+2026-12-23T15:56:34.0288523Z ETA: 77s Left: 781 AVG: 0.10s  local:32/301/100%/0.2s 
+2026-12-23T15:57:04.0648283Z ETA: 90s Left: 734 AVG: 0.17s  local:32/348/100%/0.3s 
+2026-12-23T15:57:34.5338563Z ETA: 95s Left: 622 AVG: 0.20s  local:32/460/100%/0.3s 
+2026-12-23T15:57:35.3085392Z [0;33mNote: This is test shard 5 of 14.
+2026-12-23T15:57:35.3087173Z [m[0;32m[==========] [mRunning 10 tests from 4 test cases.
+2026-12-23T15:57:35.3088463Z [0;32m[----------] [mGlobal test environment set-up.
+2026-12-23T15:57:35.3090626Z [0;32m[----------] [m6 tests from DBErrorHandlingFSTest
+2026-12-23T15:57:35.3091963Z [0;32m[ RUN      ] [mDBErrorHandlingFSTest.RetryableFlushErrorWithWriterStalledOnFlush
+2026-12-23T15:57:35.3093642Z [0;32m[       OK ] [mDBErrorHandlingFSTest.RetryableFlushErrorWithWriterStalledOnFlush (2204 ms)
+2026-12-23T15:57:35.3095088Z [0;32m[ RUN      ] [mDBErrorHandlingFSTest.CompactionWriteError
+2026-12-23T15:57:35.3096483Z [0;32m[       OK ] [mDBErrorHandlingFSTest.CompactionWriteError (2142 ms)
+2026-12-23T15:57:35.3097752Z [0;32m[ RUN      ] [mDBErrorHandlingFSTest.AutoRecoveryEscalationSwitchesWAL
+2026-12-23T15:57:35.3099120Z [0;32m[       OK ] [mDBErrorHandlingFSTest.AutoRecoveryEscalationSwitchesWAL (1191 ms)
+2026-12-23T15:57:35.3100494Z [0;32m[ RUN      ] [mDBErrorHandlingFSTest.WALWriteRetryableErrorAutoRecover2
+2026-12-23T15:57:35.3102667Z [0;32m[       OK ] [mDBErrorHandlingFSTest.WALWriteRetryableErrorAutoRecover2 (333 ms)
+2026-12-23T15:57:35.3104131Z [0;32m[ RUN      ] [mDBErrorHandlingFSTest.FileScopedErrorOnOlderWALSkipsExactWriter
+2026-12-23T15:57:35.3105791Z [0;32m[       OK ] [mDBErrorHandlingFSTest.FileScopedErrorOnOlderWALSkipsExactWriter (1172 ms)
+2026-12-23T15:57:35.3107702Z [0;32m[ RUN      ] [mDBErrorHandlingFSTest.FatalRecoveryErrorClearedByListenerAllowsRetryAndRecovery
+2026-12-23T15:57:35.3108788Z db/error_handler_fs_test.cc:8853: Failure
+2026-12-23T15:57:35.3109387Z Value of: listener->HandledFatalError()
+2026-12-23T15:57:35.3109962Z   Actual: false
+2026-12-23T15:57:35.3110380Z Expected: true
+2026-12-23T15:57:35.3111658Z [0;31m[  FAILED  ] [mDBErrorHandlingFSTest.FatalRecoveryErrorClearedByListenerAllowsRetryAndRecovery (1110 ms)
+2026-12-23T15:57:35.3113247Z [0;32m[----------] [m6 tests from DBErrorHandlingFSTest (8153 ms total)
+2026-12-23T15:57:35.3113874Z 
+2026-12-23T15:57:35.3114321Z [0;32m[----------] [m2 tests from DBManifestErrorQuarantineTest
+2026-12-23T15:57:35.3115596Z [0;32m[ RUN      ] [mDBManifestErrorQuarantineTest.DirectClearStopsOnFatalManifestError
+2026-12-23T15:57:35.3117408Z [0;32m[       OK ] [mDBManifestErrorQuarantineTest.DirectClearStopsOnFatalManifestError (160 ms)
+2026-12-23T15:57:35.3118910Z [0;32m[ RUN      ] [mDBManifestErrorQuarantineTest.CompactFilesCommitReportsOwnError
+2026-12-23T15:57:35.3120558Z [0;32m[       OK ] [mDBManifestErrorQuarantineTest.CompactFilesCommitReportsOwnError (329 ms)
+2026-12-23T15:57:35.3121930Z [0;32m[----------] [m2 tests from DBManifestErrorQuarantineTest (490 ms total)
+2026-12-23T15:57:35.3122539Z 
+2026-12-23T15:57:35.3123109Z [0;32m[----------] [m1 test from DBErrorHandlingManualWALFlushTest
+2026-12-23T15:57:35.3124353Z [0;32m[ RUN      ] [mDBErrorHandlingManualWALFlushTest.SoftErrorHardWALErrorInWindow
+2026-12-23T15:57:35.3125899Z [0;32m[       OK ] [mDBErrorHandlingManualWALFlushTest.SoftErrorHardWALErrorInWindow (11548 ms)
+2026-12-23T15:57:35.3127601Z [0;32m[----------] [m1 test from DBErrorHandlingManualWALFlushTest (11548 ms total)
+2026-12-23T15:57:35.3128277Z 
+2026-12-23T15:57:35.3128871Z [0;32m[----------] [m1 test from DBErrorHandlingFSTest/DBErrorHandlingFencingTest
+2026-12-23T15:57:35.3130209Z [0;32m[ RUN      ] [mDBErrorHandlingFSTest/DBErrorHandlingFencingTest.CompactionWriteFenced/0
+2026-12-23T15:57:35.3131653Z [0;32m[       OK ] [mDBErrorHandlingFSTest/DBErrorHandlingFencingTest.CompactionWriteFenced/0 (1128 ms)
+2026-12-23T15:57:35.3133065Z [0;32m[----------] [m1 test from DBErrorHandlingFSTest/DBErrorHandlingFencingTest (1128 ms total)
+2026-12-23T15:57:35.3133705Z 
+2026-12-23T15:57:35.3134047Z [0;32m[----------] [mGlobal test environment tear-down
+2026-12-23T15:57:35.3134927Z [0;32m[==========] [m10 tests from 4 test cases ran. (21319 ms total)
+2026-12-23T15:57:35.3135613Z [0;32m[  PASSED  ] [m9 tests.
+2026-12-23T15:57:35.3136773Z [0;31m[  FAILED  ] [m1 test, listed below:
+2026-12-23T15:57:35.3137932Z [0;31m[  FAILED  ] [mDBErrorHandlingFSTest.FatalRecoveryErrorClearedByListenerAllowsRetryAndRecovery
+2026-12-23T15:57:35.3138715Z 
+2026-12-23T15:57:35.3138856Z  1 FAILED TEST
+2026-12-23T15:58:04.0130739Z ETA: 94s Left: 515 AVG: 0.21s  local:32/567/100%/0.3s 
+2026-12-23T15:58:34.0199428Z ETA: 87s Left: 419 AVG: 0.23s  local:32/663/100%/0.3s 
+2026-12-23T15:59:04.0829124Z ETA: 83s Left: 354 AVG: 0.25s  local:32/728/100%/0.3s 
+2026-12-23T15:59:34.2671948Z ETA: 92s Left: 345 AVG: 0.28s  local:32/737/100%/0.3s 
+2026-12-23T16:00:04.0457889Z ETA: 54s Left: 200 AVG: 0.27s  local:32/882/100%/0.3s 
+2026-12-23T16:00:34.0426799Z ETA: 37s Left: 133 AVG: 0.28s  local:32/949/100%/0.3s 
+2026-12-23T16:01:04.1708060Z ETA: 1s Left: 6 AVG: 0.28s  local:6/1076/100%/0.3s 
+2026-12-23T16:01:34.3651791Z ETA: 0s Left: 3 AVG: 0.31s  local:3/1079/100%/0.3s 
+2026-12-23T16:02:04.4131907Z ETA: 0s Left: 1 AVG: 0.33s  local:1/1081/100%/0.4s 
+2026-12-23T16:02:28.0081892Z ETA: 0s Left: 0 AVG: 0.35s  local:0/1082/100%/0.4s 
+2026-12-23T16:02:28.0137545Z Seq	Host	Starttime	JobRuntime	Send	Receive	Exitval	Signal	Command
+2026-12-23T16:02:28.0138327Z 424	:	1798041433.805	    21.501	0	0	1	0	t/run-error_handler_fs_test-shard-4 >& t/log-run-error_handler_fs_test-shard-4 || bash -c "cat t/log-run-error_handler_fs_test-shard-4; exit $?"
+2026-12-23T16:02:28.0142032Z make[1]: *** [Makefile:1098: check_0] Error 1
+2026-12-23T16:02:28.0142329Z make[1]: Leaving directory '/__w/rocksdb/rocksdb'
+2026-12-23T16:02:28.0164302Z make: *** [Makefile:1166: check] Error 2
+2026-12-23T16:02:28.0257649Z ##[error]Process completed with exit code 2.
+2026-12-23T16:02:28.0310857Z Prepare all required actions
+2026-12-23T16:02:28.0337819Z ##[group]Run ./.github/actions/teardown-ccache
+2026-12-23T16:02:28.0338096Z env:
+2026-12-23T16:02:28.0338279Z   ONLY_JOB: 
+2026-12-23T16:02:28.0338486Z   GTEST_THROW_ON_FAILURE: 0
+2026-12-23T16:02:28.0338722Z   SKIP_FORMAT_BUCK_CHECKS: 1
+2026-12-23T16:02:28.0338941Z   GTEST_COLOR: 1
+2026-12-23T16:02:28.0339159Z   CTEST_OUTPUT_ON_FAILURE: 1
+2026-12-23T16:02:28.0339580Z   ZLIB_DOWNLOAD_PREFIX: https://github.com/meta/rocksdb/releases/download/third-party-deps/zlib-
+2026-12-23T16:02:28.0340172Z   BZIP2_DOWNLOAD_PREFIX: https://github.com/meta/rocksdb/releases/download/third-party-deps/bzip2-
+2026-12-23T16:02:28.0340755Z   SNAPPY_DOWNLOAD_PREFIX: https://github.com/meta/rocksdb/releases/download/third-party-deps/snappy-
+2026-12-23T16:02:28.0341350Z   LZ4_DOWNLOAD_PREFIX: https://github.com/meta/rocksdb/releases/download/third-party-deps/lz4-
+2026-12-23T16:02:28.0341937Z   ZSTD_DOWNLOAD_PREFIX: https://github.com/meta/rocksdb/releases/download/third-party-deps/zstd-
+2026-12-23T16:02:28.0342384Z   CCACHE_DIR: /home/runner/work/rocksdb/rocksdb/.ccache
+2026-12-23T16:02:28.0342706Z   CCACHE_BASEDIR: /home/runner/work/rocksdb/rocksdb
+2026-12-23T16:02:28.0342986Z   CCACHE_NOHASHDIR: true
+2026-12-23T16:02:28.0343225Z   CCACHE_COMPILERCHECK: content
+2026-12-23T16:02:28.0343786Z   CCACHE_SLOPPINESS: clang_index_store,file_stat_matches,include_file_ctime,include_file_mtime,ivfsoverlay,pch_defines,modules,system_headers,time_macros
+2026-12-23T16:02:28.0344353Z   CCACHE_MAXSIZE: 4G
+2026-12-23T16:02:28.0344569Z   PORTABLE: 1
+2026-12-23T16:02:28.0344768Z ##[endgroup]
+2026-12-23T16:02:28.0347809Z ##[start-action display=Trim and print ccache stats;id=__self_3.__run]
+2026-12-23T16:02:28.0363694Z ##[group]Run if [ -z "$CCACHE_DIR" ]; then
+2026-12-23T16:02:28.0364003Z [36;1mif [ -z "$CCACHE_DIR" ]; then[0m
+2026-12-23T16:02:28.0364397Z [36;1m  echo "teardown-ccache: CCACHE_DIR not set, skipping (setup-ccache may not have run)"[0m
+2026-12-23T16:02:28.0364798Z [36;1m  exit 0[0m
+2026-12-23T16:02:28.0364995Z [36;1mfi[0m
+2026-12-23T16:02:28.0365211Z [36;1m.github/scripts/ccache-trim.sh || true[0m
+2026-12-23T16:02:28.0365587Z [36;1mccache -s || echo "teardown-ccache: ccache not found, skipping stats"[0m
+2026-12-23T16:02:28.0366234Z shell: bash --noprofile --norc -e -o pipefail {0}
+2026-12-23T16:02:28.6152979Z 07610f4fd3e55a86b3bf56021374c8c1618b5a271d9be2e5a9bb5192a37c7c4b
+2026-12-23T16:02:28.6192732Z Remove container network: github_network_ecfa579377a84505a2161cf78e3c2c68
+2026-12-23T16:02:28.6197399Z ##[command]/usr/bin/docker network rm github_network_ecfa579377a84505a2161cf78e3c2c68
+2026-12-23T16:02:28.7400440Z github_network_ecfa579377a84505a2161cf78e3c2c68
+2026-12-23T16:02:28.7505607Z Cleaning up orphan processes
+2026-12-23T16:02:28.8468841Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/cache@v4, actions/checkout@v4.1.0. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

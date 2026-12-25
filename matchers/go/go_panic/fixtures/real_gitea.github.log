@@ -1,0 +1,93 @@
+﻿2026-12-22T13:09:32.3232411Z Current runner version: '2.338.2'
+2026-12-22T13:09:32.3255897Z ##[group]Runner Image Provisioner
+2026-12-22T13:09:32.3256619Z Hosted Compute Agent
+2026-12-22T13:09:32.3257106Z Version: 20261207.648
+2026-12-22T13:09:32.3257700Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+2026-12-22T13:09:32.3258318Z Build Date: 2026-12-07T12:11:09Z
+2026-12-22T13:09:32.3258894Z Worker ID: {7b3fc009-cf7a-4ccc-b902-a7b4a82718b1}
+2026-12-22T13:09:32.3259838Z Region: westus2
+2026-12-22T13:09:32.3260289Z Cloud: Azure
+2026-12-22T13:09:32.3260796Z ##[endgroup]
+2026-12-22T13:09:32.3261963Z ##[group]Operating System
+2026-12-22T13:09:32.3262510Z Ubuntu
+2026-12-22T13:09:33.0647188Z ##[group]Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+2026-12-22T13:09:33.0658865Z ##[endgroup]
+2026-12-22T13:09:37.4964639Z ##[group]Run ./.github/actions/go-setup
+2026-12-22T13:09:37.4965492Z ##[endgroup]
+2026-12-22T13:09:37.5154549Z ##[group]Run ./.github/actions/free-disk-space
+2026-12-22T13:09:37.5154859Z ##[endgroup]
+2026-12-22T13:09:37.5206752Z ##[group]Run avail=$(df --output=avail -BG / | tr -dc '0-9')
+2026-12-22T13:09:37.5248869Z ##[endgroup]
+2026-12-22T13:09:37.5438668Z ##[group]Run actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5
+2026-12-22T13:09:37.5441800Z ##[endgroup]
+2026-12-22T13:09:39.2260688Z ##[group]Run ./.github/actions/go-cache
+2026-12-22T13:09:39.2261810Z ##[endgroup]
+2026-12-22T13:09:39.2797728Z ##[group]Run actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+2026-12-22T13:09:39.2800597Z ##[endgroup]
+2026-12-22T13:09:56.0513135Z ##[group]Run actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+2026-12-22T13:09:56.0517178Z ##[endgroup]
+2026-12-22T13:10:36.3029196Z ##[group]Run make deps-backend
+2026-12-22T13:10:36.3067137Z ##[endgroup]
+2026-12-22T13:10:36.8994084Z ##[group]Run make backend
+2026-12-22T13:10:36.9027750Z ##[endgroup]
+2026-12-22T13:11:15.2405855Z ##[group]Run GITEA_TEST_DATABASE=sqlite make test-migration
+2026-12-22T13:11:15.2406257Z [36;1mGITEA_TEST_DATABASE=sqlite make test-migration[0m
+2026-12-22T13:11:15.2439455Z shell: /usr/bin/bash -e {0}
+2026-12-22T13:11:15.2439690Z env:
+2026-12-22T13:11:15.2439875Z   GOTOOLCHAIN: local
+2026-12-22T13:11:15.2440082Z   TAGS: bindata
+2026-12-22T13:11:15.2440265Z ##[endgroup]
+2026-12-22T13:11:56.8704603Z ##[group]Run GITEA_TEST_DATABASE=sqlite make test-integration
+2026-12-22T13:11:56.8704998Z [36;1mGITEA_TEST_DATABASE=sqlite make test-integration[0m
+2026-12-22T13:11:56.8737968Z shell: /usr/bin/bash -e {0}
+2026-12-22T13:11:56.8738208Z env:
+2026-12-22T13:11:56.8738400Z   GOTOOLCHAIN: local
+2026-12-22T13:11:56.8738640Z   GOTEST_FLAGS: -timeout=40m
+2026-12-22T13:11:56.8738866Z   TAGS: bindata
+2026-12-22T13:11:56.8739230Z ##[endgroup]
+2026-12-22T13:12:38.6312251Z ??? [TestLogger] 2026/12/22 13:12:38 routers/init.go:97:syncAppConfForGit() [I] re-sync repository hooks ...
+2026-12-22T13:12:38.6313270Z ??? [TestLogger] 2026/12/22 13:12:38 routers/init.go:100:syncAppConfForGit() [I] re-write ssh public keys ...
+2026-12-22T13:12:39.3548420Z ??? [TestLogger] 2026/12/22 13:12:39 modules/ssh/ssh.go:378:createHostKey() [I] Generated SSH host key /home/runner/work/gitea/gitea/tests/integration/gitea-integration-sqlite-3478290814/data/ssh/gitea.rsa
+2026-12-22T13:12:39.3558206Z ??? [TestLogger] 2026/12/22 13:12:39 modules/ssh/ssh.go:378:createHostKey() [I] Generated SSH host key /home/runner/work/gitea/gitea/tests/integration/gitea-integration-sqlite-3478290814/data/ssh/gitea.ed25519
+2026-12-22T13:12:39.3560548Z ??? [TestLogger] 2026/12/22 13:12:39 modules/ssh/ssh.go:378:createHostKey() [I] Generated SSH host key /home/runner/work/gitea/gitea/tests/integration/gitea-integration-sqlite-3478290814/data/ssh/gitea.ecdsa
+2026-12-22T13:12:39.3564648Z ??? [TestLogger] 2026/12/22 13:12:39 modules/ssh/ssh.go:378:createHostKey() [I] Generated SSH host key /home/runner/work/gitea/gitea/tests/integration/gitea-integration-sqlite-3478290814/data/ssh/gitea.mldsa44-ed25519
+2026-12-22T13:12:39.3635528Z ??? [TestLogger] 2026/12/22 13:12:39 modules/ssh/ssh.go:283:Listen() [I] Adding SSH host key: /home/runner/work/gitea/gitea/tests/integration/gitea-integration-sqlite-3478290814/data/ssh/gitea.rsa
+2026-12-22T13:12:39.3636904Z ??? [TestLogger] 2026/12/22 13:12:39 modules/ssh/ssh.go:283:Listen() [I] Adding SSH host key: /home/runner/work/gitea/gitea/tests/integration/gitea-integration-sqlite-3478290814/data/ssh/gitea.ed25519
+2026-12-22T13:12:39.3637916Z ??? [TestLogger] 2026/12/22 13:12:39 modules/ssh/ssh.go:283:Listen() [I] Adding SSH host key: /home/runner/work/gitea/gitea/tests/integration/gitea-integration-sqlite-3478290814/data/ssh/gitea.ecdsa
+2026-12-22T13:12:39.3640690Z ??? [TestLogger] 2026/12/22 13:12:39 modules/ssh/ssh.go:283:Listen() [I] Adding SSH host key: /home/runner/work/gitea/gitea/tests/integration/gitea-integration-sqlite-3478290814/data/ssh/gitea.mldsa44-ed25519
+2026-12-22T13:12:39.3642442Z ??? [TestLogger] 2026/12/22 13:12:39 modules/ssh/init.go:33:Init() [I] SSH server started on "localhost:44833". Ciphers: default, key exchange algorithms: default, MACs: default
+2026-12-22T13:12:39.3644406Z ??? [TestLogger] 2026/12/22 13:12:39 modules/graceful/server.go:53:NewServer() [I] Starting new SSH server: tcp:localhost:44833 on PID: 8565
+2026-12-22T13:12:39.3645715Z ??? [TestLogger] 2026/12/22 13:12:39 modules/graceful/server.go:78:(*Server).ListenAndServe() [E] Unable to GetListener: listen tcp 127.0.0.1:44833: bind: address already in use
+2026-12-22T13:12:39.3646542Z ??? [TestLogger] 2026/12/22 13:12:39 modules/ssh/server.go:62:listen() [F] Failed to start SSH server: listen tcp 127.0.0.1:44833: bind: address already in use
+2026-12-22T13:12:39.3677858Z panic: non-zero exit code during testing: 1
+2026-12-22T13:12:39.3678181Z 
+2026-12-22T13:12:39.3678453Z goroutine 959 [running] {graceful_lifecycle: "with-hammer"}:
+2026-12-22T13:12:39.3678950Z gitea.dev/modules/setting.SetupGiteaTestEnv.func1(0x5e392ac8540?)
+2026-12-22T13:12:39.3679840Z 	/home/runner/work/gitea/gitea/modules/setting/testenv.go:51 +0x73
+2026-12-22T13:12:39.3680304Z gitea.dev/modules/log.Fatal({0x38e8289?, 0x5e395351f20?}, {0x5e395351f50?, 0xf?, 0x3705d5c?})
+2026-12-22T13:12:39.3680958Z 	/home/runner/work/gitea/gitea/modules/log/logger_global.go:59 +0x57
+2026-12-22T13:12:39.3681415Z gitea.dev/modules/ssh.listen(0x5e3962a65a0)
+2026-12-22T13:12:39.3681868Z 	/home/runner/work/gitea/gitea/modules/ssh/server.go:62 +0x15d
+2026-12-22T13:12:39.3682305Z gitea.dev/modules/ssh.Listen.func1()
+2026-12-22T13:12:39.3682762Z 	/home/runner/work/gitea/gitea/modules/ssh/ssh.go:304 +0x85
+2026-12-22T13:12:39.3683234Z created by gitea.dev/modules/ssh.Listen in goroutine 1
+2026-12-22T13:12:39.3683739Z 	/home/runner/work/gitea/gitea/modules/ssh/ssh.go:301 +0x872
+2026-12-22T13:12:39.3768681Z make: *** [Makefile:443: test-integration] Error 2
+2026-12-22T13:12:39.3805977Z ##[error]Process completed with exit code 2.
+2026-12-22T13:12:39.3885381Z Post job cleanup.
+2026-12-22T13:12:39.3889845Z ##[start-action display=Run actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5;id=__87c917b2-7a3c-4434-9272-f7420bfdd325.setup-go]
+2026-12-22T13:12:39.3891954Z ##[end-action id=__87c917b2-7a3c-4434-9272-f7420bfdd325.setup-go;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-12-22T13:12:39.3945337Z Post job cleanup.
+2026-12-22T13:12:39.4656315Z [command]/usr/bin/git version
+2026-12-22T13:12:39.4691675Z git version 2.56.1
+2026-12-22T13:12:39.4718355Z Temporarily overriding HOME='/home/runner/work/_temp/c3b3ba23-8682-45df-9df8-82f55bf84127' before making global git config changes
+2026-12-22T13:12:39.4720062Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-22T13:12:39.4722875Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/gitea/gitea
+2026-12-22T13:12:39.4755845Z Removing SSH command configuration
+2026-12-22T13:12:39.4760787Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-22T13:12:39.4793461Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-22T13:12:39.5631870Z /github/runner_temp/git-credentials-b94d9aa2-4dd0-431b-905c-c864ff3f5f68.config
+2026-12-22T13:12:39.5639315Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-b94d9aa2\-4dd0\-431b\-905c\-c864ff3f5f68\.config
+2026-12-22T13:12:39.5672019Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-22T13:12:39.5927678Z Removing credentials config '/home/runner/work/_temp/git-credentials-b94d9aa2-4dd0-431b-905c-c864ff3f5f68.config'
+2026-12-22T13:12:39.6085353Z Cleaning up orphan processes

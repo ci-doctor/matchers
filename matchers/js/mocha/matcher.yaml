@@ -5,4 +5,7 @@ description: >-
   assertion or error under it.
 tags: [js, test]
 match: {regex: '^\s*\d+ failing$'}
-window: {after: 20}
+window:
+  until: {regex: '^\s*\(Results\)$|^=+ Coverage summary|^[\s\x{2009}]*\[?ELIFECYCLE|^npm (ERR!|error) |^error Command failed'}
+  max_lines: 100
+  condense: {regex: '^\s*(\d+ failing$|\d+\) |[\w.]*(Error|Exception)\b.*: |[+-]\S|at .*:\d+:\d+\)?$)'}

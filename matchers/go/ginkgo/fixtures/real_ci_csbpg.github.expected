@@ -1,0 +1,42 @@
+… [111 lines elided] …
+• [FAILED] [22.570 seconds]
+SSL Postgres Bindings [It] creates a binding user
+/home/runner/work/terraform-provider-csbpg/terraform-provider-csbpg/resource_binding_user_test.go:57
+  [FAILED] Step 1/1 error: Error running apply: exit status 1
+  Error: starting transaction: x509: certificate has expired or is not yet valid: current time 2026-12-15T22:04:12Z is after 2026-11-17T14:52:42Z
+    with csbpg_binding_user.binding_user,
+    on terraform_plugin_test.tf line 61, in resource "csbpg_binding_user" "binding_user":
+    61: 		resource "csbpg_binding_user" "binding_user" {
+  In [It] at: /home/runner/work/terraform-provider-csbpg/terraform-provider-csbpg/resource_binding_user_test.go:378 @ 12/15/26 22:04:12.781
+… [52 lines elided] …
+• [FAILED] [13.112 seconds]
+SSL Postgres Bindings [It] can create multiple binding users
+/home/runner/work/terraform-provider-csbpg/terraform-provider-csbpg/resource_binding_user_test.go:151
+  [FAILED] Step 1/1 error: Error running apply: exit status 1
+  Error: starting transaction: x509: certificate has expired or is not yet valid: current time 2026-12-15T22:04:25Z is after 2026-11-17T14:52:42Z
+    with csbpg_binding_user.binding_user_1,
+    on terraform_plugin_test.tf line 61, in resource "csbpg_binding_user" "binding_user_1":
+    61: 		resource "csbpg_binding_user" "binding_user_1" {
+  Error: starting transaction: x509: certificate has expired or is not yet valid: current time 2026-12-15T22:04:25Z is after 2026-11-17T14:52:42Z
+    with csbpg_binding_user.binding_user_2,
+    on terraform_plugin_test.tf line 66, in resource "csbpg_binding_user" "binding_user_2":
+    66: 		resource "csbpg_binding_user" "binding_user_2" {
+  In [It] at: /home/runner/work/terraform-provider-csbpg/terraform-provider-csbpg/resource_binding_user_test.go:378 @ 12/15/26 22:04:25.903
+… [54 lines elided] …
+• [FAILED] [11.893 seconds]
+SSL Postgres Bindings [It] will re-attach an existing legacy user
+/home/runner/work/terraform-provider-csbpg/terraform-provider-csbpg/resource_binding_user_test.go:243
+  [FAILED] Unexpected error:
+      <x509.CertificateInvalidError>: 
+      x509: certificate has expired or is not yet valid: current time 2026-12-15T22:04:37Z is after 2026-11-17T14:52:42Z
+      {
+          Cert: {
+              Raw: [48, 130, 3, 0, 48, 130, 1, 232, 160, 3, 2, 1, 2, 2, 9, 0, 135, 149, 22, 94, 196, 185, 55, 219, 48, 13, 6, 9, 42, 134, 72, 134, 247, 13, 1, 1, 11, 5, 0, 48, 18, 49, 16, 48, 14, 6, 3, 85, 4, 3, 12, 7, 114, 111, 111, 116, 45, 99, 97, 48, 30, 23, 13, 50, 53, 49, 49, 49, 55, 49, 52, 53, 50, 52, 50, 90, 23, 13, 50, 54, 49, 49, 49, 55, 49, 52, 53, 50, 52, 50, 90, 48, 19, 49, 17, 48, 15, 6, 3, 85, 4, 3, 12, 8, 112, 111, 115, 116, 103, 114, 101, 115, 48, 130, 1, 34, 48, 13, 6, 9, 42, 134, 72, 134, 247, 13, 1, 1, 1, 5, 0, 3, 130, 1, 15, 0, 48, 130, 1, 10, 2, 130, 1, 1, 0, 180, 109, 148, 119, 158, 179, 215, 197, 146, 237, 34, 106, 234, 166, 113, 244, 254, 219, 219, 63, 39, 114, 29, 17, 140, 255, 27, 188, 233, 194, 170, 255, 184, 208, 84, 88, 239, 252, 158, 100, 215, 137, 216, 122, 198, 67, 133, 251, 59, 29, 232, 51, 30, 142, 191, 215, 24, 103, 203, 233, 48, 11, 220, 88, 130, 95, 7, 34, 205, 145, 146, 23, 36, 255, 198, 57, 227, 208, 236, 192, 64, 226, 133, 162, 193, 17, 233, 84, 164, 249, 47, 0, 111, 51, 66, 238, 244, 241, 113, 254, 78, 60, 128, 136, 166, 211, 102, 187, 5, 54, 113, 0, 4, 228, 161, 159, 67, 218, 106, 140, 252, 69, 15, 194, 129, 4, 39, 70, 24, 144, 79, 161, 213, 203, 86, 5, 214, 222, 1, 86, 219, 227, 140, 87, 222, 193, 224, 60, 103, 80, 93, 125, 213, 209, 127, 129, 138, 65, 235, 217, 244, 90, 3, 239, 120, 236, 97, 188, 32, 106, 137, 136, 204, 208, 129, 200, 13, 94, 107, 254, 30, 185, 124, 137, 9, 159, 75, 244, 126, 91, 212, 195, 94, 167, 37, 135, 11, 199, 249, 123, 75, 229, 196, 148, 177, 191, 61, 88, 222, 82, 222, 98, 236, 134, 211, 110, 150, 254, 185, 148, 38, 169, 69, 25, 68, 255, 144, 142, 7, 200, 250, 238, 32, 186, 182, 236, 94, 204, 197, 111, 35, 174, 92, 236, 69, 82, 63, 162, 95, 22, 47, 209, 18, 6, 87, 169, 2, 3, 1, 0, 1, 163, 88, 48, 86, 48, 20, 6, 3, 85, 29, 17, 4, 13, 48, 11, 130, 9, 108, 111, 99, 97, 108, 104, 111, 115, 116, 48, 29, 6, 3, 85, 29, 14, 4, 22, 4, 20, 30, 89, 111, 246, 168, 103, 216, 36, 72, 179, 101, 58, 75, 140, 73, 14, 31, 213, 105, 75, 48, 31, 6, 3, 85, 29, 35, 4, 24, 48, 22, 128, 20, 114, 13, 123, 195, 255, 27, 141, 158, 94, 41, 50, 193, 153, 9, 1, 55, 195, 40, 47, 48, 48, 13, 6, 9, 42, 134, 72, 134, 247, 13, 1, 1, 11, 5, 0, 3, 130, 1, 1, 0, 181, 192, 226, 188, 137, 33, 61, 208, 74, 231, 105, 119, 222, 247, 129, 216, 56, 112, 243, 156, 212, 127, 220, 110, 107, 74, 47, 22, 40, 20, 248, 113, 214, 207, 58, 95, 215, 119, 41, 94, 237, 173, 234, 46, 153, 115, 137, 113, 230, 103, 146, 123, 57, 76, 97, 98, 30, 253, 7, 215, 74, 10, 89, 95, 145, 179, 52, 139, 170, 123, 22, 221, 7, 252, 31, 141, 226, 254, 8, 182, 80, 32, 152, 87, 15, 114, 184, 91, 104, 137, 10, 48, 117, 195, 158, 98, 141, 189, 163, 137, 51, 115, 149, 152, 191, 151, 190, 222, 158, 127, 110, 47, 100, 244, 207, 155, 121, 41, 55, 173, 17, 101, 15, 145, 88, 122, 248, 201, 187, 211, 226, 20, 7, 7, 40, 175, 19, 15, 41, 17, 148, 207, 164, 150, 90, 165, 141, 76, 34, 35, 36, 213, 40, 208, 240, 141, 176, 156, 99, 140, 81, 69, 172, 89, 17, 116, 128, 54, 108, 223, 17, 20, 215, 4, 187, 232, 33, 189, 141, 5, 255, 142, 170, 162, 206, 207, 184, 219, 216, 252, 100, 231, 230, 168, 41, 237, 38, 227, 211, 255, 157, 201, 58, 226, 69, 23, 177, 133, 70, 130, 108, 252, 238, 188, 226, 83, 105, 164, 188, 148, 210, 175, 110, 245, 43, 95, 32, 113, 65, 96, 87, 152, 167, 115, 58, 161, 107, 178, 177, 22, 84, 92, 153, 245, 137, 207, 99, 28, 233, 18, 75, 231, 136, 10, 27, 130],
+              RawTBSCertificate: [48, 130, 1, 232, 160, 3, 2, 1, 2, 2, 9, 0, 135, 149, 22, 94, 196, 185, 55, 219, 48, 13, 6, 9, 42, 134, 72, 134, 247, 13, 1, 1, 11, 5, 0, 48, 18, 49, 16, 48, 14, 6, 3, 85, 4, 3, 12, 7, 114, 111, 111, 116, 45, 99, 97, 48, 30, 23, 13, 50, 53, 49, 49, 49, 55, 49, 52, 53, 50, 52, 50, 90, 23, 13, 50, 54, 49, 49, 49, 55, 49, 52, 53, 50, 52, 50, 90, 48, 19, 49, 17, 48, 15, 6, 3, 85, 4, 3, 12, 8, 112, 111, 115, 116, 103, 114, 101, 115, 48, 130, 1, 34, 48, 13, 6, 9, 42, 134, 72, 134, 247, 13, 1, 1, 1, 5, 0, 3, 130, 1, 15, 0, 48, 130, 1, 10, ...
+  Gomega truncated this representation as it exceeds 'format.MaxLength'.
+  Consider having the object provide a custom 'GomegaStringer' representation
+  or adjust the parameters in Gomega's 'format' package.
+  Learn more here: https://onsi.github.io/gomega/#adjusting-output
+  occurred
+  In [It] at: /home/runner/work/terraform-provider-csbpg/terraform-provider-csbpg/resource_binding_user_test.go:265 @ 12/15/26 22:04:37.805
+… [17 lines elided] …

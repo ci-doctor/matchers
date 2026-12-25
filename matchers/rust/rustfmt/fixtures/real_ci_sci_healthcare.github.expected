@@ -1,0 +1,52 @@
+… [9 lines elided] …
+Diff in /home/runner/work/sci-healthcare-contracts/sci-healthcare-contracts/contracts/registry/src/command.rs:18:
+         Self::require_admin_or_verifier(&env, &caller)?;
+         if reason_code == 0 {
+             return Err(RegistryError::MissingReasonCode);
+-    }
++        }
+         let mut provider = read_provider(&env, &provider_addr)?;
+         if !ProviderStatus::is_transition_allowed(provider.status, status) {
+Diff in /home/runner/work/sci-healthcare-contracts/sci-healthcare-contracts/contracts/registry/src/command.rs:27:
+         let prev_status = provider.status;
+         if prev_status == ProviderStatus::Pending {
+             Self::release_registration_deposit(
+-            &env,
++                &env,
+                 &provider_addr,
+                 status == ProviderStatus::Suspended,
+-        )?;
+-    }
++            )?;
++        }
+         provider.status = status;
+         provider.reason_code = reason_code;
+         write_provider(&env, &provider_addr, &provider);
+Diff in /home/runner/work/sci-healthcare-contracts/sci-healthcare-contracts/contracts/registry/src/command.rs:46:
+                     let count = storage::read_country_count(&env, country);
+                     storage::write_country_at(&env, country, count, &provider_addr);
+                     storage::write_country_count(&env, country, &(count + 1));
+-        }
++                }
+                 (ProviderStatus::Active, _) => {
+                     let total = storage::read_country_count(&env, country);
+                     let mut idx = None;
+Diff in /home/runner/work/sci-healthcare-contracts/sci-healthcare-contracts/contracts/registry/src/command.rs:55:
+                             if addr == provider_addr {
+                                 idx = Some(i);
+                                 break;
+-    }  (×3)
++                            }
++                        }
++                    }
+                     if let Some(i) = idx {
+                         let last_idx = total.saturating_sub(1);
+                         if i != last_idx {
+Diff in /home/runner/work/sci-healthcare-contracts/sci-healthcare-contracts/contracts/registry/src/command.rs:65:
+                                 storage::read_country_at(&env, country, last_idx)
+                             {
+                                 storage::write_country_at(&env, country, i, &last_addr);
+-    }  (×2)
++                            }
++                        }
+… [32 lines elided] …

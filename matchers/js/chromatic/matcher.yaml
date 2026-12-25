@@ -1,0 +1,11 @@
+schema: 1
+id: chromatic
+description: >-
+  Chromatic, visual tests of Storybook stories - stories that render with an error or changed
+  look, a Storybook that did not build, or a missing or rejected project token (setup, not UI).
+tags: [js, ui, visual]
+match: {regex: '^\d\d:\d\d:\d\d\.\d{3} (✖ |The CLI tried to run your .+ script, but the command failed)'}
+window:
+  before: 3
+  until: {regex: 'Runtime metadata:|Please provide us with the above|^\s+ℹ Build command:|^\d\d:\d\d:\d\d\.\d{3} [ℹ⚠]|^##\[error\]'}
+  max_lines: 90

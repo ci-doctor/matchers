@@ -1,0 +1,22 @@
+… [16 lines elided] …
+##[error]Expected: "<p title=\"Hono - /about\">Hono - /about 1</p>"
+Received: "<p title=\"&lt;Hono&gt; - /about\">&lt;Hono&gt; - /about 1</p>"
+      at <anonymous> (D:\a\hono\hono\runtime-tests\bun\index.test.tsx:143:30)
+138 |     batch(() => {
+139 |       siteName.value = 'Hono'
+140 |     })
+141 |     expect(effectCount).toBe(0)
+142 |     const res = await app.request('http://localhost/about')
+143 |     expect(await res.text()).toBe('<p title="Hono - /about">Hono - /about 1</p>')
+                                   ^
+error: expect(received).toBe(expected)
+Expected: "<p title=\"Hono - /about\">Hono - /about 1</p>"
+Received: "<p title=\"&lt;Hono&gt; - /about\">&lt;Hono&gt; - /about 1</p>"
+      at <anonymous> (D:\a\hono\hono\runtime-tests\bun\index.test.tsx:143:30)
+(fail) JSX Signal > Should not run the effect in a component
+(pass) JSX Middleware > Should return rendered HTML
+(pass) JSX Middleware > Should return rendered HTML with nest
+(pass) JSX Middleware > Should return rendered HTML with Layout
+(pass) streaming > stream > Should call onAbort [32.00ms]
+(pass) streaming > stream > Should not be called onAbort if already closed
+… [76 lines elided] …

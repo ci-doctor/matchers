@@ -1,0 +1,693 @@
+﻿2026-11-14T16:56:45.8090034Z Current runner version: '2.338.2'
+2026-11-14T16:56:45.8111134Z ##[group]Runner Image Provisioner
+2026-11-14T16:56:45.8111862Z Hosted Compute Agent
+2026-11-14T16:56:45.8112423Z Version: 20261103.629
+2026-11-14T16:56:45.8112944Z Commit: 15dbd9ccb5dbf34fae002b6ed1a2670f52df37bc
+2026-11-14T16:56:45.8113750Z Build Date: 2026-11-03T17:26:59Z
+2026-11-14T16:56:45.8114347Z Worker ID: {e5ccfc38-111f-47b0-b599-08775927da99}
+2026-11-14T16:56:45.8114934Z Region: westus2
+2026-11-14T16:56:49.2666926Z ##[error]File content differs from formatting output
+2026-11-14T16:56:49.2668006Z ##[error]File content differs from formatting output
+2026-11-14T16:56:49.2669080Z ##[error]File content differs from formatting output
+2026-11-14T16:56:49.2670186Z ##[error]File content differs from formatting output
+2026-11-14T16:56:49.2671319Z biome.json:2:13 deserialize ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+2026-11-14T16:56:49.2674033Z 
+2026-11-14T16:56:49.2674352Z   i The configuration schema version does not match the CLI version 2.6.6
+2026-11-14T16:56:49.2674871Z   
+2026-11-14T16:56:49.2675196Z     1 │ {
+2026-11-14T16:56:49.2675673Z   > 2 │ 	"$schema": "https://biomejs.dev/schemas/2.5.7/schema.json",
+2026-11-14T16:56:49.2676248Z       │ 	           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-11-14T16:56:49.2676698Z     3 │ 	"assist": {
+2026-11-14T16:56:49.2677051Z     4 │ 		"actions": {
+2026-11-14T16:56:49.2677359Z   
+2026-11-14T16:56:49.2677645Z   i   Expected:                     2.6.6
+2026-11-14T16:56:49.2678021Z       Found:                        2.5.7
+2026-11-14T16:56:49.2678372Z   
+2026-11-14T16:56:49.2678643Z   
+2026-11-14T16:56:49.2679025Z   i Run the command biome migrate to migrate the configuration file.
+2026-11-14T16:56:49.2679491Z   
+2026-11-14T16:56:49.2679635Z 
+2026-11-14T16:56:49.2680122Z packages/zarrita/src/codecs/cast_value.ts:156:33 lint/complexity/useMathMinMax  FIXABLE  ━━━━━━━━━━━
+2026-11-14T16:56:49.2680609Z 
+2026-11-14T16:56:49.2680947Z   ! This ternary is selecting the smaller of the same two operands, which can be simplified.
+2026-11-14T16:56:49.2681502Z   
+2026-11-14T16:56:49.2681828Z     154 │ 	switch (outOfRange) {
+2026-11-14T16:56:49.2682243Z     155 │ 		case "clamp":
+2026-11-14T16:56:49.2683134Z   > 156 │ 			return (v) => (v < lo ? lo : v > hi ? hi : v);
+2026-11-14T16:56:49.2683821Z         │ 			                             ^^^^^^^^^^^^^^^
+2026-11-14T16:56:49.2684870Z     157 │ 		case "wrap":
+2026-11-14T16:56:49.2685254Z     158 │ 			return (v) =>
+2026-11-14T16:56:49.2685571Z   
+2026-11-14T16:56:49.2686055Z   i Dedicated min/max functions like Math.min() are clearer and more concise for this purpose.
+2026-11-14T16:56:49.2686632Z   
+2026-11-14T16:56:49.2686941Z   i Unsafe fix: Use Math.min() instead.
+2026-11-14T16:56:49.2687305Z   
+2026-11-14T16:56:49.2687641Z     154 154 │     switch (outOfRange) {
+2026-11-14T16:56:49.2688126Z     155 155 │       case "clamp":
+2026-11-14T16:56:49.2688893Z     156     │ - → → → return·(v)·=>·(v·<·lo·?·lo·:·v·>·hi·?·hi·:·v);
+2026-11-14T16:56:49.2689528Z         156 │ + → → → return·(v)·=>·(v·<·lo·?·lo·:·Math.min(v·,·hi));
+2026-11-14T16:56:49.2690020Z     157 157 │       case "wrap":
+2026-11-14T16:56:49.2690655Z     158 158 │         return (v) =>
+2026-11-14T16:56:49.2691035Z   
+2026-11-14T16:56:49.2691191Z 
+2026-11-14T16:56:49.2691679Z packages/zarrita/src/hierarchy.ts:87:62 lint/style/noNonNullAssertion ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+2026-11-14T16:56:49.2692162Z 
+2026-11-14T16:56:49.2692318Z   ! Forbidden non-null assertion.
+2026-11-14T16:56:49.2692666Z   
+2026-11-14T16:56:49.2692976Z     85 │ ): number[] {
+2026-11-14T16:56:49.2693541Z     86 │ 	let rank = new Map(axes.map((axis, i) => [axis, i]));
+2026-11-14T16:56:49.2694218Z   > 87 │ 	return order.filter((axis) => rank.has(axis)).map((axis) => rank.get(axis)!);
+2026-11-14T16:56:49.2694869Z        │ 	                                                            ^^^^^^^^^^^^^^^
+2026-11-14T16:56:49.2695330Z     88 │ }
+2026-11-14T16:56:49.2695631Z     89 │ 
+2026-11-14T16:56:49.2695927Z   
+2026-11-14T16:56:49.2696775Z   i A non-null assertion tells TypeScript to ignore a possible null or undefined value. If the value is missing at runtime, the code fails with an error that the compiler could not catch.
+2026-11-14T16:56:49.2697773Z   
+2026-11-14T16:56:49.2698386Z   i Check that the value is defined before using it, for example with an if statement or optional chaining, instead of asserting it.
+2026-11-14T16:56:49.2699080Z   
+2026-11-14T16:56:49.2699237Z 
+2026-11-14T16:56:49.2699701Z .github/dependabot.yml format ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+2026-11-14T16:56:49.2700150Z 
+2026-11-14T16:56:49.2700371Z   × File content differs from formatting output
+2026-11-14T16:56:49.2700770Z   
+2026-11-14T16:56:49.2701157Z     16 16 │           dependency-type: "development"
+2026-11-14T16:56:49.2701623Z     17 17 │           update-types:
+2026-11-14T16:56:49.2702035Z     18    │ - ········-·"patch"
+2026-11-14T16:56:49.2702427Z     19    │ - ········-·"minor"
+2026-11-14T16:56:49.2702817Z        18 │ + ··········-·"patch"
+2026-11-14T16:56:49.2703228Z        19 │ + ··········-·"minor"
+2026-11-14T16:56:49.2703730Z     20 20 │         prod-dependencies:
+2026-11-14T16:56:49.2704246Z     21 21 │           dependency-type: "production"
+2026-11-14T16:56:49.2704699Z     22 22 │           update-types:
+2026-11-14T16:56:49.2705097Z     23    │ - ········-·"patch"
+2026-11-14T16:56:49.2705483Z     24    │ - ········-·"minor"
+2026-11-14T16:56:49.2705882Z        23 │ + ··········-·"patch"
+2026-11-14T16:56:49.2706278Z        24 │ + ··········-·"minor"
+2026-11-14T16:56:49.2706647Z     25 25 │   
+2026-11-14T16:56:49.2706929Z   
+2026-11-14T16:56:49.2707072Z 
+2026-11-14T16:56:49.2707540Z .github/release-notes/v0.7.md format ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+2026-11-14T16:56:49.2707987Z 
+2026-11-14T16:56:49.2708203Z   × File content differs from formatting output
+2026-11-14T16:56:49.2708597Z   
+2026-11-14T16:56:49.2708897Z      11  11 │   
+2026-11-14T16:56:49.2709422Z      12  12 │   Most real use cases weren't about writing new stores — they were about
+2026-11-14T16:56:49.2710277Z      13     │ - *layering·behavior*·over·an·existing·store:·caching,·request·batching,·auth,
+2026-11-14T16:56:49.2711416Z          13 │ + _layering·behavior_·over·an·existing·store:·caching,·request·batching,·auth,
+2026-11-14T16:56:49.2712261Z      14  14 │   virtual-format translation. People were doing that through subclassing and
+2026-11-14T16:56:49.2713086Z      15  15 │   hand-rolled proxies. v0.7 makes layering a first-class operation. The other
+2026-11-14T16:56:49.2713769Z     ······· │ 
+2026-11-14T16:56:49.2714321Z      29  29 │   subclassing it, wrapping it in a hand-rolled `Proxy`, or smuggling per-call
+2026-11-14T16:56:49.2715097Z      30  30 │   state through the `AsyncReadable<Options>` generic. Intercepting at the
+2026-11-14T16:56:49.2715886Z      31     │ - *chunk*·layer·meant·replacing·`zarr.Array`·with·a·bare·`Proxy`·entirely;
+2026-11-14T16:56:49.2716687Z          31 │ + _chunk_·layer·meant·replacing·`zarr.Array`·with·a·bare·`Proxy`·entirely;
+2026-11-14T16:56:49.2717338Z      32  32 │   there was no extension point there at all.
+2026-11-14T16:56:49.2717948Z      33  33 │   
+2026-11-14T16:56:49.2718430Z      34  34 │   v0.7 introduces two extension points, one per layer:
+2026-11-14T16:56:49.2718900Z      35  35 │   
+2026-11-14T16:56:49.2719566Z      36     │ - |·Layer·····|·Intercepts················|·Primitive···················|·Composer···········|
+2026-11-14T16:56:49.2720416Z      37     │ - |·---------·|·-------------------------·|·---------------------------·|·------------------·|
+2026-11-14T16:56:49.2721295Z      38     │ - |·Transport·|·`store.get(key,·range)`···|·`zarr.defineStoreExtension`·|·`zarr.extendStore`·|
+2026-11-14T16:56:49.2722238Z      39     │ - |·Data······|·`array.getChunk(coords)`··|·`zarr.defineArrayExtension`·|·`zarr.extendArray`·|
+2026-11-14T16:56:49.2723182Z          36 │ + |·Layer·····|·Intercepts···············|·Primitive···················|·Composer···········|
+2026-11-14T16:56:49.2724115Z          37 │ + |·---------·|·------------------------·|·---------------------------·|·------------------·|
+2026-11-14T16:56:49.2725040Z          38 │ + |·Transport·|·`store.get(key,·range)`··|·`zarr.defineStoreExtension`·|·`zarr.extendStore`·|
+2026-11-14T16:56:49.2725970Z          39 │ + |·Data······|·`array.getChunk(coords)`·|·`zarr.defineArrayExtension`·|·`zarr.extendArray`·|
+2026-11-14T16:56:49.2726587Z      40  40 │   
+2026-11-14T16:56:49.2727122Z      41  41 │   Store extensions handle paths and bytes. Array extensions handle chunk
+2026-11-14T16:56:49.2727687Z     ······· │ 
+2026-11-14T16:56:49.2728038Z      46  46 │   ```ts
+2026-11-14T16:56:49.2728333Z      47  47 │   let store = await zarr.extendStore(
+2026-11-14T16:56:49.2728923Z      48     │ - ··new·zarr.FetchStore("https://example.com/data.zarr"),
+2026-11-14T16:56:49.2729500Z      49     │ - ··zarr.withConsolidatedMetadata,
+2026-11-14T16:56:49.2730112Z      50     │ - ··(s)·=>·zarr.withRangeCoalescing(s,·{·coalesceSize:·32_768·}),
+2026-11-14T16:56:49.2730696Z      51     │ - ··(s)·=>·zarr.withByteCaching(s),
+2026-11-14T16:56:49.2731267Z          48 │ + → new·zarr.FetchStore("https://example.com/data.zarr"),
+2026-11-14T16:56:49.2731973Z          49 │ + → zarr.withConsolidatedMetadata,
+2026-11-14T16:56:49.2732385Z          50 │ + → (s)·=>·zarr.withRangeCoalescing(s,·{·coalesceSize:·32_768·}),
+2026-11-14T16:56:49.2732785Z          51 │ + → (s)·=>·zarr.withByteCaching(s),
+2026-11-14T16:56:49.2750196Z          84 │ + → → let·parsed·=·parseHdf5(extOptions.root);·//·shared·between·layers
+2026-11-14T16:56:49.2750853Z          85 │ + → → return·{
+2026-11-14T16:56:49.2751268Z          86 │ + → → → async·get(key,·options)·{
+2026-11-14T16:56:49.2751797Z          87 │ + → → → → if·(isVirtualMetadataKey(key,·parsed))·{
+2026-11-14T16:56:49.2752355Z          88 │ + → → → → → return·synthesizeJson(key,·parsed);
+2026-11-14T16:56:49.2752818Z          89 │ + → → → → }
+2026-11-14T16:56:49.2753246Z          90 │ + → → → → return·inner.get(key,·options);
+2026-11-14T16:56:49.2753787Z          91 │ + → → → },
+2026-11-14T16:56:49.2754184Z          92 │ + → → → arrayExtensions:·[
+2026-11-14T16:56:49.2754688Z          93 │ + → → → → zarr.defineArrayExtension((_inner)·=>·({
+2026-11-14T16:56:49.2755209Z          94 │ + → → → → → async·getChunk(coords)·{
+2026-11-14T16:56:49.2755714Z          95 │ + → → → → → → return·parsed.readChunk(coords);
+2026-11-14T16:56:49.2756166Z          96 │ + → → → → → },
+2026-11-14T16:56:49.2756534Z          97 │ + → → → → })),
+2026-11-14T16:56:49.2756892Z          98 │ + → → → ],
+2026-11-14T16:56:49.2757499Z          99 │ + → → };
+2026-11-14T16:56:49.2757831Z         100 │ + → },
+2026-11-14T16:56:49.2758171Z     101 101 │   );
+2026-11-14T16:56:49.2758519Z     102 102 │   ```
+2026-11-14T16:56:49.2758845Z     ······· │ 
+2026-11-14T16:56:49.2759164Z     128 128 │   ```ts
+2026-11-14T16:56:49.2759501Z     129 129 │   try {
+2026-11-14T16:56:49.2759948Z     130     │ - ··await·zarr.open(store,·{·kind:·"array"·});
+2026-11-14T16:56:49.2760506Z         130 │ + → await·zarr.open(store,·{·kind:·"array"·});
+2026-11-14T16:56:49.2760987Z     131 131 │   } catch (err) {
+2026-11-14T16:56:49.2761492Z     132     │ - ··if·(zarr.isZarritaError(err,·"NotFoundError"))·{
+2026-11-14T16:56:49.2762134Z     133     │ - ····err;·//·NotFoundError;·err.path,·err.found·available
+2026-11-14T16:56:49.2762931Z     134     │ - ··}·else·if·(zarr.isZarritaError(err,·"UnknownCodecError",·"CodecPipelineError"))·{
+2026-11-14T16:56:49.2763781Z     135     │ - ····err;·//·UnknownCodecError·|·CodecPipelineError
+2026-11-14T16:56:49.2764414Z     136     │ - ··}·else·if·(zarr.isZarritaError(err))·{
+2026-11-14T16:56:49.2764834Z     137     │ - ····err;·//·AnyZarritaError·(catch-all·for·the·hierarchy)
+2026-11-14T16:56:49.2765186Z     138     │ - ··}
+2026-11-14T16:56:49.2765537Z         132 │ + → if·(zarr.isZarritaError(err,·"NotFoundError"))·{
+2026-11-14T16:56:49.2766174Z         133 │ + → → err;·//·NotFoundError;·err.path,·err.found·available
+2026-11-14T16:56:49.2766643Z         134 │ + → }·else·if·(
+2026-11-14T16:56:49.2767033Z         135 │ + → → zarr.isZarritaError(err,·"UnknownCodecError",·"CodecPipelineError")
+2026-11-14T16:56:49.2767417Z         136 │ + → )·{
+2026-11-14T16:56:49.2767741Z         137 │ + → → err;·//·UnknownCodecError·|·CodecPipelineError
+2026-11-14T16:56:49.2768109Z         138 │ + → }·else·if·(zarr.isZarritaError(err))·{
+2026-11-14T16:56:49.2768631Z         139 │ + → → err;·//·AnyZarritaError·(catch-all·for·the·hierarchy)
+2026-11-14T16:56:49.2769122Z         140 │ + → }
+2026-11-14T16:56:49.2769492Z     139 141 │   }
+2026-11-14T16:56:49.2769858Z     140 142 │   ```
+2026-11-14T16:56:49.2770190Z     ······· │ 
+2026-11-14T16:56:49.2770511Z     178 180 │   ```ts
+2026-11-14T16:56:49.2771040Z     179 181 │   const store = new FetchStore("https://example.com/data.zarr", {
+2026-11-14T16:56:49.2771616Z     180     │ - ··async·fetch(request)·{
+2026-11-14T16:56:49.2772124Z     181     │ - ····const·token·=·await·getAccessToken();
+2026-11-14T16:56:49.2772760Z     182     │ - ····request.headers.set("Authorization",·`Bearer·${token}`);
+2026-11-14T16:56:49.2773339Z     183     │ - ····return·fetch(request);
+2026-11-14T16:56:49.2773853Z     184     │ - ··},
+2026-11-14T16:56:49.2774233Z         182 │ + → async·fetch(request)·{
+2026-11-14T16:56:49.2774728Z         183 │ + → → const·token·=·await·getAccessToken();
+2026-11-14T16:56:49.2775334Z         184 │ + → → request.headers.set("Authorization",·`Bearer·${token}`);
+2026-11-14T16:56:49.2775884Z         185 │ + → → return·fetch(request);
+2026-11-14T16:56:49.2776287Z         186 │ + → },
+2026-11-14T16:56:49.2776691Z     185 187 │   });
+2026-11-14T16:56:49.2777025Z     186 188 │   ```
+2026-11-14T16:56:49.2777318Z   
+2026-11-14T16:56:49.2777472Z 
+2026-11-14T16:56:49.2777941Z .github/workflows/pages.yml format ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+2026-11-14T16:56:49.2778308Z 
+2026-11-14T16:56:49.2778533Z   × File content differs from formatting output
+2026-11-14T16:56:49.2778929Z   
+2026-11-14T16:56:49.2779236Z     19 19 │   
+2026-11-14T16:56:49.2779560Z     20 20 │   jobs:
+2026-11-14T16:56:49.2779884Z     21    │ - 
+2026-11-14T16:56:49.2780207Z     22 21 │     Build:
+2026-11-14T16:56:49.2780577Z     23 22 │       runs-on: ubuntu-latest
+2026-11-14T16:56:49.2780943Z   
+2026-11-14T16:56:49.2781103Z 
+2026-11-14T16:56:49.2781567Z .github/workflows/release.yml format ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+2026-11-14T16:56:49.2782023Z 
+2026-11-14T16:56:49.2782242Z   × File content differs from formatting output
+2026-11-14T16:56:49.2782861Z   
+2026-11-14T16:56:49.2783481Z     21 21 │         - uses: actions/setup-node@v7
+2026-11-14T16:56:49.2783941Z     22 22 │           with:
+2026-11-14T16:56:49.2784348Z     23    │ - ··········node-version:·'24'
+2026-11-14T16:56:49.2784799Z        23 │ + ··········node-version:·"24"
+2026-11-14T16:56:49.2785322Z     24 24 │             registry-url: https://registry.npmjs.org/
+2026-11-14T16:56:49.2785859Z     25 25 │         - uses: pnpm/action-setup@v6
+2026-11-14T16:56:49.2786245Z   
+2026-11-14T16:56:49.2786400Z 
+2026-11-14T16:56:49.2786844Z docs/cookbook.md format ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+2026-11-14T16:56:49.2787278Z 
+2026-11-14T16:56:49.2787499Z   × File content differs from formatting output
+2026-11-14T16:56:49.2787890Z   
+2026-11-14T16:56:49.2788277Z     130 130 │   
+2026-11-14T16:56:49.2788659Z     131 131 │   // try v3 first, fall back to v2
+2026-11-14T16:56:49.2789403Z     132     │ - let·store·=·await·zarr.withConsolidatedMetadata(rawStore,·{·format:·["v3",·"v2"]·});
+2026-11-14T16:56:49.2790277Z         132 │ + let·store·=·await·zarr.withConsolidatedMetadata(rawStore,·{
+2026-11-14T16:56:49.2790806Z         133 │ + → format:·["v3",·"v2"],
+2026-11-14T16:56:49.2791203Z         134 │ + });
+2026-11-14T16:56:49.2791530Z     133 135 │   ```
+2026-11-14T16:56:49.2791865Z     134 136 │   
+2026-11-14T16:56:49.2792196Z     ······· │ 
+2026-11-14T16:56:49.2792518Z     155 157 │   
+2026-11-14T16:56:49.2796987Z     156 158 │   :::
+2026-11-14T16:56:49.2797376Z     157     │ - 
+2026-11-14T16:56:49.2797717Z     158 159 │   
+2026-11-14T16:56:49.2798124Z     159 160 │   ## Coalesce and Cache Range Requests
+2026-11-14T16:56:49.2798579Z     ······· │ 
+2026-11-14T16:56:49.2798899Z     169 170 │   
+2026-11-14T16:56:49.2799293Z     170 171 │   let store = await zarr.extendStore(
+2026-11-14T16:56:49.2799963Z     171     │ - ··new·zarr.FetchStore("https://localhost:8080/data.zarr"),
+2026-11-14T16:56:49.2800597Z     172     │ - ··(s)·=>·zarr.withRangeCoalescing(s),
+2026-11-14T16:56:49.2801178Z     173     │ - ··(s)·=>·zarr.withByteCaching(s),
+2026-11-14T16:56:49.2801764Z         172 │ + → new·zarr.FetchStore("https://localhost:8080/data.zarr"),
+2026-11-14T16:56:49.2802348Z         173 │ + → (s)·=>·zarr.withRangeCoalescing(s),
+2026-11-14T16:56:49.2802827Z         174 │ + → (s)·=>·zarr.withByteCaching(s),
+2026-11-14T16:56:49.2803240Z     174 175 │   );
+2026-11-14T16:56:49.2803672Z     175 176 │   
+2026-11-14T16:56:49.2803994Z     ······· │ 
+2026-11-14T16:56:49.2804317Z     186 187 │   ```js
+2026-11-14T16:56:49.2804728Z     187 188 │   let store = zarr.withRangeCoalescing(
+2026-11-14T16:56:49.2805353Z     188     │ - ··new·zarr.FetchStore("https://localhost:8080/data.zarr"),
+2026-11-14T16:56:49.2805869Z     189     │ - ··{
+2026-11-14T16:56:49.2806410Z     190     │ - ····coalesceSize:·65_536,·//·merge·ranges·within·64·KB·of·each·other
+2026-11-14T16:56:49.2806996Z     191     │ - ····onFlush(report)·{
+2026-11-14T16:56:49.2807554Z     192     │ - ······//·{·path,·groupCount,·requestCount,·bytesFetched·}
+2026-11-14T16:56:49.2808353Z     193     │ - ······console.log(report);
+2026-11-14T16:56:49.2808773Z     194     │ - ····},
+2026-11-14T16:56:49.2809111Z     195     │ - ··},
+2026-11-14T16:56:49.2809605Z         189 │ + → new·zarr.FetchStore("https://localhost:8080/data.zarr"),
+2026-11-14T16:56:49.2810111Z         190 │ + → {
+2026-11-14T16:56:49.2810649Z         191 │ + → → coalesceSize:·65_536,·//·merge·ranges·within·64·KB·of·each·other
+2026-11-14T16:56:49.2811216Z         192 │ + → → onFlush(report)·{
+2026-11-14T16:56:49.2811752Z         193 │ + → → → //·{·path,·groupCount,·requestCount,·bytesFetched·}
+2026-11-14T16:56:49.2812282Z         194 │ + → → → console.log(report);
+2026-11-14T16:56:49.2812683Z         195 │ + → → },
+2026-11-14T16:56:49.2813021Z         196 │ + → },
+2026-11-14T16:56:49.2813457Z     196 197 │   );
+2026-11-14T16:56:49.2813779Z     197 198 │   ```
+2026-11-14T16:56:49.2814108Z     ······· │ 
+2026-11-14T16:56:49.2814504Z     202 203 │   function to narrow the policy. See the
+2026-11-14T16:56:49.2815434Z     203 204 │   [store extensions reference](./store-extensions.md) for the full API.
+2026-11-14T16:56:49.2815994Z     204     │ - 
+2026-11-14T16:56:49.2816320Z     205 205 │   
+2026-11-14T16:56:49.2816846Z     206 206 │   ## Read Data with SharedArrayBuffer <Badge type="tip" text="v2 & v3" />
+2026-11-14T16:56:49.2817369Z   
+2026-11-14T16:56:49.2817530Z 
+2026-11-14T16:56:49.2817974Z docs/index.md format ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+2026-11-14T16:56:49.2818397Z 
+2026-11-14T16:56:49.2818617Z   × File content differs from formatting output
+2026-11-14T16:56:49.2818983Z   
+2026-11-14T16:56:49.2819206Z      1  1 │   ---
+2026-11-14T16:56:49.2819454Z         2 │ + 
+2026-11-14T16:56:49.2819798Z      2  3 │   # https://vitepress.dev/reference/default-theme-home-page
+2026-11-14T16:56:49.2820137Z         4 │ + 
+2026-11-14T16:56:49.2820374Z      3  5 │   layout: home
+2026-11-14T16:56:49.2820615Z      4  6 │   
+2026-11-14T16:56:49.2820899Z     ····· │ 
+2026-11-14T16:56:49.2821170Z      7  9 │   
+2026-11-14T16:56:49.2821390Z      8 10 │   head:
+2026-11-14T16:56:49.2821638Z      9    │ - ··-·-·link
+2026-11-14T16:56:49.2821913Z     10    │ - ····-·rel:·canonical
+2026-11-14T16:56:49.2822265Z     11    │ - ······href:·https://manzt.github.io/zarrita.js/
+2026-11-14T16:56:49.2822605Z     12    │ - ··-·-·meta
+2026-11-14T16:56:49.2822881Z     13    │ - ····-·name:·title
+2026-11-14T16:56:49.2823166Z     14    │ - ······content:·zarrita.js
+2026-11-14T16:56:49.2823609Z     15    │ - ··-·-·meta
+2026-11-14T16:56:49.2823883Z     16    │ - ····-·name:·description
+2026-11-14T16:56:49.2824221Z     17    │ - ······content:·A·JavaScript·toolkit·for·Zarr
+2026-11-14T16:56:49.2824531Z     18    │ - ··-·-·meta
+2026-11-14T16:56:49.2824803Z     19    │ - ····-·name:·twitter:card
+2026-11-14T16:56:49.2825111Z     20    │ - ······content:·summary_large_image
+2026-11-14T16:56:49.2825404Z     21    │ - ··-·-·meta
+2026-11-14T16:56:49.2825663Z     22    │ - ····-·name:·twitter:site
+2026-11-14T16:56:49.2826098Z     23    │ - ······content:·"@trevmanz"
+2026-11-14T16:56:49.2826378Z     24    │ - ··-·-·meta
+2026-11-14T16:56:49.2826685Z     25    │ - ····-·property:·og:description
+2026-11-14T16:56:49.2827086Z     26    │ - ······content:·A·JavaScript·toolkit·for·Zarr
+2026-11-14T16:56:49.2827412Z     27    │ - ··-·-·meta
+2026-11-14T16:56:49.2827679Z     28    │ - ····-·property:·og:image
+2026-11-14T16:56:49.2828185Z     29    │ - ······content:·https://raw.githubusercontent.com/manzt/zarrita.js/main/docs/public/og-image.jpg
+2026-11-14T16:56:49.2828671Z     30    │ - ··-·-·meta
+2026-11-14T16:56:49.2828962Z     31    │ - ····-·property:·og:site_name
+2026-11-14T16:56:49.2829278Z     32    │ - ······content:·zarrita.js
+2026-11-14T16:56:49.2829565Z     33    │ - ··-·-·meta
+2026-11-14T16:56:49.2829834Z     34    │ - ····-·property:·og:title
+2026-11-14T16:56:49.2843193Z        44 │ + ····content:·https://manzt.github.io/zarrita.js/
+2026-11-14T16:56:49.2843660Z     42 45 │   
+2026-11-14T16:56:49.2843886Z     43 46 │   hero:
+2026-11-14T16:56:49.2844138Z     44    │ - ··name:·zarrita.js
+2026-11-14T16:56:49.2844460Z     45    │ - ··#·text:·A·JavaScript·toolkit·for·Zarr
+2026-11-14T16:56:49.2844995Z     46    │ - ··tagline:·A·JavaScript·toolkit·for·working·with·chunked,·compressed,·n-dimensional·arrays
+2026-11-14T16:56:49.2845455Z     47    │ - ··actions:
+2026-11-14T16:56:49.2845727Z     48    │ - ····-·theme:·brand
+2026-11-14T16:56:49.2846241Z     49    │ - ······text:·Get·Started
+2026-11-14T16:56:49.2846536Z     50    │ - ······link:·/get-started
+2026-11-14T16:56:49.2846819Z     51    │ - ····-·theme:·alt
+2026-11-14T16:56:49.2847103Z     52    │ - ······text:·View·on·GitHub
+2026-11-14T16:56:49.2847452Z     53    │ - ······link:·https://github.com/manzt/zarrita.js
+2026-11-14T16:56:49.2847786Z     54    │ - ····-·theme:·alt
+2026-11-14T16:56:49.2848053Z     55    │ - ······text:·API·Docs
+2026-11-14T16:56:49.2848371Z     56    │ - ······link:·https://jsr.io/@zarrita/zarrita
+2026-11-14T16:56:49.2848766Z        47 │ + name:·zarrita.js
+2026-11-14T16:56:49.2849137Z        48 │ + 
+2026-11-14T16:56:49.2849538Z        49 │ + #·text:·A·JavaScript·toolkit·for·Zarr
+2026-11-14T16:56:49.2849963Z        50 │ + 
+2026-11-14T16:56:49.2850625Z        51 │ + tagline:·A·JavaScript·toolkit·for·working·with·chunked,·compressed,·n-dimensional·arrays
+2026-11-14T16:56:49.2851650Z        52 │ + actions:·-·theme:·brand
+2026-11-14T16:56:49.2852285Z        53 │ + text:·Get·Started
+2026-11-14T16:56:49.2852780Z        54 │ + link:·/get-started·-·theme:·alt
+2026-11-14T16:56:49.2853231Z        55 │ + text:·View·on·GitHub
+2026-11-14T16:56:49.2853850Z        56 │ + link:·https://github.com/manzt/zarrita.js·-·theme:·alt
+2026-11-14T16:56:49.2854368Z        57 │ + text:·API·Docs
+2026-11-14T16:56:49.2854805Z        58 │ + link:·https://jsr.io/@zarrita/zarrita
+2026-11-14T16:56:49.2855234Z     57 59 │   
+2026-11-14T16:56:49.2855559Z     58 60 │   features:
+2026-11-14T16:56:49.2855949Z     59    │ - ··-·title:·Modular·design
+2026-11-14T16:56:49.2856380Z     60    │ - ····icon:·🧩
+2026-11-14T16:56:49.2856983Z     61    │ - ····details:·Tailor·Zarr·for·your·application·needs,·with·v3·&·v2·support.
+2026-11-14T16:56:49.2857621Z     62    │ - ··-·title:·Multi-platform·ESM
+2026-11-14T16:56:49.2858058Z     63    │ - ····icon:·🌍
+2026-11-14T16:56:49.2858606Z     64    │ - ····details:·Native·support·for·browsers,·Node.js,·Bun,·and·Deno.
+2026-11-14T16:56:49.2859229Z     65    │ - ··-·title:·Flexible·storage·&·compression
+2026-11-14T16:56:49.2859849Z     66    │ - ····icon:·🛠�
+2026-11-14T16:56:49.2860360Z     67    │ - ····details:·Select·from·a·range·of·backends·and·codecs.
+2026-11-14T16:56:49.2860893Z     68    │ - ··-·title:·Type·safe
+2026-11-14T16:56:49.2861297Z     69    │ - ····icon:·🦺
+2026-11-14T16:56:49.2861843Z     70    │ - ····details:·Built·in·TypeScript,·offering·rich·type·information.
+2026-11-14T16:56:49.2862368Z        61 │ + 
+2026-11-14T16:56:49.2862730Z        62 │ + -·title:·Modular·design
+2026-11-14T16:56:49.2863141Z        63 │ + ··icon:·🧩
+2026-11-14T16:56:49.2863821Z        64 │ + ··details:·Tailor·Zarr·for·your·application·needs,·with·v3·&·v2·support.
+2026-11-14T16:56:49.2864444Z        65 │ + -·title:·Multi-platform·ESM
+2026-11-14T16:56:49.2864868Z        66 │ + ··icon:·🌍
+2026-11-14T16:56:49.2865405Z        67 │ + ··details:·Native·support·for·browsers,·Node.js,·Bun,·and·Deno.
+2026-11-14T16:56:49.2866011Z        68 │ + -·title:·Flexible·storage·&·compression
+2026-11-14T16:56:49.2866608Z        69 │ + ··icon:·🛠�
+2026-11-14T16:56:49.2867098Z        70 │ + ··details:·Select·from·a·range·of·backends·and·codecs.
+2026-11-14T16:56:49.2867611Z        71 │ + -·title:·Type·safe
+2026-11-14T16:56:49.2868013Z        72 │ + ··icon:·🦺
+2026-11-14T16:56:49.2868553Z        73 │ + ··details:·Built·in·TypeScript,·offering·rich·type·information.
+2026-11-14T16:56:49.2869074Z        74 │ + 
+2026-11-14T16:56:49.2869394Z     71 75 │   ---
+2026-11-14T16:56:49.2869718Z     72 76 │   
+2026-11-14T16:56:49.2869988Z   
+2026-11-14T16:56:49.2870135Z 
+2026-11-14T16:56:49.2870598Z docs/migration/v0.7.md format ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+2026-11-14T16:56:49.2871043Z 
+2026-11-14T16:56:49.2871278Z   × File content differs from formatting output
+2026-11-14T16:56:49.2871673Z   
+2026-11-14T16:56:49.2872086Z      44  44 │   ```ts
+2026-11-14T16:56:49.2872603Z      45  45 │   const store = new FetchStore("https://example.com/data.zarr", {
+2026-11-14T16:56:49.2873279Z      46     │ - ··async·fetch(request)·{
+2026-11-14T16:56:49.2874083Z      47     │ - ····const·token·=·await·getAccessToken();
+2026-11-14T16:56:49.2874710Z      48     │ - ····request.headers.set("Authorization",·`Bearer·${token}`);
+2026-11-14T16:56:49.2875281Z      49     │ - ····return·fetch(request);
+2026-11-14T16:56:49.2875692Z      50     │ - ··},
+2026-11-14T16:56:49.2876062Z          46 │ + → async·fetch(request)·{
+2026-11-14T16:56:49.2876544Z          47 │ + → → const·token·=·await·getAccessToken();
+2026-11-14T16:56:49.2877134Z          48 │ + → → request.headers.set("Authorization",·`Bearer·${token}`);
+2026-11-14T16:56:49.2877684Z          49 │ + → → return·fetch(request);
+2026-11-14T16:56:49.2878082Z          50 │ + → },
+2026-11-14T16:56:49.2878413Z      51  51 │   });
+2026-11-14T16:56:49.2878738Z      52  52 │   ```
+2026-11-14T16:56:49.2879063Z     ······· │ 
+2026-11-14T16:56:49.2879381Z      57  57 │   ```ts
+2026-11-14T16:56:49.2879975Z      58  58 │   const store = new FetchStore("https://my-bucket.s3.amazonaws.com/data.zarr", {
+2026-11-14T16:56:49.2880857Z      59     │ - ··async·fetch(request)·{
+2026-11-14T16:56:49.2881431Z      60     │ - ····const·signedUrl·=·await·presign(request.url);
+2026-11-14T16:56:49.2882029Z      61     │ - ····return·fetch(new·Request(signedUrl,·request));
+2026-11-14T16:56:49.2882500Z      62     │ - ··},
+2026-11-14T16:56:49.2882870Z          59 │ + → async·fetch(request)·{
+2026-11-14T16:56:49.2883490Z          60 │ + → → const·signedUrl·=·await·presign(request.url);
+2026-11-14T16:56:49.2884073Z          61 │ + → → return·fetch(new·Request(signedUrl,·request));
+2026-11-14T16:56:49.2884542Z          62 │ + → },
+2026-11-14T16:56:49.2884868Z      63  63 │   });
+2026-11-14T16:56:49.2885202Z      64  64 │   ```
+2026-11-14T16:56:49.2885529Z     ······· │ 
+2026-11-14T16:56:49.2885849Z      69  69 │   ```ts
+2026-11-14T16:56:49.2886431Z      70  70 │   const store = new FetchStore("https://my-bucket.s3.amazonaws.com/data.zarr", {
+2026-11-14T16:56:49.2887058Z      71     │ - ··async·fetch(request)·{
+2026-11-14T16:56:49.2887678Z      72     │ - ····const·response·=·await·fetch(request);
+2026-11-14T16:56:49.2888202Z      73     │ - ····if·(response.status·===·403)·{
+2026-11-14T16:56:49.2888748Z      74     │ - ······return·new·Response(null,·{·status:·404·});
+2026-11-14T16:56:49.2889221Z      75     │ - ····}
+2026-11-14T16:56:49.2889589Z      76     │ - ····return·response;
+2026-11-14T16:56:49.2945405Z     153     │ - ······opts.cache.set(key,·chunk);
+2026-11-14T16:56:49.2945867Z     154     │ - ······return·chunk;
+2026-11-14T16:56:49.2946288Z     155     │ - ····},
+2026-11-14T16:56:49.2946652Z     156     │ - ··}),
+2026-11-14T16:56:49.2947212Z         149 │ + → (array,·opts:·{·cache:·Map<string,·zarr.Chunk<zarr.DataType>>·})·=>·({
+2026-11-14T16:56:49.2947864Z         150 │ + → → async·getChunk(coords,·options)·{
+2026-11-14T16:56:49.2948359Z         151 │ + → → → let·key·=·coords.join(",");
+2026-11-14T16:56:49.2948847Z         152 │ + → → → let·hit·=·opts.cache.get(key);
+2026-11-14T16:56:49.2949236Z         153 │ + → → → if·(hit)·return·hit;
+2026-11-14T16:56:49.2949785Z         154 │ + → → → let·chunk·=·await·array.getChunk(coords,·options);
+2026-11-14T16:56:49.2950515Z         155 │ + → → → opts.cache.set(key,·chunk);
+2026-11-14T16:56:49.2950881Z         156 │ + → → → return·chunk;
+2026-11-14T16:56:49.2951155Z         157 │ + → → },
+2026-11-14T16:56:49.2951391Z         158 │ + → }),
+2026-11-14T16:56:49.2951622Z     157 159 │   );
+2026-11-14T16:56:49.2951847Z     158 160 │   ```
+2026-11-14T16:56:49.2952087Z     ······· │ 
+2026-11-14T16:56:49.2952319Z     165 167 │   ```ts
+2026-11-14T16:56:49.2952601Z     166 168 │   let store = await zarr.extendStore(
+2026-11-14T16:56:49.2953029Z     167     │ - ··new·zarr.FetchStore("https://example.com/data.zarr"),
+2026-11-14T16:56:49.2953606Z     168     │ - ··zarr.withConsolidatedMetadata,
+2026-11-14T16:56:49.2954042Z     169     │ - ··(s)·=>·zarr.withRangeCoalescing(s,·{·coalesceSize:·32_768·}),
+2026-11-14T16:56:49.2954442Z     170     │ - ··(s)·=>·zarr.withByteCaching(s),
+2026-11-14T16:56:49.2954840Z         169 │ + → new·zarr.FetchStore("https://example.com/data.zarr"),
+2026-11-14T16:56:49.2955220Z         170 │ + → zarr.withConsolidatedMetadata,
+2026-11-14T16:56:49.2955797Z         171 │ + → (s)·=>·zarr.withRangeCoalescing(s,·{·coalesceSize:·32_768·}),
+2026-11-14T16:56:49.2956190Z         172 │ + → (s)·=>·zarr.withByteCaching(s),
+2026-11-14T16:56:49.2956484Z     171 173 │   );
+2026-11-14T16:56:49.2956809Z     172 174 │   ```
+2026-11-14T16:56:49.2957139Z     ······· │ 
+2026-11-14T16:56:49.2957469Z     199 201 │   ```ts
+2026-11-14T16:56:49.2957860Z     200 202 │   const hdf5VirtualZarr = zarr.defineStoreExtension(
+2026-11-14T16:56:49.2958250Z     201     │ - ··(inner,·opts:·{·root:·string·})·=>·{
+2026-11-14T16:56:49.2958716Z     202     │ - ····let·parsed·=·parseHdf5(opts.root);·//·shared·between·get·and·getChunk
+2026-11-14T16:56:49.2959123Z     203     │ - ····return·{
+2026-11-14T16:56:49.2959412Z     204     │ - ······async·get(key,·options)·{
+2026-11-14T16:56:49.2959778Z     205     │ - ········if·(isVirtualMetadataKey(key,·parsed))·{
+2026-11-14T16:56:49.2960167Z     206     │ - ··········return·synthesizeJson(key,·parsed);
+2026-11-14T16:56:49.2960541Z     207     │ - ········}
+2026-11-14T16:56:49.2960887Z     208     │ - ········return·inner.get(key,·options);
+2026-11-14T16:56:49.2961195Z     209     │ - ······},
+2026-11-14T16:56:49.2961464Z     210     │ - ······arrayExtensions:·[
+2026-11-14T16:56:49.2961817Z     211     │ - ········zarr.defineArrayExtension((_inner)·=>·({
+2026-11-14T16:56:49.2962323Z     212     │ - ··········async·getChunk(coords)·{·return·parsed.readChunk(coords);·},
+2026-11-14T16:56:49.2962705Z     213     │ - ········})),
+2026-11-14T16:56:49.2962963Z     214     │ - ······],
+2026-11-14T16:56:49.2963204Z     215     │ - ····};
+2026-11-14T16:56:49.2963607Z     216     │ - ··},
+2026-11-14T16:56:49.2963903Z         203 │ + → (inner,·opts:·{·root:·string·})·=>·{
+2026-11-14T16:56:49.2964374Z         204 │ + → → let·parsed·=·parseHdf5(opts.root);·//·shared·between·get·and·getChunk
+2026-11-14T16:56:49.2964806Z         205 │ + → → return·{
+2026-11-14T16:56:49.2965225Z         206 │ + → → → async·get(key,·options)·{
+2026-11-14T16:56:49.2966171Z         207 │ + → → → → if·(isVirtualMetadataKey(key,·parsed))·{
+2026-11-14T16:56:49.2966738Z         208 │ + → → → → → return·synthesizeJson(key,·parsed);
+2026-11-14T16:56:49.2967196Z         209 │ + → → → → }
+2026-11-14T16:56:49.2967611Z         210 │ + → → → → return·inner.get(key,·options);
+2026-11-14T16:56:49.2968061Z         211 │ + → → → },
+2026-11-14T16:56:49.2968384Z   64 more lines truncated
+2026-11-14T16:56:49.2968708Z   
+2026-11-14T16:56:49.2968866Z 
+2026-11-14T16:56:49.2969344Z docs/packages/storage.md format ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+2026-11-14T16:56:49.2969781Z 
+2026-11-14T16:56:49.2970008Z   × File content differs from formatting output
+2026-11-14T16:56:49.2970406Z   
+2026-11-14T16:56:49.2970706Z      22  22 │   
+2026-11-14T16:56:49.2971007Z      23  23 │   interface AsyncReadable {
+2026-11-14T16:56:49.2971502Z      24     │ - → get(key:·string,·options?:·{·signal?:·AbortSignal·}):·Promise<Uint8Array·|·undefined>;
+2026-11-14T16:56:49.2972079Z          24 │ + → get(
+2026-11-14T16:56:49.2972392Z          25 │ + → → key:·string,
+2026-11-14T16:56:49.2972695Z          26 │ + → → options?:·{·signal?:·AbortSignal·},
+2026-11-14T16:56:49.2973046Z          27 │ + → ):·Promise<Uint8Array·|·undefined>;
+2026-11-14T16:56:49.2973337Z      25  28 │   }
+2026-11-14T16:56:49.2973713Z      26  29 │   ```
+2026-11-14T16:56:49.2973987Z     ······· │ 
+2026-11-14T16:56:49.2974280Z      66  69 │   The store interprets HTTP responses as follows:
+2026-11-14T16:56:49.2974594Z      67  70 │   
+2026-11-14T16:56:49.2974946Z      68     │ - |·Status········|·Meaning····································|
+2026-11-14T16:56:49.2975375Z      69     │ - |·-------------·|·------------------------------------------·|
+2026-11-14T16:56:49.2975812Z      70     │ - |·**404**·······|·Missing·key·—·returns·`undefined`··········|
+2026-11-14T16:56:49.2976247Z      71     │ - |·**200·/·206**·|·Success·—·body·is·read·as·`Uint8Array`·····|
+2026-11-14T16:56:49.2976803Z      72     │ - |·**Any·other**·|·Throws·an·error····························|
+2026-11-14T16:56:49.2977328Z          71 │ + |·Status········|·Meaning································|
+2026-11-14T16:56:49.2977732Z          72 │ + |·-------------·|·--------------------------------------·|
+2026-11-14T16:56:49.2978129Z          73 │ + |·**404**·······|·Missing·key·—·returns·`undefined`······|
+2026-11-14T16:56:49.2978540Z          74 │ + |·**200·/·206**·|·Success·—·body·is·read·as·`Uint8Array`·|
+2026-11-14T16:56:49.2978951Z          75 │ + |·**Any·other**·|·Throws·an·error························|
+2026-11-14T16:56:49.2979262Z      73  76 │   
+2026-11-14T16:56:49.2979634Z      74  77 │   If your backend returns different status codes for missing keys (e.g., S3
+2026-11-14T16:56:49.2980015Z     ······· │ 
+2026-11-14T16:56:49.2980418Z     156 159 │   `fetch` (or the global `fetch` if none is provided). Headers are merged, with
+2026-11-14T16:56:49.2980855Z     157 160 │   per-request headers taking precedence.
+2026-11-14T16:56:49.2981217Z     158     │ - 
+2026-11-14T16:56:49.2981647Z     159 161 │   
+2026-11-14T16:56:49.2982085Z     160 162 │   ### FileSystemStore <Badge type="tip" text="Readable" /> <Badge type="tip" text="Writable" />
+2026-11-14T16:56:49.2982518Z   
+2026-11-14T16:56:49.2982671Z 
+2026-11-14T16:56:49.2983139Z docs/packages/zarrita.md format ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+2026-11-14T16:56:49.2983681Z 
+2026-11-14T16:56:49.2983846Z   × File content differs from formatting output
+2026-11-14T16:56:49.2984129Z   
+2026-11-14T16:56:49.2984352Z     157 157 │   ```
+2026-11-14T16:56:49.2984580Z     158 158 │   
+2026-11-14T16:56:49.2984802Z     159     │ - 
+2026-11-14T16:56:49.2985049Z     160 159 │   ## Slicing and indexing
+2026-11-14T16:56:49.2985312Z     161 160 │   
+2026-11-14T16:56:49.2985538Z     ······· │ 
+2026-11-14T16:56:49.2985773Z     293 292 │   ```javascript
+2026-11-14T16:56:49.2986086Z     294 293 │   if (!arr.is("int64") || !arr.is("uint64")) {
+2026-11-14T16:56:49.2986470Z     295     │ - ··throw·Error("data·type·not·supported!");
+2026-11-14T16:56:49.2987073Z         294 │ + → throw·Error("data·type·not·supported!");
+2026-11-14T16:56:49.2987383Z     296 295 │   }
+2026-11-14T16:56:49.2987664Z     297 296 │   const chunk = await arr.getChunk([0, 0]);
+2026-11-14T16:56:49.2988000Z     298     │ - ···//·^·Chunk<"int64"·|·"uint64">
+2026-11-14T16:56:49.2988318Z         297 │ + //·^·Chunk<"int64"·|·"uint64">
+2026-11-14T16:56:49.2988645Z     299 298 │   getBigIntValue(chunk.data, 0); // 0n
+2026-11-14T16:56:49.2988952Z     300 299 │   ```
+2026-11-14T16:56:49.2989226Z   
+2026-11-14T16:56:49.2989333Z 
+2026-11-14T16:56:49.2989652Z docs/store-extensions.md format ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+2026-11-14T16:56:49.2989943Z 
+2026-11-14T16:56:49.2990119Z   × File content differs from formatting output
+2026-11-14T16:56:49.2990391Z   
+2026-11-14T16:56:49.2997858Z      24  24 │   
+2026-11-14T16:56:49.2998281Z      25  25 │   let store = await zarr.extendStore(
+2026-11-14T16:56:49.2999048Z      26     │ - ··new·zarr.FetchStore("https://example.com/data.zarr"),
+2026-11-14T16:56:49.2999638Z      27     │ - ··zarr.withConsolidatedMetadata,
+2026-11-14T16:56:49.3000255Z      28     │ - ··(s)·=>·zarr.withRangeCoalescing(s,·{·coalesceSize:·32768·}),
+2026-11-14T16:56:49.3000839Z      29     │ - ··(s)·=>·zarr.withByteCaching(s),
+2026-11-14T16:56:49.3001410Z          26 │ + → new·zarr.FetchStore("https://example.com/data.zarr"),
+2026-11-14T16:56:49.3001970Z          27 │ + → zarr.withConsolidatedMetadata,
+2026-11-14T16:56:49.3002555Z          28 │ + → (s)·=>·zarr.withRangeCoalescing(s,·{·coalesceSize:·32768·}),
+2026-11-14T16:56:49.3003119Z          29 │ + → (s)·=>·zarr.withByteCaching(s),
+2026-11-14T16:56:49.3003665Z      30  30 │   );
+2026-11-14T16:56:49.3003989Z      31  31 │   
+2026-11-14T16:56:49.3004308Z     ······· │ 
+2026-11-14T16:56:49.3004637Z      42  42 │   ```ts
+2026-11-14T16:56:49.3005019Z      43  43 │   export interface ByteCache {
+2026-11-14T16:56:49.3005481Z      44     │ - ··has(key:·string):·boolean;
+2026-11-14T16:56:49.3006103Z      45     │ - ··get(key:·string):·Uint8Array·|·undefined;
+2026-11-14T16:56:49.3006722Z      46     │ - ··set(key:·string,·value:·Uint8Array·|·undefined):·void;
+2026-11-14T16:56:49.3007255Z          44 │ + → has(key:·string):·boolean;
+2026-11-14T16:56:49.3007762Z          45 │ + → get(key:·string):·Uint8Array·|·undefined;
+2026-11-14T16:56:49.3008330Z          46 │ + → set(key:·string,·value:·Uint8Array·|·undefined):·void;
+2026-11-14T16:56:49.3008815Z      47  47 │   }
+2026-11-14T16:56:49.3009134Z      48  48 │   ```
+2026-11-14T16:56:49.3009457Z     ······· │ 
+2026-11-14T16:56:49.3009769Z      58  58 │   
+2026-11-14T16:56:49.3010153Z      59  59 │   let store = await zarr.extendStore(
+2026-11-14T16:56:49.3010735Z      60     │ - ··new·zarr.FetchStore("https://example.com/data.zarr"),
+2026-11-14T16:56:49.3011345Z      61     │ - ··(s)·=>·zarr.withByteCaching(s,·{·cache·}),
+2026-11-14T16:56:49.3011941Z          60 │ + → new·zarr.FetchStore("https://example.com/data.zarr"),
+2026-11-14T16:56:49.3012800Z          61 │ + → (s)·=>·zarr.withByteCaching(s,·{·cache·}),
+2026-11-14T16:56:49.3013237Z      62  62 │   );
+2026-11-14T16:56:49.3013664Z      63  63 │   
+2026-11-14T16:56:49.3014205Z      64     │ - cache.clear();···//·direct·control·via·the·user-owned·reference
+2026-11-14T16:56:49.3014889Z          64 │ + cache.clear();·//·direct·control·via·the·user-owned·reference
+2026-11-14T16:56:49.3015388Z      65  65 │   ```
+2026-11-14T16:56:49.3015702Z      66  66 │   
+2026-11-14T16:56:49.3047688Z         140 │ + → → let·meta·=·JSON.parse(new·TextDecoder().decode(bytes));
+2026-11-14T16:56:49.3048213Z         141 │ + → → return·{
+2026-11-14T16:56:49.3048593Z         142 │ + → → → metadata()·{
+2026-11-14T16:56:49.3048995Z         143 │ + → → → → return·meta;
+2026-11-14T16:56:49.3049391Z         144 │ + → → → },
+2026-11-14T16:56:49.3049744Z         145 │ + → → };
+2026-11-14T16:56:49.3050075Z         146 │ + → },
+2026-11-14T16:56:49.3050404Z     144 147 │   );
+2026-11-14T16:56:49.3050713Z     145 148 │   
+2026-11-14T16:56:49.3051029Z     ······· │ 
+2026-11-14T16:56:49.3051332Z     151 154 │   
+2026-11-14T16:56:49.3051887Z     152 155 │   Top-level fields on factory results are shallow-merged across composition
+2026-11-14T16:56:49.3052717Z     153     │ - layers,·so·an·extension·*can*·put·methods·directly·on·the·wrapped·store.
+2026-11-14T16:56:49.3053773Z         156 │ + layers,·so·an·extension·_can_·put·methods·directly·on·the·wrapped·store.
+2026-11-14T16:56:49.3054591Z     154 157 │   `withConsolidatedMetadata` does this with `contents()`. It's a first-party
+2026-11-14T16:56:49.3055411Z     155 158 │   liberty, used sparingly: the extension system is built around the idea that
+2026-11-14T16:56:49.3055983Z     ······· │ 
+2026-11-14T16:56:49.3056324Z     164 167 │      `AsyncReadable`.
+2026-11-14T16:56:49.3056931Z     165 168 │   2. **If you must expose state, put the whole surface on one namespace key.**
+2026-11-14T16:56:49.3057719Z     166     │ - ···Name·it·after·what·the·extension·*is*.·The·composed·type·becomes
+2026-11-14T16:56:49.3058470Z         169 │ + ···Name·it·after·what·the·extension·_is_.·The·composed·type·becomes
+2026-11-14T16:56:49.3059203Z     167 170 │      `AsyncReadable & { events: EventsHandle }`: a store composed with a
+2026-11-14T16:56:49.3060078Z     168     │ - ···handle,·not·a·store·that·*inherits*·new·methods.
+2026-11-14T16:56:49.3060750Z         171 │ + ···handle,·not·a·store·that·_inherits_·new·methods.
+2026-11-14T16:56:49.3061211Z     169 172 │   
+2026-11-14T16:56:49.3061684Z     170 173 │   `get`, `getRange`, and `arrayExtensions` are reserved.
+2026-11-14T16:56:49.3062176Z     ······· │ 
+2026-11-14T16:56:49.3062498Z     174 177 │   ```ts
+2026-11-14T16:56:49.3062942Z     175 178 │   const withLogging = zarr.defineStoreExtension(
+2026-11-14T16:56:49.3063528Z     176     │ - ··(store,·opts:·{·log:·(msg:·string)·=>·void·})·=>·({
+2026-11-14T16:56:49.3063907Z     177     │ - ····async·get(key,·options)·{
+2026-11-14T16:56:49.3064221Z     178     │ - ······opts.log(`get·${key}`);
+2026-11-14T16:56:49.3064585Z     179     │ - ······return·store.get(key,·options);
+2026-11-14T16:56:49.3064886Z     180     │ - ····},
+2026-11-14T16:56:49.3065258Z     181     │ - ··}),
+2026-11-14T16:56:49.3065743Z         179 │ + → (store,·opts:·{·log:·(msg:·string)·=>·void·})·=>·({
+2026-11-14T16:56:49.3066393Z         180 │ + → → async·get(key,·options)·{
+2026-11-14T16:56:49.3066703Z         181 │ + → → → opts.log(`get·${key}`);
+2026-11-14T16:56:49.3067015Z         182 │ + → → → return·store.get(key,·options);
+2026-11-14T16:56:49.3067299Z         183 │ + → → },
+2026-11-14T16:56:49.3067534Z         184 │ + → }),
+2026-11-14T16:56:49.3067761Z     182 185 │   );
+2026-11-14T16:56:49.3067989Z     183 186 │   ```
+2026-11-14T16:56:49.3068218Z     ······· │ 
+2026-11-14T16:56:49.3068441Z     193 196 │   ```ts
+2026-11-14T16:56:49.3068686Z     194 197 │   type StoreEvent =
+2026-11-14T16:56:49.3069062Z     195     │ - ··|·{·type:·"get";·key:·zarr.AbsolutePath;·durationMs:·number·}
+2026-11-14T16:56:49.3069510Z     196     │ - ··|·{·type:·"error";·key:·zarr.AbsolutePath;·error:·unknown·};
+2026-11-14T16:56:49.3070216Z         198 │ + → |·{·type:·"get";·key:·zarr.AbsolutePath;·durationMs:·number·}
+2026-11-14T16:56:49.3070818Z         199 │ + → |·{·type:·"error";·key:·zarr.AbsolutePath;·error:·unknown·};
+2026-11-14T16:56:49.3071227Z     197 200 │   
+2026-11-14T16:56:49.3071692Z     198 201 │   const withEvents = zarr.defineStoreExtension((store) => {
+2026-11-14T16:56:49.3072371Z     199     │ - ··let·listeners·=·new·Set<(event:·StoreEvent)·=>·void>();
+2026-11-14T16:56:49.3072820Z     200     │ - ··return·{
+2026-11-14T16:56:49.3073107Z     201     │ - ····async·get(key,·options)·{
+2026-11-14T16:56:49.3073665Z     202     │ - ······let·started·=·performance.now();
+2026-11-14T16:56:49.3074120Z     203     │ - ······try·{
+2026-11-14T16:56:49.3074441Z   123 more lines truncated
+2026-11-14T16:56:49.3074663Z   
+2026-11-14T16:56:49.3074766Z 
+2026-11-14T16:56:49.3075084Z docs/supported-types.md format ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+2026-11-14T16:56:49.3075371Z 
+2026-11-14T16:56:49.3075534Z   × File content differs from formatting output
+2026-11-14T16:56:49.3075838Z   
+2026-11-14T16:56:49.3077145Z     19 19 │   | [`string`](https://github.com/zarr-developers/zarr-extensions/tree/main/data-types/string)   | [`Array`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array)\<string\>         |
+2026-11-14T16:56:49.3078146Z     20 20 │   
+2026-11-14T16:56:49.3078374Z     21    │ - 
+2026-11-14T16:56:49.3079034Z     22 21 │   [Zarr V2 types](https://zarr.readthedocs.io/en/stable/user-guide/data_types/#data-types-in-zarr-version-2) are mapped to the above, with some specific additional cases.
+2026-11-14T16:56:49.3079662Z     23 22 │   
+2026-11-14T16:56:49.3079864Z   
+2026-11-14T16:56:49.3079967Z 
+2026-11-14T16:56:49.3080280Z docs/what-is-zarrita.md format ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+2026-11-14T16:56:49.3080577Z 
+2026-11-14T16:56:49.3080734Z   × File content differs from formatting output
+2026-11-14T16:56:49.3081008Z   
+2026-11-14T16:56:49.3081340Z     50 50 │   - Implement your own `Readable` and (optionally `Writable`) stores.
+2026-11-14T16:56:49.3081704Z     51 51 │   
+2026-11-14T16:56:49.3081930Z     52    │ - 
+2026-11-14T16:56:49.3082522Z     53 52 │   ### [@zarrita/ndarray](/packages/ndarray)
+2026-11-14T16:56:49.3082814Z     54 53 │   
+2026-11-14T16:56:49.3083013Z   
+2026-11-14T16:56:49.3083117Z 
+2026-11-14T16:56:49.3083565Z packages/zarrita/CHANGELOG.md format ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+2026-11-14T16:56:49.3083866Z 
+2026-11-14T16:56:49.3099520Z   × File content differs from formatting output
+2026-11-14T16:56:49.3099926Z   
+2026-11-14T16:56:49.3124341Z     182 182 │   
+2026-11-14T16:56:49.3124844Z     183 183 │     **New primitives for wrapping stores and arrays:**
+2026-11-14T16:56:49.3125349Z     184     │ - 
+2026-11-14T16:56:49.3128086Z     185 184 │     - `zarr.defineStoreExtension(factory)` — define a store extension with automatic `Proxy` delegation. The factory receives an `AsyncReadable` and user options, returning overrides and extension fields. Supports sync and async factories.
+2026-11-14T16:56:49.3129961Z     186 185 │     - `zarr.defineArrayExtension(factory)` — define an array extension that intercepts `getChunk` on a `zarr.Array`. Same Proxy-delegation model.
+2026-11-14T16:56:49.3130585Z     ······· │ 
+2026-11-14T16:56:49.3130812Z     189 188 │   
+2026-11-14T16:56:49.3131105Z     190 189 │     **Store extensions shipped in the box:**
+2026-11-14T16:56:49.3131444Z     191     │ - 
+2026-11-14T16:56:49.3133162Z     192 190 │     - `zarr.withConsolidatedMetadata` (and `zarr.withMaybeConsolidatedMetadata`) — short-circuit metadata reads from a pre-fetched consolidated blob, v2 `.zmetadata` or v3 `zarr.json` with the `consolidated_metadata` block. Replaces the previous `withConsolidated` / `tryWithConsolidated`.
+2026-11-14T16:56:49.3136354Z     193 191 │     - `zarr.withRangeCoalescing` — microtask-tick range batcher. Concurrent `getRange` calls within a single microtask are grouped by path, coalesced across a byte-gap threshold, and issued as a single fetch per group. Emits `onFlush` callbacks with immutable `FlushReport` objects for observability.
+2026-11-14T16:56:49.3137874Z     ······· │ 
+2026-11-14T16:56:49.3138204Z     195 193 │   
+2026-11-14T16:56:49.3138485Z     196 194 │     **Removed:**
+2026-11-14T16:56:49.3138857Z     197     │ - 
+2026-11-14T16:56:49.3139240Z     198 195 │     - `BatchedRangeStore` (class)
+2026-11-14T16:56:49.3139584Z     199 196 │   
+2026-11-14T16:56:49.3139883Z     ······· │ 
+2026-11-14T16:56:49.3140193Z     232 229 │   
+2026-11-14T16:56:49.3140857Z     233 230 │     Six tags cover every distinct failure mode reachable from `zarr.open`, `zarr.get`, and `zarr.set`:
+2026-11-14T16:56:49.3141518Z     234     │ - 
+2026-11-14T16:56:49.3142156Z     235 231 │     - `NotFoundError` — store returned nothing, or `open({ kind })` found a different node kind (`found: "array" | "group"`).
+2026-11-14T16:56:49.3142946Z     236 232 │     - `InvalidMetadataError` — JSON decode failure, unknown dtype, unknown chunk-key encoding, codec config rejected at load time.
+2026-11-14T16:56:49.3143870Z   
+2026-11-14T16:56:49.3144012Z 
+2026-11-14T16:56:49.3144149Z Checked 125 files in 90ms. No fixes applied.
+2026-11-14T16:56:49.3144737Z Found 13 errors.
+2026-11-14T16:56:49.3144954Z Found 2 warnings.
+2026-11-14T16:56:49.3145170Z Found 1 info.
+2026-11-14T16:56:49.3145600Z ci ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+2026-11-14T16:56:49.3145860Z 
+2026-11-14T16:56:49.3146022Z   × Some errors were emitted while running checks.
+2026-11-14T16:56:49.3146306Z   
+2026-11-14T16:56:49.3146415Z 
+2026-11-14T16:56:49.3177539Z ##[error]Process completed with exit code 1.
+2026-11-14T16:56:49.5166313Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-11-14T16:56:49.5188737Z /github/runner_temp/git-credentials-b42b7af0-6bb6-46f9-a6de-2c9e4353c929.config
+2026-11-14T16:56:49.5196634Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-b42b7af0\-6bb6\-46f9\-a6de\-2c9e4353c929\.config
+2026-11-14T16:56:49.5231073Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-11-14T16:56:49.5478106Z Removing credentials config '/home/runner/work/_temp/git-credentials-b42b7af0-6bb6-46f9-a6de-2c9e4353c929.config'
+2026-11-14T16:56:49.5624406Z Cleaning up orphan processes

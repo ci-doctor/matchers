@@ -1,0 +1,250 @@
+﻿2026-12-11T22:45:50.9055567Z Current runner version: '2.338.2'
+2026-12-11T22:45:50.9077051Z ##[group]Runner Image Provisioner
+2026-12-11T22:45:50.9078093Z Hosted Compute Agent
+2026-12-11T22:45:50.9078589Z Version: 20261111.635
+2026-12-11T22:45:50.9079096Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-11T22:45:50.9079797Z Build Date: 2026-11-11T01:49:01Z
+2026-12-11T22:45:50.9080355Z Worker ID: {4ed0031f-d85c-4b45-ba54-9bddd922719f}
+2026-12-11T22:45:50.9080957Z Region: westus2
+2026-12-11T22:45:50.9081423Z Cloud: Azure
+2026-12-11T22:45:50.9081865Z ##[endgroup]
+2026-12-11T22:45:50.9083158Z ##[group]Operating System
+2026-12-11T22:45:50.9083672Z Ubuntu
+2026-12-11T22:45:50.9084149Z 26.04.1
+2026-12-11T22:45:50.9084582Z LTS
+2026-12-11T22:45:50.9085012Z ##[endgroup]
+2026-12-11T22:45:50.9085529Z ##[group]Runner Image
+2026-12-11T22:45:50.9086030Z Image: ubuntu-26.04
+2026-12-11T22:45:50.9086481Z Version: 20261129.15.1
+2026-12-11T22:45:50.9087551Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-11T22:45:50.9088978Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+2026-12-11T22:45:50.9089750Z ##[endgroup]
+2026-12-11T22:45:50.9090901Z ##[group]GITHUB_TOKEN Permissions
+2026-12-11T22:45:50.9092409Z Contents: read
+2026-12-11T22:45:50.9092872Z Metadata: read
+2026-12-11T22:45:50.9093513Z PullRequests: write
+2026-12-11T22:45:50.9093993Z SecurityEvents: write
+2026-12-11T22:45:50.9094505Z ##[endgroup]
+2026-12-11T22:45:50.9096211Z Secret source: Actions
+2026-12-11T22:45:50.9097029Z Cache mode: write
+2026-12-11T22:45:50.9097789Z Prepare workflow directory
+2026-12-11T22:45:50.9365253Z Prepare all required actions
+2026-12-11T22:45:50.9404074Z Getting action download info
+2026-12-11T22:45:51.3663035Z Download action repository 'actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10' (SHA:df4cb1c069e1874edd31b4311f1884172cec0e10)
+2026-12-11T22:45:51.4716276Z Download action repository 'bridgecrewio/checkov-action@a32f8b5c5c7c958bc38947c65dfe139debaf0607' (SHA:a32f8b5c5c7c958bc38947c65dfe139debaf0607)
+2026-12-11T22:45:51.6514241Z Download action repository 'actions/github-script@ed597411d8f924073f98dfc5c65a23a2325f34cd' (SHA:ed597411d8f924073f98dfc5c65a23a2325f34cd)
+2026-12-11T22:45:51.9395945Z Uses: ministryofjustice/analytical-platform/.github/workflows/reusable-workflow-terraform.yml@refs/pull/11100/merge (30e037916ab2d9bdd4ac9ca12f29d323becc5f2c)
+2026-12-11T22:45:51.9401316Z ##[group] Inputs
+2026-12-11T22:45:51.9402609Z   component: aws-analytical-platform-data-engineering-sandbox-a-ppud-sandbox
+2026-12-11T22:45:51.9404054Z   terraform-version: latest
+2026-12-11T22:45:51.9404909Z ##[endgroup]
+2026-12-11T22:45:51.9406571Z Complete job name: Reusable Workflow (aws-analytical-platform-data-engineering-sandbox-a-ppud-sandbox) / Static Analysis
+2026-12-11T22:45:51.9935506Z ##[group]Pull down action image 'ghcr.io/bridgecrewio/checkov:3.4.4'
+2026-12-11T22:45:52.0124699Z ##[command]/usr/bin/docker pull ghcr.io/bridgecrewio/checkov:3.4.4
+2026-12-11T22:45:52.5554059Z 3.4.4: Pulling from bridgecrewio/checkov
+2026-12-11T22:45:52.8679192Z 016922e6ca8f: Pulling fs layer
+2026-12-11T22:45:52.8682210Z bbe7053e6def: Pulling fs layer
+2026-12-11T22:45:52.8683717Z 4a4761cccd89: Pulling fs layer
+2026-12-11T22:45:52.8685148Z 7efbce397249: Pulling fs layer
+2026-12-11T22:45:52.8686799Z 37fb86c2a767: Pulling fs layer
+2026-12-11T22:45:52.8688410Z 53daecf7856e: Pulling fs layer
+2026-12-11T22:45:52.8689890Z 67754873a41c: Pulling fs layer
+2026-12-11T22:45:52.8691371Z 4e81403e82f6: Pulling fs layer
+2026-12-11T22:45:52.8692853Z 31c36719bc5f: Pulling fs layer
+2026-12-11T22:45:53.0074897Z 4e81403e82f6: Download complete
+2026-12-11T22:45:53.0076820Z bbe7053e6def: Download complete
+2026-12-11T22:45:53.1058542Z 31c36719bc5f: Download complete
+2026-12-11T22:45:53.1060125Z 53daecf7856e: Download complete
+2026-12-11T22:45:53.1061233Z 67754873a41c: Download complete
+2026-12-11T22:45:53.1062366Z 44136fa355b3: Already exists
+2026-12-11T22:45:53.3054309Z 2e356bacf35c: Download complete
+2026-12-11T22:45:53.4057410Z 37fb86c2a767: Download complete
+2026-12-11T22:45:53.4060016Z 7efbce397249: Download complete
+2026-12-11T22:45:54.0094489Z 53daecf7856e: Pull complete
+2026-12-11T22:45:54.0107298Z 37fb86c2a767: Pull complete
+2026-12-11T22:45:54.4064694Z bbe7053e6def: Pull complete
+2026-12-11T22:45:54.4098408Z 7efbce397249: Pull complete
+2026-12-11T22:45:55.3062985Z 016922e6ca8f: Download complete
+2026-12-11T22:45:55.3064249Z 4a4761cccd89: Download complete
+2026-12-11T22:45:56.3101768Z 016922e6ca8f: Pull complete
+2026-12-11T22:45:59.0093697Z 4a4761cccd89: Pull complete
+2026-12-11T22:45:59.0478561Z 4e81403e82f6: Pull complete
+2026-12-11T22:45:59.0499252Z 31c36719bc5f: Pull complete
+2026-12-11T22:45:59.0513813Z 67754873a41c: Pull complete
+2026-12-11T22:46:00.1888186Z   git switch -c <new-branch-name>
+2026-12-11T22:46:00.1888323Z 
+2026-12-11T22:46:00.1888411Z Or undo this operation with:
+2026-12-11T22:46:00.1888532Z 
+2026-12-11T22:46:00.1888608Z   git switch -
+2026-12-11T22:46:00.1888718Z 
+2026-12-11T22:46:00.1888895Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-11T22:46:00.1889124Z 
+2026-12-11T22:46:00.1889394Z HEAD is now at 30e0379 Merge dfdc1d63b902bc373dda2676311189b75644fe5e into cb425636a10b4ea2ed122c398a62bebb6c989952
+2026-12-11T22:46:00.1897585Z ##[endgroup]
+2026-12-11T22:46:00.1944158Z [command]/usr/bin/git log -1 --format=%H
+2026-12-11T22:46:00.1966374Z 30e037916ab2d9bdd4ac9ca12f29d323becc5f2c
+2026-12-11T22:46:00.1975140Z ##[group]Removing auth
+2026-12-11T22:46:00.1975477Z Removing SSH command configuration
+2026-12-11T22:46:00.1979963Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-11T22:46:00.2007843Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-11T22:46:00.2246807Z Removing HTTP extra header
+2026-12-11T22:46:00.2251357Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-11T22:46:00.2282609Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-11T22:46:00.2519457Z Removing includeIf entries pointing to credentials config files
+2026-12-11T22:46:00.2522671Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-11T22:46:00.2545202Z includeif.gitdir:/home/runner/work/analytical-platform/analytical-platform/.git.path
+2026-12-11T22:46:00.2545730Z includeif.gitdir:/home/runner/work/analytical-platform/analytical-platform/.git/worktrees/*.path
+2026-12-11T22:46:00.2546127Z includeif.gitdir:/github/workspace/.git.path
+2026-12-11T22:46:00.2546405Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-11T22:46:00.2554014Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/analytical-platform/analytical-platform/.git.path
+2026-12-11T22:46:00.2578067Z /home/runner/work/_temp/git-credentials-461e1c5c-b1f6-497b-866e-2df123151d63.config
+2026-12-11T22:46:00.2598404Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/analytical-platform/analytical-platform/.git.path /home/runner/work/_temp/git-credentials-461e1c5c-b1f6-497b-866e-2df123151d63.config
+2026-12-11T22:46:00.2635881Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/analytical-platform/analytical-platform/.git/worktrees/*.path
+2026-12-11T22:46:00.2656336Z /home/runner/work/_temp/git-credentials-461e1c5c-b1f6-497b-866e-2df123151d63.config
+2026-12-11T22:46:00.2665028Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/analytical-platform/analytical-platform/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-461e1c5c-b1f6-497b-866e-2df123151d63.config
+2026-12-11T22:46:00.2696181Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+2026-12-11T22:46:00.2715715Z /github/runner_temp/git-credentials-461e1c5c-b1f6-497b-866e-2df123151d63.config
+2026-12-11T22:46:00.2723880Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-461e1c5c-b1f6-497b-866e-2df123151d63.config
+2026-12-11T22:46:00.2761024Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-11T22:46:00.2783245Z /github/runner_temp/git-credentials-461e1c5c-b1f6-497b-866e-2df123151d63.config
+2026-12-11T22:46:00.2789316Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-461e1c5c-b1f6-497b-866e-2df123151d63.config
+2026-12-11T22:46:00.2818212Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-11T22:46:00.3053064Z Removing credentials config '/home/runner/work/_temp/git-credentials-461e1c5c-b1f6-497b-866e-2df123151d63.config'
+2026-12-11T22:46:00.3062228Z ##[endgroup]
+2026-12-11T22:46:00.3345478Z ##[group]Run bash scripts/path-filter/configuration-generator.sh terraform
+2026-12-11T22:46:00.3345971Z [36;1mbash scripts/path-filter/configuration-generator.sh terraform[0m
+2026-12-11T22:46:00.3379658Z shell: /usr/bin/bash -e {0}
+2026-12-11T22:46:00.3379880Z ##[endgroup]
+2026-12-11T22:46:00.4768229Z === Folders ===
+2026-12-11T22:46:00.4768597Z terraform/auth0/alpha-analytics-moj
+2026-12-11T22:46:00.4768952Z terraform/auth0/dev-analytics-moj
+2026-12-11T22:46:00.4769384Z terraform/auth0/ministryofjustice-data-platform-development
+2026-12-11T22:46:00.4769786Z terraform/aws/analytical-platform-data-engineering-production/dms-dev
+2026-12-11T22:46:00.4770200Z terraform/aws/analytical-platform-data-engineering-production/dms-preprod
+2026-12-11T22:46:00.4770623Z terraform/aws/analytical-platform-data-engineering-production/dms-prod
+2026-12-11T22:46:00.4771035Z terraform/aws/analytical-platform-data-engineering-production/dms-shared
+2026-12-11T22:46:00.4771523Z terraform/aws/analytical-platform-data-engineering-production/ppud-dev
+2026-12-11T22:46:00.4771942Z terraform/aws/analytical-platform-data-engineering-production/ppud-preprod
+2026-12-11T22:46:00.4772358Z terraform/aws/analytical-platform-data-engineering-production/ppud-prod
+2026-12-11T22:46:00.4772800Z terraform/aws/analytical-platform-data-engineering-production/terraform-state
+2026-12-11T22:46:00.4773265Z terraform/aws/analytical-platform-data-engineering-sandbox-a/airflow-create-a-pipeline
+2026-12-11T22:46:00.4773777Z terraform/aws/analytical-platform-data-engineering-sandbox-a/antony-terraform-training/task1
+2026-12-11T22:46:00.4774324Z terraform/aws/analytical-platform-data-engineering-sandbox-a/antony-terraform-training/task2
+2026-12-11T22:46:00.4774837Z terraform/aws/analytical-platform-data-engineering-sandbox-a/antony-terraform-training/task3
+2026-12-11T22:46:00.4775302Z terraform/aws/analytical-platform-data-engineering-sandbox-a/fabric-s3-access
+2026-12-11T22:46:00.4775746Z terraform/aws/analytical-platform-data-engineering-sandbox-a/github-actions-roles
+2026-12-11T22:46:00.4776188Z terraform/aws/analytical-platform-data-engineering-sandbox-a/opg-fabric-connector
+2026-12-11T22:46:00.4776621Z terraform/aws/analytical-platform-data-engineering-sandbox-a/ppud-sandbox
+2026-12-11T22:46:00.4777050Z terraform/aws/analytical-platform-data-engineering-sandbox-a/redshift-aurora-test
+2026-12-11T22:46:00.4777459Z terraform/aws/analytical-platform-data-production/airflow-service
+2026-12-11T22:46:00.4778070Z terraform/aws/analytical-platform-data-production/artifact-repos
+2026-12-11T22:46:00.4778505Z terraform/aws/analytical-platform-data-production/athena
+2026-12-11T22:46:00.4778845Z terraform/aws/analytical-platform-data-production/auth0-log-streams
+2026-12-11T22:46:00.4779231Z terraform/aws/analytical-platform-data-production/cloudtrail-athena-events
+2026-12-11T22:46:00.4779620Z terraform/aws/analytical-platform-data-production/coat-integration
+2026-12-11T22:46:00.4780065Z terraform/aws/analytical-platform-data-production/control-panel-message-broker
+2026-12-11T22:46:00.4780502Z terraform/aws/analytical-platform-data-production/create-a-derived-table
+2026-12-11T22:46:00.4780913Z terraform/aws/analytical-platform-data-production/data-engineering-pipelines
+2026-12-11T22:46:00.4781625Z terraform/aws/analytical-platform-data-production/data-warehouses-eu-west-2
+2026-12-11T22:46:00.4782024Z terraform/aws/analytical-platform-data-production/github-actions-roles
+2026-12-11T22:46:00.4782398Z terraform/aws/analytical-platform-data-production/ingestion-egress
+2026-12-11T22:46:00.4782761Z terraform/aws/analytical-platform-data-production/ingestion-ingress
+2026-12-11T22:46:00.4783141Z terraform/aws/analytical-platform-data-production/ingestion-ingress/datasync
+2026-12-11T22:46:00.4783536Z terraform/aws/analytical-platform-data-production/ingestion-ingress/dms
+2026-12-11T22:46:00.4783932Z terraform/aws/analytical-platform-data-production/laa-search-legal-aid-data
+2026-12-11T22:46:00.4784305Z terraform/aws/analytical-platform-data-production/opg-forms
+2026-12-11T22:46:00.4784835Z terraform/aws/analytical-platform-data-production/powerbi-gateway
+2026-12-11T22:46:00.4785197Z terraform/aws/analytical-platform-data-production/rds-s3-exports
+2026-12-11T22:46:00.4785546Z terraform/aws/analytical-platform-data-production/s3-glue-crawler
+2026-12-11T22:46:00.4785892Z terraform/aws/analytical-platform-data-production/s3-replication
+2026-12-11T22:46:00.4786248Z terraform/aws/analytical-platform-data-production/sagemaker-service
+2026-12-11T22:46:00.4786604Z terraform/aws/analytical-platform-data-production/tooling-iam
+2026-12-11T22:46:00.4786930Z terraform/aws/analytical-platform-data-production/transcribe
+2026-12-11T22:46:00.4787265Z terraform/aws/analytical-platform-development/auth0-log-streams
+2026-12-11T22:46:00.4787586Z terraform/aws/analytical-platform-development/cluster
+2026-12-11T22:46:00.4788113Z terraform/aws/analytical-platform-development/control-panel-message-broker
+2026-12-11T22:46:00.4788485Z terraform/aws/analytical-platform-development/tooling-iam
+2026-12-11T22:46:00.4788850Z terraform/aws/analytical-platform-management-production/aws-secrets-manager
+2026-12-11T22:46:00.4789294Z terraform/aws/analytical-platform-management-production/octo-sts-local-terraform-runs
+2026-12-11T22:46:00.4789768Z terraform/aws/analytical-platform-management-production/outbound-identity-federation
+2026-12-11T22:46:00.4790193Z terraform/aws/analytical-platform-management-production/terraform-state
+2026-12-11T22:46:00.4790544Z terraform/aws/analytical-platform-production/cluster
+2026-12-11T22:46:00.4790828Z terraform/aws/analytical-platform-production/route53
+2026-12-11T22:46:00.4791095Z terraform/aws/analytical-platform/baseline
+2026-12-11T22:46:00.4791331Z terraform/aws/analytical-platform/oidc
+2026-12-11T22:46:00.4791569Z terraform/aws/analytical-platform/secret-scan
+2026-12-11T22:46:00.4791886Z terraform/cloud-platform/live/analytical-platform-development/grafana
+2026-12-11T22:46:00.4792276Z terraform/cloud-platform/live/analytical-platform-production/observability
+2026-12-11T22:46:00.4792589Z terraform/pagerduty
+2026-12-11T22:46:00.4792785Z Generating .github/path-filter/terraform.yml
+2026-12-11T22:46:00.5920658Z ##[group]Run workingDirectory=$(yq -e ".${COMPONENT}" .github/path-filter/terraform.yml | sed 's/.\{3\}$//')
+2026-12-11T22:46:00.5921300Z [36;1mworkingDirectory=$(yq -e ".${COMPONENT}" .github/path-filter/terraform.yml | sed 's/.\{3\}$//')[0m
+2026-12-11T22:46:00.5921691Z [36;1mexport workingDirectory[0m
+2026-12-11T22:46:00.5921922Z [36;1m[0m
+2026-12-11T22:46:00.5922167Z [36;1mecho "working-directory=${workingDirectory}" >>"${GITHUB_ENV}"[0m
+2026-12-11T22:46:00.5954480Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-11T22:46:00.5954760Z env:
+2026-12-11T22:46:00.5955055Z   COMPONENT: aws-analytical-platform-data-engineering-sandbox-a-ppud-sandbox
+2026-12-11T22:46:00.5955392Z ##[endgroup]
+2026-12-11T22:46:01.2974480Z ##[group]Run bridgecrewio/checkov-action@a32f8b5c5c7c958bc38947c65dfe139debaf0607
+2026-12-11T22:46:01.2974830Z with:
+2026-12-11T22:46:01.2975143Z   directory: terraform/aws/analytical-platform-data-engineering-sandbox-a/ppud-sandbox
+2026-12-11T22:46:01.2975511Z   framework: terraform
+2026-12-11T22:46:01.2975710Z   download_external_modules: false
+2026-12-11T22:46:01.2976074Z   quiet: true
+2026-12-11T22:46:01.2976238Z   output_format: cli
+2026-12-11T22:46:01.2976416Z   log_level: WARNING
+2026-12-11T22:46:01.2976582Z   container_user: 0
+2026-12-11T22:46:01.2976749Z env:
+2026-12-11T22:46:01.2977081Z   working-directory: terraform/aws/analytical-platform-data-engineering-sandbox-a/ppud-sandbox
+2026-12-11T22:46:01.2977465Z ##[endgroup]
+2026-12-11T22:46:01.3112454Z ##[command]/usr/bin/docker run --name ghcriobridgecrewiocheckov344_a2b1d8 --label 4e5708 --workdir /github/workspace --rm -e "working-directory" -e "INPUT_DIRECTORY" -e "INPUT_FRAMEWORK" -e "INPUT_DOWNLOAD_EXTERNAL_MODULES" -e "INPUT_QUIET" -e "INPUT_OUTPUT_FORMAT" -e "INPUT_FILE" -e "INPUT_CHECK" -e "INPUT_SKIP_CHECK" -e "INPUT_COMPACT" -e "INPUT_API-KEY" -e "INPUT_OUTPUT_BC_IDS" -e "INPUT_USE_ENFORCEMENT_RULES" -e "INPUT_SKIP_RESULTS_UPLOAD" -e "INPUT_SOFT_FAIL" -e "INPUT_SKIP_FRAMEWORK" -e "INPUT_EXTERNAL_CHECKS_DIRS" -e "INPUT_EXTERNAL_CHECKS_REPOS" -e "INPUT_OUTPUT_FILE_PATH" -e "INPUT_ENABLE_SECRETS_SCAN_ALL_FILES" -e "INPUT_LOG_LEVEL" -e "INPUT_CONFIG_FILE" -e "INPUT_BASELINE" -e "INPUT_SOFT_FAIL_ON" -e "INPUT_HARD_FAIL_ON" -e "INPUT_CONTAINER_USER" -e "INPUT_DOCKER_IMAGE" -e "INPUT_DOCKERFILE_PATH" -e "INPUT_VAR_FILE" -e "INPUT_GITHUB_PAT" -e "INPUT_TFC_TOKEN" -e "INPUT_TF_REGISTRY_TOKEN" -e "INPUT_CKV_VALIDATE_SECRETS" -e "INPUT_VCS_BASE_URL" -e "INPUT_VCS_USERNAME" -e "INPUT_VCS_TOKEN" -e "INPUT_BITBUCKET_TOKEN" -e "INPUT_BITBUCKET_APP_PASSWORD" -e "INPUT_BITBUCKET_USERNAME" -e "INPUT_REPO_ROOT_FOR_PLAN_ENRICHMENT" -e "INPUT_DEEP_ANALYSIS" -e "INPUT_POLICY_METADATA_FILTER" -e "INPUT_POLICY_METADATA_FILTER_EXCEPTION" -e "INPUT_SKIP_PATH" -e "INPUT_SKIP_CVE_PACKAGE" -e "INPUT_SKIP_DOWNLOAD" -e "INPUT_PRISMA-API-URL" -e "API_KEY_VARIABLE" -e "GITHUB_PAT" -e "TFC_TOKEN" -e "TF_REGISTRY_TOKEN" -e "VCS_USERNAME" -e "VCS_BASE_URL" -e "VCS_TOKEN" -e "BITBUCKET_TOKEN" -e "BITBUCKET_USERNAME" -e "BITBUCKET_APP_PASSWORD" -e "PRISMA_API_URL" -e "CKV_VALIDATE_SECRETS" -e "HOME" -e "GITHUB_JOB" -e "GITHUB_REF" -e "GITHUB_SHA" -e "GITHUB_REPOSITORY" -e "GITHUB_REPOSITORY_OWNER" -e "GITHUB_REPOSITORY_OWNER_ID" -e "GITHUB_RUN_ID" -e "GITHUB_RUN_NUMBER" -e "GITHUB_RETENTION_DAYS" -e "GITHUB_RUN_ATTEMPT" -e "GITHUB_ACTOR_ID" -e "GITHUB_ACTOR" -e "GITHUB_WORKFLOW" -e "GITHUB_HEAD_REF" -e "GITHUB_BASE_REF" -e "GITHUB_EVENT_NAME" -e "GITHUB_SERVER_URL" -e "GITHUB_API_URL" -e "GITHUB_GRAPHQL_URL" -e "GITHUB_REF_NAME" -e "GITHUB_REF_PROTECTED" -e "GITHUB_REF_TYPE" -e "GITHUB_WORKFLOW_REF" -e "GITHUB_WORKFLOW_SHA" -e "GITHUB_REPOSITORY_ID" -e "GITHUB_TRIGGERING_ACTOR" -e "GITHUB_WORKSPACE" -e "GITHUB_ACTION" -e "GITHUB_EVENT_PATH" -e "GITHUB_ACTION_REPOSITORY" -e "GITHUB_ACTION_REF" -e "GITHUB_PATH" -e "GITHUB_ENV" -e "GITHUB_STEP_SUMMARY" -e "GITHUB_STATE" -e "GITHUB_OUTPUT" -e "GITHUB_ARTIFACTS" -e "GITHUB_ARTIFACTS_LIST" -e "RUNNER_OS" -e "RUNNER_ARCH" -e "RUNNER_NAME" -e "RUNNER_ENVIRONMENT" -e "RUNNER_TOOL_CACHE" -e "RUNNER_TEMP" -e "RUNNER_WORKSPACE" -e "ACTIONS_RUNTIME_URL" -e "ACTIONS_RUNTIME_TOKEN" -e "ACTIONS_CACHE_URL" -e "ACTIONS_ID_TOKEN_REQUEST_URL" -e "ACTIONS_ID_TOKEN_REQUEST_TOKEN" -e "ACTIONS_RESULTS_URL" -e "ACTIONS_CACHE_MODE" -e "ACTIONS_ORCHESTRATION_ID" -e GITHUB_ACTIONS=true -e CI=true -v "/var/run/docker.sock":"/var/run/docker.sock" -v "/home/runner/work/_temp":"/github/runner_temp" -v "/home/runner/work/_temp/_github_home":"/github/home" -v "/home/runner/work/_temp/_github_workflow":"/github/workflow" -v "/home/runner/work/_temp/_runner_file_commands":"/github/file_commands" -v "/home/runner/work/analytical-platform/analytical-platform":"/github/workspace" ghcr.io/bridgecrewio/checkov:3.4.4  "" "terraform/aws/analytical-platform-data-engineering-sandbox-a/ppud-sandbox" "" "" "" "true" "" "" "" "" "terraform" "" "" "" "cli" "" "false" "" "WARNING" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "--user 0"
+2026-12-11T22:46:06.0551032Z running checkov on directory: terraform/aws/analytical-platform-data-engineering-sandbox-a/ppud-sandbox
+2026-12-11T22:46:06.0572295Z BC_FROM_BRANCH=ap_sand
+2026-12-11T22:46:06.0572886Z BC_TO_BRANCH=main
+2026-12-11T22:46:06.0587110Z BC_PR_ID=11100
+2026-12-11T22:46:06.0587872Z BC_PR_URL=https://github.com/ministryofjustice/analytical-platform/pull/11100
+2026-12-11T22:46:06.0588621Z BC_COMMIT_HASH=30e037916ab2d9bdd4ac9ca12f29d323becc5f2c
+2026-12-11T22:46:06.0589473Z BC_COMMIT_URL=https://github.com/ministryofjustice/analytical-platform/commit/30e037916ab2d9bdd4ac9ca12f29d323becc5f2c
+2026-12-11T22:46:06.0590198Z BC_AUTHOR_NAME=raghavvidya
+2026-12-11T22:46:06.0590557Z BC_AUTHOR_URL=https://github.com/raghavvidya
+2026-12-11T22:46:06.0590963Z BC_RUN_ID=18705
+2026-12-11T22:46:06.0591474Z BC_RUN_URL=https://github.com/ministryofjustice/analytical-platform/actions/runs/48891936530
+2026-12-11T22:46:06.0592094Z BC_REPOSITORY_URL=https://github.com/ministryofjustice/analytical-platform
+2026-12-11T22:46:06.0592793Z checkov -d terraform/aws/analytical-platform-data-engineering-sandbox-a/ppud-sandbox --quiet --framework terraform --output cli
+2026-12-11T22:46:08.7510066Z 2026-12-11 22:46:08,749 [MainThread  ] [WARNI]  Failed to download module git::https://github.com/terraform-aws-modules/terraform-aws-vpc?ref=7c1f791efd61f326ed6102d564d1a65d1eceedf0 (for external modules, the --download-external-modules flag is required)
+2026-12-11T22:46:08.7512443Z 2026-12-11 22:46:08,749 [MainThread  ] [WARNI]  Failed to download module git::https://github.com/terraform-aws-modules/terraform-aws-vpc//modules/vpc-endpoints?ref=507193ee659f6f0ecdd4a75107e59e2a6c1ac3cc (for external modules, the --download-external-modules flag is required)
+2026-12-11T22:46:08.7513646Z 2026-12-11 22:46:08,750 [MainThread  ] [WARNI]  Unable to load module (github.com/ministryofjustice/terraform-rds-export?ref=e48992e9a69c95bd3ccf2b8affbbd8d7b53ddeb4): list index out of range
+2026-12-11T22:46:08.7514750Z 2026-12-11 22:46:08,750 [MainThread  ] [WARNI]  Failed to download module git::https://github.com/terraform-aws-modules/terraform-aws-kms?ref=fe1beca2118c0cb528526e022a53381535bb93cd (for external modules, the --download-external-modules flag is required)
+2026-12-11T22:46:08.7515861Z 2026-12-11 22:46:08,750 [MainThread  ] [WARNI]  Failed to download module terraform-aws-modules/secrets-manager/aws:2.1.1 (for external modules, the --download-external-modules flag is required)
+2026-12-11T22:46:09.5611731Z terraform scan results:
+2026-12-11T22:46:09.5611984Z 
+2026-12-11T22:46:09.5612169Z Passed checks: 22, Failed checks: 1, Skipped checks: 2
+2026-12-11T22:46:09.5612376Z 
+2026-12-11T22:46:09.5619632Z Check: CKV2_AWS_5: "Ensure that Security Groups are attached to another resource"
+2026-12-11T22:46:09.5621325Z 	FAILED for resource: aws_security_group.db
+2026-12-11T22:46:09.5636310Z ##[error]	File: /rds-export.tf:3-9
+2026-12-11T22:46:09.5646014Z 	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-networking-policies/ensure-that-security-groups-are-attached-to-ec2-instances-or-elastic-network-interfaces-enis
+2026-12-11T22:46:09.5646821Z 
+2026-12-11T22:46:09.5646928Z 		3 | resource "aws_security_group" "db" {
+2026-12-11T22:46:09.5647266Z 		4 |   name        = "${local.name}-${local.env}"
+2026-12-11T22:46:09.5647917Z 		5 |   description = "Security group for RDS instance ${local.name}-${local.env}"
+2026-12-11T22:46:09.5648424Z 		6 |   vpc_id      = module.vpc_dev.vpc_id
+2026-12-11T22:46:09.5648763Z 		7 | 
+2026-12-11T22:46:09.5648998Z 		8 |   tags = var.tags
+2026-12-11T22:46:09.5649256Z 		9 | }
+2026-12-11T22:46:09.7044727Z ##[group]Run actions/github-script@ed597411d8f924073f98dfc5c65a23a2325f34cd
+2026-12-11T22:46:09.7045056Z with:
+2026-12-11T22:46:09.7045226Z   result-encoding: string
+2026-12-11T22:46:09.7046335Z   script: const labels = await github.rest.issues.listLabelsOnIssue({
+  owner: context.repo.owner,
+  repo: context.repo.repo,
+  issue_number: context.issue.number,
+})
+
+2026-12-11T22:46:11.2946447Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-11T22:46:11.2976475Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-11T22:46:11.3212891Z Removing includeIf entries pointing to credentials config files
+2026-12-11T22:46:11.3219193Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-11T22:46:11.3284789Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-11T22:46:11.3663350Z Cleaning up orphan processes

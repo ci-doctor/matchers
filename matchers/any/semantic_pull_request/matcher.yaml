@@ -1,0 +1,12 @@
+schema: 1
+id: semantic_pull_request
+role: gate
+description: >-
+  action-semantic-pull-request rejecting the pull request's title: wrong or missing type, scope
+  or subject form. Editing the title fixes it; no code is wrong.
+tags: [any, ci, lint]
+match:
+  regex: '^##\[error\].*\b(found )?in (the )?pull request title "'
+window:
+  until: {regex: '^Post job cleanup|^Cleaning up orphan|^##\['}
+  max_lines: 40

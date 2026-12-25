@@ -1,0 +1,203 @@
+﻿2026-12-24T09:14:42.6722110Z Current runner version: '2.338.2'
+2026-12-24T09:14:42.6742857Z ##[group]Runner Image Provisioner
+2026-12-24T09:14:42.6743564Z Hosted Compute Agent
+2026-12-24T09:14:42.6744018Z Version: 20261207.648
+2026-12-24T09:14:42.6744548Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+2026-12-24T09:14:42.6745126Z Build Date: 2026-12-07T12:11:09Z
+2026-12-24T09:14:42.6745700Z Worker ID: {a7dc869b-00ed-4483-8c48-38cf36ef55c6}
+2026-12-24T09:14:42.6746376Z Region: centralus
+2026-12-24T09:15:11.6166580Z ##[group]Run stack test
+2026-12-24T09:15:11.6167011Z [36;1mstack test[0m
+2026-12-24T09:15:11.6196186Z shell: /usr/bin/bash -e {0}
+2026-12-24T09:15:11.6196626Z ##[endgroup]
+2026-12-24T09:15:12.5300959Z hh200-0.0.1: unregistering (local file changes: /home/runner/work/hh200/hh200/README.md CHANGELOG.md
+2026-12-24T09:15:12.5302069Z hh200.cabal package.yaml src/Hh200/Asserts.h...)
+2026-12-24T09:15:12.6728234Z hh200> configure (lib + exe + test)
+2026-12-24T09:15:12.6830817Z Configuring hh200-0.0.1...
+2026-12-24T09:15:14.7201999Z hh200> build (lib + exe + test) with ghc-9.10.3
+2026-12-24T09:15:14.8057703Z Preprocessing library for hh200-0.0.1...
+2026-12-24T09:15:15.1924627Z unused terminals: 10
+2026-12-24T09:15:15.1931336Z shift/reduce conflicts:  31
+2026-12-24T09:15:15.2021316Z Building library for hh200-0.0.1...
+2026-12-24T09:15:15.4138451Z [ 1 of 24] Compiling Hh200.Asserts
+2026-12-24T09:15:16.1706040Z [ 2 of 24] Compiling Hh200.Control [Source file changed]
+2026-12-24T09:16:38.9970031Z       present response header passes:                                                        OK
+2026-12-24T09:16:38.9994269Z error: GET http://127.0.0.1:38651/json: response header X-Probe is "yes", expected "no"
+2026-12-24T09:16:38.9994924Z   {"a":1,"b":{"c":2},"s":"x"}
+2026-12-24T09:16:38.9995508Z       wrong response header value fails:                                                     OK
+2026-12-24T09:16:38.9995965Z     request body (phase 0 regressions)
+2026-12-24T09:16:39.0016623Z       a script-set Content-Type is sent exactly once:                                        OK
+2026-12-24T09:16:39.0041006Z       a JSON body without Content-Type defaults to application/json:                         OK
+2026-12-24T09:16:39.0066887Z       a captured value is interpolated into the next request's body:                         OK
+2026-12-24T09:16:39.0092183Z error: POST http://127.0.0.1:41309/echo: the response body doesn't contain the expected JSON
+2026-12-24T09:16:39.0093050Z   {"authorization":null,"body":{"got":"x"},"contentType":["application/json"],"contentTypeCount":1,"rawBody":"{\"got\": \"x\"}","subjectOk":false,"trickyOk":false}
+2026-12-24T09:16:39.0095103Z       an interpolated body is checked, not sent literally:                                   OK
+2026-12-24T09:16:39.0121759Z       a captured string with quotes, backslash and non-ASCII round-trips into a body:        OK
+2026-12-24T09:16:39.0145688Z       a non-Latin-1 body is sent as UTF-8:                                                   OK
+2026-12-24T09:16:39.0146348Z     phase 1: [Vars], files, external variables
+2026-12-24T09:16:39.0176375Z       base64-file, sends the file's bytes as base64:                                         OK
+2026-12-24T09:16:39.0208714Z       file, sends the file's text:                                                           OK
+2026-12-24T09:16:39.0240662Z       relative paths resolve against the policy's base directory, not the cwd:               OK
+2026-12-24T09:16:39.0275553Z       [Vars] values persist into later call items:                                           OK
+2026-12-24T09:16:39.0310588Z       an external variable reaches a header:                                                 OK
+2026-12-24T09:16:39.0343192Z       a [Vars] entry can use an external variable:                                           OK
+2026-12-24T09:16:39.0362551Z error: POST http://127.0.0.1:1/echo: [Vars] IMG: file path escapes the script root: ../photo.png
+2026-12-24T09:16:39.0530218Z       a path escaping the script root is refused before sending:                             OK (0.02s)
+2026-12-24T09:16:39.0548555Z error: POST http://127.0.0.1:1/echo: [Vars] P: file path escapes the script root: /etc/passwd
+2026-12-24T09:16:39.0556372Z       an absolute path outside the script root is refused:                                   OK
+2026-12-24T09:16:39.0589800Z       a file under the script root is allowed:                                               OK
+2026-12-24T09:16:39.0622406Z       a body that is one template sends a string variable's text as the body:                OK
+2026-12-24T09:16:39.0657815Z       a body that is one template sends a captured object as JSON:                           OK
+2026-12-24T09:16:39.0688643Z       a captured number equals the same number in a later [Asserts]:                         OK
+2026-12-24T09:16:39.0841051Z error: GET http://127.0.0.1:40711/json: this assert isn't true: >A == "1"
+2026-12-24T09:16:39.0841726Z   {"a":1,"b":{"c":2},"s":"x"}
+2026-12-24T09:16:39.0842399Z       a captured number doesn't equal its text:                                              OK
+2026-12-24T09:16:39.0860022Z error: GET http://127.0.0.1:1/json: unbound variable {{MISSPELLED}}; bind with --var NAME=VALUE, HH200_VAR_NAME, [Vars] or [Captures]
+2026-12-24T09:16:39.0860922Z       a name in [Asserts] that nothing binds is refused before sending:                      OK
+2026-12-24T09:16:39.0861575Z       [Asserts] can use null and the item's own captures:                                    OK
+2026-12-24T09:16:39.0862560Z       an assert whose value isn't true fails:                                                OK
+2026-12-24T09:16:39.0863530Z error: GET http://127.0.0.1:35913/json: this assert isn't true: >jsonpath "$.missing"
+2026-12-24T09:16:39.0864969Z   {"a":1,"b":{"c":2},"s":"x"}
+2026-12-24T09:16:39.0890255Z       a debug line passes whatever its value:                                                OK
+2026-12-24T09:16:39.0920293Z       an expected header may match any of the response's repeated headers:                   OK
+2026-12-24T09:16:39.0953463Z       an expected header that is itself quoted takes a second pair of quotes:                OK
+2026-12-24T09:16:39.0977817Z error: GET http://127.0.0.1:42677/cookies: response header Set-Cookie is "[REDACTED]" and "[REDACTED]", expected "[REDACTED]"
+2026-12-24T09:16:39.0978258Z   ok
+2026-12-24T09:16:39.0984713Z       an expected header that no repeated header matches fails:                              OK
+2026-12-24T09:16:39.3533770Z       a redirect to another host drops credentials and keeps other headers:                  OK (0.25s)
+2026-12-24T09:16:39.3574249Z       a redirect on the same host keeps credentials:                                         OK
+2026-12-24T09:16:39.3619847Z       a [Vars] entry that is one template keeps a captured number's type:                    OK
+2026-12-24T09:16:39.3659847Z       a captured number is spliced into a JSON body unquoted:                                OK
+2026-12-24T09:16:39.3694744Z       a capture with text around its template is a string:                                   OK
+2026-12-24T09:16:39.3725425Z       a body that is one template and isn't JSON is sent as text/plain:                      OK
+2026-12-24T09:16:39.3758189Z       a ``` text body is sent byte for byte as text/plain, templates spliced as text:        OK
+2026-12-24T09:16:39.3794983Z       a URL can start with a template:                                                       OK
+2026-12-24T09:16:39.3817602Z error: GET {{BASE}}/json: unbound variable {{BASE}}; bind with --var NAME=VALUE, HH200_VAR_NAME, [Vars] or [Captures]
+2026-12-24T09:16:39.3823388Z       an unbound template at the start of a URL is refused before sending:                   OK
+2026-12-24T09:16:39.3841233Z error: POST http://127.0.0.1:1/echo: [Vars] IMG: file not found: nope.png (resolved to /tmp/hh200-phase12627-175.d/nope.png)
+2026-12-24T09:16:39.3848553Z       a missing file is refused before sending:                                              OK
+2026-12-24T09:16:39.3870940Z error: POST http://127.0.0.1:1/echo: [Vars] IMG: file is not valid UTF-8 text: photo.png (use base64-file, for binary files)
+2026-12-24T09:16:39.3877860Z       file, refuses non-UTF-8 bytes:                                                         OK
+2026-12-24T09:16:39.3899323Z error: POST http://127.0.0.1:1/echo: unbound variable {{RESEND_API_KEY}}; bind with --var NAME=VALUE, HH200_VAR_NAME, [Vars] or [Captures]
+2026-12-24T09:16:39.3906274Z       an unbound {{NAME}} in a header fails before sending:                                  OK
+2026-12-24T09:16:39.3927023Z error: POST http://127.0.0.1:1/echo: unbound variable {{MISSING}}; bind with --var NAME=VALUE, HH200_VAR_NAME, [Vars] or [Captures]
+2026-12-24T09:16:39.3933617Z       an unbound {{NAME}} in the body fails before sending:                                  OK
+2026-12-24T09:16:39.3950093Z error: GET http://127.0.0.1:1/{{MISSING}}: unbound variable {{MISSING}}; bind with --var NAME=VALUE, HH200_VAR_NAME, [Vars] or [Captures]
+2026-12-24T09:16:39.3957703Z       an unbound {{NAME}} in the URL fails before sending:                                   OK
+2026-12-24T09:16:39.3977069Z error: POST http://127.0.0.1:1/echo: unbound variable {{MISSING}}; bind with --var NAME=VALUE, HH200_VAR_NAME, [Vars] or [Captures]
+2026-12-24T09:16:39.3984591Z       a [Vars] entry can't use an unbound name:                                              OK
+2026-12-24T09:16:39.4007601Z error: POST http://127.0.0.1:1/echo: connection failed: Network.Socket.connect: <socket: 29>: does not exist (Connection refused)
+2026-12-24T09:16:39.4014866Z       expressions aren't treated as unbound names:                                           OK
+2026-12-24T09:16:39.4015404Z     phase 2: curl snippets
+2026-12-24T09:16:39.4055024Z       the Resend snippet sends one Content-Type, its Authorization, and the photo as base64: OK
+2026-12-24T09:16:39.4084954Z       a $NAME credential comes from the external variables:                                  OK
+2026-12-24T09:16:39.4109246Z error: POST http://127.0.0.1:1/echo: unbound variable {{RESEND_API_KEY}}; bind with --var NAME=VALUE, HH200_VAR_NAME, [Vars] or [Captures]
+2026-12-24T09:16:39.4116880Z       a missing $NAME stops the snippet before it sends anything:                            OK
+2026-12-24T09:16:39.4149598Z       a form body interpolates raw text, not JSON:                                           OK
+2026-12-24T09:16:39.4180767Z       a {{NAME}} in a URL template renders in place (no extra '/'):                          OK
+2026-12-24T09:16:39.4181414Z     tls
+2026-12-24T09:16:39.4419389Z error: GET https://127.0.0.1:46011/json: TLS: handshake failed: certificate has unknown CA
+2026-12-24T09:16:39.4420540Z       a server whose CA isn't trusted is refused, and says why:                              OK (0.02s)
+2026-12-24T09:16:39.5055757Z       --cacert trusts the CA; the request succeeds:                                          OK (0.06s)
+2026-12-24T09:16:39.5726909Z       --cacert works with the host name too:                                                 OK (0.07s)
+2026-12-24T09:16:39.5793375Z error: GET https://127.0.0.1:34057/json: TLS: handshake failed: certificate rejected: [NameMismatch "127.0.0.1"]
+2026-12-24T09:16:39.5794480Z       --cacert still checks the host name against the certificate:                           OK
+2026-12-24T09:16:39.6246154Z       --insecure accepts an untrusted certificate:                                           OK (0.05s)
+2026-12-24T09:16:39.6246824Z       --insecure warns; the default doesn't:                                                 OK
+2026-12-24T09:16:39.6247467Z       a --cacert path without certificates is a readable error:                              OK
+2026-12-24T09:16:39.6261619Z       a bad --cacert fails each manager a factory makes, not the factory:                    OK
+2026-12-24T09:16:39.6262116Z     transport
+2026-12-24T09:16:39.6291427Z error: GET http://127.0.0.1:1/json: connection failed: Network.Socket.connect: <socket: 29>: does not exist (Connection refused)
+2026-12-24T09:16:39.6293176Z       connection refused is an HTTP error, not an assertion failure:                         OK
+2026-12-24T09:16:39.6318959Z error: GET https://127.0.0.1:60399/json: TLS: handshake failed: record exceeding maximum size
+2026-12-24T09:16:39.6320843Z       https:// speaks TLS: against a plain-HTTP server it is a TLS error:                    OK
+2026-12-24T09:16:39.6321516Z   Corpus
+2026-12-24T09:16:39.6321848Z     examples/*.hhs parse
+2026-12-24T09:16:39.6322257Z       ../examples/alpha.hhs:                                                                 OK
+2026-12-24T09:16:39.6322700Z       ../examples/asserts_block.hhs:                                                         OK
+2026-12-24T09:16:39.6323277Z       ../examples/auth_bearer.hhs:                                                           OK
+2026-12-24T09:16:39.6323860Z       ../examples/chaining.hhs:                                                              OK
+2026-12-24T09:16:39.6324383Z       ../examples/circle_propagation.hhs:                                                    OK
+2026-12-24T09:16:39.6324961Z       ../examples/download.hhs:                                                              OK
+2026-12-24T09:16:39.6325614Z       ../examples/get_json.hhs:                                                              OK
+2026-12-24T09:16:39.6326179Z       ../examples/headers.hhs:                                                               OK
+2026-12-24T09:16:39.6326712Z       ../examples/hello.hhs:                                                                 OK
+2026-12-24T09:16:39.6327692Z       ../examples/load.hhs:                                                                  OK
+2026-12-24T09:16:39.6328278Z       ../examples/methods.hhs:                                                               OK
+2026-12-24T09:16:39.6328818Z       ../examples/multi_line_json.hhs:                                                       OK
+2026-12-24T09:16:39.6329360Z       ../examples/post_json.hhs:                                                             OK
+2026-12-24T09:16:39.6330082Z       ../examples/redirection.hhs:                                                           OK
+2026-12-24T09:16:39.6330787Z       ../examples/resend_email.hhs:                                                          OK
+2026-12-24T09:16:39.6331422Z       ../examples/demo/content-length-transfer-encoding.hhs:                                 OK
+2026-12-24T09:16:39.6332087Z       ../examples/demo/status-code-empty-body.hhs:                                           OK
+2026-12-24T09:16:39.6332735Z       ../examples/e2e/connection-refused.hhs:                                                OK
+2026-12-24T09:16:39.6333341Z       ../examples/e2e/echo.hhs:                                                              OK
+2026-12-24T09:16:39.6333909Z       ../examples/e2e/health.hhs:                                                            OK
+2026-12-24T09:16:39.6334523Z       ../examples/e2e/status-mismatch.hhs:                                                   OK
+2026-12-24T09:16:39.6334983Z     hhs-grammar.md code blocks parse
+2026-12-24T09:16:39.6335338Z       block 1:                                                                               OK
+2026-12-24T09:16:39.6335748Z       block 2:                                                                               OK
+2026-12-24T09:16:39.6336185Z       block 3:                                                                               OK
+2026-12-24T09:16:39.6336634Z       block 4:                                                                               OK
+2026-12-24T09:16:39.6337095Z       block 5:                                                                               OK
+2026-12-24T09:16:39.6337490Z       block 6:                                                                               OK
+2026-12-24T09:16:39.6337898Z       block 7:                                                                               OK
+2026-12-24T09:16:39.6338282Z   package-release.sh
+2026-12-24T09:16:39.6421098Z     no version: exits non-zero with usage:                                                   OK
+2026-12-24T09:16:39.7015124Z     HH200_VERSION is honoured when no argument is given:                                     OK (0.06s)
+2026-12-24T09:16:39.7592642Z     tarball holds an executable hh200 and README.md under one top dir:                       OK (0.06s)
+2026-12-24T09:16:39.8132792Z     sha256 file sits next to the tarball and verifies:                                       OK (0.05s)
+2026-12-24T09:16:39.8670111Z     tarball ships the repository LICENSE:                                                    OK (0.05s)
+2026-12-24T09:16:39.9114735Z     no LICENSE anywhere: refuses to package:                                                 OK (0.04s)
+2026-12-24T09:16:39.9613288Z     uname Linux/x86_64 is labelled linux-x86_64:                                             OK (0.05s)
+2026-12-24T09:16:40.0134235Z     uname Linux/aarch64 is labelled linux-aarch64:                                           OK (0.05s)
+2026-12-24T09:16:40.0731753Z     uname Darwin/arm64 is labelled macos-aarch64:                                            OK (0.06s)
+2026-12-24T09:16:40.1238935Z     uname Darwin/x86_64 is labelled macos-x86_64:                                            OK (0.05s)
+2026-12-24T09:16:40.1418488Z     unknown architecture: refuses to package:                                                OK (0.02s)
+2026-12-24T09:16:40.1419041Z   Version
+2026-12-24T09:16:40.1419668Z     no commit prints the package version alone:                                              OK
+2026-12-24T09:16:40.1420591Z     a commit is abbreviated to shortHashLength:                                              OK
+2026-12-24T09:16:40.1421121Z     a dirty build says so:                                                                   OK
+2026-12-24T09:16:40.1421513Z     a build from a checkout records the commit:                                              OK
+2026-12-24T09:16:40.1421959Z     versionString is the package version and the build commit:                               OK
+2026-12-24T09:16:40.1422217Z 
+2026-12-24T09:16:40.1422318Z 16 out of 528 tests failed (27.80s)
+2026-12-24T09:16:40.1645994Z 
+2026-12-24T09:16:40.1646200Z 
+2026-12-24T09:16:40.1646252Z 
+2026-12-24T09:16:40.1646855Z hh200> Test suite hh200-test failed
+2026-12-24T09:16:40.1647187Z Completed 2 action(s).
+2026-12-24T09:16:40.1686697Z 
+2026-12-24T09:16:40.1686886Z Error: [S-7282]
+2026-12-24T09:16:40.1687286Z        Stack failed to execute the build plan.
+2026-12-24T09:16:40.1687644Z        
+2026-12-24T09:16:40.1687958Z        While executing the build plan, Stack encountered the error:
+2026-12-24T09:16:40.1688240Z        
+2026-12-24T09:16:40.1688408Z        Error: [S-1995]
+2026-12-24T09:16:40.1688633Z        Test suite failure for package hh200-0.0.1
+2026-12-24T09:16:40.1688916Z            hh200-test:  exited with: ExitFailure 1
+2026-12-24T09:16:40.1689168Z        Logs printed to console
+2026-12-24T09:16:40.1689366Z        
+2026-12-24T09:16:40.1689829Z        HasCallStack backtrace:
+2026-12-24T09:16:40.1690388Z          collectBacktraces, called at libraries/ghc-internal/src/GHC/Internal/Exception.hs:169:13 in ghc-internal:GHC.Internal.Exception
+2026-12-24T09:16:40.1691089Z          toExceptionWithBacktrace, called at libraries/ghc-internal/src/GHC/Internal/IO.hs:260:11 in ghc-internal:GHC.Internal.IO
+2026-12-24T09:16:40.1691812Z          throwIO, called at libraries/ghc-internal/src/GHC/Internal/Control/Exception/Base.hs:195:43 in ghc-internal:GHC.Internal.Control.Exception.Base
+2026-12-24T09:16:40.1692336Z        
+2026-12-24T09:16:40.1692494Z        
+2026-12-24T09:16:40.1735319Z ##[error]Process completed with exit code 1.
+2026-12-24T09:16:40.1831301Z Post job cleanup.
+2026-12-24T09:16:40.2528318Z [command]/usr/bin/git version
+2026-12-24T09:16:40.2559078Z git version 2.56.1
+2026-12-24T09:16:40.2600605Z Temporarily overriding HOME='/home/runner/work/_temp/9d384182-fde0-4ee5-b2b5-7ab96b492ec5' before making global git config changes
+2026-12-24T09:16:40.2610258Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-24T09:16:40.2630734Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/hh200/hh200
+2026-12-24T09:16:40.2631778Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-24T09:16:40.2643437Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-24T09:16:40.2864197Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-24T09:16:40.2884407Z http.https://github.com/.extraheader
+2026-12-24T09:16:40.2900029Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-24T09:16:40.2941646Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-24T09:16:40.3192930Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-24T09:16:40.3224936Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-24T09:16:40.3548650Z Cleaning up orphan processes
+2026-12-24T09:16:40.3797449Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/cache@v4, actions/checkout@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

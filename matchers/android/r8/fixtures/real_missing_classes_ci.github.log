@@ -1,0 +1,248 @@
+﻿2026-12-21T05:59:27.8490181Z Current runner version: '2.338.2'
+2026-12-21T05:59:27.8513862Z ##[group]Runner Image Provisioner
+2026-12-21T05:59:27.8514749Z Hosted Compute Agent
+2026-12-21T05:59:27.8515516Z Version: 20261207.648
+2026-12-21T05:59:27.8516182Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+2026-12-21T05:59:27.8517006Z Build Date: 2026-12-07T12:11:09Z
+2026-12-21T05:59:27.8517738Z Worker ID: {79f9a536-9ff7-4dd9-9acd-4a7330772d51}
+2026-12-21T05:59:27.8518534Z Region: us-east-1
+2026-12-21T05:59:27.8519119Z Cloud: AWS
+2026-12-21T05:59:27.8519667Z ##[endgroup]
+2026-12-21T05:59:27.8521526Z ##[group]Operating System
+2026-12-21T05:59:27.8522300Z Ubuntu
+2026-12-21T05:59:27.8522825Z 26.04.1
+2026-12-21T05:59:27.8523434Z LTS
+2026-12-21T05:59:27.8523954Z ##[endgroup]
+2026-12-21T05:59:27.8524530Z ##[group]Runner Image
+2026-12-21T05:59:27.8525188Z Image: ubuntu-26.04
+2026-12-21T05:59:27.8525878Z Version: 20261214.36.1
+2026-12-21T05:59:27.8527359Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261214.36/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-21T05:59:27.8529075Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261214.36
+2026-12-21T05:59:27.8530208Z ##[endgroup]
+2026-12-21T05:59:27.8531793Z ##[group]GITHUB_TOKEN Permissions
+2026-12-21T05:59:27.8533822Z Contents: write
+2026-12-21T05:59:27.8534487Z Issues: write
+2026-12-21T05:59:27.8535087Z Metadata: read
+2026-12-21T05:59:27.8535674Z ##[endgroup]
+2026-12-21T05:59:27.8537724Z Secret source: Actions
+2026-12-21T05:59:27.8538751Z Cache mode: write
+2026-12-21T05:59:27.8539515Z Prepare workflow directory
+2026-12-21T05:59:27.8972571Z Prepare all required actions
+2026-12-21T05:59:30.3181076Z ##[group]Run actions/checkout@v4
+2026-12-21T05:59:30.3246170Z ##[endgroup]
+2026-12-21T05:59:30.4025007Z ##[endgroup]
+2026-12-21T05:59:30.5670234Z ##[endgroup]
+2026-12-21T05:59:30.5693651Z ##[endgroup]
+2026-12-21T05:59:30.9276769Z ##[endgroup]
+2026-12-21T05:59:31.2616550Z ##[endgroup]
+2026-12-21T05:59:31.2625789Z ##[endgroup]
+2026-12-21T05:59:31.2826548Z ##[endgroup]
+2026-12-21T05:59:31.3071913Z ##[group]Run actions/setup-java@v4
+2026-12-21T05:59:31.3089013Z ##[endgroup]
+2026-12-21T05:59:31.5088506Z ##[endgroup]
+2026-12-21T05:59:31.5289595Z ##[group]Run subosito/flutter-action@v2
+2026-12-21T05:59:31.5311045Z ##[endgroup]
+2026-12-21T05:59:31.5420250Z ##[group]Run chmod +x "$GITHUB_ACTION_PATH/setup.sh"
+2026-12-21T05:59:31.9048137Z ##[endgroup]
+2026-12-21T05:59:31.9181545Z ##[group]Run $GITHUB_ACTION_PATH/setup.sh -p \
+2026-12-21T05:59:31.9224287Z ##[endgroup]
+2026-12-21T05:59:32.0277372Z ##[group]Run actions/cache@v5
+2026-12-21T05:59:32.0292819Z ##[endgroup]
+2026-12-21T05:59:46.4798437Z ##[group]Run actions/cache@v5
+2026-12-21T05:59:46.4814378Z ##[endgroup]
+2026-12-21T05:59:47.4500625Z ##[group]Run $GITHUB_ACTION_PATH/setup.sh \
+2026-12-21T05:59:47.4543953Z ##[endgroup]
+2026-12-21T05:59:47.5921461Z ##[group]Run actions/cache/restore@v4
+2026-12-21T05:59:47.5937555Z ##[endgroup]
+2026-12-21T06:00:20.0014424Z ##[group]Run set -o pipefail
+2026-12-21T06:00:20.0067677Z ##[endgroup]
+2026-12-21T06:00:24.0035643Z ##[group]Run set -o pipefail
+2026-12-21T06:00:24.0077908Z ##[endgroup]
+2026-12-21T06:00:27.4327368Z ##[group]Run set -o pipefail
+2026-12-21T06:00:27.4373093Z ##[endgroup]
+2026-12-21T06:00:38.8844853Z ##[group]Run set -o pipefail
+2026-12-21T06:00:38.8848561Z [36;1mfor i in 1 2 3 4; do[0m
+2026-12-21T06:00:38.8848865Z [36;1m  if flutter build apk --release \[0m
+2026-12-21T06:00:38.8849234Z [36;1m    --target-platform android-arm,android-arm64 \[0m
+2026-12-21T06:00:38.8849801Z [36;1m    --build-name "$VERSION" --build-number "$GITHUB_RUN_NUMBER" 2>&1 | tee -a build.log; then[0m
+2026-12-21T06:00:38.8850192Z [36;1m    ok=1[0m
+2026-12-21T06:00:38.8850471Z [36;1m    break[0m
+2026-12-21T06:00:38.8850889Z [36;1m  fi[0m
+2026-12-21T06:00:38.8851296Z [36;1m  echo "Percobaan $i gagal. Menunggu 150 detik lalu coba lagi." | tee -a build.log[0m
+2026-12-21T06:00:38.8851676Z [36;1m  sleep 150[0m
+2026-12-21T06:00:38.8851953Z [36;1mdone[0m
+2026-12-21T06:00:38.8852230Z [36;1m[ "$ok" = 1 ] || exit 1[0m
+2026-12-21T06:00:38.8852677Z [36;1mcp build/app/outputs/flutter-apk/app-release.apk "***-v$VERSION.apk"[0m
+2026-12-21T06:00:38.8882453Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-21T06:00:38.8882829Z env:
+2026-12-21T06:00:38.8894249Z   KEYSTORE_BASE64: ***
+2026-12-21T06:00:38.8894561Z   KEYSTORE_PASSWORD: ***
+2026-12-21T06:00:38.8894893Z   KEY_ALIAS: ***
+2026-12-21T06:00:38.8895184Z   KEY_PASSWORD: ***
+2026-12-21T06:00:38.8895573Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-21T06:00:38.8896057Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-21T06:00:38.8896550Z   FLUTTER_ROOT: /opt/hostedtoolcache/flutter/stable-3.35.7-x64/flutter
+2026-12-21T06:00:38.8896942Z   PUB_CACHE: /home/runner/.pub-cache
+2026-12-21T06:00:38.8897407Z ##[endgroup]
+2026-12-21T06:00:53.5896945Z Running Gradle task 'assembleRelease'...                        
+2026-12-21T06:00:53.5910014Z Checking the license for package NDK (Side by side) 27.0.12077973 in /usr/local/lib/android/sdk/licenses
+2026-12-21T06:00:53.5911135Z License for package NDK (Side by side) 27.0.12077973 accepted.
+2026-12-21T06:00:53.5911891Z Preparing "Install NDK (Side by side) 27.0.12077973 v.27.0.12077973".
+2026-12-21T06:01:04.7786818Z "Install NDK (Side by side) 27.0.12077973 v.27.0.12077973" ready.
+2026-12-21T06:01:04.7788193Z Installing NDK (Side by side) 27.0.12077973 in /usr/local/lib/android/sdk/ndk/27.0.12077973
+2026-12-21T06:01:04.7789009Z "Install NDK (Side by side) 27.0.12077973 v.27.0.12077973" complete.
+2026-12-21T06:01:04.9803047Z "Install NDK (Side by side) 27.0.12077973 v.27.0.12077973" finished.
+2026-12-21T06:01:26.6815168Z Font asset "MaterialIcons-Regular.otf" was tree-shaken, reducing it from 1645184 to 12732 bytes (99.2% reduction). Tree-shaking can be disabled by providing the --no-tree-shake-icons flag when building your app.
+2026-12-21T06:01:37.3793289Z Checking the license for package CMake 3.22.1 in /usr/local/lib/android/sdk/licenses
+2026-12-21T06:01:37.3836700Z License for package CMake 3.22.1 accepted.
+2026-12-21T06:01:37.3851918Z Preparing "Install CMake 3.22.1 v.3.22.1".
+2026-12-21T06:01:38.2789623Z "Install CMake 3.22.1 v.3.22.1" ready.
+2026-12-21T06:01:38.2798983Z Installing CMake 3.22.1 in /usr/local/lib/android/sdk/cmake/3.22.1
+2026-12-21T06:01:38.2800075Z "Install CMake 3.22.1 v.3.22.1" complete.
+2026-12-21T06:01:38.2800622Z "Install CMake 3.22.1 v.3.22.1" finished.
+2026-12-21T06:02:03.1800288Z Caught exception: Already watching path: /home/runner/work/***/***/android
+2026-12-21T06:02:24.7787836Z ERROR: Missing classes detected while running R8. Please add the missing classes or apply additional keep rules that are generated in /home/runner/work/***/***/build/app/outputs/mapping/release/missing_rules.txt.
+2026-12-21T06:02:24.8812146Z ERROR: R8: Missing class com.google.mlkit.vision.text.chinese.ChineseTextRecognizerOptions$Builder (referenced from: com.google.mlkit.vision.text.TextRecognizer com.google_mlkit_text_recognition.TextRecognizer.initialize(io.flutter.plugin.common.MethodCall))
+2026-12-21T06:02:24.8814526Z Missing class com.google.mlkit.vision.text.chinese.ChineseTextRecognizerOptions (referenced from: com.google.mlkit.vision.text.TextRecognizer com.google_mlkit_text_recognition.TextRecognizer.initialize(io.flutter.plugin.common.MethodCall))
+2026-12-21T06:02:24.8817589Z Missing class com.google.mlkit.vision.text.devanagari.DevanagariTextRecognizerOptions$Builder (referenced from: com.google.mlkit.vision.text.TextRecognizer com.google_mlkit_text_recognition.TextRecognizer.initialize(io.flutter.plugin.common.MethodCall))
+2026-12-21T06:02:24.8850319Z Missing class com.google.mlkit.vision.text.devanagari.DevanagariTextRecognizerOptions (referenced from: com.google.mlkit.vision.text.TextRecognizer com.google_mlkit_text_recognition.TextRecognizer.initialize(io.flutter.plugin.common.MethodCall))
+2026-12-21T06:02:24.8872541Z Missing class com.google.mlkit.vision.text.japanese.JapaneseTextRecognizerOptions$Builder (referenced from: com.google.mlkit.vision.text.TextRecognizer com.google_mlkit_text_recognition.TextRecognizer.initialize(io.flutter.plugin.common.MethodCall))
+2026-12-21T06:02:24.8902310Z Missing class com.google.mlkit.vision.text.japanese.JapaneseTextRecognizerOptions (referenced from: com.google.mlkit.vision.text.TextRecognizer com.google_mlkit_text_recognition.TextRecognizer.initialize(io.flutter.plugin.common.MethodCall))
+2026-12-21T06:02:24.8912281Z Missing class com.google.mlkit.vision.text.korean.KoreanTextRecognizerOptions$Builder (referenced from: com.google.mlkit.vision.text.TextRecognizer com.google_mlkit_text_recognition.TextRecognizer.initialize(io.flutter.plugin.common.MethodCall))
+2026-12-21T06:02:24.8942087Z Missing class com.google.mlkit.vision.text.korean.KoreanTextRecognizerOptions (referenced from: com.google.mlkit.vision.text.TextRecognizer com.google_mlkit_text_recognition.TextRecognizer.initialize(io.flutter.plugin.common.MethodCall))
+2026-12-21T06:02:26.7794100Z 
+2026-12-21T06:02:26.7805732Z FAILURE: Build failed with an exception.
+2026-12-21T06:02:26.7810449Z 
+2026-12-21T06:02:26.7811347Z * What went wrong:
+2026-12-21T06:02:26.7813276Z Execution failed for task ':app:minifyReleaseWithR8'.
+2026-12-21T06:02:26.7814239Z > A failure occurred while executing com.android.build.gradle.internal.tasks.R8Task$R8Runnable
+2026-12-21T06:02:26.7815328Z    > Compilation failed to complete
+2026-12-21T06:02:26.7815788Z 
+2026-12-21T06:02:26.7816008Z * Try:
+2026-12-21T06:02:26.7816490Z > Run with --stacktrace option to get the stack trace.
+2026-12-21T06:02:26.7817043Z > Run with --info or --debug option to get more log output.
+2026-12-21T06:02:26.7817567Z > Run with --scan to get full insights.
+2026-12-21T06:02:26.7818117Z > Get more help at https://help.gradle.org.
+2026-12-21T06:02:26.7818451Z 
+2026-12-21T06:02:26.7818680Z BUILD FAILED in 1m 47s
+2026-12-21T06:02:27.1908037Z Running Gradle task 'assembleRelease'...                          107.9s
+2026-12-21T06:02:27.1977640Z Gradle task assembleRelease failed with exit code 1
+2026-12-21T06:02:27.2051727Z Percobaan 1 gagal. Menunggu 150 detik lalu coba lagi.
+2026-12-21T06:05:02.8222466Z Running Gradle task 'assembleRelease'...                        
+2026-12-21T06:05:02.8223846Z Caught exception: Already watching path: /opt/hostedtoolcache/flutter/stable-3.35.7-x64/flutter/packages/flutter_tools/gradle
+2026-12-21T06:05:13.1150939Z ERROR: Missing classes detected while running R8. Please add the missing classes or apply additional keep rules that are generated in /home/runner/work/***/***/build/app/outputs/mapping/release/missing_rules.txt.
+2026-12-21T06:05:13.1152998Z ERROR: R8: Missing class com.google.mlkit.vision.text.chinese.ChineseTextRecognizerOptions$Builder (referenced from: com.google.mlkit.vision.text.TextRecognizer com.google_mlkit_text_recognition.TextRecognizer.initialize(io.flutter.plugin.common.MethodCall))
+2026-12-21T06:05:13.1155637Z Missing class com.google.mlkit.vision.text.chinese.ChineseTextRecognizerOptions (referenced from: com.google.mlkit.vision.text.TextRecognizer com.google_mlkit_text_recognition.TextRecognizer.initialize(io.flutter.plugin.common.MethodCall))
+2026-12-21T06:05:13.1157709Z Missing class com.google.mlkit.vision.text.devanagari.DevanagariTextRecognizerOptions$Builder (referenced from: com.google.mlkit.vision.text.TextRecognizer com.google_mlkit_text_recognition.TextRecognizer.initialize(io.flutter.plugin.common.MethodCall))
+2026-12-21T06:05:13.1159708Z Missing class com.google.mlkit.vision.text.devanagari.DevanagariTextRecognizerOptions (referenced from: com.google.mlkit.vision.text.TextRecognizer com.google_mlkit_text_recognition.TextRecognizer.initialize(io.flutter.plugin.common.MethodCall))
+2026-12-21T06:05:13.1161942Z Missing class com.google.mlkit.vision.text.japanese.JapaneseTextRecognizerOptions$Builder (referenced from: com.google.mlkit.vision.text.TextRecognizer com.google_mlkit_text_recognition.TextRecognizer.initialize(io.flutter.plugin.common.MethodCall))
+2026-12-21T06:05:13.1164433Z Missing class com.google.mlkit.vision.text.japanese.JapaneseTextRecognizerOptions (referenced from: com.google.mlkit.vision.text.TextRecognizer com.google_mlkit_text_recognition.TextRecognizer.initialize(io.flutter.plugin.common.MethodCall))
+2026-12-21T06:05:13.1166743Z Missing class com.google.mlkit.vision.text.korean.KoreanTextRecognizerOptions$Builder (referenced from: com.google.mlkit.vision.text.TextRecognizer com.google_mlkit_text_recognition.TextRecognizer.initialize(io.flutter.plugin.common.MethodCall))
+2026-12-21T06:05:13.1169170Z Missing class com.google.mlkit.vision.text.korean.KoreanTextRecognizerOptions (referenced from: com.google.mlkit.vision.text.TextRecognizer com.google_mlkit_text_recognition.TextRecognizer.initialize(io.flutter.plugin.common.MethodCall))
+2026-12-21T06:05:13.3944272Z 
+2026-12-21T06:05:13.3947847Z FAILURE: Build failed with an exception.
+2026-12-21T06:05:13.3948844Z 
+2026-12-21T06:05:13.3949110Z * What went wrong:
+2026-12-21T06:05:13.3949952Z Execution failed for task ':app:minifyReleaseWithR8'.
+2026-12-21T06:05:13.3950929Z > A failure occurred while executing com.android.build.gradle.internal.tasks.R8Task$R8Runnable
+2026-12-21T06:05:13.3951752Z    > Compilation failed to complete
+2026-12-21T06:05:13.3952129Z 
+2026-12-21T06:05:13.3952389Z * Try:
+2026-12-21T06:05:13.3952974Z > Run with --stacktrace option to get the stack trace.
+2026-12-21T06:05:13.3953637Z > Run with --info or --debug option to get more log output.
+2026-12-21T06:05:13.3954288Z > Run with --scan to get full insights.
+2026-12-21T06:05:13.3954878Z > Get more help at https://help.gradle.org.
+2026-12-21T06:05:13.3955263Z 
+2026-12-21T06:05:13.3955580Z BUILD FAILED in 15s
+2026-12-21T06:05:13.4212257Z Running Gradle task 'assembleRelease'...                           15.8s
+2026-12-21T06:05:13.4311169Z Gradle task assembleRelease failed with exit code 1
+2026-12-21T06:05:13.4408448Z Percobaan 2 gagal. Menunggu 150 detik lalu coba lagi.
+2026-12-21T06:07:46.8452297Z Running Gradle task 'assembleRelease'...                        
+2026-12-21T06:07:46.8453137Z Caught exception: Already watching path: /opt/hostedtoolcache/flutter/stable-3.35.7-x64/flutter/packages/flutter_tools/gradle
+2026-12-21T06:07:51.5157115Z ERROR: Missing classes detected while running R8. Please add the missing classes or apply additional keep rules that are generated in /home/runner/work/***/***/build/app/outputs/mapping/release/missing_rules.txt.
+2026-12-21T06:07:51.5181008Z ERROR: R8: Missing class com.google.mlkit.vision.text.chinese.ChineseTextRecognizerOptions$Builder (referenced from: com.google.mlkit.vision.text.TextRecognizer com.google_mlkit_text_recognition.TextRecognizer.initialize(io.flutter.plugin.common.MethodCall))
+2026-12-21T06:07:51.5189836Z Missing class com.google.mlkit.vision.text.chinese.ChineseTextRecognizerOptions (referenced from: com.google.mlkit.vision.text.TextRecognizer com.google_mlkit_text_recognition.TextRecognizer.initialize(io.flutter.plugin.common.MethodCall))
+2026-12-21T06:07:51.5192857Z Missing class com.google.mlkit.vision.text.devanagari.DevanagariTextRecognizerOptions$Builder (referenced from: com.google.mlkit.vision.text.TextRecognizer com.google_mlkit_text_recognition.TextRecognizer.initialize(io.flutter.plugin.common.MethodCall))
+2026-12-21T06:07:51.5195173Z Missing class com.google.mlkit.vision.text.devanagari.DevanagariTextRecognizerOptions (referenced from: com.google.mlkit.vision.text.TextRecognizer com.google_mlkit_text_recognition.TextRecognizer.initialize(io.flutter.plugin.common.MethodCall))
+2026-12-21T06:07:51.5197407Z Missing class com.google.mlkit.vision.text.japanese.JapaneseTextRecognizerOptions$Builder (referenced from: com.google.mlkit.vision.text.TextRecognizer com.google_mlkit_text_recognition.TextRecognizer.initialize(io.flutter.plugin.common.MethodCall))
+2026-12-21T06:07:51.5199447Z Missing class com.google.mlkit.vision.text.japanese.JapaneseTextRecognizerOptions (referenced from: com.google.mlkit.vision.text.TextRecognizer com.google_mlkit_text_recognition.TextRecognizer.initialize(io.flutter.plugin.common.MethodCall))
+2026-12-21T06:07:51.5201875Z Missing class com.google.mlkit.vision.text.korean.KoreanTextRecognizerOptions$Builder (referenced from: com.google.mlkit.vision.text.TextRecognizer com.google_mlkit_text_recognition.TextRecognizer.initialize(io.flutter.plugin.common.MethodCall))
+2026-12-21T06:07:51.5204201Z Missing class com.google.mlkit.vision.text.korean.KoreanTextRecognizerOptions (referenced from: com.google.mlkit.vision.text.TextRecognizer com.google_mlkit_text_recognition.TextRecognizer.initialize(io.flutter.plugin.common.MethodCall))
+2026-12-21T06:07:51.5205372Z 
+2026-12-21T06:07:51.5205648Z FAILURE: Build failed with an exception.
+2026-12-21T06:07:51.5206033Z 
+2026-12-21T06:07:51.5206267Z * What went wrong:
+2026-12-21T06:07:51.5206829Z Execution failed for task ':app:minifyReleaseWithR8'.
+2026-12-21T06:07:51.5207596Z > A failure occurred while executing com.android.build.gradle.internal.tasks.R8Task$R8Runnable
+2026-12-21T06:07:51.5208572Z    > Compilation failed to complete
+2026-12-21T06:07:51.5208948Z 
+2026-12-21T06:07:51.5209167Z * Try:
+2026-12-21T06:07:51.5209691Z > Run with --stacktrace option to get the stack trace.
+2026-12-21T06:07:51.5210287Z > Run with --info or --debug option to get more log output.
+2026-12-21T06:07:51.5211072Z > Run with --scan to get full insights.
+2026-12-21T06:07:51.5212959Z > Get more help at https://help.gradle.org.
+2026-12-21T06:07:51.5213359Z 
+2026-12-21T06:07:51.5213698Z BUILD FAILED in 7s
+2026-12-21T06:07:51.5372192Z Running Gradle task 'assembleRelease'...                            7.6s
+2026-12-21T06:07:51.5467320Z Gradle task assembleRelease failed with exit code 1
+2026-12-21T06:07:51.5554712Z Percobaan 3 gagal. Menunggu 150 detik lalu coba lagi.
+2026-12-21T06:10:24.5293275Z Running Gradle task 'assembleRelease'...                        
+2026-12-21T06:10:24.5312799Z Caught exception: Already watching path: /opt/hostedtoolcache/flutter/stable-3.35.7-x64/flutter/packages/flutter_tools/gradle
+2026-12-21T06:10:28.8163395Z ERROR: Missing classes detected while running R8. Please add the missing classes or apply additional keep rules that are generated in /home/runner/work/***/***/build/app/outputs/mapping/release/missing_rules.txt.
+2026-12-21T06:10:28.8181565Z ERROR: R8: Missing class com.google.mlkit.vision.text.chinese.ChineseTextRecognizerOptions$Builder (referenced from: com.google.mlkit.vision.text.TextRecognizer com.google_mlkit_text_recognition.TextRecognizer.initialize(io.flutter.plugin.common.MethodCall))
+2026-12-21T06:10:28.8213990Z Missing class com.google.mlkit.vision.text.chinese.ChineseTextRecognizerOptions (referenced from: com.google.mlkit.vision.text.TextRecognizer com.google_mlkit_text_recognition.TextRecognizer.initialize(io.flutter.plugin.common.MethodCall))
+2026-12-21T06:10:28.8256704Z Missing class com.google.mlkit.vision.text.devanagari.DevanagariTextRecognizerOptions$Builder (referenced from: com.google.mlkit.vision.text.TextRecognizer com.google_mlkit_text_recognition.TextRecognizer.initialize(io.flutter.plugin.common.MethodCall))
+2026-12-21T06:10:28.8266059Z Missing class com.google.mlkit.vision.text.devanagari.DevanagariTextRecognizerOptions (referenced from: com.google.mlkit.vision.text.TextRecognizer com.google_mlkit_text_recognition.TextRecognizer.initialize(io.flutter.plugin.common.MethodCall))
+2026-12-21T06:10:28.8292651Z Missing class com.google.mlkit.vision.text.japanese.JapaneseTextRecognizerOptions$Builder (referenced from: com.google.mlkit.vision.text.TextRecognizer com.google_mlkit_text_recognition.TextRecognizer.initialize(io.flutter.plugin.common.MethodCall))
+2026-12-21T06:10:28.8322460Z Missing class com.google.mlkit.vision.text.japanese.JapaneseTextRecognizerOptions (referenced from: com.google.mlkit.vision.text.TextRecognizer com.google_mlkit_text_recognition.TextRecognizer.initialize(io.flutter.plugin.common.MethodCall))
+2026-12-21T06:10:28.8352464Z Missing class com.google.mlkit.vision.text.korean.KoreanTextRecognizerOptions$Builder (referenced from: com.google.mlkit.vision.text.TextRecognizer com.google_mlkit_text_recognition.TextRecognizer.initialize(io.flutter.plugin.common.MethodCall))
+2026-12-21T06:10:28.8370119Z Missing class com.google.mlkit.vision.text.korean.KoreanTextRecognizerOptions (referenced from: com.google.mlkit.vision.text.TextRecognizer com.google_mlkit_text_recognition.TextRecognizer.initialize(io.flutter.plugin.common.MethodCall))
+2026-12-21T06:10:28.8401188Z 
+2026-12-21T06:10:28.8414520Z FAILURE: Build failed with an exception.
+2026-12-21T06:10:28.8415940Z 
+2026-12-21T06:10:28.8416208Z * What went wrong:
+2026-12-21T06:10:28.8416794Z Execution failed for task ':app:minifyReleaseWithR8'.
+2026-12-21T06:10:28.8417600Z > A failure occurred while executing com.android.build.gradle.internal.tasks.R8Task$R8Runnable
+2026-12-21T06:10:28.8418354Z    > Compilation failed to complete
+2026-12-21T06:10:28.8418731Z 
+2026-12-21T06:10:28.8418961Z * Try:
+2026-12-21T06:10:28.8419673Z > Run with --stacktrace option to get the stack trace.
+2026-12-21T06:10:28.8420350Z > Run with --info or --debug option to get more log output.
+2026-12-21T06:10:28.8421209Z > Run with --scan to get full insights.
+2026-12-21T06:10:28.8421830Z > Get more help at https://help.gradle.org.
+2026-12-21T06:10:28.8422210Z 
+2026-12-21T06:10:28.8422462Z BUILD FAILED in 6s
+2026-12-21T06:12:58.8803174Z ##[error]Process completed with exit code 1.
+2026-12-21T06:12:58.8848422Z ##[group]Run {
+2026-12-21T06:12:58.8963910Z ##[endgroup]
+2026-12-21T06:13:02.1281527Z ##[group]Run actions/cache/save@v4
+2026-12-21T06:13:02.1299253Z ##[endgroup]
+2026-12-21T06:13:20.7175391Z Sent 2451190626 of 2518299490 (97.3%), 467.2 MBs/sec
+2026-12-21T06:13:20.8129014Z Sent 2518299490 of 2518299490 (100.0%), 471.0 MBs/sec
+2026-12-21T06:13:21.0231589Z Cache saved with key: gradle-Linux-8ee39683e368df677d77da2dc4a7ab39342fa4d998c908a01a67cff0c69fa815-50739328951
+2026-12-21T06:13:21.0433014Z Post job cleanup.
+2026-12-21T06:13:21.0437465Z ##[start-action display=Cache pub dependencies;id=__ba458549-7aef-491f-86f0-b49a4bbd1829.cache-pub]
+2026-12-21T06:13:21.0439804Z ##[end-action id=__ba458549-7aef-491f-86f0-b49a4bbd1829.cache-pub;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-12-21T06:13:21.0441981Z ##[start-action display=Cache Flutter;id=__ba458549-7aef-491f-86f0-b49a4bbd1829.cache-flutter]
+2026-12-21T06:13:21.0444051Z ##[end-action id=__ba458549-7aef-491f-86f0-b49a4bbd1829.cache-flutter;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-12-21T06:13:21.0503937Z Post job cleanup.
+2026-12-21T06:13:21.1604820Z (node:4304) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-21T06:13:21.1605597Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-21T06:13:21.1783262Z Post job cleanup.
+2026-12-21T06:13:21.2623380Z [command]/usr/bin/git version
+2026-12-21T06:13:21.2722422Z git version 2.56.1
+2026-12-21T06:13:21.2783724Z Temporarily overriding HOME='/home/runner/work/_temp/5e75a1f6-3866-4515-bff0-ae9ff1513f9f' before making global git config changes
+2026-12-21T06:13:21.2784787Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-21T06:13:21.2785823Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/***/***
+2026-12-21T06:13:21.2817349Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-21T06:13:21.2872838Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-21T06:13:21.3364011Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-21T06:13:21.3390040Z http.https://github.com/.extraheader
+2026-12-21T06:13:21.3415978Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-21T06:13:21.3449597Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-21T06:13:21.3632406Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-21T06:13:21.3657363Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-21T06:13:21.3951639Z Cleaning up orphan processes
+2026-12-21T06:13:21.4403737Z Terminate orphan process: pid (2851) (java)
+2026-12-21T06:13:21.4435440Z Terminate orphan process: pid (3321) (java)
+2026-12-21T06:13:21.4528708Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/cache/restore@v4, actions/cache/save@v4, actions/checkout@v4, actions/setup-java@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

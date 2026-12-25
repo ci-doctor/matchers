@@ -1,0 +1,19 @@
+schema: 1
+id: dart_pub
+description: >-
+  Dart's pub (dart pub get, flutter pub get) refusing to resolve pubspec.yaml - two packages need
+  different versions of a third, or the project needs a newer Dart or Flutter SDK than the job
+  has. A constraint or the SDK version has to move.
+tags: [dart, flutter, deps]
+match:
+  all:
+    - regex: 'version solving failed\.\s*$'
+    # Poetry's solver words it the same.
+    - not: {preceded_by: {regex: '^\s*Updating dependencies$|SolverProblemError|\bpoetry (add|install|lock|show|sync|update)\b', within: 60}}
+    - any:
+        - preceded_by: {regex: 'The current Dart SDK version is|\b(dart|flutter) pub |PUB_CACHE|FLUTTER_ROOT', within: 60}
+        - followed_by: {regex: 'to make the pubspec resolve:|^Failed to update packages\.', within: 6}
+window:
+  from: {regex: 'Resolving dependencies', within: 40}
+  until: {regex: 'Failed to update packages|^\s*$'}
+  max_lines: 60

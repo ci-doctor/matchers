@@ -1,0 +1,236 @@
+﻿2026-12-24T06:29:37.4140901Z Current runner version: '2.339.1'
+2026-12-24T06:29:37.4147981Z Runner name: 'llvm-premerge-windows-2022-runners-p6bh4-runner-v955f'
+2026-12-24T06:29:37.4149086Z Runner group name: 'llvm-premerge-cluster-us-central'
+2026-12-24T06:29:37.4150047Z Machine name: 'LLVM-PREMERGE-W'
+2026-12-24T06:29:37.4152647Z ##[group]GITHUB_TOKEN Permissions
+2026-12-24T06:29:37.4154992Z Contents: read
+2026-12-24T06:29:37.4155490Z Metadata: read
+2026-12-24T06:29:37.4156027Z ##[endgroup]
+2026-12-24T06:29:37.4158017Z Secret source: None
+2026-12-24T06:29:37.4158918Z Cache mode: write
+2026-12-24T06:29:37.4159533Z Prepare workflow directory
+2026-12-24T06:29:37.4713971Z Prepare all required actions
+2026-12-24T06:29:38.9983660Z ##[group]Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+2026-12-24T06:29:38.9985002Z with:
+2026-12-24T06:29:38.9985448Z   persist-credentials: false
+2026-12-24T06:29:38.9985905Z   fetch-depth: 2
+2026-12-24T06:29:38.9986307Z   repository: llvm/llvm-project
+2026-12-24T06:29:38.9990298Z   token: ***
+2026-12-24T06:29:38.9990668Z   ssh-strict: true
+2026-12-24T06:29:38.9991053Z   ssh-user: git
+2026-12-24T06:29:38.9991420Z   clean: true
+2026-12-24T06:29:38.9991823Z   sparse-checkout-cone-mode: true
+2026-12-24T06:29:38.9992291Z   fetch-tags: false
+2026-12-24T06:29:38.9992692Z   show-progress: true
+2026-12-24T06:29:38.9993091Z   lfs: false
+2026-12-24T06:29:38.9993470Z   submodules: false
+2026-12-24T06:29:38.9993960Z   set-safe-directory: true
+2026-12-24T06:29:38.9994429Z   allow-unsafe-pr-checkout: false
+2026-12-24T06:29:38.9995192Z env:
+2026-12-24T06:29:38.9995644Z   projects_to_build: clang;clang-tools-extra;lld;llvm
+2026-12-24T06:29:38.9996450Z   project_check_targets: check-clang check-clang-python check-clang-tools
+2026-12-24T06:29:38.9997151Z   runtimes_to_build: compiler-rt
+2026-12-24T06:29:38.9997649Z   runtimes_check_targets: check-compiler-rt
+2026-12-24T06:29:38.9998187Z   runtimes_check_targets_needs_reconfig: 
+2026-12-24T06:29:38.9998680Z ##[endgroup]
+2026-12-24T06:32:21.8124997Z ##[group]Run bash -c "echo Building projects: $WINDOWS_PROJECTS"
+2026-12-24T06:32:21.8125563Z [36;1mbash -c "echo Building projects: $WINDOWS_PROJECTS"[0m
+2026-12-24T06:32:21.8126010Z [36;1mbash -c "echo Running project checks targets: $WINDOWS_CHECK_TARGETS"[0m
+2026-12-24T06:32:21.8126423Z [36;1mbash -c "echo Building runtimes: $WINDOWS_RUNTIMES"[0m
+2026-12-24T06:32:21.8126866Z [36;1mbash -c "echo Running runtimes checks targets: $WINDOWS_RUNTIMES_CHECK_TARGETS"[0m
+2026-12-24T06:32:21.8127395Z [36;1mcall C:\\BuildTools\\Common7\\Tools\\VsDevCmd.bat -arch=amd64 -host_arch=amd64[0m
+2026-12-24T06:32:21.8127882Z [36;1m# See the comments above in the Linux job for why we define each of[0m
+2026-12-24T06:32:21.8128236Z [36;1m# these environment variables.[0m
+2026-12-24T06:32:21.8129637Z [36;1mbash -c "export SCCACHE_GCS_BUCKET=$CACHE_GCS_BUCKET; export SCCACHE_GCS_RW_MODE=READ_WRITE; export SCCACHE_IDLE_TIMEOUT=0; mkdir artifacts; SCCACHE_LOG=info SCCACHE_ERROR_LOG=$(pwd)/artifacts/sccache.log sccache --start-server; .ci/monolithic-windows.sh \"$WINDOWS_PROJECTS\" \"$WINDOWS_CHECK_TARGETS\" \"$WINDOWS_RUNTIMES\" \"$WINDOWS_RUNTIMES_CHECK_TARGETS\""[0m
+2026-12-24T06:32:21.8163256Z shell: C:\Windows\system32\cmd.EXE /D /E:ON /V:OFF /S /C "CALL "{0}""
+2026-12-24T06:32:21.8163612Z env:
+2026-12-24T06:32:21.8163860Z   projects_to_build: clang;clang-tools-extra;lld;llvm
+2026-12-24T06:32:21.8164330Z   project_check_targets: check-clang check-clang-python check-clang-tools
+2026-12-24T06:32:21.8164710Z   runtimes_to_build: compiler-rt
+2026-12-24T06:32:21.8164963Z   runtimes_check_targets: check-compiler-rt
+2026-12-24T06:32:21.8165236Z   runtimes_check_targets_needs_reconfig: 
+2026-12-24T06:32:21.8168027Z   GITHUB_TOKEN: ***
+2026-12-24T06:32:21.8168239Z   GITHUB_PR_NUMBER: 255962
+2026-12-24T06:32:21.8168564Z   WINDOWS_PROJECTS: clang;clang-tools-extra;lld;llvm
+2026-12-24T06:32:21.8168961Z   WINDOWS_CHECK_TARGETS: check-clang check-clang-python check-clang-tools
+2026-12-24T06:32:21.8169344Z   WINDOWS_RUNTIMES: compiler-rt
+2026-12-24T06:32:21.8169608Z   WINDOWS_RUNTIMES_CHECK_TARGETS: check-compiler-rt
+2026-12-24T06:32:21.8169879Z ##[endgroup]
+2026-12-24T06:38:34.9046364Z [8488/8547] Linking CXX executable bin\clang-linker-wrapper.exe
+2026-12-24T06:38:34.9047753Z [8489/8547] Linking CXX executable bin\clang-sycl-linker.exe
+2026-12-24T06:38:34.9189334Z [8490/8547] Linking CXX executable bin\find-all-symbols.exe
+2026-12-24T06:38:35.0037354Z [8491/8547] Linking CXX executable bin\clang-query.exe
+2026-12-24T06:38:35.0086686Z [8492/8547] Linking CXX executable bin\clang-include-cleaner.exe
+2026-12-24T06:38:35.0164713Z [8493/8547] Linking CXX executable bin\pp-trace.exe
+2026-12-24T06:38:35.0251376Z [8494/8547] Linking CXX executable tools\clang\unittests\Basic\BasicTests.exe
+2026-12-24T06:38:35.0480142Z [8495/8547] Linking CXX executable tools\clang\unittests\Format\FormatTests.exe
+2026-12-24T06:38:35.0631929Z [8496/8547] Linking CXX executable tools\clang\tools\extra\unittests\clang-doc\ClangDocTests.exe
+2026-12-24T06:38:35.0634300Z FAILED: [code=4294967295] tools/clang/tools/extra/unittests/clang-doc/ClangDocTests.exe 
+2026-12-24T06:38:35.0645449Z C:\Windows\system32\cmd.exe /C "cd . && C:\BuildTools\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\bin\cmake.exe -E vs_link_exe --msvc-ver=1944 --intdir=tools\clang\tools\extra\unittests\clang-doc\CMakeFiles\ClangDocTests.dir --rc="C:\Program Files (x86)\Windows Kits\10\bin\10.0.26100.0\x64\rc.exe" --mt="C:\Program Files (x86)\Windows Kits\10\bin\10.0.26100.0\x64\mt.exe" --manifests  -- C:\clang\clang-msvc\bin\lld-link.exe /nologo @CMakeFiles\ClangDocTests.rsp  /out:tools\clang\tools\extra\unittests\clang-doc\ClangDocTests.exe /implib:tools\clang\tools\extra\unittests\clang-doc\ClangDocTests.lib /pdb:tools\clang\tools\extra\unittests\clang-doc\ClangDocTests.pdb /version:0.0 /MANIFEST:NO /INCREMENTAL:NO /subsystem:console  /STACK:10000000 /Brepro && cd ."
+2026-12-24T06:38:35.0656773Z LINK: command "C:\clang\clang-msvc\bin\lld-link.exe /nologo @CMakeFiles\ClangDocTests.rsp /out:tools\clang\tools\extra\unittests\clang-doc\ClangDocTests.exe /implib:tools\clang\tools\extra\unittests\clang-doc\ClangDocTests.lib /pdb:tools\clang\tools\extra\unittests\clang-doc\ClangDocTests.pdb /version:0.0 /MANIFEST:NO /INCREMENTAL:NO /subsystem:console /STACK:10000000 /Brepro" failed (exit code 1) with the following output:
+2026-12-24T06:38:35.0661289Z lld-link: error: undefined symbol: public: class clang::DeclContext::decl_iterator __cdecl clang::DeclContext::decls_begin(void) const
+2026-12-24T06:38:35.0663671Z >>> referenced by tools\clang\tools\extra\unittests\clang-doc\CMakeFiles\ClangDocTests.dir\SerializeTest.cpp.obj:(public: bool __cdecl clang::RecursiveASTVisitor<class clang::doc::ClangDocSerializeTestVisitor>::TraverseTranslationUnitDecl(class clang::TranslationUnitDecl *))
+2026-12-24T06:38:35.0666856Z >>> referenced by tools\clang\tools\extra\unittests\clang-doc\CMakeFiles\ClangDocTests.dir\SerializeTest.cpp.obj:(public: bool __cdecl clang::RecursiveASTVisitor<class clang::doc::ClangDocSerializeTestVisitor>::TraverseTopLevelStmtDecl(class clang::TopLevelStmtDecl *))
+2026-12-24T06:38:35.0670627Z >>> referenced by tools\clang\tools\extra\unittests\clang-doc\CMakeFiles\ClangDocTests.dir\SerializeTest.cpp.obj:(public: bool __cdecl clang::RecursiveASTVisitor<class clang::doc::ClangDocSerializeTestVisitor>::TraverseRequiresExprBodyDecl(class clang::RequiresExprBodyDecl *))
+2026-12-24T06:38:35.0672506Z >>> referenced 556 more times
+2026-12-24T06:38:35.0672759Z 
+2026-12-24T06:38:35.0673462Z lld-link: error: undefined symbol: public: class llvm::SmallVector<class clang::Attr *, 4> const & __cdecl clang::Decl::getAttrs(void) const
+2026-12-24T06:38:35.0675823Z >>> referenced by tools\clang\tools\extra\unittests\clang-doc\CMakeFiles\ClangDocTests.dir\SerializeTest.cpp.obj:(public: bool __cdecl clang::RecursiveASTVisitor<class clang::doc::ClangDocSerializeTestVisitor>::TraverseTranslationUnitDecl(class clang::TranslationUnitDecl *))
+2026-12-24T06:38:35.0679126Z >>> referenced by tools\clang\tools\extra\unittests\clang-doc\CMakeFiles\ClangDocTests.dir\SerializeTest.cpp.obj:(public: bool __cdecl clang::RecursiveASTVisitor<class clang::doc::ClangDocSerializeTestVisitor>::TraverseTranslationUnitDecl(class clang::TranslationUnitDecl *))
+2026-12-24T06:38:35.0682442Z >>> referenced by tools\clang\tools\extra\unittests\clang-doc\CMakeFiles\ClangDocTests.dir\SerializeTest.cpp.obj:(public: bool __cdecl clang::RecursiveASTVisitor<class clang::doc::ClangDocSerializeTestVisitor>::TraverseTopLevelStmtDecl(class clang::TopLevelStmtDecl *))
+2026-12-24T06:38:35.0684236Z >>> referenced 1975 more times
+2026-12-24T06:38:35.0684469Z 
+2026-12-24T06:38:35.0685725Z lld-link: error: undefined symbol: public: static class llvm::PointerUnion<class clang::Decl *, struct clang::LazyGenerationalDeclPtr::LazyData *> __cdecl clang::LazyGenerationalDeclPtr::makeValue(class clang::ASTContext const &, class clang::Decl *)
+2026-12-24T06:38:35.0688668Z >>> referenced by tools\clang\tools\extra\unittests\clang-doc\CMakeFiles\ClangDocTests.dir\SerializeTest.cpp.obj:(public: class clang::TranslationUnitDecl * __cdecl clang::Redeclarable<class clang::TranslationUnitDecl>::DeclLink::getPrevious(class clang::TranslationUnitDecl const *) const)
+2026-12-24T06:38:35.0691968Z >>> referenced by tools\clang\tools\extra\unittests\clang-doc\CMakeFiles\ClangDocTests.dir\SerializeTest.cpp.obj:(public: class clang::ObjCProtocolDecl * __cdecl clang::Redeclarable<class clang::ObjCProtocolDecl>::DeclLink::getPrevious(class clang::ObjCProtocolDecl const *) const)
+2026-12-24T06:38:35.0696349Z >>> referenced by tools\clang\tools\extra\unittests\clang-doc\CMakeFiles\ClangDocTests.dir\SerializeTest.cpp.obj:(public: class clang::ObjCInterfaceDecl * __cdecl clang::Redeclarable<class clang::ObjCInterfaceDecl>::DeclLink::getPrevious(class clang::ObjCInterfaceDecl const *) const)
+2026-12-24T06:38:35.0698221Z >>> referenced 19 more times
+2026-12-24T06:38:35.0698478Z 
+2026-12-24T06:38:35.0699066Z lld-link: error: undefined symbol: public: virtual class clang::Stmt * __cdecl clang::OutlinedFunctionDecl::getBody(void) const
+2026-12-24T06:38:35.0701383Z >>> referenced by tools\clang\tools\extra\unittests\clang-doc\CMakeFiles\ClangDocTests.dir\SerializeTest.cpp.obj:(public: bool __cdecl clang::RecursiveASTVisitor<class clang::doc::ClangDocSerializeTestVisitor>::TraverseOutlinedFunctionDecl(class clang::OutlinedFunctionDecl *))
+2026-12-24T06:38:35.0703826Z >>> referenced by clangSema.lib(SemaExceptionSpec.cpp.obj):(public: enum clang::CanThrowResult __cdecl clang::Sema::canThrow(class clang::Stmt const *))
+2026-12-24T06:38:35.0705629Z >>> referenced by clangSerialization.lib(ASTWriterDecl.cpp.obj):(public: void __cdecl clang::ASTDeclWriter::VisitOutlinedFunctionDecl(class clang::OutlinedFunctionDecl *))
+2026-12-24T06:38:35.0706835Z >>> referenced 4 more times
+2026-12-24T06:38:35.0707076Z 
+2026-12-24T06:38:35.0707634Z lld-link: error: undefined symbol: public: virtual class clang::Stmt * __cdecl clang::CapturedDecl::getBody(void) const
+2026-12-24T06:38:35.0710256Z >>> referenced by tools\clang\tools\extra\unittests\clang-doc\CMakeFiles\ClangDocTests.dir\SerializeTest.cpp.obj:(public: bool __cdecl clang::RecursiveASTVisitor<class clang::doc::ClangDocSerializeTestVisitor>::TraverseCapturedDecl(class clang::CapturedDecl *))
+2026-12-24T06:38:35.0712952Z >>> referenced by clangSema.lib(Sema.cpp.obj):(public: void __cdecl clang::UsedDeclVisitor<class `anonymous namespace'::DeferredDiagnosticsEmitter>::VisitCXXNewExpr(class clang::CXXNewExpr *))
+2026-12-24T06:38:35.0715158Z >>> referenced by clangSema.lib(Sema.cpp.obj):(public: void __cdecl clang::UsedDeclVisitor<class `anonymous namespace'::DeferredDiagnosticsEmitter>::VisitCXXNewExpr(class clang::CXXNewExpr *))
+2026-12-24T06:38:35.0716503Z >>> referenced 12 more times
+2026-12-24T06:38:35.0716741Z 
+2026-12-24T06:38:35.0717513Z lld-link: error: undefined symbol: public: static class clang::DeclContext * __cdecl clang::Decl::castToDeclContext(class clang::Decl const *)
+2026-12-24T06:38:35.0720033Z >>> referenced by tools\clang\tools\extra\unittests\clang-doc\CMakeFiles\ClangDocTests.dir\SerializeTest.cpp.obj:(public: bool __cdecl clang::RecursiveASTVisitor<class clang::doc::ClangDocSerializeTestVisitor>::TraverseCXXExpansionStmtDecl(class clang::CXXExpansionStmtDecl *))
+2026-12-24T06:38:35.0723224Z >>> referenced by tools\clang\tools\extra\unittests\clang-doc\CMakeFiles\ClangDocTests.dir\SerializeTest.cpp.obj:(public: bool __cdecl clang::RecursiveASTVisitor<class clang::doc::ClangDocSerializeTestVisitor>::TraverseStaticAssertDecl(class clang::StaticAssertDecl *))
+2026-12-24T06:38:35.0726559Z >>> referenced by tools\clang\tools\extra\unittests\clang-doc\CMakeFiles\ClangDocTests.dir\SerializeTest.cpp.obj:(public: bool __cdecl clang::RecursiveASTVisitor<class clang::doc::ClangDocSerializeTestVisitor>::TraversePragmaDetectMismatchDecl(class clang::PragmaDetectMismatchDecl *))
+2026-12-24T06:38:35.0728453Z >>> referenced 342 more times
+2026-12-24T06:38:35.0728708Z 
+2026-12-24T06:38:35.0729254Z lld-link: error: undefined symbol: public: static bool __cdecl clang::DeclContext::classof(class clang::Decl const *)
+2026-12-24T06:38:35.0731563Z >>> referenced by tools\clang\tools\extra\unittests\clang-doc\CMakeFiles\ClangDocTests.dir\SerializeTest.cpp.obj:(public: bool __cdecl clang::RecursiveASTVisitor<class clang::doc::ClangDocSerializeTestVisitor>::TraverseStaticAssertDecl(class clang::StaticAssertDecl *))
+2026-12-24T06:38:35.0735093Z >>> referenced by tools\clang\tools\extra\unittests\clang-doc\CMakeFiles\ClangDocTests.dir\SerializeTest.cpp.obj:(public: bool __cdecl clang::RecursiveASTVisitor<class clang::doc::ClangDocSerializeTestVisitor>::TraversePragmaDetectMismatchDecl(class clang::PragmaDetectMismatchDecl *))
+2026-12-24T06:38:35.0738337Z >>> referenced by tools\clang\tools\extra\unittests\clang-doc\CMakeFiles\ClangDocTests.dir\SerializeTest.cpp.obj:(public: bool __cdecl clang::RecursiveASTVisitor<class clang::doc::ClangDocSerializeTestVisitor>::TraversePragmaCommentDecl(class clang::PragmaCommentDecl *))
+2026-12-24T06:38:35.0740182Z >>> referenced 348 more times
+2026-12-24T06:38:35.0740419Z 
+2026-12-24T06:38:35.0741099Z lld-link: error: undefined symbol: public: class llvm::MutableArrayRef<class clang::Stmt *> __cdecl clang::OMPChildren::getChildren(void)
+2026-12-24T06:38:35.0743577Z >>> referenced by tools\clang\tools\extra\unittests\clang-doc\CMakeFiles\ClangDocTests.dir\SerializeTest.cpp.obj:(public: bool __cdecl clang::RecursiveASTVisitor<class clang::doc::ClangDocSerializeTestVisitor>::TraverseOMPThreadPrivateDecl(class clang::OMPThreadPrivateDecl *))
+2026-12-24T06:38:35.0746849Z >>> referenced by tools\clang\tools\extra\unittests\clang-doc\CMakeFiles\ClangDocTests.dir\SerializeTest.cpp.obj:(public: bool __cdecl clang::RecursiveASTVisitor<class clang::doc::ClangDocSerializeTestVisitor>::TraverseOMPThreadPrivateDecl(class clang::OMPThreadPrivateDecl *))
+2026-12-24T06:38:35.0750074Z >>> referenced by tools\clang\tools\extra\unittests\clang-doc\CMakeFiles\ClangDocTests.dir\SerializeTest.cpp.obj:(public: bool __cdecl clang::RecursiveASTVisitor<class clang::doc::ClangDocSerializeTestVisitor>::TraverseOMPGroupPrivateDecl(class clang::OMPGroupPrivateDecl *))
+2026-12-24T06:38:35.0752205Z >>> referenced 119 more times
+2026-12-24T06:38:35.0752464Z 
+2026-12-24T06:38:35.0753024Z lld-link: error: undefined symbol: private: void __cdecl clang::ObjCInterfaceDecl::LoadExternalDefinition(void) const
+2026-12-24T06:38:35.0755122Z >>> referenced by tools\clang\tools\extra\unittests\clang-doc\CMakeFiles\ClangDocTests.dir\SerializeTest.cpp.obj:(public: bool __cdecl clang::RecursiveASTVisitor<class clang::doc::ClangDocSerializeTestVisitor>::TraverseObjCInterfaceDecl(class clang::ObjCInterfaceDecl *))
+2026-12-24T06:38:35.0758045Z >>> referenced by tools\clang\tools\extra\unittests\clang-doc\CMakeFiles\ClangDocTests.dir\SerializeTest.cpp.obj:(public: class llvm::iterator_range<class clang::SourceLocation const *> __cdecl clang::ObjCInterfaceDecl::protocol_locs(void) const)
+2026-12-24T06:38:35.0760876Z >>> referenced by tools\clang\tools\extra\unittests\clang-doc\CMakeFiles\ClangDocTests.dir\SerializeTest.cpp.obj:(public: class llvm::iterator_range<class clang::SourceLocation const *> __cdecl clang::ObjCInterfaceDecl::protocol_locs(void) const)
+2026-12-24T06:38:35.0762488Z >>> referenced 39 more times
+2026-12-24T06:38:35.0762744Z 
+2026-12-24T06:38:35.0763760Z lld-link: error: undefined symbol: public: class clang::Expr * __cdecl clang::VarDecl::getInit(void)
+2026-12-24T06:38:35.0766253Z >>> referenced by tools\clang\tools\extra\unittests\clang-doc\CMakeFiles\ClangDocTests.dir\SerializeTest.cpp.obj:(public: bool __cdecl clang::RecursiveASTVisitor<class clang::doc::ClangDocSerializeTestVisitor>::TraverseVarDecl(class clang::VarDecl *))
+2026-12-24T06:38:35.0770410Z >>> referenced by tools\clang\tools\extra\unittests\clang-doc\CMakeFiles\ClangDocTests.dir\SerializeTest.cpp.obj:(public: bool __cdecl clang::RecursiveASTVisitor<class clang::doc::ClangDocSerializeTestVisitor>::TraverseVarTemplateSpecializationDecl(class clang::VarTemplateSpecializationDecl *))
+2026-12-24T06:38:35.0809602Z >>> referenced by tools\clang\tools\extra\unittests\clang-doc\CMakeFiles\ClangDocTests.dir\SerializeTest.cpp.obj:(public: bool __cdecl clang::RecursiveASTVisitor<class clang::doc::ClangDocSerializeTestVisitor>::TraverseVarTemplatePartialSpecializationDecl(class clang::VarTemplatePartialSpecializationDecl *))
+2026-12-24T06:38:35.0812653Z >>> referenced 209 more times
+2026-12-24T06:38:35.0813550Z 
+2026-12-24T06:38:35.0814648Z lld-link: error: undefined symbol: public: enum clang::TemplateSpecializationKind __cdecl clang::VarDecl::getTemplateSpecializationKind(void) const
+2026-12-24T06:38:35.0818035Z >>> referenced by tools\clang\tools\extra\unittests\clang-doc\CMakeFiles\ClangDocTests.dir\SerializeTest.cpp.obj:(public: bool __cdecl clang::RecursiveASTVisitor<class clang::doc::ClangDocSerializeTestVisitor>::TraverseVarTemplateSpecializationDecl(class clang::VarTemplateSpecializationDecl *))
+2026-12-24T06:38:35.0821287Z >>> referenced by clangSema.lib(SemaDecl.cpp.obj):(public: bool __cdecl clang::Sema::CheckRedeclarationModuleOwnership(class clang::NamedDecl *, class clang::NamedDecl *))
+2026-12-24T06:38:35.0823710Z >>> referenced by clangSema.lib(SemaDecl.cpp.obj):(public: bool __cdecl clang::Sema::CheckRedeclarationModuleOwnership(class clang::NamedDecl *, class clang::NamedDecl *))
+2026-12-24T06:38:35.0825182Z >>> referenced 31 more times
+2026-12-24T06:38:35.0825497Z 
+2026-12-24T06:38:35.0826055Z lld-link: error: undefined symbol: public: bool __cdecl clang::ParmVarDecl::hasDefaultArg(void) const
+2026-12-24T06:38:35.0828599Z >>> referenced by tools\clang\tools\extra\unittests\clang-doc\CMakeFiles\ClangDocTests.dir\SerializeTest.cpp.obj:(public: bool __cdecl clang::RecursiveASTVisitor<class clang::doc::ClangDocSerializeTestVisitor>::TraverseParmVarDecl(class clang::ParmVarDecl *))
+2026-12-24T06:38:35.0832301Z >>> referenced by tools\clang\tools\extra\unittests\clang-doc\CMakeFiles\ClangDocTests.dir\SerializeTest.cpp.obj:(public: bool __cdecl clang::RecursiveASTVisitor<class clang::doc::ClangDocSerializeTestVisitor>::TraverseParmVarDecl(class clang::ParmVarDecl *))
+2026-12-24T06:38:35.0836865Z >>> referenced by clangDoc.lib(Serialize.cpp.obj):(private: class llvm::StringRef __cdecl clang::doc::serialize::Serializer::getFunctionPrototype(class clang::FunctionDecl const *))
+2026-12-24T06:38:35.0838738Z >>> referenced 36 more times
+2026-12-24T06:38:35.0839053Z 
+2026-12-24T06:38:35.0839843Z lld-link: error: undefined symbol: public: class clang::Expr * __cdecl clang::ParmVarDecl::getUninstantiatedDefaultArg(void)
+2026-12-24T06:38:35.0842606Z >>> referenced by tools\clang\tools\extra\unittests\clang-doc\CMakeFiles\ClangDocTests.dir\SerializeTest.cpp.obj:(public: bool __cdecl clang::RecursiveASTVisitor<class clang::doc::ClangDocSerializeTestVisitor>::TraverseParmVarDecl(class clang::ParmVarDecl *))
+2026-12-24T06:38:35.0846240Z >>> referenced by clangSema.lib(SemaOpenMP.cpp.obj):(public: class clang::ActionResult<class clang::Expr *, 1> __cdecl clang::TreeTransform<class `anonymous namespace'::TransformExprToCaptures>::TransformLambdaExpr(class clang::LambdaExpr *))
+2026-12-24T06:38:35.0849631Z >>> referenced by clangSema.lib(SemaOpenMP.cpp.obj):(public: class clang::ActionResult<class clang::Expr *, 1> __cdecl clang::TreeTransform<class `anonymous namespace'::CaptureVars>::TransformLambdaExpr(class clang::LambdaExpr *))
+2026-12-24T06:38:35.0851508Z >>> referenced 20 more times
+2026-12-24T06:38:35.0851818Z 
+2026-12-24T06:38:35.0852444Z lld-link: error: undefined symbol: public: class clang::Expr * __cdecl clang::ParmVarDecl::getDefaultArg(void)
+2026-12-24T06:38:35.0855129Z >>> referenced by tools\clang\tools\extra\unittests\clang-doc\CMakeFiles\ClangDocTests.dir\SerializeTest.cpp.obj:(public: bool __cdecl clang::RecursiveASTVisitor<class clang::doc::ClangDocSerializeTestVisitor>::TraverseParmVarDecl(class clang::ParmVarDecl *))
+2026-12-24T06:38:35.0857669Z >>> referenced by clangDoc.lib(Serialize.cpp.obj):(private: class llvm::StringRef __cdecl clang::doc::serialize::Serializer::getFunctionPrototype(class clang::FunctionDecl const *))
+2026-12-24T06:38:35.0859779Z >>> referenced by clangDoc.lib(Serialize.cpp.obj):(private: class llvm::StringRef __cdecl clang::doc::serialize::Serializer::getFunctionPrototype(class clang::FunctionDecl const *))
+2026-12-24T06:38:35.0860970Z >>> referenced 9 more times
+2026-12-24T06:38:35.0861213Z 
+2026-12-24T06:38:35.0863773Z lld-link: error: undefined symbol: public: class clang::Expr * __cdecl clang::FieldDecl::getInClassInitializer(void) const
+2026-12-24T06:38:35.0866209Z >>> referenced by tools\clang\tools\extra\unittests\clang-doc\CMakeFiles\ClangDocTests.dir\SerializeTest.cpp.obj:(public: bool __cdecl clang::RecursiveASTVisitor<class clang::doc::ClangDocSerializeTestVisitor>::TraverseFieldDecl(class clang::FieldDecl *))
+2026-12-24T06:38:35.0869324Z >>> referenced by clangSerialization.lib(ASTWriter.cpp.obj):(private: void __cdecl clang::ASTWriter::WriteDeclUpdatesBlocks(class clang::ASTContext &, class llvm::SmallVectorImpl<unsigned __int64> &))
+2026-12-24T06:38:35.0961005Z >>> referenced by clangSema.lib(SemaDecl.cpp.obj):(struct `anonymous namespace'::NonCLikeKind __cdecl getNonCLikeKindForAnonymousStruct(class clang::CXXRecordDecl const *))
+2026-12-24T06:38:35.0962250Z >>> referenced 15 more times
+2026-12-24T06:38:35.0962491Z 
+2026-12-24T06:38:35.0963161Z lld-link: error: undefined symbol: public: enum clang::TemplateSpecializationKind __cdecl clang::CXXRecordDecl::getTemplateSpecializationKind(void) const
+2026-12-24T06:38:35.0969989Z >>> referenced by tools\clang\tools\extra\unittests\clang-doc\CMakeFiles\ClangDocTests.dir\SerializeTest.cpp.obj:(public: bool __cdecl clang::RecursiveASTVisitor<class clang::doc::ClangDocSerializeTestVisitor>::TraverseClassTemplateSpecializationDecl(class clang::ClassTemplateSpecializationDecl *))
+2026-12-24T06:38:35.0974444Z >>> referenced by clangSerialization.lib(ASTWriter.cpp.obj):(private: void __cdecl clang::ASTWriter::WriteDeclUpdatesBlocks(class clang::ASTContext &, class llvm::SmallVectorImpl<unsigned __int64> &))
+2026-12-24T06:38:35.0976844Z >>> referenced by clangSerialization.lib(ASTWriter.cpp.obj):(public: void __cdecl clang::ASTRecordWriter::AddCXXDefinitionData(class clang::CXXRecordDecl const *))
+2026-12-24T06:38:35.0977972Z >>> referenced 42 more times
+2026-12-24T06:38:35.0978205Z 
+2026-12-24T06:38:35.0978611Z lld-link: error: undefined symbol: public: bool __cdecl clang::TemplateName::isNull(void) const
+2026-12-24T06:38:35.0980762Z >>> referenced by tools\clang\tools\extra\unittests\clang-doc\CMakeFiles\ClangDocTests.dir\SerializeTest.cpp.obj:(public: bool __cdecl clang::RecursiveASTVisitor<class clang::doc::ClangDocSerializeTestVisitor>::TraverseFriendTemplateDecl(class clang::FriendTemplateDecl *))
+2026-12-24T06:38:35.0983947Z >>> referenced by tools\clang\tools\extra\unittests\clang-doc\CMakeFiles\ClangDocTests.dir\SerializeTest.cpp.obj:(public: bool __cdecl clang::RecursiveASTVisitor<class clang::doc::ClangDocSerializeTestVisitor>::TraverseAutoTypeLoc(class clang::AutoTypeLoc, bool))
+2026-12-24T06:38:35.1026374Z >>> referenced by tools\clang\tools\extra\unittests\clang-doc\CMakeFiles\ClangDocTests.dir\SerializeTest.cpp.obj:(public: bool __cdecl clang::RecursiveASTVisitor<class clang::doc::ClangDocSerializeTestVisitor>::TraverseAutoType(class clang::AutoType *, bool))
+2026-12-24T06:38:35.1028287Z >>> referenced 224 more times
+2026-12-24T06:38:35.1046307Z 
+2026-12-24T06:38:35.1047330Z lld-link: error: undefined symbol: public: class clang::TemplateDecl * __cdecl clang::TemplateName::getAsTemplateDecl(bool) const
+2026-12-24T06:38:35.1049632Z >>> referenced by tools\clang\tools\extra\unittests\clang-doc\CMakeFiles\ClangDocTests.dir\SerializeTest.cpp.obj:(public: bool __cdecl clang::RecursiveASTVisitor<class clang::doc::ClangDocSerializeTestVisitor>::TraverseFriendTemplateDecl(class clang::FriendTemplateDecl *))
+2026-12-24T06:38:35.1062127Z >>> referenced by clangDoc.lib(Serialize.cpp.obj):(private: void __cdecl clang::doc::serialize::Serializer::parseBases(struct clang::doc::RecordInfo &, class clang::CXXRecordDecl const *))
+2026-12-24T06:38:35.1064566Z >>> referenced by clangDoc.lib(Serialize.cpp.obj):(private: void __cdecl clang::doc::serialize::Serializer::handleCompoundConstraints(class clang::Expr const *, class llvm::SmallVectorImpl<struct clang::doc::ConstraintInfo> &))
+2026-12-24T06:38:35.1080413Z >>> referenced 150 more times
+2026-12-24T06:38:35.1082175Z 
+2026-12-24T06:38:35.1082920Z lld-link: error: undefined symbol: public: class clang::NestedNameSpecifierLoc __cdecl clang::ExplicitInstantiationDecl::getQualifierLoc(void) const
+2026-12-24T06:38:35.1098810Z >>> referenced by tools\clang\tools\extra\unittests\clang-doc\CMakeFiles\ClangDocTests.dir\SerializeTest.cpp.obj:(public: bool __cdecl clang::RecursiveASTVisitor<class clang::doc::ClangDocSerializeTestVisitor>::TraverseExplicitInstantiationDecl(class clang::ExplicitInstantiationDecl *))
+2026-12-24T06:38:35.1116173Z >>> referenced by tools\clang\tools\extra\unittests\clang-doc\CMakeFiles\ClangDocTests.dir\SerializeTest.cpp.obj:(public: bool __cdecl clang::RecursiveASTVisitor<class clang::doc::ClangDocSerializeTestVisitor>::TraverseExplicitInstantiationDecl(class clang::ExplicitInstantiationDecl *))
+2026-12-24T06:38:35.1139777Z >>> referenced by clangSerialization.lib(ASTWriterDecl.cpp.obj):(public: void __cdecl clang::ASTDeclWriter::VisitExplicitInstantiationDecl(class clang::ExplicitInstantiationDecl *))
+2026-12-24T06:38:35.1141164Z >>> referenced 8 more times
+2026-12-24T06:38:35.1141413Z 
+2026-12-24T06:38:35.1142312Z lld-link: error: undefined symbol: public: class clang::TypeSourceInfo * __cdecl clang::ExplicitInstantiationDecl::getTypeAsWritten(void) const
+2026-12-24T06:38:35.1144557Z >>> referenced by tools\clang\tools\extra\unittests\clang-doc\CMakeFiles\ClangDocTests.dir\SerializeTest.cpp.obj:(public: bool __cdecl clang::RecursiveASTVisitor<class clang::doc::ClangDocSerializeTestVisitor>::TraverseExplicitInstantiationDecl(class clang::ExplicitInstantiationDecl *))
+2026-12-24T06:38:35.1153581Z >>> referenced by clangFrontend.lib(ASTConsumers.cpp.obj):(public: bool __cdecl clang::RecursiveASTVisitor<class `anonymous namespace'::ASTPrinter>::TraverseExplicitInstantiationDecl(class clang::ExplicitInstantiationDecl *))
+2026-12-24T06:38:35.1158525Z >>> referenced by clangSema.lib(SemaConcept.cpp.obj):(public: bool __cdecl clang::RecursiveASTVisitor<class `anonymous namespace'::HashParameterMapping>::TraverseExplicitInstantiationDecl(class clang::ExplicitInstantiationDecl *))
+2026-12-24T06:38:35.1160388Z >>> referenced 2 more times
+2026-12-24T06:38:35.1160626Z 
+2026-12-24T06:38:35.1160980Z lld-link: error: too many errors emitted, stopping now (use /errorlimit:0 to see all errors)
+2026-12-24T06:38:35.1161779Z [8497/8547] Linking CXX executable bin\clang-nvlink-wrapper.exe
+2026-12-24T06:38:35.1162541Z [8498/8547] Linking CXX executable tools\clang\unittests\tools\offload-arch\OffloadArchTests.exe
+2026-12-24T06:38:35.1371706Z [8499/8547] Linking CXX executable tools\clang\tools\extra\include-cleaner\unittests\ClangIncludeCleanerTests.exe
+2026-12-24T06:38:35.2230605Z [8500/8547] Linking CXX executable bin\clangd-remap.exe
+2026-12-24T06:38:35.2844512Z [8501/8547] Linking CXX executable bin\llvm-bcanalyzer.exe
+2026-12-24T06:38:35.4131674Z [8502/8547] Linking CXX executable bin\llvm-cxxfilt.exe
+2026-12-24T06:38:35.4424738Z [8503/8547] Linking CXX executable tools\clang\tools\extra\clangd\benchmarks\IndexBenchmark.exe
+2026-12-24T06:38:35.5672603Z [8504/8547] Linking CXX executable bin\llvm-as.exe
+2026-12-24T06:38:35.5681257Z [8505/8547] Linking CXX executable bin\dexp.exe
+2026-12-24T06:38:35.5711758Z [8506/8547] Linking CXX executable bin\llvm-dis.exe
+2026-12-24T06:38:35.5874464Z [8507/8547] Generating ../../bin/llvm-strip.exe
+2026-12-24T06:38:35.6043989Z [8508/8547] Linking CXX executable bin\clang-tidy.exe
+2026-12-24T06:48:02.6103409Z cp: cannot stat 'C:/_work/llvm-project/llvm-project/*.ninja_log': No such file or directory
+2026-12-24T06:48:02.6107513Z + :
+2026-12-24T06:48:02.6111179Z + cp C:/_work/llvm-project/llvm-project/ninja.log artifacts/
+2026-12-24T06:48:02.6309549Z + cp C:/_work/llvm-project/llvm-project/build/test-results.mh95yomw.xml artifacts/
+2026-12-24T06:48:02.6542577Z + shopt -s nullglob
+2026-12-24T06:48:02.6542851Z + [[ -n true ]]
+2026-12-24T06:48:02.6548556Z + python C:/_work/llvm-project/llvm-project/.ci/generate_test_report_github.py 127 C:/_work/llvm-project/llvm-project/build/test-results.mh95yomw.xml C:/_work/llvm-project/llvm-project/ninja.log
+2026-12-24T06:48:03.0870551Z + [[ -n 255962 ]]
+2026-12-24T06:48:03.1046878Z ++ git rev-parse HEAD~1
+2026-12-24T06:48:03.1665982Z + python C:/_work/llvm-project/llvm-project/.ci/premerge_advisor_explain.py 7e7d8df918fa4c2b026730e41962a89e1ce8d565 127 *** 255962 C:/_work/llvm-project/llvm-project/build/test-results.mh95yomw.xml C:/_work/llvm-project/llvm-project/ninja.log
+2026-12-24T06:48:11.5238041Z [{'explained': False, 'name': '[code=4294967295] tools/clang/tools/extra/unittests/clang-doc/ClangDocTests.exe', 'reason': None}]
+2026-12-24T06:48:11.5238839Z Wrote comments to comments-Windows-AMD64
+2026-12-24T06:48:11.5729648Z ##[error]Process completed with exit code 127.
+2026-12-24T06:48:11.6081426Z ##[group]Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+2026-12-24T06:48:11.6081835Z with:
+2026-12-24T06:48:11.6082033Z   name: Premerge Artifacts (Windows)
+2026-12-24T06:48:11.6082271Z   path: artifacts/
+2026-12-24T06:48:11.6082454Z   retention-days: 5
+2026-12-24T06:48:11.6082665Z   include-hidden-files: true
+2026-12-24T06:48:11.6082884Z   if-no-files-found: warn
+2026-12-24T06:48:11.6083096Z   compression-level: 6
+2026-12-24T06:48:11.6083288Z   overwrite: false
+2026-12-24T06:48:11.6083469Z   archive: true
+2026-12-24T06:48:11.6083637Z env:
+2026-12-24T06:48:11.6083846Z   projects_to_build: clang;clang-tools-extra;lld;llvm
+2026-12-24T06:48:11.6085408Z ##[endgroup]
+2026-12-24T06:48:13.0514220Z ##[group]Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+2026-12-24T06:48:13.0518214Z ##[endgroup]
+2026-12-24T06:48:15.7419823Z [command]"C:\Program Files\Git\cmd\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-24T06:48:15.7897189Z [command]"C:\Program Files\Git\cmd\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-24T06:48:16.4624187Z Cleaning up orphan processes
+2026-12-24T06:48:16.4944099Z Terminate orphan process: pid (6324) (sccache)
+2026-12-24T06:48:16.5074509Z Terminate orphan process: pid (15188) (conhost)

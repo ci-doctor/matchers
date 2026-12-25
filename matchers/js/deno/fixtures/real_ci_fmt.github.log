@@ -1,0 +1,185 @@
+﻿2026-11-22T21:44:11.6231578Z Current runner version: '2.338.2'
+2026-11-22T21:44:11.6267861Z ##[group]Runner Image Provisioner
+2026-11-22T21:44:11.6269204Z Hosted Compute Agent
+2026-11-22T21:44:11.6270629Z Version: 20261111.635
+2026-11-22T21:44:11.6271819Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-11-22T21:44:11.6273172Z Build Date: 2026-11-11T01:49:01Z
+2026-11-22T21:44:11.6274364Z Worker ID: {3846574e-230d-4bce-be6d-638d6982fff2}
+2026-11-22T21:44:11.6275605Z Region: eastus
+2026-11-22T21:44:14.4786141Z  75[0m[38;5;245m |[0m [0m[1m[32m+[0m[0m[30m[42masync function rotateSession([0m
+2026-11-22T21:44:14.4787166Z  76[0m[38;5;245m |[0m [0m[1m[32m+[0m[0m[30m[42m  kv: Deno.Kv,[0m
+2026-11-22T21:44:14.4788108Z  77[0m[38;5;245m |[0m [0m[1m[32m+[0m[0m[30m[42m  prevSession: Session,[0m
+2026-11-22T21:44:14.4789064Z  78[0m[38;5;245m |[0m [0m[1m[32m+[0m[0m[30m[42m  userId?: string,[0m
+2026-11-22T21:44:14.4790034Z  79[0m[38;5;245m |[0m [0m[1m[32m+[0m[0m[30m[42m): Promise<Session> {[0m
+2026-11-22T21:44:14.4798880Z    [0m[38;5;245m |[0m [0m[38;5;245m...[0m
+2026-11-22T21:44:14.4799785Z  79[0m[38;5;245m |[0m [0m[1m[31m-[0m[0m[37m[41m  const kvKey = options?.key || 'sessions';[0m
+2026-11-22T21:44:14.4800858Z  86[0m[38;5;245m |[0m [0m[1m[32m+[0m[0m[30m[42m  const kvKey = options?.key || "sessions";[0m
+2026-11-22T21:44:14.4801444Z    [0m[38;5;245m |[0m [0m[38;5;245m...[0m
+2026-11-22T21:44:14.4802059Z  82[0m[38;5;245m |[0m [0m[1m[31m-[0m[0m[37m[41m      'No access to any KV Store for sessions!'[0m
+2026-11-22T21:44:14.4802828Z  89[0m[38;5;245m |[0m [0m[1m[32m+[0m[0m[30m[42m      "No access to any KV Store for sessions!",[0m
+2026-11-22T21:44:14.4803446Z  83[0m[38;5;245m |[0m [0m[1m[31m-[0m[0m[37m[41m    )[0m
+2026-11-22T21:44:14.4803932Z  90[0m[38;5;245m |[0m [0m[1m[32m+[0m[0m[30m[42m    );[0m
+2026-11-22T21:44:14.4804360Z    [0m[38;5;245m |[0m [0m[38;5;245m...[0m
+2026-11-22T21:44:14.4805149Z  85[0m[38;5;245m |[0m [0m[1m[31m-[0m[0m[37m[41m  return async function sessionMiddleware(request: Request, next: NextHandler): Promise<Response> {[0m
+2026-11-22T21:44:14.4806020Z  92[0m[38;5;245m |[0m [0m[1m[32m+[0m[0m[30m[42m  return async function sessionMiddleware([0m
+2026-11-22T21:44:14.4806627Z  93[0m[38;5;245m |[0m [0m[1m[32m+[0m[0m[30m[42m    request: Request,[0m
+2026-11-22T21:44:14.4807166Z  94[0m[38;5;245m |[0m [0m[1m[32m+[0m[0m[30m[42m    next: NextHandler,[0m
+2026-11-22T21:44:14.4807724Z  95[0m[38;5;245m |[0m [0m[1m[32m+[0m[0m[30m[42m  ): Promise<Response> {[0m
+2026-11-22T21:44:14.4808360Z    [0m[38;5;245m |[0m [0m[38;5;245m...[0m
+2026-11-22T21:44:14.4809139Z  87[0m[38;5;245m |[0m [0m[1m[31m-[0m[0m[37m[41m    let session: Session | null = cookies[COOKIE_NAME] ? await getSession(kv, cookies[COOKIE_NAME]) : null;[0m
+2026-11-22T21:44:14.4810046Z  97[0m[38;5;245m |[0m [0m[1m[32m+[0m[0m[30m[42m    let session: Session | null = cookies[COOKIE_NAME][0m
+2026-11-22T21:44:14.4811061Z  98[0m[38;5;245m |[0m [0m[1m[32m+[0m[0m[30m[42m      ? await getSession(kv, cookies[COOKIE_NAME])[0m
+2026-11-22T21:44:14.4811664Z  99[0m[38;5;245m |[0m [0m[1m[32m+[0m[0m[30m[42m      : null;[0m
+2026-11-22T21:44:14.4812115Z    [0m[38;5;245m |[0m [0m[38;5;245m...[0m
+2026-11-22T21:44:14.4812865Z 105[0m[38;5;245m |[0m [0m[1m[31m-[0m[0m[37m[41m      expires: new Date(Temporal.Instant.from(session.expiresAt).epochMilliseconds),[0m
+2026-11-22T21:44:14.4813636Z 117[0m[38;5;245m |[0m [0m[1m[32m+[0m[0m[30m[42m      expires: new Date([0m
+2026-11-22T21:44:14.4814365Z 118[0m[38;5;245m |[0m [0m[1m[32m+[0m[0m[30m[42m        Temporal.Instant.from(session.expiresAt).epochMilliseconds,[0m
+2026-11-22T21:44:14.4815011Z 119[0m[38;5;245m |[0m [0m[1m[32m+[0m[0m[30m[42m      ),[0m
+2026-11-22T21:44:14.4815438Z    [0m[38;5;245m |[0m [0m[38;5;245m...[0m
+2026-11-22T21:44:14.4815871Z 107[0m[38;5;245m |[0m [0m[1m[31m-[0m[0m[37m[41m    [0m
+2026-11-22T21:44:14.4816570Z 121[0m[38;5;245m |[0m [0m[1m[32m+[0m[0m[30m[42m[0m
+2026-11-22T21:44:14.4817408Z    [0m[38;5;245m |[0m [0m[38;5;245m...[0m
+2026-11-22T21:44:14.4818323Z 164[0m[38;5;245m |[0m [0m[1m[31m-[0m[0m[37m[41m    if (!request.headers.get('upgrade')) {[0m
+2026-11-22T21:44:14.4819530Z 178[0m[38;5;245m |[0m [0m[1m[32m+[0m[0m[30m[42m    if (!request.headers.get("upgrade")) {[0m
+2026-11-22T21:44:14.4821367Z    [0m[38;5;245m |[0m [0m[38;5;245m...[0m
+2026-11-22T21:44:14.4821918Z 167[0m[38;5;245m |[0m [0m[1m[31m-[0m[0m[37m[41m        headers[0m
+2026-11-22T21:44:14.4822475Z 181[0m[38;5;245m |[0m [0m[1m[32m+[0m[0m[30m[42m        headers,[0m
+2026-11-22T21:44:14.4822771Z 
+2026-11-22T21:44:14.4822782Z 
+2026-11-22T21:44:14.4823086Z [0m[1mfrom[0m /home/runner/work/stewpot/stewpot/middleware/main.test.ts:
+2026-11-22T21:44:14.4823694Z  5[0m[38;5;245m |[0m [0m[1m[31m-[0m[0m[37m[41m    const trace: string[] = [];[0m
+2026-11-22T21:44:14.4824467Z  5[0m[38;5;245m |[0m [0m[1m[32m+[0m[0m[30m[42m  const trace: string[] = [];[0m
+2026-11-22T21:44:14.4824966Z   [0m[38;5;245m |[0m [0m[38;5;245m...[0m
+2026-11-22T21:44:14.4825528Z  7[0m[38;5;245m |[0m [0m[1m[31m-[0m[0m[37m[41m    const mw1: Middleware = async (req, next) => {[0m
+2026-11-22T21:44:14.4826314Z  7[0m[38;5;245m |[0m [0m[1m[32m+[0m[0m[30m[42m  const mw1: Middleware = async (req, next) => {[0m
+2026-11-22T21:44:14.4827517Z  8[0m[38;5;245m |[0m [0m[1m[31m-[0m[0m[37m[41m        trace.push("mw1-start");[0m
+2026-11-22T21:44:14.4828626Z  8[0m[38;5;245m |[0m [0m[1m[32m+[0m[0m[30m[42m    trace.push("mw1-start");[0m
+2026-11-22T21:44:14.4829612Z  9[0m[38;5;245m |[0m [0m[1m[31m-[0m[0m[37m[41m        const res = await next();[0m
+2026-11-22T21:44:14.4830206Z  9[0m[38;5;245m |[0m [0m[1m[32m+[0m[0m[30m[42m    const res = await next();[0m
+2026-11-22T21:44:14.4831102Z 10[0m[38;5;245m |[0m [0m[1m[31m-[0m[0m[37m[41m        trace.push("mw1-end");[0m
+2026-11-22T21:44:14.4831702Z 10[0m[38;5;245m |[0m [0m[1m[32m+[0m[0m[30m[42m    trace.push("mw1-end");[0m
+2026-11-22T21:44:14.4832247Z 11[0m[38;5;245m |[0m [0m[1m[31m-[0m[0m[37m[41m        return res;[0m
+2026-11-22T21:44:14.4832764Z 11[0m[38;5;245m |[0m [0m[1m[32m+[0m[0m[30m[42m    return res;[0m
+2026-11-22T21:44:14.4833251Z 12[0m[38;5;245m |[0m [0m[1m[31m-[0m[0m[37m[41m    };[0m
+2026-11-22T21:44:14.4833722Z 12[0m[38;5;245m |[0m [0m[1m[32m+[0m[0m[30m[42m  };[0m
+2026-11-22T21:44:14.4834504Z   [0m[38;5;245m |[0m [0m[38;5;245m...[0m
+2026-11-22T21:44:14.4835073Z 14[0m[38;5;245m |[0m [0m[1m[31m-[0m[0m[37m[41m    const mw2: Middleware = async (req, next) => {[0m
+2026-11-22T21:44:14.4835768Z 14[0m[38;5;245m |[0m [0m[1m[32m+[0m[0m[30m[42m  const mw2: Middleware = async (req, next) => {[0m
+2026-11-22T21:44:14.4836404Z 15[0m[38;5;245m |[0m [0m[1m[31m-[0m[0m[37m[41m        trace.push("mw2-start");[0m
+2026-11-22T21:44:14.4837005Z 15[0m[38;5;245m |[0m [0m[1m[32m+[0m[0m[30m[42m    trace.push("mw2-start");[0m
+2026-11-22T21:44:14.4837593Z 16[0m[38;5;245m |[0m [0m[1m[31m-[0m[0m[37m[41m        const res = await next();[0m
+2026-11-22T21:44:14.4838193Z 16[0m[38;5;245m |[0m [0m[1m[32m+[0m[0m[30m[42m    const res = await next();[0m
+2026-11-22T21:44:14.4838769Z 17[0m[38;5;245m |[0m [0m[1m[31m-[0m[0m[37m[41m        trace.push("mw2-end");[0m
+2026-11-22T21:44:14.4839329Z 17[0m[38;5;245m |[0m [0m[1m[32m+[0m[0m[30m[42m    trace.push("mw2-end");[0m
+2026-11-22T21:44:14.4839894Z 18[0m[38;5;245m |[0m [0m[1m[31m-[0m[0m[37m[41m        return res;[0m
+2026-11-22T21:44:14.4840668Z 18[0m[38;5;245m |[0m [0m[1m[32m+[0m[0m[30m[42m    return res;[0m
+2026-11-22T21:44:14.4841180Z 19[0m[38;5;245m |[0m [0m[1m[31m-[0m[0m[37m[41m    };[0m
+2026-11-22T21:44:14.4841642Z 19[0m[38;5;245m |[0m [0m[1m[32m+[0m[0m[30m[42m  };[0m
+2026-11-22T21:44:14.4842051Z   [0m[38;5;245m |[0m [0m[38;5;245m...[0m
+2026-11-22T21:44:14.4842610Z 21[0m[38;5;245m |[0m [0m[1m[31m-[0m[0m[37m[41m    const handler = () => new Response("OK");[0m
+2026-11-22T21:44:14.4843269Z 21[0m[38;5;245m |[0m [0m[1m[32m+[0m[0m[30m[42m  const handler = () => new Response("OK");[0m
+2026-11-22T21:44:14.4843941Z 22[0m[38;5;245m |[0m [0m[1m[31m-[0m[0m[37m[41m    const composed = compose([mw1, mw2], handler);[0m
+2026-11-22T21:44:14.4844629Z 22[0m[38;5;245m |[0m [0m[1m[32m+[0m[0m[30m[42m  const composed = compose([mw1, mw2], handler);[0m
+2026-11-22T21:44:14.4845154Z   [0m[38;5;245m |[0m [0m[38;5;245m...[0m
+2026-11-22T21:44:14.4845897Z 24[0m[38;5;245m |[0m [0m[1m[31m-[0m[0m[37m[41m    await composed(new Request("http://localhost"));[0m
+2026-11-22T21:44:14.4846783Z 24[0m[38;5;245m |[0m [0m[1m[32m+[0m[0m[30m[42m  await composed(new Request("http://localhost"));[0m
+2026-11-22T21:44:14.4847806Z 25[0m[38;5;245m |[0m [0m[1m[31m-[0m[0m[37m[41m    assertEquals(trace, ["mw1-start", "mw2-start", "mw2-end", "mw1-end"]);[0m
+2026-11-22T21:44:14.4848690Z 25[0m[38;5;245m |[0m [0m[1m[32m+[0m[0m[30m[42m  assertEquals(trace, ["mw1-start", "mw2-start", "mw2-end", "mw1-end"]);[0m
+2026-11-22T21:44:14.4849137Z 
+2026-11-22T21:44:14.4849148Z 
+2026-11-22T21:44:14.4849422Z [0m[1mfrom[0m /home/runner/work/stewpot/stewpot/middleware/auth.ts:
+2026-11-22T21:44:14.4850121Z  3[0m[38;5;245m |[0m [0m[1m[31m-[0m[0m[37m[41mimport { STATUS_TEXT, STATUS_CODE } from "@std/http/status";[0m
+2026-11-22T21:44:14.4851386Z  3[0m[38;5;245m |[0m [0m[1m[32m+[0m[0m[30m[42mimport { STATUS_CODE, STATUS_TEXT } from "@std/http/status";[0m
+2026-11-22T21:44:14.4851965Z   [0m[38;5;245m |[0m [0m[38;5;245m...[0m
+2026-11-22T21:44:14.4852479Z  6[0m[38;5;245m |[0m [0m[1m[31m-[0m[0m[37m[41m  only: Array<Record<string, string>>[0m
+2026-11-22T21:44:14.4853098Z  6[0m[38;5;245m |[0m [0m[1m[32m+[0m[0m[30m[42m  only: Array<Record<string, string>>;[0m
+2026-11-22T21:44:14.4853714Z  7[0m[38;5;245m |[0m [0m[1m[31m-[0m[0m[37m[41m  except: Record<string, string>[0m
+2026-11-22T21:44:14.4854307Z  7[0m[38;5;245m |[0m [0m[1m[32m+[0m[0m[30m[42m  except: Record<string, string>;[0m
+2026-11-22T21:44:14.4854873Z  8[0m[38;5;245m |[0m [0m[1m[31m-[0m[0m[37m[41m  signin: string | null[0m
+2026-11-22T21:44:14.4855413Z  8[0m[38;5;245m |[0m [0m[1m[32m+[0m[0m[30m[42m  signin: string | null;[0m
+2026-11-22T21:44:14.4855871Z   [0m[38;5;245m |[0m [0m[38;5;245m...[0m
+2026-11-22T21:44:14.4856525Z 14[0m[38;5;245m |[0m [0m[1m[31m-[0m[0m[37m[41m  const signin = '/signin';[0m
+2026-11-22T21:44:14.4857082Z 14[0m[38;5;245m |[0m [0m[1m[32m+[0m[0m[30m[42m  const signin = "/signin";[0m
+2026-11-22T21:44:14.4857917Z 15[0m[38;5;245m |[0m [0m[1m[31m-[0m[0m[37m[41m  return async function authMiddleware(request: Request, next: NextHandler): Promise<Response> {[0m
+2026-11-22T21:44:14.4858762Z 15[0m[38;5;245m |[0m [0m[1m[32m+[0m[0m[30m[42m  return async function authMiddleware([0m
+2026-11-22T21:44:14.4859347Z 16[0m[38;5;245m |[0m [0m[1m[32m+[0m[0m[30m[42m    request: Request,[0m
+2026-11-22T21:44:14.4859893Z 17[0m[38;5;245m |[0m [0m[1m[32m+[0m[0m[30m[42m    next: NextHandler,[0m
+2026-11-22T21:44:14.4860634Z 18[0m[38;5;245m |[0m [0m[1m[32m+[0m[0m[30m[42m  ): Promise<Response> {[0m
+2026-11-22T21:44:14.4861118Z   [0m[38;5;245m |[0m [0m[38;5;245m...[0m
+2026-11-22T21:44:14.4861627Z 27[0m[38;5;245m |[0m [0m[1m[31m-[0m[0m[37m[41m    headers.set('location', signin);[0m
+2026-11-22T21:44:14.4862249Z 30[0m[38;5;245m |[0m [0m[1m[32m+[0m[0m[30m[42m    headers.set("location", signin);[0m
+2026-11-22T21:44:14.4862733Z   [0m[38;5;245m |[0m [0m[38;5;245m...[0m
+2026-11-22T21:44:14.4863176Z 30[0m[38;5;245m |[0m [0m[1m[31m-[0m[0m[37m[41m      headers[0m
+2026-11-22T21:44:14.4863668Z 33[0m[38;5;245m |[0m [0m[1m[32m+[0m[0m[30m[42m      headers,[0m
+2026-11-22T21:44:14.4863953Z 
+2026-11-22T21:44:14.4863968Z 
+2026-11-22T21:44:14.4864234Z [0m[1mfrom[0m /home/runner/work/stewpot/stewpot/middleware/static.ts:
+2026-11-22T21:44:14.4864884Z  1[0m[38;5;245m |[0m [0m[1m[31m-[0m[0m[37m[41mimport { serveDir } from "@std/http/file-server"[0m
+2026-11-22T21:44:14.4865586Z  1[0m[38;5;245m |[0m [0m[1m[32m+[0m[0m[30m[42mimport { serveDir } from "@std/http/file-server";[0m
+2026-11-22T21:44:14.4866150Z   [0m[38;5;245m |[0m [0m[38;5;245m...[0m
+2026-11-22T21:44:14.4866622Z  6[0m[38;5;245m |[0m [0m[1m[31m-[0m[0m[37m[41m  path?: string,[0m
+2026-11-22T21:44:14.4867127Z  6[0m[38;5;245m |[0m [0m[1m[32m+[0m[0m[30m[42m  path?: string;[0m
+2026-11-22T21:44:14.4867631Z  7[0m[38;5;245m |[0m [0m[1m[31m-[0m[0m[37m[41m  debug?: boolean[0m
+2026-11-22T21:44:14.4868142Z  7[0m[38;5;245m |[0m [0m[1m[32m+[0m[0m[30m[42m  debug?: boolean;[0m
+2026-11-22T21:44:14.4868619Z  8[0m[38;5;245m |[0m [0m[1m[31m-[0m[0m[37m[41m};[0m
+2026-11-22T21:44:14.4869206Z  8[0m[38;5;245m |[0m [0m[1m[32m+[0m[0m[30m[42m}[0m
+2026-11-22T21:44:14.4869631Z   [0m[38;5;245m |[0m [0m[38;5;245m...[0m
+2026-11-22T21:44:14.4870560Z 11[0m[38;5;245m |[0m [0m[1m[31m-[0m[0m[37m[41m  return async function serveStatic(request: Request, next: NextHandler): Promise<Response> {[0m
+2026-11-22T21:44:14.4871398Z 11[0m[38;5;245m |[0m [0m[1m[32m+[0m[0m[30m[42m  return async function serveStatic([0m
+2026-11-22T21:44:14.4872008Z 12[0m[38;5;245m |[0m [0m[1m[32m+[0m[0m[30m[42m    request: Request,[0m
+2026-11-22T21:44:14.4872563Z 13[0m[38;5;245m |[0m [0m[1m[32m+[0m[0m[30m[42m    next: NextHandler,[0m
+2026-11-22T21:44:14.4873104Z 14[0m[38;5;245m |[0m [0m[1m[32m+[0m[0m[30m[42m  ): Promise<Response> {[0m
+2026-11-22T21:44:14.4873567Z   [0m[38;5;245m |[0m [0m[38;5;245m...[0m
+2026-11-22T21:44:14.4874097Z 29[0m[38;5;245m |[0m [0m[1m[31m-[0m[0m[37m[41m  }[0m
+2026-11-22T21:44:14.4874879Z 32[0m[38;5;245m |[0m [0m[1m[32m+[0m[0m[30m[42m  };[0m
+2026-11-22T21:44:14.4875315Z 
+2026-11-22T21:44:14.4875329Z 
+2026-11-22T21:44:14.4875840Z [0m[1mfrom[0m /home/runner/work/stewpot/stewpot/middleware/example/serve.ts:
+2026-11-22T21:44:14.4876789Z 4[0m[38;5;245m |[0m [0m[1m[31m-[0m[0m[37m[41m    fetch[0m
+2026-11-22T21:44:14.4877625Z 4[0m[38;5;245m |[0m [0m[1m[32m+[0m[0m[30m[42m  fetch,[0m
+2026-11-22T21:44:14.4878173Z 
+2026-11-22T21:44:14.4878191Z 
+2026-11-22T21:44:14.4878701Z [0m[1mfrom[0m /home/runner/work/stewpot/stewpot/middleware/csrf.ts:
+2026-11-22T21:44:14.4880102Z 25[0m[38;5;245m |[0m [0m[1m[31m-[0m[0m[37m[41m        contentType.includes("application/x-www-form-urlencoded") ||[0m
+2026-11-22T21:44:14.4881512Z 25[0m[38;5;245m |[0m [0m[1m[32m+[0m[0m[30m[42m          contentType.includes("application/x-www-form-urlencoded") ||[0m
+2026-11-22T21:44:14.4882130Z   [0m[38;5;245m |[0m [0m[38;5;245m...[0m
+2026-11-22T21:44:14.4882723Z 27[0m[38;5;245m |[0m [0m[1m[31m-[0m[0m[37m[41m        contentType.includes("multipart/form-data")[0m
+2026-11-22T21:44:14.4883444Z 27[0m[38;5;245m |[0m [0m[1m[32m+[0m[0m[30m[42m          contentType.includes("multipart/form-data")[0m
+2026-11-22T21:44:14.4883829Z 
+2026-11-22T21:44:14.4889319Z [0m[1m[31merror[0m: Found 8 not formatted files in 154 files
+2026-11-22T21:44:14.4901862Z ##[error]Process completed with exit code 1.
+2026-11-22T21:44:14.5018243Z Post job cleanup.
+2026-11-22T21:44:14.6258076Z Caching is not enabled. Caching is skipped.
+2026-11-22T21:44:14.6526263Z Post job cleanup.
+2026-11-22T21:44:14.7427750Z [command]/usr/bin/git version
+2026-11-22T21:44:14.7475260Z git version 2.56.1
+2026-11-22T21:44:14.7523451Z Temporarily overriding HOME='/home/runner/work/_temp/640bf62d-3e78-43c1-b39c-78e660a28a73' before making global git config changes
+2026-11-22T21:44:14.7525001Z Adding repository directory to the temporary git global config as a safe directory
+2026-11-22T21:44:14.7528703Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/stewpot/stewpot
+2026-11-22T21:44:14.7566584Z Removing SSH command configuration
+2026-11-22T21:44:14.7574283Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-22T21:44:14.7615931Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-22T21:44:14.7937230Z Removing HTTP extra header
+2026-11-22T21:44:14.7944354Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-22T21:44:14.7991919Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-22T21:44:14.8315169Z Removing includeIf entries pointing to credentials config files
+2026-11-22T21:44:14.8324325Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-22T21:44:14.8355670Z includeif.gitdir:/home/runner/work/stewpot/stewpot/.git.path
+2026-11-22T21:44:14.8356801Z includeif.gitdir:/home/runner/work/stewpot/stewpot/.git/worktrees/*.path
+2026-11-22T21:44:14.8357844Z includeif.gitdir:/github/workspace/.git.path
+2026-11-22T21:44:14.8358742Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-11-22T21:44:14.8367339Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/stewpot/stewpot/.git.path
+2026-11-22T21:44:14.8391025Z /home/runner/work/_temp/git-credentials-9f47477e-91a5-4984-98bc-98644ddc35f3.config
+2026-11-22T21:44:14.8403385Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/stewpot/stewpot/.git.path /home/runner/work/_temp/git-credentials-9f47477e-91a5-4984-98bc-98644ddc35f3.config
+2026-11-22T21:44:14.8443809Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/stewpot/stewpot/.git/worktrees/*.path
+2026-11-22T21:44:14.8468626Z /home/runner/work/_temp/git-credentials-9f47477e-91a5-4984-98bc-98644ddc35f3.config
+2026-11-22T21:44:14.8479676Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/stewpot/stewpot/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-9f47477e-91a5-4984-98bc-98644ddc35f3.config
+2026-11-22T21:44:14.8515586Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+2026-11-22T21:44:14.8539201Z /github/runner_temp/git-credentials-9f47477e-91a5-4984-98bc-98644ddc35f3.config
+2026-11-22T21:44:14.8548802Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-9f47477e-91a5-4984-98bc-98644ddc35f3.config
+2026-11-22T21:44:14.8584192Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-11-22T21:44:14.8609609Z /github/runner_temp/git-credentials-9f47477e-91a5-4984-98bc-98644ddc35f3.config
+2026-11-22T21:44:14.8619258Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-9f47477e-91a5-4984-98bc-98644ddc35f3.config
+2026-11-22T21:44:14.8661806Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-11-22T21:44:14.8935144Z Removing credentials config '/home/runner/work/_temp/git-credentials-9f47477e-91a5-4984-98bc-98644ddc35f3.config'
+2026-11-22T21:44:14.9084930Z Cleaning up orphan processes

@@ -1,7 +1,9 @@
 schema: 1
 id: make
 role: wrapper
-description: '`make: ***` - make reporting that a recipe it ran failed. The recipe''s own output above it is the cause.'
+description: >-
+  `make: ***` (or BSD make's `*** [target] Error code 1`) - make reporting that a recipe it ran
+  failed. The recipe's own output above it is the cause.
 tags: [any, build]
-match: {regex: 'make(\[\d+\])?: \*\*\* '}
+match: {regex: 'make(\[\d+\])?: \*\*\* |^\*\*\* \[\S+\] Error code \d+'}
 window: {before: 3, after: 8}

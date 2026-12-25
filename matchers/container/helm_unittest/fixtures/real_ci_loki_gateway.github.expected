@@ -1,0 +1,62 @@
+… [140 lines elided] …
+ FAIL  gateway Envoy implementation	charts/loki/tests/gateway/envoy_test.yaml
+	- authenticates remote JWKS requests with the gateway ServiceAccount token by default
+		- asserts[1] `matchRegex` fail
+			Template:	loki/templates/gateway/configmap.yaml
+			DocumentIndex:	0
+			ValuesIndex:	0
+			Path:	data["envoy.yaml"]
+			Expected to match:
+				remote_jwks:[\s\S]*uri: "https://kubernetes.default.svc.cluster.local./openid/v1/jwks"[\s\S]*cluster: jwt_jwks_credential_injector
+			Actual:
+				# SDS requires a node identity even when the secret is read from a local file.
+				node:
+				  id: RELEASE-NAME-loki-gateway
+				  cluster: RELEASE-NAME-loki-gateway
+				overload_manager:
+				  resource_monitors:
+				    - name: envoy.resource_monitors.global_downstream_max_connections
+				      typed_config:
+				        "@type": type.googleapis.com/envoy.extensions.resource_monitors.downstream_connections.v3.DownstreamConnectionsConfig
+				        # Envoy recommends an effectively unlimited value to suppress the no-limit startup warning.
+				        max_active_downstream_connections: 2000000000
+				static_resources:
+				  listeners:
+				    - name: loki
+				      address:
+				        socket_address:
+				          address: "::"
+				          port_value: 8080
+				          ipv4_compat: true
+				      socket_options:
+				        - description: Enable TCP keep-alive
+				          level: 1
+				          name: 9
+				          int_value: 1
+				          state: STATE_PREBIND
+				      filter_chains:
+				        - filters:
+				            - name: envoy.filters.network.http_connection_manager
+				              typed_config:
+				                "@type": type.googleapis.com/envoy.extensions.filters.network.http_connection_manager.v3.HttpConnectionManager
+				                stat_prefix: loki_gateway
+				                codec_type: AUTO
+				                stream_idle_timeout: 600s
+				                use_remote_address: true
+				                normalize_path: true
+				                merge_slashes: true
+				                path_with_escaped_slashes_action: KEEP_UNCHANGED
+				                upgrade_configs:
+				                  - upgrade_type: websocket
+				                access_log:
+				                  - name: envoy.access_loggers.stdout
+				                    filter:
+				                      header_filter:
+				                        header:
+				                          name: ":path"
+				                          string_match:
+				                            safe_regex:
+				                              regex: ^/livez(?:\?.*)?$
+				                          invert_match: true
+				                    typed_config:
+… [796 lines elided] …

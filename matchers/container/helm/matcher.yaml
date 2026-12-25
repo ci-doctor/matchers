@@ -10,11 +10,11 @@ outputs:
     match:
       all:
         - regex: '^Error: (UPGRADE|INSTALLATION|ROLLBACK) FAILED: '
-        - not: {regex: 'FAILED: (template: |YAML parse error on |parse error at )'}
-    window: {before: 2, after: 2}
+        - not: {regex: 'FAILED: (template: |execution error at |YAML parse error on |parse error at )'}
+    window: {before: 2, while: {regex: '^(- |resource |context deadline|\s+\S)'}, max_lines: 12}
   template:
     description: >-
       A chart that does not render - template: file:line: executing ... (a nil value, a bad
       function call) or a YAML parse error in a template. A chart bug, not the cluster.
-    match: {regex: '^Error: ((UPGRADE|INSTALLATION) FAILED: )?(template: |YAML parse error on |parse error at )|^\[ERROR\] templates/\S+: '}
+    match: {regex: '^Error: ((UPGRADE|INSTALLATION) FAILED: )?(template: |execution error at |YAML parse error on |parse error at )|^\[ERROR\] templates/\S+: '}
     window: {after: 2}

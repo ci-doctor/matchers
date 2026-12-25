@@ -1,0 +1,55 @@
+… [6 lines elided] …
+Vulnerability #1: GO-2026-7052
+    Excessive CPU usage in ReverseProxy when forwarding many trailers in
+    net/http/httputil
+  More info: https://pkg.go.dev/vuln/GO-2026-7052
+  Module: golang.org/x/net
+    Found in: golang.org/x/net@v0.62.0
+    Fixed in: golang.org/x/net@v0.64.0
+  Standard library
+    Found in: net/http@go1.26.11
+    Fixed in: net/http@go1.26.12
+    Example traces found:
+##[error]      #1: internal/providers/litellm.go:476:24: providers.ListModels calls http.Client.Do, which eventually calls http.http2responseWriterState.declareTrailer
+… [3 lines elided] …
+Vulnerability #2: GO-2026-7051
+    Excessive CPU consumption in IDNA processing in net/http
+  More info: https://pkg.go.dev/vuln/GO-2026-7051
+  Module: golang.org/x/net
+    Found in: golang.org/x/net@v0.62.0
+    Fixed in: golang.org/x/net@v0.64.0
+  Standard library
+    Found in: net/http@go1.26.11
+    Fixed in: net/http@go1.26.12
+    Example traces found:
+##[error]      #1: internal/channels/discord.go:287:24: channels.DiscordChannel.Start calls discordgo.Session.Open, which eventually calls http.Request.write
+… [7 lines elided] …
+Vulnerability #3: GO-2026-7049
+    HTTPS proxy HTTP/2 connection pooled under target authority in net/http
+  More info: https://pkg.go.dev/vuln/GO-2026-7049
+  Standard library
+    Found in: net/http@go1.26.11
+    Fixed in: net/http@go1.26.12
+    Example traces found:
+##[error]      #1: internal/providers/litellm.go:476:24: providers.ListModels calls http.Client.Do
+… [2 lines elided] …
+Vulnerability #4: GO-2026-7039
+    Small field names can pin large Content-Disposition headers in memory in
+    mime/multipart
+  More info: https://pkg.go.dev/vuln/GO-2026-7039
+  Standard library
+    Found in: mime/multipart@go1.26.11
+    Fixed in: mime/multipart@go1.26.12
+    Example traces found:
+##[error]      #1: internal/api/audio.go:140:28: api.readAudioUpload calls multipart.Part.FileName
+… [1 lines elided] …
+Vulnerability #5: GO-2026-7037
+    Excessive allocations in media type parsing in net/http, net/http/httputil,
+    and mime/multipart
+  More info: https://pkg.go.dev/vuln/GO-2026-7037
+  Standard library
+    Found in: net/http@go1.26.11
+    Fixed in: net/http@go1.26.12
+    Example traces found:
+##[error]      #1: internal/api/audio.go:110:30: api.readAudioUpload calls http.Request.MultipartReader
+… [6 lines elided] …

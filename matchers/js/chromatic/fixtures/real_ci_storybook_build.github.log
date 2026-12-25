@@ -1,0 +1,145 @@
+﻿2026-12-04T23:23:18.8584835Z Current runner version: '2.338.2'
+2026-12-04T23:23:18.8609839Z ##[group]Runner Image Provisioner
+2026-12-04T23:23:18.8611023Z Hosted Compute Agent
+2026-12-04T23:23:18.8611681Z Version: 20261111.635
+2026-12-04T23:23:18.8612301Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-04T23:23:18.8612964Z Build Date: 2026-11-11T01:49:01Z
+2026-12-04T23:23:18.8613634Z Worker ID: {98976b26-d93f-4888-b145-b6de10e2f863}
+2026-12-04T23:23:18.8614293Z Region: northcentralus
+2026-12-04T23:23:20.1887041Z ##[group]Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+2026-12-04T23:23:20.1888014Z with:
+2026-12-04T23:23:20.1888571Z   ref: ab50518892449bbb06cbd57128f35f854f4b5886
+2026-12-04T23:23:20.1889176Z   repository: carbon-design-system/carbon
+2026-12-04T23:23:20.1893058Z   token: ***
+2026-12-04T23:23:20.1893461Z   ssh-strict: true
+2026-12-04T23:23:20.1899590Z ##[endgroup]
+2026-12-04T23:23:22.9104660Z ##[group]Run actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+2026-12-04T23:23:22.9105052Z with:
+2026-12-04T23:23:22.9105293Z   node-version-file: .nvmrc
+2026-12-04T23:23:22.9105573Z   check-latest: false
+2026-12-04T23:23:22.9105849Z   allow-alpha: false
+2026-12-04T23:23:22.9107981Z   token: ***
+2026-12-04T23:23:22.9108482Z ##[endgroup]
+2026-12-04T23:23:26.2981191Z ##[group]Run playwright=$(node -p "require('./package.json').devDependencies['@playwright/test']")
+2026-12-04T23:23:26.2981940Z [36;1mplaywright=$(node -p "require('./package.json').devDependencies['@playwright/test']")[0m
+2026-12-04T23:23:26.2982512Z [36;1mchecker=$(node -p "require('./package.json').devDependencies['accessibility-checker']")[0m
+2026-12-04T23:23:26.2983053Z [36;1mfor pin in "@playwright/test=$playwright" "accessibility-checker=$checker"; do[0m
+2026-12-04T23:23:26.2983497Z [36;1m  if ! [[ "${pin#*=}" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then[0m
+2026-12-04T23:23:26.2983950Z [36;1m    echo "::error file=package.json::${pin%=*} must be pinned to an exact version, got '${pin#*=}'"[0m
+2026-12-04T23:23:26.3030850Z ##[endgroup]
+2026-12-04T23:23:27.1071953Z ##[group]Run actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+2026-12-04T23:23:27.1072314Z with:
+2026-12-04T23:23:27.1072540Z   path: node_modules
+*/**/node_modules
+
+2026-12-04T23:23:27.1072945Z   key: Linux-yarn-00000000000000000000000000000000
+2026-12-04T23:23:27.1074983Z ##[endgroup]
+2026-12-04T23:23:35.2227310Z ##[group]Run yarn install --immutable
+2026-12-04T23:23:35.2227696Z [36;1myarn install --immutable[0m
+2026-12-04T23:23:35.2255422Z shell: /usr/bin/bash -e {0}
+2026-12-04T23:23:35.2255726Z env:
+2026-12-04T23:23:35.2255989Z   YARN_ENABLE_HARDENED_MODE: 0
+2026-12-04T23:23:35.2256295Z ##[endgroup]
+2026-12-04T23:24:42.8464270Z ##[group]Run yarn lerna run build --scope='@carbon/react' --include-dependencies
+2026-12-04T23:24:42.8465111Z [36;1myarn lerna run build --scope='@carbon/react' --include-dependencies[0m
+2026-12-04T23:24:42.8575936Z shell: /usr/bin/bash -e {0}
+2026-12-04T23:24:42.8576339Z ##[endgroup]
+2026-12-04T23:27:32.2785832Z ##[endgroup]
+2026-12-04T23:27:32.2792267Z 
+2026-12-04T23:27:32.2793100Z [2m[32m[39m[22m
+2026-12-04T23:27:32.2794020Z 
+2026-12-04T23:27:32.2795270Z [7m[1m[32m Lerna (powered by Nx) [39m[22m[27m  [32mSuccessfully ran target [1mbuild[22m for 17 projects[39m
+2026-12-04T23:27:32.2795877Z 
+2026-12-04T23:27:32.2798074Z 
+2026-12-04T23:27:32.2832611Z   Run duration:      2m 42s
+2026-12-04T23:27:32.2833384Z   Cache:             0/17 hit (0%)
+2026-12-04T23:27:32.2834019Z   Critical path:     2m 37s (7 tasks)
+2026-12-04T23:27:32.2834613Z   Recoverable time:  5.6s (3% of the run)
+2026-12-04T23:27:32.3504738Z ##[group]Run yarn workspace @carbon/react storybook:build --stats-json
+2026-12-04T23:27:32.3506005Z [36;1myarn workspace @carbon/react storybook:build --stats-json[0m
+2026-12-04T23:27:32.3559070Z shell: /usr/bin/bash -e {0}
+2026-12-04T23:27:32.3559717Z ##[endgroup]
+2026-12-04T23:27:33.8431074Z 
+2026-12-04T23:27:33.8451716Z ┌  Building storybook v11.0.2
+2026-12-04T23:27:35.1368388Z │
+2026-12-04T23:27:35.1370651Z ◇  Cleaning outputDir: [36mstorybook-static[39m
+2026-12-04T23:27:35.1731981Z │
+2026-12-04T23:27:35.1793831Z ◇  Loading presets
+2026-12-04T23:27:35.3470635Z │
+2026-12-04T23:27:35.3471342Z ◇  Building manager..
+2026-12-04T23:27:35.5122284Z ✘ [ERROR] No matching export in "global-externals:storybook/internal/components" for import "IconButton"
+2026-12-04T23:27:35.5123278Z 
+2026-12-04T23:27:35.5151656Z     ../../node_modules/storybook-addon-accessibility-checker/dist/manager.js:927:33:
+2026-12-04T23:27:35.5181869Z       927 │ ...{ Badge, EmptyTabContent, IconButton } from "storybook/interna...
+2026-12-04T23:27:35.5211424Z           ╵                              ~~~~~~~~~~
+2026-12-04T23:27:35.5230639Z 
+2026-12-04T23:27:35.5271842Z ✘ [ERROR] No matching export in "global-externals:storybook/internal/components" for import "IconButton"
+2026-12-04T23:27:35.5272764Z 
+2026-12-04T23:27:35.5301360Z     ../../node_modules/storybook-addon-accessibility-checker/dist/manager.js:2375:9:
+2026-12-04T23:27:35.5331340Z       2375 │ import { IconButton as IconButton2, ScrollArea, TooltipNote, Wit...
+2026-12-04T23:27:35.5332144Z            ╵          ~~~~~~~~~~
+2026-12-04T23:27:35.5332414Z 
+2026-12-04T23:27:35.5333261Z ✘ [ERROR] No matching export in "global-externals:storybook/internal/components" for import "WithTooltip"
+2026-12-04T23:27:35.5360590Z 
+2026-12-04T23:27:35.5373500Z     ../../node_modules/storybook-addon-accessibility-checker/dist/manager.js:2375:61:
+2026-12-04T23:27:35.5376039Z       2375 │ ...ScrollArea, TooltipNote, WithTooltip } from "storybook/intern...
+2026-12-04T23:27:35.5377849Z            ╵                             ~~~~~~~~~~~
+2026-12-04T23:27:35.5378643Z 
+2026-12-04T23:27:35.5393354Z ✘ [ERROR] No matching export in "global-externals:storybook/internal/components" for import "IconButton"
+2026-12-04T23:27:35.5410948Z 
+2026-12-04T23:27:35.5411705Z     ../../node_modules/storybook-addon-accessibility-checker/dist/manager.js:3202:9:
+2026-12-04T23:27:35.5412920Z       3202 │ import { IconButton as IconButton3, TooltipLinkList, WithTooltip...
+2026-12-04T23:27:35.5413667Z            ╵          ~~~~~~~~~~
+2026-12-04T23:27:35.5414013Z 
+2026-12-04T23:27:35.5414830Z ✘ [ERROR] No matching export in "global-externals:storybook/internal/components" for import "TooltipLinkList"
+2026-12-04T23:27:35.5415572Z 
+2026-12-04T23:27:35.5416170Z     ../../node_modules/storybook-addon-accessibility-checker/dist/manager.js:3202:36:
+2026-12-04T23:27:35.5425207Z       3202 │ ...Button as IconButton3, TooltipLinkList, WithTooltip as WithTo...
+2026-12-04T23:27:35.5442845Z            ╵                           ~~~~~~~~~~~~~~~
+2026-12-04T23:27:35.5443410Z 
+2026-12-04T23:27:35.5444518Z ✘ [ERROR] No matching export in "global-externals:storybook/internal/components" for import "WithTooltip"
+2026-12-04T23:27:35.5445301Z 
+2026-12-04T23:27:35.5445874Z     ../../node_modules/storybook-addon-accessibility-checker/dist/manager.js:3202:53:
+2026-12-04T23:27:35.5447034Z       3202 │ ...utton3, TooltipLinkList, WithTooltip as WithTooltip2 } from "...
+2026-12-04T23:27:35.5447907Z            ╵                             ~~~~~~~~~~~
+2026-12-04T23:27:35.5448314Z 
+2026-12-04T23:27:35.5501392Z │
+2026-12-04T23:27:35.5511791Z ■  [38;2;241;97;97mSB_CORE-SERVER_0004 (NoMatchingExportError): An import in your
+2026-12-04T23:27:35.5513031Z │  Storybook setup could not be resolved while building Storybook's UI.
+2026-12-04T23:27:35.5513855Z │
+2026-12-04T23:27:35.5514841Z │  No matching export in "global-externals:storybook/internal/components"
+2026-12-04T23:27:35.5515724Z │  for import "IconButton"
+2026-12-04T23:27:35.5516886Z │  imported from
+2026-12-04T23:27:35.5517770Z │  ../../node_modules/storybook-addon-accessibility-checker/dist/manager.js
+2026-12-04T23:27:35.5518468Z │
+2026-12-04T23:27:35.5519211Z │  No matching export in "global-externals:storybook/internal/components"
+2026-12-04T23:27:35.5519971Z │  for import "IconButton"
+2026-12-04T23:27:35.5520622Z │  imported from
+2026-12-04T23:27:35.5521422Z │  ../../node_modules/storybook-addon-accessibility-checker/dist/manager.js
+2026-12-04T23:27:35.5522111Z │
+2026-12-04T23:27:35.5522847Z │  No matching export in "global-externals:storybook/internal/components"
+2026-12-04T23:27:35.5523585Z │  for import "WithTooltip"
+2026-12-04T23:27:35.5524096Z │  imported from
+2026-12-04T23:27:35.5524891Z │  ../../node_modules/storybook-addon-accessibility-checker/dist/manager.js
+2026-12-04T23:27:35.5525595Z │
+2026-12-04T23:27:35.5526320Z │  No matching export in "global-externals:storybook/internal/components"
+2026-12-04T23:27:35.5527055Z │  for import "IconButton"
+2026-12-04T23:27:35.5527577Z │  imported from
+2026-12-04T23:27:35.5528634Z │  ../../node_modules/storybook-addon-accessibility-checker/dist/manager.js
+2026-12-04T23:27:35.5529314Z │
+2026-12-04T23:27:35.5530231Z │  No matching export in "global-externals:storybook/internal/components"
+2026-12-04T23:27:35.5530987Z │  for import "TooltipLinkList"
+2026-12-04T23:27:35.5531499Z │  imported from
+2026-12-04T23:27:35.5532299Z │  ../../node_modules/storybook-addon-accessibility-checker/dist/manager.js
+2026-12-04T23:27:35.5532995Z │
+2026-12-04T23:27:35.5533712Z │  No matching export in "global-externals:storybook/internal/components"
+2026-12-04T23:27:35.5534496Z │  for import "WithTooltip"
+2026-12-04T23:27:35.5535007Z │  imported from
+2026-12-04T23:27:35.9210329Z ##[error]Process completed with exit code 1.
+2026-12-04T23:27:35.9332472Z Post job cleanup.
+2026-12-04T23:27:36.1627789Z Set output 'playwright-version'
+2026-12-04T23:27:36.1629503Z Set output 'playwright-image'
+2026-12-04T23:27:36.1630556Z Set output 'accessibility-checker-version'
+2026-12-04T23:27:36.1631298Z Cleaning up orphan processes
+2026-12-04T23:27:36.1794557Z Terminate orphan process: pid (2497) (MainThread)
+2026-12-04T23:27:36.1874880Z Terminate orphan process: pid (6341) (MainThread)

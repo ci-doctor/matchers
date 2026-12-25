@@ -7,11 +7,21 @@ outputs:
     description: >-
       next build failing to compile - Failed to compile, then the file and a Module not found or
       a Type error: with the excerpt. Its type errors carry no TS code, so tsc does not see them.
-    match:
-      all:
-        - regex: '^Failed to compile\.$'
-        - preceded_by: {regex: '▲ Next\.js \d', within: 200}
-    window: {after: 10}
+    variants:
+      webpack:
+        match:
+          any:
+            # Without a TTY the spinner line and the verdict share one line.
+            - regex: '(Linting and checking validity of types|Running TypeScript)\s+\.*Failed to compile\.$'
+            - all:
+                - regex: '^Failed to compile\.$'
+                - preceded_by: {regex: '▲ Next\.js \d|Linting and checking validity of types', within: 200}
+        window: {after: 10}
+      turbopack:
+        match: {regex: '^Error: Turbopack build failed with \d+ errors?:'}
+        window:
+          until: {regex: '^\s+at <unknown>|ELIFECYCLE|^npm (ERR!|error) |^error Command failed'}
+          max_lines: 40
   prerender:
     description: >-
       Next.js failing to prerender a page at build time - Error occurred prerendering page

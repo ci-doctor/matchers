@@ -5,9 +5,9 @@ tags: [js, test, deps]
 outputs:
   test:
     description: >-
-      A failed `bun test` - the failing test's name, then the assertion under it with expected
-      against received.
-    window: {after: 7}
+      A failed `bun test` - the failing test's name, then the assertion with expected
+      against received, which bun prints above the name.
+    window: {before: 14, after: 5}
     variants:
       symbol:
         match:
@@ -18,9 +18,9 @@ outputs:
         match: {regex: '^\(fail\) '}
   install:
     description: >-
-      bun install refusing a dependency - no version matching its range, or a package the
-      registry does not have. A typo, an unpublished version, or a private registry.
-    match: {regex: 'error: (No version matching|GET .+ - 404)'}
+      bun install refusing - no version matching a range, a package the registry does not have,
+      or a bun.lock that --frozen-lockfile would change (run bun install and commit it).
+    match: {regex: 'error: (No version matching|GET .+ - 404|lockfile had changes, but lockfile is frozen)'}
     window: {before: 1, after: 2}
   run:
     role: wrapper

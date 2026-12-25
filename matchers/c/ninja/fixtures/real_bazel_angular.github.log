@@ -1,0 +1,108 @@
+﻿2026-12-23T21:57:05.8786635Z Current runner version: '2.338.2'
+2026-12-23T21:57:05.8814581Z ##[group]Runner Image Provisioner
+2026-12-23T21:57:05.8815582Z Hosted Compute Agent
+2026-12-23T21:57:05.8816257Z Version: 20261207.648
+2026-12-23T21:57:05.8817066Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+2026-12-23T21:57:05.8817929Z Build Date: 2026-12-07T12:11:09Z
+2026-12-23T21:57:05.8818808Z Worker ID: {6f1ab4d4-eccf-47cb-b1d9-e71215cc45b1}
+2026-12-23T21:57:05.8819762Z Region: eastus
+2026-12-23T21:57:05.8820462Z Cloud: Azure
+2026-12-23T21:57:05.8821089Z ##[endgroup]
+2026-12-23T21:57:05.8823300Z ##[group]Operating System
+2026-12-23T21:57:05.8824037Z Ubuntu
+2026-12-23T21:57:08.1864207Z ##[group]Run angular/dev-infra/github-actions/npm/checkout-and-setup-node@e06a4b5d27accc1c6a1c73501d8585b17ddf9b52
+2026-12-23T21:57:08.1867274Z ##[endgroup]
+2026-12-23T21:57:08.1973426Z ##[group]Run git config --global core.autocrlf false
+2026-12-23T21:57:08.2013144Z ##[endgroup]
+2026-12-23T21:57:08.2334820Z ##[group]Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+2026-12-23T21:57:08.2343166Z ##[endgroup]
+2026-12-23T21:57:09.2212757Z ##[group]Run PM=$(jq -r '.packageManager | match("^(npm|pnpm|yarn)@").captures[0].string' package.json || echo "")
+2026-12-23T21:57:09.2249452Z ##[endgroup]
+2026-12-23T21:57:09.2413787Z ##[group]Run pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115
+2026-12-23T21:57:09.2416270Z ##[endgroup]
+2026-12-23T21:57:18.8967197Z ##[group]Run actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+2026-12-23T21:57:18.8971962Z ##[endgroup]
+2026-12-23T21:57:21.5845379Z ##[group]Run echo "::add-matcher::$GITHUB_ACTION_PATH/matchers.json"
+2026-12-23T21:57:21.5886004Z ##[endgroup]
+2026-12-23T21:57:21.5992813Z ##[group]Run pnpm install --frozen-lockfile
+2026-12-23T21:57:21.6024905Z ##[endgroup]
+2026-12-23T21:57:27.4374743Z ##[group]Run angular/dev-infra/github-actions/bazel/setup@e06a4b5d27accc1c6a1c73501d8585b17ddf9b52
+2026-12-23T21:57:27.4376036Z ##[endgroup]
+2026-12-23T21:57:31.0462516Z ##[group]Run actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+2026-12-23T21:57:31.0465645Z ##[endgroup]
+2026-12-23T21:57:31.6835223Z ##[group]Run node $GITHUB_ACTION_PATH/setup-ci-bazelrc.mjs
+2026-12-23T21:57:31.6888319Z ##[endgroup]
+2026-12-23T21:57:38.7977041Z ##[group]Run actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+2026-12-23T21:57:38.7980581Z ##[endgroup]
+2026-12-23T21:57:45.7260332Z ##[group]Run angular/dev-infra/github-actions/bazel/configure-remote@e06a4b5d27accc1c6a1c73501d8585b17ddf9b52
+2026-12-23T21:57:45.7260775Z with:
+2026-12-23T21:57:45.7260982Z   bazelrc: .bazelrc.user
+2026-12-23T21:57:45.7261212Z   allow_windows_rbe: false
+2026-12-23T21:57:45.7261446Z env:
+2026-12-23T21:57:45.7261672Z   PNPM_HOME: /home/runner/setup-pnpm/node_modules/.bin
+2026-12-23T21:57:45.7262198Z ##[endgroup]
+2026-12-23T21:57:45.8422808Z ##[group]Run pnpm bazel test --test_env=E2E_SHARD_TOTAL=6 --test_env=E2E_SHARD_INDEX=4 --config=e2e //tests:e2e.esbuild_node22
+2026-12-23T21:57:45.8423581Z [36;1mpnpm bazel test --test_env=E2E_SHARD_TOTAL=6 --test_env=E2E_SHARD_INDEX=4 --config=e2e //tests:e2e.esbuild_node22[0m
+2026-12-23T21:57:45.8459392Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-23T21:57:45.8459730Z env:
+2026-12-23T21:57:45.8459971Z   PNPM_HOME: /home/runner/setup-pnpm/node_modules/.bin
+2026-12-23T21:57:45.8460434Z   GOOGLE_APPLICATION_CREDENTIALS: /home/runner/.config/gcloud/application_default_credentials.json
+2026-12-23T21:57:45.8460935Z   BAZEL_BEP_PATH: /home/runner/work/_temp/bazel-bep.jsonl
+2026-12-23T21:57:45.8461228Z ##[endgroup]
+2026-12-23T22:02:19.1604842Z [32m[7,864 / 7,868][0m Testing //tests:e2e.esbuild_node22 (shard 3 of 4); 220s processwrapper-sandbox, remote-cache ... (4 actions running)
+2026-12-23T22:03:01.1804097Z [32m[7,864 / 7,868][0m Testing //tests:e2e.esbuild_node22 (shard 3 of 4); 262s processwrapper-sandbox, remote-cache ... (4 actions running)
+2026-12-23T22:03:02.4634335Z [32m[7,865 / 7,868][0m Testing //tests:e2e.esbuild_node22 (shard 3 of 4); 263s processwrapper-sandbox, remote-cache ... (3 actions running)
+2026-12-23T22:03:13.1763786Z [32m[7,865 / 7,868][0m Testing //tests:e2e.esbuild_node22 (shard 3 of 4); 274s processwrapper-sandbox, remote-cache ... (3 actions running)
+2026-12-23T22:03:43.1864874Z [32m[7,865 / 7,868][0m Testing //tests:e2e.esbuild_node22 (shard 3 of 4); 304s processwrapper-sandbox, remote-cache ... (3 actions running)
+2026-12-23T22:04:06.3894675Z [32m[7,865 / 7,868][0m Testing //tests:e2e.esbuild_node22 (shard 3 of 4); 327s processwrapper-sandbox, remote-cache ... (3 actions running)
+2026-12-23T22:04:07.4803720Z [32m[7,866 / 7,868][0m Testing //tests:e2e.esbuild_node22 (shard 2 of 4); 328s processwrapper-sandbox, remote-cache ... (2 actions running)
+2026-12-23T22:04:16.0460170Z [32m[7,866 / 7,868][0m Testing //tests:e2e.esbuild_node22 (shard 2 of 4); 337s processwrapper-sandbox, remote-cache ... (2 actions running)
+2026-12-23T22:04:17.4891746Z [32m[7,867 / 7,868][0m Testing //tests:e2e.esbuild_node22 (shard 1 of 4); 338s processwrapper-sandbox, remote-cache
+2026-12-23T22:04:26.1014276Z [32m[7,867 / 7,868][0m Testing //tests:e2e.esbuild_node22 (shard 1 of 4); 347s processwrapper-sandbox, remote-cache
+2026-12-23T22:04:26.3031546Z [31m[1mFAIL: [0m//tests:e2e.esbuild_node22 (shard 1 of 4) (Exit 1) (see /home/runner/.cache/bazel/_bazel_runner/f47b8283cc0f5922f9455b06771398a1/execroot/_main/bazel-out/k8-fastbuild/testlogs/tests/e2e.esbuild_node22/shard_1_of_4/test.log)
+2026-12-23T22:04:26.3036444Z 
+2026-12-23T22:04:26.3044200Z [31m[1mFAILED: [0m//tests:e2e.esbuild_node22 (Summary)
+2026-12-23T22:04:26.3045554Z       /home/runner/.cache/bazel/_bazel_runner/f47b8283cc0f5922f9455b06771398a1/execroot/_main/bazel-out/k8-fastbuild/testlogs/tests/e2e.esbuild_node22/shard_1_of_4/test.log
+2026-12-23T22:04:26.3047504Z       /home/runner/.cache/bazel/_bazel_runner/f47b8283cc0f5922f9455b06771398a1/execroot/_main/bazel-out/k8-fastbuild/testlogs/tests/e2e.esbuild_node22/shard_1_of_4/test_attempts/attempt_1.log
+2026-12-23T22:04:26.3049009Z [32mINFO: [0mFrom Testing //tests:e2e.esbuild_node22 (shard 1 of 4):
+2026-12-23T22:04:26.3050992Z ==================== Test output for //tests:e2e.esbuild_node22 (shard 1 of 4):
+2026-12-23T22:04:26.3052004Z Running with shard configuration:
+2026-12-23T22:04:26.3052710Z Total shards: 24, current shard: 16
+2026-12-23T22:04:26.3110402Z Running shard 16 of 24
+2026-12-23T22:04:26.3111113Z Running 6 tests (157 total)
+2026-12-23T22:04:26.3123193Z Tests:
+2026-12-23T22:04:26.3127784Z  tests/build/chunk-optimizer-env.js
+2026-12-23T22:04:26.3133609Z  tests/build/prerender/discover-routes-ngmodule.js
+2026-12-23T22:04:26.3136373Z  tests/build/server-rendering/server-routes-output-mode-static-i18n_APP_BASE_HREF.js
+2026-12-23T22:04:26.4713480Z [32mINFO: [0m5852 processes: 1442 remote cache hit, 3017 internal, 1378 processwrapper-sandbox, 15 remote.
+2026-12-23T22:04:26.4714507Z [32mINFO: [0mBuild completed, 1 test FAILED, 5852 total actions
+2026-12-23T22:04:26.4715046Z [32mINFO:[0m 
+2026-12-23T22:04:26.4743273Z //tests:e2e.esbuild_node22                                               [0m[31m[1mFAILED[0m in 2 out of 5 in 326.3s
+2026-12-23T22:04:26.4772614Z   Stats over 5 runs: max = 326.3s, min = 155.2s, avg = 245.9s, dev = 69.4s
+2026-12-23T22:04:26.4774184Z   /home/runner/.cache/bazel/_bazel_runner/f47b8283cc0f5922f9455b06771398a1/execroot/_main/bazel-out/k8-fastbuild/testlogs/tests/e2e.esbuild_node22/shard_1_of_4/test.log
+2026-12-23T22:04:26.4803650Z   /home/runner/.cache/bazel/_bazel_runner/f47b8283cc0f5922f9455b06771398a1/execroot/_main/bazel-out/k8-fastbuild/testlogs/tests/e2e.esbuild_node22/shard_1_of_4/test_attempts/attempt_1.log
+2026-12-23T22:04:26.4827879Z 
+2026-12-23T22:04:26.4843126Z Executed 1 out of 1 test: [0m[31m[1m1 fails locally[0m.
+2026-12-23T22:04:26.4844656Z There were tests whose specified size is too big. Use the --test_verbose_timeout_warnings command line option to see which ones these are.
+2026-12-23T22:04:26.7917455Z [32mINFO: [0mBuild Event Protocol files produced successfully.
+2026-12-23T22:04:26.8168330Z [0m[ELIFECYCLE] Command failed with exit code 3.
+2026-12-23T22:04:26.8254139Z ##[error]Process completed with exit code 3.
+2026-12-23T22:04:26.8366730Z Post job cleanup.
+2026-12-23T22:04:26.8897191Z ##[error]npm error
+npm error Could not resolve dependency:
+npm error peerOptional rollup@"^5.0.0" from @angular/build@22.4.0-next.1
+npm error node_modules/@angular/build
+npm error   @angular/build@"22.4.0-next.1" from @angular-devkit/build-angular@22.4.0-next.1
+npm error   node_modules/@angular-devkit/build-angular
+npm error     dev @angular-devkit/build-angular@"^22.4.0-next.1" from the root project
+npm error   dev @angular/build@"^22.4.0-next.1" from the root project
+npm error
+npm error Conflicting peer dependency: rollup@5.2.1
+npm error node_modules/rollup
+npm error   peerOptional rollup@"^5.0.0" from @angular/build@22.4.0-next.1
+npm error   node_modules/@angular/build
+2026-12-23T22:04:27.2260926Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-23T22:04:27.2298140Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-23T22:04:27.2673640Z ##[end-action id=__5a442956-c5d3-457c-bc16-700753f9abbe.__actions_checkout;outcome=success;conclusion=success;duration_ms=196]
+2026-12-23T22:04:27.2731938Z Cleaning up orphan processes
+2026-12-23T22:04:27.3098506Z Terminate orphan process: pid (2626) (java.lang=ALL-UNNAMED)

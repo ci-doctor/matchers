@@ -1,0 +1,32 @@
+… [21 lines elided] …
+error: match expression looks like `matches!` macro
+##[error]   --> crates/rust-analyzer/tests/slow-tests/support.rs:423:56
+    |
+423 |           self.wait_for_message_cond(1, &|msg: &Message| match msg {
+    |  ________________________________________________________^
+424 | |             Message::Notification(n) if n.method == "experimental/endRunTest" => true,
+425 | |             _ => false,
+426 | |         })
+    | |_________^
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.100.0/index.html#match_like_matches_macro
+    = note: `-D clippy::match-like-matches-macro` implied by `-D warnings`
+    = help: to override `-D warnings` add `#[allow(clippy::match_like_matches_macro)]`
+help: use `matches!` directly
+    |
+423 -         self.wait_for_message_cond(1, &|msg: &Message| match msg {
+424 -             Message::Notification(n) if n.method == "experimental/endRunTest" => true,
+425 -             _ => false,
+426 -         })
+423 +         self.wait_for_message_cond(1, &|msg: &Message| matches!(msg, Message::Notification(n) if n.method == "experimental/endRunTest"))
+    |
+error: `to_string()` called on a `&str`
+##[error]    --> crates/rust-analyzer/tests/slow-tests/main.rs:1762:28
+     |
+1762 |         include: Some(vec!["missing_target::it_works".to_string()]),
+     |                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: try: `"missing_target::it_works".to_owned()`
+     |
+     = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.100.0/index.html#str_to_string
+     = note: `-D clippy::str-to-string` implied by `-D warnings`
+     = help: to override `-D warnings` add `#[allow(clippy::str_to_string)]`
+… [2 lines elided] …

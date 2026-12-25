@@ -1,0 +1,62 @@
+… [59 lines elided] …
+WARNING:root:Copying to me-south-1 failed (best-effort, ignoring): Connect timeout on endpoint URL: "https://ec2.me-south-1.amazonaws.com/"
+Traceback (most recent call last):
+  File "/nix/store/dd1rwfzs59jg2vsqlv6k3g74z3axi74l-upload-ami/bin/.upload-ami-wrapped", line 9, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/nix/store/dd1rwfzs59jg2vsqlv6k3g74z3axi74l-upload-ami/lib/python3.14/site-packages/upload_ami/upload_ami.py", line 473, in main
+    image_ids = upload_ami(
+        image_info,
+    ...<9 lines>...
+        args.best_effort_region,
+    )
+  File "/nix/store/dd1rwfzs59jg2vsqlv6k3g74z3axi74l-upload-ami/lib/python3.14/site-packages/upload_ami/upload_ami.py", line 407, in upload_ami
+    copy_image_to_regions(
+    ~~~~~~~~~~~~~~~~~~~~~^
+        image_id,
+        ^^^^^^^^^
+    ...<4 lines>...
+        best_effort_regions,
+        ^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/nix/store/dd1rwfzs59jg2vsqlv6k3g74z3axi74l-upload-ami/lib/python3.14/site-packages/upload_ami/upload_ami.py", line 343, in copy_image_to_regions
+    image_ids = dict(
+        result
+        for result in executor.map(_copy_image, target_regions)
+        if result is not None
+    )
+  File "/nix/store/dd1rwfzs59jg2vsqlv6k3g74z3axi74l-upload-ami/lib/python3.14/site-packages/upload_ami/upload_ami.py", line 345, in <genexpr>
+    for result in executor.map(_copy_image, target_regions)
+                  ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/nix/store/jxyrvv4gbpnp3ap5iy7wxwl1sg4x2x88-python3-3.14.6/lib/python3.14/concurrent/futures/_base.py", line 645, in result_iterator
+    yield _result_or_cancel(fs.pop())
+          ~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "/nix/store/jxyrvv4gbpnp3ap5iy7wxwl1sg4x2x88-python3-3.14.6/lib/python3.14/concurrent/futures/_base.py", line 312, in _result_or_cancel
+    return fut.result(timeout)
+           ~~~~~~~~~~^^^^^^^^^
+  File "/nix/store/jxyrvv4gbpnp3ap5iy7wxwl1sg4x2x88-python3-3.14.6/lib/python3.14/concurrent/futures/_base.py", line 454, in result
+    return self.__get_result()
+           ~~~~~~~~~~~~~~~~~^^
+  File "/nix/store/jxyrvv4gbpnp3ap5iy7wxwl1sg4x2x88-python3-3.14.6/lib/python3.14/concurrent/futures/_base.py", line 396, in __get_result
+    raise self._exception
+  File "/nix/store/jxyrvv4gbpnp3ap5iy7wxwl1sg4x2x88-python3-3.14.6/lib/python3.14/concurrent/futures/thread.py", line 86, in run
+    result = ctx.run(self.task)
+  File "/nix/store/jxyrvv4gbpnp3ap5iy7wxwl1sg4x2x88-python3-3.14.6/lib/python3.14/concurrent/futures/thread.py", line 73, in run
+    return fn(*args, **kwargs)
+  File "/nix/store/dd1rwfzs59jg2vsqlv6k3g74z3axi74l-upload-ami/lib/python3.14/site-packages/upload_ami/upload_ami.py", line 333, in _copy_image
+    return copy_image(image_id, image_name, source_region, region_name)
+  File "/nix/store/dd1rwfzs59jg2vsqlv6k3g74z3axi74l-upload-ami/lib/python3.14/site-packages/upload_ami/upload_ami.py", line 283, in copy_image
+    copy_image = ec2r.copy_image(
+        SourceImageId=image_id,
+    ...<20 lines>...
+        ],
+    )
+  File "/nix/store/9r16678f5bpcn8b3bm59nn2dalrgmixv-python3.14-botocore-1.42.31/lib/python3.14/site-packages/botocore/client.py", line 602, in _api_call
+    return self._make_api_call(operation_name, kwargs)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/nix/store/9r16678f5bpcn8b3bm59nn2dalrgmixv-python3.14-botocore-1.42.31/lib/python3.14/site-packages/botocore/context.py", line 123, in wrapper
+    return func(*args, **kwargs)
+  File "/nix/store/9r16678f5bpcn8b3bm59nn2dalrgmixv-python3.14-botocore-1.42.31/lib/python3.14/site-packages/botocore/client.py", line 1078, in _make_api_call
+    raise error_class(parsed_response, operation_name)
+botocore.exceptions.ClientError: An error occurred (InvalidParameterValue) when calling the CopyImage operation: 'image' is not a valid taggable resource type for this operation.

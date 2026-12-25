@@ -3,5 +3,20 @@ id: rust_compile
 role: tool
 description: rustc refusing to compile (`error[E0308]`). The first error is usually the cause; later ones often follow from it.
 tags: [rust, build]
-match: {regex: '^error\[E\d+\]: |^error: (could not compile|aborting due to|linking with)'}
-window: {after: 8}
+variants:
+  coded:
+    match: {regex: '^error\[E\d+\]: |^error: linking with '}
+  # Syntax errors, missing macros and denied lints carry no code. Clippy's are the clippy matcher's.
+  uncoded:
+    match:
+      all:
+        - regex: '^error: '
+        - followed_by: {regex: '^(##\[error\])?\s*--> \S+\.rs:\d+:\d+', within: 1}
+        - not: {followed_by: {regex: 'rust-clippy|clippy::', within: 30}}
+  summary:
+    match: {regex: '^error: (could not compile|aborting due to)'}
+    window: {after: 8}
+window:
+  while: {not: {regex: '^\s*$|^(error|warning)[\[:]'}}
+  max_lines: 40
+  condense: {regex: '^error|^(##\[error\])?\s*--> |\^|undefined|lld: error|cannot find'}

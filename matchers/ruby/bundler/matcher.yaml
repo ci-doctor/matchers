@@ -1,7 +1,31 @@
 schema: 1
 id: bundler
 role: tool
-description: Bundler failing to resolve - a missing gem, or a version conflict it prints the tree for.
+description: >-
+  Bundler failing to resolve (a missing gem, or a version conflict it prints the tree for) or to
+  install a gem, usually a native extension whose compile error is above the last line.
 tags: [ruby, deps]
-match: {regex: 'Could not find gem|Could not find compatible versions|Bundler::(GemNotFound|VersionConflict)'}
-window: {before: 1, after: 8}
+variants:
+  missing:
+    match:
+      regex: 'Could not find gem|Could not find .+ in (any of the sources|locally installed gems)|Your bundle is locked to \S+|Bundler::(GemNotFound|VersionConflict|SolveFailure)'
+    window: {before: 1, after: 8}
+  conflict:
+    match: {regex: 'Bundler could not find compatible versions for gem '}
+    window:
+      before: 1
+      # The tree is indented, with blank lines between its branches.
+      while: {regex: '^(\s|$)'}
+      max_lines: 60
+  pubgrub:
+    match: {regex: 'Could not find compatible versions$'}
+    window:
+      before: 1
+      until: {regex: 'version solving has failed'}
+      max_lines: 60
+  install:
+    match: {regex: 'An error occurred while installing \S+ \(.+\), and Bundler'}
+    window:
+      from: {regex: 'Gem::([A-Z]\w*::)*\w+Error: ', within: 500}
+      after: 2
+      condense: {regex: 'Gem::([A-Z]\w*::)*\w+Error: |\b[Ee]rror\b|\.\.\. (no|not found)$|\*\*\*|and Bundler'}

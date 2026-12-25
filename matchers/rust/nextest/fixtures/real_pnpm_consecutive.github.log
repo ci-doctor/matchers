@@ -1,0 +1,843 @@
+﻿2026-12-24T04:34:10.7071684Z Current runner version: '2.339.0'
+2026-12-24T04:34:10.7074944Z Runner name: 'blacksmith-8vcpu-ubuntu-2404-fsuuzqey3lr67n57'
+2026-12-24T04:34:10.7075483Z Runner group name: 'blacksmith scale sets - blacksmith-8vcpu-ubuntu-2404'
+2026-12-24T04:34:10.7076083Z Machine name: 'ip-192-0-2-1'
+2026-12-24T04:34:10.7077226Z ##[group]GITHUB_TOKEN Permissions
+2026-12-24T04:34:10.7078332Z Contents: read
+2026-12-24T04:34:10.7078637Z Metadata: read
+2026-12-24T04:34:10.7078907Z ##[endgroup]
+2026-12-24T04:34:10.7080161Z Secret source: Actions
+2026-12-24T04:34:10.7080597Z Cache mode: write
+2026-12-24T04:34:10.7081062Z Prepare workflow directory
+2026-12-24T04:34:10.7333167Z Prepare all required actions
+2026-12-24T04:34:14.2847846Z ##[group]Run '/setup.sh'
+2026-12-24T04:34:14.2865438Z ##[endgroup]
+2026-12-24T04:34:14.3622126Z ##[group]Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+2026-12-24T04:34:14.3627182Z ##[endgroup]
+2026-12-24T04:34:18.1741843Z ##[group]Run pnpm/pnpm/.github/actions/rustup@71bb004ea8747dab90ef53c8d09353e90671c0ce
+2026-12-24T04:34:18.1744236Z ##[endgroup]
+2026-12-24T04:34:18.1869275Z ##[group]Run echo "clippy: $CLIPPY"
+2026-12-24T04:34:18.1903970Z ##[endgroup]
+2026-12-24T04:34:18.1962824Z ##[group]Run sed -i '/profile/d' rust-toolchain.toml
+2026-12-24T04:34:18.1977099Z ##[endgroup]
+2026-12-24T04:34:18.2025993Z ##[group]Run rustup set profile minimal
+2026-12-24T04:34:18.2043297Z ##[endgroup]
+2026-12-24T04:34:18.2408440Z ##[group]Run rustup show
+2026-12-24T04:34:18.2425388Z ##[endgroup]
+2026-12-24T04:34:23.7533652Z ##[group]Run Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0
+2026-12-24T04:34:23.7537013Z ##[endgroup]
+2026-12-24T04:34:28.2010262Z ##[group]Run pnpm/pnpm/.github/actions/install-crates@71bb004ea8747dab90ef53c8d09353e90671c0ce
+2026-12-24T04:34:28.2012278Z ##[endgroup]
+2026-12-24T04:34:28.2253547Z ##[group]Run pnpm/setup@731dfb6463bbd11c11fd0ee11fe00ed0e36d48a1
+2026-12-24T04:34:28.2256090Z ##[endgroup]
+2026-12-24T04:34:30.0655400Z ##[group]Run args=(install --frozen-lockfile --filter pnpm --filter @pnpm/esm-loader)
+2026-12-24T04:34:30.0676168Z ##[endgroup]
+2026-12-24T04:34:36.8647745Z ##[group]Run pnpm runtime set node 22 --global
+2026-12-24T04:34:36.8666149Z ##[endgroup]
+2026-12-24T04:34:37.6281493Z ##[group]Run pnpm/pnpm/.github/actions/dev-tools@71bb004ea8747dab90ef53c8d09353e90671c0ce
+2026-12-24T04:34:37.6283731Z ##[endgroup]
+2026-12-24T04:34:37.6310740Z ##[group]Run if [[ ! "$TOOLS" =~ [^[:space:]] ]]; then
+2026-12-24T04:34:37.6330196Z ##[endgroup]
+2026-12-24T04:34:37.6876492Z ##[group]Run filters=()
+2026-12-24T04:34:37.6876644Z [36;1mfilters=()[0m
+2026-12-24T04:34:37.6876759Z [36;1mfor tool in $TOOLS; do[0m
+2026-12-24T04:34:37.6876902Z [36;1m  filters+=(--filter ".>$tool")[0m
+2026-12-24T04:34:37.6877037Z [36;1mdone[0m
+2026-12-24T04:34:37.6877337Z [36;1mpnpm --dir .config/tools install --frozen-lockfile "${filters[@]}"[0m
+2026-12-24T04:34:37.6877598Z [36;1mecho "$GITHUB_WORKSPACE/.config/tools/node_modules/.bin" >> "$GITHUB_PATH"[0m
+2026-12-24T04:34:37.6892863Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-24T04:34:37.6893030Z env:
+2026-12-24T04:34:37.6893148Z   CARGO_PROFILE_DEV_DEBUG: line-tables-only
+2026-12-24T04:34:37.6893305Z   CARGO_PROFILE_TEST_DEBUG: line-tables-only
+2026-12-24T04:34:37.6893454Z   PROPTEST_CASES: 1024
+2026-12-24T04:34:37.6893575Z   PROPTEST_MAX_SHRINK_ITERS: 256
+2026-12-24T04:34:37.6893709Z   PROPTEST_RNG_SEED: 51510142200
+2026-12-24T04:34:37.6893844Z   BLACKSMITH_RUNNER_MESSAGE_WAIT_MS: 142
+2026-12-24T04:34:37.6893988Z   BLACKSMITH_RUNNER_ACQUIRE_JOB_MS: 481
+2026-12-24T04:34:37.6894128Z   GITHUB_REPO_NAME: pnpm/pnpm
+2026-12-24T04:34:37.6894258Z   CACHE_ON_FAILURE: false
+2026-12-24T04:34:37.6894376Z   CARGO_INCREMENTAL: 0
+2026-12-24T04:34:37.6894497Z   PNPM_HOME: /home/runner/setup-pnpm
+2026-12-24T04:34:37.6894647Z   PNPM_CONFIG_GLOBAL_SHIMS: {"node":false}
+2026-12-24T04:34:37.6894786Z   TOOLS: cargo-nextest
+2026-12-24T04:34:37.6894898Z ##[endgroup]
+2026-12-24T04:34:37.9441230Z ##[group]Run echo "PROPTEST_CASES=$PROPTEST_CASES PROPTEST_RNG_SEED=$PROPTEST_RNG_SEED PROPTEST_MAX_SHRINK_ITERS=$PROPTEST_MAX_SHRINK_ITERS" | tee peer-oracles.log
+2026-12-24T04:34:37.9441770Z [36;1mecho "PROPTEST_CASES=$PROPTEST_CASES PROPTEST_RNG_SEED=$PROPTEST_RNG_SEED PROPTEST_MAX_SHRINK_ITERS=$PROPTEST_MAX_SHRINK_ITERS" | tee peer-oracles.log[0m
+2026-12-24T04:34:37.9442188Z [36;1mpnpm test:rust -p pnpm-package-manager -E 'test(peer_proptest::)' 2>&1 | tee -a peer-oracles.log[0m
+2026-12-24T04:34:37.9457787Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-24T04:34:37.9457960Z env:
+2026-12-24T04:34:37.9458081Z   CARGO_PROFILE_DEV_DEBUG: line-tables-only
+2026-12-24T04:34:37.9458239Z   CARGO_PROFILE_TEST_DEBUG: line-tables-only
+2026-12-24T04:34:37.9458382Z   PROPTEST_CASES: 1024
+2026-12-24T04:34:37.9458507Z   PROPTEST_MAX_SHRINK_ITERS: 256
+2026-12-24T04:34:37.9458641Z   PROPTEST_RNG_SEED: 51510142200
+2026-12-24T04:34:37.9458791Z   BLACKSMITH_RUNNER_MESSAGE_WAIT_MS: 142
+2026-12-24T04:34:37.9458935Z   BLACKSMITH_RUNNER_ACQUIRE_JOB_MS: 481
+2026-12-24T04:34:37.9459076Z   GITHUB_REPO_NAME: pnpm/pnpm
+2026-12-24T04:34:37.9459250Z   CACHE_ON_FAILURE: false
+2026-12-24T04:34:37.9459370Z   CARGO_INCREMENTAL: 0
+2026-12-24T04:34:37.9459494Z   PNPM_HOME: /home/runner/setup-pnpm
+2026-12-24T04:34:37.9459636Z   PNPM_CONFIG_GLOBAL_SHIMS: {"node":false}
+2026-12-24T04:34:37.9459773Z ##[endgroup]
+2026-12-24T04:35:08.1230497Z    Compiling pnpm-intervals v0.0.1 (/home/runner/_work/pnpm/pnpm/pnpm/crates/intervals)
+2026-12-24T04:35:08.1553042Z    Compiling openidconnect v4.1.0
+2026-12-24T04:35:08.1772143Z    Compiling pnpm-deps-inspection-peers v0.0.1 (/home/runner/_work/pnpm/pnpm/pnpm/crates/deps-inspection-peers)
+2026-12-24T04:35:08.1810161Z    Compiling pnpm-resolving-deps-resolver v0.0.1 (/home/runner/_work/pnpm/pnpm/pnpm/crates/resolving-deps-resolver)
+2026-12-24T04:35:08.6814546Z    Compiling dialoguer v0.12.1
+2026-12-24T04:35:08.6936435Z    Compiling clap v4.6.10
+2026-12-24T04:35:08.7155482Z    Compiling pnpm-deps-restorer v0.0.1 (/home/runner/_work/pnpm/pnpm/pnpm/crates/deps-restorer)
+2026-12-24T04:35:08.7393644Z    Compiling pnpm-resolving-default-resolver v0.0.1 (/home/runner/_work/pnpm/pnpm/pnpm/crates/resolving-default-resolver)
+2026-12-24T04:35:08.9339128Z    Compiling pnpm-cargo-resolver v0.0.1 (/home/runner/_work/pnpm/pnpm/pnpm/crates/cargo-resolver)
+2026-12-24T04:35:08.9778132Z    Compiling rand_core v0.9.5
+2026-12-24T04:35:09.0476371Z    Compiling pnpm-injected-deps-syncer v0.0.1 (/home/runner/_work/pnpm/pnpm/pnpm/crates/injected-deps-syncer)
+2026-12-24T04:35:09.3378780Z    Compiling pnpm-workspace-manifest-writer v0.0.1 (/home/runner/_work/pnpm/pnpm/pnpm/crates/workspace-manifest-writer)
+2026-12-24T04:35:09.8052821Z    Compiling pnpm-lockfile-preferred-versions v0.0.1 (/home/runner/_work/pnpm/pnpm/pnpm/crates/lockfile-preferred-versions)
+2026-12-24T04:35:10.0353744Z    Compiling pnpm-workspace-projects-graph v0.0.1 (/home/runner/_work/pnpm/pnpm/pnpm/crates/workspace-projects-graph)
+2026-12-24T04:35:10.1113745Z    Compiling pnpm-catalogs-config v0.0.1 (/home/runner/_work/pnpm/pnpm/pnpm/crates/catalogs-config)
+2026-12-24T04:35:10.1911802Z    Compiling pnpm-text-section v0.0.1 (/home/runner/_work/pnpm/pnpm/pnpm/crates/text-section)
+2026-12-24T04:35:10.2185157Z    Compiling pnpm-ffi-mimalloc v0.0.1 (/home/runner/_work/pnpm/pnpm/pnpm/crates/ffi-mimalloc)
+2026-12-24T04:35:10.2330684Z    Compiling assert_cmd v2.2.2
+2026-12-24T04:35:10.2384177Z    Compiling pnpr-auth v0.0.1 (/home/runner/_work/pnpm/pnpm/pnpr/crates/auth)
+2026-12-24T04:35:10.2423788Z    Compiling pnpr-cargo v0.0.1 (/home/runner/_work/pnpm/pnpm/pnpr/crates/cargo)
+2026-12-24T04:35:10.2790895Z    Compiling rand_chacha v0.9.0
+2026-12-24T04:35:10.4114615Z    Compiling pnpr-pipeline-runs v0.0.1 (/home/runner/_work/pnpm/pnpm/pnpr/crates/pipeline-runs)
+2026-12-24T04:35:10.5891440Z    Compiling pnpr-search v0.0.1 (/home/runner/_work/pnpm/pnpm/pnpr/crates/search)
+2026-12-24T04:35:10.6708665Z    Compiling mimalloc v0.1.52
+2026-12-24T04:35:10.7016943Z    Compiling pnpr-upstream v0.0.1 (/home/runner/_work/pnpm/pnpm/pnpr/crates/upstream)
+2026-12-24T04:35:10.8537339Z    Compiling pnpr-shared-artifacts v0.0.1 (/home/runner/_work/pnpm/pnpm/pnpr/crates/shared-artifacts)
+2026-12-24T04:35:10.9290613Z    Compiling pnpr-route v0.0.1 (/home/runner/_work/pnpm/pnpm/pnpr/crates/route)
+2026-12-24T04:35:10.9302066Z    Compiling pnpr-osv v0.0.1 (/home/runner/_work/pnpm/pnpm/pnpr/crates/osv)
+2026-12-24T04:35:11.1353689Z    Compiling pnpr-maven v0.0.1 (/home/runner/_work/pnpm/pnpm/pnpr/crates/maven)
+2026-12-24T04:35:11.2236507Z    Compiling pnpr-pypi v0.0.1 (/home/runner/_work/pnpm/pnpm/pnpr/crates/pypi)
+2026-12-24T04:35:11.3530647Z    Compiling tower-http v0.7.1
+2026-12-24T04:35:11.5081791Z    Compiling pnpr-oci v0.0.1 (/home/runner/_work/pnpm/pnpm/pnpr/crates/oci)
+2026-12-24T04:35:11.7413317Z    Compiling sysinfo v0.40.5
+2026-12-24T04:35:11.7739638Z    Compiling wait-timeout v0.2.1
+2026-12-24T04:35:11.8735501Z    Compiling rand v0.9.5
+2026-12-24T04:35:11.8781385Z    Compiling pnpr-fixtures v0.0.1 (/home/runner/_work/pnpm/pnpm/pnpr/crates/pnpr-fixtures)
+2026-12-24T04:35:11.8830838Z    Compiling assert-json-diff v2.0.2
+2026-12-24T04:35:12.0193584Z    Compiling proptest v1.12.0
+2026-12-24T04:35:12.1033788Z    Compiling mockito v1.7.2
+2026-12-24T04:35:12.1214614Z    Compiling insta v1.49.0
+2026-12-24T04:35:12.7793784Z    Compiling pnpm-testing-utils v0.0.0 (/home/runner/_work/pnpm/pnpm/pnpm/crates/testing-utils)
+2026-12-24T04:35:13.2834859Z    Compiling pnpm-package-manager v0.0.1 (/home/runner/_work/pnpm/pnpm/pnpm/crates/package-manager)
+2026-12-24T04:35:18.4123610Z    Compiling pnpr v0.1.0-alpha.24 (/home/runner/_work/pnpm/pnpm/pnpr/crates/pnpr)
+2026-12-24T04:35:35.1418180Z    Compiling pnpm-testing-utils-registry v0.0.0 (/home/runner/_work/pnpm/pnpm/pnpm/crates/testing-utils-registry)
+2026-12-24T04:36:09.9122511Z     Finished `test` profile [unoptimized + debuginfo] target(s) in 1m 31s
+2026-12-24T04:36:10.0102599Z ────────────
+2026-12-24T04:36:10.0103053Z  Nextest run ID 02d37f83-7dbd-4625-8584-6b50a4d0bd39 with nextest profile: default
+2026-12-24T04:36:10.0103430Z     Starting 75 tests across 1 binary (1404 tests skipped)
+2026-12-24T04:36:10.0419540Z         PASS [   0.027s] ( 1/75) pnpm-package-manager dependencies_graph_to_lockfile::tests::peer_proptest::counterexamples::fresh_resolve_does_not_borrow_a_peer_from_another_importers_subtree
+2026-12-24T04:36:10.0508947Z         PASS [   0.039s] ( 2/75) pnpm-package-manager dependencies_graph_to_lockfile::tests::peer_proptest::counterexamples::bare_non_leaf_provider_does_not_replace_an_injected_cycle_context
+2026-12-24T04:36:10.0509578Z         PASS [   0.039s] ( 3/75) pnpm-package-manager dependencies_graph_to_lockfile::tests::peer_proptest::counterexamples::cyclic_provider_keeps_its_optional_dependency_context
+2026-12-24T04:36:10.0634517Z         PASS [   0.045s] ( 4/75) pnpm-package-manager dependencies_graph_to_lockfile::tests::peer_proptest::counterexamples::auto_installed_peer_reaches_the_same_importers_over_the_lockfile
+2026-12-24T04:36:10.0644296Z         PASS [   0.052s] ( 5/75) pnpm-package-manager dependencies_graph_to_lockfile::tests::peer_proptest::counterexamples::frozen_check_accepts_injected_catalog_optional_peer_dependency
+2026-12-24T04:36:10.0735743Z         PASS [   0.034s] ( 6/75) pnpm-package-manager dependencies_graph_to_lockfile::tests::peer_proptest::counterexamples::frozen_check_rejects_stale_recorded_catalog_children
+2026-12-24T04:36:10.0794597Z         PASS [   0.065s] ( 7/75) pnpm-package-manager dependencies_graph_to_lockfile::tests::peer_proptest::counterexamples::a_second_dedupe_keeps_the_first_ones_peer_bindings
+2026-12-24T04:36:10.0961323Z         PASS [   0.083s] ( 8/75) pnpm-package-manager dependencies_graph_to_lockfile::tests::peer_proptest::counterexamples::a_second_dedupe_keeps_an_optional_peer_on_a_cycle
+2026-12-24T04:36:10.0994906Z         PASS [   0.044s] ( 9/75) pnpm-package-manager dependencies_graph_to_lockfile::tests::peer_proptest::counterexamples::incremental_install_preserves_a_valid_optional_peer_pin
+2026-12-24T04:36:10.1035562Z         PASS [   0.023s] (10/75) pnpm-package-manager dependencies_graph_to_lockfile::tests::peer_proptest::counterexamples::install_over_own_lockfile_keeps_an_optional_peer_back_into_its_dependent
+2026-12-24T04:36:10.1054062Z         PASS [   0.024s] (11/75) pnpm-package-manager dependencies_graph_to_lockfile::tests::peer_proptest::counterexamples::install_over_own_lockfile_keeps_an_optional_peer_on_a_cycle
+2026-12-24T04:36:10.1086797Z         PASS [   0.045s] (12/75) pnpm-package-manager dependencies_graph_to_lockfile::tests::peer_proptest::counterexamples::install_over_own_lockfile_keeps_a_cycle_members_peer_suffix
+2026-12-24T04:36:10.1122304Z         PASS [   0.061s] (13/75) pnpm-package-manager dependencies_graph_to_lockfile::tests::peer_proptest::counterexamples::hashed_suffix_keeps_unshadowed_own_dependency_without_auto_install_peers
+2026-12-24T04:36:10.1419692Z         PASS [   0.084s] (14/75) pnpm-package-manager dependencies_graph_to_lockfile::tests::peer_proptest::counterexamples::injected_cycle_is_independent_of_importer_order
+2026-12-24T04:36:10.1584018Z         PASS [   0.046s] (15/75) pnpm-package-manager dependencies_graph_to_lockfile::tests::peer_proptest::counterexamples::retained_direct_provider_preserves_shared_cycle_contexts
+2026-12-24T04:36:10.1584653Z         PASS [   0.050s] (16/75) pnpm-package-manager dependencies_graph_to_lockfile::tests::peer_proptest::counterexamples::required_peer_fallback_cycle_is_stable_without_auto_install
+2026-12-24T04:36:10.1685700Z         PASS [   0.026s] (17/75) pnpm-package-manager dependencies_graph_to_lockfile::tests::peer_proptest::counterexamples::retained_leaf_provider_keeps_a_hashed_cycle_context
+2026-12-24T04:36:10.1704159Z         PASS [   0.073s] (18/75) pnpm-package-manager dependencies_graph_to_lockfile::tests::peer_proptest::counterexamples::optional_cycle_peer_keeps_its_transitive_context
+2026-12-24T04:36:10.1705292Z         PASS [   0.157s] (19/75) pnpm-package-manager dependencies_graph_to_lockfile::tests::peer_proptest::counterexamples::frozen_check_accepts_the_injected_childrens_owner_peer_split
+2026-12-24T04:36:10.1928582Z         PASS [   0.034s] (20/75) pnpm-package-manager dependencies_graph_to_lockfile::tests::peer_proptest::counterexamples::same_name_cycle_context_is_stable_on_reinstall
+2026-12-24T04:36:10.1940440Z         PASS [   0.035s] (21/75) pnpm-package-manager dependencies_graph_to_lockfile::tests::peer_proptest::counterexamples::retained_peer_context_preserves_transitive_cycle_context
+2026-12-24T04:36:10.2138077Z         PASS [   0.117s] (22/75) pnpm-package-manager dependencies_graph_to_lockfile::tests::peer_proptest::counterexamples::peer_only_importer_keeps_a_provider_locked_by_a_range
+2026-12-24T04:36:10.2157033Z         PASS [   0.048s] (23/75) pnpm-package-manager dependencies_graph_to_lockfile::tests::peer_proptest::counterexamples::shared_children_do_not_reuse_another_occurrences_peer_context
+2026-12-24T04:36:10.2193208Z         PASS [   0.124s] (24/75) pnpm-package-manager dependencies_graph_to_lockfile::tests::peer_proptest::counterexamples::optional_peer_dependency_cycle_is_stable_on_reinstall
+2026-12-24T04:36:10.2226448Z         PASS [   0.028s] (25/75) pnpm-package-manager dependencies_graph_to_lockfile::tests::peer_proptest::counterexamples::v13_round_trip_preserves_hashed_auto_installed_peer_diamond
+2026-12-24T04:36:10.2228504Z         PASS [   0.053s] (26/75) pnpm-package-manager dependencies_graph_to_lockfile::tests::peer_proptest::counterexamples::unchanged_locked_cycle_keeps_transitive_peer_context
+2026-12-24T04:36:10.2262038Z         PASS [   0.058s] (27/75) pnpm-package-manager dependencies_graph_to_lockfile::tests::peer_proptest::counterexamples::v13_round_trip_preserves_auto_installed_injected_peer_cycle
+2026-12-24T04:36:10.2429465Z         PASS [   0.022s] (28/75) pnpm-package-manager dependencies_graph_to_lockfile::tests::peer_proptest::counterexamples::v13_round_trip_preserves_missing_peer_in_dependency_cycle
+2026-12-24T04:36:10.2496940Z         PASS [   0.036s] (29/75) pnpm-package-manager dependencies_graph_to_lockfile::tests::peer_proptest::counterexamples::v13_round_trip_preserves_injected_peer_provider_variants
+2026-12-24T04:36:10.2553435Z         PASS [   0.059s] (30/75) pnpm-package-manager dependencies_graph_to_lockfile::tests::peer_proptest::counterexamples::v13_round_trip_preserves_hashed_catalog_injected_peers
+2026-12-24T04:36:10.2554261Z         PASS [   0.034s] (31/75) pnpm-package-manager dependencies_graph_to_lockfile::tests::peer_proptest::counterexamples::v13_round_trip_preserves_optional_peer_dependency_cycle
+2026-12-24T04:36:10.2655323Z         PASS [   0.049s] (32/75) pnpm-package-manager dependencies_graph_to_lockfile::tests::peer_proptest::counterexamples::v13_round_trip_preserves_injected_transitive_peer_cycle
+2026-12-24T04:36:10.2722288Z         PASS [   0.048s] (33/75) pnpm-package-manager dependencies_graph_to_lockfile::tests::peer_proptest::cyclic_transitive_peers_round_trip_with_ordinary_children
+2026-12-24T04:36:10.2863206Z         PASS [   0.031s] (34/75) pnpm-package-manager dependencies_graph_to_lockfile::tests::peer_proptest::fast_update::removal_of_peer_dependent_preserves_other_importer_children
+2026-12-24T04:36:10.2994041Z         PASS [   0.012s] (35/75) pnpm-package-manager dependencies_graph_to_lockfile::tests::peer_proptest::graph::oracle_rejects_different_peer_bindings_without_child_edges
+2026-12-24T04:36:10.3004985Z         PASS [   0.034s] (36/75) pnpm-package-manager dependencies_graph_to_lockfile::tests::peer_proptest::fast_update::removing_required_peer_dependent_releases_optional_provider
+2026-12-24T04:36:10.3297808Z         PASS [   0.077s] (37/75) pnpm-package-manager dependencies_graph_to_lockfile::tests::peer_proptest::fast_update::peer_free_additions_removals_and_retargets_still_use_fast_update
+2026-12-24T04:36:10.3322458Z         PASS [   0.033s] (38/75) pnpm-package-manager dependencies_graph_to_lockfile::tests::peer_proptest::hashed_cycles::injected_mutual_peers_with_hashed_suffix_serialize
+2026-12-24T04:36:10.3555848Z         PASS [   0.023s] (39/75) pnpm-package-manager dependencies_graph_to_lockfile::tests::peer_proptest::hashed_cycles::injected_peer_cycle_with_hashed_suffix_serializes
+2026-12-24T04:36:10.3651713Z         PASS [   0.031s] (40/75) pnpm-package-manager dependencies_graph_to_lockfile::tests::peer_proptest::hashed_cycles::injected_peer_cycles_do_not_bind_unlisted_transitive_providers
+2026-12-24T04:36:10.4166021Z         PASS [   0.314s] (41/75) pnpm-package-manager dependencies_graph_to_lockfile::tests::peer_proptest::counterexamples::reinstall_preserves_injected_peer_dependency_classification
+2026-12-24T04:36:10.5242626Z         PASS [   0.225s] (42/75) pnpm-package-manager dependencies_graph_to_lockfile::tests::peer_proptest::hashed_cycles::fresh_hashed_bindings_do_not_require_subset_recovery
+2026-12-24T04:36:17.4779315Z         FAIL [   7.207s] (43/75) pnpm-package-manager dependencies_graph_to_lockfile::tests::peer_proptest::frozen_check_accepts_writer_output_with_recorded_directory_specs
+2026-12-24T04:36:17.4779999Z   stdout ───
+2026-12-24T04:36:17.4780073Z 
+2026-12-24T04:36:17.4780127Z     running 1 test
+2026-12-24T04:36:17.4780415Z     test dependencies_graph_to_lockfile::tests::peer_proptest::frozen_check_accepts_writer_output_with_recorded_directory_specs ... FAILED
+2026-12-24T04:36:17.4780666Z 
+2026-12-24T04:36:17.4780712Z     failures:
+2026-12-24T04:36:17.4780781Z 
+2026-12-24T04:36:17.4780830Z     failures:
+2026-12-24T04:36:17.4781075Z         dependencies_graph_to_lockfile::tests::peer_proptest::frozen_check_accepts_writer_output_with_recorded_directory_specs
+2026-12-24T04:36:17.4781302Z 
+2026-12-24T04:36:17.4781452Z     test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 1478 filtered out; finished in 7.19s
+2026-12-24T04:36:17.4781634Z 
+2026-12-24T04:36:17.4781879Z   stderr ───
+2026-12-24T04:36:17.4781945Z 
+2026-12-24T04:36:17.4782359Z     thread 'dependencies_graph_to_lockfile::tests::peer_proptest::frozen_check_accepts_writer_output_with_recorded_directory_specs' (14179) panicked at pnpm/crates/package-manager/src/dependencies_graph_to_lockfile/tests/peer_proptest/model.rs:463:42:
+2026-12-24T04:36:17.4783026Z     serialize generated lockfile: NextFormat(NotRepresentable { detail: "snapshot p3@1.0.0(bd16f79478edbaa67703704a166a38dc)" })
+2026-12-24T04:36:17.4783418Z     note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+2026-12-24T04:36:17.4783574Z 
+2026-12-24T04:36:17.4783972Z     thread 'dependencies_graph_to_lockfile::tests::peer_proptest::frozen_check_accepts_writer_output_with_recorded_directory_specs' (14179) panicked at pnpm/crates/package-manager/src/dependencies_graph_to_lockfile/tests/peer_proptest/model.rs:463:42:
+2026-12-24T04:36:17.4784596Z     serialize generated lockfile: NextFormat(NotRepresentable { detail: "snapshot p4@2.0.0(da9ba7a5b8b4692277957010e4182e30)" })
+2026-12-24T04:36:17.4784826Z 
+2026-12-24T04:36:17.4785214Z     thread 'dependencies_graph_to_lockfile::tests::peer_proptest::frozen_check_accepts_writer_output_with_recorded_directory_specs' (14179) panicked at pnpm/crates/package-manager/src/dependencies_graph_to_lockfile/tests/peer_proptest/model.rs:463:42:
+2026-12-24T04:36:17.4785828Z     serialize generated lockfile: NextFormat(NotRepresentable { detail: "snapshot p4@2.0.0(da9ba7a5b8b4692277957010e4182e30)" })
+2026-12-24T04:36:17.4786054Z 
+2026-12-24T04:36:17.4786435Z     thread 'dependencies_graph_to_lockfile::tests::peer_proptest::frozen_check_accepts_writer_output_with_recorded_directory_specs' (14179) panicked at pnpm/crates/package-manager/src/dependencies_graph_to_lockfile/tests/peer_proptest/model.rs:463:42:
+2026-12-24T04:36:17.4787150Z     serialize generated lockfile: NextFormat(NotRepresentable { detail: "snapshot p3@1.0.0(bd16f79478edbaa67703704a166a38dc)" })
+2026-12-24T04:36:17.4787375Z 
+2026-12-24T04:36:17.4787759Z     thread 'dependencies_graph_to_lockfile::tests::peer_proptest::frozen_check_accepts_writer_output_with_recorded_directory_specs' (14179) panicked at pnpm/crates/package-manager/src/dependencies_graph_to_lockfile/tests/peer_proptest/model.rs:463:42:
+2026-12-24T04:36:17.4788374Z     serialize generated lockfile: NextFormat(NotRepresentable { detail: "snapshot p4@2.0.0(da9ba7a5b8b4692277957010e4182e30)" })
+2026-12-24T04:36:17.4788599Z 
+2026-12-24T04:36:17.4788978Z     thread 'dependencies_graph_to_lockfile::tests::peer_proptest::frozen_check_accepts_writer_output_with_recorded_directory_specs' (14179) panicked at pnpm/crates/package-manager/src/dependencies_graph_to_lockfile/tests/peer_proptest/model.rs:463:42:
+2026-12-24T04:36:17.4789585Z     serialize generated lockfile: NextFormat(NotRepresentable { detail: "snapshot p4@2.0.0(da9ba7a5b8b4692277957010e4182e30)" })
+2026-12-24T04:36:17.4789810Z 
+2026-12-24T04:36:17.4790190Z     thread 'dependencies_graph_to_lockfile::tests::peer_proptest::frozen_check_accepts_writer_output_with_recorded_directory_specs' (14179) panicked at pnpm/crates/package-manager/src/dependencies_graph_to_lockfile/tests/peer_proptest/model.rs:463:42:
+2026-12-24T04:36:17.4790900Z     serialize generated lockfile: NextFormat(NotRepresentable { detail: "snapshot p4@2.0.0(da9ba7a5b8b4692277957010e4182e30)" })
+2026-12-24T04:36:17.4791175Z 
+2026-12-24T04:36:17.4791555Z     thread 'dependencies_graph_to_lockfile::tests::peer_proptest::frozen_check_accepts_writer_output_with_recorded_directory_specs' (14179) panicked at pnpm/crates/package-manager/src/dependencies_graph_to_lockfile/tests/peer_proptest/model.rs:463:42:
+2026-12-24T04:36:17.4792163Z     serialize generated lockfile: NextFormat(NotRepresentable { detail: "snapshot p4@2.0.0(da9ba7a5b8b4692277957010e4182e30)" })
+2026-12-24T04:36:17.4792387Z 
+2026-12-24T04:36:17.4793216Z     thread 'dependencies_graph_to_lockfile::tests::peer_proptest::frozen_check_accepts_writer_output_with_recorded_directory_specs' (14179) panicked at pnpm/crates/package-manager/src/dependencies_graph_to_lockfile/tests/peer_proptest/model.rs:463:42:
+2026-12-24T04:36:17.4793827Z     serialize generated lockfile: NextFormat(NotRepresentable { detail: "snapshot p3@1.0.0(bd16f79478edbaa67703704a166a38dc)" })
+2026-12-24T04:36:17.4794053Z 
+2026-12-24T04:36:17.4794436Z     thread 'dependencies_graph_to_lockfile::tests::peer_proptest::frozen_check_accepts_writer_output_with_recorded_directory_specs' (14179) panicked at pnpm/crates/package-manager/src/dependencies_graph_to_lockfile/tests/peer_proptest/model.rs:463:42:
+2026-12-24T04:36:17.4795048Z     serialize generated lockfile: NextFormat(NotRepresentable { detail: "snapshot p2@2.0.0(72c28e29e9cd189e7835db1c71158c4a)" })
+2026-12-24T04:36:17.4795274Z 
+2026-12-24T04:36:17.4795656Z     thread 'dependencies_graph_to_lockfile::tests::peer_proptest::frozen_check_accepts_writer_output_with_recorded_directory_specs' (14179) panicked at pnpm/crates/package-manager/src/dependencies_graph_to_lockfile/tests/peer_proptest/model.rs:463:42:
+2026-12-24T04:36:17.4796261Z     serialize generated lockfile: NextFormat(NotRepresentable { detail: "snapshot p4@2.0.0(da9ba7a5b8b4692277957010e4182e30)" })
+2026-12-24T04:36:17.4796486Z 
+2026-12-24T04:36:17.4796869Z     thread 'dependencies_graph_to_lockfile::tests::peer_proptest::frozen_check_accepts_writer_output_with_recorded_directory_specs' (14179) panicked at pnpm/crates/package-manager/src/dependencies_graph_to_lockfile/tests/peer_proptest/model.rs:463:42:
+2026-12-24T04:36:17.4797760Z     serialize generated lockfile: NextFormat(NotRepresentable { detail: "snapshot p3@1.0.0(bd16f79478edbaa67703704a166a38dc)" })
+2026-12-24T04:36:17.4797985Z 
+2026-12-24T04:36:17.4798365Z     thread 'dependencies_graph_to_lockfile::tests::peer_proptest::frozen_check_accepts_writer_output_with_recorded_directory_specs' (14179) panicked at pnpm/crates/package-manager/src/dependencies_graph_to_lockfile/tests/peer_proptest/model.rs:463:42:
+2026-12-24T04:36:17.4798973Z     serialize generated lockfile: NextFormat(NotRepresentable { detail: "snapshot p2@2.0.0(72c28e29e9cd189e7835db1c71158c4a)" })
+2026-12-24T04:36:17.4799197Z 
+2026-12-24T04:36:17.4799586Z     thread 'dependencies_graph_to_lockfile::tests::peer_proptest::frozen_check_accepts_writer_output_with_recorded_directory_specs' (14179) panicked at pnpm/crates/package-manager/src/dependencies_graph_to_lockfile/tests/peer_proptest/model.rs:463:42:
+2026-12-24T04:36:17.4800190Z     serialize generated lockfile: NextFormat(NotRepresentable { detail: "snapshot p3@1.0.0(bd16f79478edbaa67703704a166a38dc)" })
+2026-12-24T04:36:17.4800414Z 
+2026-12-24T04:36:17.4800795Z     thread 'dependencies_graph_to_lockfile::tests::peer_proptest::frozen_check_accepts_writer_output_with_recorded_directory_specs' (14179) panicked at pnpm/crates/package-manager/src/dependencies_graph_to_lockfile/tests/peer_proptest/model.rs:463:42:
+2026-12-24T04:36:17.4801407Z     serialize generated lockfile: NextFormat(NotRepresentable { detail: "snapshot p2@2.0.0(439c424395887bcd4bcf496e8f9e3d04)" })
+2026-12-24T04:36:17.4801636Z 
+2026-12-24T04:36:17.4802172Z     thread 'dependencies_graph_to_lockfile::tests::peer_proptest::frozen_check_accepts_writer_output_with_recorded_directory_specs' (14179) panicked at pnpm/crates/package-manager/src/dependencies_graph_to_lockfile/tests/peer_proptest/model.rs:463:42:
+2026-12-24T04:36:17.4802816Z     serialize generated lockfile: NextFormat(NotRepresentable { detail: "snapshot p3@1.0.0(p1@1.0.0)(p4@2.0.0)" })
+2026-12-24T04:36:17.4803026Z 
+2026-12-24T04:36:17.4803404Z     thread 'dependencies_graph_to_lockfile::tests::peer_proptest::frozen_check_accepts_writer_output_with_recorded_directory_specs' (14179) panicked at pnpm/crates/package-manager/src/dependencies_graph_to_lockfile/tests/peer_proptest/model.rs:463:42:
+2026-12-24T04:36:17.4804014Z     serialize generated lockfile: NextFormat(NotRepresentable { detail: "snapshot p2@2.0.0(439c424395887bcd4bcf496e8f9e3d04)" })
+2026-12-24T04:36:17.4804242Z 
+2026-12-24T04:36:17.4804621Z     thread 'dependencies_graph_to_lockfile::tests::peer_proptest::frozen_check_accepts_writer_output_with_recorded_directory_specs' (14179) panicked at pnpm/crates/package-manager/src/dependencies_graph_to_lockfile/tests/peer_proptest/model.rs:463:42:
+2026-12-24T04:36:17.4805228Z     serialize generated lockfile: NextFormat(NotRepresentable { detail: "snapshot p2@2.0.0(439c424395887bcd4bcf496e8f9e3d04)" })
+2026-12-24T04:36:17.4805460Z 
+2026-12-24T04:36:17.4805838Z     thread 'dependencies_graph_to_lockfile::tests::peer_proptest::frozen_check_accepts_writer_output_with_recorded_directory_specs' (14179) panicked at pnpm/crates/package-manager/src/dependencies_graph_to_lockfile/tests/peer_proptest/model.rs:463:42:
+2026-12-24T04:36:17.4806444Z     serialize generated lockfile: NextFormat(NotRepresentable { detail: "snapshot p2@2.0.0(439c424395887bcd4bcf496e8f9e3d04)" })
+2026-12-24T04:36:17.4807053Z 
+2026-12-24T04:36:17.4807433Z     thread 'dependencies_graph_to_lockfile::tests::peer_proptest::frozen_check_accepts_writer_output_with_recorded_directory_specs' (14179) panicked at pnpm/crates/package-manager/src/dependencies_graph_to_lockfile/tests/peer_proptest/model.rs:463:42:
+2026-12-24T04:36:17.4808049Z     serialize generated lockfile: NextFormat(NotRepresentable { detail: "snapshot p3@1.0.0(p1@1.0.0)(p4@2.0.0)" })
+2026-12-24T04:36:17.4808259Z 
+2026-12-24T04:36:17.4808664Z     thread 'dependencies_graph_to_lockfile::tests::peer_proptest::frozen_check_accepts_writer_output_with_recorded_directory_specs' (14179) panicked at pnpm/crates/package-manager/src/dependencies_graph_to_lockfile/tests/peer_proptest/model.rs:463:42:
+2026-12-24T04:36:17.4809273Z     serialize generated lockfile: NextFormat(NotRepresentable { detail: "snapshot p2@2.0.0(439c424395887bcd4bcf496e8f9e3d04)" })
+2026-12-24T04:36:17.4809503Z 
+2026-12-24T04:36:17.4809882Z     thread 'dependencies_graph_to_lockfile::tests::peer_proptest::frozen_check_accepts_writer_output_with_recorded_directory_specs' (14179) panicked at pnpm/crates/package-manager/src/dependencies_graph_to_lockfile/tests/peer_proptest/model.rs:463:42:
+2026-12-24T04:36:17.4810468Z     serialize generated lockfile: NextFormat(NotRepresentable { detail: "snapshot p3@1.0.0(p1@1.0.0)(p4@2.0.0)" })
+2026-12-24T04:36:17.4810677Z 
+2026-12-24T04:36:17.4811054Z     thread 'dependencies_graph_to_lockfile::tests::peer_proptest::frozen_check_accepts_writer_output_with_recorded_directory_specs' (14179) panicked at pnpm/crates/package-manager/src/dependencies_graph_to_lockfile/tests/peer_proptest/model.rs:463:42:
+2026-12-24T04:36:17.4811646Z     serialize generated lockfile: NextFormat(NotRepresentable { detail: "snapshot p4@2.0.0(p1@1.0.0)(p3@1.0.0)" })
+2026-12-24T04:36:17.4811856Z 
+2026-12-24T04:36:17.4812233Z     thread 'dependencies_graph_to_lockfile::tests::peer_proptest::frozen_check_accepts_writer_output_with_recorded_directory_specs' (14179) panicked at pnpm/crates/package-manager/src/dependencies_graph_to_lockfile/tests/peer_proptest/model.rs:463:42:
+2026-12-24T04:36:17.4812842Z     serialize generated lockfile: NextFormat(NotRepresentable { detail: "snapshot p4@2.0.0(p1@1.0.0)(p3@1.0.0)" })
+2026-12-24T04:36:17.4813053Z 
+2026-12-24T04:36:17.4813503Z     thread 'dependencies_graph_to_lockfile::tests::peer_proptest::frozen_check_accepts_writer_output_with_recorded_directory_specs' (14179) panicked at pnpm/crates/package-manager/src/dependencies_graph_to_lockfile/tests/peer_proptest/model.rs:463:42:
+2026-12-24T04:36:17.4814130Z     serialize generated lockfile: NextFormat(NotRepresentable { detail: "snapshot p3@1.0.0(p1@1.0.0)(p4@2.0.0)" })
+2026-12-24T04:36:17.4814338Z 
+2026-12-24T04:36:17.4814718Z     thread 'dependencies_graph_to_lockfile::tests::peer_proptest::frozen_check_accepts_writer_output_with_recorded_directory_specs' (14179) panicked at pnpm/crates/package-manager/src/dependencies_graph_to_lockfile/tests/peer_proptest/model.rs:463:42:
+2026-12-24T04:36:17.4815299Z     serialize generated lockfile: NextFormat(NotRepresentable { detail: "snapshot p3@1.0.0(p1@1.0.0)(p4@2.0.0)" })
+2026-12-24T04:36:17.4815505Z 
+2026-12-24T04:36:17.4815885Z     thread 'dependencies_graph_to_lockfile::tests::peer_proptest::frozen_check_accepts_writer_output_with_recorded_directory_specs' (14179) panicked at pnpm/crates/package-manager/src/dependencies_graph_to_lockfile/tests/peer_proptest/model.rs:463:42:
+2026-12-24T04:36:17.4816471Z     serialize generated lockfile: NextFormat(NotRepresentable { detail: "snapshot p3@1.0.0(p1@1.0.0)(p4@2.0.0)" })
+2026-12-24T04:36:17.4816678Z 
+2026-12-24T04:36:17.4817099Z     thread 'dependencies_graph_to_lockfile::tests::peer_proptest::frozen_check_accepts_writer_output_with_recorded_directory_specs' (14179) panicked at pnpm/crates/package-manager/src/dependencies_graph_to_lockfile/tests/peer_proptest/model.rs:463:42:
+2026-12-24T04:36:17.4817690Z     serialize generated lockfile: NextFormat(NotRepresentable { detail: "snapshot p4@2.0.0(p1@1.0.0)(p3@1.0.0)" })
+2026-12-24T04:36:17.4817898Z 
+2026-12-24T04:36:17.4818277Z     thread 'dependencies_graph_to_lockfile::tests::peer_proptest::frozen_check_accepts_writer_output_with_recorded_directory_specs' (14179) panicked at pnpm/crates/package-manager/src/dependencies_graph_to_lockfile/tests/peer_proptest/model.rs:463:42:
+2026-12-24T04:36:17.4818864Z     serialize generated lockfile: NextFormat(NotRepresentable { detail: "snapshot p4@2.0.0(p1@1.0.0)(p3@1.0.0)" })
+2026-12-24T04:36:17.4819074Z 
+2026-12-24T04:36:17.4819451Z     thread 'dependencies_graph_to_lockfile::tests::peer_proptest::frozen_check_accepts_writer_output_with_recorded_directory_specs' (14179) panicked at pnpm/crates/package-manager/src/dependencies_graph_to_lockfile/tests/peer_proptest/model.rs:463:42:
+2026-12-24T04:36:17.4820037Z     serialize generated lockfile: NextFormat(NotRepresentable { detail: "snapshot p4@2.0.0(p1@1.0.0)(p3@1.0.0)" })
+2026-12-24T04:36:17.4820250Z 
+2026-12-24T04:36:17.4820626Z     thread 'dependencies_graph_to_lockfile::tests::peer_proptest::frozen_check_accepts_writer_output_with_recorded_directory_specs' (14179) panicked at pnpm/crates/package-manager/src/dependencies_graph_to_lockfile/tests/peer_proptest/model.rs:463:42:
+2026-12-24T04:36:17.4821212Z     serialize generated lockfile: NextFormat(NotRepresentable { detail: "snapshot p4@2.0.0(p1@1.0.0)(p3@1.0.0)" })
+2026-12-24T04:36:17.4857689Z                         },
+2026-12-24T04:36:17.4857814Z                     ],
+2026-12-24T04:36:17.4857928Z                 },
+2026-12-24T04:36:17.4858045Z                 PackageVersion {
+2026-12-24T04:36:17.4858191Z                     dependencies: [],
+2026-12-24T04:36:17.4858329Z                     peers: [
+2026-12-24T04:36:17.4858457Z                         Peer {
+2026-12-24T04:36:17.4858589Z                             target: 4,
+2026-12-24T04:36:17.4858732Z                             range: Any,
+2026-12-24T04:36:17.4858879Z                             optional: false,
+2026-12-24T04:36:17.4859035Z                             also_dependency: false,
+2026-12-24T04:36:17.4859186Z                         },
+2026-12-24T04:36:17.4859312Z                     ],
+2026-12-24T04:36:17.4859435Z                 },
+2026-12-24T04:36:17.4859546Z             ],
+2026-12-24T04:36:17.4859656Z             [
+2026-12-24T04:36:17.4859775Z                 PackageVersion {
+2026-12-24T04:36:17.4859913Z                     dependencies: [
+2026-12-24T04:36:17.4860051Z                         Edge {
+2026-12-24T04:36:17.4860185Z                             target: 2,
+2026-12-24T04:36:17.4860329Z                             major: 1,
+2026-12-24T04:36:17.4860463Z                         },
+2026-12-24T04:36:17.4860591Z                     ],
+2026-12-24T04:36:17.4860708Z                     peers: [
+2026-12-24T04:36:17.4860839Z                         Peer {
+2026-12-24T04:36:17.4860975Z                             target: 4,
+2026-12-24T04:36:17.4861117Z                             range: Major(
+2026-12-24T04:36:17.4861259Z                                 1,
+2026-12-24T04:36:17.4861398Z                             ),
+2026-12-24T04:36:17.4861536Z                             optional: true,
+2026-12-24T04:36:17.4861696Z                             also_dependency: false,
+2026-12-24T04:36:17.4861856Z                         },
+2026-12-24T04:36:17.4861988Z                         Peer {
+2026-12-24T04:36:17.4862120Z                             target: 0,
+2026-12-24T04:36:17.4862274Z                             range: Major(
+2026-12-24T04:36:17.4862415Z                                 1,
+2026-12-24T04:36:17.4862552Z                             ),
+2026-12-24T04:36:17.4862690Z                             optional: false,
+2026-12-24T04:36:17.4862844Z                             also_dependency: false,
+2026-12-24T04:36:17.4862997Z                         },
+2026-12-24T04:36:17.4863119Z                     ],
+2026-12-24T04:36:17.4863235Z                 },
+2026-12-24T04:36:17.4863358Z                 PackageVersion {
+2026-12-24T04:36:17.4863496Z                     dependencies: [],
+2026-12-24T04:36:17.4863641Z                     peers: [],
+2026-12-24T04:36:17.4863774Z                 },
+2026-12-24T04:36:17.4863886Z             ],
+2026-12-24T04:36:17.4863994Z             [
+2026-12-24T04:36:17.4864122Z                 PackageVersion {
+2026-12-24T04:36:17.4864262Z                     dependencies: [],
+2026-12-24T04:36:17.4864407Z                     peers: [],
+2026-12-24T04:36:17.4864538Z                 },
+2026-12-24T04:36:17.4864655Z                 PackageVersion {
+2026-12-24T04:36:17.4864795Z                     dependencies: [],
+2026-12-24T04:36:17.4864939Z                     peers: [
+2026-12-24T04:36:17.4865069Z                         Peer {
+2026-12-24T04:36:17.4865203Z                             target: 3,
+2026-12-24T04:36:17.4865351Z                             range: Major(
+2026-12-24T04:36:17.4865538Z                                 1,
+2026-12-24T04:36:17.4865708Z                             ),
+2026-12-24T04:36:17.4865848Z                             optional: false,
+2026-12-24T04:36:17.4866006Z                             also_dependency: false,
+2026-12-24T04:36:17.4866156Z                         },
+2026-12-24T04:36:17.4866282Z                     ],
+2026-12-24T04:36:17.4866397Z                 },
+2026-12-24T04:36:17.4866507Z             ],
+2026-12-24T04:36:17.4866622Z         ],
+2026-12-24T04:36:17.4866730Z         importers: [
+2026-12-24T04:36:17.4866848Z             [
+2026-12-24T04:36:17.4866999Z                 Edge {
+2026-12-24T04:36:17.4867127Z                     target: 1,
+2026-12-24T04:36:17.4867260Z                     major: 1,
+2026-12-24T04:36:17.4867397Z                 },
+2026-12-24T04:36:17.4867506Z             ],
+2026-12-24T04:36:17.4867612Z         ],
+2026-12-24T04:36:17.4867727Z     }, settings = Settings {
+2026-12-24T04:36:17.4867868Z         peers_suffix_max_length: 20,
+2026-12-24T04:36:17.4868018Z         auto_install_peers: true,
+2026-12-24T04:36:17.4868163Z         catalogs: true,
+2026-12-24T04:36:17.4868286Z         injected: true,
+2026-12-24T04:36:17.4868407Z         format: V13,
+2026-12-24T04:36:17.4868528Z     }
+2026-12-24T04:36:17.4868640Z     successes: 310
+2026-12-24T04:36:17.4868757Z     local rejects: 0
+2026-12-24T04:36:17.4868917Z     global rejects: 0
+2026-12-24T04:36:17.4868995Z 
+2026-12-24T04:36:17.4868998Z 
+2026-12-24T04:36:17.4869075Z   Cancelling due to test failure: 7 tests still running
+2026-12-24T04:36:19.7230419Z         PASS [   9.481s] (44/75) pnpm-package-manager dependencies_graph_to_lockfile::tests::peer_proptest::fast_update::accepted_fast_update_matches_full_resolution
+2026-12-24T04:36:21.6715588Z         PASS [  11.319s] (45/75) pnpm-package-manager dependencies_graph_to_lockfile::tests::peer_proptest::importer_order_does_not_change_the_result
+2026-12-24T04:36:21.9129994Z         FAIL [  11.498s] (46/75) pnpm-package-manager dependencies_graph_to_lockfile::tests::peer_proptest::install_over_own_lockfile_matches_fresh_via_real_writer
+2026-12-24T04:36:21.9130749Z   stdout ───
+2026-12-24T04:36:21.9130986Z 
+2026-12-24T04:36:21.9131106Z     running 1 test
+2026-12-24T04:36:21.9131406Z     test dependencies_graph_to_lockfile::tests::peer_proptest::install_over_own_lockfile_matches_fresh_via_real_writer ... FAILED
+2026-12-24T04:36:21.9131634Z 
+2026-12-24T04:36:21.9131678Z     failures:
+2026-12-24T04:36:21.9131744Z 
+2026-12-24T04:36:21.9131788Z     failures:
+2026-12-24T04:36:21.9132004Z         dependencies_graph_to_lockfile::tests::peer_proptest::install_over_own_lockfile_matches_fresh_via_real_writer
+2026-12-24T04:36:21.9132201Z 
+2026-12-24T04:36:21.9132337Z     test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 1478 filtered out; finished in 11.49s
+2026-12-24T04:36:21.9132514Z 
+2026-12-24T04:36:21.9133503Z   stderr ───
+2026-12-24T04:36:21.9133860Z 
+2026-12-24T04:36:21.9134269Z     thread 'dependencies_graph_to_lockfile::tests::peer_proptest::install_over_own_lockfile_matches_fresh_via_real_writer' (14549) panicked at pnpm/crates/package-manager/src/dependencies_graph_to_lockfile/tests/peer_proptest/model.rs:463:42:
+2026-12-24T04:36:21.9134878Z     serialize generated lockfile: NextFormat(NotRepresentable { detail: "snapshot p3@1.0.0(bd16f79478edbaa67703704a166a38dc)" })
+2026-12-24T04:36:21.9135209Z     note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+2026-12-24T04:36:21.9135361Z 
+2026-12-24T04:36:21.9135711Z     thread 'dependencies_graph_to_lockfile::tests::peer_proptest::install_over_own_lockfile_matches_fresh_via_real_writer' (14549) panicked at pnpm/crates/package-manager/src/dependencies_graph_to_lockfile/tests/peer_proptest/model.rs:463:42:
+2026-12-24T04:36:21.9136277Z     serialize generated lockfile: NextFormat(NotRepresentable { detail: "snapshot p4@2.0.0(da9ba7a5b8b4692277957010e4182e30)" })
+2026-12-24T04:36:21.9136495Z 
+2026-12-24T04:36:21.9137183Z     thread 'dependencies_graph_to_lockfile::tests::peer_proptest::install_over_own_lockfile_matches_fresh_via_real_writer' (14549) panicked at pnpm/crates/package-manager/src/dependencies_graph_to_lockfile/tests/peer_proptest/model.rs:463:42:
+2026-12-24T04:36:21.9137834Z     serialize generated lockfile: NextFormat(NotRepresentable { detail: "snapshot p3@1.0.0(bd16f79478edbaa67703704a166a38dc)" })
+2026-12-24T04:36:21.9138049Z 
+2026-12-24T04:36:21.9138386Z     thread 'dependencies_graph_to_lockfile::tests::peer_proptest::install_over_own_lockfile_matches_fresh_via_real_writer' (14549) panicked at pnpm/crates/package-manager/src/dependencies_graph_to_lockfile/tests/peer_proptest/model.rs:463:42:
+2026-12-24T04:36:21.9138935Z     serialize generated lockfile: NextFormat(NotRepresentable { detail: "snapshot p3@1.0.0(bd16f79478edbaa67703704a166a38dc)" })
+2026-12-24T04:36:21.9139151Z 
+2026-12-24T04:36:21.9139542Z     thread 'dependencies_graph_to_lockfile::tests::peer_proptest::install_over_own_lockfile_matches_fresh_via_real_writer' (14549) panicked at pnpm/crates/package-manager/src/dependencies_graph_to_lockfile/tests/peer_proptest/model.rs:463:42:
+2026-12-24T04:36:21.9140095Z     serialize generated lockfile: NextFormat(NotRepresentable { detail: "snapshot p2@2.0.0(72c28e29e9cd189e7835db1c71158c4a)" })
+2026-12-24T04:36:21.9140308Z 
+2026-12-24T04:36:21.9140644Z     thread 'dependencies_graph_to_lockfile::tests::peer_proptest::install_over_own_lockfile_matches_fresh_via_real_writer' (14549) panicked at pnpm/crates/package-manager/src/dependencies_graph_to_lockfile/tests/peer_proptest/model.rs:463:42:
+2026-12-24T04:36:21.9141191Z     serialize generated lockfile: NextFormat(NotRepresentable { detail: "snapshot p4@2.0.0(da9ba7a5b8b4692277957010e4182e30)" })
+2026-12-24T04:36:21.9141403Z 
+2026-12-24T04:36:21.9141739Z     thread 'dependencies_graph_to_lockfile::tests::peer_proptest::install_over_own_lockfile_matches_fresh_via_real_writer' (14549) panicked at pnpm/crates/package-manager/src/dependencies_graph_to_lockfile/tests/peer_proptest/model.rs:463:42:
+2026-12-24T04:36:21.9142324Z     serialize generated lockfile: NextFormat(NotRepresentable { detail: "snapshot p2@2.0.0(72c28e29e9cd189e7835db1c71158c4a)" })
+2026-12-24T04:36:21.9142541Z 
+2026-12-24T04:36:21.9142878Z     thread 'dependencies_graph_to_lockfile::tests::peer_proptest::install_over_own_lockfile_matches_fresh_via_real_writer' (14549) panicked at pnpm/crates/package-manager/src/dependencies_graph_to_lockfile/tests/peer_proptest/model.rs:463:42:
+2026-12-24T04:36:21.9143427Z     serialize generated lockfile: NextFormat(NotRepresentable { detail: "snapshot p3@1.0.0(bd16f79478edbaa67703704a166a38dc)" })
+2026-12-24T04:36:21.9143639Z 
+2026-12-24T04:36:21.9143977Z     thread 'dependencies_graph_to_lockfile::tests::peer_proptest::install_over_own_lockfile_matches_fresh_via_real_writer' (14549) panicked at pnpm/crates/package-manager/src/dependencies_graph_to_lockfile/tests/peer_proptest/model.rs:463:42:
+2026-12-24T04:36:21.9144522Z     serialize generated lockfile: NextFormat(NotRepresentable { detail: "snapshot p4@2.0.0(da9ba7a5b8b4692277957010e4182e30)" })
+2026-12-24T04:36:21.9144738Z 
+2026-12-24T04:36:21.9145076Z     thread 'dependencies_graph_to_lockfile::tests::peer_proptest::install_over_own_lockfile_matches_fresh_via_real_writer' (14549) panicked at pnpm/crates/package-manager/src/dependencies_graph_to_lockfile/tests/peer_proptest/model.rs:463:42:
+2026-12-24T04:36:21.9145617Z     serialize generated lockfile: NextFormat(NotRepresentable { detail: "snapshot p4@2.0.0(da9ba7a5b8b4692277957010e4182e30)" })
+2026-12-24T04:36:21.9145829Z 
+2026-12-24T04:36:21.9146168Z     thread 'dependencies_graph_to_lockfile::tests::peer_proptest::install_over_own_lockfile_matches_fresh_via_real_writer' (14549) panicked at pnpm/crates/package-manager/src/dependencies_graph_to_lockfile/tests/peer_proptest/model.rs:463:42:
+2026-12-24T04:36:21.9146741Z     serialize generated lockfile: NextFormat(NotRepresentable { detail: "snapshot p3@1.0.0(bd16f79478edbaa67703704a166a38dc)" })
+2026-12-24T04:36:21.9146954Z 
+2026-12-24T04:36:21.9147354Z     thread 'dependencies_graph_to_lockfile::tests::peer_proptest::install_over_own_lockfile_matches_fresh_via_real_writer' (14549) panicked at pnpm/crates/package-manager/src/dependencies_graph_to_lockfile/tests/peer_proptest/model.rs:463:42:
+2026-12-24T04:36:21.9147931Z     serialize generated lockfile: NextFormat(NotRepresentable { detail: "snapshot p4@2.0.0(da9ba7a5b8b4692277957010e4182e30)" })
+2026-12-24T04:36:21.9148144Z 
+2026-12-24T04:36:21.9148481Z     thread 'dependencies_graph_to_lockfile::tests::peer_proptest::install_over_own_lockfile_matches_fresh_via_real_writer' (14549) panicked at pnpm/crates/package-manager/src/dependencies_graph_to_lockfile/tests/peer_proptest/model.rs:463:42:
+2026-12-24T04:36:21.9149027Z     serialize generated lockfile: NextFormat(NotRepresentable { detail: "snapshot p3@1.0.0(bd16f79478edbaa67703704a166a38dc)" })
+2026-12-24T04:36:21.9149240Z 
+2026-12-24T04:36:21.9149580Z     thread 'dependencies_graph_to_lockfile::tests::peer_proptest::install_over_own_lockfile_matches_fresh_via_real_writer' (14549) panicked at pnpm/crates/package-manager/src/dependencies_graph_to_lockfile/tests/peer_proptest/model.rs:463:42:
+2026-12-24T04:36:21.9150128Z     serialize generated lockfile: NextFormat(NotRepresentable { detail: "snapshot p4@2.0.0(da9ba7a5b8b4692277957010e4182e30)" })
+2026-12-24T04:36:21.9150341Z 
+2026-12-24T04:36:21.9150681Z     thread 'dependencies_graph_to_lockfile::tests::peer_proptest::install_over_own_lockfile_matches_fresh_via_real_writer' (14549) panicked at pnpm/crates/package-manager/src/dependencies_graph_to_lockfile/tests/peer_proptest/model.rs:463:42:
+2026-12-24T04:36:21.9151228Z     serialize generated lockfile: NextFormat(NotRepresentable { detail: "snapshot p2@2.0.0(439c424395887bcd4bcf496e8f9e3d04)" })
+2026-12-24T04:36:21.9151444Z 
+2026-12-24T04:36:21.9151784Z     thread 'dependencies_graph_to_lockfile::tests::peer_proptest::install_over_own_lockfile_matches_fresh_via_real_writer' (14549) panicked at pnpm/crates/package-manager/src/dependencies_graph_to_lockfile/tests/peer_proptest/model.rs:463:42:
+2026-12-24T04:36:21.9152314Z     serialize generated lockfile: NextFormat(NotRepresentable { detail: "snapshot p3@1.0.0(p1@1.0.0)(p4@2.0.0)" })
+2026-12-24T04:36:21.9152578Z 
+2026-12-24T04:36:21.9152917Z     thread 'dependencies_graph_to_lockfile::tests::peer_proptest::install_over_own_lockfile_matches_fresh_via_real_writer' (14549) panicked at pnpm/crates/package-manager/src/dependencies_graph_to_lockfile/tests/peer_proptest/model.rs:463:42:
+2026-12-24T04:36:21.9153465Z     serialize generated lockfile: NextFormat(NotRepresentable { detail: "snapshot p2@2.0.0(439c424395887bcd4bcf496e8f9e3d04)" })
+2026-12-24T04:36:21.9153680Z 
+2026-12-24T04:36:21.9154019Z     thread 'dependencies_graph_to_lockfile::tests::peer_proptest::install_over_own_lockfile_matches_fresh_via_real_writer' (14549) panicked at pnpm/crates/package-manager/src/dependencies_graph_to_lockfile/tests/peer_proptest/model.rs:463:42:
+2026-12-24T04:36:21.9154562Z     serialize generated lockfile: NextFormat(NotRepresentable { detail: "snapshot p2@2.0.0(439c424395887bcd4bcf496e8f9e3d04)" })
+2026-12-24T04:36:21.9154776Z 
+2026-12-24T04:36:21.9155116Z     thread 'dependencies_graph_to_lockfile::tests::peer_proptest::install_over_own_lockfile_matches_fresh_via_real_writer' (14549) panicked at pnpm/crates/package-manager/src/dependencies_graph_to_lockfile/tests/peer_proptest/model.rs:463:42:
+2026-12-24T04:36:21.9155642Z     serialize generated lockfile: NextFormat(NotRepresentable { detail: "snapshot p3@1.0.0(p1@1.0.0)(p4@2.0.0)" })
+2026-12-24T04:36:21.9155837Z 
+2026-12-24T04:36:21.9156179Z     thread 'dependencies_graph_to_lockfile::tests::peer_proptest::install_over_own_lockfile_matches_fresh_via_real_writer' (14549) panicked at pnpm/crates/package-manager/src/dependencies_graph_to_lockfile/tests/peer_proptest/model.rs:463:42:
+2026-12-24T04:36:21.9156748Z     serialize generated lockfile: NextFormat(NotRepresentable { detail: "snapshot p3@1.0.0(p1@1.0.0)(p4@2.0.0)" })
+2026-12-24T04:36:21.9156942Z 
+2026-12-24T04:36:21.9157595Z     thread 'dependencies_graph_to_lockfile::tests::peer_proptest::install_over_own_lockfile_matches_fresh_via_real_writer' (14549) panicked at pnpm/crates/package-manager/src/dependencies_graph_to_lockfile/tests/peer_proptest/model.rs:463:42:
+2026-12-24T04:36:21.9158370Z     serialize generated lockfile: NextFormat(NotRepresentable { detail: "snapshot p4@2.0.0(p1@1.0.0)(p3@1.0.0)" })
+2026-12-24T04:36:21.9158565Z 
+2026-12-24T04:36:21.9158905Z     thread 'dependencies_graph_to_lockfile::tests::peer_proptest::install_over_own_lockfile_matches_fresh_via_real_writer' (14549) panicked at pnpm/crates/package-manager/src/dependencies_graph_to_lockfile/tests/peer_proptest/model.rs:463:42:
+2026-12-24T04:36:21.9159473Z     serialize generated lockfile: NextFormat(NotRepresentable { detail: "snapshot p4@2.0.0(p1@1.0.0)(p3@1.0.0)" })
+2026-12-24T04:36:21.9159667Z 
+2026-12-24T04:36:21.9160007Z     thread 'dependencies_graph_to_lockfile::tests::peer_proptest::install_over_own_lockfile_matches_fresh_via_real_writer' (14549) panicked at pnpm/crates/package-manager/src/dependencies_graph_to_lockfile/tests/peer_proptest/model.rs:463:42:
+2026-12-24T04:36:21.9160533Z     serialize generated lockfile: NextFormat(NotRepresentable { detail: "snapshot p4@2.0.0(p1@1.0.0)(p3@1.0.0)" })
+2026-12-24T04:36:21.9160726Z 
+2026-12-24T04:36:21.9161067Z     thread 'dependencies_graph_to_lockfile::tests::peer_proptest::install_over_own_lockfile_matches_fresh_via_real_writer' (14549) panicked at pnpm/crates/package-manager/src/dependencies_graph_to_lockfile/tests/peer_proptest/model.rs:463:42:
+2026-12-24T04:36:21.9161621Z     serialize generated lockfile: NextFormat(NotRepresentable { detail: "snapshot p2@2.0.0(439c424395887bcd4bcf496e8f9e3d04)" })
+2026-12-24T04:36:21.9161835Z 
+2026-12-24T04:36:21.9162174Z     thread 'dependencies_graph_to_lockfile::tests::peer_proptest::install_over_own_lockfile_matches_fresh_via_real_writer' (14549) panicked at pnpm/crates/package-manager/src/dependencies_graph_to_lockfile/tests/peer_proptest/model.rs:463:42:
+2026-12-24T04:36:21.9162703Z     serialize generated lockfile: NextFormat(NotRepresentable { detail: "snapshot p4@2.0.0(p1@1.0.0)(p3@1.0.0)" })
+2026-12-24T04:36:21.9162897Z 
+2026-12-24T04:36:21.9163234Z     thread 'dependencies_graph_to_lockfile::tests::peer_proptest::install_over_own_lockfile_matches_fresh_via_real_writer' (14549) panicked at pnpm/crates/package-manager/src/dependencies_graph_to_lockfile/tests/peer_proptest/model.rs:463:42:
+2026-12-24T04:36:21.9163756Z     serialize generated lockfile: NextFormat(NotRepresentable { detail: "snapshot p3@1.0.0(p1@1.0.0)(p4@2.0.0)" })
+2026-12-24T04:36:21.9163950Z 
+2026-12-24T04:36:21.9164288Z     thread 'dependencies_graph_to_lockfile::tests::peer_proptest::install_over_own_lockfile_matches_fresh_via_real_writer' (14549) panicked at pnpm/crates/package-manager/src/dependencies_graph_to_lockfile/tests/peer_proptest/model.rs:463:42:
+2026-12-24T04:36:21.9164813Z     serialize generated lockfile: NextFormat(NotRepresentable { detail: "snapshot p4@2.0.0(p1@1.0.0)(p3@1.0.0)" })
+2026-12-24T04:36:21.9165008Z 
+2026-12-24T04:36:21.9165350Z     thread 'dependencies_graph_to_lockfile::tests::peer_proptest::install_over_own_lockfile_matches_fresh_via_real_writer' (14549) panicked at pnpm/crates/package-manager/src/dependencies_graph_to_lockfile/tests/peer_proptest/model.rs:463:42:
+2026-12-24T04:36:21.9165879Z     serialize generated lockfile: NextFormat(NotRepresentable { detail: "snapshot p4@2.0.0(p1@1.0.0)(p3@1.0.0)" })
+2026-12-24T04:36:21.9166073Z 
+2026-12-24T04:36:21.9166414Z     thread 'dependencies_graph_to_lockfile::tests::peer_proptest::install_over_own_lockfile_matches_fresh_via_real_writer' (14549) panicked at pnpm/crates/package-manager/src/dependencies_graph_to_lockfile/tests/peer_proptest/model.rs:463:42:
+2026-12-24T04:36:21.9166979Z     serialize generated lockfile: NextFormat(NotRepresentable { detail: "snapshot p4@2.0.0(p1@1.0.0)(p3@1.0.0)" })
+2026-12-24T04:36:21.9167173Z 
+2026-12-24T04:36:21.9167677Z     thread 'dependencies_graph_to_lockfile::tests::peer_proptest::install_over_own_lockfile_matches_fresh_via_real_writer' (14549) panicked at pnpm/crates/package-manager/src/dependencies_graph_to_lockfile/tests/peer_proptest/model.rs:463:42:
+2026-12-24T04:36:21.9168361Z     serialize generated lockfile: NextFormat(NotRepresentable { detail: "snapshot p4@2.0.0(p1@1.0.0)(p3@1.0.0)" })
+2026-12-24T04:36:21.9168556Z 
+2026-12-24T04:36:21.9168896Z     thread 'dependencies_graph_to_lockfile::tests::peer_proptest::install_over_own_lockfile_matches_fresh_via_real_writer' (14549) panicked at pnpm/crates/package-manager/src/dependencies_graph_to_lockfile/tests/peer_proptest/model.rs:463:42:
+2026-12-24T04:36:21.9169422Z     serialize generated lockfile: NextFormat(NotRepresentable { detail: "snapshot p3@1.0.0(p1@1.0.0)(p4@2.0.0)" })
+2026-12-24T04:36:21.9201733Z                             ),
+2026-12-24T04:36:21.9201863Z                             optional: false,
+2026-12-24T04:36:21.9202008Z                             also_dependency: false,
+2026-12-24T04:36:21.9202150Z                         },
+2026-12-24T04:36:21.9202267Z                     ],
+2026-12-24T04:36:21.9202373Z                 },
+2026-12-24T04:36:21.9202483Z                 PackageVersion {
+2026-12-24T04:36:21.9202616Z                     dependencies: [],
+2026-12-24T04:36:21.9202746Z                     peers: [
+2026-12-24T04:36:21.9202867Z                         Peer {
+2026-12-24T04:36:21.9202993Z                             target: 4,
+2026-12-24T04:36:21.9203123Z                             range: Any,
+2026-12-24T04:36:21.9203259Z                             optional: false,
+2026-12-24T04:36:21.9203407Z                             also_dependency: false,
+2026-12-24T04:36:21.9203546Z                         },
+2026-12-24T04:36:21.9203658Z                     ],
+2026-12-24T04:36:21.9203769Z                 },
+2026-12-24T04:36:21.9203871Z             ],
+2026-12-24T04:36:21.9203971Z             [
+2026-12-24T04:36:21.9204082Z                 PackageVersion {
+2026-12-24T04:36:21.9204213Z                     dependencies: [
+2026-12-24T04:36:21.9204342Z                         Edge {
+2026-12-24T04:36:21.9204468Z                             target: 2,
+2026-12-24T04:36:21.9204597Z                             major: 1,
+2026-12-24T04:36:21.9204727Z                         },
+2026-12-24T04:36:21.9204840Z                     ],
+2026-12-24T04:36:21.9204951Z                     peers: [
+2026-12-24T04:36:21.9205074Z                         Peer {
+2026-12-24T04:36:21.9205196Z                             target: 4,
+2026-12-24T04:36:21.9205328Z                             range: Major(
+2026-12-24T04:36:21.9205464Z                                 1,
+2026-12-24T04:36:21.9205589Z                             ),
+2026-12-24T04:36:21.9205716Z                             optional: true,
+2026-12-24T04:36:21.9205867Z                             also_dependency: false,
+2026-12-24T04:36:21.9206007Z                         },
+2026-12-24T04:36:21.9206196Z                         Peer {
+2026-12-24T04:36:21.9206354Z                             target: 0,
+2026-12-24T04:36:21.9206485Z                             range: Major(
+2026-12-24T04:36:21.9206662Z                                 1,
+2026-12-24T04:36:21.9206789Z                             ),
+2026-12-24T04:36:21.9206916Z                             optional: false,
+2026-12-24T04:36:21.9207061Z                             also_dependency: false,
+2026-12-24T04:36:21.9207204Z                         },
+2026-12-24T04:36:21.9207316Z                     ],
+2026-12-24T04:36:21.9207424Z                 },
+2026-12-24T04:36:21.9207536Z                 PackageVersion {
+2026-12-24T04:36:21.9207667Z                     dependencies: [],
+2026-12-24T04:36:21.9207797Z                     peers: [],
+2026-12-24T04:36:21.9207917Z                 },
+2026-12-24T04:36:21.9208019Z             ],
+2026-12-24T04:36:21.9208118Z             [
+2026-12-24T04:36:21.9208228Z                 PackageVersion {
+2026-12-24T04:36:21.9208358Z                     dependencies: [],
+2026-12-24T04:36:21.9208488Z                     peers: [],
+2026-12-24T04:36:21.9208608Z                 },
+2026-12-24T04:36:21.9208716Z                 PackageVersion {
+2026-12-24T04:36:21.9208844Z                     dependencies: [],
+2026-12-24T04:36:21.9208976Z                     peers: [
+2026-12-24T04:36:21.9209096Z                         Peer {
+2026-12-24T04:36:21.9209218Z                             target: 3,
+2026-12-24T04:36:21.9209353Z                             range: Major(
+2026-12-24T04:36:21.9209486Z                                 1,
+2026-12-24T04:36:21.9215025Z                             ),
+2026-12-24T04:36:21.9215171Z                             optional: false,
+2026-12-24T04:36:21.9215319Z                             also_dependency: false,
+2026-12-24T04:36:21.9215464Z                         },
+2026-12-24T04:36:21.9215579Z                     ],
+2026-12-24T04:36:21.9215686Z                 },
+2026-12-24T04:36:21.9215790Z             ],
+2026-12-24T04:36:21.9215895Z         ],
+2026-12-24T04:36:21.9215994Z         importers: [
+2026-12-24T04:36:21.9216106Z             [
+2026-12-24T04:36:21.9216207Z                 Edge {
+2026-12-24T04:36:21.9216319Z                     target: 1,
+2026-12-24T04:36:21.9216445Z                     major: 1,
+2026-12-24T04:36:21.9216604Z                 },
+2026-12-24T04:36:21.9216704Z             ],
+2026-12-24T04:36:21.9216807Z         ],
+2026-12-24T04:36:21.9216910Z     }, settings = Settings {
+2026-12-24T04:36:21.9217039Z         peers_suffix_max_length: 20,
+2026-12-24T04:36:21.9217181Z         auto_install_peers: true,
+2026-12-24T04:36:21.9217311Z         catalogs: true,
+2026-12-24T04:36:21.9217425Z         injected: true,
+2026-12-24T04:36:21.9217537Z         format: V13,
+2026-12-24T04:36:21.9217643Z     }
+2026-12-24T04:36:21.9217741Z     successes: 310
+2026-12-24T04:36:21.9217850Z     local rejects: 0
+2026-12-24T04:36:21.9217959Z     global rejects: 0
+2026-12-24T04:36:21.9218029Z 
+2026-12-24T04:36:21.9218031Z 
+2026-12-24T04:36:23.6838912Z         FAIL [  13.457s] (47/75) pnpm-package-manager dependencies_graph_to_lockfile::tests::peer_proptest::dedupe_is_idempotent
+2026-12-24T04:36:23.6839766Z   stdout ───
+2026-12-24T04:36:23.6839976Z 
+2026-12-24T04:36:23.6840826Z     running 1 test
+2026-12-24T04:36:23.6841188Z     test dependencies_graph_to_lockfile::tests::peer_proptest::dedupe_is_idempotent ... FAILED
+2026-12-24T04:36:23.6841384Z 
+2026-12-24T04:36:23.6841441Z     failures:
+2026-12-24T04:36:23.6841512Z 
+2026-12-24T04:36:23.6841562Z     failures:
+2026-12-24T04:36:23.6841748Z         dependencies_graph_to_lockfile::tests::peer_proptest::dedupe_is_idempotent
+2026-12-24T04:36:23.6841918Z 
+2026-12-24T04:36:23.6842069Z     test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 1478 filtered out; finished in 13.45s
+2026-12-24T04:36:23.6842263Z 
+2026-12-24T04:36:23.6842541Z   stderr ───
+2026-12-24T04:36:23.6842609Z 
+2026-12-24T04:36:23.6842954Z     thread 'dependencies_graph_to_lockfile::tests::peer_proptest::dedupe_is_idempotent' (13991) panicked at pnpm/crates/package-manager/src/dependencies_graph_to_lockfile/tests/peer_proptest/model.rs:463:42:
+2026-12-24T04:36:23.6843563Z     serialize generated lockfile: NextFormat(NotRepresentable { detail: "snapshot p2@2.0.0(72c28e29e9cd189e7835db1c71158c4a)" })
+2026-12-24T04:36:23.6843933Z     note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+2026-12-24T04:36:23.6844096Z 
+2026-12-24T04:36:23.6844421Z     thread 'dependencies_graph_to_lockfile::tests::peer_proptest::dedupe_is_idempotent' (13991) panicked at pnpm/crates/package-manager/src/dependencies_graph_to_lockfile/tests/peer_proptest/model.rs:463:42:
+2026-12-24T04:36:23.6844976Z     serialize generated lockfile: NextFormat(NotRepresentable { detail: "snapshot p3@1.0.0(bd16f79478edbaa67703704a166a38dc)" })
+2026-12-24T04:36:23.6845216Z 
+2026-12-24T04:36:23.6845570Z     thread 'dependencies_graph_to_lockfile::tests::peer_proptest::dedupe_is_idempotent' (13991) panicked at pnpm/crates/package-manager/src/dependencies_graph_to_lockfile/tests/peer_proptest/model.rs:463:42:
+2026-12-24T04:36:23.6846121Z     serialize generated lockfile: NextFormat(NotRepresentable { detail: "snapshot p3@1.0.0(bd16f79478edbaa67703704a166a38dc)" })
+2026-12-24T04:36:23.6846365Z 
+2026-12-24T04:36:23.6846687Z     thread 'dependencies_graph_to_lockfile::tests::peer_proptest::dedupe_is_idempotent' (13991) panicked at pnpm/crates/package-manager/src/dependencies_graph_to_lockfile/tests/peer_proptest/model.rs:463:42:
+2026-12-24T04:36:23.6847301Z     serialize generated lockfile: NextFormat(NotRepresentable { detail: "snapshot p3@1.0.0(bd16f79478edbaa67703704a166a38dc)" })
+2026-12-24T04:36:23.6847536Z 
+2026-12-24T04:36:23.6847857Z     thread 'dependencies_graph_to_lockfile::tests::peer_proptest::dedupe_is_idempotent' (13991) panicked at pnpm/crates/package-manager/src/dependencies_graph_to_lockfile/tests/peer_proptest/model.rs:463:42:
+2026-12-24T04:36:23.6848405Z     serialize generated lockfile: NextFormat(NotRepresentable { detail: "snapshot p3@1.0.0(bd16f79478edbaa67703704a166a38dc)" })
+2026-12-24T04:36:23.6848641Z 
+2026-12-24T04:36:23.6848967Z     thread 'dependencies_graph_to_lockfile::tests::peer_proptest::dedupe_is_idempotent' (13991) panicked at pnpm/crates/package-manager/src/dependencies_graph_to_lockfile/tests/peer_proptest/model.rs:463:42:
+2026-12-24T04:36:23.6849520Z     serialize generated lockfile: NextFormat(NotRepresentable { detail: "snapshot p3@1.0.0(bd16f79478edbaa67703704a166a38dc)" })
+2026-12-24T04:36:23.6849755Z 
+2026-12-24T04:36:23.6850074Z     thread 'dependencies_graph_to_lockfile::tests::peer_proptest::dedupe_is_idempotent' (13991) panicked at pnpm/crates/package-manager/src/dependencies_graph_to_lockfile/tests/peer_proptest/model.rs:463:42:
+2026-12-24T04:36:23.6850621Z     serialize generated lockfile: NextFormat(NotRepresentable { detail: "snapshot p2@2.0.0(72c28e29e9cd189e7835db1c71158c4a)" })
+2026-12-24T04:36:23.6850854Z 
+2026-12-24T04:36:23.6851177Z     thread 'dependencies_graph_to_lockfile::tests::peer_proptest::dedupe_is_idempotent' (13991) panicked at pnpm/crates/package-manager/src/dependencies_graph_to_lockfile/tests/peer_proptest/model.rs:463:42:
+2026-12-24T04:36:23.6851935Z     serialize generated lockfile: NextFormat(NotRepresentable { detail: "snapshot p3@1.0.0(bd16f79478edbaa67703704a166a38dc)" })
+2026-12-24T04:36:23.6852248Z 
+2026-12-24T04:36:23.6852572Z     thread 'dependencies_graph_to_lockfile::tests::peer_proptest::dedupe_is_idempotent' (13991) panicked at pnpm/crates/package-manager/src/dependencies_graph_to_lockfile/tests/peer_proptest/model.rs:463:42:
+2026-12-24T04:36:23.6853117Z     serialize generated lockfile: NextFormat(NotRepresentable { detail: "snapshot p2@2.0.0(72c28e29e9cd189e7835db1c71158c4a)" })
+2026-12-24T04:36:23.6853352Z 
+2026-12-24T04:36:23.6853669Z     thread 'dependencies_graph_to_lockfile::tests::peer_proptest::dedupe_is_idempotent' (13991) panicked at pnpm/crates/package-manager/src/dependencies_graph_to_lockfile/tests/peer_proptest/model.rs:463:42:
+2026-12-24T04:36:23.6854218Z     serialize generated lockfile: NextFormat(NotRepresentable { detail: "snapshot p3@1.0.0(bd16f79478edbaa67703704a166a38dc)" })
+2026-12-24T04:36:23.6854455Z 
+2026-12-24T04:36:23.6854776Z     thread 'dependencies_graph_to_lockfile::tests::peer_proptest::dedupe_is_idempotent' (13991) panicked at pnpm/crates/package-manager/src/dependencies_graph_to_lockfile/tests/peer_proptest/model.rs:463:42:
+2026-12-24T04:36:23.6855327Z     serialize generated lockfile: NextFormat(NotRepresentable { detail: "snapshot p3@1.0.0(bd16f79478edbaa67703704a166a38dc)" })
+2026-12-24T04:36:23.6855561Z 
+2026-12-24T04:36:23.6855878Z     thread 'dependencies_graph_to_lockfile::tests::peer_proptest::dedupe_is_idempotent' (13991) panicked at pnpm/crates/package-manager/src/dependencies_graph_to_lockfile/tests/peer_proptest/model.rs:463:42:
+2026-12-24T04:36:23.6856428Z     serialize generated lockfile: NextFormat(NotRepresentable { detail: "snapshot p2@2.0.0(72c28e29e9cd189e7835db1c71158c4a)" })
+2026-12-24T04:36:23.6856663Z 
+2026-12-24T04:36:23.6857042Z     thread 'dependencies_graph_to_lockfile::tests::peer_proptest::dedupe_is_idempotent' (13991) panicked at pnpm/crates/package-manager/src/dependencies_graph_to_lockfile/tests/peer_proptest/model.rs:463:42:
+2026-12-24T04:36:23.6857598Z     serialize generated lockfile: NextFormat(NotRepresentable { detail: "snapshot p2@2.0.0(72c28e29e9cd189e7835db1c71158c4a)" })
+2026-12-24T04:36:23.6857833Z 
+2026-12-24T04:36:23.6858152Z     thread 'dependencies_graph_to_lockfile::tests::peer_proptest::dedupe_is_idempotent' (13991) panicked at pnpm/crates/package-manager/src/dependencies_graph_to_lockfile/tests/peer_proptest/model.rs:463:42:
+2026-12-24T04:36:23.6858706Z     serialize generated lockfile: NextFormat(NotRepresentable { detail: "snapshot p3@1.0.0(bd16f79478edbaa67703704a166a38dc)" })
+2026-12-24T04:36:23.6858942Z 
+2026-12-24T04:36:23.6859260Z     thread 'dependencies_graph_to_lockfile::tests::peer_proptest::dedupe_is_idempotent' (13991) panicked at pnpm/crates/package-manager/src/dependencies_graph_to_lockfile/tests/peer_proptest/model.rs:463:42:
+2026-12-24T04:36:23.6859798Z     serialize generated lockfile: NextFormat(NotRepresentable { detail: "snapshot p4@2.0.0(p1@1.0.0)(p3@1.0.0)" })
+2026-12-24T04:36:23.6860016Z 
+2026-12-24T04:36:23.6860335Z     thread 'dependencies_graph_to_lockfile::tests::peer_proptest::dedupe_is_idempotent' (13991) panicked at pnpm/crates/package-manager/src/dependencies_graph_to_lockfile/tests/peer_proptest/model.rs:463:42:
+2026-12-24T04:36:23.6860866Z     serialize generated lockfile: NextFormat(NotRepresentable { detail: "snapshot p3@1.0.0(p1@1.0.0)(p4@2.0.0)" })
+2026-12-24T04:36:23.6861080Z 
+2026-12-24T04:36:23.6861397Z     thread 'dependencies_graph_to_lockfile::tests::peer_proptest::dedupe_is_idempotent' (13991) panicked at pnpm/crates/package-manager/src/dependencies_graph_to_lockfile/tests/peer_proptest/model.rs:463:42:
+2026-12-24T04:36:23.6861952Z     serialize generated lockfile: NextFormat(NotRepresentable { detail: "snapshot p2@2.0.0(439c424395887bcd4bcf496e8f9e3d04)" })
+2026-12-24T04:36:23.6862190Z 
+2026-12-24T04:36:23.6862592Z     thread 'dependencies_graph_to_lockfile::tests::peer_proptest::dedupe_is_idempotent' (13991) panicked at pnpm/crates/package-manager/src/dependencies_graph_to_lockfile/tests/peer_proptest/model.rs:463:42:
+2026-12-24T04:36:23.6863161Z     serialize generated lockfile: NextFormat(NotRepresentable { detail: "snapshot p4@2.0.0(p1@1.0.0)(p3@1.0.0)" })
+2026-12-24T04:36:23.6863372Z 
+2026-12-24T04:36:23.6863692Z     thread 'dependencies_graph_to_lockfile::tests::peer_proptest::dedupe_is_idempotent' (13991) panicked at pnpm/crates/package-manager/src/dependencies_graph_to_lockfile/tests/peer_proptest/model.rs:463:42:
+2026-12-24T04:36:23.6864223Z     serialize generated lockfile: NextFormat(NotRepresentable { detail: "snapshot p4@2.0.0(p1@1.0.0)(p3@1.0.0)" })
+2026-12-24T04:36:23.6864433Z 
+2026-12-24T04:36:23.6864755Z     thread 'dependencies_graph_to_lockfile::tests::peer_proptest::dedupe_is_idempotent' (13991) panicked at pnpm/crates/package-manager/src/dependencies_graph_to_lockfile/tests/peer_proptest/model.rs:463:42:
+2026-12-24T04:36:23.6865284Z     serialize generated lockfile: NextFormat(NotRepresentable { detail: "snapshot p3@1.0.0(p1@1.0.0)(p4@2.0.0)" })
+2026-12-24T04:36:23.6865496Z 
+2026-12-24T04:36:23.6865817Z     thread 'dependencies_graph_to_lockfile::tests::peer_proptest::dedupe_is_idempotent' (13991) panicked at pnpm/crates/package-manager/src/dependencies_graph_to_lockfile/tests/peer_proptest/model.rs:463:42:
+2026-12-24T04:36:23.6866372Z     serialize generated lockfile: NextFormat(NotRepresentable { detail: "snapshot p2@2.0.0(439c424395887bcd4bcf496e8f9e3d04)" })
+2026-12-24T04:36:23.6866605Z 
+2026-12-24T04:36:23.6866987Z     thread 'dependencies_graph_to_lockfile::tests::peer_proptest::dedupe_is_idempotent' (13991) panicked at pnpm/crates/package-manager/src/dependencies_graph_to_lockfile/tests/peer_proptest/model.rs:463:42:
+2026-12-24T04:36:23.6867520Z     serialize generated lockfile: NextFormat(NotRepresentable { detail: "snapshot p4@2.0.0(p1@1.0.0)(p3@1.0.0)" })
+2026-12-24T04:36:23.6867731Z 
+2026-12-24T04:36:23.6868057Z     thread 'dependencies_graph_to_lockfile::tests::peer_proptest::dedupe_is_idempotent' (13991) panicked at pnpm/crates/package-manager/src/dependencies_graph_to_lockfile/tests/peer_proptest/model.rs:463:42:
+2026-12-24T04:36:23.6868589Z     serialize generated lockfile: NextFormat(NotRepresentable { detail: "snapshot p4@2.0.0(p1@1.0.0)(p3@1.0.0)" })
+2026-12-24T04:36:23.6868800Z 
+2026-12-24T04:36:23.6869120Z     thread 'dependencies_graph_to_lockfile::tests::peer_proptest::dedupe_is_idempotent' (13991) panicked at pnpm/crates/package-manager/src/dependencies_graph_to_lockfile/tests/peer_proptest/model.rs:463:42:
+2026-12-24T04:36:23.6869650Z     serialize generated lockfile: NextFormat(NotRepresentable { detail: "snapshot p3@1.0.0(p1@1.0.0)(p4@2.0.0)" })
+2026-12-24T04:36:23.6869860Z 
+2026-12-24T04:36:23.6870181Z     thread 'dependencies_graph_to_lockfile::tests::peer_proptest::dedupe_is_idempotent' (13991) panicked at pnpm/crates/package-manager/src/dependencies_graph_to_lockfile/tests/peer_proptest/model.rs:463:42:
+2026-12-24T04:36:23.6870713Z     serialize generated lockfile: NextFormat(NotRepresentable { detail: "snapshot p3@1.0.0(p1@1.0.0)(p4@2.0.0)" })
+2026-12-24T04:36:23.6870924Z 
+2026-12-24T04:36:23.6871245Z     thread 'dependencies_graph_to_lockfile::tests::peer_proptest::dedupe_is_idempotent' (13991) panicked at pnpm/crates/package-manager/src/dependencies_graph_to_lockfile/tests/peer_proptest/model.rs:463:42:
+2026-12-24T04:36:23.6871794Z     serialize generated lockfile: NextFormat(NotRepresentable { detail: "snapshot p2@2.0.0(439c424395887bcd4bcf496e8f9e3d04)" })
+2026-12-24T04:36:23.6872031Z 
+2026-12-24T04:36:23.6872353Z     thread 'dependencies_graph_to_lockfile::tests::peer_proptest::dedupe_is_idempotent' (13991) panicked at pnpm/crates/package-manager/src/dependencies_graph_to_lockfile/tests/peer_proptest/model.rs:463:42:
+2026-12-24T04:36:23.6873337Z     serialize generated lockfile: NextFormat(NotRepresentable { detail: "snapshot p3@1.0.0(p1@1.0.0)(p4@2.0.0)" })
+2026-12-24T04:36:23.6873552Z 
+2026-12-24T04:36:23.6874000Z     thread 'dependencies_graph_to_lockfile::tests::peer_proptest::dedupe_is_idempotent' (13991) panicked at pnpm/crates/package-manager/src/dependencies_graph_to_lockfile/tests/peer_proptest/model.rs:463:42:
+2026-12-24T04:36:23.6874601Z     serialize generated lockfile: NextFormat(NotRepresentable { detail: "snapshot p3@1.0.0(p1@1.0.0)(p4@2.0.0)" })
+2026-12-24T04:36:23.6874815Z 
+2026-12-24T04:36:23.6875137Z     thread 'dependencies_graph_to_lockfile::tests::peer_proptest::dedupe_is_idempotent' (13991) panicked at pnpm/crates/package-manager/src/dependencies_graph_to_lockfile/tests/peer_proptest/model.rs:463:42:
+2026-12-24T04:36:23.6875662Z     serialize generated lockfile: NextFormat(NotRepresentable { detail: "snapshot p4@2.0.0(p1@1.0.0)(p3@1.0.0)" })
+2026-12-24T04:36:23.6875877Z 
+2026-12-24T04:36:23.6876199Z     thread 'dependencies_graph_to_lockfile::tests::peer_proptest::dedupe_is_idempotent' (13991) panicked at pnpm/crates/package-manager/src/dependencies_graph_to_lockfile/tests/peer_proptest/model.rs:463:42:
+2026-12-24T04:36:23.6876784Z     serialize generated lockfile: NextFormat(NotRepresentable { detail: "snapshot p4@2.0.0(p1@1.0.0)(p3@1.0.0)" })
+2026-12-24T04:36:23.6877004Z 
+2026-12-24T04:36:23.6877329Z     thread 'dependencies_graph_to_lockfile::tests::peer_proptest::dedupe_is_idempotent' (13991) panicked at pnpm/crates/package-manager/src/dependencies_graph_to_lockfile/tests/peer_proptest/model.rs:463:42:
+2026-12-24T04:36:23.6877856Z     serialize generated lockfile: NextFormat(NotRepresentable { detail: "snapshot p3@1.0.0(p1@1.0.0)(p4@2.0.0)" })
+2026-12-24T04:36:23.6911764Z                 },
+2026-12-24T04:36:23.6911886Z                 PackageVersion {
+2026-12-24T04:36:23.6912036Z                     dependencies: [],
+2026-12-24T04:36:23.6912179Z                     peers: [
+2026-12-24T04:36:23.6912318Z                         Peer {
+2026-12-24T04:36:23.6912454Z                             target: 4,
+2026-12-24T04:36:23.6913345Z                             range: Any,
+2026-12-24T04:36:23.6913506Z                             optional: false,
+2026-12-24T04:36:23.6913671Z                             also_dependency: false,
+2026-12-24T04:36:23.6913830Z                         },
+2026-12-24T04:36:23.6913962Z                     ],
+2026-12-24T04:36:23.6914083Z                 },
+2026-12-24T04:36:23.6914200Z             ],
+2026-12-24T04:36:23.6914320Z             [
+2026-12-24T04:36:23.6914442Z                 PackageVersion {
+2026-12-24T04:36:23.6914586Z                     dependencies: [
+2026-12-24T04:36:23.6914736Z                         Edge {
+2026-12-24T04:36:23.6914872Z                             target: 2,
+2026-12-24T04:36:23.6915019Z                             major: 1,
+2026-12-24T04:36:23.6915163Z                         },
+2026-12-24T04:36:23.6915289Z                     ],
+2026-12-24T04:36:23.6915412Z                     peers: [
+2026-12-24T04:36:23.6915549Z                         Peer {
+2026-12-24T04:36:23.6915687Z                             target: 4,
+2026-12-24T04:36:23.6915835Z                             range: Major(
+2026-12-24T04:36:23.6915988Z                                 1,
+2026-12-24T04:36:23.6916128Z                             ),
+2026-12-24T04:36:23.6916270Z                             optional: true,
+2026-12-24T04:36:23.6916437Z                             also_dependency: false,
+2026-12-24T04:36:23.6916699Z                         },
+2026-12-24T04:36:23.6916924Z                         Peer {
+2026-12-24T04:36:23.6917067Z                             target: 0,
+2026-12-24T04:36:23.6917214Z                             range: Major(
+2026-12-24T04:36:23.6917362Z                                 1,
+2026-12-24T04:36:23.6917504Z                             ),
+2026-12-24T04:36:23.6917644Z                             optional: false,
+2026-12-24T04:36:23.6917807Z                             also_dependency: false,
+2026-12-24T04:36:23.6917963Z                         },
+2026-12-24T04:36:23.6918088Z                     ],
+2026-12-24T04:36:23.6918211Z                 },
+2026-12-24T04:36:23.6918333Z                 PackageVersion {
+2026-12-24T04:36:23.6918478Z                     dependencies: [],
+2026-12-24T04:36:23.6918626Z                     peers: [],
+2026-12-24T04:36:23.6918756Z                 },
+2026-12-24T04:36:23.6918869Z             ],
+2026-12-24T04:36:23.6918983Z             [
+2026-12-24T04:36:23.6919105Z                 PackageVersion {
+2026-12-24T04:36:23.6919252Z                     dependencies: [],
+2026-12-24T04:36:23.6919400Z                     peers: [],
+2026-12-24T04:36:23.6919530Z                 },
+2026-12-24T04:36:23.6919651Z                 PackageVersion {
+2026-12-24T04:36:23.6919797Z                     dependencies: [],
+2026-12-24T04:36:23.6919940Z                     peers: [
+2026-12-24T04:36:23.6920073Z                         Peer {
+2026-12-24T04:36:23.6920212Z                             target: 3,
+2026-12-24T04:36:23.6920359Z                             range: Major(
+2026-12-24T04:36:23.6920506Z                                 1,
+2026-12-24T04:36:23.6920649Z                             ),
+2026-12-24T04:36:23.6920790Z                             optional: false,
+2026-12-24T04:36:23.6920951Z                             also_dependency: false,
+2026-12-24T04:36:23.6921110Z                         },
+2026-12-24T04:36:23.6921236Z                     ],
+2026-12-24T04:36:23.6921354Z                 },
+2026-12-24T04:36:23.6921472Z             ],
+2026-12-24T04:36:23.6921587Z         ],
+2026-12-24T04:36:23.6921698Z         importers: [
+2026-12-24T04:36:23.6921822Z             [
+2026-12-24T04:36:23.6921936Z                 Edge {
+2026-12-24T04:36:23.6922060Z                     target: 1,
+2026-12-24T04:36:23.6922201Z                     major: 1,
+2026-12-24T04:36:23.6922332Z                 },
+2026-12-24T04:36:23.6922445Z             ],
+2026-12-24T04:36:23.6922560Z         ],
+2026-12-24T04:36:23.6922674Z     }, settings = Settings {
+2026-12-24T04:36:23.6922818Z         peers_suffix_max_length: 20,
+2026-12-24T04:36:23.6922979Z         auto_install_peers: true,
+2026-12-24T04:36:23.6923123Z         catalogs: true,
+2026-12-24T04:36:23.6923252Z         injected: true,
+2026-12-24T04:36:23.6923380Z         format: V13,
+2026-12-24T04:36:23.6923501Z     }
+2026-12-24T04:36:23.6923609Z     successes: 310
+2026-12-24T04:36:23.6923732Z     local rejects: 0
+2026-12-24T04:36:23.6923855Z     global rejects: 0
+2026-12-24T04:36:23.6923936Z 
+2026-12-24T04:36:23.6923941Z 
+2026-12-24T04:36:27.5154510Z         PASS [  17.265s] (48/75) pnpm-package-manager dependencies_graph_to_lockfile::tests::peer_proptest::fast_update::generated_peer_free_updates_use_fast_update
+2026-12-24T04:36:28.3752815Z         PASS [  17.851s] (49/75) pnpm-package-manager dependencies_graph_to_lockfile::tests::peer_proptest::move_plus_dedupe_with_fixed_providers_matches_fresh
+2026-12-24T04:36:36.5573822Z         PASS [  26.194s] (50/75) pnpm-package-manager dependencies_graph_to_lockfile::tests::peer_proptest::incremental_adds_with_fixed_providers_in_any_order_match_fresh
+2026-12-24T04:36:36.5574534Z ────────────
+2026-12-24T04:36:36.5574706Z      Summary [  26.547s] 50/75 tests run: 47 passed, 3 failed, 1404 skipped
+2026-12-24T04:36:36.5575101Z         FAIL [   7.207s] (43/75) pnpm-package-manager dependencies_graph_to_lockfile::tests::peer_proptest::frozen_check_accepts_writer_output_with_recorded_directory_specs
+2026-12-24T04:36:36.5575614Z         FAIL [  11.498s] (46/75) pnpm-package-manager dependencies_graph_to_lockfile::tests::peer_proptest::install_over_own_lockfile_matches_fresh_via_real_writer
+2026-12-24T04:36:36.5576058Z         FAIL [  13.457s] (47/75) pnpm-package-manager dependencies_graph_to_lockfile::tests::peer_proptest::dedupe_is_idempotent
+2026-12-24T04:36:36.5576442Z warning: 25/75 tests were not run due to test failure (run with --no-fail-fast to run all tests, or run with --max-fail)
+2026-12-24T04:36:36.5638041Z error: test run failed
+2026-12-24T04:36:36.5674102Z [ELIFECYCLE] Command failed with exit code 100.
+2026-12-24T04:36:36.5699760Z ##[error]Process completed with exit code 100.
+2026-12-24T04:36:36.5736422Z ##[group]Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+2026-12-24T04:36:36.5736653Z with:
+2026-12-24T04:36:36.5736782Z   name: peer-resolution-oracles
+2026-12-24T04:36:36.5736933Z   path: peer-oracles.log
+2026-12-24T04:36:36.5737084Z   if-no-files-found: ignore
+2026-12-24T04:36:36.5737215Z   retention-days: 14
+2026-12-24T04:36:36.5737336Z   compression-level: 6
+2026-12-24T04:36:36.5737459Z   overwrite: false
+2026-12-24T04:36:36.5737579Z   include-hidden-files: false
+2026-12-24T04:36:36.5737709Z   archive: true
+2026-12-24T04:36:36.5737820Z env:
+2026-12-24T04:36:36.5737940Z   CARGO_PROFILE_DEV_DEBUG: line-tables-only
+2026-12-24T04:36:36.5738103Z   CARGO_PROFILE_TEST_DEBUG: line-tables-only
+2026-12-24T04:36:36.5738256Z   PROPTEST_CASES: 1024
+2026-12-24T04:36:36.5738381Z   PROPTEST_MAX_SHRINK_ITERS: 256
+2026-12-24T04:36:36.5738519Z   PROPTEST_RNG_SEED: 51510142200
+2026-12-24T04:36:36.5738663Z   BLACKSMITH_RUNNER_MESSAGE_WAIT_MS: 142
+2026-12-24T04:36:36.5738838Z   BLACKSMITH_RUNNER_ACQUIRE_JOB_MS: 481
+2026-12-24T04:36:36.5738988Z   GITHUB_REPO_NAME: pnpm/pnpm
+2026-12-24T04:36:36.5739123Z   CACHE_ON_FAILURE: false
+2026-12-24T04:36:36.5739250Z   CARGO_INCREMENTAL: 0
+2026-12-24T04:36:36.5739379Z   PNPM_HOME: /home/runner/setup-pnpm
+2026-12-24T04:36:36.5739533Z   PNPM_CONFIG_GLOBAL_SHIMS: {"node":false}
+2026-12-24T04:36:36.5739677Z ##[endgroup]
+2026-12-24T04:36:36.6465859Z With the provided path, there will be 1 file uploaded
+2026-12-24T04:36:36.6468199Z Artifact name is valid!
+2026-12-24T04:36:36.6468335Z Root directory input is valid!
+2026-12-24T04:36:36.8022181Z Uploading artifact: peer-resolution-oracles.zip
+2026-12-24T04:36:36.8041346Z Beginning upload of artifact content to blob storage
+2026-12-24T04:36:36.8673558Z Uploaded bytes 8888
+2026-12-24T04:36:36.8799001Z Finished uploading artifact content to blob storage!
+2026-12-24T04:36:36.8799298Z SHA256 digest of uploaded artifact is b49a11bc10051c6f22089e1ad7348aa4e7d945f5301cbcb2b16517c73569bbac
+2026-12-24T04:36:36.8799600Z Finalizing artifact upload
+2026-12-24T04:36:37.2152644Z Artifact peer-resolution-oracles successfully finalized. Artifact ID 17736517859
+2026-12-24T04:36:37.2153030Z Artifact peer-resolution-oracles has been successfully uploaded! Final size is 8888 bytes. Artifact ID is 17736517859
+2026-12-24T04:36:37.2155120Z Artifact download URL: https://github.com/pnpm/pnpm/actions/runs/51510142200/artifacts/17736517859
+2026-12-24T04:36:37.2251347Z Post job cleanup.
+2026-12-24T04:36:37.2257549Z ##[start-action display=Install pnpm;id=__a780a81e-9adf-476f-928c-0c4620ad67f2.__pnpm_setup]
+2026-12-24T04:36:37.2283748Z Post job cleanup.
+2026-12-24T04:36:37.3029162Z ##[end-action id=__a780a81e-9adf-476f-928c-0c4620ad67f2.__pnpm_setup;outcome=success;conclusion=success;duration_ms=77]
+2026-12-24T04:36:37.3075304Z Post job cleanup.
+2026-12-24T04:36:37.3083268Z ##[start-action display=Cache on main;id=__653a38f1-230c-4ab0-b2a5-b3e4bcce5565.__Swatinem_rust-cache]
+2026-12-24T04:36:37.3091934Z ##[end-action id=__653a38f1-230c-4ab0-b2a5-b3e4bcce5565.__Swatinem_rust-cache;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-12-24T04:36:37.3123038Z Post job cleanup.
+2026-12-24T04:36:37.3559082Z [command]/usr/local/bin/git version
+2026-12-24T04:36:37.3591659Z git version 2.55.0
+2026-12-24T04:36:37.3608011Z Temporarily overriding HOME='/home/runner/_work/_temp/984e9aa8-7b87-49f2-b984-549b78427321' before making global git config changes
+2026-12-24T04:36:37.3608400Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-24T04:36:37.3610940Z [command]/usr/local/bin/git config --global --add safe.directory /home/runner/_work/pnpm/pnpm
+2026-12-24T04:36:37.3636050Z Removing SSH command configuration
+2026-12-24T04:36:37.3639151Z [command]/usr/local/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-24T04:36:37.3661418Z [command]/usr/local/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-24T04:36:37.3774728Z Removing HTTP extra header
+2026-12-24T04:36:37.3777521Z [command]/usr/local/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-24T04:36:37.3798454Z [command]/usr/local/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-24T04:36:37.3924130Z Removing includeIf entries pointing to credentials config files
+2026-12-24T04:36:37.3930030Z [command]/usr/local/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-24T04:36:37.3962358Z [command]/usr/local/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-24T04:36:37.4164560Z A job completed hook has been configured by the self-hosted runner administrator
+2026-12-24T04:36:37.4186627Z ##[group]Run '/job_completed.sh'
+2026-12-24T04:36:37.4201405Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-24T04:36:37.4201588Z env:
+2026-12-24T04:36:37.4201716Z   BLACKSMITH_RUNNER_MESSAGE_WAIT_MS: 142
+2026-12-24T04:36:37.4201875Z   BLACKSMITH_RUNNER_ACQUIRE_JOB_MS: 481
+2026-12-24T04:36:37.4202030Z   BLACKSMITH_CHECK_RUN_ID: 159189325633
+2026-12-24T04:36:37.4202200Z   BLACKSMITH_JOB_DISPLAY_NAME: peer-resolution
+2026-12-24T04:36:37.4202369Z   GITHUB_ACTIONS_CACHE_MODE: write
+2026-12-24T04:36:37.4202518Z ##[endgroup]
+2026-12-24T04:36:37.4293412Z Docker container cache not activated, skipping hash computation.
+2026-12-24T04:36:37.4719759Z No active SSH sessions detected. Proceeding with shutdown immediately.
+2026-12-24T04:36:37.5147378Z Cleaning up orphan processes

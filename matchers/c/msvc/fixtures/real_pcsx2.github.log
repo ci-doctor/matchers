@@ -1,0 +1,131 @@
+﻿2026-12-22T22:16:23.3887893Z Current runner version: '2.338.2'
+2026-12-22T22:16:23.4098512Z ##[group]Runner Image Provisioner
+2026-12-22T22:16:23.4099142Z Hosted Compute Agent
+2026-12-22T22:16:23.4099480Z Version: 20261207.648
+2026-12-22T22:16:23.4099828Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+2026-12-22T22:16:23.4100253Z Build Date: 2026-12-07T12:11:09Z
+2026-12-22T22:16:23.4100642Z Worker ID: {23768701-d539-4c56-a2bd-b5931ea4d867}
+2026-12-22T22:16:23.4101068Z Region: eastus2
+2026-12-22T22:16:23.4101380Z Cloud: Azure
+2026-12-22T22:16:23.4101671Z ##[endgroup]
+2026-12-22T22:16:23.4102500Z ##[group]Operating System
+2026-12-22T22:16:23.4102851Z Microsoft Windows Server 2025
+2026-12-22T22:16:26.9399138Z ##[group]Run actions/checkout@v7
+2026-12-22T22:16:26.9404197Z ##[endgroup]
+2026-12-22T22:16:33.1109383Z ##[group]Run ./.github/workflows/scripts/common/name-artifacts.sh
+2026-12-22T22:16:33.1126779Z ##[endgroup]
+2026-12-22T22:16:33.4032298Z ##[group]Run for /f "usebackq tokens=*" %%i in (`call vswhere -latest -property installationPath`) do set "VSINSTPATH=%%i"
+2026-12-22T22:16:33.4054787Z ##[endgroup]
+2026-12-22T22:16:33.7141675Z ##[group]Run cd bin/resources
+2026-12-22T22:16:33.7161662Z ##[endgroup]
+2026-12-22T22:16:34.6063004Z ##[group]Run actions/cache@v6
+2026-12-22T22:16:34.6079353Z ##[endgroup]
+2026-12-22T22:16:36.9116940Z ##[group]Run call "%VCVARSPATH%" || exit /b
+2026-12-22T22:16:36.9117224Z [36;1mcall "%VCVARSPATH%" || exit /b[0m
+2026-12-22T22:16:36.9117425Z [36;1mset "PATH=%PATH:C:\Program Files\LLVM\bin;=%"[0m
+2026-12-22T22:16:36.9117659Z [36;1mset "PATH=%PATH:C:\Program Files (x86)\LLVM\bin;=%"[0m
+2026-12-22T22:16:36.9118120Z [36;1mcmake . -B build  "-DCMAKE_PREFIX_PATH=%cd%\deps" -DQT_BUILD=ON -DCMAKE_BUILD_TYPE=Release -DCMAKE_INTERPROCEDURAL_OPTIMIZATION=ON -DDISABLE_ADVANCE_SIMD=ON -G Ninja[0m
+2026-12-22T22:16:36.9137412Z shell: C:\Windows\system32\cmd.EXE /D /E:ON /V:OFF /S /C "CALL "{0}""
+2026-12-22T22:16:36.9137632Z env:
+2026-12-22T22:16:36.9137759Z   POWERSHELL_TELEMETRY_OPTOUT: 1
+2026-12-22T22:16:36.9138023Z   VCVARSPATH: C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Auxiliary\Build\vcvars64.bat
+2026-12-22T22:16:36.9138282Z ##[endgroup]
+2026-12-22T22:16:59.8404884Z ##[group]Run if "CMake"=="CMake" (
+2026-12-22T22:16:59.8405144Z [36;1mif "CMake"=="CMake" ([0m
+2026-12-22T22:16:59.8405294Z [36;1m  call "%VCVARSPATH%" || exit /b[0m
+2026-12-22T22:16:59.8405484Z [36;1m  set "PATH=%PATH:C:\Program Files\LLVM\bin;=%"[0m
+2026-12-22T22:16:59.8405721Z [36;1m  set "PATH=%PATH:C:\Program Files (x86)\LLVM\bin;=%"[0m
+2026-12-22T22:16:59.8405970Z [36;1m  cmake --build build --config Release || exit /b[0m
+2026-12-22T22:16:59.8406205Z [36;1m  cmake --install build --config Release || exit /b[0m
+2026-12-22T22:16:59.8406380Z [36;1m) else ([0m
+2026-12-22T22:16:59.8406592Z [36;1m  msbuild "PCSX2_qt.slnx" /m /v:m /p:Configuration="CMake" /p:Platform="x64" || exit /b[0m
+2026-12-22T22:16:59.8406825Z [36;1m)[0m
+2026-12-22T22:16:59.8407016Z [36;1mREM We can use Segoe UI Emoji so we don't need to bundle this[0m
+2026-12-22T22:16:59.8407240Z [36;1mdel bin\resources\fonts\Twemoji*[0m
+2026-12-22T22:16:59.8425348Z shell: C:\Windows\system32\cmd.EXE /D /E:ON /V:OFF /S /C "CALL "{0}""
+2026-12-22T22:16:59.8425554Z env:
+2026-12-22T22:16:59.8425679Z   POWERSHELL_TELEMETRY_OPTOUT: 1
+2026-12-22T22:16:59.8425925Z   VCVARSPATH: C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Auxiliary\Build\vcvars64.bat
+2026-12-22T22:16:59.8426180Z ##[endgroup]
+2026-12-22T22:17:22.8444823Z [353/938] Building ASM_MASM object common\CMakeFiles\common.dir\FastJmp.asm.obj
+2026-12-22T22:17:22.8655255Z Microsoft (R) Macro Assembler (x64) Version 14.52.37032.0
+2026-12-22T22:17:22.9016569Z Copyright (C) Microsoft Corporation.  All rights reserved.
+2026-12-22T22:17:22.9527768Z 
+2026-12-22T22:17:22.9778071Z MASM : warning A4018:invalid command-line option : /Zo
+2026-12-22T22:17:22.9901263Z MASM : warning A4018:invalid command-line option : /utf-8
+2026-12-22T22:17:22.9948123Z  Assembling: D:\a\pcsx2\pcsx2\common\FastJmp.asm
+2026-12-22T22:17:22.9993802Z [354/938] Building CXX object common\CMakeFiles\common.dir\Windows\WinThreads.cpp.obj
+2026-12-22T22:17:23.1036383Z [355/938] Building CXX object common\CMakeFiles\common.dir\YAML.cpp.obj
+2026-12-22T22:17:24.2225457Z [356/938] Building CXX object common\CMakeFiles\common.dir\Windows\WinMisc.cpp.obj
+2026-12-22T22:17:24.4483241Z [357/938] Building CXX object common\CMakeFiles\common.dir\HTTPDownloaderWinHTTP.cpp.obj
+2026-12-22T22:17:24.4491190Z FAILED: [code=2] common/CMakeFiles/common.dir/HTTPDownloaderWinHTTP.cpp.obj 
+2026-12-22T22:17:24.4648248Z "C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\bin\Hostx64\x64\cl.exe"  /nologo /TP -DCPUINFO_SUPPORTED_PLATFORM=1 -DCRT_SECURE_NO_DEPRECATE -DENABLE_OPENGL -DENABLE_VULKAN -DRYML_MACRO -DUNICODE -D_CRT_NONSTDC_NO_WARNINGS -D_CRT_SECURE_NO_WARNINGS -D_HAS_EXCEPTIONS=0 -D_ITERATOR_DEBUG_LEVEL=0 -D_M_X86=1 -D_SCL_SECURE_NO_WARNINGS -D_UNICODE -D__SSE4_1__=1 -ID:\a\pcsx2\pcsx2\common\..\3rdparty\include -ID:\a\pcsx2\pcsx2\common\.. -ID:\a\pcsx2\pcsx2\3rdparty\winwil\include -ID:\a\pcsx2\pcsx2\3rdparty\cpuinfo\include -ID:\a\pcsx2\pcsx2\3rdparty\fmt\include -ID:\a\pcsx2\pcsx2\3rdparty\fast_float\include -external:ID:\a\pcsx2\pcsx2\deps\include -external:W0 /DWIN32 /D_WINDOWS  -DFMT_USE_EXCEPTIONS=0 -DFMT_USE_RTTI=0 /O2 /Ob2 /DNDEBUG -std:c++20 -MD /GL /Zc:externConstexpr /Zc:__cplusplus /permissive- /Zc:preprocessor /Zo /utf-8 /Zi /YuD:/a/pcsx2/pcsx2/build/common/CMakeFiles/common.dir/cmake_pch.hxx /FpD:/a/pcsx2/pcsx2/build/common/CMakeFiles/common.dir/.//cmake_pch.cxx.pch /FID:/a/pcsx2/pcsx2/build/common/CMakeFiles/common.dir/cmake_pch.hxx /showIncludes /Focommon\CMakeFiles\common.dir\HTTPDownloaderWinHTTP.cpp.obj /Fdcommon\CMakeFiles\common.dir\common.pdb /FS -c D:\a\pcsx2\pcsx2\common\HTTPDownloaderWinHTTP.cpp
+2026-12-22T22:17:24.4662676Z D:\a\pcsx2\pcsx2\common/HTTPDownloaderWinHTTP.h(20): error C2555: 'HTTPDownloaderWinHttp::WaitForEvent': overriding virtual function return type differs and is not covariant from 'HTTPDownloader::WaitForEvent'
+2026-12-22T22:17:24.4755964Z D:\a\pcsx2\pcsx2\common/HTTPDownloader.h(80): note: see declaration of 'HTTPDownloader::WaitForEvent'
+2026-12-22T22:17:24.4831986Z D:\a\pcsx2\pcsx2\common\HTTPDownloaderWinHTTP.cpp(32): error C2672: 'std::make_unique': no matching overloaded function found
+2026-12-22T22:17:24.4948990Z C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\include\memory(3680): note: could be 'void std::make_unique(_Types ...)'
+2026-12-22T22:17:24.4992215Z D:\a\pcsx2\pcsx2\common\HTTPDownloaderWinHTTP.cpp(32): note: 'void std::make_unique(_Types ...)': could not deduce template argument for '__formal'
+2026-12-22T22:17:24.5004865Z C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\include\memory(3679): note: 'std::enable_if_t<false,int>' : Failed to specialize alias template
+2026-12-22T22:17:24.5006115Z C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\include\memory(3674): note: or       'std::unique_ptr<_Ty,std::default_delete<_Ty>> std::make_unique(const size_t)'
+2026-12-22T22:17:24.5007612Z D:\a\pcsx2\pcsx2\common\HTTPDownloaderWinHTTP.cpp(32): note: 'std::unique_ptr<_Ty,std::default_delete<_Ty>> std::make_unique(const size_t)': expects 1 arguments - 0 provided
+2026-12-22T22:17:24.5008775Z C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\include\memory(3669): note: or       'std::unique_ptr<_Ty,std::default_delete<_Ty>> std::make_unique(_Types ...)'
+2026-12-22T22:17:24.5009891Z D:\a\pcsx2\pcsx2\common\HTTPDownloaderWinHTTP.cpp(32): note: Failed to specialize function template 'std::unique_ptr<_Ty,std::default_delete<_Ty>> std::make_unique(_Types ...)'
+2026-12-22T22:17:24.5010790Z D:\a\pcsx2\pcsx2\common\HTTPDownloaderWinHTTP.cpp(32): note: With the following template arguments:
+2026-12-22T22:17:24.5011443Z D:\a\pcsx2\pcsx2\common\HTTPDownloaderWinHTTP.cpp(32): note: '_Ty=HTTPDownloaderWinHttp'
+2026-12-22T22:17:24.5012005Z D:\a\pcsx2\pcsx2\common\HTTPDownloaderWinHTTP.cpp(32): note: '_Types={}'
+2026-12-22T22:17:24.5012502Z D:\a\pcsx2\pcsx2\common\HTTPDownloaderWinHTTP.cpp(32): note: '__formal=0'
+2026-12-22T22:17:24.5013802Z D:\a\pcsx2\pcsx2\common\HTTPDownloaderWinHTTP.cpp(32): error C2512: 'std::unique_ptr<HTTPDownloaderWinHttp,std::default_delete<HTTPDownloaderWinHttp>>::unique_ptr': no appropriate default constructor available
+2026-12-22T22:17:24.5015506Z C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\include\memory(3427): note: could be 'std::unique_ptr<HTTPDownloaderWinHttp,std::default_delete<HTTPDownloaderWinHttp>>::unique_ptr(std::unique_ptr<_Ux,_Dx> &&) noexcept'
+2026-12-22T22:17:24.5017112Z D:\a\pcsx2\pcsx2\common\HTTPDownloaderWinHTTP.cpp(32): note: 'std::unique_ptr<HTTPDownloaderWinHttp,std::default_delete<HTTPDownloaderWinHttp>>::unique_ptr(std::unique_ptr<_Ux,_Dx> &&) noexcept': expects 1 arguments - 0 provided
+2026-12-22T22:17:24.5030665Z C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\include\memory(3419): note: or       'std::unique_ptr<HTTPDownloaderWinHttp,std::default_delete<HTTPDownloaderWinHttp>>::unique_ptr(std::unique_ptr<HTTPDownloaderWinHttp,std::default_delete<HTTPDownloaderWinHttp>> &&) noexcept'
+2026-12-22T22:17:24.5032925Z D:\a\pcsx2\pcsx2\common\HTTPDownloaderWinHTTP.cpp(32): note: 'std::unique_ptr<HTTPDownloaderWinHttp,std::default_delete<HTTPDownloaderWinHttp>>::unique_ptr(std::unique_ptr<HTTPDownloaderWinHttp,std::default_delete<HTTPDownloaderWinHttp>> &&) noexcept': expects 1 arguments - 0 provided
+2026-12-22T22:17:24.5034899Z C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\include\memory(3416): note: or       'std::unique_ptr<HTTPDownloaderWinHttp,std::default_delete<HTTPDownloaderWinHttp>>::unique_ptr(HTTPDownloaderWinHttp *,std::default_delete<HTTPDownloaderWinHttp> &&)'
+2026-12-22T22:17:24.5036837Z D:\a\pcsx2\pcsx2\common\HTTPDownloaderWinHTTP.cpp(32): note: 'std::unique_ptr<HTTPDownloaderWinHttp,std::default_delete<HTTPDownloaderWinHttp>>::unique_ptr(HTTPDownloaderWinHttp *,std::default_delete<HTTPDownloaderWinHttp> &&)': expects 2 arguments - 0 provided
+2026-12-22T22:17:24.5038726Z C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\include\memory(3411): note: or       'std::unique_ptr<HTTPDownloaderWinHttp,std::default_delete<HTTPDownloaderWinHttp>>::unique_ptr(HTTPDownloaderWinHttp *,_Dx &&) noexcept'
+2026-12-22T22:17:24.5039887Z         with
+2026-12-22T22:17:24.5040170Z         [
+2026-12-22T22:17:24.5040541Z             _Dx=std::default_delete<HTTPDownloaderWinHttp>
+2026-12-22T22:17:24.5040999Z         ]
+2026-12-22T22:17:24.5041901Z D:\a\pcsx2\pcsx2\common\HTTPDownloaderWinHTTP.cpp(32): note: 'std::unique_ptr<HTTPDownloaderWinHttp,std::default_delete<HTTPDownloaderWinHttp>>::unique_ptr(HTTPDownloaderWinHttp *,_Dx &&) noexcept': expects 2 arguments - 0 provided
+2026-12-22T22:17:24.5042816Z         with
+2026-12-22T22:17:24.5049031Z         with
+2026-12-22T22:17:24.5049236Z         [
+2026-12-22T22:17:24.5049486Z             _Dx=std::default_delete<HTTPDownloaderWinHttp>
+2026-12-22T22:17:24.5049781Z         ]
+2026-12-22T22:17:24.5050841Z C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\include\memory(3404): note: or       'std::unique_ptr<HTTPDownloaderWinHttp,std::default_delete<HTTPDownloaderWinHttp>>::unique_ptr(HTTPDownloaderWinHttp *) noexcept'
+2026-12-22T22:17:24.5053180Z D:\a\pcsx2\pcsx2\common\HTTPDownloaderWinHTTP.cpp(32): note: 'std::unique_ptr<HTTPDownloaderWinHttp,std::default_delete<HTTPDownloaderWinHttp>>::unique_ptr(HTTPDownloaderWinHttp *) noexcept': expects 1 arguments - 0 provided
+2026-12-22T22:17:24.5054584Z C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\include\memory(3394): note: or       'std::unique_ptr<HTTPDownloaderWinHttp,std::default_delete<HTTPDownloaderWinHttp>>::unique_ptr(std::nullptr_t) noexcept'
+2026-12-22T22:17:24.5055974Z D:\a\pcsx2\pcsx2\common\HTTPDownloaderWinHTTP.cpp(32): note: 'std::unique_ptr<HTTPDownloaderWinHttp,std::default_delete<HTTPDownloaderWinHttp>>::unique_ptr(std::nullptr_t) noexcept': expects 1 arguments - 0 provided
+2026-12-22T22:17:24.5057307Z C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\include\memory(3391): note: or       'std::unique_ptr<HTTPDownloaderWinHttp,std::default_delete<HTTPDownloaderWinHttp>>::unique_ptr(void) noexcept'
+2026-12-22T22:17:24.5058646Z D:\a\pcsx2\pcsx2\common\HTTPDownloaderWinHTTP.cpp(32): note: Failed to specialize function template 'std::unique_ptr<HTTPDownloaderWinHttp,std::default_delete<HTTPDownloaderWinHttp>>::unique_ptr(void) noexcept'
+2026-12-22T22:17:24.5059622Z D:\a\pcsx2\pcsx2\common\HTTPDownloaderWinHTTP.cpp(32): note: With the following template arguments:
+2026-12-22T22:17:24.5060278Z D:\a\pcsx2\pcsx2\common\HTTPDownloaderWinHTTP.cpp(32): note: '_Dx2=std::default_delete<HTTPDownloaderWinHttp>'
+2026-12-22T22:17:24.5060855Z D:\a\pcsx2\pcsx2\common\HTTPDownloaderWinHTTP.cpp(32): note: '__formal=0'
+2026-12-22T22:17:24.5061575Z D:\a\pcsx2\pcsx2\common\HTTPDownloaderWinHTTP.cpp(32): note: while trying to match the argument list '()'
+2026-12-22T22:17:24.5063098Z D:\a\pcsx2\pcsx2\common\HTTPDownloaderWinHTTP.cpp(36): error C2440: 'return': cannot convert from 'std::unique_ptr<HTTPDownloaderWinHttp,std::default_delete<HTTPDownloaderWinHttp>>' to 'std::unique_ptr<HTTPDownloader,std::default_delete<HTTPDownloader>>'
+2026-12-22T22:17:24.5064451Z D:\a\pcsx2\pcsx2\common\HTTPDownloaderWinHTTP.cpp(36): note: No user-defined-conversion operator available that can perform this conversion, or the operator cannot be called
+2026-12-22T22:17:24.5065633Z D:\a\pcsx2\pcsx2\common\HTTPDownloaderWinHTTP.cpp(223): warning C4858: discarding return value: This function returns whether the operation succeeded in modifying object state. It is dangerous to ignore the return value.
+2026-12-22T22:17:24.5066693Z [358/938] Building CXX object pcsx2\CMakeFiles\GS-sse4.dir\cmake_pch.cxx.obj
+2026-12-22T22:17:24.5067373Z [359/938] Linking CXX static library 3rdparty\D3D12MemAlloc\D3D12MemAlloc.lib
+2026-12-22T22:17:24.5683667Z [360/938] Building CXX object common\CMakeFiles\common.dir\Windows\WinHostSys.cpp.obj
+2026-12-22T22:17:24.6371552Z [361/938] Building CXX object pcsx2\CMakeFiles\GS-avx.dir\cmake_pch.cxx.obj
+2026-12-22T22:17:24.9832618Z [362/938] Building CXX object pcsx2\CMakeFiles\GS-avx2.dir\cmake_pch.cxx.obj
+2026-12-22T22:17:24.9834290Z ninja: build stopped: subcommand failed.
+2026-12-22T22:17:24.9958969Z ##[error]Process completed with exit code 2.
+2026-12-22T22:17:25.0149486Z Post job cleanup.
+2026-12-22T22:17:25.1413506Z [command]"C:\Program Files\Git\bin\git.exe" version
+2026-12-22T22:17:25.1709980Z git version 2.56.1.windows.2
+2026-12-22T22:17:25.1763314Z Temporarily overriding HOME='D:\a\_temp\9e2328a6-596f-44f8-867a-8a8e2462c9fd' before making global git config changes
+2026-12-22T22:17:25.1763746Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-22T22:17:25.1771428Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\pcsx2\pcsx2
+2026-12-22T22:17:25.2068637Z Removing SSH command configuration
+2026-12-22T22:17:25.2078299Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-22T22:17:25.2379197Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-22T22:17:25.7073232Z Removing HTTP extra header
+2026-12-22T22:17:25.7081733Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-22T22:17:25.7380753Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-22T22:17:26.4100379Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-22T22:17:26.8880778Z Removing credentials config 'D:\a\_temp\git-credentials-ad0dd05d-7a61-461c-a5b8-863938adb32c.config'
+2026-12-22T22:17:26.9056461Z Cleaning up orphan processes
+2026-12-22T22:17:26.9382252Z Terminate orphan process: pid (9248) (vctip)
+2026-12-22T22:17:26.9780472Z Terminate orphan process: pid (9052) (mspdbsrv)

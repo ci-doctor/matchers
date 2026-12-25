@@ -1,0 +1,176 @@
+﻿2026-12-14T19:08:35.6707127Z Current runner version: '2.338.2'
+2026-12-14T19:08:35.6726580Z ##[group]Runner Image Provisioner
+2026-12-14T19:08:35.6727141Z Hosted Compute Agent
+2026-12-14T19:08:35.6727818Z Version: 20261111.635
+2026-12-14T19:08:35.6728231Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-14T19:08:35.6728804Z Build Date: 2026-11-11T01:49:01Z
+2026-12-14T19:08:35.6729267Z Worker ID: {a3a178ae-10c9-44d3-a7cf-da658abd8470}
+2026-12-14T19:08:35.6729697Z Region: centralus
+2026-12-14T19:08:38.0319249Z [36;1m  const cachePaths = (process.env.INPUT_CACHE_PATHS || "").trim() || defaultCachePaths;[0m
+2026-12-14T19:08:38.0320634Z [36;1m  const manifestPaths = (process.env.INPUT_MANIFEST_PATHS || "").trim() || defaultManifestPaths;[0m
+2026-12-14T19:08:38.0322024Z [36;1m  const delim = `EOF_${crypto.randomBytes(8).toString("hex")}`;[0m
+2026-12-14T19:08:38.0322818Z [36;1m[0m
+2026-12-14T19:08:38.0323310Z [36;1m  const lines = [[0m
+2026-12-14T19:08:38.0323907Z [36;1m    `package-manager=${pm}`,[0m
+2026-12-14T19:08:38.0324592Z [36;1m    `use-corepack=${useCorepack}`,[0m
+2026-12-14T19:08:38.0325314Z [36;1m    `corepack-home=${corepackHome}`,[0m
+2026-12-14T19:08:38.0326034Z [36;1m    `corepack-key=${corepackKey}`,[0m
+2026-12-14T19:08:38.0326717Z [36;1m    `shim-dir=${shimDir}`,[0m
+2026-12-14T19:08:38.0327364Z [36;1m    `lockfile=${lockfile}`,[0m
+2026-12-14T19:08:38.0328254Z [36;1m    `cache-paths<<${delim}\n${cachePaths}\n${delim}`,[0m
+2026-12-14T19:08:38.0329158Z [36;1m    `manifest-paths<<${delim}\n${manifestPaths}\n${delim}`,[0m
+2026-12-14T19:08:38.0329936Z [36;1m  ];[0m
+2026-12-14T19:08:38.0330702Z [36;1m  fs.appendFileSync(process.env.GITHUB_OUTPUT, lines.join("\n") + "\n");[0m
+2026-12-14T19:08:38.0331580Z [36;1m'[0m
+2026-12-14T19:08:38.0366304Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-14T19:08:38.0367061Z env:
+2026-12-14T19:08:38.0367548Z   INPUT_WORKING_DIRECTORY: .
+2026-12-14T19:08:38.0368313Z   INPUT_CACHE_PATHS: 
+2026-12-14T19:08:38.0368857Z   INPUT_MANIFEST_PATHS: 
+2026-12-14T19:08:38.0369406Z ##[endgroup]
+2026-12-14T19:08:38.2431989Z ##[end-action id=__SBoudrias_fast-setup-node.detect;outcome=success;conclusion=success;duration_ms=229]
+2026-12-14T19:08:38.2438119Z ##[start-action display=Restore node_modules cache;id=__SBoudrias_fast-setup-node.cache-node-modules]
+2026-12-14T19:08:38.3424232Z ##[group]Run actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+2026-12-14T19:08:38.3425069Z with:
+2026-12-14T19:08:38.3425788Z   path: ./**/node_modules
+!./**/node_modules/**/node_modules
+./.yarn/install-state.gz
+2026-12-14T19:08:38.3427224Z   key: node-modules-yarn-Linux-X64-00000000000000000000000000000000
+2026-12-14T19:08:38.3428600Z   enableCrossOsArchive: false
+2026-12-14T19:08:38.3429202Z   fail-on-cache-miss: false
+2026-12-14T19:08:38.3429760Z   lookup-only: false
+2026-12-14T19:08:38.3430279Z ##[endgroup]
+2026-12-14T19:08:38.6276958Z Cache hit for: node-modules-yarn-Linux-X64-54e8eca740ea708f981bba3086e545ba098f2ad58f35b2ff847b4b21aceebf2f
+2026-12-14T19:08:39.7779319Z Received 104857600 of 128414343 (81.7%), 100.0 MBs/sec
+2026-12-14T19:08:39.9242806Z Received 128414343 of 128414343 (100.0%), 106.6 MBs/sec
+2026-12-14T19:08:39.9244195Z Cache Size: ~122 MB (128414343 B)
+2026-12-14T19:08:39.9293185Z [command]/usr/bin/tar -xf /home/runner/work/_temp/3627b525-393e-413b-af50-c907b3d3ba0f/cache.tzst -P -C /home/runner/work/Inquirer.js/Inquirer.js --use-compress-program unzstd
+2026-12-14T19:08:41.1126073Z Cache restored successfully
+2026-12-14T19:08:41.1342449Z Cache restored from key: node-modules-yarn-Linux-X64-00000000000000000000000000000000
+2026-12-14T19:08:41.1526314Z ##[end-action id=__SBoudrias_fast-setup-node.cache-node-modules;outcome=success;conclusion=success;duration_ms=2908]
+2026-12-14T19:08:41.1529690Z ##[start-action display=Restore Corepack cache;id=__SBoudrias_fast-setup-node.cache-corepack]
+2026-12-14T19:08:41.1575860Z ##[group]Run actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+2026-12-14T19:08:41.1576154Z with:
+2026-12-14T19:08:41.1576294Z   path: /home/runner/.cache/node/corepack
+2026-12-14T19:08:41.1576503Z   key: corepack-Linux-X64-yarn-4.19.0-411f848541d3f82d
+2026-12-14T19:08:41.1576709Z   enableCrossOsArchive: false
+2026-12-14T19:08:41.1576867Z   fail-on-cache-miss: false
+2026-12-14T19:08:41.1577036Z   lookup-only: false
+2026-12-14T19:08:41.1577187Z ##[endgroup]
+2026-12-14T19:08:41.3765270Z Cache hit for: corepack-Linux-X64-yarn-4.19.0-411f848541d3f82d
+2026-12-14T19:08:41.8684784Z Received 1297180 of 1297180 (100.0%), 3.7 MBs/sec
+2026-12-14T19:08:41.8685262Z Cache Size: ~1 MB (1297180 B)
+2026-12-14T19:08:41.8702402Z [command]/usr/bin/tar -xf /home/runner/work/_temp/c5e4b4d1-ba9c-4e2c-b7a9-eb156b949053/cache.tzst -P -C /home/runner/work/Inquirer.js/Inquirer.js --use-compress-program unzstd
+2026-12-14T19:08:41.8807211Z Cache restored successfully
+2026-12-14T19:08:41.8858603Z Cache restored from key: corepack-Linux-X64-yarn-4.19.0-411f848541d3f82d
+2026-12-14T19:08:41.8932327Z ##[end-action id=__SBoudrias_fast-setup-node.cache-corepack;outcome=success;conclusion=success;duration_ms=740]
+2026-12-14T19:08:41.8935864Z ##[start-action display=Enable Corepack shim;id=__SBoudrias_fast-setup-node.enable-corepack]
+2026-12-14T19:08:41.8954771Z ##[group]Run if command -v corepack >/dev/null 2>&1; then
+2026-12-14T19:08:41.8955043Z [36;1mif command -v corepack >/dev/null 2>&1; then[0m
+2026-12-14T19:08:41.8955293Z [36;1m  corepack enable --install-directory "$SHIM_DIR" "$PM"[0m
+2026-12-14T19:08:41.8955531Z [36;1m  printf 'enabled=true\n' >> "$GITHUB_OUTPUT"[0m
+2026-12-14T19:08:41.8955715Z [36;1melse[0m
+2026-12-14T19:08:41.8955909Z [36;1m  printf 'enabled=false\n' >> "$GITHUB_OUTPUT"[0m
+2026-12-14T19:08:41.8956153Z [36;1mfi[0m
+2026-12-14T19:08:41.8983519Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-14T19:08:41.8983722Z env:
+2026-12-14T19:08:41.8983843Z   PM: yarn
+2026-12-14T19:08:41.8984009Z   SHIM_DIR: /home/runner/work/_temp/fast-setup-node-shims
+2026-12-14T19:08:41.8984199Z ##[endgroup]
+2026-12-14T19:08:42.0060859Z ##[end-action id=__SBoudrias_fast-setup-node.enable-corepack;outcome=success;conclusion=success;duration_ms=112]
+2026-12-14T19:08:42.0063699Z ##[start-action display=Setup Node.js;id=__SBoudrias_fast-setup-node.setup-node]
+2026-12-14T19:08:42.0102239Z ##[group]Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+2026-12-14T19:08:42.0102472Z with:
+2026-12-14T19:08:42.0102608Z   node-version: 24
+2026-12-14T19:08:42.0102756Z   package-manager-cache: false
+2026-12-14T19:08:42.0102916Z   check-latest: false
+2026-12-14T19:08:42.0104253Z   token: ***
+2026-12-14T19:08:42.0104384Z ##[endgroup]
+2026-12-14T19:08:42.0974024Z Found in cache @ /opt/hostedtoolcache/node/24.22.3/x64
+2026-12-14T19:08:42.1605159Z ##[group]Environment details
+2026-12-14T19:08:42.4638367Z node: v24.22.3
+2026-12-14T19:08:42.4638656Z npm: 11.19.1
+2026-12-14T19:08:42.4638844Z yarn: 1.22.22
+2026-12-14T19:08:42.4639568Z ##[endgroup]
+2026-12-14T19:08:42.4729502Z ##[end-action id=__SBoudrias_fast-setup-node.setup-node;outcome=success;conclusion=success;duration_ms=466]
+2026-12-14T19:08:42.4732701Z ##[start-action display=Activate Corepack shim on PATH;id=__SBoudrias_fast-setup-node.__run]
+2026-12-14T19:08:42.4768094Z ##[group]Run if [ "$ALREADY_ENABLED" != "true" ]; then
+2026-12-14T19:08:42.4768421Z [36;1mif [ "$ALREADY_ENABLED" != "true" ]; then[0m
+2026-12-14T19:08:42.4768666Z [36;1m  if command -v corepack >/dev/null 2>&1; then[0m
+2026-12-14T19:08:42.4768928Z [36;1m    corepack enable --install-directory "$SHIM_DIR" "$PM"[0m
+2026-12-14T19:08:42.4769123Z [36;1m  else[0m
+2026-12-14T19:08:42.4769430Z [36;1m    echo "::error::Corepack is required to activate '$PM' from packageManager in package.json, but corepack was not found on PATH."[0m
+2026-12-14T19:08:42.4769763Z [36;1m    exit 1[0m
+2026-12-14T19:08:42.4769891Z [36;1m  fi[0m
+2026-12-14T19:08:42.4770009Z [36;1mfi[0m
+2026-12-14T19:08:42.4770252Z [36;1mnode -e "require('node:fs').appendFileSync(process.env.GITHUB_PATH, process.env.SHIM_DIR + '\n')"[0m
+2026-12-14T19:08:42.4805988Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-14T19:08:42.4806196Z env:
+2026-12-14T19:08:42.4806314Z   PM: yarn
+2026-12-14T19:08:42.4806478Z   SHIM_DIR: /home/runner/work/_temp/fast-setup-node-shims
+2026-12-14T19:08:42.4806670Z   ALREADY_ENABLED: true
+2026-12-14T19:08:42.4806806Z ##[endgroup]
+2026-12-14T19:08:42.5069758Z ##[end-action id=__SBoudrias_fast-setup-node.__run;outcome=success;conclusion=success;duration_ms=33]
+2026-12-14T19:08:42.5072979Z ##[start-action display=Populate Corepack cache;id=__SBoudrias_fast-setup-node.__run_2]
+2026-12-14T19:08:42.5079561Z ##[end-action id=__SBoudrias_fast-setup-node.__run_2;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-12-14T19:08:42.5081047Z ##[start-action display=Save Corepack cache;id=__SBoudrias_fast-setup-node.__actions_cache]
+2026-12-14T19:08:42.5084842Z ##[end-action id=__SBoudrias_fast-setup-node.__actions_cache;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-12-14T19:08:42.5086238Z ##[start-action display=Resolve package manager cache folder;id=__SBoudrias_fast-setup-node.pm-cache-dir]
+2026-12-14T19:08:42.5089215Z ##[end-action id=__SBoudrias_fast-setup-node.pm-cache-dir;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-12-14T19:08:42.5090351Z ##[start-action display=Restore package manager cache;id=__SBoudrias_fast-setup-node.cache-pm]
+2026-12-14T19:08:42.5092688Z ##[end-action id=__SBoudrias_fast-setup-node.cache-pm;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-12-14T19:08:42.5094233Z ##[start-action display=Install dependencies;id=__SBoudrias_fast-setup-node.__run_3]
+2026-12-14T19:08:42.5096638Z ##[end-action id=__SBoudrias_fast-setup-node.__run_3;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-12-14T19:08:42.5097875Z ##[start-action display=Save node_modules cache;id=__SBoudrias_fast-setup-node.__actions_cache_2]
+2026-12-14T19:08:42.5100199Z ##[end-action id=__SBoudrias_fast-setup-node.__actions_cache_2;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-12-14T19:08:42.5101230Z ##[start-action display=Save package manager cache;id=__SBoudrias_fast-setup-node.__actions_cache_3]
+2026-12-14T19:08:42.5104461Z ##[end-action id=__SBoudrias_fast-setup-node.__actions_cache_3;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-12-14T19:08:42.5105548Z ##[start-action display=Add node_modules/.bin to PATH;id=__SBoudrias_fast-setup-node.__run_4]
+2026-12-14T19:08:42.5119893Z ##[group]Run node -e "const fs = require('node:fs'); const p = require('node:path').resolve('node_modules/.bin'); if (fs.existsSync(p)) fs.appendFileSync(process.env.GITHUB_PATH, p + '\n')"
+2026-12-14T19:08:42.5120697Z [36;1mnode -e "const fs = require('node:fs'); const p = require('node:path').resolve('node_modules/.bin'); if (fs.existsSync(p)) fs.appendFileSync(process.env.GITHUB_PATH, p + '\n')"[0m
+2026-12-14T19:08:42.5147492Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-14T19:08:42.5147837Z ##[endgroup]
+2026-12-14T19:08:42.5392892Z ##[end-action id=__SBoudrias_fast-setup-node.__run_4;outcome=success;conclusion=success;duration_ms=28]
+2026-12-14T19:08:42.5437617Z ##[group]Run jq -r 'if .pull_request
+2026-12-14T19:08:42.5438040Z [36;1mjq -r 'if .pull_request[0m
+2026-12-14T19:08:42.5438248Z [36;1m       then if .pull_request.user.login == "dependabot[bot]"[0m
+2026-12-14T19:08:42.5438467Z [36;1m            then empty[0m
+2026-12-14T19:08:42.5438703Z [36;1m            else .pull_request.title + " (#" + (.pull_request.number | tostring) + ")" end[0m
+2026-12-14T19:08:42.5439017Z [36;1m       elif .before and (.before != "0000000000000000000000000000000000000000")[0m
+2026-12-14T19:08:42.5439249Z [36;1m       then .commits[]?[0m
+2026-12-14T19:08:42.5439506Z [36;1m         | select((.author.username // .author.email // "") | test("dependabot") | not)[0m
+2026-12-14T19:08:42.5439769Z [36;1m         | .message | split("\n")[0][0m
+2026-12-14T19:08:42.5439966Z [36;1m       else empty end' "$GITHUB_EVENT_PATH" |[0m
+2026-12-14T19:08:42.5440165Z [36;1m  while IFS= read -r subject; do[0m
+2026-12-14T19:08:42.5440379Z [36;1m    printf '%s\n' "$subject" | commitlint[0m
+2026-12-14T19:08:42.5440552Z [36;1m  done[0m
+2026-12-14T19:08:42.5470842Z shell: /usr/bin/bash -e {0}
+2026-12-14T19:08:42.5471000Z ##[endgroup]
+2026-12-14T19:08:42.7758032Z [90m⧗[39m   --- input ---
+2026-12-14T19:08:42.7758567Z [1mLoop changes (#2539)[22m
+2026-12-14T19:08:42.7758935Z [31m✖[39m   subject may not be empty [90m[subject-empty][39m
+2026-12-14T19:08:42.7759259Z [31m✖[39m   type may not be empty [90m[type-empty][39m
+2026-12-14T19:08:42.7759404Z 
+2026-12-14T19:08:42.7759555Z [1m[31m✖[39m   found 2 problems, 0 warnings[22m
+2026-12-14T19:08:42.7760256Z ⓘ   Get help: https://github.com/conventional-changelog/commitlint/#what-is-commitlint
+2026-12-14T19:08:42.7760488Z 
+2026-12-14T19:08:42.7835389Z ##[error]Process completed with exit code 1.
+2026-12-14T19:08:42.8012200Z Post job cleanup.
+2026-12-14T19:08:42.8015080Z ##[start-action display=Setup Node.js;id=__cde81265-825d-42a4-b333-cf7a74e0b3d4.setup-node]
+2026-12-14T19:08:42.8016919Z ##[end-action id=__cde81265-825d-42a4-b333-cf7a74e0b3d4.setup-node;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-12-14T19:08:42.8089908Z Post job cleanup.
+2026-12-14T19:08:42.8682233Z [command]/usr/bin/git version
+2026-12-14T19:08:42.8714731Z git version 2.56.1
+2026-12-14T19:08:42.8736907Z Temporarily overriding HOME='/home/runner/work/_temp/fd643686-6d93-45c1-b51c-d1a6d3af01be' before making global git config changes
+2026-12-14T19:08:42.8738178Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-14T19:08:42.8740562Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/Inquirer.js/Inquirer.js
+2026-12-14T19:08:42.8771794Z Removing SSH command configuration
+2026-12-14T19:08:42.8775844Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-14T19:08:42.8808615Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-14T19:08:42.9039391Z Removing HTTP extra header
+2026-12-14T19:08:42.9043465Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-14T19:08:42.9076222Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-14T19:08:42.9301039Z Removing includeIf entries pointing to credentials config files
+2026-12-14T19:08:42.9306756Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-14T19:08:42.9333984Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-14T19:08:42.9681859Z Cleaning up orphan processes
