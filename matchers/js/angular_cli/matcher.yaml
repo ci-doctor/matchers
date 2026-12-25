@@ -6,7 +6,8 @@ description: >-
 tags: [js, build]
 match:
   all:
-    - regex: '\bNG\d{1,4}: '
+    # NG0xxx are runtime errors: tests log them and still pass.
+    - regex: '\bNG[1-9]\d{0,3}: '
     # A build that only warns (NG8107, NG8113) passes.
     - not: {regex: '(warning|\[WARNING\]) NG\d'}
 window: {after: 6}
