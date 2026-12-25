@@ -1,0 +1,14 @@
+schema: 1
+id: deno
+description: >-
+  A Deno test failure - each ERRORS entry names the test and its file:line, with the assertion
+  below; the last line counts the failures.
+tags: [js, test]
+match:
+  all:
+    - regex: '^ ?ERRORS ?$'
+    - followed_by: {regex: '^FAILED \| \d+ passed', within: 500}
+window:
+  until: {regex: '^FAILED \| \d+ passed'}
+  max_lines: 400
+  condense: {regex: '=> \S+:\d+:\d+$|^error: |^\s+at .*(file://|\.tsx?:\d+)|^\s*[-+] |^FAILED \|'}

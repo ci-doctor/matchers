@@ -1,0 +1,19 @@
+schema: 1
+id: ctest
+description: >-
+  CTest, CMake's test driver - a test program that failed, timed out or crashed
+  (`***Failed`, `***Timeout`, `***Exception`), its output when shown, and the closing list
+  of failed tests. The build itself succeeded.
+tags: [c, test]
+variants:
+  test:
+    match: {regex: '^\s*\d+/\d+ Test\s+#\d+: .*\*\*\*(Failed|Timeout|Exception|Not Run\s+\d)'}
+    window:
+      while: {not: {regex: '^\s*(Start\s+\d+: |\d+/\d+ Test\s+#\d+: |\d+% tests passed)'}}
+      max_lines: 150
+      condense: {regex: '\*\*\*|[Ee]rror|ERROR|FAIL|[Ff]ail(ed|ure)|[Aa]ssert|Expected|Actual|Which is|: line \d+|\.\w+[:(]\d+'}
+  summary:
+    match: {regex: '^\s*The following tests FAILED:$'}
+    window:
+      while: {regex: '^\s+\d+ - |^\s*$|The following tests FAILED:$|^Errors while running CTest$'}
+      max_lines: 100

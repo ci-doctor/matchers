@@ -1,0 +1,979 @@
+﻿2026-11-28T08:50:33.5564933Z Current runner version: '2.338.2'
+2026-11-28T08:50:33.5663575Z ##[group]Runner Image Provisioner
+2026-11-28T08:50:33.5664345Z Hosted Compute Agent
+2026-11-28T08:50:33.5664826Z Version: 20261111.635
+2026-11-28T08:50:33.5665331Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-11-28T08:50:33.5665931Z Build Date: 2026-11-11T01:49:01Z
+2026-11-28T08:50:33.5666506Z Worker ID: {7b77635c-f37c-4257-a0f9-3fdcdff6cd67}
+2026-11-28T08:50:33.5667124Z Region: us-east-1
+2026-11-28T08:50:35.4980252Z ##[group]Run actions/checkout@v7
+2026-11-28T08:50:35.4981326Z with:
+2026-11-28T08:50:35.4982156Z   repository: ROBERT-MCDOWELL/ruffle
+2026-11-28T08:50:35.4989453Z   token: ***
+2026-11-28T08:50:35.4990236Z   ssh-strict: true
+2026-11-28T08:50:35.4990990Z   ssh-user: git
+2026-11-28T08:50:35.5000270Z ##[endgroup]
+2026-11-28T08:50:41.7602359Z ##[group]Run actions/setup-node@v7
+2026-11-28T08:50:41.7602616Z with:
+2026-11-28T08:50:41.7602850Z   node-version: 24
+2026-11-28T08:50:41.7603049Z   cache: npm
+2026-11-28T08:50:41.7603354Z   cache-dependency-path: web/package-lock.json
+2026-11-28T08:50:41.7603643Z   check-latest: false
+2026-11-28T08:50:41.7606000Z ##[endgroup]
+2026-11-28T08:50:45.7615639Z ##[group]Run actions/download-artifact@v8
+2026-11-28T08:50:45.7615916Z with:
+2026-11-28T08:50:45.7616123Z   name: selfhosted-dist
+2026-11-28T08:50:45.7616383Z   path: web/packages/selfhosted/dist
+2026-11-28T08:50:45.7616645Z   merge-multiple: false
+2026-11-28T08:50:45.7616874Z   repository: ROBERT-MCDOWELL/ruffle
+2026-11-28T08:50:45.7617824Z ##[endgroup]
+2026-11-28T08:50:46.3223364Z ##[group]Run npm ci
+2026-11-28T08:50:46.3223724Z [36;1mnpm ci[0m
+2026-11-28T08:50:46.3224074Z [36;1mnpm run wdio -- --headless --parallel --chrome[0m
+2026-11-28T08:50:46.6663393Z shell: /usr/bin/bash -l {0}
+2026-11-28T08:50:46.6663710Z ##[endgroup]
+2026-11-28T08:52:02.7450360Z [0-35] [Console] [debug] [WDIO] newShadowRoot node node true node
+2026-11-28T08:52:03.0069166Z [0-35] [Console] [info] "color: whitesmoke; background: #444"INFO"color: gray; font-style: italic" web/src/lib.rs:1416"color: inherit" Ruffle WASM module has been initialized
+2026-11-28T08:52:03.0503590Z [0-36] [Console] [debug] [WDIO] newShadowRoot node node false node
+2026-11-28T08:52:03.0825622Z [0-36] [Console] [debug] [WDIO] newShadowRoot node node true node
+2026-11-28T08:52:03.4998387Z [0-36] [Console] [info] "color: whitesmoke; background: #444"INFO"color: gray; font-style: italic" web/src/lib.rs:1416"color: inherit" Ruffle WASM module has been initialized
+2026-11-28T08:52:03.8730557Z [0-35] [Console] [info] "background: #37528C; color: #FFAD33"New Ruffle instance created (Version: local 0.7.1 | WebAssembly extensions: ON | Used renderer: wgpu-webgl)
+2026-11-28T08:52:04.0367461Z [0-35] [Console] [debug] [WDIO] removeShadowRoot node
+2026-11-28T08:52:04.0462794Z [0-35] [Console] [info] Ruffle instance destroyed.
+2026-11-28T08:52:04.0629412Z [0-35] [Console] [info] Loading SWF file /test_assets/example.swf
+2026-11-28T08:52:04.0677480Z [0-35] [Console] [error] Serious error occurred loading SWF file: TypeError: Cannot read properties of null (reading 'stream_from')
+2026-11-28T08:52:04.0714945Z [0-35] [Console] [error] Error: Failed to begin SWF load: TypeError: Cannot read properties of null (reading 'stream_from')
+2026-11-28T08:52:04.2474276Z [0-36] [Console] [info] "background: #37528C; color: #FFAD33"New Ruffle instance created (Version: local 0.7.1 | WebAssembly extensions: ON | Used renderer: wgpu-webgl)
+2026-11-28T08:52:04.2606104Z [0-37] [Console] [debug] [WDIO] newShadowRoot node node false node
+2026-11-28T08:52:04.2704554Z [0-37] [Console] [debug] [WDIO] newShadowRoot node node true node
+2026-11-28T08:52:04.4220085Z [0-38] [Console] [debug] [WDIO] newShadowRoot node node false node
+2026-11-28T08:52:04.4345351Z [0-38] [Console] [debug] [WDIO] newShadowRoot node node true node
+2026-11-28T08:52:04.4419137Z [0-35] PASSED in chrome - file:///test/polyfill/remove_object/test.ts
+2026-11-28T08:52:04.5547023Z [0-37] [Console] [info] "color: whitesmoke; background: #444"INFO"color: gray; font-style: italic" web/src/lib.rs:1416"color: inherit" Ruffle WASM module has been initialized
+2026-11-28T08:52:04.6091735Z [0-36] PASSED in chrome - file:///test/polyfill/spl/test.ts
+2026-11-28T08:52:04.7007905Z [0-38] [Console] [info] "color: whitesmoke; background: #444"INFO"color: gray; font-style: italic" web/src/lib.rs:1416"color: inherit" Ruffle WASM module has been initialized
+2026-11-28T08:52:05.4110155Z [0-37] [Console] [info] "background: #37528C; color: #FFAD33"New Ruffle instance created (Version: local 0.7.1 | WebAssembly extensions: ON | Used renderer: wgpu-webgl)
+2026-11-28T08:52:05.6116657Z [0-37] [Console] [info] Loading SWF file /test_assets/example.swf
+2026-11-28T08:52:05.6590283Z [0-38] [Console] [info] "background: #37528C; color: #FFAD33"New Ruffle instance created (Version: local 0.7.1 | WebAssembly extensions: ON | Used renderer: wgpu-webgl)
+2026-11-28T08:52:05.8799546Z [0-38] [Console] [info] Loading SWF file /test_assets/example_extension_insensitive.SwF
+2026-11-28T08:52:05.9890375Z [0-37] PASSED in chrome - file:///test/polyfill/spoofing/test.ts
+2026-11-28T08:52:06.0190015Z [0-38] [Console] [info] [trace] Hello from Flash!
+2026-11-28T08:52:06.4605116Z [0-40] RUNNING in chrome - file:///test/polyfill/swf_extension_with_get/test.ts
+2026-11-28T08:52:06.4819671Z [0-38] PASSED in chrome - file:///test/polyfill/swf_extension_insensitive/test.ts
+2026-11-28T08:52:06.8079990Z [0-39] RUNNING in chrome - file:///test/polyfill/swf_extension_with_fragment/test.ts
+2026-11-28T08:52:07.9354369Z [0-41] RUNNING in chrome - file:///test/js_api/exposed.ts
+2026-11-28T08:52:08.0423775Z [0-40] [Console] [debug] [WDIO] newShadowRoot node node false node
+2026-11-28T08:52:08.0599793Z [0-40] [Console] [debug] [WDIO] newShadowRoot node node true node
+2026-11-28T08:52:08.3261178Z [0-40] [Console] [info] "color: whitesmoke; background: #444"INFO"color: gray; font-style: italic" web/src/lib.rs:1416"color: inherit" Ruffle WASM module has been initialized
+2026-11-28T08:52:08.4494604Z [0-42] RUNNING in chrome - file:///test/js_api/load.ts
+2026-11-28T08:52:08.4610555Z [0-39] [Console] [debug] [WDIO] newShadowRoot node node false node
+2026-11-28T08:52:08.4753535Z [0-39] [Console] [debug] [WDIO] newShadowRoot node node true node
+2026-11-28T08:52:08.7620752Z [0-39] [Console] [info] "color: whitesmoke; background: #444"INFO"color: gray; font-style: italic" web/src/lib.rs:1416"color: inherit" Ruffle WASM module has been initialized
+2026-11-28T08:52:09.2703106Z [0-40] [Console] [info] "background: #37528C; color: #FFAD33"New Ruffle instance created (Version: local 0.7.1 | WebAssembly extensions: ON | Used renderer: wgpu-webgl)
+2026-11-28T08:52:09.4985722Z [0-40] [Console] [info] Loading SWF file /test_assets/example.swf?foo=bar
+2026-11-28T08:52:09.5782988Z [0-39] [Console] [info] "background: #37528C; color: #FFAD33"New Ruffle instance created (Version: local 0.7.1 | WebAssembly extensions: ON | Used renderer: wgpu-webgl)
+2026-11-28T08:52:09.7242416Z [0-40] [Console] [info] [trace] Hello from Flash!
+2026-11-28T08:52:09.7788791Z [0-39] [Console] [info] Loading SWF file /test_assets/example.swf#foo
+2026-11-28T08:52:09.8639841Z [0-41] [Console] [debug] [WDIO] newShadowRoot node node false node
+2026-11-28T08:52:09.8659774Z [0-41] [Console] [debug] [WDIO] newShadowRoot node node true node
+2026-11-28T08:52:09.8975295Z [0-39] [Console] [info] [trace] Hello from Flash!
+2026-11-28T08:52:10.0290148Z [0-40] PASSED in chrome - file:///test/polyfill/swf_extension_with_get/test.ts
+2026-11-28T08:52:10.1438471Z [0-41] PASSED in chrome - file:///test/js_api/exposed.ts
+2026-11-28T08:52:10.2101297Z [0-42] [Console] [debug] [WDIO] newShadowRoot node node false node
+2026-11-28T08:52:10.2121216Z [0-42] [Console] [debug] [WDIO] newShadowRoot node node true node
+2026-11-28T08:52:10.2315283Z [0-39] PASSED in chrome - file:///test/polyfill/swf_extension_with_fragment/test.ts
+2026-11-28T08:52:10.5936864Z [0-42] [Console] [info] "color: whitesmoke; background: #444"INFO"color: gray; font-style: italic" web/src/lib.rs:1416"color: inherit" Ruffle WASM module has been initialized
+2026-11-28T08:52:11.4487479Z [0-42] [Console] [info] "background: #37528C; color: #FFAD33"New Ruffle instance created (Version: local 0.7.1 | WebAssembly extensions: ON | Used renderer: wgpu-webgl)
+2026-11-28T08:52:11.6440416Z [0-42] [Console] [info] Loading SWF file /test_assets/example.swf
+2026-11-28T08:52:11.8249099Z [0-42] [Console] [info] [trace] Hello from Flash!
+2026-11-28T08:52:12.0466738Z [0-43] RUNNING in chrome - file:///test/js_api/metadata.ts
+2026-11-28T08:52:12.0900629Z [0-44] RUNNING in chrome - file:///test/integration_tests/context_menu/test.ts
+2026-11-28T08:52:12.1629923Z [0-42] PASSED in chrome - file:///test/js_api/load.ts
+2026-11-28T08:52:12.2409741Z [0-45] RUNNING in chrome - file:///test/integration_tests/context_menu_escaping_body/test.ts
+2026-11-28T08:52:13.4536994Z [0-43] [Console] [debug] [WDIO] newShadowRoot node node false node
+2026-11-28T08:52:13.4801325Z [0-43] [Console] [debug] [WDIO] newShadowRoot node node true node
+2026-11-28T08:52:13.7097719Z [0-45] [Console] [debug] [WDIO] newShadowRoot node node false node
+2026-11-28T08:52:13.7582275Z [0-44] [Console] [debug] [WDIO] newShadowRoot node node false node
+2026-11-28T08:52:13.7609673Z [0-44] [Console] [debug] [WDIO] newShadowRoot node node true node
+2026-11-28T08:52:13.7610825Z [0-45] [Console] [debug] [WDIO] newShadowRoot node node true node
+2026-11-28T08:52:13.9930562Z [0-43] [Console] [info] "color: whitesmoke; background: #444"INFO"color: gray; font-style: italic" web/src/lib.rs:1416"color: inherit" Ruffle WASM module has been initialized
+2026-11-28T08:52:14.0400157Z [0-45] [Console] [info] "color: whitesmoke; background: #444"INFO"color: gray; font-style: italic" web/src/lib.rs:1416"color: inherit" Ruffle WASM module has been initialized
+2026-11-28T08:52:14.0713071Z [0-44] [Console] [info] "color: whitesmoke; background: #444"INFO"color: gray; font-style: italic" web/src/lib.rs:1416"color: inherit" Ruffle WASM module has been initialized
+2026-11-28T08:52:14.8133899Z [0-43] [Console] [info] "background: #37528C; color: #FFAD33"New Ruffle instance created (Version: local 0.7.1 | WebAssembly extensions: ON | Used renderer: wgpu-webgl)
+2026-11-28T08:52:14.8808415Z [0-46] RUNNING in chrome - file:///test/integration_tests/context_menu_position/test.ts
+2026-11-28T08:52:14.8839773Z [0-45] [Console] [info] "background: #37528C; color: #FFAD33"New Ruffle instance created (Version: local 0.7.1 | WebAssembly extensions: ON | Used renderer: wgpu-webgl)
+2026-11-28T08:52:14.9155763Z [0-44] [Console] [info] "background: #37528C; color: #FFAD33"New Ruffle instance created (Version: local 0.7.1 | WebAssembly extensions: ON | Used renderer: wgpu-webgl)
+2026-11-28T08:52:15.0039827Z [0-43] [Console] [info] Loading SWF file /test_assets/example.swf
+2026-11-28T08:52:15.0703780Z [0-45] [Console] [info] Loading SWF file test.swf
+2026-11-28T08:52:15.0967087Z [0-43] [Console] [info] [trace] Hello from Flash!
+2026-11-28T08:52:15.1151879Z [0-44] [Console] [info] Loading SWF file test.swf
+2026-11-28T08:52:15.2152507Z [0-45] [Console] [info] [trace] Loaded!
+2026-11-28T08:52:15.3084355Z [0-44] [Console] [info] [trace] Loaded!
+2026-11-28T08:52:15.4340989Z [0-43] PASSED in chrome - file:///test/js_api/metadata.ts
+2026-11-28T08:52:15.9710128Z [0-45] AssertionError in "Context Menu.(quirks mode) open context menu"
+2026-11-28T08:52:15.9746054Z AssertionError: expected +0 to equal 50
+2026-11-28T08:52:15.9793238Z     at Context.<anonymous> (/home/runner/work/ruffle/ruffle/web/packages/selfhosted/test/integration_tests/context_menu_escaping_body/test.ts:37:35)
+2026-11-28T08:52:16.0981517Z [0-46] [Console] [debug] [WDIO] newShadowRoot node node false node
+2026-11-28T08:52:16.1021516Z [0-46] [Console] [debug] [WDIO] newShadowRoot node node true node
+2026-11-28T08:52:16.2160062Z [0-45] [Console] [debug] [WDIO] newShadowRoot node node false node
+2026-11-28T08:52:16.2392061Z [0-45] [Console] [debug] [WDIO] newShadowRoot node node true node
+2026-11-28T08:52:16.3590050Z [0-46] [Console] [info] "color: whitesmoke; background: #444"INFO"color: gray; font-style: italic" web/src/lib.rs:1416"color: inherit" Ruffle WASM module has been initialized
+2026-11-28T08:52:16.4339099Z [0-45] [Console] [info] "color: whitesmoke; background: #444"INFO"color: gray; font-style: italic" web/src/lib.rs:1416"color: inherit" Ruffle WASM module has been initialized
+2026-11-28T08:52:16.6760304Z [0-45] [Console] [info] "background: #37528C; color: #FFAD33"New Ruffle instance created (Version: local 0.7.1 | WebAssembly extensions: ON | Used renderer: wgpu-webgl)
+2026-11-28T08:52:16.8746851Z [0-45] [Console] [info] Loading SWF file test.swf
+2026-11-28T08:52:16.9898263Z [0-45] [Console] [info] [trace] Loaded!
+2026-11-28T08:52:17.0575494Z [0-46] [Console] [info] "background: #37528C; color: #FFAD33"New Ruffle instance created (Version: local 0.7.1 | WebAssembly extensions: ON | Used renderer: wgpu-webgl)
+2026-11-28T08:52:17.1929525Z [0-47] RUNNING in chrome - file:///test/integration_tests/device_fonts_metrics/test.ts
+2026-11-28T08:52:17.2654964Z [0-46] [Console] [info] Loading SWF file test.swf
+2026-11-28T08:52:17.3827498Z [0-46] [Console] [info] [trace] Loaded!
+2026-11-28T08:52:17.4024876Z [0-45] AssertionError in "Context Menu.(no quirks mode) open context menu"
+2026-11-28T08:52:17.4049283Z AssertionError: expected +0 to equal 50
+2026-11-28T08:52:17.4051177Z     at Context.<anonymous> (/home/runner/work/ruffle/ruffle/web/packages/selfhosted/test/integration_tests/context_menu_escaping_body/test.ts:66:35)
+2026-11-28T08:52:17.6301582Z [0-45] RETRYING in chrome - file:///test/integration_tests/context_menu_escaping_body/test.ts
+2026-11-28T08:52:17.8688598Z [0-46] AssertionError in "Context Menu.open context menu in the middle LTR"
+2026-11-28T08:52:17.8774346Z AssertionError: expected 300 to equal 500
+2026-11-28T08:52:17.8869826Z     at Context.<anonymous> (/home/runner/work/ruffle/ruffle/web/packages/selfhosted/test/integration_tests/context_menu_position/test.ts:50:35)
+2026-11-28T08:52:18.3158497Z [0-46] AssertionError in "Context Menu.open context menu in the corner LTR"
+2026-11-28T08:52:18.3180873Z AssertionError: expected 300 to equal 650
+2026-11-28T08:52:18.3191522Z     at Context.<anonymous> (/home/runner/work/ruffle/ruffle/web/packages/selfhosted/test/integration_tests/context_menu_position/test.ts:64:35)
+2026-11-28T08:52:18.4476756Z [0-47] [Console] [debug] [WDIO] newShadowRoot node node false node
+2026-11-28T08:52:18.4527115Z [0-47] [Console] [debug] [WDIO] newShadowRoot node node true node
+2026-11-28T08:52:18.6609936Z [0-46] AssertionError in "Context Menu.open context menu in the middle RTL"
+2026-11-28T08:52:18.6629817Z AssertionError: expected 800 to equal 1000
+2026-11-28T08:52:18.6659291Z     at Context.<anonymous> (/home/runner/work/ruffle/ruffle/web/packages/selfhosted/test/integration_tests/context_menu_position/test.ts:85:35)
+2026-11-28T08:52:18.6840991Z [0-47] [Console] [info] "color: whitesmoke; background: #444"INFO"color: gray; font-style: italic" web/src/lib.rs:1416"color: inherit" Ruffle WASM module has been initialized
+2026-11-28T08:52:18.9009329Z [0-46] AssertionError in "Context Menu.open context menu in the corner RTL"
+2026-11-28T08:52:18.9101145Z AssertionError: expected 800 to equal 850
+2026-11-28T08:52:18.9220624Z     at Context.<anonymous> (/home/runner/work/ruffle/ruffle/web/packages/selfhosted/test/integration_tests/context_menu_position/test.ts:100:35)
+2026-11-28T08:52:19.2555460Z [0-46] AssertionError in "Context Menu.open RTL context menu in the middle RTL"
+2026-11-28T08:52:19.2585943Z AssertionError: expected 800 to be close to 600 +/- 0.6
+2026-11-28T08:52:19.2601835Z     at Context.<anonymous> (/home/runner/work/ruffle/ruffle/web/packages/selfhosted/test/integration_tests/context_menu_position/test.ts:126:35)
+2026-11-28T08:52:19.2969663Z [0-45] RUNNING in chrome - file:///test/integration_tests/context_menu_escaping_body/test.ts
+2026-11-28T08:52:19.3196281Z [0-47] [Console] [info] "background: #37528C; color: #FFAD33"New Ruffle instance created (Version: local 0.7.1 | WebAssembly extensions: ON | Used renderer: wgpu-webgl)
+2026-11-28T08:52:19.4904063Z [0-46] AssertionError in "Context Menu.open RTL context menu in the corner RTL"
+2026-11-28T08:52:19.4905617Z AssertionError: expected 800 to be close to 450 +/- 0.6
+2026-11-28T08:52:19.4907007Z     at Context.<anonymous> (/home/runner/work/ruffle/ruffle/web/packages/selfhosted/test/integration_tests/context_menu_position/test.ts:145:35)
+2026-11-28T08:52:19.5148707Z [0-47] [Console] [info] Loading SWF file test.swf
+2026-11-28T08:52:19.7044334Z [0-47] [Console] [info] [trace] Loaded test!
+2026-11-28T08:52:19.7178447Z [0-47] [Console] [info] [trace] Displayed text metrics:
+2026-11-28T08:52:19.7219195Z [0-47] [Console] [info] [trace] 24
+2026-11-28T08:52:19.7319579Z [0-47] [Console] [info] [trace] 16.3
+2026-11-28T08:52:19.7369027Z [0-47] [Console] [info] [trace] 2
+2026-11-28T08:52:19.7422508Z [0-47] [Console] [info] [trace] 11
+2026-11-28T08:52:19.7479239Z [0-47] [Console] [info] [trace] 13
+2026-11-28T08:52:19.7598974Z [0-47] [Console] [info] [trace] 6
+2026-11-28T08:52:19.7619186Z [0-47] [Console] [info] [trace] 19
+2026-11-28T08:52:19.7645182Z [0-47] [Console] [info] [trace] 7
+2026-11-28T08:52:19.7645846Z [0-47] [Console] [info] [trace] null
+2026-11-28T08:52:19.7646588Z [0-47] [Console] [info] [trace] null
+2026-11-28T08:52:19.8117855Z [0-46] RETRYING in chrome - file:///test/integration_tests/context_menu_position/test.ts
+2026-11-28T08:52:20.3296733Z [0-47] [Console] [debug] [WDIO] newShadowRoot node node false node
+2026-11-28T08:52:20.3529652Z [0-47] [Console] [debug] [WDIO] newShadowRoot node node true node
+2026-11-28T08:52:20.4576695Z [0-45] [Console] [debug] [WDIO] newShadowRoot node node false node
+2026-11-28T08:52:20.4641862Z [0-45] [Console] [debug] [WDIO] newShadowRoot node node true node
+2026-11-28T08:52:20.5396313Z [0-47] [Console] [info] "color: whitesmoke; background: #444"INFO"color: gray; font-style: italic" web/src/lib.rs:1416"color: inherit" Ruffle WASM module has been initialized
+2026-11-28T08:52:20.7530538Z [0-45] [Console] [info] "color: whitesmoke; background: #444"INFO"color: gray; font-style: italic" web/src/lib.rs:1416"color: inherit" Ruffle WASM module has been initialized
+2026-11-28T08:52:20.7659998Z [0-47] [Console] [info] "background: #37528C; color: #FFAD33"New Ruffle instance created (Version: local 0.7.1 | WebAssembly extensions: ON | Used renderer: wgpu-webgl)
+2026-11-28T08:52:20.9788619Z [0-47] [Console] [info] Loading SWF file test.swf
+2026-11-28T08:52:21.1071930Z [0-47] [Console] [info] [trace] Loaded test!
+2026-11-28T08:52:21.1179317Z [0-47] [Console] [info] [trace] Displayed text metrics:
+2026-11-28T08:52:21.1260066Z [0-47] [Console] [info] [trace] 33
+2026-11-28T08:52:21.1306972Z [0-47] [Console] [info] [trace] 13.25
+2026-11-28T08:52:21.1332069Z [0-47] [Console] [info] [trace] 2
+2026-11-28T08:52:21.1383677Z [0-47] [Console] [info] [trace] 11
+2026-11-28T08:52:21.1411994Z [0-47] [Console] [info] [trace] 13
+2026-11-28T08:52:21.1468390Z [0-47] [Console] [info] [trace] 6
+2026-11-28T08:52:21.1479078Z [0-47] [Console] [info] [trace] 19
+2026-11-28T08:52:21.1479716Z [0-47] [Console] [info] [trace] 7
+2026-11-28T08:52:21.1480815Z [0-47] [Console] [info] [trace] 26
+2026-11-28T08:52:21.1481440Z [0-47] [Console] [info] [trace] 9
+2026-11-28T08:52:21.3960797Z [0-45] [Console] [info] "background: #37528C; color: #FFAD33"New Ruffle instance created (Version: local 0.7.1 | WebAssembly extensions: ON | Used renderer: wgpu-webgl)
+2026-11-28T08:52:21.5709783Z [0-46] RUNNING in chrome - file:///test/integration_tests/context_menu_position/test.ts
+2026-11-28T08:52:21.5952614Z [0-45] [Console] [info] Loading SWF file test.swf
+2026-11-28T08:52:21.6957551Z [0-45] [Console] [info] [trace] Loaded!
+2026-11-28T08:52:21.7368603Z [0-47] PASSED in chrome - file:///test/integration_tests/device_fonts_metrics/test.ts
+2026-11-28T08:52:22.3320002Z [0-45] AssertionError in "Context Menu.(quirks mode) open context menu"
+2026-11-28T08:52:22.3372289Z AssertionError: expected +0 to equal 50
+2026-11-28T08:52:22.3386254Z     at Context.<anonymous> (/home/runner/work/ruffle/ruffle/web/packages/selfhosted/test/integration_tests/context_menu_escaping_body/test.ts:37:35)
+2026-11-28T08:52:22.5564327Z [0-45] [Console] [debug] [WDIO] newShadowRoot node node false node
+2026-11-28T08:52:22.5697181Z [0-45] [Console] [debug] [WDIO] newShadowRoot node node true node
+2026-11-28T08:52:22.7989593Z [0-46] [Console] [debug] [WDIO] newShadowRoot node node false node
+2026-11-28T08:52:22.8112656Z [0-46] [Console] [debug] [WDIO] newShadowRoot node node true node
+2026-11-28T08:52:22.8533143Z [0-45] [Console] [info] "color: whitesmoke; background: #444"INFO"color: gray; font-style: italic" web/src/lib.rs:1416"color: inherit" Ruffle WASM module has been initialized
+2026-11-28T08:52:23.0798916Z [0-46] [Console] [info] "color: whitesmoke; background: #444"INFO"color: gray; font-style: italic" web/src/lib.rs:1416"color: inherit" Ruffle WASM module has been initialized
+2026-11-28T08:52:23.4425551Z [0-45] [Console] [info] "background: #37528C; color: #FFAD33"New Ruffle instance created (Version: local 0.7.1 | WebAssembly extensions: ON | Used renderer: wgpu-webgl)
+2026-11-28T08:52:23.5773448Z [0-48] RUNNING in chrome - file:///test/integration_tests/device_fonts_rendering/test.ts
+2026-11-28T08:52:23.6405628Z [0-45] [Console] [info] Loading SWF file test.swf
+2026-11-28T08:52:23.7474042Z [0-45] [Console] [info] [trace] Loaded!
+2026-11-28T08:52:23.7857164Z [0-46] [Console] [info] "background: #37528C; color: #FFAD33"New Ruffle instance created (Version: local 0.7.1 | WebAssembly extensions: ON | Used renderer: wgpu-webgl)
+2026-11-28T08:52:23.9847885Z [0-46] [Console] [info] Loading SWF file test.swf
+2026-11-28T08:52:24.0734607Z [0-46] [Console] [info] [trace] Loaded!
+2026-11-28T08:52:24.2569208Z [0-45] AssertionError in "Context Menu.(no quirks mode) open context menu"
+2026-11-28T08:52:24.2572750Z AssertionError: expected +0 to equal 50
+2026-11-28T08:52:24.2574031Z     at Context.<anonymous> (/home/runner/work/ruffle/ruffle/web/packages/selfhosted/test/integration_tests/context_menu_escaping_body/test.ts:66:35)
+2026-11-28T08:52:24.5139001Z [0-45] RETRYING in chrome - file:///test/integration_tests/context_menu_escaping_body/test.ts (1 retries)
+2026-11-28T08:52:24.6938506Z [0-48] [Console] [debug] [WDIO] newShadowRoot node node false node
+2026-11-28T08:52:24.7001402Z [0-48] [Console] [debug] [WDIO] newShadowRoot node node true node
+2026-11-28T08:52:24.7986574Z [0-46] AssertionError in "Context Menu.open context menu in the middle LTR"
+2026-11-28T08:52:24.8058221Z AssertionError: expected 300 to equal 500
+2026-11-28T08:52:24.8133372Z     at Context.<anonymous> (/home/runner/work/ruffle/ruffle/web/packages/selfhosted/test/integration_tests/context_menu_position/test.ts:50:35)
+2026-11-28T08:52:24.9475625Z [0-48] [Console] [info] "color: whitesmoke; background: #444"INFO"color: gray; font-style: italic" web/src/lib.rs:1416"color: inherit" Ruffle WASM module has been initialized
+2026-11-28T08:52:25.1257399Z [0-46] AssertionError in "Context Menu.open context menu in the corner LTR"
+2026-11-28T08:52:25.1290696Z AssertionError: expected 300 to equal 650
+2026-11-28T08:52:25.1297809Z     at Context.<anonymous> (/home/runner/work/ruffle/ruffle/web/packages/selfhosted/test/integration_tests/context_menu_position/test.ts:64:35)
+2026-11-28T08:52:25.3471821Z [0-46] AssertionError in "Context Menu.open context menu in the middle RTL"
+2026-11-28T08:52:25.3498296Z AssertionError: expected 800 to equal 1000
+2026-11-28T08:52:25.3538455Z     at Context.<anonymous> (/home/runner/work/ruffle/ruffle/web/packages/selfhosted/test/integration_tests/context_menu_position/test.ts:85:35)
+2026-11-28T08:52:25.5730509Z [0-48] [Console] [info] "background: #37528C; color: #FFAD33"New Ruffle instance created (Version: local 0.7.1 | WebAssembly extensions: ON | Used renderer: wgpu-webgl)
+2026-11-28T08:52:25.6347636Z [0-46] AssertionError in "Context Menu.open context menu in the corner RTL"
+2026-11-28T08:52:25.6348694Z AssertionError: expected 800 to equal 850
+2026-11-28T08:52:25.6349675Z     at Context.<anonymous> (/home/runner/work/ruffle/ruffle/web/packages/selfhosted/test/integration_tests/context_menu_position/test.ts:100:35)
+2026-11-28T08:52:25.7834944Z [0-48] [Console] [info] Loading SWF file test.swf
+2026-11-28T08:52:25.8587705Z [0-46] AssertionError in "Context Menu.open RTL context menu in the middle RTL"
+2026-11-28T08:52:25.8619537Z AssertionError: expected 800 to be close to 600 +/- 0.6
+2026-11-28T08:52:25.8629552Z     at Context.<anonymous> (/home/runner/work/ruffle/ruffle/web/packages/selfhosted/test/integration_tests/context_menu_position/test.ts:126:35)
+2026-11-28T08:52:25.9017088Z [0-48] [Console] [info] [trace] Loaded test!
+2026-11-28T08:52:25.9050252Z [0-48] [Console] [info] [trace] Character bounds:
+2026-11-28T08:52:25.9087542Z [0-48] [Console] [info] [trace] 22
+2026-11-28T08:52:25.9095134Z [0-48] [Console] [info] [trace] 11
+2026-11-28T08:52:25.9097094Z [0-48] [Console] [info] [trace] 22
+2026-11-28T08:52:25.9098917Z [0-48] [Console] [info] [trace] 16.3
+2026-11-28T08:52:25.9507378Z [0-45] RUNNING in chrome - file:///test/integration_tests/context_menu_escaping_body/test.ts
+2026-11-28T08:52:26.0839620Z [0-46] AssertionError in "Context Menu.open RTL context menu in the corner RTL"
+2026-11-28T08:52:26.0842383Z AssertionError: expected 800 to be close to 450 +/- 0.6
+2026-11-28T08:52:26.0843931Z     at Context.<anonymous> (/home/runner/work/ruffle/ruffle/web/packages/selfhosted/test/integration_tests/context_menu_position/test.ts:145:35)
+2026-11-28T08:52:26.3015307Z [0-46] RETRYING in chrome - file:///test/integration_tests/context_menu_position/test.ts (1 retries)
+2026-11-28T08:52:27.0929368Z [0-45] [Console] [debug] [WDIO] newShadowRoot node node false node
+2026-11-28T08:52:27.1199747Z [0-45] [Console] [debug] [WDIO] newShadowRoot node node true node
+2026-11-28T08:52:27.3950419Z [0-45] [Console] [info] "color: whitesmoke; background: #444"INFO"color: gray; font-style: italic" web/src/lib.rs:1416"color: inherit" Ruffle WASM module has been initialized
+2026-11-28T08:52:27.9819865Z [0-46] RUNNING in chrome - file:///test/integration_tests/context_menu_position/test.ts
+2026-11-28T08:52:27.9958905Z [0-45] [Console] [info] "background: #37528C; color: #FFAD33"New Ruffle instance created (Version: local 0.7.1 | WebAssembly extensions: ON | Used renderer: wgpu-webgl)
+2026-11-28T08:52:28.1918354Z [0-45] [Console] [info] Loading SWF file test.swf
+2026-11-28T08:52:28.3041228Z [0-45] [Console] [info] [trace] Loaded!
+2026-11-28T08:52:28.9235226Z [0-45] AssertionError in "Context Menu.(quirks mode) open context menu"
+2026-11-28T08:52:28.9259315Z AssertionError: expected +0 to equal 50
+2026-11-28T08:52:28.9284231Z     at Context.<anonymous> (/home/runner/work/ruffle/ruffle/web/packages/selfhosted/test/integration_tests/context_menu_escaping_body/test.ts:37:35)
+2026-11-28T08:52:28.9474186Z [0-46] [Console] [debug] [WDIO] newShadowRoot node node false node
+2026-11-28T08:52:28.9601459Z [0-46] [Console] [debug] [WDIO] newShadowRoot node node true node
+2026-11-28T08:52:29.1459383Z [0-45] [Console] [debug] [WDIO] newShadowRoot node node false node
+2026-11-28T08:52:29.1572651Z [0-45] [Console] [debug] [WDIO] newShadowRoot node node true node
+2026-11-28T08:52:29.2861959Z [0-46] [Console] [info] "color: whitesmoke; background: #444"INFO"color: gray; font-style: italic" web/src/lib.rs:1416"color: inherit" Ruffle WASM module has been initialized
+2026-11-28T08:52:29.3817309Z [0-45] [Console] [info] "color: whitesmoke; background: #444"INFO"color: gray; font-style: italic" web/src/lib.rs:1416"color: inherit" Ruffle WASM module has been initialized
+2026-11-28T08:52:29.9773115Z [0-45] [Console] [info] "background: #37528C; color: #FFAD33"New Ruffle instance created (Version: local 0.7.1 | WebAssembly extensions: ON | Used renderer: wgpu-webgl)
+2026-11-28T08:52:30.0510306Z [0-46] [Console] [info] "background: #37528C; color: #FFAD33"New Ruffle instance created (Version: local 0.7.1 | WebAssembly extensions: ON | Used renderer: wgpu-webgl)
+2026-11-28T08:52:30.1652877Z [0-45] [Console] [info] Loading SWF file test.swf
+2026-11-28T08:52:30.2372237Z [0-46] [Console] [info] Loading SWF file test.swf
+2026-11-28T08:52:30.2971290Z [0-45] [Console] [info] [trace] Loaded!
+2026-11-28T08:52:30.3882810Z [0-46] [Console] [info] [trace] Loaded!
+2026-11-28T08:52:30.6643512Z [0-45] AssertionError in "Context Menu.(no quirks mode) open context menu"
+2026-11-28T08:52:30.6643995Z AssertionError: expected +0 to equal 50
+2026-11-28T08:52:30.6644765Z     at Context.<anonymous> (/home/runner/work/ruffle/ruffle/web/packages/selfhosted/test/integration_tests/context_menu_escaping_body/test.ts:66:35)
+2026-11-28T08:52:30.7763648Z [0-46] AssertionError in "Context Menu.open context menu in the middle LTR"
+2026-11-28T08:52:30.7764492Z AssertionError: expected 300 to equal 500
+2026-11-28T08:52:30.7765378Z     at Context.<anonymous> (/home/runner/work/ruffle/ruffle/web/packages/selfhosted/test/integration_tests/context_menu_position/test.ts:50:35)
+2026-11-28T08:52:30.8607574Z [0-45] FAILED in chrome - file:///test/integration_tests/context_menu_escaping_body/test.ts (2 retries)
+2026-11-28T08:52:30.9679257Z [0-46] AssertionError in "Context Menu.open context menu in the corner LTR"
+2026-11-28T08:52:30.9680654Z AssertionError: expected 300 to equal 650
+2026-11-28T08:52:30.9682394Z     at Context.<anonymous> (/home/runner/work/ruffle/ruffle/web/packages/selfhosted/test/integration_tests/context_menu_position/test.ts:64:35)
+2026-11-28T08:52:31.1615667Z [0-46] AssertionError in "Context Menu.open context menu in the middle RTL"
+2026-11-28T08:52:31.1618919Z AssertionError: expected 800 to equal 1000
+2026-11-28T08:52:31.1620250Z     at Context.<anonymous> (/home/runner/work/ruffle/ruffle/web/packages/selfhosted/test/integration_tests/context_menu_position/test.ts:85:35)
+2026-11-28T08:52:31.4049758Z [0-46] AssertionError in "Context Menu.open context menu in the corner RTL"
+2026-11-28T08:52:31.4050764Z AssertionError: expected 800 to equal 850
+2026-11-28T08:52:31.4051678Z     at Context.<anonymous> (/home/runner/work/ruffle/ruffle/web/packages/selfhosted/test/integration_tests/context_menu_position/test.ts:100:35)
+2026-11-28T08:52:31.6903831Z [0-46] AssertionError in "Context Menu.open RTL context menu in the middle RTL"
+2026-11-28T08:52:31.6908927Z AssertionError: expected 800 to be close to 600 +/- 0.6
+2026-11-28T08:52:31.6910057Z     at Context.<anonymous> (/home/runner/work/ruffle/ruffle/web/packages/selfhosted/test/integration_tests/context_menu_position/test.ts:126:35)
+2026-11-28T08:52:31.9190624Z [0-46] AssertionError in "Context Menu.open RTL context menu in the corner RTL"
+2026-11-28T08:52:31.9209365Z AssertionError: expected 800 to be close to 450 +/- 0.6
+2026-11-28T08:52:31.9217326Z     at Context.<anonymous> (/home/runner/work/ruffle/ruffle/web/packages/selfhosted/test/integration_tests/context_menu_position/test.ts:145:35)
+2026-11-28T08:52:32.1051073Z [0-49] RUNNING in chrome - file:///test/integration_tests/external_interface/test.ts
+2026-11-28T08:52:32.1284781Z [0-46] FAILED in chrome - file:///test/integration_tests/context_menu_position/test.ts (2 retries)
+2026-11-28T08:52:33.3366202Z [0-49] [Console] [debug] [WDIO] newShadowRoot node node false node
+2026-11-28T08:52:33.3418765Z [0-49] [Console] [debug] [WDIO] newShadowRoot node node true node
+2026-11-28T08:52:33.5855719Z [0-49] [Console] [info] "color: whitesmoke; background: #444"INFO"color: gray; font-style: italic" web/src/lib.rs:1416"color: inherit" Ruffle WASM module has been initialized
+2026-11-28T08:52:33.7596809Z [0-50] RUNNING in chrome - file:///test/integration_tests/keyboard_input/test.ts
+2026-11-28T08:52:34.2686683Z [0-49] [Console] [info] "background: #37528C; color: #FFAD33"New Ruffle instance created (Version: local 0.7.1 | WebAssembly extensions: ON | Used renderer: wgpu-webgl)
+2026-11-28T08:52:34.4709284Z [0-49] [Console] [info] Loading SWF file test.swf
+2026-11-28T08:52:34.5911223Z [0-49] [Console] [info] [trace] ExternalInterface.available: true
+2026-11-28T08:52:34.6291017Z [0-49] [Console] [info] [trace] ExternalInterface.objectID: "flash_name"
+2026-11-28T08:52:34.7811364Z [0-49] [Console] [info] [trace] log called with 2 arguments
+2026-11-28T08:52:34.8049701Z [0-49] [Console] [info] [trace]   [
+2026-11-28T08:52:34.8090530Z [0-49]     "Hello world!"
+2026-11-28T08:52:34.8154507Z [0-49]     Object {
+2026-11-28T08:52:34.8199482Z [0-49]         key = "value"
+2026-11-28T08:52:34.8261689Z [0-49]         nested = [
+2026-11-28T08:52:34.8324371Z [0-49]           "a"
+2026-11-28T08:52:34.8407242Z [0-49]           "b"
+2026-11-28T08:52:34.8521467Z [0-49]         ]
+2026-11-28T08:52:34.8550073Z [0-49]       }
+2026-11-28T08:52:34.8552555Z [0-49]   ]
+2026-11-28T08:52:34.8800468Z [0-49] [Console] [info] [trace] returnAValue called with 123.4
+2026-11-28T08:52:34.8833333Z [0-49] [Console] [info] [trace]   [
+2026-11-28T08:52:34.8842380Z [0-49]     123.4
+2026-11-28T08:52:34.8852137Z [0-49]   ]
+2026-11-28T08:52:34.9089026Z [0-49] [Console] [info] [trace] returnAValue called with 123.4
+2026-11-28T08:52:34.9121372Z [0-49] [Console] [info] [trace]   [
+2026-11-28T08:52:34.9153727Z [0-49]     123.4
+2026-11-28T08:52:34.9178303Z [0-49]   ]
+2026-11-28T08:52:34.9322613Z [0-49] [Console] [info] [trace] callMethodWithDelay called with 2 arguments
+2026-11-28T08:52:34.9335161Z [0-49] [Console] [info] [trace]   [
+2026-11-28T08:52:34.9384213Z [0-49]     "window.RuffleTest.set"
+2026-11-28T08:52:34.9407081Z [0-49]     true
+2026-11-28T08:52:34.9408300Z [0-49]   ]
+2026-11-28T08:52:34.9409017Z [0-49] [Console] [info] [trace]   call(window.RuffleTest.set, ...) = "success!"
+2026-11-28T08:52:35.1101242Z [0-49] [Console] [info] [trace] callMethodWithDelay called with 2 arguments
+2026-11-28T08:52:35.1123472Z [0-49] [Console] [info] [trace]   [
+2026-11-28T08:52:35.1146094Z [0-49]     "window.RuffleTest.log"
+2026-11-28T08:52:35.1146734Z [0-49]     "Reentrant!"
+2026-11-28T08:52:35.1147365Z [0-49]   ]
+2026-11-28T08:52:35.1147892Z [0-49] [Console] [info] [trace] log called with 1 argument
+2026-11-28T08:52:35.1157449Z [0-49] [Console] [info] [trace]   [
+2026-11-28T08:52:35.1179127Z [0-49]     "Reentrant!"
+2026-11-28T08:52:35.1226200Z [0-49]   ]
+2026-11-28T08:52:35.1269939Z [0-49] [Console] [info] [trace]   call(window.RuffleTest.log, ...) = undefined
+2026-11-28T08:52:35.2220204Z [0-50] [Console] [debug] [WDIO] newShadowRoot node node false node
+2026-11-28T08:52:35.2264591Z [0-50] [Console] [debug] [WDIO] newShadowRoot node node true node
+2026-11-28T08:52:35.4325369Z [0-49] [Console] [info] [trace] callMethodWithDelay called with 2 arguments
+2026-11-28T08:52:35.4408933Z [0-49] [Console] [info] [trace]   [
+2026-11-28T08:52:35.4462563Z [0-49]     "function(name){window.RuffleTest.set(name)}"
+2026-11-28T08:52:35.4499846Z [0-49]     "test"
+2026-11-28T08:52:35.4581444Z [0-49]   ]
+2026-11-28T08:52:35.4598481Z [0-49] [Console] [info] [trace]   call(function(name){window.RuffleTest.set(name)}, ...) = undefined
+2026-11-28T08:52:35.5342629Z [0-50] [Console] [info] "color: whitesmoke; background: #444"INFO"color: gray; font-style: italic" web/src/lib.rs:1416"color: inherit" Ruffle WASM module has been initialized
+2026-11-28T08:52:35.6944901Z [0-49] [Console] [info] [trace] callMethodWithDelay called with 1 argument
+2026-11-28T08:52:35.7071512Z [0-49] [Console] [info] [trace]   [
+2026-11-28T08:52:35.7138431Z [0-49]     "does.not.exist"
+2026-11-28T08:52:35.7228171Z [0-49]   ]
+2026-11-28T08:52:35.7259160Z [0-49] [Console] [info] [trace]   call(does.not.exist, ...) = undefined
+2026-11-28T08:52:36.0001780Z [0-49] [Console] [info] [trace] callMethodWithDelay called with 1 argument
+2026-11-28T08:52:36.0035391Z [0-49] [Console] [info] [trace]   [
+2026-11-28T08:52:36.0070494Z [0-49]     "function(){return aPropertyThatDoesntExist = 'success!'}"
+2026-11-28T08:52:36.0095278Z [0-49]   ]
+2026-11-28T08:52:36.0148659Z [0-49] [Console] [info] [trace]   call(function(){return aPropertyThatDoesntExist = 'success!'}, ...) = "success!"
+2026-11-28T08:52:36.2779250Z [0-49] [Console] [info] [trace] addAnotherCallback called for "isPlaying" to return "isPlaying from EI"
+2026-11-28T08:52:36.3219421Z [0-49] [Console] [info] [trace] isPlaying called
+2026-11-28T08:52:36.3493782Z [0-50] [Console] [info] "background: #37528C; color: #FFAD33"New Ruffle instance created (Version: local 0.7.1 | WebAssembly extensions: ON | Used renderer: wgpu-webgl)
+2026-11-28T08:52:36.3659575Z [0-49] [Console] [info] [trace] addAnotherCallback called for "redefinedMethod" to return "first definition"
+2026-11-28T08:52:36.3861358Z [0-49] [Console] [info] [trace] redefinedMethod called
+2026-11-28T08:52:36.4102806Z [0-49] [Console] [info] [trace] addAnotherCallback called for "redefinedMethod" to return "second definition"
+2026-11-28T08:52:36.4188958Z [0-49] [Console] [info] [trace] redefinedMethod called
+2026-11-28T08:52:36.5452104Z [0-50] [Console] [info] Loading SWF file /test/integration_tests/keyboard_input/test.swf
+2026-11-28T08:52:36.6315956Z [0-49] PASSED in chrome - file:///test/integration_tests/external_interface/test.ts
+2026-11-28T08:52:36.6466354Z [0-50] [Console] [info] [trace] Hello from Flash!
+2026-11-28T08:52:37.2703708Z [0-48] AssertionError in "Device Fonts: Rendering.check rendered image"
+2026-11-28T08:52:37.2710585Z AssertionError: expected '128,0,128,255' to equal '255,0,255,255'
+2026-11-28T08:52:37.2720813Z     at Context.<anonymous> (/home/runner/work/ruffle/ruffle/web/packages/selfhosted/test/integration_tests/device_fonts_rendering/test.ts:103:52)
+2026-11-28T08:52:37.4010127Z [0-48] [Console] [debug] [WDIO] newShadowRoot node node false node
+2026-11-28T08:52:37.4019199Z [0-48] [Console] [debug] [WDIO] newShadowRoot node node true node
+2026-11-28T08:52:37.5782041Z [0-48] [Console] [info] "color: whitesmoke; background: #444"INFO"color: gray; font-style: italic" web/src/lib.rs:1416"color: inherit" Ruffle WASM module has been initialized
+2026-11-28T08:52:37.9577223Z [0-51] RUNNING in chrome - file:///test/integration_tests/localization/test.ts
+2026-11-28T08:52:37.9770277Z [0-48] [Console] [info] "background: #37528C; color: #FFAD33"New Ruffle instance created (Version: local 0.7.1 | WebAssembly extensions: ON | Used renderer: wgpu-webgl)
+2026-11-28T08:52:38.1807229Z [0-48] [Console] [info] Loading SWF file test.swf
+2026-11-28T08:52:38.3279721Z [0-48] [Console] [info] [trace] Loaded test!
+2026-11-28T08:52:38.3281312Z [0-48] [Console] [info] [trace] Character bounds:
+2026-11-28T08:52:38.3309240Z [0-48] [Console] [info] [trace] 22
+2026-11-28T08:52:38.3333336Z [0-48] [Console] [info] [trace] 11
+2026-11-28T08:52:38.3368166Z [0-48] [Console] [info] [trace] 22
+2026-11-28T08:52:38.3398878Z [0-48] [Console] [info] [trace] 13.25
+2026-11-28T08:52:39.0810169Z [0-51] [Console] [debug] [WDIO] newShadowRoot node node false node
+2026-11-28T08:52:39.0828758Z [0-51] [Console] [debug] [WDIO] newShadowRoot node node true node
+2026-11-28T08:52:39.4146980Z [0-51] [Console] [debug] [WDIO] newShadowRoot node node false node
+2026-11-28T08:52:39.4148451Z [0-51] [Console] [debug] [WDIO] newShadowRoot node node true node
+2026-11-28T08:52:39.5454983Z [0-51] [Console] [debug] [WDIO] newShadowRoot node node false node
+2026-11-28T08:52:39.5461007Z [0-51] [Console] [debug] [WDIO] newShadowRoot node node true node
+2026-11-28T08:52:39.6648872Z [0-51] [Console] [debug] [WDIO] newShadowRoot node node false node
+2026-11-28T08:52:39.6650057Z [0-51] [Console] [debug] [WDIO] newShadowRoot node node true node
+2026-11-28T08:52:39.8967507Z [0-51] [Console] [debug] [WDIO] newShadowRoot node node false node
+2026-11-28T08:52:39.8974027Z [0-51] [Console] [debug] [WDIO] newShadowRoot node node true node
+2026-11-28T08:52:40.0279263Z [0-51] [Console] [debug] [WDIO] newShadowRoot node node false node
+2026-11-28T08:52:40.0280527Z [0-51] [Console] [debug] [WDIO] newShadowRoot node node true node
+2026-11-28T08:52:40.1607472Z [0-51] [Console] [debug] [WDIO] newShadowRoot node node false node
+2026-11-28T08:52:40.1613391Z [0-51] [Console] [debug] [WDIO] newShadowRoot node node true node
+2026-11-28T08:52:40.3921249Z [0-51] [Console] [debug] [WDIO] newShadowRoot node node false node
+2026-11-28T08:52:40.3928544Z [0-51] [Console] [debug] [WDIO] newShadowRoot node node true node
+2026-11-28T08:52:40.5254313Z [0-51] [Console] [debug] [WDIO] newShadowRoot node node false node
+2026-11-28T08:52:40.5255775Z [0-51] [Console] [debug] [WDIO] newShadowRoot node node true node
+2026-11-28T08:52:40.6149957Z [0-51] [Console] [debug] [WDIO] newShadowRoot node node false node
+2026-11-28T08:52:40.6152044Z [0-51] [Console] [debug] [WDIO] newShadowRoot node node true node
+2026-11-28T08:52:40.7938727Z [0-51] [Console] [info] "color: whitesmoke; background: #444"INFO"color: gray; font-style: italic" web/src/lib.rs:1416"color: inherit" Ruffle WASM module has been initialized
+2026-11-28T08:52:41.3222045Z [0-51] [Console] [info] "background: #37528C; color: #FFAD33"New Ruffle instance created (Version: local 0.7.1 | WebAssembly extensions: ON | Used renderer: wgpu-webgl)
+2026-11-28T08:52:41.5273788Z [0-51] [Console] [info] Loading SWF file /test_assets/example.swf
+2026-11-28T08:52:41.5999848Z [0-51] [Console] [info] [trace] Hello from Flash!
+2026-11-28T08:52:42.2388689Z [0-51] PASSED in chrome - file:///test/integration_tests/localization/test.ts
+2026-11-28T08:52:43.4387286Z [0-52] RUNNING in chrome - file:///test/integration_tests/missing_default_fonts/test.ts
+2026-11-28T08:52:44.6697274Z [0-52] [Console] [debug] [WDIO] newShadowRoot node node false node
+2026-11-28T08:52:44.6759583Z [0-52] [Console] [debug] [WDIO] newShadowRoot node node true node
+2026-11-28T08:52:44.9897779Z [0-52] [Console] [info] "color: whitesmoke; background: #444"INFO"color: gray; font-style: italic" web/src/lib.rs:1416"color: inherit" Ruffle WASM module has been initialized
+2026-11-28T08:52:45.4796123Z [0-52] [Console] [info] "background: #37528C; color: #FFAD33"New Ruffle instance created (Version: local 0.7.1 | WebAssembly extensions: ON | Used renderer: wgpu-webgl)
+2026-11-28T08:52:45.6809709Z [0-52] [Console] [info] Loading SWF file test.swf
+2026-11-28T08:52:45.7795361Z [0-52] [Console] [info] "color: red; background: #444"ERROR"color: gray; font-style: italic" core/src/html/layout.rs:634"color: inherit" Fallback font not found (Sans) for: Some Unknown Font 3, text will be missing
+2026-11-28T08:52:45.7799366Z [0-52] [Console] [info] [trace] Loaded!
+2026-11-28T08:52:46.0143994Z [0-44] Error in "Context Menu.clicking out of context menu does not fire events"
+2026-11-28T08:52:46.0144953Z Error: Expected Ruffle to trace 2 messages
+2026-11-28T08:52:46.0146251Z     at async getTraceOutput (/home/runner/work/ruffle/ruffle/web/packages/selfhosted/test/utils.ts:119:5)
+2026-11-28T08:52:46.0147507Z     at async expectTraceOutput (/home/runner/work/ruffle/ruffle/web/packages/selfhosted/test/utils.ts:149:9)
+2026-11-28T08:52:46.0149131Z     at async Context.<anonymous> (/home/runner/work/ruffle/ruffle/web/packages/selfhosted/test/integration_tests/context_menu/test.ts:77:9)
+2026-11-28T08:52:46.0436015Z [0-52] PASSED in chrome - file:///test/integration_tests/missing_default_fonts/test.ts
+2026-11-28T08:52:46.0722985Z [0-44] [Console] [info] [trace] quality: HIGH
+2026-11-28T08:52:46.4869820Z [0-44] [Console] [info] [trace] quality: LOW
+2026-11-28T08:52:46.5492668Z [0-44] [Console] [info] [trace] quality: HIGH
+2026-11-28T08:52:46.9616587Z [0-44] [Console] [info] [trace] quality: LOW
+2026-11-28T08:52:46.9907095Z [0-44] [Console] [info] [trace] populating text
+2026-11-28T08:52:47.0120046Z [0-44] [Console] [info] [trace] text changed: texample
+2026-11-28T08:52:47.3599891Z [0-53] RUNNING in chrome - file:///test/integration_tests/mouse_wheel_avm2/test.ts
+2026-11-28T08:52:47.6254681Z [0-48] AssertionError in "Device Fonts: Rendering.check rendered image"
+2026-11-28T08:52:47.6283139Z AssertionError: expected '237,0,237,255' to equal '255,0,255,255'
+2026-11-28T08:52:47.6296939Z     at Context.<anonymous> (/home/runner/work/ruffle/ruffle/web/packages/selfhosted/test/integration_tests/device_fonts_rendering/test.ts:103:52)
+2026-11-28T08:52:47.9252679Z [0-48] RETRYING in chrome - file:///test/integration_tests/device_fonts_rendering/test.ts
+2026-11-28T08:52:48.4277110Z [0-53] [Console] [debug] [WDIO] newShadowRoot node node false node
+2026-11-28T08:52:48.4450279Z [0-53] [Console] [debug] [WDIO] newShadowRoot node node true node
+2026-11-28T08:52:48.7095579Z [0-53] [Console] [info] "color: whitesmoke; background: #444"INFO"color: gray; font-style: italic" web/src/lib.rs:1416"color: inherit" Ruffle WASM module has been initialized
+2026-11-28T08:52:49.2741910Z [0-53] [Console] [info] "background: #37528C; color: #FFAD33"New Ruffle instance created (Version: local 0.7.1 | WebAssembly extensions: ON | Used renderer: wgpu-webgl)
+2026-11-28T08:52:49.3208412Z [0-48] RUNNING in chrome - file:///test/integration_tests/device_fonts_rendering/test.ts
+2026-11-28T08:52:49.4675076Z [0-53] [Console] [info] Loading SWF file test.swf
+2026-11-28T08:52:49.6309557Z [0-53] [Console] [info] [trace] Loaded!
+2026-11-28T08:52:50.3754793Z [0-48] [Console] [debug] [WDIO] newShadowRoot node node false node
+2026-11-28T08:52:50.3795655Z [0-48] [Console] [debug] [WDIO] newShadowRoot node node true node
+2026-11-28T08:52:50.5747064Z [0-48] [Console] [info] "color: whitesmoke; background: #444"INFO"color: gray; font-style: italic" web/src/lib.rs:1416"color: inherit" Ruffle WASM module has been initialized
+2026-11-28T08:52:50.9069783Z [0-53] [Console] [info] [trace] Wheel consumed 1, vscroll: 1
+2026-11-28T08:52:51.1194418Z [0-48] [Console] [info] "background: #37528C; color: #FFAD33"New Ruffle instance created (Version: local 0.7.1 | WebAssembly extensions: ON | Used renderer: wgpu-webgl)
+2026-11-28T08:52:51.1964592Z [0-53] [Console] [info] [trace] Wheel consumed 2, vscroll: 1
+2026-11-28T08:52:51.3164399Z [0-48] [Console] [info] Loading SWF file test.swf
+2026-11-28T08:52:51.3914584Z [0-53] [Console] [info] [trace] Wheel consumed 2, vscroll: 1
+2026-11-28T08:52:51.4444266Z [0-48] [Console] [info] [trace] Loaded test!
+2026-11-28T08:52:51.4446453Z [0-48] [Console] [info] [trace] Character bounds:
+2026-11-28T08:52:51.4446948Z [0-48] [Console] [info] [trace] 22
+2026-11-28T08:52:51.4448720Z [0-48] [Console] [info] [trace] 11
+2026-11-28T08:52:51.4450782Z [0-48] [Console] [info] [trace] 22
+2026-11-28T08:52:51.4451530Z [0-48] [Console] [info] [trace] 16.3
+2026-11-28T08:52:51.5647652Z [0-53] [Console] [info] [trace] Wheel consumed 2, vscroll: 1
+2026-11-28T08:52:51.7370440Z [0-53] AssertionError in "Mouse Wheel AVM2, behavior: always.scroll the second clip"
+2026-11-28T08:52:51.7378641Z AssertionError: expected [ 'Wheel consumed 2, vscroll: 1' ] to deeply equal [ 'Wheel consumed 2, vscroll: 2' ]
+2026-11-28T08:52:51.7379482Z     at expectTraceOutput (/home/runner/work/ruffle/ruffle/web/packages/selfhosted/test/utils.ts:150:15)
+2026-11-28T08:52:51.7380195Z     at async Context.<anonymous> (/home/runner/work/ruffle/ruffle/web/packages/selfhosted/test/integration_tests/mouse_wheel_avm2/test.ts:124:13)
+2026-11-28T08:52:51.7814891Z [0-53] 2026-11-28T08:52:51.780Z WARN webdriver: xOffset would cause a out of bounds error as it goes outside of element
+2026-11-28T08:52:51.9002186Z [0-53] move target out of bounds in "Mouse Wheel AVM2, behavior: always.scroll non-interactive content"
+2026-11-28T08:52:51.9003314Z move target out of bounds: WebDriverError: move target out of bounds
+2026-11-28T08:52:51.9004126Z   (Session info: chrome=158.0.8127.36) when running "actions" with method "POST"
+2026-11-28T08:52:51.9005216Z     at async scroll (/home/runner/work/ruffle/ruffle/web/packages/selfhosted/test/integration_tests/mouse_wheel_avm2/test.ts:26:5)
+2026-11-28T08:52:51.9970696Z [0-53] [Console] [debug] [WDIO] newShadowRoot node node false node
+2026-11-28T08:52:51.9971208Z [0-53] [Console] [debug] [WDIO] newShadowRoot node node true node
+2026-11-28T08:52:52.1525567Z [0-53] [Console] [info] "color: whitesmoke; background: #444"INFO"color: gray; font-style: italic" web/src/lib.rs:1416"color: inherit" Ruffle WASM module has been initialized
+2026-11-28T08:52:52.4740435Z [0-53] [Console] [info] "background: #37528C; color: #FFAD33"New Ruffle instance created (Version: local 0.7.1 | WebAssembly extensions: ON | Used renderer: wgpu-webgl)
+2026-11-28T08:52:52.6856384Z [0-53] [Console] [info] Loading SWF file test.swf
+2026-11-28T08:52:52.8007505Z [0-53] [Console] [info] [trace] Loaded!
+2026-11-28T08:52:53.2272291Z [0-53] [Console] [info] [trace] Wheel consumed 1, vscroll: 1
+2026-11-28T08:52:53.3951072Z [0-53] [Console] [info] [trace] Wheel consumed 2, vscroll: 1
+2026-11-28T08:52:53.5601761Z [0-53] [Console] [info] [trace] Wheel consumed 2, vscroll: 1
+2026-11-28T08:52:53.7344701Z [0-53] [Console] [info] [trace] Wheel consumed 2, vscroll: 1
+2026-11-28T08:52:54.0203113Z [0-53] AssertionError in "Mouse Wheel AVM2, behavior: never.scroll the second clip"
+2026-11-28T08:52:54.0207109Z AssertionError: expected [ 'Wheel consumed 2, vscroll: 1' ] to deeply equal [ 'Wheel consumed 2, vscroll: 2' ]
+2026-11-28T08:52:54.0213612Z     at expectTraceOutput (/home/runner/work/ruffle/ruffle/web/packages/selfhosted/test/utils.ts:150:15)
+2026-11-28T08:52:54.0215025Z     at async Context.<anonymous> (/home/runner/work/ruffle/ruffle/web/packages/selfhosted/test/integration_tests/mouse_wheel_avm2/test.ts:124:13)
+2026-11-28T08:52:54.0826580Z [0-53] 2026-11-28T08:52:54.081Z WARN webdriver: xOffset would cause a out of bounds error as it goes outside of element
+2026-11-28T08:52:54.2536055Z [0-53] move target out of bounds in "Mouse Wheel AVM2, behavior: never.scroll non-interactive content"
+2026-11-28T08:52:54.2548461Z move target out of bounds: WebDriverError: move target out of bounds
+2026-11-28T08:52:54.2559314Z   (Session info: chrome=158.0.8127.36) when running "actions" with method "POST"
+2026-11-28T08:52:54.2561802Z     at async scroll (/home/runner/work/ruffle/ruffle/web/packages/selfhosted/test/integration_tests/mouse_wheel_avm2/test.ts:26:5)
+2026-11-28T08:52:54.3575770Z [0-53] [Console] [debug] [WDIO] newShadowRoot node node false node
+2026-11-28T08:52:54.3612649Z [0-53] [Console] [debug] [WDIO] newShadowRoot node node true node
+2026-11-28T08:52:54.5342455Z [0-53] [Console] [info] "color: whitesmoke; background: #444"INFO"color: gray; font-style: italic" web/src/lib.rs:1416"color: inherit" Ruffle WASM module has been initialized
+2026-11-28T08:52:54.8763059Z [0-53] [Console] [info] "background: #37528C; color: #FFAD33"New Ruffle instance created (Version: local 0.7.1 | WebAssembly extensions: ON | Used renderer: wgpu-webgl)
+2026-11-28T08:52:55.0760424Z [0-53] [Console] [info] Loading SWF file test.swf
+2026-11-28T08:52:55.2329091Z [0-53] [Console] [info] [trace] Loaded!
+2026-11-28T08:52:55.6879087Z [0-53] [Console] [info] [trace] Wheel consumed 1, vscroll: 1
+2026-11-28T08:52:55.8795141Z [0-53] [Console] [info] [trace] Wheel consumed 2, vscroll: 1
+2026-11-28T08:52:55.8798764Z [0-53] AssertionError in "Mouse Wheel AVM2, behavior: smart.scroll the text field up"
+2026-11-28T08:52:55.8799808Z AssertionError: expected false to equal true
+2026-11-28T08:52:55.8800746Z     at Context.<anonymous> (/home/runner/work/ruffle/ruffle/web/packages/selfhosted/test/integration_tests/mouse_wheel_avm2/test.ts:97:68)
+2026-11-28T08:52:56.0483347Z [0-53] [Console] [info] [trace] Wheel consumed 2, vscroll: 1
+2026-11-28T08:52:56.2435701Z [0-53] [Console] [info] [trace] Wheel consumed 2, vscroll: 1
+2026-11-28T08:52:56.4633652Z [0-53] AssertionError in "Mouse Wheel AVM2, behavior: smart.scroll the second clip"
+2026-11-28T08:52:56.4643013Z AssertionError: expected true to equal false
+2026-11-28T08:52:56.4644362Z     at Context.<anonymous> (/home/runner/work/ruffle/ruffle/web/packages/selfhosted/test/integration_tests/mouse_wheel_avm2/test.ts:121:67)
+2026-11-28T08:52:56.5146676Z [0-53] 2026-11-28T08:52:56.513Z WARN webdriver: xOffset would cause a out of bounds error as it goes outside of element
+2026-11-28T08:52:56.6441267Z [0-53] move target out of bounds in "Mouse Wheel AVM2, behavior: smart.scroll non-interactive content"
+2026-11-28T08:52:56.6442571Z move target out of bounds: WebDriverError: move target out of bounds
+2026-11-28T08:52:56.6443587Z   (Session info: chrome=158.0.8127.36) when running "actions" with method "POST"
+2026-11-28T08:52:56.6444641Z     at async scroll (/home/runner/work/ruffle/ruffle/web/packages/selfhosted/test/integration_tests/mouse_wheel_avm2/test.ts:26:5)
+2026-11-28T08:52:56.7425223Z [0-53] [Console] [debug] [WDIO] newShadowRoot node node false node
+2026-11-28T08:52:56.7486154Z [0-53] [Console] [debug] [WDIO] newShadowRoot node node true node
+2026-11-28T08:52:56.9316564Z [0-53] [Console] [info] "color: whitesmoke; background: #444"INFO"color: gray; font-style: italic" web/src/lib.rs:1416"color: inherit" Ruffle WASM module has been initialized
+2026-11-28T08:52:57.3307023Z [0-53] [Console] [info] "background: #37528C; color: #FFAD33"New Ruffle instance created (Version: local 0.7.1 | WebAssembly extensions: ON | Used renderer: wgpu-webgl)
+2026-11-28T08:52:57.5278455Z [0-53] [Console] [info] Loading SWF file test.swf
+2026-11-28T08:52:57.6957472Z [0-53] [Console] [info] [trace] Loaded!
+2026-11-28T08:52:58.1737670Z [0-53] [Console] [info] [trace] Wheel consumed 1, vscroll: 1
+2026-11-28T08:52:58.3986674Z [0-53] [Console] [info] [trace] Wheel consumed 2, vscroll: 1
+2026-11-28T08:52:58.4002622Z [0-53] AssertionError in "Mouse Wheel AVM2, behavior: default.scroll the text field up"
+2026-11-28T08:52:58.4003966Z AssertionError: expected false to equal true
+2026-11-28T08:52:58.4021978Z     at Context.<anonymous> (/home/runner/work/ruffle/ruffle/web/packages/selfhosted/test/integration_tests/mouse_wheel_avm2/test.ts:97:68)
+2026-11-28T08:52:58.6065388Z [0-53] [Console] [info] [trace] Wheel consumed 2, vscroll: 1
+2026-11-28T08:52:58.9312602Z [0-53] [Console] [info] [trace] Wheel consumed 2, vscroll: 1
+2026-11-28T08:52:59.1852533Z [0-53] AssertionError in "Mouse Wheel AVM2, behavior: default.scroll the second clip"
+2026-11-28T08:52:59.1889179Z AssertionError: expected true to equal false
+2026-11-28T08:52:59.1905924Z     at Context.<anonymous> (/home/runner/work/ruffle/ruffle/web/packages/selfhosted/test/integration_tests/mouse_wheel_avm2/test.ts:121:67)
+2026-11-28T08:52:59.2983736Z [0-53] 2026-11-28T08:52:59.297Z WARN webdriver: xOffset would cause a out of bounds error as it goes outside of element
+2026-11-28T08:52:59.4315114Z [0-53] move target out of bounds in "Mouse Wheel AVM2, behavior: default.scroll non-interactive content"
+2026-11-28T08:52:59.4316359Z move target out of bounds: WebDriverError: move target out of bounds
+2026-11-28T08:52:59.4317120Z   (Session info: chrome=158.0.8127.36) when running "actions" with method "POST"
+2026-11-28T08:52:59.4318271Z     at async scroll (/home/runner/work/ruffle/ruffle/web/packages/selfhosted/test/integration_tests/mouse_wheel_avm2/test.ts:26:5)
+2026-11-28T08:52:59.6479676Z [0-48] AssertionError in "Device Fonts: Rendering.check rendered image"
+2026-11-28T08:52:59.6480711Z AssertionError: expected '128,0,128,255' to equal '255,0,255,255'
+2026-11-28T08:52:59.6481748Z     at Context.<anonymous> (/home/runner/work/ruffle/ruffle/web/packages/selfhosted/test/integration_tests/device_fonts_rendering/test.ts:103:52)
+2026-11-28T08:52:59.6490089Z [0-53] RETRYING in chrome - file:///test/integration_tests/mouse_wheel_avm2/test.ts
+2026-11-28T08:52:59.7561257Z [0-48] [Console] [debug] [WDIO] newShadowRoot node node false node
+2026-11-28T08:52:59.7565350Z [0-48] [Console] [debug] [WDIO] newShadowRoot node node true node
+2026-11-28T08:52:59.8915540Z [0-48] [Console] [info] "color: whitesmoke; background: #444"INFO"color: gray; font-style: italic" web/src/lib.rs:1416"color: inherit" Ruffle WASM module has been initialized
+2026-11-28T08:53:00.0331285Z [0-48] [Console] [info] "background: #37528C; color: #FFAD33"New Ruffle instance created (Version: local 0.7.1 | WebAssembly extensions: ON | Used renderer: wgpu-webgl)
+2026-11-28T08:53:00.2284765Z [0-48] [Console] [info] Loading SWF file test.swf
+2026-11-28T08:53:00.3136103Z [0-48] [Console] [info] [trace] Loaded test!
+2026-11-28T08:53:00.3143625Z [0-48] [Console] [info] [trace] Character bounds:
+2026-11-28T08:53:00.3144294Z [0-48] [Console] [info] [trace] 22
+2026-11-28T08:53:00.3144802Z [0-48] [Console] [info] [trace] 11
+2026-11-28T08:53:00.3145199Z [0-48] [Console] [info] [trace] 22
+2026-11-28T08:53:00.3145659Z [0-48] [Console] [info] [trace] 13.25
+2026-11-28T08:53:00.5929091Z [0-53] RUNNING in chrome - file:///test/integration_tests/mouse_wheel_avm2/test.ts
+2026-11-28T08:53:01.6819803Z [0-53] [Console] [debug] [WDIO] newShadowRoot node node false node
+2026-11-28T08:53:01.7003659Z [0-53] [Console] [debug] [WDIO] newShadowRoot node node true node
+2026-11-28T08:53:01.8600203Z [0-53] [Console] [info] "color: whitesmoke; background: #444"INFO"color: gray; font-style: italic" web/src/lib.rs:1416"color: inherit" Ruffle WASM module has been initialized
+2026-11-28T08:53:02.4153387Z [0-53] [Console] [info] "background: #37528C; color: #FFAD33"New Ruffle instance created (Version: local 0.7.1 | WebAssembly extensions: ON | Used renderer: wgpu-webgl)
+2026-11-28T08:53:02.6061973Z [0-53] [Console] [info] Loading SWF file test.swf
+2026-11-28T08:53:02.7296861Z [0-53] [Console] [info] [trace] Loaded!
+2026-11-28T08:53:03.2284881Z [0-53] [Console] [info] [trace] Wheel consumed 1, vscroll: 1
+2026-11-28T08:53:03.4612106Z [0-53] [Console] [info] [trace] Wheel consumed 2, vscroll: 1
+2026-11-28T08:53:03.7042100Z [0-53] [Console] [info] [trace] Wheel consumed 2, vscroll: 1
+2026-11-28T08:53:03.9082371Z [0-53] [Console] [info] [trace] Wheel consumed 2, vscroll: 1
+2026-11-28T08:53:04.1260055Z [0-53] AssertionError in "Mouse Wheel AVM2, behavior: always.scroll the second clip"
+2026-11-28T08:53:04.1299574Z AssertionError: expected [ 'Wheel consumed 2, vscroll: 1' ] to deeply equal [ 'Wheel consumed 2, vscroll: 2' ]
+2026-11-28T08:53:04.1303157Z     at expectTraceOutput (/home/runner/work/ruffle/ruffle/web/packages/selfhosted/test/utils.ts:150:15)
+2026-11-28T08:53:04.1305106Z     at async Context.<anonymous> (/home/runner/work/ruffle/ruffle/web/packages/selfhosted/test/integration_tests/mouse_wheel_avm2/test.ts:124:13)
+2026-11-28T08:53:04.2002060Z [0-53] 2026-11-28T08:53:04.199Z WARN webdriver: xOffset would cause a out of bounds error as it goes outside of element
+2026-11-28T08:53:04.3296684Z [0-53] move target out of bounds in "Mouse Wheel AVM2, behavior: always.scroll non-interactive content"
+2026-11-28T08:53:04.3297686Z move target out of bounds: WebDriverError: move target out of bounds
+2026-11-28T08:53:04.3298616Z   (Session info: chrome=158.0.8127.36) when running "actions" with method "POST"
+2026-11-28T08:53:04.3299604Z     at async scroll (/home/runner/work/ruffle/ruffle/web/packages/selfhosted/test/integration_tests/mouse_wheel_avm2/test.ts:26:5)
+2026-11-28T08:53:04.4588143Z [0-53] [Console] [debug] [WDIO] newShadowRoot node node false node
+2026-11-28T08:53:04.4609198Z [0-53] [Console] [debug] [WDIO] newShadowRoot node node true node
+2026-11-28T08:53:04.6438579Z [0-53] [Console] [info] "color: whitesmoke; background: #444"INFO"color: gray; font-style: italic" web/src/lib.rs:1416"color: inherit" Ruffle WASM module has been initialized
+2026-11-28T08:53:04.9512516Z [0-53] [Console] [info] "background: #37528C; color: #FFAD33"New Ruffle instance created (Version: local 0.7.1 | WebAssembly extensions: ON | Used renderer: wgpu-webgl)
+2026-11-28T08:53:05.1427315Z [0-53] [Console] [info] Loading SWF file test.swf
+2026-11-28T08:53:05.2675277Z [0-53] [Console] [info] [trace] Loaded!
+2026-11-28T08:53:05.7327705Z [0-53] [Console] [info] [trace] Wheel consumed 1, vscroll: 1
+2026-11-28T08:53:05.9570587Z [0-53] [Console] [info] [trace] Wheel consumed 2, vscroll: 1
+2026-11-28T08:53:06.1463364Z [0-53] [Console] [info] [trace] Wheel consumed 2, vscroll: 1
+2026-11-28T08:53:06.3138463Z [0-53] [Console] [info] [trace] Wheel consumed 2, vscroll: 1
+2026-11-28T08:53:06.5413055Z [0-53] AssertionError in "Mouse Wheel AVM2, behavior: never.scroll the second clip"
+2026-11-28T08:53:06.5414492Z AssertionError: expected [ 'Wheel consumed 2, vscroll: 1' ] to deeply equal [ 'Wheel consumed 2, vscroll: 2' ]
+2026-11-28T08:53:06.5415842Z     at expectTraceOutput (/home/runner/work/ruffle/ruffle/web/packages/selfhosted/test/utils.ts:150:15)
+2026-11-28T08:53:06.5416989Z     at async Context.<anonymous> (/home/runner/work/ruffle/ruffle/web/packages/selfhosted/test/integration_tests/mouse_wheel_avm2/test.ts:124:13)
+2026-11-28T08:53:06.6171008Z [0-53] 2026-11-28T08:53:06.615Z WARN webdriver: xOffset would cause a out of bounds error as it goes outside of element
+2026-11-28T08:53:06.7394591Z [0-53] move target out of bounds in "Mouse Wheel AVM2, behavior: never.scroll non-interactive content"
+2026-11-28T08:53:06.7405576Z move target out of bounds: WebDriverError: move target out of bounds
+2026-11-28T08:53:06.7406354Z   (Session info: chrome=158.0.8127.36) when running "actions" with method "POST"
+2026-11-28T08:53:06.7407298Z     at async scroll (/home/runner/work/ruffle/ruffle/web/packages/selfhosted/test/integration_tests/mouse_wheel_avm2/test.ts:26:5)
+2026-11-28T08:53:06.8519742Z [0-53] [Console] [debug] [WDIO] newShadowRoot node node false node
+2026-11-28T08:53:06.8559423Z [0-53] [Console] [debug] [WDIO] newShadowRoot node node true node
+2026-11-28T08:53:06.9767736Z [0-50] Error in "Key up and down events work.'a' key is recognised"
+2026-11-28T08:53:06.9800586Z Error: Expected Ruffle to trace 8 messages
+2026-11-28T08:53:06.9808930Z     at async getTraceOutput (/home/runner/work/ruffle/ruffle/web/packages/selfhosted/test/utils.ts:119:5)
+2026-11-28T08:53:06.9829428Z     at async expectTraceOutput (/home/runner/work/ruffle/ruffle/web/packages/selfhosted/test/utils.ts:149:9)
+2026-11-28T08:53:06.9830667Z     at async Context.<anonymous> (/home/runner/work/ruffle/ruffle/web/packages/selfhosted/test/integration_tests/keyboard_input/test.ts:22:9)
+2026-11-28T08:53:07.0640783Z [0-53] [Console] [info] "color: whitesmoke; background: #444"INFO"color: gray; font-style: italic" web/src/lib.rs:1416"color: inherit" Ruffle WASM module has been initialized
+2026-11-28T08:53:07.4216606Z [0-53] [Console] [info] "background: #37528C; color: #FFAD33"New Ruffle instance created (Version: local 0.7.1 | WebAssembly extensions: ON | Used renderer: wgpu-webgl)
+2026-11-28T08:53:07.6099767Z [0-53] [Console] [info] Loading SWF file test.swf
+2026-11-28T08:53:07.7315594Z [0-53] [Console] [info] [trace] Loaded!
+2026-11-28T08:53:08.2422659Z [0-53] [Console] [info] [trace] Wheel consumed 1, vscroll: 1
+2026-11-28T08:53:08.4757304Z [0-53] [Console] [info] [trace] Wheel consumed 2, vscroll: 1
+2026-11-28T08:53:08.4766554Z [0-53] AssertionError in "Mouse Wheel AVM2, behavior: smart.scroll the text field up"
+2026-11-28T08:53:08.4767482Z AssertionError: expected false to equal true
+2026-11-28T08:53:08.4768792Z     at Context.<anonymous> (/home/runner/work/ruffle/ruffle/web/packages/selfhosted/test/integration_tests/mouse_wheel_avm2/test.ts:97:68)
+2026-11-28T08:53:08.6537200Z [0-53] [Console] [info] [trace] Wheel consumed 2, vscroll: 1
+2026-11-28T08:53:08.8617215Z [0-53] [Console] [info] [trace] Wheel consumed 2, vscroll: 1
+2026-11-28T08:53:08.9340117Z [0-48] AssertionError in "Device Fonts: Rendering.check rendered image"
+2026-11-28T08:53:08.9344315Z AssertionError: expected '237,0,237,255' to equal '255,0,255,255'
+2026-11-28T08:53:08.9374740Z     at Context.<anonymous> (/home/runner/work/ruffle/ruffle/web/packages/selfhosted/test/integration_tests/device_fonts_rendering/test.ts:103:52)
+2026-11-28T08:53:09.0316778Z [0-53] AssertionError in "Mouse Wheel AVM2, behavior: smart.scroll the second clip"
+2026-11-28T08:53:09.0317502Z AssertionError: expected true to equal false
+2026-11-28T08:53:09.0318367Z     at Context.<anonymous> (/home/runner/work/ruffle/ruffle/web/packages/selfhosted/test/integration_tests/mouse_wheel_avm2/test.ts:121:67)
+2026-11-28T08:53:09.0724407Z [0-53] 2026-11-28T08:53:09.071Z WARN webdriver: xOffset would cause a out of bounds error as it goes outside of element
+2026-11-28T08:53:09.1770897Z [0-48] RETRYING in chrome - file:///test/integration_tests/device_fonts_rendering/test.ts (1 retries)
+2026-11-28T08:53:09.1959753Z [0-53] move target out of bounds in "Mouse Wheel AVM2, behavior: smart.scroll non-interactive content"
+2026-11-28T08:53:09.1960593Z move target out of bounds: WebDriverError: move target out of bounds
+2026-11-28T08:53:09.1961362Z   (Session info: chrome=158.0.8127.36) when running "actions" with method "POST"
+2026-11-28T08:53:09.1962298Z     at async scroll (/home/runner/work/ruffle/ruffle/web/packages/selfhosted/test/integration_tests/mouse_wheel_avm2/test.ts:26:5)
+2026-11-28T08:53:09.3053994Z [0-53] [Console] [debug] [WDIO] newShadowRoot node node false node
+2026-11-28T08:53:09.3063634Z [0-53] [Console] [debug] [WDIO] newShadowRoot node node true node
+2026-11-28T08:53:09.4878998Z [0-53] [Console] [info] "color: whitesmoke; background: #444"INFO"color: gray; font-style: italic" web/src/lib.rs:1416"color: inherit" Ruffle WASM module has been initialized
+2026-11-28T08:53:09.8048937Z [0-53] [Console] [info] "background: #37528C; color: #FFAD33"New Ruffle instance created (Version: local 0.7.1 | WebAssembly extensions: ON | Used renderer: wgpu-webgl)
+2026-11-28T08:53:09.9999847Z [0-53] [Console] [info] Loading SWF file test.swf
+2026-11-28T08:53:10.1999943Z [0-53] [Console] [info] [trace] Loaded!
+2026-11-28T08:53:10.2346847Z [0-48] RUNNING in chrome - file:///test/integration_tests/device_fonts_rendering/test.ts
+2026-11-28T08:53:10.6970485Z [0-53] [Console] [info] [trace] Wheel consumed 1, vscroll: 1
+2026-11-28T08:53:11.1913968Z [0-53] [Console] [info] [trace] Wheel consumed 2, vscroll: 1
+2026-11-28T08:53:11.1923049Z [0-53] AssertionError in "Mouse Wheel AVM2, behavior: default.scroll the text field up"
+2026-11-28T08:53:11.1926528Z AssertionError: expected false to equal true
+2026-11-28T08:53:11.1929470Z     at Context.<anonymous> (/home/runner/work/ruffle/ruffle/web/packages/selfhosted/test/integration_tests/mouse_wheel_avm2/test.ts:97:68)
+2026-11-28T08:53:11.2323793Z [0-48] [Console] [debug] [WDIO] newShadowRoot node node false node
+2026-11-28T08:53:11.2515026Z [0-48] [Console] [debug] [WDIO] newShadowRoot node node true node
+2026-11-28T08:53:11.4736649Z [0-48] [Console] [info] "color: whitesmoke; background: #444"INFO"color: gray; font-style: italic" web/src/lib.rs:1416"color: inherit" Ruffle WASM module has been initialized
+2026-11-28T08:53:11.5310442Z [0-53] [Console] [info] [trace] Wheel consumed 2, vscroll: 1
+2026-11-28T08:53:11.9476531Z [0-53] [Console] [info] [trace] Wheel consumed 2, vscroll: 1
+2026-11-28T08:53:11.9915649Z [0-48] [Console] [info] "background: #37528C; color: #FFAD33"New Ruffle instance created (Version: local 0.7.1 | WebAssembly extensions: ON | Used renderer: wgpu-webgl)
+2026-11-28T08:53:12.1794787Z [0-53] AssertionError in "Mouse Wheel AVM2, behavior: default.scroll the second clip"
+2026-11-28T08:53:12.1795721Z AssertionError: expected true to equal false
+2026-11-28T08:53:12.1796473Z     at Context.<anonymous> (/home/runner/work/ruffle/ruffle/web/packages/selfhosted/test/integration_tests/mouse_wheel_avm2/test.ts:121:67)
+2026-11-28T08:53:12.1900007Z [0-48] [Console] [info] Loading SWF file test.swf
+2026-11-28T08:53:12.2271189Z [0-53] 2026-11-28T08:53:12.226Z WARN webdriver: xOffset would cause a out of bounds error as it goes outside of element
+2026-11-28T08:53:12.2764675Z [0-48] [Console] [info] [trace] Loaded test!
+2026-11-28T08:53:12.2772941Z [0-48] [Console] [info] [trace] Character bounds:
+2026-11-28T08:53:12.2775218Z [0-48] [Console] [info] [trace] 22
+2026-11-28T08:53:12.2778463Z [0-48] [Console] [info] [trace] 11
+2026-11-28T08:53:12.2781537Z [0-48] [Console] [info] [trace] 22
+2026-11-28T08:53:12.2783159Z [0-48] [Console] [info] [trace] 16.3
+2026-11-28T08:53:12.3583844Z [0-53] move target out of bounds in "Mouse Wheel AVM2, behavior: default.scroll non-interactive content"
+2026-11-28T08:53:12.3585462Z move target out of bounds: WebDriverError: move target out of bounds
+2026-11-28T08:53:12.3587370Z   (Session info: chrome=158.0.8127.36) when running "actions" with method "POST"
+2026-11-28T08:53:12.3588469Z     at async scroll (/home/runner/work/ruffle/ruffle/web/packages/selfhosted/test/integration_tests/mouse_wheel_avm2/test.ts:26:5)
+2026-11-28T08:53:12.5625284Z [0-53] RETRYING in chrome - file:///test/integration_tests/mouse_wheel_avm2/test.ts (1 retries)
+2026-11-28T08:53:13.5414441Z [0-53] RUNNING in chrome - file:///test/integration_tests/mouse_wheel_avm2/test.ts
+2026-11-28T08:53:14.6976144Z [0-53] [Console] [debug] [WDIO] newShadowRoot node node false node
+2026-11-28T08:53:14.6993488Z [0-53] [Console] [debug] [WDIO] newShadowRoot node node true node
+2026-11-28T08:53:14.9098570Z [0-53] [Console] [info] "color: whitesmoke; background: #444"INFO"color: gray; font-style: italic" web/src/lib.rs:1416"color: inherit" Ruffle WASM module has been initialized
+2026-11-28T08:53:15.4391010Z [0-53] [Console] [info] "background: #37528C; color: #FFAD33"New Ruffle instance created (Version: local 0.7.1 | WebAssembly extensions: ON | Used renderer: wgpu-webgl)
+2026-11-28T08:53:15.6471646Z [0-53] [Console] [info] Loading SWF file test.swf
+2026-11-28T08:53:15.9099468Z [0-53] [Console] [info] [trace] Loaded!
+2026-11-28T08:53:16.5790421Z [0-53] [Console] [info] [trace] Wheel consumed 1, vscroll: 1
+2026-11-28T08:53:16.7971197Z [0-53] [Console] [info] [trace] Wheel consumed 2, vscroll: 1
+2026-11-28T08:53:17.0360887Z [0-53] [Console] [info] [trace] Wheel consumed 2, vscroll: 1
+2026-11-28T08:53:17.2213686Z [0-44] Error in "Context Menu.copying text works"
+2026-11-28T08:53:17.2214663Z Error: Expected Ruffle to trace 2 messages
+2026-11-28T08:53:17.2215628Z     at async getTraceOutput (/home/runner/work/ruffle/ruffle/web/packages/selfhosted/test/utils.ts:119:5)
+2026-11-28T08:53:17.2216585Z     at async expectTraceOutput (/home/runner/work/ruffle/ruffle/web/packages/selfhosted/test/utils.ts:149:9)
+2026-11-28T08:53:17.2217858Z     at async focusFlashInput (/home/runner/work/ruffle/ruffle/web/packages/selfhosted/test/integration_tests/context_menu/test.ts:28:5)
+2026-11-28T08:53:17.2222049Z     at async Context.<anonymous> (/home/runner/work/ruffle/ruffle/web/packages/selfhosted/test/integration_tests/context_menu/test.ts:133:9)
+2026-11-28T08:53:17.2242474Z [0-53] [Console] [info] [trace] Wheel consumed 2, vscroll: 1
+2026-11-28T08:53:17.4083059Z [0-53] AssertionError in "Mouse Wheel AVM2, behavior: always.scroll the second clip"
+2026-11-28T08:53:17.4084941Z AssertionError: expected [ 'Wheel consumed 2, vscroll: 1' ] to deeply equal [ 'Wheel consumed 2, vscroll: 2' ]
+2026-11-28T08:53:17.4086112Z     at expectTraceOutput (/home/runner/work/ruffle/ruffle/web/packages/selfhosted/test/utils.ts:150:15)
+2026-11-28T08:53:17.4087516Z     at async Context.<anonymous> (/home/runner/work/ruffle/ruffle/web/packages/selfhosted/test/integration_tests/mouse_wheel_avm2/test.ts:124:13)
+2026-11-28T08:53:17.4858310Z [0-53] 2026-11-28T08:53:17.484Z WARN webdriver: xOffset would cause a out of bounds error as it goes outside of element
+2026-11-28T08:53:17.6241116Z [0-53] move target out of bounds in "Mouse Wheel AVM2, behavior: always.scroll non-interactive content"
+2026-11-28T08:53:17.6248355Z move target out of bounds: WebDriverError: move target out of bounds
+2026-11-28T08:53:17.6249546Z   (Session info: chrome=158.0.8127.36) when running "actions" with method "POST"
+2026-11-28T08:53:17.6250800Z     at async scroll (/home/runner/work/ruffle/ruffle/web/packages/selfhosted/test/integration_tests/mouse_wheel_avm2/test.ts:26:5)
+2026-11-28T08:53:17.7580398Z [0-53] [Console] [debug] [WDIO] newShadowRoot node node false node
+2026-11-28T08:53:17.7616463Z [0-53] [Console] [debug] [WDIO] newShadowRoot node node true node
+2026-11-28T08:53:17.9486568Z [0-53] [Console] [info] "color: whitesmoke; background: #444"INFO"color: gray; font-style: italic" web/src/lib.rs:1416"color: inherit" Ruffle WASM module has been initialized
+2026-11-28T08:53:18.3624365Z [0-53] [Console] [info] "background: #37528C; color: #FFAD33"New Ruffle instance created (Version: local 0.7.1 | WebAssembly extensions: ON | Used renderer: wgpu-webgl)
+2026-11-28T08:53:18.5611220Z [0-53] [Console] [info] Loading SWF file test.swf
+2026-11-28T08:53:18.7243698Z [0-53] [Console] [info] [trace] Loaded!
+2026-11-28T08:53:19.1738820Z [0-53] [Console] [info] [trace] Wheel consumed 1, vscroll: 1
+2026-11-28T08:53:19.4491289Z [0-53] [Console] [info] [trace] Wheel consumed 2, vscroll: 1
+2026-11-28T08:53:19.6580054Z [0-53] [Console] [info] [trace] Wheel consumed 2, vscroll: 1
+2026-11-28T08:53:19.9086892Z [0-53] [Console] [info] [trace] Wheel consumed 2, vscroll: 1
+2026-11-28T08:53:20.2481768Z [0-53] AssertionError in "Mouse Wheel AVM2, behavior: never.scroll the second clip"
+2026-11-28T08:53:20.2518922Z AssertionError: expected [ 'Wheel consumed 2, vscroll: 1' ] to deeply equal [ 'Wheel consumed 2, vscroll: 2' ]
+2026-11-28T08:53:20.2549501Z     at expectTraceOutput (/home/runner/work/ruffle/ruffle/web/packages/selfhosted/test/utils.ts:150:15)
+2026-11-28T08:53:20.2571355Z     at async Context.<anonymous> (/home/runner/work/ruffle/ruffle/web/packages/selfhosted/test/integration_tests/mouse_wheel_avm2/test.ts:124:13)
+2026-11-28T08:53:20.3660696Z [0-53] 2026-11-28T08:53:20.365Z WARN webdriver: xOffset would cause a out of bounds error as it goes outside of element
+2026-11-28T08:53:20.5799254Z [0-53] move target out of bounds in "Mouse Wheel AVM2, behavior: never.scroll non-interactive content"
+2026-11-28T08:53:20.5800076Z move target out of bounds: WebDriverError: move target out of bounds
+2026-11-28T08:53:20.5800830Z   (Session info: chrome=158.0.8127.36) when running "actions" with method "POST"
+2026-11-28T08:53:20.5801730Z     at async scroll (/home/runner/work/ruffle/ruffle/web/packages/selfhosted/test/integration_tests/mouse_wheel_avm2/test.ts:26:5)
+2026-11-28T08:53:20.7118176Z [0-53] [Console] [debug] [WDIO] newShadowRoot node node false node
+2026-11-28T08:53:20.7162144Z [0-53] [Console] [debug] [WDIO] newShadowRoot node node true node
+2026-11-28T08:53:20.9003176Z [0-53] [Console] [info] "color: whitesmoke; background: #444"INFO"color: gray; font-style: italic" web/src/lib.rs:1416"color: inherit" Ruffle WASM module has been initialized
+2026-11-28T08:53:21.2720331Z [0-53] [Console] [info] "background: #37528C; color: #FFAD33"New Ruffle instance created (Version: local 0.7.1 | WebAssembly extensions: ON | Used renderer: wgpu-webgl)
+2026-11-28T08:53:21.4624413Z [0-53] [Console] [info] Loading SWF file test.swf
+2026-11-28T08:53:21.4679925Z [0-48] AssertionError in "Device Fonts: Rendering.check rendered image"
+2026-11-28T08:53:21.4688939Z AssertionError: expected '128,0,128,255' to equal '255,0,255,255'
+2026-11-28T08:53:21.4703286Z     at Context.<anonymous> (/home/runner/work/ruffle/ruffle/web/packages/selfhosted/test/integration_tests/device_fonts_rendering/test.ts:103:52)
+2026-11-28T08:53:21.5921896Z [0-53] [Console] [info] [trace] Loaded!
+2026-11-28T08:53:21.6021826Z [0-48] [Console] [debug] [WDIO] newShadowRoot node node false node
+2026-11-28T08:53:21.6115334Z [0-48] [Console] [debug] [WDIO] newShadowRoot node node true node
+2026-11-28T08:53:21.7620357Z [0-48] [Console] [info] "color: whitesmoke; background: #444"INFO"color: gray; font-style: italic" web/src/lib.rs:1416"color: inherit" Ruffle WASM module has been initialized
+2026-11-28T08:53:21.8937195Z [0-48] [Console] [info] "background: #37528C; color: #FFAD33"New Ruffle instance created (Version: local 0.7.1 | WebAssembly extensions: ON | Used renderer: wgpu-webgl)
+2026-11-28T08:53:22.0933801Z [0-48] [Console] [info] Loading SWF file test.swf
+2026-11-28T08:53:22.1261630Z [0-53] [Console] [info] [trace] Wheel consumed 1, vscroll: 1
+2026-11-28T08:53:22.1967843Z [0-48] [Console] [info] [trace] Loaded test!
+2026-11-28T08:53:22.1971802Z [0-48] [Console] [info] [trace] Character bounds:
+2026-11-28T08:53:22.1972540Z [0-48] [Console] [info] [trace] 22
+2026-11-28T08:53:22.1975975Z [0-48] [Console] [info] [trace] 11
+2026-11-28T08:53:22.1983226Z [0-48] [Console] [info] [trace] 22
+2026-11-28T08:53:22.1985790Z [0-48] [Console] [info] [trace] 13.25
+2026-11-28T08:53:22.2989282Z [0-53] [Console] [info] [trace] Wheel consumed 2, vscroll: 1
+2026-11-28T08:53:22.2998714Z [0-53] AssertionError in "Mouse Wheel AVM2, behavior: smart.scroll the text field up"
+2026-11-28T08:53:22.2999390Z AssertionError: expected false to equal true
+2026-11-28T08:53:22.3002796Z     at Context.<anonymous> (/home/runner/work/ruffle/ruffle/web/packages/selfhosted/test/integration_tests/mouse_wheel_avm2/test.ts:97:68)
+2026-11-28T08:53:22.4643796Z [0-53] [Console] [info] [trace] Wheel consumed 2, vscroll: 1
+2026-11-28T08:53:22.6307480Z [0-53] [Console] [info] [trace] Wheel consumed 2, vscroll: 1
+2026-11-28T08:53:22.7926999Z [0-53] AssertionError in "Mouse Wheel AVM2, behavior: smart.scroll the second clip"
+2026-11-28T08:53:22.7929227Z AssertionError: expected true to equal false
+2026-11-28T08:53:22.7930353Z     at Context.<anonymous> (/home/runner/work/ruffle/ruffle/web/packages/selfhosted/test/integration_tests/mouse_wheel_avm2/test.ts:121:67)
+2026-11-28T08:53:22.8293734Z [0-53] 2026-11-28T08:53:22.828Z WARN webdriver: xOffset would cause a out of bounds error as it goes outside of element
+2026-11-28T08:53:22.9571688Z [0-53] move target out of bounds in "Mouse Wheel AVM2, behavior: smart.scroll non-interactive content"
+2026-11-28T08:53:22.9575010Z move target out of bounds: WebDriverError: move target out of bounds
+2026-11-28T08:53:22.9575978Z   (Session info: chrome=158.0.8127.36) when running "actions" with method "POST"
+2026-11-28T08:53:22.9585429Z     at async scroll (/home/runner/work/ruffle/ruffle/web/packages/selfhosted/test/integration_tests/mouse_wheel_avm2/test.ts:26:5)
+2026-11-28T08:53:23.0596267Z [0-53] [Console] [debug] [WDIO] newShadowRoot node node false node
+2026-11-28T08:53:23.0615326Z [0-53] [Console] [debug] [WDIO] newShadowRoot node node true node
+2026-11-28T08:53:23.1894990Z [0-53] [Console] [info] "color: whitesmoke; background: #444"INFO"color: gray; font-style: italic" web/src/lib.rs:1416"color: inherit" Ruffle WASM module has been initialized
+2026-11-28T08:53:23.3068718Z [0-53] [Console] [info] "background: #37528C; color: #FFAD33"New Ruffle instance created (Version: local 0.7.1 | WebAssembly extensions: ON | Used renderer: wgpu-webgl)
+2026-11-28T08:53:23.5119701Z [0-53] [Console] [info] Loading SWF file test.swf
+2026-11-28T08:53:23.5780823Z [0-53] [Console] [info] [trace] Loaded!
+2026-11-28T08:53:23.9750642Z [0-53] [Console] [info] [trace] Wheel consumed 1, vscroll: 1
+2026-11-28T08:53:24.1809519Z [0-53] [Console] [info] [trace] Wheel consumed 2, vscroll: 1
+2026-11-28T08:53:24.1821005Z [0-53] AssertionError in "Mouse Wheel AVM2, behavior: default.scroll the text field up"
+2026-11-28T08:53:24.1821811Z AssertionError: expected false to equal true
+2026-11-28T08:53:24.1823013Z     at Context.<anonymous> (/home/runner/work/ruffle/ruffle/web/packages/selfhosted/test/integration_tests/mouse_wheel_avm2/test.ts:97:68)
+2026-11-28T08:53:24.3791016Z [0-53] [Console] [info] [trace] Wheel consumed 2, vscroll: 1
+2026-11-28T08:53:24.5527753Z [0-53] [Console] [info] [trace] Wheel consumed 2, vscroll: 1
+2026-11-28T08:53:24.7209771Z [0-53] AssertionError in "Mouse Wheel AVM2, behavior: default.scroll the second clip"
+2026-11-28T08:53:24.7210722Z AssertionError: expected true to equal false
+2026-11-28T08:53:24.7211593Z     at Context.<anonymous> (/home/runner/work/ruffle/ruffle/web/packages/selfhosted/test/integration_tests/mouse_wheel_avm2/test.ts:121:67)
+2026-11-28T08:53:24.8144355Z [0-53] 2026-11-28T08:53:24.813Z WARN webdriver: xOffset would cause a out of bounds error as it goes outside of element
+2026-11-28T08:53:24.9412678Z [0-53] move target out of bounds in "Mouse Wheel AVM2, behavior: default.scroll non-interactive content"
+2026-11-28T08:53:24.9414671Z move target out of bounds: WebDriverError: move target out of bounds
+2026-11-28T08:53:24.9415813Z   (Session info: chrome=158.0.8127.36) when running "actions" with method "POST"
+2026-11-28T08:53:24.9417111Z     at async scroll (/home/runner/work/ruffle/ruffle/web/packages/selfhosted/test/integration_tests/mouse_wheel_avm2/test.ts:26:5)
+2026-11-28T08:53:25.1526523Z [0-53] FAILED in chrome - file:///test/integration_tests/mouse_wheel_avm2/test.ts (2 retries)
+2026-11-28T08:53:26.3138371Z [0-54] RUNNING in chrome - file:///test/integration_tests/programmatic_events/test.ts
+2026-11-28T08:53:27.4037741Z [0-54] [Console] [debug] [WDIO] newShadowRoot node node false node
+2026-11-28T08:53:27.4366086Z [0-54] [Console] [debug] [WDIO] newShadowRoot node node true node
+2026-11-28T08:53:27.6881608Z [0-54] [Console] [info] "color: whitesmoke; background: #444"INFO"color: gray; font-style: italic" web/src/lib.rs:1416"color: inherit" Ruffle WASM module has been initialized
+2026-11-28T08:53:28.2852765Z [0-54] [Console] [info] "background: #37528C; color: #FFAD33"New Ruffle instance created (Version: local 0.7.1 | WebAssembly extensions: ON | Used renderer: wgpu-webgl)
+2026-11-28T08:53:28.4764317Z [0-54] [Console] [info] Loading SWF file test.swf
+2026-11-28T08:53:28.5589280Z [0-54] [Console] [info] [trace] Loaded!
+2026-11-28T08:53:29.0227639Z [0-54] [Console] [info] [trace] onKeyDown(0,39)
+2026-11-28T08:53:29.0446848Z [0-54] [Console] [info] [trace] onKeyDown(120,88)
+2026-11-28T08:53:29.0662372Z [0-54] [Console] [info] [trace] onKeyUp(120,88)
+2026-11-28T08:53:29.4113116Z [0-54] [Console] [info] [trace] onKeyDown(0,39)
+2026-11-28T08:53:29.4411215Z [0-54] [Console] [info] [trace] onKeyDown(120,88)
+2026-11-28T08:53:29.4493141Z [0-54] [Console] [info] [trace] onKeyUp(120,88)
+2026-11-28T08:53:29.9053943Z [0-54] [Console] [info] [trace] onKeyDown(0,39)
+2026-11-28T08:53:29.9309751Z [0-54] [Console] [info] [trace] onKeyDown(120,88)
+2026-11-28T08:53:29.9311575Z [0-54] [Console] [info] [trace] onKeyUp(120,88)
+2026-11-28T08:53:30.3180788Z [0-54] [Console] [info] [trace] onKeyDown(0,39)
+2026-11-28T08:53:30.3423896Z [0-54] [Console] [info] [trace] onKeyDown(120,88)
+2026-11-28T08:53:30.3495656Z [0-54] [Console] [info] [trace] onKeyUp(120,88)
+2026-11-28T08:53:30.4464017Z [0-48] AssertionError in "Device Fonts: Rendering.check rendered image"
+2026-11-28T08:53:30.4464914Z AssertionError: expected '237,0,237,255' to equal '255,0,255,255'
+2026-11-28T08:53:30.4466203Z     at Context.<anonymous> (/home/runner/work/ruffle/ruffle/web/packages/selfhosted/test/integration_tests/device_fonts_rendering/test.ts:103:52)
+2026-11-28T08:53:30.5586211Z [0-54] PASSED in chrome - file:///test/integration_tests/programmatic_events/test.ts
+2026-11-28T08:53:30.6627745Z [0-48] FAILED in chrome - file:///test/integration_tests/device_fonts_rendering/test.ts (2 retries)
+2026-11-28T08:53:31.4136480Z [0-55] RUNNING in chrome - file:///test/integration_tests/url_rewrite_rules/test.ts
+2026-11-28T08:53:32.1584162Z [0-55] [Console] [debug] [WDIO] newShadowRoot node node false node
+2026-11-28T08:53:32.1594086Z [0-55] [Console] [debug] [WDIO] newShadowRoot node node true node
+2026-11-28T08:53:32.3025346Z [0-55] [Console] [info] "color: whitesmoke; background: #444"INFO"color: gray; font-style: italic" web/src/lib.rs:1416"color: inherit" Ruffle WASM module has been initialized
+2026-11-28T08:53:32.7183812Z [0-55] [Console] [info] "background: #37528C; color: #FFAD33"New Ruffle instance created (Version: local 0.7.1 | WebAssembly extensions: ON | Used renderer: wgpu-webgl)
+2026-11-28T08:53:32.9179643Z [0-55] [Console] [info] Loading SWF file test.swf
+2026-11-28T08:53:33.0119730Z [0-55] [Console] [info] [trace] Loaded test!
+2026-11-28T08:53:33.2389765Z [0-55] [Console] [info] [trace] Loaded other1!
+2026-11-28T08:53:33.2390590Z [0-55] [Console] [info] [trace] QP Value: example.com/other1
+2026-11-28T08:53:33.2985138Z [0-55] [Console] [info] [trace] Loaded other1!
+2026-11-28T08:53:33.2986884Z [0-55] [Console] [info] [trace] QP Value: http://localhost:4567/test/integration_tests/url_rewrite_rules/other1
+2026-11-28T08:53:33.3258367Z [0-55] [Console] [info] [trace] Loaded other2!
+2026-11-28T08:53:37.1019771Z [0-50] Error in "Key up and down events work.enter key is recognised"
+2026-11-28T08:53:37.1020359Z Error: Expected Ruffle to trace 8 messages
+2026-11-28T08:53:37.1021156Z     at async getTraceOutput (/home/runner/work/ruffle/ruffle/web/packages/selfhosted/test/utils.ts:119:5)
+2026-11-28T08:53:37.1021922Z     at async expectTraceOutput (/home/runner/work/ruffle/ruffle/web/packages/selfhosted/test/utils.ts:149:9)
+2026-11-28T08:53:37.1022914Z     at async Context.<anonymous> (/home/runner/work/ruffle/ruffle/web/packages/selfhosted/test/integration_tests/keyboard_input/test.ts:39:9)
+2026-11-28T08:53:37.2813377Z [0-50] RETRYING in chrome - file:///test/integration_tests/keyboard_input/test.ts
+2026-11-28T08:53:38.0492298Z [0-50] RUNNING in chrome - file:///test/integration_tests/keyboard_input/test.ts
+2026-11-28T08:53:38.9814351Z [0-50] [Console] [debug] [WDIO] newShadowRoot node node false node
+2026-11-28T08:53:38.9834687Z [0-50] [Console] [debug] [WDIO] newShadowRoot node node true node
+2026-11-28T08:53:39.1882612Z [0-50] [Console] [info] "color: whitesmoke; background: #444"INFO"color: gray; font-style: italic" web/src/lib.rs:1416"color: inherit" Ruffle WASM module has been initialized
+2026-11-28T08:53:39.5862731Z [0-50] [Console] [info] "background: #37528C; color: #FFAD33"New Ruffle instance created (Version: local 0.7.1 | WebAssembly extensions: ON | Used renderer: wgpu-webgl)
+2026-11-28T08:53:39.7808705Z [0-50] [Console] [info] Loading SWF file /test/integration_tests/keyboard_input/test.swf
+2026-11-28T08:53:39.8774225Z [0-50] [Console] [info] [trace] Hello from Flash!
+2026-11-28T08:53:47.3597603Z [0-44] Error in "Context Menu.cutting text works"
+2026-11-28T08:53:47.3598491Z Error: Expected Ruffle to trace 2 messages
+2026-11-28T08:53:47.3599177Z     at async getTraceOutput (/home/runner/work/ruffle/ruffle/web/packages/selfhosted/test/utils.ts:119:5)
+2026-11-28T08:53:47.3599892Z     at async expectTraceOutput (/home/runner/work/ruffle/ruffle/web/packages/selfhosted/test/utils.ts:149:9)
+2026-11-28T08:53:47.3600571Z     at async focusFlashInput (/home/runner/work/ruffle/ruffle/web/packages/selfhosted/test/integration_tests/context_menu/test.ts:28:5)
+2026-11-28T08:53:47.3601925Z     at async Context.<anonymous> (/home/runner/work/ruffle/ruffle/web/packages/selfhosted/test/integration_tests/context_menu/test.ts:163:9)
+2026-11-28T08:54:03.3409635Z [0-55] Error in "URL Rewrite Rules.rewrites URL of a clicked link"
+2026-11-28T08:54:03.3416515Z Error: Expected window URL to change
+2026-11-28T08:54:03.3417690Z     at async Context.<anonymous> (/home/runner/work/ruffle/ruffle/web/packages/selfhosted/test/integration_tests/url_rewrite_rules/test.ts:88:9)
+2026-11-28T08:54:03.5303101Z [0-55] RETRYING in chrome - file:///test/integration_tests/url_rewrite_rules/test.ts
+2026-11-28T08:54:04.3224843Z [0-55] RUNNING in chrome - file:///test/integration_tests/url_rewrite_rules/test.ts
+2026-11-28T08:54:05.1244384Z [0-55] [Console] [debug] [WDIO] newShadowRoot node node false node
+2026-11-28T08:54:05.1283822Z [0-55] [Console] [debug] [WDIO] newShadowRoot node node true node
+2026-11-28T08:54:05.3103855Z [0-55] [Console] [info] "color: whitesmoke; background: #444"INFO"color: gray; font-style: italic" web/src/lib.rs:1416"color: inherit" Ruffle WASM module has been initialized
+2026-11-28T08:54:05.7464787Z [0-55] [Console] [info] "background: #37528C; color: #FFAD33"New Ruffle instance created (Version: local 0.7.1 | WebAssembly extensions: ON | Used renderer: wgpu-webgl)
+2026-11-28T08:54:05.9451663Z [0-55] [Console] [info] Loading SWF file test.swf
+2026-11-28T08:54:06.0245007Z [0-55] [Console] [info] [trace] Loaded test!
+2026-11-28T08:54:06.3083519Z [0-55] [Console] [info] [trace] Loaded other1!
+2026-11-28T08:54:06.3089777Z [0-55] [Console] [info] [trace] QP Value: example.com/other1
+2026-11-28T08:54:06.3658206Z [0-55] [Console] [info] [trace] Loaded other1!
+2026-11-28T08:54:06.3687393Z [0-55] [Console] [info] [trace] QP Value: http://localhost:4567/test/integration_tests/url_rewrite_rules/other1
+2026-11-28T08:54:06.3890016Z [0-55] [Console] [info] [trace] Loaded other2!
+2026-11-28T08:54:10.0494670Z [0-50] Error in "Key up and down events work.'a' key is recognised"
+2026-11-28T08:54:10.0495850Z Error: Expected Ruffle to trace 8 messages
+2026-11-28T08:54:10.0496470Z     at async getTraceOutput (/home/runner/work/ruffle/ruffle/web/packages/selfhosted/test/utils.ts:119:5)
+2026-11-28T08:54:10.0497362Z     at async expectTraceOutput (/home/runner/work/ruffle/ruffle/web/packages/selfhosted/test/utils.ts:149:9)
+2026-11-28T08:54:10.0498519Z     at async Context.<anonymous> (/home/runner/work/ruffle/ruffle/web/packages/selfhosted/test/integration_tests/keyboard_input/test.ts:22:9)
+2026-11-28T08:54:17.5587248Z [0-44] Error in "Context Menu.pasting text works"
+2026-11-28T08:54:17.5587727Z Error: Expected Ruffle to trace 2 messages
+2026-11-28T08:54:17.5588674Z     at async getTraceOutput (/home/runner/work/ruffle/ruffle/web/packages/selfhosted/test/utils.ts:119:5)
+2026-11-28T08:54:17.5589364Z     at async expectTraceOutput (/home/runner/work/ruffle/ruffle/web/packages/selfhosted/test/utils.ts:149:9)
+2026-11-28T08:54:17.5590145Z     at async focusFlashInput (/home/runner/work/ruffle/ruffle/web/packages/selfhosted/test/integration_tests/context_menu/test.ts:28:5)
+2026-11-28T08:54:17.5591017Z     at async Context.<anonymous> (/home/runner/work/ruffle/ruffle/web/packages/selfhosted/test/integration_tests/context_menu/test.ts:211:9)
+2026-11-28T08:54:17.7547795Z [0-44] RETRYING in chrome - file:///test/integration_tests/context_menu/test.ts
+2026-11-28T08:54:18.5591987Z [0-44] RUNNING in chrome - file:///test/integration_tests/context_menu/test.ts
+2026-11-28T08:54:19.3824692Z [0-44] [Console] [debug] [WDIO] newShadowRoot node node false node
+2026-11-28T08:54:19.3870648Z [0-44] [Console] [debug] [WDIO] newShadowRoot node node true node
+2026-11-28T08:54:19.5600609Z [0-44] [Console] [info] "color: whitesmoke; background: #444"INFO"color: gray; font-style: italic" web/src/lib.rs:1416"color: inherit" Ruffle WASM module has been initialized
+2026-11-28T08:54:20.0451278Z [0-44] [Console] [info] "background: #37528C; color: #FFAD33"New Ruffle instance created (Version: local 0.7.1 | WebAssembly extensions: ON | Used renderer: wgpu-webgl)
+2026-11-28T08:54:20.2395097Z [0-44] [Console] [info] Loading SWF file test.swf
+2026-11-28T08:54:20.3266061Z [0-44] [Console] [info] [trace] Loaded!
+2026-11-28T08:54:36.4018686Z [0-55] Error in "URL Rewrite Rules.rewrites URL of a clicked link"
+2026-11-28T08:54:36.4019684Z Error: Expected window URL to change
+2026-11-28T08:54:36.4023145Z     at async Context.<anonymous> (/home/runner/work/ruffle/ruffle/web/packages/selfhosted/test/integration_tests/url_rewrite_rules/test.ts:88:9)
+2026-11-28T08:54:36.5926396Z [0-55] RETRYING in chrome - file:///test/integration_tests/url_rewrite_rules/test.ts (1 retries)
+2026-11-28T08:54:37.3510636Z [0-55] RUNNING in chrome - file:///test/integration_tests/url_rewrite_rules/test.ts
+2026-11-28T08:54:38.2276457Z [0-55] [Console] [debug] [WDIO] newShadowRoot node node false node
+2026-11-28T08:54:38.2318690Z [0-55] [Console] [debug] [WDIO] newShadowRoot node node true node
+2026-11-28T08:54:38.3779937Z [0-55] [Console] [info] "color: whitesmoke; background: #444"INFO"color: gray; font-style: italic" web/src/lib.rs:1416"color: inherit" Ruffle WASM module has been initialized
+2026-11-28T08:54:38.7758302Z [0-55] [Console] [info] "background: #37528C; color: #FFAD33"New Ruffle instance created (Version: local 0.7.1 | WebAssembly extensions: ON | Used renderer: wgpu-webgl)
+2026-11-28T08:54:38.9721711Z [0-55] [Console] [info] Loading SWF file test.swf
+2026-11-28T08:54:39.0561464Z [0-55] [Console] [info] [trace] Loaded test!
+2026-11-28T08:54:39.3294248Z [0-55] [Console] [info] [trace] Loaded other1!
+2026-11-28T08:54:39.3321980Z [0-55] [Console] [info] [trace] QP Value: example.com/other1
+2026-11-28T08:54:39.3972003Z [0-55] [Console] [info] [trace] Loaded other1!
+2026-11-28T08:54:39.3979869Z [0-55] [Console] [info] [trace] QP Value: http://localhost:4567/test/integration_tests/url_rewrite_rules/other1
+2026-11-28T08:54:39.4146600Z [0-55] [Console] [info] [trace] Loaded other2!
+2026-11-28T08:54:40.1288748Z [0-50] Error in "Key up and down events work.enter key is recognised"
+2026-11-28T08:54:40.1303036Z Error: Expected Ruffle to trace 8 messages
+2026-11-28T08:54:40.1304230Z     at async getTraceOutput (/home/runner/work/ruffle/ruffle/web/packages/selfhosted/test/utils.ts:119:5)
+2026-11-28T08:54:40.1305294Z     at async expectTraceOutput (/home/runner/work/ruffle/ruffle/web/packages/selfhosted/test/utils.ts:149:9)
+2026-11-28T08:54:40.1306304Z     at async Context.<anonymous> (/home/runner/work/ruffle/ruffle/web/packages/selfhosted/test/integration_tests/keyboard_input/test.ts:39:9)
+2026-11-28T08:54:40.3266224Z [0-50] RETRYING in chrome - file:///test/integration_tests/keyboard_input/test.ts (1 retries)
+2026-11-28T08:54:41.0933243Z [0-50] RUNNING in chrome - file:///test/integration_tests/keyboard_input/test.ts
+2026-11-28T08:54:41.9660720Z [0-50] [Console] [debug] [WDIO] newShadowRoot node node false node
+2026-11-28T08:54:41.9665521Z [0-50] [Console] [debug] [WDIO] newShadowRoot node node true node
+2026-11-28T08:54:42.1588544Z [0-50] [Console] [info] "color: whitesmoke; background: #444"INFO"color: gray; font-style: italic" web/src/lib.rs:1416"color: inherit" Ruffle WASM module has been initialized
+2026-11-28T08:54:42.5450960Z [0-50] [Console] [info] "background: #37528C; color: #FFAD33"New Ruffle instance created (Version: local 0.7.1 | WebAssembly extensions: ON | Used renderer: wgpu-webgl)
+2026-11-28T08:54:42.7388876Z [0-50] [Console] [info] Loading SWF file /test/integration_tests/keyboard_input/test.swf
+2026-11-28T08:54:42.8233675Z [0-50] [Console] [info] [trace] Hello from Flash!
+2026-11-28T08:54:50.6400201Z [0-44] Error in "Context Menu.clicking out of context menu does not fire events"
+2026-11-28T08:54:50.6401091Z Error: Expected Ruffle to trace 2 messages
+2026-11-28T08:54:50.6401754Z     at async getTraceOutput (/home/runner/work/ruffle/ruffle/web/packages/selfhosted/test/utils.ts:119:5)
+2026-11-28T08:54:50.6402544Z     at async expectTraceOutput (/home/runner/work/ruffle/ruffle/web/packages/selfhosted/test/utils.ts:149:9)
+2026-11-28T08:54:50.6403508Z     at async Context.<anonymous> (/home/runner/work/ruffle/ruffle/web/packages/selfhosted/test/integration_tests/context_menu/test.ts:77:9)
+2026-11-28T08:54:50.6746172Z [0-44] [Console] [info] [trace] quality: HIGH
+2026-11-28T08:54:50.9743535Z [0-44] [Console] [info] [trace] quality: LOW
+2026-11-28T08:54:51.0092860Z [0-44] [Console] [info] [trace] quality: HIGH
+2026-11-28T08:54:51.3219326Z [0-44] [Console] [info] [trace] quality: LOW
+2026-11-28T08:54:51.3414262Z [0-44] [Console] [info] [trace] populating text
+2026-11-28T08:54:51.3540796Z [0-44] [Console] [info] [trace] text changed: texample
+2026-11-28T08:55:09.4272596Z [0-55] Error in "URL Rewrite Rules.rewrites URL of a clicked link"
+2026-11-28T08:55:09.4273074Z Error: Expected window URL to change
+2026-11-28T08:55:09.4273575Z     at async Context.<anonymous> (/home/runner/work/ruffle/ruffle/web/packages/selfhosted/test/integration_tests/url_rewrite_rules/test.ts:88:9)
+2026-11-28T08:55:09.6187802Z [0-55] FAILED in chrome - file:///test/integration_tests/url_rewrite_rules/test.ts (2 retries)
+2026-11-28T08:55:12.9955876Z [0-50] Error in "Key up and down events work.'a' key is recognised"
+2026-11-28T08:55:12.9956618Z Error: Expected Ruffle to trace 8 messages
+2026-11-28T08:55:12.9957289Z     at async getTraceOutput (/home/runner/work/ruffle/ruffle/web/packages/selfhosted/test/utils.ts:119:5)
+2026-11-28T08:55:12.9957901Z     at async expectTraceOutput (/home/runner/work/ruffle/ruffle/web/packages/selfhosted/test/utils.ts:149:9)
+2026-11-28T08:55:12.9958764Z     at async Context.<anonymous> (/home/runner/work/ruffle/ruffle/web/packages/selfhosted/test/integration_tests/keyboard_input/test.ts:22:9)
+2026-11-28T08:55:21.5015527Z [0-44] Error in "Context Menu.copying text works"
+2026-11-28T08:55:21.5015990Z Error: Expected Ruffle to trace 2 messages
+2026-11-28T08:55:21.5016451Z     at async getTraceOutput (/home/runner/work/ruffle/ruffle/web/packages/selfhosted/test/utils.ts:119:5)
+2026-11-28T08:55:21.5016998Z     at async expectTraceOutput (/home/runner/work/ruffle/ruffle/web/packages/selfhosted/test/utils.ts:149:9)
+2026-11-28T08:55:21.5018337Z     at async focusFlashInput (/home/runner/work/ruffle/ruffle/web/packages/selfhosted/test/integration_tests/context_menu/test.ts:28:5)
+2026-11-28T08:55:21.5019114Z     at async Context.<anonymous> (/home/runner/work/ruffle/ruffle/web/packages/selfhosted/test/integration_tests/context_menu/test.ts:133:9)
+2026-11-28T08:55:43.0549072Z [0-50] Error in "Key up and down events work.enter key is recognised"
+2026-11-28T08:55:43.0549542Z Error: Expected Ruffle to trace 8 messages
+2026-11-28T08:55:43.0550095Z     at async getTraceOutput (/home/runner/work/ruffle/ruffle/web/packages/selfhosted/test/utils.ts:119:5)
+2026-11-28T08:55:43.0550798Z     at async expectTraceOutput (/home/runner/work/ruffle/ruffle/web/packages/selfhosted/test/utils.ts:149:9)
+2026-11-28T08:55:43.0551633Z     at async Context.<anonymous> (/home/runner/work/ruffle/ruffle/web/packages/selfhosted/test/integration_tests/keyboard_input/test.ts:39:9)
+2026-11-28T08:55:43.2339032Z [0-50] FAILED in chrome - file:///test/integration_tests/keyboard_input/test.ts (2 retries)
+2026-11-28T08:55:51.6338285Z [0-44] Error in "Context Menu.cutting text works"
+2026-11-28T08:55:51.6338840Z Error: Expected Ruffle to trace 2 messages
+2026-11-28T08:55:51.6339378Z     at async getTraceOutput (/home/runner/work/ruffle/ruffle/web/packages/selfhosted/test/utils.ts:119:5)
+2026-11-28T08:55:51.6340095Z     at async expectTraceOutput (/home/runner/work/ruffle/ruffle/web/packages/selfhosted/test/utils.ts:149:9)
+2026-11-28T08:55:51.6340831Z     at async focusFlashInput (/home/runner/work/ruffle/ruffle/web/packages/selfhosted/test/integration_tests/context_menu/test.ts:28:5)
+2026-11-28T08:55:51.6341621Z     at async Context.<anonymous> (/home/runner/work/ruffle/ruffle/web/packages/selfhosted/test/integration_tests/context_menu/test.ts:163:9)
+2026-11-28T08:56:21.7995985Z [0-44] Error in "Context Menu.pasting text works"
+2026-11-28T08:56:21.7996451Z Error: Expected Ruffle to trace 2 messages
+2026-11-28T08:56:21.7997207Z     at async getTraceOutput (/home/runner/work/ruffle/ruffle/web/packages/selfhosted/test/utils.ts:119:5)
+2026-11-28T08:56:21.7998748Z     at async expectTraceOutput (/home/runner/work/ruffle/ruffle/web/packages/selfhosted/test/utils.ts:149:9)
+2026-11-28T08:56:21.7999577Z     at async focusFlashInput (/home/runner/work/ruffle/ruffle/web/packages/selfhosted/test/integration_tests/context_menu/test.ts:28:5)
+2026-11-28T08:56:21.8000362Z     at async Context.<anonymous> (/home/runner/work/ruffle/ruffle/web/packages/selfhosted/test/integration_tests/context_menu/test.ts:211:9)
+2026-11-28T08:56:21.9825731Z [0-44] RETRYING in chrome - file:///test/integration_tests/context_menu/test.ts (1 retries)
+2026-11-28T08:56:22.6556708Z [0-44] RUNNING in chrome - file:///test/integration_tests/context_menu/test.ts
+2026-11-28T08:56:23.3483205Z [0-44] [Console] [debug] [WDIO] newShadowRoot node node false node
+2026-11-28T08:56:23.3516997Z [0-44] [Console] [debug] [WDIO] newShadowRoot node node true node
+2026-11-28T08:56:23.5129807Z [0-44] [Console] [info] "color: whitesmoke; background: #444"INFO"color: gray; font-style: italic" web/src/lib.rs:1416"color: inherit" Ruffle WASM module has been initialized
+2026-11-28T08:56:23.8356121Z [0-44] [Console] [info] "background: #37528C; color: #FFAD33"New Ruffle instance created (Version: local 0.7.1 | WebAssembly extensions: ON | Used renderer: wgpu-webgl)
+2026-11-28T08:56:24.0288493Z [0-44] [Console] [info] Loading SWF file test.swf
+2026-11-28T08:56:24.0832078Z [0-44] [Console] [info] [trace] Loaded!
+2026-11-28T08:56:54.3505984Z [0-44] Error in "Context Menu.clicking out of context menu does not fire events"
+2026-11-28T08:56:54.3506697Z Error: Expected Ruffle to trace 2 messages
+2026-11-28T08:56:54.3507242Z     at async getTraceOutput (/home/runner/work/ruffle/ruffle/web/packages/selfhosted/test/utils.ts:119:5)
+2026-11-28T08:56:54.3507857Z     at async expectTraceOutput (/home/runner/work/ruffle/ruffle/web/packages/selfhosted/test/utils.ts:149:9)
+2026-11-28T08:56:54.3509044Z     at async Context.<anonymous> (/home/runner/work/ruffle/ruffle/web/packages/selfhosted/test/integration_tests/context_menu/test.ts:77:9)
+2026-11-28T08:56:54.3793179Z [0-44] [Console] [info] [trace] quality: HIGH
+2026-11-28T08:56:54.6818454Z [0-44] [Console] [info] [trace] quality: LOW
+2026-11-28T08:56:54.7069352Z [0-44] [Console] [info] [trace] quality: HIGH
+2026-11-28T08:56:54.9912927Z [0-44] [Console] [info] [trace] quality: LOW
+2026-11-28T08:56:55.0124039Z [0-44] [Console] [info] [trace] populating text
+2026-11-28T08:56:55.0249363Z [0-44] [Console] [info] [trace] text changed: texample
+2026-11-28T08:57:25.1470013Z [0-44] Error in "Context Menu.copying text works"
+2026-11-28T08:57:25.1470466Z Error: Expected Ruffle to trace 2 messages
+2026-11-28T08:57:25.1471020Z     at async getTraceOutput (/home/runner/work/ruffle/ruffle/web/packages/selfhosted/test/utils.ts:119:5)
+2026-11-28T08:57:25.1471767Z     at async expectTraceOutput (/home/runner/work/ruffle/ruffle/web/packages/selfhosted/test/utils.ts:149:9)
+2026-11-28T08:57:25.1472578Z     at async focusFlashInput (/home/runner/work/ruffle/ruffle/web/packages/selfhosted/test/integration_tests/context_menu/test.ts:28:5)
+2026-11-28T08:57:25.1473482Z     at async Context.<anonymous> (/home/runner/work/ruffle/ruffle/web/packages/selfhosted/test/integration_tests/context_menu/test.ts:133:9)
+2026-11-28T08:57:55.2789636Z [0-44] Error in "Context Menu.cutting text works"
+2026-11-28T08:57:55.2789996Z Error: Expected Ruffle to trace 2 messages
+2026-11-28T08:57:55.2790416Z     at async getTraceOutput (/home/runner/work/ruffle/ruffle/web/packages/selfhosted/test/utils.ts:119:5)
+2026-11-28T08:57:55.2790956Z     at async expectTraceOutput (/home/runner/work/ruffle/ruffle/web/packages/selfhosted/test/utils.ts:149:9)
+2026-11-28T08:57:55.2791572Z     at async focusFlashInput (/home/runner/work/ruffle/ruffle/web/packages/selfhosted/test/integration_tests/context_menu/test.ts:28:5)
+2026-11-28T08:57:55.2792511Z     at async Context.<anonymous> (/home/runner/work/ruffle/ruffle/web/packages/selfhosted/test/integration_tests/context_menu/test.ts:163:9)
+2026-11-28T08:58:25.4443010Z [0-44] Error in "Context Menu.pasting text works"
+2026-11-28T08:58:25.4443996Z Error: Expected Ruffle to trace 2 messages
+2026-11-28T08:58:25.4444544Z     at async getTraceOutput (/home/runner/work/ruffle/ruffle/web/packages/selfhosted/test/utils.ts:119:5)
+2026-11-28T08:58:25.4445211Z     at async expectTraceOutput (/home/runner/work/ruffle/ruffle/web/packages/selfhosted/test/utils.ts:149:9)
+2026-11-28T08:58:25.4445953Z     at async focusFlashInput (/home/runner/work/ruffle/ruffle/web/packages/selfhosted/test/integration_tests/context_menu/test.ts:28:5)
+2026-11-28T08:58:25.4447130Z     at async Context.<anonymous> (/home/runner/work/ruffle/ruffle/web/packages/selfhosted/test/integration_tests/context_menu/test.ts:211:9)
+2026-11-28T08:58:25.6270605Z [0-44] FAILED in chrome - file:///test/integration_tests/context_menu/test.ts (2 retries)
+2026-11-28T08:58:25.6272968Z 
+2026-11-28T08:58:25.6273216Z  "spec" Reporter:
+2026-11-28T08:58:25.6277600Z ------------------------------------------------------------------
+2026-11-28T08:58:25.6278507Z [chrome 158.0.8127.36 linux #0-1] Running: chrome (v158.0.8127.36) on linux
+2026-11-28T08:58:25.6279125Z [chrome 158.0.8127.36 linux #0-1] Session ID: cbf41463eda6fba965dea854301617ce
+2026-11-28T08:58:25.6279515Z [chrome 158.0.8127.36 linux #0-1]
+2026-11-28T08:58:25.6280227Z [chrome 158.0.8127.36 linux #0-1] » test/polyfill/classic_frames_injected/test.ts
+2026-11-28T08:58:25.6280745Z [chrome 158.0.8127.36 linux #0-1] Flash inside frame with injected ruffle
+2026-11-28T08:58:25.6281294Z [chrome 158.0.8127.36 linux #0-1]    ✓ loads the test
+2026-11-28T08:58:25.6281791Z [chrome 158.0.8127.36 linux #0-1]    ✓ polyfills inside a frame
+2026-11-28T08:58:25.6282332Z [chrome 158.0.8127.36 linux #0-1]    ✓ polyfills even after a reload
+2026-11-28T08:58:25.6282704Z [chrome 158.0.8127.36 linux #0-1]
+2026-11-28T08:58:25.6283032Z [chrome 158.0.8127.36 linux #0-1] 3 passing (3.4s)
+2026-11-28T08:58:25.6283473Z ------------------------------------------------------------------
+2026-11-28T08:58:25.6284295Z [chrome 158.0.8127.36 linux #0-2] Running: chrome (v158.0.8127.36) on linux
+2026-11-28T08:58:25.6284843Z [chrome 158.0.8127.36 linux #0-2] Session ID: 25bac3b64e4613452794caf43f423c4f
+2026-11-28T08:58:25.6285180Z [chrome 158.0.8127.36 linux #0-2]
+2026-11-28T08:58:25.6285577Z [chrome 158.0.8127.36 linux #0-2] » test/polyfill/classic_frames_provided/test.ts
+2026-11-28T08:58:25.6285972Z [chrome 158.0.8127.36 linux #0-2] Flash inside frame with provided ruffle
+2026-11-28T08:58:25.6286427Z [chrome 158.0.8127.36 linux #0-2]    ✓ loads the test
+2026-11-28T08:58:25.6286874Z [chrome 158.0.8127.36 linux #0-2]    ✓ polyfills inside a frame
+2026-11-28T08:58:25.6287372Z [chrome 158.0.8127.36 linux #0-2]    ✓ polyfills even after a reload
+2026-11-28T08:58:25.6287820Z [chrome 158.0.8127.36 linux #0-2]
+2026-11-28T08:58:25.6288356Z [chrome 158.0.8127.36 linux #0-2] 3 passing (3.5s)
+2026-11-28T08:58:25.6288800Z ------------------------------------------------------------------
+2026-11-28T08:58:25.6289229Z [chrome 158.0.8127.36 linux #0-0] Running: chrome (v158.0.8127.36) on linux
+2026-11-28T08:58:25.6289619Z [chrome 158.0.8127.36 linux #0-0] Session ID: 8142cdea442e13c4e9af2fabfe08f21a
+2026-11-28T08:58:25.6289914Z [chrome 158.0.8127.36 linux #0-0]
+2026-11-28T08:58:25.6290261Z [chrome 158.0.8127.36 linux #0-0] » test/polyfill/broken_map/test.ts
+2026-11-28T08:58:25.6290585Z [chrome 158.0.8127.36 linux #0-0] Page with a broken Map
+2026-11-28T08:58:25.9029717Z ##[error]Process completed with exit code 1.
+2026-11-28T08:58:25.9119868Z Post job cleanup.
+2026-11-28T08:58:26.0512121Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-11-28T08:58:26.0527457Z /github/runner_temp/git-credentials-59884067-a121-43a8-bc51-0fd88e765623.config
+2026-11-28T08:58:26.0533070Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-59884067\-a121\-43a8\-bc51\-0fd88e765623\.config
+2026-11-28T08:58:26.0555899Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-11-28T08:58:26.0747204Z Removing credentials config '/home/runner/work/_temp/git-credentials-59884067-a121-43a8-bc51-0fd88e765623.config'
+2026-11-28T08:58:26.0872828Z Cleaning up orphan processes

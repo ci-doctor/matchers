@@ -1,0 +1,40 @@
+… [154 lines elided] …
+==22084==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7fffffffac20 at pc 0x55555618e5bc bp 0x7fffffffa8b0 sp 0x7fffffffa8a8
+READ of size 8 at 0x7fffffffac20 thread T0
+    #0 0x55555618e5bb in perfetto::trace_processor::core::ChunkBits::change(unsigned long, bool) /tmp/github-action-runner/_work/perfetto/perfetto/out/dist/../../src/trace_processor/core/util/bit_vector.h:355:23
+    #1 0x55555618e5bb in perfetto::trace_processor::core::exec::(anonymous namespace)::BM_GroupBy(benchmark::State&) /tmp/github-action-runner/_work/perfetto/perfetto/out/dist/../../src/trace_processor/core/exec/grouping_benchmark.cc:80:11
+    #2 0x5555562b7c91 in benchmark::internal::BenchmarkInstance::Run(unsigned long, int, benchmark::internal::ThreadTimer*, benchmark::internal::ThreadManager*, benchmark::internal::PerfCountersMeasurement*) const /tmp/github-action-runner/_work/perfetto/perfetto/out/dist/../../buildtools/benchmark/src/benchmark_api_internal.cc:89:14
+    #3 0x5555562c16ce in benchmark::internal::(anonymous namespace)::RunInThread(benchmark::internal::BenchmarkInstance const*, unsigned long, int, benchmark::internal::ThreadManager*, benchmark::internal::PerfCountersMeasurement*) /tmp/github-action-runner/_work/perfetto/perfetto/out/dist/../../buildtools/benchmark/src/benchmark_runner.cc:126:10
+    #4 0x5555562c0a97 in benchmark::internal::BenchmarkRunner::DoNIterations() /tmp/github-action-runner/_work/perfetto/perfetto/out/dist/../../buildtools/benchmark/src/benchmark_runner.cc:191:3
+    #5 0x5555562c214c in benchmark::internal::BenchmarkRunner::DoOneRepetition() /tmp/github-action-runner/_work/perfetto/perfetto/out/dist/../../buildtools/benchmark/src/benchmark_runner.cc:283:9
+    #6 0x5555562ac5d9 in benchmark::internal::(anonymous namespace)::RunBenchmarks(std::__Cr::vector<benchmark::internal::BenchmarkInstance, std::__Cr::allocator<benchmark::internal::BenchmarkInstance>> const&, benchmark::BenchmarkReporter*, benchmark::BenchmarkReporter*) /tmp/github-action-runner/_work/perfetto/perfetto/out/dist/../../buildtools/benchmark/src/benchmark.cc:350:14
+    #7 0x5555562ac5d9 in benchmark::RunSpecifiedBenchmarks(benchmark::BenchmarkReporter*, benchmark::BenchmarkReporter*) /tmp/github-action-runner/_work/perfetto/perfetto/out/dist/../../buildtools/benchmark/src/benchmark.cc:496:5
+    #8 0x555556221ad9 in main /tmp/github-action-runner/_work/perfetto/perfetto/out/dist/../../test/benchmark_main.cc:17:1
+    #9 0x7ffff79c3d8f  (/lib/x86_64-linux-gnu/libc.so.6+0x29d8f) (BuildId: 095c7ba148aeca81668091f718047078d57efddb)
+    #10 0x7ffff79c3e3f in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x29e3f) (BuildId: 095c7ba148aeca81668091f718047078d57efddb)
+    #11 0x55555602de64 in _start (/tmp/github-action-runner/_work/perfetto/perfetto/out/dist/perfetto_benchmarks+0xad9e64) (BuildId: 3c8be6b8ae12d1cd3947fd9d49976113bde63a6d)
+Address 0x7fffffffac20 is located in stack of thread T0 at offset 608 in frame
+    #0 0x55555618c7cf in perfetto::trace_processor::core::exec::(anonymous namespace)::BM_GroupBy(benchmark::State&) /tmp/github-action-runner/_work/perfetto/perfetto/out/dist/../../src/trace_processor/core/exec/grouping_benchmark.cc:53
+  This frame has 18 object(s):
+    [32, 40) 'agg.tmp'
+    [64, 72) 'agg.tmp'
+    [96, 104) 'agg.tmp'
+    [128, 136) 'agg.tmp'
+    [160, 168) 'agg.tmp'
+    [192, 200) 'agg.tmp'
+    [224, 248) 'ref.tmp'
+    [288, 312) 'arena' (line 54)
+    [352, 608) 'valid' (line 64) <== Memory access at offset 608 overflows this variable
+    [672, 5672) 'ref.tmp' (line 69)
+    [5936, 5960) 'batches' (line 82)
+    [6000, 6032) 'ref.tmp' (line 88)
+    [6064, 6096) 'ref.tmp' (line 92)
+    [6128, 6160) 'ref.tmp' (line 96)
+    [6192, 6224) 'ref.tmp' (line 98)
+    [6256, 6288) 'ref.tmp' (line 102)
+    [6320, 6352) 'ref.tmp' (line 106)
+    [6384, 10992) 'run' (line 115)
+HINT: this may be a false positive if your program uses some custom stack unwind mechanism, swapcontext or vfork
+      (longjmp and C++ exceptions *are* supported)
+SUMMARY: AddressSanitizer: stack-buffer-overflow /tmp/github-action-runner/_work/perfetto/perfetto/out/dist/../../src/trace_processor/core/util/bit_vector.h:355:23 in perfetto::trace_processor::core::ChunkBits::change(unsigned long, bool)
+… [30 lines elided] …

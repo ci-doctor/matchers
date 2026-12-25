@@ -1,0 +1,540 @@
+﻿2026-12-13T02:15:51.1419821Z Current runner version: '2.338.2'
+2026-12-13T02:15:51.1457751Z ##[group]Runner Image Provisioner
+2026-12-13T02:15:51.1459344Z Hosted Compute Agent
+2026-12-13T02:15:51.1460488Z Version: 20261111.635
+2026-12-13T02:15:51.1461592Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-13T02:15:51.1462903Z Build Date: 2026-11-11T01:49:01Z
+2026-12-13T02:15:51.1464155Z Worker ID: {8c382e40-f8be-483b-b9d2-d73402911a75}
+2026-12-13T02:15:51.1465429Z Region: eastus
+2026-12-13T02:15:54.8722832Z [36;1m    $SUDO curl -sL https://github.com/sigstore/cosign/releases/download/v2.2.0/${desired_cosign_v060_signature} -o ${desired_cosign_filename}.sig[0m
+2026-12-13T02:15:54.8723491Z [36;1m  else[0m
+2026-12-13T02:15:54.8724383Z [36;1m    log_info "Downloading detached signature for platform-specific 'v2.2.0' of cosign...\n      https://github.com/sigstore/cosign/releases/download/v2.2.0/${desired_cosign_filename}.sig"[0m
+2026-12-13T02:15:54.8725427Z [36;1m    $SUDO curl -sLO https://github.com/sigstore/cosign/releases/download/v2.2.0/${desired_cosign_filename}.sig[0m
+2026-12-13T02:15:54.8725971Z [36;1m  fi[0m
+2026-12-13T02:15:54.8726193Z [36;1m[0m
+2026-12-13T02:15:54.8726508Z [36;1m  if [[ v2.2.0 < 'v0.6.0' ]]; then[0m
+2026-12-13T02:15:54.8727314Z [36;1m    log_info "Downloading cosign public key 'v2.2.0' of cosign...\n    https://raw.githubusercontent.com/sigstore/cosign/v2.2.0/.github/workflows/cosign.pub"[0m
+2026-12-13T02:15:54.8728414Z [36;1m    RELEASE_COSIGN_PUB_KEY=https://raw.githubusercontent.com/sigstore/cosign/v2.2.0/.github/workflows/cosign.pub[0m
+2026-12-13T02:15:54.8729329Z [36;1m  else[0m
+2026-12-13T02:15:54.8730092Z [36;1m    log_info "Downloading cosign public key 'v2.2.0' of cosign...\n    https://raw.githubusercontent.com/sigstore/cosign/v2.2.0/release/release-cosign.pub"[0m
+2026-12-13T02:15:54.8731185Z [36;1m    RELEASE_COSIGN_PUB_KEY=https://raw.githubusercontent.com/sigstore/cosign/v2.2.0/release/release-cosign.pub[0m
+2026-12-13T02:15:54.8731848Z [36;1m  fi[0m
+2026-12-13T02:15:54.8732187Z [36;1m[0m
+2026-12-13T02:15:54.8732725Z [36;1m  log_info "Using bootstrap cosign to verify signature of desired cosign version"[0m
+2026-12-13T02:15:54.8733761Z [36;1m  ./cosign verify-blob --insecure-ignore-tlog --key $RELEASE_COSIGN_PUB_KEY --signature ${desired_cosign_filename}.sig cosign_v2.2.0[0m
+2026-12-13T02:15:54.8734588Z [36;1m[0m
+2026-12-13T02:15:54.8734950Z [36;1m  $SUDO rm cosign[0m
+2026-12-13T02:15:54.8735354Z [36;1m  $SUDO mv cosign_v2.2.0 ${cosign_executable_name}[0m
+2026-12-13T02:15:54.8735902Z [36;1m  $SUDO chmod +x ${cosign_executable_name}[0m
+2026-12-13T02:15:54.8736355Z [36;1m  log_info "Installation complete!"[0m
+2026-12-13T02:15:54.8755118Z [36;1mfi[0m
+2026-12-13T02:15:54.8806001Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-13T02:15:54.8806431Z env:
+2026-12-13T02:15:54.8806746Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-13T02:15:54.8807249Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-13T02:15:54.8807760Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-13T02:15:54.8808207Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-13T02:15:54.8808819Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-13T02:15:54.8809283Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-13T02:15:54.8809668Z ##[endgroup]
+2026-12-13T02:15:54.8938265Z [1;32mINFO[0m: Downloading bootstrap version 'v2.2.0' of cosign to verify version to be installed...
+2026-12-13T02:15:54.8939613Z       https://github.com/sigstore/cosign/releases/download/v2.2.0/cosign-linux-amd64
+2026-12-13T02:15:55.6972151Z [1;32mINFO[0m: bootstrap version successfully verified and matches requested version so nothing else to do
+2026-12-13T02:15:55.6995104Z ##[end-action id=__helm_chart-testing-action.__sigstore_cosign-installer.__run;outcome=success;conclusion=success;duration_ms=839]
+2026-12-13T02:15:55.7001440Z ##[start-action display=Run echo "$HOME/.cosign" >> $GITHUB_PATH;id=__helm_chart-testing-action.__sigstore_cosign-installer.__run_2]
+2026-12-13T02:15:55.7031408Z ##[group]Run echo "$HOME/.cosign" >> $GITHUB_PATH
+2026-12-13T02:15:55.7031938Z [36;1mecho "$HOME/.cosign" >> $GITHUB_PATH[0m
+2026-12-13T02:15:55.7067228Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-13T02:15:55.7067761Z env:
+2026-12-13T02:15:55.7068161Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-13T02:15:55.7069043Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-13T02:15:55.7069764Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-13T02:15:55.7070374Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-13T02:15:55.7070987Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-13T02:15:55.7071602Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-13T02:15:55.7072125Z ##[endgroup]
+2026-12-13T02:15:55.7146373Z ##[end-action id=__helm_chart-testing-action.__sigstore_cosign-installer.__run_2;outcome=success;conclusion=success;duration_ms=14]
+2026-12-13T02:15:55.7151779Z ##[start-action display=Run echo "$HOME/.cosign" | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append;id=__helm_chart-testing-action.__sigstore_cosign-installer.__run_3]
+2026-12-13T02:15:55.7159192Z ##[end-action id=__helm_chart-testing-action.__sigstore_cosign-installer.__run_3;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-12-13T02:15:55.7174400Z ##[end-action id=__helm_chart-testing-action.__sigstore_cosign-installer;outcome=success;conclusion=success;duration_ms=878]
+2026-12-13T02:15:55.7178441Z ##[start-action display=Run cd $GITHUB_ACTION_PATH \;id=__helm_chart-testing-action.__run]
+2026-12-13T02:15:55.7202751Z ##[group]Run cd $GITHUB_ACTION_PATH \
+2026-12-13T02:15:55.7203169Z [36;1mcd $GITHUB_ACTION_PATH \[0m
+2026-12-13T02:15:55.7203504Z [36;1m&& ./ct.sh \[0m
+2026-12-13T02:15:55.7203794Z [36;1m    --version 3.10.1 \[0m
+2026-12-13T02:15:55.7204134Z [36;1m    --yamllint-version 1.27.1 \[0m
+2026-12-13T02:15:55.7204500Z [36;1m    --yamale-version 3.0.4[0m
+2026-12-13T02:15:55.7238328Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-13T02:15:55.7239249Z env:
+2026-12-13T02:15:55.7239617Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-13T02:15:55.7240251Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-13T02:15:55.7240896Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-13T02:15:55.7241464Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-13T02:15:55.7242025Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-13T02:15:55.7242642Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-13T02:15:55.7243155Z ##[endgroup]
+2026-12-13T02:15:55.7414695Z Installing chart-testing v3.10.1...
+2026-12-13T02:15:56.9900318Z Verified OK
+2026-12-13T02:15:57.0488071Z Creating virtual Python environment...
+2026-12-13T02:15:59.9765350Z Activating virtual environment...
+2026-12-13T02:15:59.9801650Z Installing yamllint...
+2026-12-13T02:16:00.3593610Z Collecting yamllint==1.27.1
+2026-12-13T02:16:00.3903437Z   Downloading yamllint-1.27.1.tar.gz (129 kB)
+2026-12-13T02:16:00.4526013Z   Installing build dependencies: started
+2026-12-13T02:16:01.6070006Z   Installing build dependencies: finished with status 'done'
+2026-12-13T02:16:01.6076254Z   Getting requirements to build wheel: started
+2026-12-13T02:16:01.8648016Z   Getting requirements to build wheel: finished with status 'done'
+2026-12-13T02:16:01.8659035Z   Preparing metadata (pyproject.toml): started
+2026-12-13T02:16:02.0603058Z   Preparing metadata (pyproject.toml): finished with status 'done'
+2026-12-13T02:16:02.0745602Z Collecting pathspec>=0.5.3 (from yamllint==1.27.1)
+2026-12-13T02:16:02.0801165Z   Downloading pathspec-1.1.1-py3-none-any.whl.metadata (14 kB)
+2026-12-13T02:16:02.1187478Z Collecting pyyaml (from yamllint==1.27.1)
+2026-12-13T02:16:02.1223715Z   Downloading pyyaml-6.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.3 kB)
+2026-12-13T02:16:02.2370524Z Collecting setuptools (from yamllint==1.27.1)
+2026-12-13T02:16:02.2384005Z   Using cached setuptools-84.2.1-py3-none-any.whl.metadata (6.6 kB)
+2026-12-13T02:16:02.2534515Z Downloading pathspec-1.1.1-py3-none-any.whl (57 kB)
+2026-12-13T02:16:02.2597024Z Downloading pyyaml-6.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (849 kB)
+2026-12-13T02:16:02.2757441Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 849.2/849.2 kB 53.6 MB/s eta 0:00:00
+2026-12-13T02:16:02.2769100Z Using cached setuptools-84.2.1-py3-none-any.whl (876 kB)
+2026-12-13T02:16:02.2860965Z Building wheels for collected packages: yamllint
+2026-12-13T02:16:02.2870949Z   Building wheel for yamllint (pyproject.toml): started
+2026-12-13T02:16:02.5279436Z   Building wheel for yamllint (pyproject.toml): finished with status 'done'
+2026-12-13T02:16:02.5286308Z   Created wheel for yamllint: filename=yamllint-1.27.1-py2.py3-none-any.whl size=62076 sha256=508e597a396cc17ec2788e8f86aa46499d27661220643f45e548b65f9a015ee8
+2026-12-13T02:16:02.5288469Z   Stored in directory: /home/runner/.cache/pip/wheels/6d/ab/54/f64b8519a4365a3196a14b9d17ef919301f259504cdb9bda94
+2026-12-13T02:16:02.5311436Z Successfully built yamllint
+2026-12-13T02:16:02.5414373Z Installing collected packages: setuptools, pyyaml, pathspec, yamllint
+2026-12-13T02:16:03.1722765Z Successfully installed pathspec-1.1.1 pyyaml-6.0.4 setuptools-84.2.1 yamllint-1.27.1
+2026-12-13T02:16:03.2519068Z 
+2026-12-13T02:16:03.2519701Z [notice] A new release of pip is available: 25.0.1 -> 26.3.1
+2026-12-13T02:16:03.2520393Z [notice] To update, run: pip install --upgrade pip
+2026-12-13T02:16:03.3369408Z Installing Yamale...
+2026-12-13T02:16:03.7103683Z Collecting yamale==3.0.4
+2026-12-13T02:16:03.8067272Z   Downloading yamale-3.0.4.tar.gz (30 kB)
+2026-12-13T02:16:03.8426713Z   Installing build dependencies: started
+2026-12-13T02:16:04.9984895Z   Installing build dependencies: finished with status 'done'
+2026-12-13T02:16:04.9992226Z   Getting requirements to build wheel: started
+2026-12-13T02:16:05.1889682Z   Getting requirements to build wheel: finished with status 'done'
+2026-12-13T02:16:05.1901040Z   Preparing metadata (pyproject.toml): started
+2026-12-13T02:16:05.3758285Z   Preparing metadata (pyproject.toml): finished with status 'done'
+2026-12-13T02:16:05.3790429Z Requirement already satisfied: pyyaml in /opt/hostedtoolcache/ct/3.10.1/amd64/venv/lib/python3.12/site-packages (from yamale==3.0.4) (6.0.4)
+2026-12-13T02:16:05.3802429Z Building wheels for collected packages: yamale
+2026-12-13T02:16:05.3810719Z   Building wheel for yamale (pyproject.toml): started
+2026-12-13T02:16:05.6498074Z   Building wheel for yamale (pyproject.toml): finished with status 'done'
+2026-12-13T02:16:05.6505243Z   Created wheel for yamale: filename=yamale-3.0.4-py3-none-any.whl size=48112 sha256=78710fa132f538ac874a04a2bc66f7e0d637c25716ddfbc530d2e8a48bd201a7
+2026-12-13T02:16:05.6507595Z   Stored in directory: /home/runner/.cache/pip/wheels/33/f7/12/21243332c4e0c4d62553cc1c7196cdd0f31e3e4458ffcb4a97
+2026-12-13T02:16:05.6547307Z Successfully built yamale
+2026-12-13T02:16:05.6685415Z Installing collected packages: yamale
+2026-12-13T02:16:05.7103558Z Successfully installed yamale-3.0.4
+2026-12-13T02:16:05.7214197Z 
+2026-12-13T02:16:05.7214812Z [notice] A new release of pip is available: 25.0.1 -> 26.3.1
+2026-12-13T02:16:05.7215798Z [notice] To update, run: pip install --upgrade pip
+2026-12-13T02:16:05.8010966Z Adding ct directory to PATH...
+2026-12-13T02:16:05.8011871Z Setting CT_CONFIG_DIR...
+2026-12-13T02:16:05.8012727Z Configuring environment variables for virtual environment for subsequent workflow steps...
+2026-12-13T02:16:05.8049442Z Version:	 v3.10.1
+2026-12-13T02:16:05.8049965Z Git commit:	 c35d32b568ba7901e00d3386a231ae2b6e1c2efc
+2026-12-13T02:16:05.8050739Z Date:		 2023-11-03T12:16:46Z
+2026-12-13T02:16:05.8051227Z License:	 Apache 2.0
+2026-12-13T02:16:05.8065824Z ##[end-action id=__helm_chart-testing-action.__run;outcome=success;conclusion=success;duration_ms=10088]
+2026-12-13T02:16:05.8103764Z ##[group]Run ## If executed with debug this won't work anymore.
+2026-12-13T02:16:05.8104324Z [36;1m## If executed with debug this won't work anymore.[0m
+2026-12-13T02:16:05.8104823Z [36;1mchanged=$(ct --config ./.github/configs/ct.yaml list-changed)[0m
+2026-12-13T02:16:05.8105311Z [36;1mcharts=$(echo "$changed" | tr '\n' ' ' | xargs)[0m
+2026-12-13T02:16:05.8105692Z [36;1mif [[ -n "$changed" ]]; then[0m
+2026-12-13T02:16:05.8106039Z [36;1m  echo "changed=true" >> "$GITHUB_OUTPUT"[0m
+2026-12-13T02:16:05.8106453Z [36;1m  echo "changed_charts=$charts" >> "$GITHUB_OUTPUT"[0m
+2026-12-13T02:16:05.8106824Z [36;1mfi[0m
+2026-12-13T02:16:05.8141991Z shell: /usr/bin/bash -e {0}
+2026-12-13T02:16:05.8142279Z env:
+2026-12-13T02:16:05.8142593Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-13T02:16:05.8143115Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-13T02:16:05.8143665Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-13T02:16:05.8144115Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-13T02:16:05.8144574Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-13T02:16:05.8145037Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-13T02:16:05.8145479Z   CT_CONFIG_DIR: /opt/hostedtoolcache/ct/3.10.1/amd64/etc
+2026-12-13T02:16:05.8145891Z   VIRTUAL_ENV: /opt/hostedtoolcache/ct/3.10.1/amd64/venv
+2026-12-13T02:16:05.8146242Z ##[endgroup]
+2026-12-13T02:16:05.8839209Z ##[group]Run ct lint --debug --config ./.github/configs/ct.yaml --lint-conf ./.github/configs/lintconf.yaml
+2026-12-13T02:16:05.8840222Z [36;1mct lint --debug --config ./.github/configs/ct.yaml --lint-conf ./.github/configs/lintconf.yaml[0m
+2026-12-13T02:16:05.8874376Z shell: /usr/bin/bash -e {0}
+2026-12-13T02:16:05.8874690Z env:
+2026-12-13T02:16:05.8875025Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-13T02:16:05.8875589Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-13T02:16:05.8876152Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-13T02:16:05.8876831Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-13T02:16:05.8877330Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-13T02:16:05.8877827Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-13T02:16:05.8878306Z   CT_CONFIG_DIR: /opt/hostedtoolcache/ct/3.10.1/amd64/etc
+2026-12-13T02:16:05.8879015Z   VIRTUAL_ENV: /opt/hostedtoolcache/ct/3.10.1/amd64/venv
+2026-12-13T02:16:05.8879413Z ##[endgroup]
+2026-12-13T02:16:05.8975085Z Linting charts...
+2026-12-13T02:16:05.8978875Z >>> helm version --template {{ .Version }}
+2026-12-13T02:16:05.9346821Z >>> git rev-parse --is-inside-work-tree
+2026-12-13T02:16:05.9364892Z >>> git rev-parse --verify origin/main
+2026-12-13T02:16:05.9382242Z >>> git merge-base origin/main HEAD
+2026-12-13T02:16:05.9400581Z >>> git diff --find-renames --name-only f28311fce142e5f84f2efbb0f710d277cfa20d52 -- charts
+2026-12-13T02:16:05.9429402Z 
+2026-12-13T02:16:05.9430232Z ------------------------------------------------------------------------------------------------------------------------
+2026-12-13T02:16:05.9431420Z  Charts to be processed:
+2026-12-13T02:16:05.9432306Z ------------------------------------------------------------------------------------------------------------------------
+2026-12-13T02:16:05.9433235Z  opencost => (version: "2.5.37", path: "charts/opencost")
+2026-12-13T02:16:05.9434133Z ------------------------------------------------------------------------------------------------------------------------
+2026-12-13T02:16:05.9434797Z 
+2026-12-13T02:16:05.9434994Z >>> helm dependency build charts/opencost
+2026-12-13T02:16:05.9855361Z Linting chart "opencost => (version: \"2.5.37\", path: \"charts/opencost\")"
+2026-12-13T02:16:05.9856498Z Checking chart "opencost => (version: \"2.5.37\", path: \"charts/opencost\")" for a version bump...
+2026-12-13T02:16:05.9857388Z >>> git cat-file -e origin/main:charts/opencost/Chart.yaml
+2026-12-13T02:16:05.9876544Z >>> git show origin/main:charts/opencost/Chart.yaml
+2026-12-13T02:16:05.9896784Z Old chart version: 2.5.36
+2026-12-13T02:16:05.9897616Z New chart version: 2.5.37
+2026-12-13T02:16:05.9898166Z Chart version ok.
+2026-12-13T02:16:05.9899130Z >>> yamllint --config-file ./.github/configs/lintconf.yaml charts/opencost/Chart.yaml
+2026-12-13T02:16:06.0850818Z >>> yamllint --config-file ./.github/configs/lintconf.yaml charts/opencost/values.yaml
+2026-12-13T02:16:06.2704753Z Validating maintainers...
+2026-12-13T02:16:06.2705778Z >>> git ls-remote --get-url origin
+2026-12-13T02:16:06.3179480Z >>> helm lint charts/opencost
+2026-12-13T02:16:06.3753026Z ==> Linting charts/opencost
+2026-12-13T02:16:06.3753545Z [INFO] Chart.yaml: icon is recommended
+2026-12-13T02:16:06.3753888Z 
+2026-12-13T02:16:06.3754072Z 1 chart(s) linted, 0 chart(s) failed
+2026-12-13T02:16:06.3766834Z 
+2026-12-13T02:16:06.3767640Z ------------------------------------------------------------------------------------------------------------------------
+2026-12-13T02:16:06.3769725Z  ✔︎ opencost => (version: "2.5.37", path: "charts/opencost")
+2026-12-13T02:16:06.3770683Z ------------------------------------------------------------------------------------------------------------------------
+2026-12-13T02:16:06.3771533Z All charts linted successfully
+2026-12-13T02:16:06.3820422Z ##[group]Run helm plugin install https://github.com/helm-unittest/helm-unittest --version v1.0.3
+2026-12-13T02:16:06.3821284Z [36;1mhelm plugin install https://github.com/helm-unittest/helm-unittest --version v1.0.3[0m
+2026-12-13T02:16:06.3854933Z shell: /usr/bin/bash -e {0}
+2026-12-13T02:16:06.3855220Z env:
+2026-12-13T02:16:06.3855526Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-13T02:16:06.3856051Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-13T02:16:06.3856575Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-13T02:16:06.3857030Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-13T02:16:06.3857489Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-13T02:16:06.3858187Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-13T02:16:06.3858861Z   CT_CONFIG_DIR: /opt/hostedtoolcache/ct/3.10.1/amd64/etc
+2026-12-13T02:16:06.3859328Z   VIRTUAL_ENV: /opt/hostedtoolcache/ct/3.10.1/amd64/venv
+2026-12-13T02:16:06.3859698Z ##[endgroup]
+2026-12-13T02:16:07.1614434Z Support linux-amd64
+2026-12-13T02:16:07.1634874Z No version found
+2026-12-13T02:16:07.1676055Z Downloading https://github.com/helm-unittest/helm-unittest/releases/download/v1.0.3/helm-unittest-linux-amd64-1.0.3.tgz to location /tmp/_dist/
+2026-12-13T02:16:07.1734033Z   % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
+2026-12-13T02:16:07.1735187Z                                  Dload  Upload  Total   Spent   Left   Speed
+2026-12-13T02:16:07.1736151Z 
+2026-12-13T02:16:07.1913758Z   0      0   0      0   0      0      0      0                              0
+2026-12-13T02:16:07.1914576Z   0      0   0      0   0      0      0      0                              0
+2026-12-13T02:16:07.1915275Z   0      0   0      0   0      0      0      0                              0
+2026-12-13T02:16:07.1915803Z 
+2026-12-13T02:16:07.3011900Z   0      0   0      0   0      0      0      0                              0
+2026-12-13T02:16:07.3012615Z 100 24.93M 100 24.93M   0      0 194.9M      0                              0
+2026-12-13T02:16:07.3013307Z 100 24.93M 100 24.93M   0      0 194.9M      0                              0
+2026-12-13T02:16:07.3013955Z 100 24.93M 100 24.93M   0      0 194.8M      0                              0
+2026-12-13T02:16:07.3064188Z found: ./_dist/helm-unittest-linux-amd64-1.0.3.tgz
+2026-12-13T02:16:07.3064797Z Validating Checksum.
+2026-12-13T02:16:07.4771359Z Preparing to install into /home/runner/.local/share/helm/plugins/helm-unittest
+2026-12-13T02:16:07.7052808Z helm-unittest installed into /home/runner/.local/share/helm/plugins/helm-unittest
+2026-12-13T02:16:07.7213410Z Running chart unittest written in YAML.
+2026-12-13T02:16:07.7214065Z 
+2026-12-13T02:16:07.7214436Z This renders your charts locally (without tiller) and
+2026-12-13T02:16:07.7215407Z validates the rendered output with the tests defined in
+2026-12-13T02:16:07.7216388Z test suite files. Simplest test suite file looks like
+2026-12-13T02:16:07.7217158Z below:
+2026-12-13T02:16:07.7217442Z 
+2026-12-13T02:16:07.7217654Z ---
+2026-12-13T02:16:07.7218128Z # CHART_PATH/tests/deployment_test.yaml
+2026-12-13T02:16:07.7219010Z suite: test my deployment
+2026-12-13T02:16:07.7219621Z templates:
+2026-12-13T02:16:07.7220195Z   - deployment.yaml
+2026-12-13T02:16:07.7220762Z tests:
+2026-12-13T02:16:07.7221295Z   - it: should be a Deployment
+2026-12-13T02:16:07.7221958Z     asserts:
+2026-12-13T02:16:07.7222491Z       - isKind:
+2026-12-13T02:16:07.7223046Z           of: Deployment
+2026-12-13T02:16:07.7223677Z ---
+2026-12-13T02:16:07.7223972Z 
+2026-12-13T02:16:07.7224380Z Put the test files in "tests" directory under your chart
+2026-12-13T02:16:07.7225379Z with suffix "_test.yaml", and run:
+2026-12-13T02:16:07.7225915Z 
+2026-12-13T02:16:07.7226185Z $ helm unittest my-chart
+2026-12-13T02:16:07.7226620Z 
+2026-12-13T02:16:07.7226992Z Or specify the suite files glob path pattern:
+2026-12-13T02:16:07.7227628Z 
+2026-12-13T02:16:07.7228474Z $ helm unittest -f 'my-tests/*.yaml' my-chart
+2026-12-13T02:16:07.7229192Z 
+2026-12-13T02:16:07.7229595Z Check https://github.com/helm-unittest/helm-unittest for more
+2026-12-13T02:16:07.7230380Z details about how to write tests.
+2026-12-13T02:16:07.7230752Z 
+2026-12-13T02:16:07.7230910Z Usage:
+2026-12-13T02:16:07.7231311Z   unittest [flags] CHART [...]
+2026-12-13T02:16:07.7231650Z 
+2026-12-13T02:16:07.7231801Z Flags:
+2026-12-13T02:16:07.7232976Z       --chart-tests-path string   chart-tests-path the folder location relative to the chart where a helm chart to render test suites is located
+2026-12-13T02:16:07.7234937Z       --color                     enforce printing colored output even stdout is not a tty. Set to false to disable color
+2026-12-13T02:16:07.7236434Z   -d, --debugPlugin               enable verbose output
+2026-12-13T02:16:07.7237423Z   -q, --failfast                  actually directly quit testing, when a test is failed
+2026-12-13T02:16:07.7238922Z   -f, --file stringArray          glob paths of test files location, default to tests/*_test.yaml
+2026-12-13T02:16:07.7239957Z   -h, --help                      help for unittest
+2026-12-13T02:16:07.7241426Z   -o, --output-file string        output-file the file where testresults are written in JUnit format, defaults no output is written to file
+2026-12-13T02:16:07.7243770Z   -t, --output-type string        output-type the file-format where testresults are written in, accepted types are (JUnit, NUnit, XUnit, Sonar) (default "XUnit")
+2026-12-13T02:16:07.7245107Z       --strict                    strict parse the testsuites
+2026-12-13T02:16:07.7245849Z   -u, --update-snapshot           update the snapshot cached if needed, make sure you review the change before update
+2026-12-13T02:16:07.7246800Z   -v, --values stringArray        absolute or glob paths of values files location to override helmchart values
+2026-12-13T02:16:07.7247874Z   -s, --with-subchart charts      include tests of the subcharts within charts folder (default true)
+2026-12-13T02:16:07.7252023Z Installed plugin: unittest
+2026-12-13T02:16:07.7318341Z ##[group]Run helm unittest charts/opencost
+2026-12-13T02:16:07.7319105Z [36;1mhelm unittest charts/opencost[0m
+2026-12-13T02:16:07.7353716Z shell: /usr/bin/bash -e {0}
+2026-12-13T02:16:07.7354092Z env:
+2026-12-13T02:16:07.7354497Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-13T02:16:07.7355187Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-13T02:16:07.7355874Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-13T02:16:07.7356506Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-13T02:16:07.7357127Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-13T02:16:07.7357743Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-13T02:16:07.7358368Z   CT_CONFIG_DIR: /opt/hostedtoolcache/ct/3.10.1/amd64/etc
+2026-12-13T02:16:07.7359304Z   VIRTUAL_ENV: /opt/hostedtoolcache/ct/3.10.1/amd64/venv
+2026-12-13T02:16:07.7359787Z ##[endgroup]
+2026-12-13T02:16:07.8055498Z 
+2026-12-13T02:16:07.8056443Z ### Chart [ opencost ] charts/opencost
+2026-12-13T02:16:07.8056802Z 
+2026-12-13T02:16:07.8225411Z  PASS  cloud integration deployment	charts/opencost/tests/cloud_integration_test.yaml
+2026-12-13T02:16:07.8244468Z  PASS  cloud integration secret	charts/opencost/tests/cloud_integration_test.yaml
+2026-12-13T02:16:07.8301081Z  PASS  cloud integration validation	charts/opencost/tests/cloud_integration_test.yaml
+2026-12-13T02:16:07.8566683Z  PASS  test collector restore workers	charts/opencost/tests/collector_restore_workers_test.yaml
+2026-12-13T02:16:07.8724463Z  PASS  test deployment	charts/opencost/tests/deployment_test.yaml
+2026-12-13T02:16:07.8780903Z  PASS  test deployment snapshot	charts/opencost/tests/opencost_test.yaml
+2026-12-13T02:16:07.9652823Z  PASS  test plugins	charts/opencost/tests/plugins_test.yaml
+2026-12-13T02:16:07.9778406Z  PASS  test read-only mounts	charts/opencost/tests/readonly_mounts_test.yaml
+2026-12-13T02:16:08.0686592Z  FAIL  test secure defaults	charts/opencost/tests/secure_defaults_test.yaml
+2026-12-13T02:16:08.0687590Z 	- should run the pod as non-root with the RuntimeDefault seccomp profile
+2026-12-13T02:16:08.0688098Z 
+2026-12-13T02:16:08.0688264Z 		- asserts[0] `equal` fail
+2026-12-13T02:16:08.0688905Z 			Template:	opencost/templates/deployment.yaml
+2026-12-13T02:16:08.0689411Z 			DocumentIndex:	0
+2026-12-13T02:16:08.0689745Z 			Error:
+2026-12-13T02:16:08.0690308Z 				unknown path spec.template.spec.securityContext.runAsNonRoot
+2026-12-13T02:16:08.0690778Z 
+2026-12-13T02:16:08.0690947Z 		- asserts[1] `equal` fail
+2026-12-13T02:16:08.0691260Z 			Template:	opencost/templates/deployment.yaml
+2026-12-13T02:16:08.0691593Z 			DocumentIndex:	0
+2026-12-13T02:16:08.0692201Z 			Error:
+2026-12-13T02:16:08.0692548Z 				unknown path spec.template.spec.securityContext.seccompProfile.type
+2026-12-13T02:16:08.0692896Z 
+2026-12-13T02:16:08.0693049Z 	- should restrict every container and init container
+2026-12-13T02:16:08.0693301Z 
+2026-12-13T02:16:08.0693413Z 		- asserts[0] `equal` fail
+2026-12-13T02:16:08.0693711Z 			Template:	opencost/templates/deployment.yaml
+2026-12-13T02:16:08.0694053Z 			DocumentIndex:	0
+2026-12-13T02:16:08.0694283Z 			Error:
+2026-12-13T02:16:08.0694719Z 				unknown path spec.template.spec.containers[*].securityContext.allowPrivilegeEscalation
+2026-12-13T02:16:08.0695177Z 
+2026-12-13T02:16:08.0695280Z 		- asserts[1] `equal` fail
+2026-12-13T02:16:08.0695595Z 			Template:	opencost/templates/deployment.yaml
+2026-12-13T02:16:08.0695936Z 			DocumentIndex:	0
+2026-12-13T02:16:08.0696172Z 			Error:
+2026-12-13T02:16:08.0696576Z 				unknown path spec.template.spec.containers[*].securityContext.capabilities.drop
+2026-12-13T02:16:08.0696985Z 
+2026-12-13T02:16:08.0697089Z 		- asserts[2] `equal` fail
+2026-12-13T02:16:08.0697402Z 			Template:	opencost/templates/deployment.yaml
+2026-12-13T02:16:08.0697740Z 			DocumentIndex:	0
+2026-12-13T02:16:08.0697973Z 			Error:
+2026-12-13T02:16:08.0698932Z 				unknown path spec.template.spec.containers[*].securityContext.readOnlyRootFilesystem
+2026-12-13T02:16:08.0699475Z 
+2026-12-13T02:16:08.0699586Z 		- asserts[3] `equal` fail
+2026-12-13T02:16:08.0699911Z 			Template:	opencost/templates/deployment.yaml
+2026-12-13T02:16:08.0700262Z 			DocumentIndex:	0
+2026-12-13T02:16:08.0700494Z 			Error:
+2026-12-13T02:16:08.0700965Z 				unknown path spec.template.spec.initContainers[*].securityContext.allowPrivilegeEscalation
+2026-12-13T02:16:08.0701440Z 
+2026-12-13T02:16:08.0701548Z 		- asserts[4] `equal` fail
+2026-12-13T02:16:08.0701856Z 			Template:	opencost/templates/deployment.yaml
+2026-12-13T02:16:08.0702194Z 			DocumentIndex:	0
+2026-12-13T02:16:08.0702424Z 			Error:
+2026-12-13T02:16:08.0702844Z 				unknown path spec.template.spec.initContainers[*].securityContext.capabilities.drop
+2026-12-13T02:16:08.0703282Z 
+2026-12-13T02:16:08.0703382Z 		- asserts[5] `equal` fail
+2026-12-13T02:16:08.0703692Z 			Template:	opencost/templates/deployment.yaml
+2026-12-13T02:16:08.0704039Z 			DocumentIndex:	0
+2026-12-13T02:16:08.0704273Z 			Error:
+2026-12-13T02:16:08.0704726Z 				unknown path spec.template.spec.initContainers[*].securityContext.readOnlyRootFilesystem
+2026-12-13T02:16:08.0705174Z 
+2026-12-13T02:16:08.0705320Z 	- should restrict the optional containers too
+2026-12-13T02:16:08.0705569Z 
+2026-12-13T02:16:08.0705682Z 		- asserts[0] `lengthEqual` fail
+2026-12-13T02:16:08.0706016Z 			Template:	opencost/templates/deployment.yaml
+2026-12-13T02:16:08.0706356Z 			DocumentIndex:	0
+2026-12-13T02:16:08.0706630Z 			Path:	spec.template.spec.initContainers
+2026-12-13T02:16:08.0706980Z 			Expected to match count:
+2026-12-13T02:16:08.0707242Z 				3
+2026-12-13T02:16:08.0707449Z 			Actual:
+2026-12-13T02:16:08.0707654Z 				2
+2026-12-13T02:16:08.0707766Z 
+2026-12-13T02:16:08.0707879Z 		- asserts[2] `equal` fail
+2026-12-13T02:16:08.0708191Z 			Template:	opencost/templates/deployment.yaml
+2026-12-13T02:16:08.0708529Z 			DocumentIndex:	0
+2026-12-13T02:16:08.0708983Z 			Error:
+2026-12-13T02:16:08.0709428Z 				unknown path spec.template.spec.containers[*].securityContext.allowPrivilegeEscalation
+2026-12-13T02:16:08.0709872Z 
+2026-12-13T02:16:08.0709976Z 		- asserts[3] `equal` fail
+2026-12-13T02:16:08.0710289Z 			Template:	opencost/templates/deployment.yaml
+2026-12-13T02:16:08.0710625Z 			DocumentIndex:	0
+2026-12-13T02:16:08.0710853Z 			Error:
+2026-12-13T02:16:08.0711254Z 				unknown path spec.template.spec.containers[*].securityContext.capabilities.drop
+2026-12-13T02:16:08.0711657Z 
+2026-12-13T02:16:08.0711767Z 		- asserts[6] `notEqual` fail
+2026-12-13T02:16:08.0712083Z 			Template:	opencost/templates/deployment.yaml
+2026-12-13T02:16:08.0712415Z 			DocumentIndex:	0
+2026-12-13T02:16:08.0712646Z 			ValuesIndex:	1
+2026-12-13T02:16:08.0713029Z 			Path:	spec.template.spec.initContainers[*].securityContext.runAsNonRoot
+2026-12-13T02:16:08.0713674Z 			Expected NOT to equal:
+2026-12-13T02:16:08.0713923Z 				false
+2026-12-13T02:16:08.0714038Z 
+2026-12-13T02:16:08.0714247Z 	- should not mount the service account token into every container
+2026-12-13T02:16:08.0714564Z 
+2026-12-13T02:16:08.0714682Z 		- asserts[0] `equal` fail
+2026-12-13T02:16:08.0715001Z 			Template:	opencost/templates/deployment.yaml
+2026-12-13T02:16:08.0715440Z 			DocumentIndex:	0
+2026-12-13T02:16:08.0715685Z 			ValuesIndex:	0
+2026-12-13T02:16:08.0716009Z 			Path:	spec.template.spec.automountServiceAccountToken
+2026-12-13T02:16:08.0716403Z 			Expected to equal:
+2026-12-13T02:16:08.0716642Z 				false
+2026-12-13T02:16:08.0716857Z 			Actual:
+2026-12-13T02:16:08.0717064Z 				true
+2026-12-13T02:16:08.0717263Z 			Diff:
+2026-12-13T02:16:08.0717472Z 				--- Expected
+2026-12-13T02:16:08.0717696Z 				+++ Actual
+2026-12-13T02:16:08.0717918Z 				@@ -1,2 +1,2 @@
+2026-12-13T02:16:08.0718143Z 				-false
+2026-12-13T02:16:08.0718353Z 				+true
+2026-12-13T02:16:08.0718484Z 
+2026-12-13T02:16:08.0718593Z 		- asserts[1] `contains` fail
+2026-12-13T02:16:08.0719160Z 			Template:	opencost/templates/deployment.yaml
+2026-12-13T02:16:08.0719508Z 			DocumentIndex:	0
+2026-12-13T02:16:08.0719749Z 			Error:
+2026-12-13T02:16:08.0720220Z 				unknown path spec.template.spec.containers[0].volumeMounts
+2026-12-13T02:16:08.0720532Z 
+2026-12-13T02:16:08.0720769Z 	- should not automount the token for other pods using the service account
+2026-12-13T02:16:08.0721124Z 
+2026-12-13T02:16:08.0721238Z 		- asserts[0] `equal` fail
+2026-12-13T02:16:08.0721558Z 			Template:	opencost/templates/serviceaccount.yaml
+2026-12-13T02:16:08.0721916Z 			DocumentIndex:	0
+2026-12-13T02:16:08.0722150Z 			ValuesIndex:	0
+2026-12-13T02:16:08.0722414Z 			Path:	automountServiceAccountToken
+2026-12-13T02:16:08.0722727Z 			Expected to equal:
+2026-12-13T02:16:08.0722967Z 				false
+2026-12-13T02:16:08.0723167Z 			Actual:
+2026-12-13T02:16:08.0723367Z 				true
+2026-12-13T02:16:08.0723567Z 			Diff:
+2026-12-13T02:16:08.0723779Z 				--- Expected
+2026-12-13T02:16:08.0724004Z 				+++ Actual
+2026-12-13T02:16:08.0724218Z 				@@ -1,2 +1,2 @@
+2026-12-13T02:16:08.0724439Z 				-false
+2026-12-13T02:16:08.0724643Z 				+true
+2026-12-13T02:16:08.0724762Z 
+2026-12-13T02:16:08.0724913Z 	- should only grant read access in the ClusterRole
+2026-12-13T02:16:08.0725176Z 
+2026-12-13T02:16:08.0725291Z 		- asserts[8] `notContains` fail
+2026-12-13T02:16:08.0725634Z 			Template:	opencost/templates/clusterrole.yaml
+2026-12-13T02:16:08.0725988Z 			DocumentIndex:	0
+2026-12-13T02:16:08.0726225Z 			ValuesIndex:	0
+2026-12-13T02:16:08.0726466Z 			Path:	rules[*].resources
+2026-12-13T02:16:08.0726739Z 			Expected NOT to contain:
+2026-12-13T02:16:08.0726998Z 				- configmaps
+2026-12-13T02:16:08.0727219Z 			Actual:
+2026-12-13T02:16:08.0727429Z 				- configmaps
+2026-12-13T02:16:08.0727654Z 				- deployments
+2026-12-13T02:16:08.0727874Z 				- nodes
+2026-12-13T02:16:08.0728089Z 				- pods
+2026-12-13T02:16:08.0728310Z 				- services
+2026-12-13T02:16:08.0728546Z 				- resourcequotas
+2026-12-13T02:16:08.0728961Z 				- replicationcontrollers
+2026-12-13T02:16:08.0729236Z 				- limitranges
+2026-12-13T02:16:08.0729484Z 				- persistentvolumeclaims
+2026-12-13T02:16:08.0729764Z 				- persistentvolumes
+2026-12-13T02:16:08.0730023Z 				- namespaces
+2026-12-13T02:16:08.0730253Z 				- endpoints
+2026-12-13T02:16:08.0730393Z 
+2026-12-13T02:16:08.0730567Z 	- should limit ConfigMap read access to a namespaced Role
+2026-12-13T02:16:08.0730865Z 
+2026-12-13T02:16:08.0730967Z 		- asserts[0] `isKind` fail
+2026-12-13T02:16:08.0731236Z 			Error:
+2026-12-13T02:16:08.0731628Z 				template "opencost/templates/role.yaml" not exists or not selected in test suite
+2026-12-13T02:16:08.0732027Z 
+2026-12-13T02:16:08.0732140Z 		- asserts[1] `equal` fail
+2026-12-13T02:16:08.0732400Z 			Error:
+2026-12-13T02:16:08.0732798Z 				template "opencost/templates/role.yaml" not exists or not selected in test suite
+2026-12-13T02:16:08.0733198Z 
+2026-12-13T02:16:08.0733305Z 		- asserts[2] `equal` fail
+2026-12-13T02:16:08.0733683Z 			Error:
+2026-12-13T02:16:08.0734063Z 				template "opencost/templates/role.yaml" not exists or not selected in test suite
+2026-12-13T02:16:08.0734450Z 
+2026-12-13T02:16:08.0734591Z 	- should isolate the pod with a NetworkPolicy
+2026-12-13T02:16:08.0734840Z 
+2026-12-13T02:16:08.0734958Z 		- asserts[0] `hasDocuments` fail
+2026-12-13T02:16:08.0735303Z 			Template:	opencost/templates/networkpolicy.yaml
+2026-12-13T02:16:08.0735675Z 			Expected documents count to be:
+2026-12-13T02:16:08.0735959Z 				1
+2026-12-13T02:16:08.0736169Z 			Actual:
+2026-12-13T02:16:08.0736375Z 				0
+2026-12-13T02:16:08.0736485Z 
+2026-12-13T02:16:08.0736592Z 		- asserts[1] `isKind` fail
+2026-12-13T02:16:08.0736913Z 			Template:	opencost/templates/networkpolicy.yaml
+2026-12-13T02:16:08.0737264Z 			Expected to be kind:
+2026-12-13T02:16:08.0737513Z 				NetworkPolicy
+2026-12-13T02:16:08.0737736Z 			Actual:
+2026-12-13T02:16:08.0737953Z 				no manifest found
+2026-12-13T02:16:08.0738106Z 
+2026-12-13T02:16:08.0738207Z 		- asserts[2] `equal` fail
+2026-12-13T02:16:08.0738526Z 			Template:	opencost/templates/networkpolicy.yaml
+2026-12-13T02:16:08.0739019Z 			Path:	spec.podSelector.matchLabels
+2026-12-13T02:16:08.0739334Z 			Expected to equal:
+2026-12-13T02:16:08.0739607Z 				app.kubernetes.io/instance: opencost
+2026-12-13T02:16:08.0740057Z 				app.kubernetes.io/name: opencost
+2026-12-13T02:16:08.0740355Z 			Actual:
+2026-12-13T02:16:08.0740571Z 				no manifest found
+2026-12-13T02:16:08.0740807Z 			Diff:
+2026-12-13T02:16:08.0741017Z 				--- Expected
+2026-12-13T02:16:08.0741240Z 				+++ Actual
+2026-12-13T02:16:08.0741492Z 				@@ -1,3 +1,2 @@
+2026-12-13T02:16:08.0741753Z 				-app.kubernetes.io/instance: opencost
+2026-12-13T02:16:08.0742103Z 				-app.kubernetes.io/name: opencost
+2026-12-13T02:16:08.0742408Z 				+no manifest found
+2026-12-13T02:16:08.0742559Z 
+2026-12-13T02:16:08.0742664Z 		- asserts[3] `equal` fail
+2026-12-13T02:16:08.0742984Z 			Template:	opencost/templates/networkpolicy.yaml
+2026-12-13T02:16:08.0743350Z 			Path:	spec.policyTypes
+2026-12-13T02:16:08.0743625Z 			Expected to equal:
+2026-12-13T02:16:08.0743864Z 				- Ingress
+2026-12-13T02:16:08.0744083Z 				- Egress
+2026-12-13T02:16:08.0744297Z 			Actual:
+2026-12-13T02:16:08.0744512Z 				no manifest found
+2026-12-13T02:16:08.0744743Z 			Diff:
+2026-12-13T02:16:08.0744954Z 				--- Expected
+2026-12-13T02:16:08.0745162Z 				+++ Actual
+2026-12-13T02:16:08.0745372Z 				@@ -1,3 +1,2 @@
+2026-12-13T02:16:08.0745586Z 				-- Ingress
+2026-12-13T02:16:08.0745793Z 				-- Egress
+2026-12-13T02:16:08.0746005Z 				+no manifest found
+2026-12-13T02:16:08.0746149Z 
+2026-12-13T02:16:08.0748850Z  PASS  test service	charts/opencost/tests/service_test.yaml
+2026-12-13T02:16:08.0749406Z 
+2026-12-13T02:16:08.0749834Z Charts:      1 failed, 0 passed, 1 total
+2026-12-13T02:16:08.0750371Z Test Suites: 1 failed, 9 passed, 10 total
+2026-12-13T02:16:08.0750870Z Tests:       8 failed, 28 passed, 36 total
+2026-12-13T02:16:08.0751354Z Snapshot:    1 passed, 1 total
+2026-12-13T02:16:08.0751778Z Time:        276.641159ms
+2026-12-13T02:16:08.0752023Z 
+2026-12-13T02:16:08.0790395Z Error: plugin "unittest" exited with error
+2026-12-13T02:16:08.0806753Z ##[error]Process completed with exit code 1.
+2026-12-13T02:16:08.0946263Z Post job cleanup.
+2026-12-13T02:16:08.1814582Z [command]/usr/bin/git version
+2026-12-13T02:16:08.1856040Z git version 2.56.1
+2026-12-13T02:16:08.1897631Z Temporarily overriding HOME='/home/runner/work/_temp/2b99766f-bb90-4111-ad4d-7a37e2b93c0f' before making global git config changes
+2026-12-13T02:16:08.1899734Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-13T02:16:08.2312694Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-13T02:16:08.2341772Z http.https://github.com/.extraheader
+2026-12-13T02:16:08.2355511Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-13T02:16:08.2394854Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-13T02:16:08.2850743Z Cleaning up orphan processes
+2026-12-13T02:16:08.3260218Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@692973e3d937129bcbf40652eb9f2f61becf3332, actions/setup-python@65d7f2d534ac1bc67fcd62888c5f4f3d2cb2b236, azure/setup-helm@5119fcb9089d432beecbf79bb2c7915207344b78. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

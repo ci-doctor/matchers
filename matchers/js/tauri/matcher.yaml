@@ -1,0 +1,10 @@
+schema: 1
+id: tauri
+description: >-
+  The Tauri CLI refusing to build because a tauri crate and its @tauri-apps npm package are on
+  different minor versions - usually one was bumped without the other; it lists each pair.
+tags: [js, rust, build]
+match: {regex: '^\s*(\S*[Ee]rror\S*\s+)?Found version mismatched Tauri packages\.'}
+window:
+  while: {regex: '^\S+ \(v[^)]+\) : \S+ \(v'}
+  max_lines: 30

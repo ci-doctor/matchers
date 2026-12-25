@@ -1,0 +1,185 @@
+﻿2026-12-23T19:22:53.5330463Z Current runner version: '2.338.2'
+2026-12-23T19:22:53.5353506Z ##[group]Runner Image Provisioner
+2026-12-23T19:22:53.5354308Z Hosted Compute Agent
+2026-12-23T19:22:53.5354792Z Version: 20261207.648
+2026-12-23T19:22:53.5355367Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+2026-12-23T19:22:53.5355956Z Build Date: 2026-12-07T12:11:09Z
+2026-12-23T19:22:53.5356528Z Worker ID: {563b48eb-a7af-4d72-921b-0f5162f95779}
+2026-12-23T19:22:53.5357138Z Region: eastus2
+2026-12-23T19:22:57.2246881Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +b3d5bcb2210176afef36838755ed899d3f2ef73c:refs/remotes/pull/57114/merge
+2026-12-23T19:22:59.0605163Z From https://github.com/home-assistant/frontend
+2026-12-23T19:22:59.0605670Z  * [new ref]         b3d5bcb2210176afef36838755ed899d3f2ef73c -> pull/57114/merge
+2026-12-23T19:22:59.0616259Z ##[endgroup]
+2026-12-23T19:22:59.0616740Z ##[group]Determining the checkout info
+2026-12-23T19:22:59.0617259Z ##[endgroup]
+2026-12-23T19:22:59.0617695Z [command]/usr/bin/git sparse-checkout disable
+2026-12-23T19:22:59.0663387Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-23T19:22:59.0688436Z ##[group]Checking out the ref
+2026-12-23T19:22:59.0692136Z [command]/usr/bin/git checkout --progress --force refs/remotes/pull/57114/merge
+2026-12-23T19:22:59.3213261Z Note: switching to 'refs/remotes/pull/57114/merge'.
+2026-12-23T19:22:59.3213906Z 
+2026-12-23T19:22:59.3214305Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-23T19:22:59.3214909Z changes and commit them, and you can discard any commits you make in this
+2026-12-23T19:22:59.3215531Z state without impacting any branches by switching back to a branch.
+2026-12-23T19:22:59.3215761Z 
+2026-12-23T19:22:59.3215973Z If you want to create a new branch to retain commits you create, you may
+2026-12-23T19:22:59.3216363Z do so (now or later) by using -c with the switch command. Example:
+2026-12-23T19:22:59.3216695Z 
+2026-12-23T19:22:59.3216824Z   git switch -c <new-branch-name>
+2026-12-23T19:22:59.3217038Z 
+2026-12-23T19:22:59.3217162Z Or undo this operation with:
+2026-12-23T19:22:59.3217384Z 
+2026-12-23T19:22:59.3217489Z   git switch -
+2026-12-23T19:22:59.3217678Z 
+2026-12-23T19:22:59.3217898Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-23T19:22:59.3218139Z 
+2026-12-23T19:22:59.3218422Z HEAD is now at b3d5bcb Merge a309d2b1ff3cbf70871ce3665bf50674f70e985d into 3ad0e15682654429afbcedbbfa250ad0e49731ba
+2026-12-23T19:22:59.3229753Z ##[endgroup]
+2026-12-23T19:22:59.3272709Z [command]/usr/bin/git log -1 --format=%H
+2026-12-23T19:22:59.3296043Z b3d5bcb2210176afef36838755ed899d3f2ef73c
+2026-12-23T19:22:59.3303445Z ##[group]Removing auth
+2026-12-23T19:22:59.3306128Z Removing SSH command configuration
+2026-12-23T19:22:59.3306477Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-23T19:22:59.3334262Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-23T19:22:59.3571977Z Removing HTTP extra header
+2026-12-23T19:22:59.3575012Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-23T19:22:59.3601373Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-23T19:22:59.3832469Z Removing includeIf entries pointing to credentials config files
+2026-12-23T19:22:59.3835712Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-23T19:22:59.3857112Z includeif.gitdir:/home/runner/work/frontend/frontend/.git.path
+2026-12-23T19:22:59.3857752Z includeif.gitdir:/home/runner/work/frontend/frontend/.git/worktrees/*.path
+2026-12-23T19:22:59.3858156Z includeif.gitdir:/github/workspace/.git.path
+2026-12-23T19:22:59.3858457Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-23T19:22:59.3864706Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/frontend/frontend/.git.path
+2026-12-23T19:22:59.3885002Z /home/runner/work/_temp/git-credentials-6f1ce5b2-c389-49d7-8bc9-2516601e2d53.config
+2026-12-23T19:22:59.3893893Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/frontend/frontend/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-6f1ce5b2\-c389\-49d7\-8bc9\-2516601e2d53\.config
+2026-12-23T19:22:59.3931656Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/frontend/frontend/.git/worktrees/*.path
+2026-12-23T19:22:59.3950967Z /home/runner/work/_temp/git-credentials-6f1ce5b2-c389-49d7-8bc9-2516601e2d53.config
+2026-12-23T19:22:59.3958652Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/frontend/frontend/.git/worktrees/*.path \/home\/runner\/work\/_temp\/git\-credentials\-6f1ce5b2\-c389\-49d7\-8bc9\-2516601e2d53\.config
+2026-12-23T19:22:59.3987368Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+2026-12-23T19:22:59.4006626Z /github/runner_temp/git-credentials-6f1ce5b2-c389-49d7-8bc9-2516601e2d53.config
+2026-12-23T19:22:59.4013410Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-6f1ce5b2\-c389\-49d7\-8bc9\-2516601e2d53\.config
+2026-12-23T19:22:59.4044814Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-23T19:22:59.4064731Z /github/runner_temp/git-credentials-6f1ce5b2-c389-49d7-8bc9-2516601e2d53.config
+2026-12-23T19:22:59.4071776Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-6f1ce5b2\-c389\-49d7\-8bc9\-2516601e2d53\.config
+2026-12-23T19:22:59.4101575Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-23T19:22:59.4332601Z Removing credentials config '/home/runner/work/_temp/git-credentials-6f1ce5b2-c389-49d7-8bc9-2516601e2d53.config'
+2026-12-23T19:22:59.4341259Z ##[endgroup]
+2026-12-23T19:22:59.4553252Z ##[group]Run home-assistant/frontend/.github/actions/setup@b3d5bcb2210176afef36838755ed899d3f2ef73c
+2026-12-23T19:22:59.4553678Z with:
+2026-12-23T19:22:59.4553862Z   node-modules-cache: true
+2026-12-23T19:22:59.4554062Z   immutable: true
+2026-12-23T19:22:59.4554231Z   cache: true
+2026-12-23T19:22:59.4554426Z   node-modules-cache-key: node-modules-v1
+2026-12-23T19:22:59.4554645Z env:
+2026-12-23T19:22:59.4554820Z   NODE_OPTIONS: --max_old_space_size=6144
+2026-12-23T19:22:59.4555036Z ##[endgroup]
+2026-12-23T19:22:59.4601141Z ##[start-action display=Restore complete dependency tree;id=__self.dependency-cache]
+2026-12-23T19:22:59.5178171Z ##[group]Run actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+2026-12-23T19:22:59.5178513Z with:
+2026-12-23T19:22:59.5178774Z   path: node_modules
+packages/*/node_modules
+~/.local/share/pnpm/store
+
+2026-12-23T19:22:59.5179289Z   key: node-modules-v1-Linux-X64-00000000000000000000000000000000
+2026-12-23T19:22:59.5179761Z   enableCrossOsArchive: false
+2026-12-23T19:22:59.5179986Z   fail-on-cache-miss: false
+2026-12-23T19:22:59.5180187Z   lookup-only: false
+2026-12-23T19:22:59.5180364Z env:
+2026-12-23T19:22:59.5180548Z   NODE_OPTIONS: --max_old_space_size=6144
+2026-12-23T19:22:59.5180768Z ##[endgroup]
+2026-12-23T19:22:59.6852674Z Cache hit for: node-modules-v1-Linux-X64-62fa4d39ce88ea6e00702f1861d06b775b9fd7ac5a0d311521f3c8fdf31d0e98
+2026-12-23T19:23:00.7204646Z Received 248055940 of 248055940 (100.0%), 236.8 MBs/sec
+2026-12-23T19:23:00.7206040Z Cache Size: ~237 MB (248055940 B)
+2026-12-23T19:23:00.7234189Z [command]/usr/bin/tar -xf /home/runner/work/_temp/ea426e06-875a-478d-b2c0-0625931b6154/cache.tzst -P -C /home/runner/work/frontend/frontend --use-compress-program unzstd
+2026-12-23T19:23:08.8073741Z Cache restored successfully
+2026-12-23T19:23:08.8231509Z Cache restored from key: node-modules-v1-Linux-X64-00000000000000000000000000000000
+2026-12-23T19:23:08.8489384Z ##[end-action id=__self.dependency-cache;outcome=success;conclusion=success;duration_ms=9388]
+2026-12-23T19:23:08.8493949Z ##[start-action display=Setup Node;id=__self.__actions_setup-node]
+2026-12-23T19:23:08.8564642Z ##[group]Run actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+2026-12-23T19:23:08.8565118Z with:
+2026-12-23T19:23:08.8565372Z   node-version-file: .nvmrc
+2026-12-23T19:23:08.8565684Z   check-latest: false
+2026-12-23T19:23:08.8565872Z   allow-alpha: false
+2026-12-23T19:23:08.8568072Z   token: ***
+2026-12-23T19:23:08.8568274Z   package-manager-cache: true
+2026-12-23T19:23:08.8568481Z env:
+2026-12-23T19:23:08.8568669Z   NODE_OPTIONS: --max_old_space_size=6144
+2026-12-23T19:23:08.8568896Z ##[endgroup]
+2026-12-23T19:23:08.9574433Z Node version file is not JSON file
+2026-12-23T19:23:08.9577869Z Node version file is not TOML file
+2026-12-23T19:23:08.9578331Z Resolved .nvmrc as 24.24.0
+2026-12-23T19:23:08.9597071Z Found in cache @ /opt/hostedtoolcache/node/24.24.0/x64
+2026-12-23T19:23:09.0295492Z ##[group]Environment details
+2026-12-23T19:23:09.3411049Z node: v24.24.0
+2026-12-23T19:23:09.3411286Z npm: 11.21.3
+2026-12-23T19:23:09.3411466Z yarn: 1.22.22
+2026-12-23T19:23:09.3411963Z ##[endgroup]
+2026-12-23T19:23:09.3503756Z ##[end-action id=__self.__actions_setup-node;outcome=success;conclusion=success;duration_ms=500]
+2026-12-23T19:23:09.3505769Z ##[start-action display=Enable Corepack;id=__self.__run]
+2026-12-23T19:23:09.3558977Z ##[group]Run corepack enable
+2026-12-23T19:23:09.3559252Z [36;1mcorepack enable[0m
+2026-12-23T19:23:09.5320637Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-23T19:23:09.5320950Z env:
+2026-12-23T19:23:09.5321152Z   NODE_OPTIONS: --max_old_space_size=6144
+2026-12-23T19:23:09.5321390Z ##[endgroup]
+2026-12-23T19:23:09.6003538Z ##[end-action id=__self.__run;outcome=success;conclusion=success;duration_ms=249]
+2026-12-23T19:23:09.6005720Z ##[start-action display=Get pnpm store directory;id=__self.pnpm-store]
+2026-12-23T19:23:09.6034695Z ##[end-action id=__self.pnpm-store;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-12-23T19:23:09.6037078Z ##[start-action display=Cache pnpm store;id=__self.__actions_cache]
+2026-12-23T19:23:09.6040983Z ##[end-action id=__self.__actions_cache;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-12-23T19:23:09.6042435Z ##[start-action display=Install dependencies;id=__self.__run_2]
+2026-12-23T19:23:09.6047400Z ##[end-action id=__self.__run_2;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-12-23T19:23:09.6109837Z ##[group]Run pnpm dedupe --check
+2026-12-23T19:23:09.6110102Z [36;1mpnpm dedupe --check[0m
+2026-12-23T19:23:09.6143592Z shell: /usr/bin/bash -e {0}
+2026-12-23T19:23:09.6143808Z env:
+2026-12-23T19:23:09.6143998Z   NODE_OPTIONS: --max_old_space_size=6144
+2026-12-23T19:23:09.6144233Z ##[endgroup]
+2026-12-23T19:23:09.6651889Z ! Corepack is about to download https://registry.npmjs.org/pnpm/-/pnpm-12.30.1.tgz
+2026-12-23T19:23:10.1199494Z Downloading the pnpm 12.30.1 binary for linux-x64...
+2026-12-23T19:23:11.0241621Z Progress: resolved 1, reused 0, downloaded 0, added 0
+2026-12-23T19:23:12.0274778Z Progress: resolved 759, reused 0, downloaded 0, added 0
+2026-12-23T19:23:13.0229641Z Progress: resolved 1450, reused 0, downloaded 0, added 0
+2026-12-23T19:23:14.0834814Z Progress: resolved 1754, reused 0, downloaded 0, added 0
+2026-12-23T19:23:15.2796023Z Progress: resolved 1843, reused 1, downloaded 0, added 0
+2026-12-23T19:23:15.2928771Z Progress: resolved 1843, reused 1629, downloaded 0, added 0, done
+2026-12-23T19:23:15.4224157Z 
+2026-12-23T19:23:15.4225504Z ✓ Lockfile passes supply-chain policies
+2026-12-23T19:23:15.4226773Z ✗ 7 packages are deprecated: clone-buffer@1.0.0, glob@11.1.0, glob@13.0.7 and 4 more (see "pnpm audit deprecations")
+2026-12-23T19:23:15.4228122Z ✗ 5 peer dependencies have issues: @types/react, eslint-plugin-import, storybook and 2 more (see "pnpm peers check")
+2026-12-23T19:23:15.4229212Z 
+2026-12-23T19:23:15.4229520Z Done in 4.5s using pnpm v12.30.1
+2026-12-23T19:23:15.4889714Z ##[group]Run ./node_modules/.bin/gulp gen-icons-json gen-integration-collections build-translations build-locale-data gather-gallery-pages
+2026-12-23T19:23:15.4890563Z [36;1m./node_modules/.bin/gulp gen-icons-json gen-integration-collections build-translations build-locale-data gather-gallery-pages[0m
+2026-12-23T19:23:15.4925819Z shell: /usr/bin/bash -e {0}
+2026-12-23T19:23:15.4926047Z env:
+2026-12-23T19:23:15.4926234Z   NODE_OPTIONS: --max_old_space_size=6144
+2026-12-23T19:23:15.4928578Z   GITHUB_TOKEN: ***
+2026-12-23T19:23:15.4928769Z ##[endgroup]
+2026-12-23T19:23:17.0083775Z [19:23:16] Using gulpfile ~/work/frontend/frontend/gulpfile.js
+2026-12-23T19:23:17.0089697Z [19:23:17] Starting 'gen-icons-json'...
+2026-12-23T19:23:17.0094857Z [19:23:17] Starting 'gen-integration-collections'...
+2026-12-23T19:23:17.0101574Z [19:23:17] Starting 'build-translations'...
+2026-12-23T19:23:17.0102099Z [19:23:17] Starting 'build-locale-data'...
+2026-12-23T19:23:17.0105638Z [19:23:17] Starting 'gather-gallery-pages'...
+2026-12-23T19:23:17.1406493Z [19:23:17] Finished 'gen-icons-json' after 132 ms
+2026-12-23T19:23:17.1486225Z [19:23:17] Starting 'clean-locale-data'...
+2026-12-23T19:23:17.1521655Z [19:23:17] Starting 'fetch-nightly-translations'...
+2026-12-23T19:23:17.1566466Z [19:23:17] Starting 'cleanTranslationOutput'...
+2026-12-23T19:23:17.1571760Z [19:23:17] Finished 'clean-locale-data' after 8.71 ms
+2026-12-23T19:23:17.1573575Z [19:23:17] Starting 'create-locale-data'...
+2026-12-23T19:23:17.1665100Z Fetching new translations...
+2026-12-23T19:23:17.1720936Z [19:23:17] Finished 'cleanTranslationOutput' after 15 ms
+2026-12-23T19:23:17.1721746Z [19:23:17] Starting 'makeWorkDir'...
+2026-12-23T19:23:17.1748252Z [19:23:17] Finished 'makeWorkDir' after 2.56 ms
+2026-12-23T19:23:17.3442429Z [19:23:17] Finished 'gather-gallery-pages' after 334 ms
+2026-12-23T19:23:17.9324230Z [19:23:17] Finished 'create-locale-data' after 775 ms
+2026-12-23T19:23:17.9325565Z [19:23:17] Finished 'build-locale-data' after 923 ms
+2026-12-23T19:23:17.9345203Z Latest translations artifact is 17614621756 from workflow run 51214752233 (2026-12-23T01:17:27Z)
+2026-12-23T19:24:36.1297383Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-23T19:24:36.1329482Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-23T19:24:36.1571110Z Removing includeIf entries pointing to credentials config files
+2026-12-23T19:24:36.1577199Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-23T19:24:36.1607250Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-23T19:24:36.1991566Z Cleaning up orphan processes

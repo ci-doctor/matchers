@@ -1,0 +1,16 @@
+schema: 1
+id: phpcs
+role: gate
+description: >-
+  PHP_CodeSniffer's per-file report - `FILE:`, then line | ERROR | message rows. A coding
+  standard gate, not a runtime bug; rows marked [x] are fixed by phpcbf.
+tags: [php, lint]
+match:
+  all:
+    - regex: '^FOUND [1-9]\d* ERRORS?( AND \d+ WARNINGS?)? AFFECTING \d+ LINES?$'
+    - preceded_by: {regex: '^FILE: ', within: 2}
+window:
+  from: {regex: '^FILE: ', within: 2}
+  while: {regex: '^\s*(\d+)?\s+\| |^-{20,}$'}
+  max_lines: 60
+  condense: {regex: '^FILE: |^FOUND |\| ERROR '}

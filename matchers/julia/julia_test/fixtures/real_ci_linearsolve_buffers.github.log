@@ -1,0 +1,228 @@
+﻿2026-12-25T00:17:04.9085815Z Current runner version: '2.339.1'
+2026-12-25T00:17:04.9094965Z Runner name: 'self-hosted-8vcpu-16gb-f9gfh-runner-bbnt6'
+2026-12-25T00:17:04.9096265Z Runner group name: 'default'
+2026-12-25T00:17:04.9097553Z Machine name: 'self-hosted-8vcpu-16gb-f9gfh-runner-bbnt6'
+2026-12-25T00:17:04.9103711Z ##[group]GITHUB_TOKEN Permissions
+2026-12-25T00:17:04.9107622Z Actions: write
+2026-12-25T00:17:04.9108316Z ArtifactMetadata: write
+2026-12-25T00:17:04.9109073Z Attestations: write
+2026-12-25T00:17:17.8335660Z ##[group]Run # Run the package tests
+2026-12-25T00:17:17.8336233Z [36;1m# Run the package tests[0m
+2026-12-25T00:17:17.8336676Z [36;1m[0m
+2026-12-25T00:17:17.8337154Z [36;1m# On Windows the executable is julia.exe, elsewhere it is julia[0m
+2026-12-25T00:17:17.8337784Z [36;1mjulia_bin=julia[0m
+2026-12-25T00:17:17.8338273Z [36;1m[[ "Linux" == "Windows" ]] && julia_bin=julia.exe[0m
+2026-12-25T00:17:17.8338818Z [36;1m[0m
+2026-12-25T00:17:17.8339399Z [36;1m# Optionally set the optimization level (empty means use the Julia default)[0m
+2026-12-25T00:17:17.8340110Z [36;1mopt_flag=()[0m
+2026-12-25T00:17:17.8341292Z [36;1m[[ -n "${OPTIMIZE}" ]] && opt_flag=( "--optimize=${OPTIMIZE}" )[0m
+2026-12-25T00:17:17.8342315Z [36;1m[0m
+2026-12-25T00:17:17.8342745Z [36;1m# The Julia command that will be executed[0m
+2026-12-25T00:17:17.8343935Z [36;1mjulia_cmd=( "${julia_bin:?}" --color=yes --inline=yes "${opt_flag[@]}" --project=. -e 'include(joinpath(ENV["GITHUB_ACTION_PATH"], "test_harness.jl"))' --  )[0m
+2026-12-25T00:17:17.8345011Z [36;1m[0m
+2026-12-25T00:17:17.8345593Z [36;1m# Use the separately downloaded bounds-checked stdlib package images, if any[0m
+2026-12-25T00:37:15.4632196Z [33m[1m└ [22m[39m[90m@ LinearSolve ~/_work/LinearSolve.jl/LinearSolve.jl/src/factorization.jl:3022[39m
+2026-12-25T00:37:15.4633604Z [33m[1m┌ [22m[39m[33m[1mWarning: [22m[39mVerbosity toggle: solver_failure 
+2026-12-25T00:37:15.4634298Z [33m[1m│ [22m[39m Solver failed
+2026-12-25T00:37:15.4635170Z [33m[1m└ [22m[39m[90m@ LinearSolve ~/_work/LinearSolve.jl/LinearSolve.jl/src/factorization.jl:3022[39m
+2026-12-25T00:37:15.4636242Z [33m[1m┌ [22m[39m[33m[1mWarning: [22m[39mVerbosity toggle: solver_failure 
+2026-12-25T00:37:15.4636921Z [33m[1m│ [22m[39m Solver failed
+2026-12-25T00:37:15.4637801Z [33m[1m└ [22m[39m[90m@ LinearSolve ~/_work/LinearSolve.jl/LinearSolve.jl/src/factorization.jl:3022[39m
+2026-12-25T00:37:15.4638891Z [33m[1m┌ [22m[39m[33m[1mWarning: [22m[39mVerbosity toggle: solver_failure 
+2026-12-25T00:37:15.4639575Z [33m[1m│ [22m[39m Solver failed
+2026-12-25T00:37:15.4640799Z [33m[1m└ [22m[39m[90m@ LinearSolve ~/_work/LinearSolve.jl/LinearSolve.jl/src/factorization.jl:3022[39m
+2026-12-25T00:37:15.4642000Z [0m[1mTest Summary: | [22m[32m[1mPass  [22m[39m[33m[1mBroken  [22m[39m[36m[1mTotal  [22m[39m[0m[1m Time[22m
+2026-12-25T00:37:15.4643289Z Return codes  | [32m 363  [39m[33m     1  [39m[36m  364  [39m[0m17.7s
+2026-12-25T00:37:15.4644251Z  17.733950 seconds (20.23 M allocations: 1.221 GiB, 1.44% gc time, 97.96% compilation time: <1% of which was recompilation)
+2026-12-25T00:37:16.8285282Z alg = LinearSolve.AppleAccelerate32MixedLUFactorization
+2026-12-25T00:37:16.8897273Z alg = LinearSolve.AppleAccelerateLUFactorization
+2026-12-25T00:37:16.8897973Z alg = LinearSolve.BLISLUFactorization
+2026-12-25T00:37:16.8898490Z alg = LinearSolve.BunchKaufmanFactorization
+2026-12-25T00:37:16.8977787Z A = [10.0 14.0; 14.0 20.0]
+2026-12-25T00:37:17.0393777Z alg = LinearSolve.ButterflyFactorization
+2026-12-25T00:37:17.0394189Z A = [10.0 14.0; 14.0 20.0]
+2026-12-25T00:37:17.4873623Z alg = LinearSolve.CholeskyFactorization
+2026-12-25T00:37:17.4874145Z A = [10.0 14.0; 14.0 20.0]
+2026-12-25T00:37:17.5176842Z alg = LinearSolve.DiagonalFactorization
+2026-12-25T00:37:17.5177404Z alg = LinearSolve.ElementalJL
+2026-12-25T00:37:17.5177789Z alg = LinearSolve.FastLUFactorization
+2026-12-25T00:37:17.5178148Z alg = LinearSolve.FastQRFactorization
+2026-12-25T00:37:17.5178532Z alg = LinearSolve.GESVFactorization
+2026-12-25T00:37:17.5178843Z A = [10.0 14.0; 14.0 20.0]
+2026-12-25T00:37:17.5181103Z alg = LinearSolve.GenericFactorization
+2026-12-25T00:37:17.5181755Z A = [10.0 14.0; 14.0 20.0]
+2026-12-25T00:37:17.5230710Z alg = LinearSolve.GenericLUFactorization
+2026-12-25T00:37:17.5231235Z A = [10.0 14.0; 14.0 20.0]
+2026-12-25T00:37:17.5232915Z alg = LinearSolve.LDLtFactorization
+2026-12-25T00:37:17.5233369Z A = [10.0 14.0; 14.0 20.0]
+2026-12-25T00:37:17.5426872Z alg = LinearSolve.LHLFactorization
+2026-12-25T00:37:17.5427602Z A = [10.0 14.0; 14.0 20.0]
+2026-12-25T00:37:17.5502172Z alg = LinearSolve.LUFactorization
+2026-12-25T00:37:17.5502838Z A = [10.0 14.0; 14.0 20.0]
+2026-12-25T00:37:17.5505355Z alg = LinearSolve.MKL32MixedLUFactorization
+2026-12-25T00:37:17.5506007Z alg = LinearSolve.MKLLUFactorization
+2026-12-25T00:37:17.5506599Z alg = LinearSolve.NormalBunchKaufmanFactorization
+2026-12-25T00:37:17.5507157Z A = [10.0 14.0; 14.0 20.0]
+2026-12-25T00:37:17.6958991Z alg = LinearSolve.NormalCholeskyFactorization
+2026-12-25T00:37:17.6959962Z A = [10.0 14.0; 14.0 20.0]
+2026-12-25T00:37:17.7197429Z alg = LinearSolve.OpenBLAS32MixedLUFactorization
+2026-12-25T00:37:17.7198163Z A = [10.0 14.0; 14.0 20.0]
+2026-12-25T00:37:18.0999529Z alg = LinearSolve.OpenBLASLUFactorization
+2026-12-25T00:37:18.1000219Z A = [10.0 14.0; 14.0 20.0]
+2026-12-25T00:37:18.1180981Z alg = LinearSolve.QRFactorization
+2026-12-25T00:37:18.1210961Z A = [10.0 14.0; 14.0 20.0]
+2026-12-25T00:37:18.1330754Z alg = LinearSolve.RF32MixedLUFactorization
+2026-12-25T00:37:18.1331430Z A = [10.0 14.0; 14.0 20.0]
+2026-12-25T00:37:18.4408616Z alg = LinearSolve.RFLUFactorization
+2026-12-25T00:37:18.4409196Z A = [10.0 14.0; 14.0 20.0]
+2026-12-25T00:37:18.4558381Z alg = LinearSolve.SLATEFactorization
+2026-12-25T00:37:18.4565609Z alg = LinearSolve.SVDFactorization
+2026-12-25T00:37:18.4566115Z A = [10.0 14.0; 14.0 20.0]
+2026-12-25T00:37:18.4720047Z alg = LinearSolve.SpecializedLUFactorization
+2026-12-25T00:37:18.4720613Z A = [10.0 14.0; 14.0 20.0]
+2026-12-25T00:37:18.6192594Z alg = LinearSolve.SpecializedQRFactorization
+2026-12-25T00:37:18.6193353Z A = [10.0 14.0; 14.0 20.0]
+2026-12-25T00:37:18.7492089Z alg = LinearSolve.CHOLMODFactorization
+2026-12-25T00:37:18.7492858Z A = [10.0 14.0; 14.0 20.0]
+2026-12-25T00:37:18.7750172Z alg = LinearSolve.CKTSOFactorization
+2026-12-25T00:37:18.7750831Z alg = LinearSolve.CUSOLVERRFFactorization
+2026-12-25T00:37:18.7751355Z alg = LinearSolve.CliqueTreesFactorization
+2026-12-25T00:37:18.7751873Z alg = LinearSolve.HSLMA57Factorization
+2026-12-25T00:37:18.7752402Z alg = LinearSolve.HSLMA97Factorization
+2026-12-25T00:37:18.7752953Z alg = LinearSolve.KLUFactorization
+2026-12-25T00:37:18.8407933Z A = sparse([1, 2, 1, 2], [1, 1, 2, 2], [10.0, 14.0, 14.0, 20.0], 2, 2)
+2026-12-25T00:37:18.8500190Z alg = LinearSolve.MUMPSFactorization
+2026-12-25T00:37:18.8500872Z alg = LinearSolve.ParUFactorization
+2026-12-25T00:37:18.8501377Z alg = LinearSolve.PureKLUFactorization
+2026-12-25T00:37:18.8501942Z A = sparse([1, 2, 1, 2], [1, 1, 2, 2], [10.0, 14.0, 14.0, 20.0], 2, 2)
+2026-12-25T00:37:18.8588326Z alg = LinearSolve.PureUMFPACKFactorization
+2026-12-25T00:37:18.8589049Z A = sparse([1, 2, 1, 2], [1, 1, 2, 2], [10.0, 14.0, 14.0, 20.0], 2, 2)
+2026-12-25T00:37:20.8260997Z alg = LinearSolve.STRUMPACKFactorization
+2026-12-25T00:37:20.8261777Z alg = LinearSolve.SparseColumnPivotedQRFactorization
+2026-12-25T00:37:20.8262468Z A = sparse([1, 2, 1, 2], [1, 1, 2, 2], [10.0, 14.0, 14.0, 20.0], 2, 2)
+2026-12-25T00:37:20.8832741Z alg = LinearSolve.SparspakFactorization
+2026-12-25T00:37:20.8833444Z alg = LinearSolve.SuperLUDISTFactorization
+2026-12-25T00:37:20.8833982Z alg = LinearSolve.SupernodalLUFactorization
+2026-12-25T00:37:20.8834616Z A = sparse([1, 2, 1, 2], [1, 1, 2, 2], [10.0, 14.0, 14.0, 20.0], 2, 2)
+2026-12-25T00:37:20.9052319Z alg = LinearSolve.UMFPACKFactorization
+2026-12-25T00:37:20.9053137Z A = sparse([1, 2, 1, 2], [1, 1, 2, 2], [10.0, 14.0, 14.0, 20.0], 2, 2)
+2026-12-25T00:37:21.9057662Z [0m[1mTest Summary: | [22m[32m[1mPass  [22m[39m[36m[1mTotal  [22m[39m[0m[1mTime[22m
+2026-12-25T00:37:21.9058858Z Re-solve      | [32m 163  [39m[36m  163  [39m[0m6.4s
+2026-12-25T00:37:21.9059721Z   6.441443 seconds (7.93 M allocations: 492.487 MiB, 3.25% gc time, 96.87% compilation time)
+2026-12-25T00:37:44.1133343Z [33m[1m┌ [22m[39m[33m[1mWarning: [22m[39mVerbosity toggle: solver_failure 
+2026-12-25T00:37:44.1134484Z [33m[1m│ [22m[39m Solver failed the residual check after perturbing pivots
+2026-12-25T00:37:44.1135739Z [33m[1m└ [22m[39m[90m@ LinearSolve ~/_work/LinearSolve.jl/LinearSolve.jl/src/sparsearrays.jl:1124[39m
+2026-12-25T00:37:44.1136926Z [33m[1m┌ [22m[39m[33m[1mWarning: [22m[39mVerbosity toggle: solver_failure 
+2026-12-25T00:37:44.1137916Z [33m[1m│ [22m[39m Solver failed the residual check after perturbing pivots
+2026-12-25T00:37:44.1139139Z [33m[1m└ [22m[39m[90m@ LinearSolve ~/_work/LinearSolve.jl/LinearSolve.jl/src/sparsearrays.jl:1124[39m
+2026-12-25T00:38:00.1839300Z [33m[1m┌ [22m[39m[33m[1mWarning: [22m[39mVerbosity toggle: solver_failure 
+2026-12-25T00:38:00.1840258Z [33m[1m│ [22m[39m Solver failed the residual check after perturbing pivots
+2026-12-25T00:38:00.1853178Z [33m[1m└ [22m[39m[90m@ LinearSolve ~/_work/LinearSolve.jl/LinearSolve.jl/src/sparsearrays.jl:1124[39m
+2026-12-25T00:38:00.1854125Z [33m[1m┌ [22m[39m[33m[1mWarning: [22m[39mVerbosity toggle: solver_failure 
+2026-12-25T00:38:00.1854894Z [33m[1m│ [22m[39m Solver failed the residual check after perturbing pivots
+2026-12-25T00:38:00.1855822Z [33m[1m└ [22m[39m[90m@ LinearSolve ~/_work/LinearSolve.jl/LinearSolve.jl/src/sparsearrays.jl:1124[39m
+2026-12-25T00:38:00.1871241Z [33m[1m┌ [22m[39m[33m[1mWarning: [22m[39mVerbosity toggle: solver_failure 
+2026-12-25T00:38:00.1872096Z [33m[1m│ [22m[39m Solver failed the residual check after perturbing pivots
+2026-12-25T00:38:00.1873071Z [33m[1m└ [22m[39m[90m@ LinearSolve ~/_work/LinearSolve.jl/LinearSolve.jl/src/sparsearrays.jl:1124[39m
+2026-12-25T00:38:00.1885029Z [33m[1m┌ [22m[39m[33m[1mWarning: [22m[39mVerbosity toggle: solver_failure 
+2026-12-25T00:38:00.1885823Z [33m[1m│ [22m[39m Solver failed the residual check after perturbing pivots
+2026-12-25T00:38:00.1886791Z [33m[1m└ [22m[39m[90m@ LinearSolve ~/_work/LinearSolve.jl/LinearSolve.jl/src/sparsearrays.jl:1124[39m
+2026-12-25T00:38:00.1934731Z [33m[1m┌ [22m[39m[33m[1mWarning: [22m[39mVerbosity toggle: solver_failure 
+2026-12-25T00:38:00.1935492Z [33m[1m│ [22m[39m Solver failed the residual check after perturbing pivots
+2026-12-25T00:38:00.1937029Z [33m[1m└ [22m[39m[90m@ LinearSolve ~/_work/LinearSolve.jl/LinearSolve.jl/src/sparsearrays.jl:1124[39m
+2026-12-25T00:38:00.2150107Z [33m[1m┌ [22m[39m[33m[1mWarning: [22m[39mVerbosity toggle: solver_failure 
+2026-12-25T00:38:00.2151921Z [33m[1m│ [22m[39m Solver failed the residual check after perturbing pivots
+2026-12-25T00:38:00.2153030Z [33m[1m└ [22m[39m[90m@ LinearSolve ~/_work/LinearSolve.jl/LinearSolve.jl/src/sparsearrays.jl:1124[39m
+2026-12-25T00:38:45.1509559Z [33m[1m┌ [22m[39m[33m[1mWarning: [22m[39mVerbosity toggle: solver_failure 
+2026-12-25T00:38:45.1510949Z [33m[1m│ [22m[39m Solver failed the residual check after perturbing pivots
+2026-12-25T00:38:45.1512172Z [33m[1m└ [22m[39m[90m@ LinearSolve ~/_work/LinearSolve.jl/LinearSolve.jl/src/sparsearrays.jl:1124[39m
+2026-12-25T00:38:45.1513593Z [0m[1mTest Summary:          | [22m[32m[1mPass  [22m[39m[36m[1mTotal  [22m[39m[0m[1m   Time[22m
+2026-12-25T00:38:45.1514618Z SupernodalLU internals | [32m 618  [39m[36m  618  [39m[0m1m23.2s
+2026-12-25T00:38:45.1515711Z  83.245253 seconds (48.03 M allocations: 4.185 GiB, 3.16% gc time, 62.19% compilation time: <1% of which was recompilation)
+2026-12-25T00:38:52.8522344Z [0m[1mTest Summary:     | [22m[32m[1mPass  [22m[39m[36m[1mTotal  [22m[39m[0m[1mTime[22m
+2026-12-25T00:38:52.8523177Z Krylov warm start | [32m  41  [39m[36m   41  [39m[0m7.7s
+2026-12-25T00:38:52.8523822Z   7.701141 seconds (6.66 M allocations: 420.179 MiB, 1.15% gc time, 99.12% compilation time)
+2026-12-25T00:39:32.7281061Z [0m[1mTest Summary:          | [22m[32m[1mPass  [22m[39m[36m[1mTotal  [22m[39m[0m[1m Time[22m
+2026-12-25T00:39:32.7282354Z Krylov workspace reuse | [32m 455  [39m[36m  455  [39m[0m39.9s
+2026-12-25T00:39:32.7283337Z  39.875789 seconds (56.70 M allocations: 3.615 GiB, 2.74% gc time, 99.54% compilation time: <1% of which was recompilation)
+2026-12-25T00:39:33.9772550Z [0m[1mTest Summary:             | [22m[32m[1mPass  [22m[39m[36m[1mTotal  [22m[39m[0m[1mTime[22m
+2026-12-25T00:39:33.9773689Z Zero Initialization Tests | [32m   8  [39m[36m    8  [39m[0m1.2s
+2026-12-25T00:39:33.9774588Z   1.249140 seconds (2.84 M allocations: 307.307 MiB, 8.34% gc time, 99.38% compilation time)
+2026-12-25T00:39:44.1629296Z [33m[1m┌ [22m[39m[33m[1mWarning: [22m[39mVerbosity toggle: solver_failure 
+2026-12-25T00:39:44.1630056Z [33m[1m│ [22m[39m Solver failed
+2026-12-25T00:39:44.1630915Z [33m[1m└ [22m[39m[90m@ LinearSolve ~/_work/LinearSolve.jl/LinearSolve.jl/src/factorization.jl:3055[39m
+2026-12-25T00:39:44.1632949Z [33m[1m┌ [22m[39m[33m[1mWarning: [22m[39mVerbosity toggle: solver_failure 
+2026-12-25T00:39:44.1633478Z [33m[1m│ [22m[39m Solver failed
+2026-12-25T00:39:44.1634133Z [33m[1m└ [22m[39m[90m@ LinearSolve ~/_work/LinearSolve.jl/LinearSolve.jl/src/factorization.jl:3055[39m
+2026-12-25T00:39:44.2165728Z [33m[1m┌ [22m[39m[33m[1mWarning: [22m[39mVerbosity toggle: solver_failure 
+2026-12-25T00:39:44.2166635Z [33m[1m│ [22m[39m Solver failed
+2026-12-25T00:39:44.2167671Z [33m[1m└ [22m[39m[90m@ LinearSolve ~/_work/LinearSolve.jl/LinearSolve.jl/src/factorization.jl:3055[39m
+2026-12-25T00:39:44.2173954Z [33m[1m┌ [22m[39m[33m[1mWarning: [22m[39mVerbosity toggle: solver_failure 
+2026-12-25T00:39:44.2174728Z [33m[1m│ [22m[39m Solver failed
+2026-12-25T00:39:44.2175709Z [33m[1m└ [22m[39m[90m@ LinearSolve ~/_work/LinearSolve.jl/LinearSolve.jl/src/factorization.jl:3055[39m
+2026-12-25T00:39:48.2957674Z 
+2026-12-25T00:39:48.3750545Z NormalCholeskyFactorization reuses its buffers: [91m[1mTest Failed[22m[39m at [39m[1m/home/runner/_work/LinearSolve.jl/LinearSolve.jl/test/Core/nonsquare.jl:411[22m
+2026-12-25T00:39:48.3752159Z   Expression: allocs_refactor(cache, At, bt) == 0
+2026-12-25T00:39:49.2370948Z    Evaluated: 32 == 0
+2026-12-25T00:39:49.2371439Z   Stacktrace:
+2026-12-25T00:39:49.2372016Z    [1] [0m[1mmacro expansion[22m
+2026-12-25T00:39:49.2374673Z    [90m  @[39m [90m/opt/hostedtoolcache/julia/1.14.0-rc1/x64/share/julia/stdlib/v1.14/Test/src/[39m[90m[4mTest.jl:574[24m[39m[90m [inlined][39m
+2026-12-25T00:39:49.2375580Z    [2] top-level scope
+2026-12-25T00:39:49.2376703Z    [90m  @[39m [90m~/_work/LinearSolve.jl/LinearSolve.jl/test/Core/[39m[90m[4mnonsquare.jl:379[24m[39m[90m[4m:1[24m[39m
+2026-12-25T00:39:49.5026784Z 
+2026-12-25T00:39:49.5029097Z NormalCholeskyFactorization reuses its buffers: [91m[1mTest Failed[22m[39m at [39m[1m/home/runner/_work/LinearSolve.jl/LinearSolve.jl/test/Core/nonsquare.jl:411[22m
+2026-12-25T00:39:49.5030526Z   Expression: allocs_refactor(cache, At, bt) == 0
+2026-12-25T00:39:49.5140418Z    Evaluated: 32 == 0
+2026-12-25T00:39:49.5141038Z   Stacktrace:
+2026-12-25T00:39:49.5141792Z    [1] [0m[1mmacro expansion[22m
+2026-12-25T00:39:49.5143610Z    [90m  @[39m [90m/opt/hostedtoolcache/julia/1.14.0-rc1/x64/share/julia/stdlib/v1.14/Test/src/[39m[90m[4mTest.jl:574[24m[39m[90m [inlined][39m
+2026-12-25T00:39:49.5144710Z    [2] top-level scope
+2026-12-25T00:39:49.5145763Z    [90m  @[39m [90m~/_work/LinearSolve.jl/LinearSolve.jl/test/Core/[39m[90m[4mnonsquare.jl:379[24m[39m[90m[4m:1[24m[39m
+2026-12-25T00:39:49.5594643Z [33m[1m┌ [22m[39m[33m[1mWarning: [22m[39mVerbosity toggle: solver_failure 
+2026-12-25T00:39:49.5595445Z [33m[1m│ [22m[39m Solver failed
+2026-12-25T00:39:49.5596388Z [33m[1m└ [22m[39m[90m@ LinearSolve ~/_work/LinearSolve.jl/LinearSolve.jl/src/factorization.jl:2602[39m
+2026-12-25T00:39:49.5987924Z [0m[1mTest Summary:                                            | [22m[32m[1mPass  [22m[39m[91m[1mFail  [22m[39m[36m[1mTotal  [22m[39m[0m[1m Time[22m
+2026-12-25T00:39:49.5989440Z Non-Square Tests                                         | [32m 162  [39m[91m   2  [39m[36m  164  [39m[0m15.6s
+2026-12-25T00:39:49.5990624Z   needs_square_A enforcement                             | [32m  54  [39m[91m      [39m[36m   54  [39m[0m 1.4s
+2026-12-25T00:39:49.5991848Z   Rank-deficient least squares                           | [32m  21  [39m[91m      [39m[36m   21  [39m[0m 0.1s
+2026-12-25T00:39:49.5993104Z   LS family preconditioning                              | [32m  13  [39m[91m      [39m[36m   13  [39m[0m 2.3s
+2026-12-25T00:39:49.5994470Z   documented KrylovAlg values map to their own workspace | [32m   8  [39m[91m      [39m[36m    8  [39m[0m 0.5s
+2026-12-25T00:39:49.5995890Z   NormalCholeskyFactorization reuses its buffers         | [32m  33  [39m[91m   2  [39m[36m   35  [39m[0m 2.0s
+2026-12-25T00:39:50.2743435Z RNG of the outermost testset: Random.Xoshiro(0xa7f3283682a0b4c0, 0x33185d59b18d73e9, 0x81cccddf56bbb531, 0x3124d935ddea9c69, 0x223e36195a5de14f)
+2026-12-25T00:39:50.3850533Z [91m[1mERROR: [22m[39mLoadError: [91mSome tests did not pass: 162 passed, 2 failed, 0 errored, 0 broken.[39m
+2026-12-25T00:39:50.3851886Z in expression starting at /home/runner/_work/LinearSolve.jl/LinearSolve.jl/test/runtests.jl:21
+2026-12-25T00:39:51.4329150Z Package LinearSolve errored during testing
+2026-12-25T00:39:51.4338778Z ##[error]Process completed with exit code 1.
+2026-12-25T00:39:51.4350586Z ##[end-action id=__julia-actions_julia-runtest.__run_3;outcome=failure;conclusion=failure;duration_ms=1353609]
+2026-12-25T00:39:51.4513563Z Post job cleanup.
+2026-12-25T00:39:51.5475456Z [command]/usr/bin/git version
+2026-12-25T00:39:51.5537618Z git version 2.56.1
+2026-12-25T00:39:51.5572777Z Temporarily overriding HOME='/home/runner/_work/_temp/1f534a52-005c-40d7-8483-0481c9862125' before making global git config changes
+2026-12-25T00:39:51.5574099Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-25T00:39:51.5576950Z [command]/usr/bin/git config --global --add safe.directory /home/runner/_work/LinearSolve.jl/LinearSolve.jl/.sciml-dotgithub
+2026-12-25T00:39:51.5633526Z Removing SSH command configuration
+2026-12-25T00:39:51.5638999Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-25T00:39:51.5696087Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-25T00:39:51.6123616Z Removing HTTP extra header
+2026-12-25T00:39:51.6129934Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-25T00:39:51.6187044Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-25T00:39:51.6543770Z Removing includeIf entries pointing to credentials config files
+2026-12-25T00:39:51.6548103Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-25T00:39:51.6596868Z includeif.gitdir:/home/runner/_work/LinearSolve.jl/LinearSolve.jl/.sciml-dotgithub/.git.path
+2026-12-25T00:39:51.6598096Z includeif.gitdir:/home/runner/_work/LinearSolve.jl/LinearSolve.jl/.sciml-dotgithub/.git/worktrees/*.path
+2026-12-25T00:39:51.6599044Z includeif.gitdir:/github/workspace/.sciml-dotgithub/.git.path
+2026-12-25T00:39:51.6599946Z includeif.gitdir:/github/workspace/.sciml-dotgithub/.git/worktrees/*.path
+2026-12-25T00:39:51.6610417Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/_work/LinearSolve.jl/LinearSolve.jl/.sciml-dotgithub/.git.path
+2026-12-25T00:39:51.6656824Z /home/runner/_work/_temp/git-credentials-50f3a274-d2f6-428e-bf16-81743223b1f5.config
+2026-12-25T00:39:51.6667782Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/_work/LinearSolve.jl/LinearSolve.jl/.sciml-dotgithub/.git.path \/home\/runner\/_work\/_temp\/git\-credentials\-50f3a274\-d2f6\-428e\-bf16\-81743223b1f5\.config
+2026-12-25T00:39:51.6714841Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/_work/LinearSolve.jl/LinearSolve.jl/.sciml-dotgithub/.git/worktrees/*.path
+2026-12-25T00:39:51.6748457Z /home/runner/_work/_temp/git-credentials-50f3a274-d2f6-428e-bf16-81743223b1f5.config
+2026-12-25T00:39:51.6758046Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/_work/LinearSolve.jl/LinearSolve.jl/.sciml-dotgithub/.git/worktrees/*.path \/home\/runner\/_work\/_temp\/git\-credentials\-50f3a274\-d2f6\-428e\-bf16\-81743223b1f5\.config
+2026-12-25T00:39:51.6820364Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.sciml-dotgithub/.git.path
+2026-12-25T00:39:51.6859533Z /github/runner_temp/git-credentials-50f3a274-d2f6-428e-bf16-81743223b1f5.config
+2026-12-25T00:39:52.0196167Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-25T00:39:52.0246867Z /github/runner_temp/git-credentials-575819c0-e2ca-455d-84ff-eb5245eb7cdc.config
+2026-12-25T00:39:52.0256937Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-575819c0\-e2ca\-455d\-84ff\-eb5245eb7cdc\.config
+2026-12-25T00:39:52.0305985Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-25T00:39:52.0665096Z Removing credentials config '/home/runner/_work/_temp/git-credentials-575819c0-e2ca-455d-84ff-eb5245eb7cdc.config'
+2026-12-25T00:39:52.0952966Z Cleaning up orphan processes

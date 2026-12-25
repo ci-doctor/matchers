@@ -1,0 +1,201 @@
+﻿2026-12-23T20:17:12.7430163Z Current runner version: '2.338.2'
+2026-12-23T20:17:12.7454251Z ##[group]Runner Image Provisioner
+2026-12-23T20:17:12.7455138Z Hosted Compute Agent
+2026-12-23T20:17:12.7455721Z Version: 20261207.648
+2026-12-23T20:17:12.7456357Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+2026-12-23T20:17:12.7457093Z Build Date: 2026-12-07T12:11:09Z
+2026-12-23T20:17:12.7457735Z Worker ID: {56a8806e-28d2-4147-b7a6-b5de78f79bdc}
+2026-12-23T20:17:12.7458453Z Region: eastus2
+2026-12-23T20:17:13.7956810Z ##[group]Run actions/checkout@v7
+2026-12-23T20:17:13.7958044Z with:
+2026-12-23T20:17:13.7958771Z   repository: jprupp/haskoin-store
+2026-12-23T20:17:13.7964447Z   token: ***
+2026-12-23T20:17:13.7965129Z   ssh-strict: true
+2026-12-23T20:17:13.7965710Z   ssh-user: git
+2026-12-23T20:17:13.7973233Z ##[endgroup]
+2026-12-23T20:17:14.9273697Z ##[group]Run actions/checkout@v7
+2026-12-23T20:17:14.9274957Z with:
+2026-12-23T20:17:14.9275919Z   repository: jprupp/tools
+2026-12-23T20:17:14.9277018Z   ref: master
+2026-12-23T20:17:14.9278028Z   path: .jprupp-tools
+2026-12-23T20:17:14.9288371Z   token: ***
+2026-12-23T20:17:14.9302692Z ##[endgroup]
+2026-12-23T20:17:15.7711391Z ##[group]Run .jprupp-tools/check-stack-paths
+2026-12-23T20:17:15.7711960Z [36;1m.jprupp-tools/check-stack-paths[0m
+2026-12-23T20:17:15.7743636Z shell: /usr/bin/bash -e {0}
+2026-12-23T20:17:15.7744059Z ##[endgroup]
+2026-12-23T20:17:15.7998518Z ##[group]Run .jprupp-tools/stack-ci --no-nix apt
+2026-12-23T20:17:15.7999366Z [36;1m.jprupp-tools/stack-ci --no-nix apt[0m
+2026-12-23T20:17:15.8034091Z shell: /usr/bin/bash -e {0}
+2026-12-23T20:17:15.8034643Z env:
+2026-12-23T20:17:15.8035143Z   PACKAGES: libsecp256k1-dev pkg-config zlib1g-dev
+2026-12-23T20:17:15.8035769Z ##[endgroup]
+2026-12-23T20:17:23.7638875Z ##[group]Run haskell-actions/setup@0f8e8c99d88aeb3fbfd523f1ef2c6f762d10d64d
+2026-12-23T20:17:23.7639369Z with:
+2026-12-23T20:17:23.7639698Z   enable-stack: true
+2026-12-23T20:17:23.7640049Z   stack-version: latest
+2026-12-23T20:17:23.7640389Z   stack-no-global: true
+2026-12-23T20:17:23.7640729Z   ghc-version: latest
+2026-12-23T20:17:23.7641776Z ##[endgroup]
+2026-12-23T20:17:25.7315505Z ##[group]Run . /etc/os-release
+2026-12-23T20:17:25.7315970Z [36;1m. /etc/os-release[0m
+2026-12-23T20:17:25.7316367Z [36;1mecho "OS release $ID-$VERSION_ID"[0m
+2026-12-23T20:17:25.7316945Z [36;1msnapshot=$(sed -n -E 's/^(resolver|snapshot):[[:space:]]*//p' stack.yaml | head -n 1 \[0m
+2026-12-23T20:17:25.7317589Z [36;1m  | sed -E "s/[[:space:]]*#.*//; s/[[:space:]]+\$//; s/^[\"']//; s/[\"']\$//")[0m
+2026-12-23T20:17:25.7318060Z [36;1mif [ -z "$snapshot" ]; then[0m
+2026-12-23T20:17:25.7351207Z ##[endgroup]
+2026-12-23T20:17:25.7560440Z ##[group]Run actions/cache/restore@v6
+2026-12-23T20:17:25.7560877Z with:
+2026-12-23T20:17:25.7561175Z   path: ~/.stack
+2026-12-23T20:17:25.7561602Z   key: stack-deps-Linux-ubuntu-26.04-nightly-2026-12-18-51428705612-1
+2026-12-23T20:17:25.7562217Z   restore-keys: stack-deps-Linux-ubuntu-26.04-nightly-2026-12-18-
+2026-12-23T20:17:25.7562942Z   enableCrossOsArchive: false
+2026-12-23T20:17:25.7563971Z ##[endgroup]
+2026-12-23T20:17:48.3125836Z ##[group]Run actions/cache/restore@v6
+2026-12-23T20:17:48.3126243Z with:
+2026-12-23T20:17:48.3126573Z   path: .stack-work
+2026-12-23T20:17:48.3127187Z   key: stack-work-werror-Linux-ubuntu-26.04-nightly-2026-12-18-00000000000000000000000000000000
+2026-12-23T20:17:48.3127958Z   restore-keys: stack-work-werror-Linux-ubuntu-26.04-nightly-2026-12-18-
+2026-12-23T20:17:48.3128467Z   enableCrossOsArchive: false
+2026-12-23T20:17:48.3129577Z ##[endgroup]
+2026-12-23T20:17:56.3643076Z ##[group]Run .jprupp-tools/drop-git-deps --if-changed stack --no-nix
+2026-12-23T20:17:56.3644050Z [36;1m.jprupp-tools/drop-git-deps --if-changed stack --no-nix[0m
+2026-12-23T20:17:56.3671355Z shell: /usr/bin/bash -e {0}
+2026-12-23T20:17:56.3671789Z ##[endgroup]
+2026-12-23T20:17:56.4070036Z ##[group]Run echo "hash=$(.jprupp-tools/stack-deps-fingerprint)" >> "$GITHUB_OUTPUT"
+2026-12-23T20:17:56.4070755Z [36;1mecho "hash=$(.jprupp-tools/stack-deps-fingerprint)" >> "$GITHUB_OUTPUT"[0m
+2026-12-23T20:17:56.4093349Z shell: /usr/bin/bash -e {0}
+2026-12-23T20:17:56.4093758Z ##[endgroup]
+2026-12-23T20:17:56.4914283Z ##[group]Run .jprupp-tools/stack-ci --no-nix dependencies
+2026-12-23T20:17:56.4915135Z [36;1m.jprupp-tools/stack-ci --no-nix dependencies[0m
+2026-12-23T20:17:56.4950363Z shell: /usr/bin/bash -e {0}
+2026-12-23T20:17:56.4951042Z env:
+2026-12-23T20:17:56.4951558Z   BENCH: true
+2026-12-23T20:17:56.4952086Z   WERROR: true
+2026-12-23T20:17:56.4952791Z ##[endgroup]
+2026-12-23T20:18:42.0414721Z ##[group]Run .jprupp-tools/drop-git-deps --record
+2026-12-23T20:18:42.0415151Z [36;1m.jprupp-tools/drop-git-deps --record[0m
+2026-12-23T20:18:42.0439103Z shell: /usr/bin/bash -e {0}
+2026-12-23T20:18:42.0439432Z ##[endgroup]
+2026-12-23T20:18:42.0658809Z ##[group]Run echo "hash=$(.jprupp-tools/stack-deps-fingerprint)" >> "$GITHUB_OUTPUT"
+2026-12-23T20:18:42.0659424Z [36;1mecho "hash=$(.jprupp-tools/stack-deps-fingerprint)" >> "$GITHUB_OUTPUT"[0m
+2026-12-23T20:18:42.0681100Z shell: /usr/bin/bash -e {0}
+2026-12-23T20:18:42.0681421Z ##[endgroup]
+2026-12-23T20:18:42.1500301Z ##[group]Run .jprupp-tools/stack-ci --no-nix package
+2026-12-23T20:18:42.1500952Z [36;1m.jprupp-tools/stack-ci --no-nix package[0m
+2026-12-23T20:18:42.1533665Z shell: /usr/bin/bash -e {0}
+2026-12-23T20:18:42.1534128Z env:
+2026-12-23T20:18:42.1534436Z   BENCH: true
+2026-12-23T20:18:42.1534758Z   WERROR: true
+2026-12-23T20:18:42.1535092Z ##[endgroup]
+2026-12-23T20:20:01.8121457Z ##[group]Run status=0
+2026-12-23T20:20:01.8121774Z [36;1mstatus=0[0m
+2026-12-23T20:20:01.8122122Z [36;1mfor y in $(git ls-files -- 'package.yaml' '*/package.yaml'); do[0m
+2026-12-23T20:20:01.8122790Z [36;1m  d=$(dirname "$y")[0m
+2026-12-23T20:20:01.8123188Z [36;1m  if ! git ls-files --error-unmatch -- "$d"/*.cabal > /dev/null 2>&1; then[0m
+2026-12-23T20:20:01.8123698Z [36;1m    echo "::error::$d has a package.yaml but no committed .cabal file"[0m
+2026-12-23T20:20:01.8154763Z ##[endgroup]
+2026-12-23T20:20:01.8317389Z ##[group]Run .jprupp-tools/stack-ci --no-nix haddock
+2026-12-23T20:20:01.8318033Z [36;1m.jprupp-tools/stack-ci --no-nix haddock[0m
+2026-12-23T20:20:01.8347971Z shell: /usr/bin/bash -e {0}
+2026-12-23T20:20:01.8348412Z env:
+2026-12-23T20:20:01.8348718Z   BENCH: true
+2026-12-23T20:20:01.8349045Z   WERROR: true
+2026-12-23T20:20:01.8349380Z ##[endgroup]
+2026-12-23T20:22:11.3849430Z 	- Haskoin.Network.Kind.KnownChain
+2026-12-23T20:22:11.3849977Z 	- Haskoin.Network.Internal.Network
+2026-12-23T20:22:11.3850791Z Warning: Haskoin.Store.Integration.Spends: could not find link destinations for: 
+2026-12-23T20:22:11.3851629Z 	- Haskoin.Block.Common.BlockHash
+2026-12-23T20:22:11.3852148Z 	- Haskoin.Network.Kind.Net
+2026-12-23T20:22:11.3852795Z 	- Haskoin.Network.Kind.KnownChain
+2026-12-23T20:22:11.3853406Z 	- Haskoin.Store.Integration.Spends.chainSpends
+2026-12-23T20:22:11.3854302Z Warning: Haskoin.Store.Integration.Node: could not find link destinations for: 
+2026-12-23T20:22:11.3855131Z 	- Data.Bytewise.Json.Internal.Value
+2026-12-23T20:22:11.3855699Z 	- Testbed.Container.ContainerSpec
+2026-12-23T20:22:11.3856241Z 	- Testbed.Container.Group
+2026-12-23T20:22:11.3856738Z 	- Testbed.Container.GroupSpec
+2026-12-23T20:22:11.3857287Z 	- Data.Bytewise.Json.Internal.Number
+2026-12-23T20:22:11.3857879Z 	- Haskoin.Network.Constants.SomeNetwork
+2026-12-23T20:22:11.3858499Z 	- Haskoin.Bitcoind.Endpoint.Endpoint
+2026-12-23T20:22:11.3859080Z 	- Haskoin.Bitcoind.Rpc.RpcConfig
+2026-12-23T20:22:11.3859611Z 	- Haskoin.Bitcoind.Zmq.Topic
+2026-12-23T20:22:11.3860168Z 	- Haskoin.Store.Integration.Node.storeAccess
+2026-12-23T20:22:11.3861064Z Warning: Haskoin.Store.Integration.Valkey: could not find link destinations for: 
+2026-12-23T20:22:11.3861918Z 	- Testbed.Container.ContainerSpec
+2026-12-23T20:22:11.3862612Z 	- Testbed.Container.Group
+2026-12-23T20:22:11.3863390Z Warning: Haskoin.Store.Integration.Work: could not find link destinations for: 
+2026-12-23T20:22:11.3864224Z 	- Haskoin.Block.Common.BlockHeader
+2026-12-23T20:22:11.3864823Z 	- Haskoin.Store.Integration.Work.meetsTarget
+2026-12-23T20:22:11.5764939Z Documentation created:
+2026-12-23T20:22:11.5765784Z /home/runner/work/haskoin-store/haskoin-store/.stack-work/dist/x86_64-linux-tinfo6/ghc-9.12.5/doc/html/haskoin-store/integration,
+2026-12-23T20:22:11.5766904Z /home/runner/work/haskoin-store/haskoin-store/.stack-work/dist/x86_64-linux-tinfo6/ghc-9.12.5/doc/html/haskoin-store/integration/haskoin-store.txt
+2026-12-23T20:22:16.5625554Z Preprocessing benchmark 'haskoin-store-bench' for haskoin-store-4.0.0...
+2026-12-23T20:22:16.5626366Z Preprocessing test suite 'spec' for haskoin-store-4.0.0...
+2026-12-23T20:22:16.5676710Z haskoin-store > copy/register
+2026-12-23T20:22:17.1238154Z Installing library in /home/runner/work/haskoin-store/haskoin-store/.stack-work/install/x86_64-linux-tinfo6/4b63361c4aafb9fab7236652303c9a7bca5d52c69253102669a18ecbe93a55f1/9.12.5/lib/x86_64-linux-ghc-9.12.5-d0ae/haskoin-store-4.0.0-C0qeGivP2WyFMtdMv7llXa
+2026-12-23T20:22:17.6215762Z Installing executable haskoin-node-files in /home/runner/work/haskoin-store/haskoin-store/.stack-work/install/x86_64-linux-tinfo6/4b63361c4aafb9fab7236652303c9a7bca5d52c69253102669a18ecbe93a55f1/9.12.5/bin
+2026-12-23T20:22:18.0193746Z Installing executable haskoin-store in /home/runner/work/haskoin-store/haskoin-store/.stack-work/install/x86_64-linux-tinfo6/4b63361c4aafb9fab7236652303c9a7bca5d52c69253102669a18ecbe93a55f1/9.12.5/bin
+2026-12-23T20:22:18.3328343Z Installing internal library integration in /home/runner/work/haskoin-store/haskoin-store/.stack-work/install/x86_64-linux-tinfo6/4b63361c4aafb9fab7236652303c9a7bca5d52c69253102669a18ecbe93a55f1/9.12.5/lib/x86_64-linux-ghc-9.12.5-d0ae/haskoin-store-4.0.0-5u95rpbgX4j6eSTKPCmrVE-integration
+2026-12-23T20:22:18.9641007Z Registering library for haskoin-store-4.0.0...
+2026-12-23T20:22:19.0267860Z Registering library 'integration' for haskoin-store-4.0.0...
+2026-12-23T20:22:19.1708632Z Completed 8 action(s).
+2026-12-23T20:22:19.1902122Z Updating Haddock index for project packages in:
+2026-12-23T20:22:19.1903677Z /home/runner/work/haskoin-store/haskoin-store/.stack-work/install/x86_64-linux-tinfo6/4b63361c4aafb9fab7236652303c9a7bca5d52c69253102669a18ecbe93a55f1/9.12.5/doc/index.html
+2026-12-23T20:22:19.6079268Z Updating Haddock index for project packages and dependencies in:
+2026-12-23T20:22:21.2682905Z /home/runner/work/haskoin-store/haskoin-store/.stack-work/install/x86_64-linux-tinfo6/4b63361c4aafb9fab7236652303c9a7bca5d52c69253102669a18ecbe93a55f1/9.12.5/doc/all/index.html
+2026-12-23T20:22:21.2683778Z Updating Haddock index for snapshot packages in:
+2026-12-23T20:22:21.2684498Z /home/runner/.stack/snapshots/x86_64-linux-tinfo6/4b63361c4aafb9fab7236652303c9a7bca5d52c69253102669a18ecbe93a55f1/9.12.5/doc/index.html
+2026-12-23T20:22:25.5317847Z ##[group]Run .jprupp-tools/stack-ci --no-nix tests
+2026-12-23T20:22:25.5318530Z [36;1m.jprupp-tools/stack-ci --no-nix tests[0m
+2026-12-23T20:22:25.5350173Z shell: /usr/bin/bash -e {0}
+2026-12-23T20:22:25.5350506Z env:
+2026-12-23T20:22:25.5350733Z   WERROR: true
+2026-12-23T20:22:25.5350969Z ##[endgroup]
+2026-12-23T20:27:20.3741316Z 
+2026-12-23T20:27:20.3741898Z --- /Haskoin.Store.Web/
+2026-12-23T20:27:20.3744286Z Failures:
+2026-12-23T20:27:20.3744502Z 
+2026-12-23T20:27:20.3745211Z [36m  test/Haskoin/Store/WebSpec.hs:780:31: [0m
+2026-12-23T20:27:20.3745941Z   1) Haskoin.Store.Web, the connections of the web server, have ended once the server has
+2026-12-23T20:27:20.3746811Z [31m       expected: [0m[31mJust (Just (ThreadBlocked BlockedOnSTM))[0m
+2026-12-23T20:27:20.3747444Z [31m        but got: [0m[32mNothing[0m
+2026-12-23T20:27:20.3747747Z 
+2026-12-23T20:27:20.3748380Z   To rerun use: --match "/Haskoin.Store.Web/the connections of the web server/have ended once the server has/" --seed 1942269319
+2026-12-23T20:27:20.3749025Z 
+2026-12-23T20:27:20.3749187Z Randomized with seed 1942269319
+2026-12-23T20:27:20.3749437Z 
+2026-12-23T20:27:20.3749594Z Finished in 1.1807 seconds
+2026-12-23T20:27:20.3750011Z [31m64 examples, 1 failure[0m
+2026-12-23T20:27:20.3750387Z 1937 examples, 1 failures
+2026-12-23T20:27:20.3751342Z 294 seconds with 4 processes, seed 1942269319. The longest share took 56 seconds: /Haskoin.Store.SharedNode/The heap of a store that has started, on Bitcoin Core/
+2026-12-23T20:27:20.3752683Z To run a failure again, as the test binary says: haskell-dev test --seed 1942269319 --match PATTERN
+2026-12-23T20:27:20.3865426Z ##[error]Process completed with exit code 1.
+2026-12-23T20:27:20.3998743Z Post job cleanup.
+2026-12-23T20:27:20.4862660Z [command]/usr/bin/git version
+2026-12-23T20:27:20.4914322Z git version 2.56.1
+2026-12-23T20:27:20.4954053Z Temporarily overriding HOME='/home/runner/work/_temp/f7c4bdb6-7ba2-47bb-bf67-f080c6643b20' before making global git config changes
+2026-12-23T20:27:20.4955260Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-23T20:27:20.4959864Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/haskoin-store/haskoin-store/.jprupp-tools
+2026-12-23T20:27:20.4994215Z Removing SSH command configuration
+2026-12-23T20:27:20.5000794Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-23T20:27:20.5037009Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-23T20:27:20.5316881Z Removing HTTP extra header
+2026-12-23T20:27:20.5318378Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-23T20:27:20.5360397Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-23T20:27:20.5622014Z Removing includeIf entries pointing to credentials config files
+2026-12-23T20:27:20.5626346Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-23T20:27:20.5655286Z includeif.gitdir:/home/runner/work/haskoin-store/haskoin-store/.jprupp-tools/.git.path
+2026-12-23T20:27:20.5656787Z includeif.gitdir:/home/runner/work/haskoin-store/haskoin-store/.jprupp-tools/.git/worktrees/*.path
+2026-12-23T20:27:20.5658049Z includeif.gitdir:/github/workspace/.jprupp-tools/.git.path
+2026-12-23T20:27:20.5659097Z includeif.gitdir:/github/workspace/.jprupp-tools/.git/worktrees/*.path
+2026-12-23T20:27:20.5664615Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/haskoin-store/haskoin-store/.jprupp-tools/.git.path
+2026-12-23T20:27:20.5700314Z /home/runner/work/_temp/git-credentials-34fd88eb-a4c4-43dd-8bc6-5f8ec134b6aa.config
+2026-12-23T20:27:20.5714178Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/haskoin-store/haskoin-store/.jprupp-tools/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-34fd88eb\-a4c4\-43dd\-8bc6\-5f8ec134b6aa\.config
+2026-12-23T20:27:20.5754733Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/haskoin-store/haskoin-store/.jprupp-tools/.git/worktrees/*.path
+2026-12-23T20:27:20.5775390Z /home/runner/work/_temp/git-credentials-34fd88eb-a4c4-43dd-8bc6-5f8ec134b6aa.config
+2026-12-23T20:27:20.8351559Z /github/runner_temp/git-credentials-757f67ec-47ac-4f8c-875a-3be924bdf3c5.config
+2026-12-23T20:27:20.8357144Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-757f67ec\-47ac\-4f8c\-875a\-3be924bdf3c5\.config
+2026-12-23T20:27:20.8386096Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-23T20:27:20.8600500Z Removing credentials config '/home/runner/work/_temp/git-credentials-757f67ec-47ac-4f8c-875a-3be924bdf3c5.config'
+2026-12-23T20:27:20.8730333Z Cleaning up orphan processes
+2026-12-23T20:27:20.8988265Z Terminate orphan process: pid (6559) (catatonit)

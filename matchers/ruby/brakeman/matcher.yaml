@@ -1,0 +1,14 @@
+schema: 1
+id: brakeman
+role: gate
+description: >-
+  Brakeman's security warnings on a Rails app - confidence, category, message, file and line. It
+  can also name an outdated Ruby or Rails with a known CVE, which no code change caused.
+tags: [ruby, security]
+match:
+  all:
+    - regex: '^Confidence: (High|Medium|Weak)$'
+    - followed_by: {regex: '^Check: \w+$', within: 2}
+window:
+  while: {regex: '^(Category|Check|Message|Code|File|Line|CWE): |^\s'}
+  max_lines: 20

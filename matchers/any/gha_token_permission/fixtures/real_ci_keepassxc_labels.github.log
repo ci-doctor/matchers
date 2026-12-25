@@ -1,0 +1,118 @@
+﻿2026-12-21T03:38:18.2115701Z Current runner version: '2.338.2'
+2026-12-21T03:38:18.2130451Z ##[group]Runner Image Provisioner
+2026-12-21T03:38:18.2130948Z Hosted Compute Agent
+2026-12-21T03:38:18.2131275Z Version: 20261207.648
+2026-12-21T03:38:18.2131711Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+2026-12-21T03:38:18.2132122Z Build Date: 2026-12-07T12:11:09Z
+2026-12-21T03:38:18.2132536Z Worker ID: {e910794c-41c3-47e5-b23b-d2607ac72193}
+2026-12-21T03:38:18.2132942Z Region: centralus
+2026-12-21T03:38:18.2133262Z Cloud: Azure
+2026-12-21T03:38:18.2133660Z ##[endgroup]
+2026-12-21T03:38:18.2134348Z ##[group]Operating System
+2026-12-21T03:38:18.2134719Z Ubuntu
+2026-12-21T03:38:18.2135029Z 26.04.1
+2026-12-21T03:38:18.2135324Z LTS
+2026-12-21T03:38:18.2135682Z ##[endgroup]
+2026-12-21T03:38:18.2135998Z ##[group]Runner Image
+2026-12-21T03:38:18.2136326Z Image: ubuntu-26.04
+2026-12-21T03:38:18.2136693Z Version: 20261214.36.1
+2026-12-21T03:38:18.2137385Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261214.36/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-21T03:38:18.2138371Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261214.36
+2026-12-21T03:38:18.2138884Z ##[endgroup]
+2026-12-21T03:38:18.2139561Z ##[group]GITHUB_TOKEN Permissions
+2026-12-21T03:38:18.2140764Z Metadata: read
+2026-12-21T03:38:18.2141182Z PullRequests: read
+2026-12-21T03:38:18.2141539Z ##[endgroup]
+2026-12-21T03:38:18.2142739Z Secret source: None
+2026-12-21T03:38:18.2143224Z Cache mode: read
+2026-12-21T03:38:18.2143850Z Prepare workflow directory
+2026-12-21T03:38:18.2361599Z Prepare all required actions
+2026-12-21T03:38:18.2401939Z Getting action download info
+2026-12-21T03:38:18.5647275Z Download action repository 'actions/github-script@v7' (SHA:f28e40c7f34bde8b3046d885e986cb6290c5673b)
+2026-12-21T03:38:18.9618577Z Complete job name: label
+2026-12-21T03:38:19.0082742Z ##[group]Run actions/github-script@v7
+2026-12-21T03:38:19.0083185Z with:
+2026-12-21T03:38:19.0084900Z   script: const pr = context.payload.pull_request;
+
+// Match patch releases, e.g. v2.8.1, but not v2.8.0.
+const milestone = pr.milestone?.title ?? "";
+const isPatchRelease = /^v\d+\.\d+\.[1-9]\d*$/.test(milestone);
+
+const labels = pr.labels.map(l => l.name);
+if (isPatchRelease && !labels.includes("pr: backported") && !labels.includes("pr: backport-queue")) {
+  await github.rest.issues.addLabels({
+    owner: context.repo.owner,
+    repo: context.repo.repo,
+    issue_number: pr.number,
+    labels: ["pr: backport-pending"]
+  });
+}
+
+2026-12-21T03:38:19.0088794Z   github-token: ***
+2026-12-21T03:38:19.0089058Z   debug: false
+2026-12-21T03:38:19.0089525Z   user-agent: actions/github-script
+2026-12-21T03:38:19.0089844Z   result-encoding: json
+2026-12-21T03:38:19.0090111Z   retries: 0
+2026-12-21T03:38:19.0090391Z   retry-exempt-status-codes: 400,401,403,404,422
+2026-12-21T03:38:19.0090874Z ##[endgroup]
+2026-12-21T03:38:19.3723681Z RequestError [HttpError]: Resource not accessible by integration
+2026-12-21T03:38:19.3747307Z ##[error]Unhandled error: HttpError: Resource not accessible by integration
+2026-12-21T03:38:19.3752041Z     at /home/runner/work/_actions/actions/github-script/v7/dist/index.js:9537:21
+2026-12-21T03:38:19.3752655Z     at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+2026-12-21T03:38:19.3753458Z     at async eval (eval at callAsyncFunction (/home/runner/work/_actions/actions/github-script/v7/dist/index.js:36187:16), <anonymous>:11:3)
+2026-12-21T03:38:19.3754250Z     at async main (/home/runner/work/_actions/actions/github-script/v7/dist/index.js:36285:20) {
+2026-12-21T03:38:19.3754729Z   status: 403,
+2026-12-21T03:38:19.3754991Z   response: {
+2026-12-21T03:38:19.3755389Z     url: 'https://api.github.com/repos/keepassxreboot/keepassxc/issues/14288/labels',
+2026-12-21T03:38:19.3755840Z     status: 403,
+2026-12-21T03:38:19.3756104Z     headers: {
+2026-12-21T03:38:19.3756414Z       'access-control-allow-origin': '*',
+2026-12-21T03:38:19.3757712Z       'access-control-expose-headers': 'ETag, Link, Location, Retry-After, X-GitHub-OTP, X-RateLimit-Limit, X-RateLimit-Remaining, X-RateLimit-Used, X-RateLimit-Resource, X-RateLimit-Reset, X-OAuth-Scopes, X-Accepted-OAuth-Scopes, X-Poll-Interval, X-GitHub-Media-Type, X-GitHub-SSO, X-GitHub-Request-Id, Deprecation, Sunset, Warning',
+2026-12-21T03:38:19.3759628Z       'content-encoding': 'gzip',
+2026-12-21T03:38:19.3760073Z       'content-security-policy': "default-src 'none'",
+2026-12-21T03:38:19.3760525Z       'content-type': 'application/json; charset=utf-8',
+2026-12-21T03:38:19.3760909Z       date: 'Mon, 21 Dec 2026 03:38:19 GMT',
+2026-12-21T03:38:19.3761387Z       'referrer-policy': 'origin-when-cross-origin, strict-origin-when-cross-origin',
+2026-12-21T03:38:19.3761886Z       server: 'github.com',
+2026-12-21T03:38:19.3762319Z       'strict-transport-security': 'max-age=31536000; includeSubdomains; preload',
+2026-12-21T03:38:19.3762786Z       'transfer-encoding': 'chunked',
+2026-12-21T03:38:19.3763161Z       vary: 'Accept-Encoding, Accept, X-Requested-With',
+2026-12-21T03:38:19.3763641Z       'x-accepted-github-permissions': 'issues=write; pull_requests=write',
+2026-12-21T03:38:19.3764104Z       'x-content-type-options': 'nosniff',
+2026-12-21T03:38:19.3764450Z       'x-frame-options': 'deny',
+2026-12-21T03:38:19.3764798Z       'x-github-api-version-selected': '2022-11-28',
+2026-12-21T03:38:19.3765173Z       'x-github-edge-region': 'iad',
+2026-12-21T03:38:19.3765534Z       'x-github-media-type': 'github.v3; format=json',
+2026-12-21T03:38:19.3765963Z       'x-github-request-id': 'CC50:6A6B7:156B807:3D6B9EB:6B289F2B',
+2026-12-21T03:38:19.3766363Z       'x-ratelimit-limit': '5000',
+2026-12-21T03:38:19.3766692Z       'x-ratelimit-remaining': '4999',
+2026-12-21T03:38:19.3767032Z       'x-ratelimit-reset': '1797827899',
+2026-12-21T03:38:19.3767371Z       'x-ratelimit-resource': 'core',
+2026-12-21T03:38:19.3767967Z       'x-ratelimit-used': '1',
+2026-12-21T03:38:19.3768417Z       'x-xss-protection': '0'
+2026-12-21T03:38:19.3768713Z     },
+2026-12-21T03:38:19.3768964Z     data: {
+2026-12-21T03:38:19.3769268Z       message: 'Resource not accessible by integration',
+2026-12-21T03:38:19.3769799Z       documentation_url: 'https://docs.github.com/rest/issues/labels#add-labels-to-an-issue',
+2026-12-21T03:38:19.3770309Z       status: '403'
+2026-12-21T03:38:19.3770577Z     }
+2026-12-21T03:38:19.3770819Z   },
+2026-12-21T03:38:19.3771060Z   request: {
+2026-12-21T03:38:19.3771321Z     method: 'POST',
+2026-12-21T03:38:19.3771722Z     url: 'https://api.github.com/repos/keepassxreboot/keepassxc/issues/14288/labels',
+2026-12-21T03:38:19.3772173Z     headers: {
+2026-12-21T03:38:19.3772465Z       accept: 'application/vnd.github.v3+json',
+2026-12-21T03:38:19.3772918Z       'user-agent': 'actions/github-script octokit-core.js/5.0.1 Node.js/24',
+2026-12-21T03:38:19.3773364Z       authorization: 'bearer [REDACTED]',
+2026-12-21T03:38:19.3773746Z       'content-type': 'application/json; charset=utf-8'
+2026-12-21T03:38:19.3774104Z     },
+2026-12-21T03:38:19.3774385Z     body: '{"labels":["pr: backport-pending"]}',
+2026-12-21T03:38:19.3774749Z     request: {
+2026-12-21T03:38:19.3775009Z       agent: [Agent],
+2026-12-21T03:38:19.3775307Z       fetch: [Function: proxyFetch],
+2026-12-21T03:38:19.3775647Z       hook: [Function: bound bound register]
+2026-12-21T03:38:19.3775979Z     }
+2026-12-21T03:38:19.3776219Z   }
+2026-12-21T03:38:19.3776458Z }
+2026-12-21T03:38:19.3970793Z Cleaning up orphan processes
+2026-12-21T03:38:19.4222801Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/github-script@v7. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

@@ -1,0 +1,14 @@
+schema: 1
+id: testem
+description: >-
+  Testem running QUnit tests in a browser (ember test, ember exam) - `not ok N Chrome` names the
+  failing module and test; actual, expected, message and stack are under it.
+tags: [js, test]
+match:
+  all:
+    - regex: '^not ok \d+ ([A-Z]\w+ \d[\d.]* |#\d+ )?.*(\[(\d+|undefined) ms\]) - '
+    - followed_by: {regex: '^\s+---$', within: 3}
+window:
+  until: {regex: '^\s+(browser log: \||\.\.\.)$'}
+  max_lines: 20
+  condense: {regex: '^(not ok \d+ |\s+(actual|expected|message|stack): |\s+[\w.]*(Error|Exception)\b.*: |\s+at .*:\d+:\d+\)?$)'}

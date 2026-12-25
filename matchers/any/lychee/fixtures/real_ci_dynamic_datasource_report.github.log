@@ -1,0 +1,199 @@
+﻿2026-12-21T02:26:32.1787106Z Current runner version: '2.338.2'
+2026-12-21T02:26:32.1808751Z ##[group]Runner Image Provisioner
+2026-12-21T02:26:32.1809454Z Hosted Compute Agent
+2026-12-21T02:26:32.1809923Z Version: 20261207.648
+2026-12-21T02:26:32.1810527Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+2026-12-21T02:26:32.1811357Z Build Date: 2026-12-07T12:11:09Z
+2026-12-21T02:26:32.1811941Z Worker ID: {121a7ae3-d119-4cd8-abf0-15485849b051}
+2026-12-21T02:26:32.1812542Z Region: westus3
+2026-12-21T02:26:34.2704577Z ##[group]Determining the checkout info
+2026-12-21T02:26:34.2705842Z ##[endgroup]
+2026-12-21T02:26:34.2706768Z [command]/usr/bin/git sparse-checkout disable
+2026-12-21T02:26:34.3549627Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-21T02:26:34.3583513Z ##[group]Checking out the ref
+2026-12-21T02:26:34.3585811Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+2026-12-21T02:26:34.5390825Z Switched to a new branch 'main'
+2026-12-21T02:26:34.5395106Z branch 'main' set up to track 'origin/main'.
+2026-12-21T02:26:34.5403046Z ##[endgroup]
+2026-12-21T02:26:34.5447091Z [command]/usr/bin/git log -1 --format=%H
+2026-12-21T02:26:34.5473349Z 23904d5585e4279e484db8a872eca633c298792d
+2026-12-21T02:26:34.5942024Z ##[group]Run lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8
+2026-12-21T02:26:34.5943416Z with:
+2026-12-21T02:26:34.5944867Z   args: --no-progress --max-concurrency 4 --accept 200,206,429 --exclude-path build --exclude-path .qoder './*.md'
+2026-12-21T02:26:34.5946525Z   fail: true
+2026-12-21T02:26:34.5947238Z   debug: false
+2026-12-21T02:26:34.5947961Z   failIfEmpty: true
+2026-12-21T02:26:34.5948707Z   format: markdown
+2026-12-21T02:26:34.5949438Z   jobSummary: true
+2026-12-21T02:26:34.5950189Z   lycheeVersion: v0.24.2
+2026-12-21T02:26:34.5951100Z   output: lychee/out.md
+2026-12-21T02:26:34.5951892Z   checkbox: true
+2026-12-21T02:26:34.5958781Z   token: ***
+2026-12-21T02:26:34.5959511Z   workingDirectory: .
+2026-12-21T02:26:34.5960283Z ##[endgroup]
+2026-12-21T02:26:34.6018293Z ##[start-action display=Set up environment;id=__lycheeverse_lychee-action.__run]
+2026-12-21T02:26:34.6072727Z ##[group]Run # Install into $RUNNER_TEMP (not $HOME) so the install path is stable
+2026-12-21T02:26:34.6074525Z [36;1m# Install into $RUNNER_TEMP (not $HOME) so the install path is stable[0m
+2026-12-21T02:26:34.6076226Z [36;1m# across composite steps. On some runners $HOME is overridden per step[0m
+2026-12-21T02:26:34.6077860Z [36;1m# (e.g. actions/checkout temporarily sets it), which made the PATH[0m
+2026-12-21T02:26:34.6079417Z [36;1m# entry from one step and the install in another step diverge.[0m
+2026-12-21T02:26:34.6080787Z [36;1mecho "$RUNNER_TEMP/lychee/bin" >> "$GITHUB_PATH"[0m
+2026-12-21T02:26:34.6082134Z [36;1mmkdir -p "$RUNNER_TEMP/lychee/bin"[0m
+2026-12-21T02:26:34.6121772Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-21T02:26:34.6122935Z ##[endgroup]
+2026-12-21T02:26:34.6308331Z ##[end-action id=__lycheeverse_lychee-action.__run;outcome=success;conclusion=success;duration_ms=28]
+2026-12-21T02:26:34.6321794Z ##[start-action display=Download and extract lychee in temp directory;id=__lycheeverse_lychee-action.lychee-setup]
+2026-12-21T02:26:34.6359460Z ##[group]Run # Create a temporary directory for downloads and extraction
+2026-12-21T02:26:34.6361185Z [36;1m# Create a temporary directory for downloads and extraction[0m
+2026-12-21T02:26:34.6362483Z [36;1mTEMP_DIR="${RUNNER_TEMP}/lychee-download"[0m
+2026-12-21T02:26:34.6363651Z [36;1mrm -rf "${TEMP_DIR}" && mkdir -p "${TEMP_DIR}"[0m
+2026-12-21T02:26:34.6364689Z [36;1mcd "${TEMP_DIR}"[0m
+2026-12-21T02:26:34.6365486Z [36;1m[0m
+2026-12-21T02:26:34.6366184Z [36;1mARCH=$(uname -m)[0m
+2026-12-21T02:26:34.6367212Z [36;1m# Determine filename and download URL based on version[0m
+2026-12-21T02:26:34.6368519Z [36;1mif [[ "${LYCHEE_VERSION}" =~ ^v0\.0|^v0\.1[0-5]\. ]]; then[0m
+2026-12-21T02:26:34.6370131Z [36;1m  FILENAME="lychee-${LYCHEE_VERSION}-${ARCH}-unknown-linux-gnu.tar.gz"[0m
+2026-12-21T02:26:34.6372285Z [36;1m  DOWNLOAD_URL="https://github.com/lycheeverse/lychee/releases/download/${LYCHEE_VERSION}/${FILENAME}"[0m
+2026-12-21T02:26:34.6373941Z [36;1melse[0m
+2026-12-21T02:26:34.6374871Z [36;1m  FILENAME="lychee-${ARCH}-unknown-linux-gnu.tar.gz"[0m
+2026-12-21T02:26:34.6376108Z [36;1m  if [[ "${LYCHEE_VERSION}" == 'nightly' ]]; then[0m
+2026-12-21T02:26:34.6377746Z [36;1m    DOWNLOAD_URL="https://github.com/lycheeverse/lychee/releases/download/nightly/${FILENAME}"[0m
+2026-12-21T02:26:34.6379407Z [36;1m  elif [[ "${LYCHEE_VERSION}" == 'latest' ]]; then[0m
+2026-12-21T02:26:34.6381167Z [36;1m    DOWNLOAD_URL="https://github.com/lycheeverse/lychee/releases/latest/download/${FILENAME}"[0m
+2026-12-21T02:26:34.6382685Z [36;1m  else[0m
+2026-12-21T02:26:34.6384198Z [36;1m    DOWNLOAD_URL="https://github.com/lycheeverse/lychee/releases/download/lychee-${LYCHEE_VERSION}/${FILENAME}"[0m
+2026-12-21T02:26:34.6385897Z [36;1m  fi[0m
+2026-12-21T02:26:34.6386599Z [36;1mfi[0m
+2026-12-21T02:26:34.6387286Z [36;1m[0m
+2026-12-21T02:26:34.6388076Z [36;1mecho "Downloading from: ${DOWNLOAD_URL}"[0m
+2026-12-21T02:26:34.6389123Z [36;1mcurl -sfLO "${DOWNLOAD_URL}"[0m
+2026-12-21T02:26:34.6390188Z [36;1m[0m
+2026-12-21T02:26:34.6391087Z [36;1mecho "Extracting ${FILENAME}"[0m
+2026-12-21T02:26:34.6392047Z [36;1mtar -xvzf "${FILENAME}"[0m
+2026-12-21T02:26:34.6392940Z [36;1mrm -rv "${FILENAME}"[0m
+2026-12-21T02:26:34.6393772Z [36;1m[0m
+2026-12-21T02:26:34.6394722Z [36;1m# Detect if lychee binary is in a subfolder within the tar.gz[0m
+2026-12-21T02:26:34.6395981Z [36;1mif ! [[ -f "${TEMP_DIR}/lychee" ]]; then[0m
+2026-12-21T02:26:34.6397279Z [36;1m  TEMP_DIR="$(echo "${TEMP_DIR}"/lychee-*)"  # need `echo` to evaluate glob[0m
+2026-12-21T02:26:34.6398524Z [36;1mfi[0m
+2026-12-21T02:26:34.6399314Z [36;1mif ! [[ -f "${TEMP_DIR}/lychee" ]]; then[0m
+2026-12-21T02:26:34.6400991Z [36;1m  echo "Cannot find lychee binary in $TEMP_DIR. Did the archive structure change?" >&2[0m
+2026-12-21T02:26:34.6402411Z [36;1m  exit 1[0m
+2026-12-21T02:26:34.6403141Z [36;1mfi[0m
+2026-12-21T02:26:34.6403830Z [36;1m[0m
+2026-12-21T02:26:34.6404671Z [36;1m# Output temp directory for use in later steps[0m
+2026-12-21T02:26:34.6405854Z [36;1mecho "temp_dir=${TEMP_DIR}" >> $GITHUB_OUTPUT[0m
+2026-12-21T02:26:34.6445110Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-21T02:26:34.6446202Z env:
+2026-12-21T02:26:34.6446890Z   LYCHEE_VERSION: v0.24.2
+2026-12-21T02:26:34.6447697Z ##[endgroup]
+2026-12-21T02:26:34.6580153Z Downloading from: https://github.com/lycheeverse/lychee/releases/download/lychee-v0.24.2/lychee-x86_64-unknown-linux-gnu.tar.gz
+2026-12-21T02:26:34.9424179Z Extracting lychee-x86_64-unknown-linux-gnu.tar.gz
+2026-12-21T02:26:34.9448403Z lychee-x86_64-unknown-linux-gnu/
+2026-12-21T02:26:34.9450008Z lychee-x86_64-unknown-linux-gnu/README.md
+2026-12-21T02:26:34.9451991Z lychee-x86_64-unknown-linux-gnu/docs/
+2026-12-21T02:26:34.9453665Z lychee-x86_64-unknown-linux-gnu/docs/lychee.1
+2026-12-21T02:26:34.9455527Z lychee-x86_64-unknown-linux-gnu/docs/TROUBLESHOOTING.md
+2026-12-21T02:26:34.9457445Z lychee-x86_64-unknown-linux-gnu/docs/PRE_COMMIT.md
+2026-12-21T02:26:34.9459267Z lychee-x86_64-unknown-linux-gnu/complete/
+2026-12-21T02:26:34.9461185Z lychee-x86_64-unknown-linux-gnu/complete/_lychee.ps1
+2026-12-21T02:26:34.9463073Z lychee-x86_64-unknown-linux-gnu/complete/lychee.elv
+2026-12-21T02:26:34.9464961Z lychee-x86_64-unknown-linux-gnu/complete/lychee.fish
+2026-12-21T02:26:34.9466892Z lychee-x86_64-unknown-linux-gnu/complete/lychee.bash
+2026-12-21T02:26:34.9468741Z lychee-x86_64-unknown-linux-gnu/complete/_lychee
+2026-12-21T02:26:34.9470464Z lychee-x86_64-unknown-linux-gnu/lychee
+2026-12-21T02:26:35.0187516Z removed 'lychee-x86_64-unknown-linux-gnu.tar.gz'
+2026-12-21T02:26:35.0225815Z ##[end-action id=__lycheeverse_lychee-action.lychee-setup;outcome=success;conclusion=success;duration_ms=390]
+2026-12-21T02:26:35.0234624Z ##[start-action display=Install lychee;id=__lycheeverse_lychee-action.__run_2]
+2026-12-21T02:26:35.0287651Z ##[group]Run # Install lychee from the temporary directory
+2026-12-21T02:26:35.0288898Z [36;1m# Install lychee from the temporary directory[0m
+2026-12-21T02:26:35.0290768Z [36;1minstall -t "$RUNNER_TEMP/lychee/bin" -D "/home/runner/work/_temp/lychee-download/lychee-x86_64-unknown-linux-gnu/lychee"[0m
+2026-12-21T02:26:35.0329005Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-21T02:26:35.0330090Z ##[endgroup]
+2026-12-21T02:26:35.0484013Z ##[end-action id=__lycheeverse_lychee-action.__run_2;outcome=success;conclusion=success;duration_ms=24]
+2026-12-21T02:26:35.0495964Z ##[start-action display=Run Lychee;id=__lycheeverse_lychee-action.run-lychee]
+2026-12-21T02:26:35.0532639Z ##[group]Run /home/runner/work/_actions/lycheeverse/lychee-action/e7477775783ea5526144ba13e8db5eec57747ce8/entrypoint.sh
+2026-12-21T02:26:35.0535081Z [36;1m/home/runner/work/_actions/lycheeverse/lychee-action/e7477775783ea5526144ba13e8db5eec57747ce8/entrypoint.sh[0m
+2026-12-21T02:26:35.0574634Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-21T02:26:35.0575682Z env:
+2026-12-21T02:26:35.0582289Z   INPUT_TOKEN: ***
+2026-12-21T02:26:35.0583938Z   INPUT_ARGS: --no-progress --max-concurrency 4 --accept 200,206,429 --exclude-path build --exclude-path .qoder './*.md'
+2026-12-21T02:26:35.0585562Z   INPUT_DEBUG: false
+2026-12-21T02:26:35.0586300Z   INPUT_FAIL: true
+2026-12-21T02:26:35.0587031Z   INPUT_FAILIFEMPTY: true
+2026-12-21T02:26:35.0587821Z   INPUT_FORMAT: markdown
+2026-12-21T02:26:35.0588611Z   INPUT_JOBSUMMARY: true
+2026-12-21T02:26:35.0589389Z   INPUT_CHECKBOX: true
+2026-12-21T02:26:35.0590170Z   INPUT_OUTPUT: lychee/out.md
+2026-12-21T02:26:35.0591784Z   SUMMARY_URL: https://github.com/baomidou/dynamic-datasource/actions/runs/50714271646#summary-156491652981
+2026-12-21T02:26:35.0593368Z ##[endgroup]
+2026-12-21T02:29:18.4748027Z Hint: Followed 16 redirects. You might want to consider replacing redirecting URLs with the resolved URLs. Use verbose mode (`-v`/`-vv`) to see redirection details.
+2026-12-21T02:29:18.4889860Z # Summary
+2026-12-21T02:29:18.4890114Z 
+2026-12-21T02:29:18.4890248Z | Status         | Count |
+2026-12-21T02:29:18.4890608Z |----------------|-------|
+2026-12-21T02:29:18.4891380Z | 🔍 Total       | 134   |
+2026-12-21T02:29:18.4891712Z | 🔗 Unique      | 75    |
+2026-12-21T02:29:18.4891942Z | ✅ Successful  | 129   |
+2026-12-21T02:29:18.4896212Z | ⏳ Timeouts    | 2     |
+2026-12-21T02:29:18.4896550Z | 🔀 Redirected  | 16    |
+2026-12-21T02:29:18.4897057Z | 👻 Excluded    | 1     |
+2026-12-21T02:29:18.4897382Z | ❓ Unknown     | 0     |
+2026-12-21T02:29:18.4897652Z | 🚫 Errors      | 2     |
+2026-12-21T02:29:18.4897978Z | ⛔ Unsupported | 0     |
+2026-12-21T02:29:18.4898170Z 
+2026-12-21T02:29:18.4898325Z ## Errors per input
+2026-12-21T02:29:18.4898497Z 
+2026-12-21T02:29:18.4898672Z ### Errors in README.md
+2026-12-21T02:29:18.4898884Z 
+2026-12-21T02:29:18.4899598Z * [404] <https://github.com/baomidou/dynamic-datasource/stargazers> (at 403:12) | Rejected status code: 404 Not Found
+2026-12-21T02:29:18.4900201Z 
+2026-12-21T02:29:18.4900327Z ### Errors in README_zh_CN.md
+2026-12-21T02:29:18.4900541Z 
+2026-12-21T02:29:18.4901219Z * [404] <https://github.com/baomidou/dynamic-datasource/stargazers> (at 378:12) | Error (cached)
+2026-12-21T02:29:18.4901825Z 
+2026-12-21T02:29:18.4901947Z ## Timeouts per input
+2026-12-21T02:29:18.4902130Z 
+2026-12-21T02:29:18.4902257Z ### Timeouts in README.md
+2026-12-21T02:29:18.4902441Z 
+2026-12-21T02:29:18.4903241Z * [TIMEOUT] <https://shang.qq.com/wpa/qunwpa?idkey=00000000000000000000000000000000> (at 380:47) | Request timed out
+2026-12-21T02:29:18.4904016Z 
+2026-12-21T02:29:18.4904152Z ### Timeouts in README_zh_CN.md
+2026-12-21T02:29:18.4904361Z 
+2026-12-21T02:29:18.4904972Z * [TIMEOUT] <https://shang.qq.com/wpa/qunwpa?idkey=00000000000000000000000000000000> (at 357:19) | Request timed out
+2026-12-21T02:29:18.4906019Z 
+2026-12-21T02:29:18.4906026Z 
+2026-12-21T02:29:18.4939644Z ##[notice]Summary report available at: https://github.com/baomidou/dynamic-datasource/actions/runs/50714271646#summary-156491652981
+2026-12-21T02:29:18.4942205Z ##[error]Process completed with exit code 2.
+2026-12-21T02:29:18.4959495Z ##[end-action id=__lycheeverse_lychee-action.run-lychee;outcome=failure;conclusion=failure;duration_ms=163446]
+2026-12-21T02:29:18.5099127Z Post job cleanup.
+2026-12-21T02:29:18.5814617Z [command]/usr/bin/git version
+2026-12-21T02:29:18.5848878Z git version 2.56.1
+2026-12-21T02:29:18.5876007Z Temporarily overriding HOME='/home/runner/work/_temp/dc0e9e3e-bebd-4732-bd7e-88851da7765e' before making global git config changes
+2026-12-21T02:29:18.5876778Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-21T02:29:18.5880095Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/dynamic-datasource/dynamic-datasource
+2026-12-21T02:29:18.5909478Z Removing SSH command configuration
+2026-12-21T02:29:18.5914488Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-21T02:29:18.5944260Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-21T02:29:18.6184257Z Removing HTTP extra header
+2026-12-21T02:29:18.6188896Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-21T02:29:18.6220117Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-21T02:29:18.6459923Z Removing includeIf entries pointing to credentials config files
+2026-12-21T02:29:18.6465089Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-21T02:29:18.6490016Z includeif.gitdir:/home/runner/work/dynamic-datasource/dynamic-datasource/.git.path
+2026-12-21T02:29:18.6491033Z includeif.gitdir:/home/runner/work/dynamic-datasource/dynamic-datasource/.git/worktrees/*.path
+2026-12-21T02:29:18.6491514Z includeif.gitdir:/github/workspace/.git.path
+2026-12-21T02:29:18.6491846Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-21T02:29:18.6497421Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/dynamic-datasource/dynamic-datasource/.git.path
+2026-12-21T02:29:18.6517646Z /home/runner/work/_temp/git-credentials-eae563c2-01c4-4042-ba15-69531194cd9b.config
+2026-12-21T02:29:18.6525557Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/dynamic-datasource/dynamic-datasource/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-eae563c2\-01c4\-4042\-ba15\-69531194cd9b\.config
+2026-12-21T02:29:18.6558025Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/dynamic-datasource/dynamic-datasource/.git/worktrees/*.path
+2026-12-21T02:29:18.6583353Z /home/runner/work/_temp/git-credentials-eae563c2-01c4-4042-ba15-69531194cd9b.config
+2026-12-21T02:29:18.6590453Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/dynamic-datasource/dynamic-datasource/.git/worktrees/*.path \/home\/runner\/work\/_temp\/git\-credentials\-eae563c2\-01c4\-4042\-ba15\-69531194cd9b\.config
+2026-12-21T02:29:18.6619657Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+2026-12-21T02:29:18.6708057Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-21T02:29:18.6728645Z /github/runner_temp/git-credentials-eae563c2-01c4-4042-ba15-69531194cd9b.config
+2026-12-21T02:29:18.6734211Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-eae563c2\-01c4\-4042\-ba15\-69531194cd9b\.config
+2026-12-21T02:29:18.6763902Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-21T02:29:18.6992205Z Removing credentials config '/home/runner/work/_temp/git-credentials-eae563c2-01c4-4042-ba15-69531194cd9b.config'
+2026-12-21T02:29:18.7125770Z Cleaning up orphan processes

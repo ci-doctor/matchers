@@ -1,0 +1,18 @@
+schema: 1
+id: native_crash
+description: >-
+  A process killed by a fatal signal - `Segmentation fault`, `Aborted (core dumped)`, or
+  Python's `Fatal Python error` with every thread's frames. Native code crashed or aborted;
+  tests after it never ran.
+tags: [c, python, test]
+variants:
+  shell:
+    match: {regex: '(^|: line \d+:\s+\d+ )(Segmentation fault|Aborted|Bus error|Illegal instruction|Floating point exception)\b.*\(core dumped\)'}
+    window: {before: 10}
+  python:
+    match: {regex: 'Fatal Python error: (Segmentation fault|Aborted|Bus error|Illegal instruction)$'}
+    window:
+      before: 2
+      while: {regex: 'File "|most recent call first|node down: |^Extension modules: '}
+      max_lines: 80  # every thread is dumped; the one that crashed may come last
+      condense: {regex: 'Fatal Python error|Current thread|/tests?/|test_\w+\.py'}

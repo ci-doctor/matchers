@@ -1,0 +1,25 @@
+schema: 1
+id: xcodebuild
+role: wrapper
+description: >-
+  xcodebuild refusing to start (no such scheme, simulator or destination on the runner), or its
+  closing list of the build commands or tests that failed - their cause is printed above it.
+tags: [swift, ios, build]
+variants:
+  start:
+    match: {regex: '^\s*xcodebuild: error: '}
+    window: {after: 5}
+  commands:
+    match: {regex: '^The following build commands failed:$'}
+    window:
+      until: {regex: '^\(\d+ failures?\)$'}
+      max_lines: 30
+  tests:
+    match:
+      all:
+        - regex: '^Failing tests:$'
+        # Flutter's test runner prints the same heading.
+        - followed_by: {regex: '^\*\* .*FAILED \*\*$', within: 60}
+    window:
+      until: {regex: '^\*\* '}
+      max_lines: 40

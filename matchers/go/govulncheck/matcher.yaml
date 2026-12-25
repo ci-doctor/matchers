@@ -1,0 +1,12 @@
+schema: 1
+id: govulncheck
+role: gate
+description: >-
+  govulncheck found known Go vulnerabilities (GO-YYYY-NNNN) that the code really calls, with the
+  fixed version. Standard library ones need a newer Go toolchain, not a code change.
+tags: [go, security]
+match: {regex: '^\s*Vulnerability #\d+: GO-\d{4}-\d+'}
+window:
+  until: {regex: '^(##\[error\])?\s+#1: |^Your code is affected by '}
+  max_lines: 25
+  condense: {regex: 'Vulnerability #\d+: |^\s+(Found|Fixed) in: |^(##\[error\])?\s+#1: |^\s+Standard library$'}

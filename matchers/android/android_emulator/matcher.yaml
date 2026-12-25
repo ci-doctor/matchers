@@ -1,0 +1,9 @@
+schema: 1
+id: android_emulator
+role: issue
+description: >-
+  The Android emulator on the runner failing to start or boot - no KVM, too little disk for the AVD,
+  or a boot timeout. The environment failed before any test ran; the FATAL or ERROR line is the cause.
+tags: [android, test]
+match: {regex: '^(##\[error\])?(FATAL +\| |ERROR +\| .*(accelerat|hypervisor|KVM|\bAVD\b|system image)|PANIC: .*(AVD|emulat|system path)|Timeout waiting for emulator to boot)'}
+window: {after: 0}

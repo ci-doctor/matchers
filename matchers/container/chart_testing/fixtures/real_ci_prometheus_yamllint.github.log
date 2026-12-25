@@ -1,0 +1,399 @@
+﻿2026-12-22T12:04:48.8468640Z Current runner version: '2.338.2'
+2026-12-22T12:04:48.8493639Z ##[group]Runner Image Provisioner
+2026-12-22T12:04:48.8494534Z Hosted Compute Agent
+2026-12-22T12:04:48.8495173Z Version: 20261207.648
+2026-12-22T12:04:48.8495791Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+2026-12-22T12:04:48.8496592Z Build Date: 2026-12-07T12:11:09Z
+2026-12-22T12:04:48.8497302Z Worker ID: {cc8df5fd-905b-44e8-95c4-490eacc47873}
+2026-12-22T12:04:48.8497984Z Region: centralus
+2026-12-22T12:05:02.7265737Z   runner_arch: X64
+2026-12-22T12:05:02.7265936Z   runner_os: Linux
+2026-12-22T12:05:02.7266133Z ##[endgroup]
+2026-12-22T12:05:02.7466931Z [1;32mINFO[0m: Downloading bootstrap version 'v3.0.6' of cosign to verify version to be installed...
+2026-12-22T12:05:02.7468002Z       https://github.com/sigstore/cosign/releases/download/v3.0.6/cosign-linux-amd64
+2026-12-22T12:05:03.4236254Z [1;32mINFO[0m: bootstrap version successfully verified and matches requested version so nothing else to do
+2026-12-22T12:05:03.4254689Z ##[end-action id=__helm_chart-testing-action.__sigstore_cosign-installer.__run;outcome=success;conclusion=success;duration_ms=720]
+2026-12-22T12:05:03.4258938Z ##[start-action display=Run envsubst <<<"${input_install_dir}" >> "$GITHUB_PATH";id=__helm_chart-testing-action.__sigstore_cosign-installer.__run_2]
+2026-12-22T12:05:03.4284557Z ##[group]Run envsubst <<<"${input_install_dir}" >> "$GITHUB_PATH"
+2026-12-22T12:05:03.4285002Z [36;1menvsubst <<<"${input_install_dir}" >> "$GITHUB_PATH"[0m
+2026-12-22T12:05:03.4323961Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-22T12:05:03.4324314Z env:
+2026-12-22T12:05:03.4324582Z   pythonLocation: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-22T12:05:03.4325032Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib/pkgconfig
+2026-12-22T12:05:03.4325457Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-22T12:05:03.4325837Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-22T12:05:03.4326212Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-22T12:05:03.4326593Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib
+2026-12-22T12:05:03.4326928Z   input_install_dir: $HOME/.cosign
+2026-12-22T12:05:03.4327185Z ##[endgroup]
+2026-12-22T12:05:03.4409367Z ##[end-action id=__helm_chart-testing-action.__sigstore_cosign-installer.__run_2;outcome=success;conclusion=success;duration_ms=14]
+2026-12-22T12:05:03.4414750Z ##[start-action display=Run $install_dir = $ExecutionContext.InvokeCommand.ExpandString("${env:input_install_dir}");id=__helm_chart-testing-action.__sigstore_cosign-installer.__run_3]
+2026-12-22T12:05:03.4421965Z ##[end-action id=__helm_chart-testing-action.__sigstore_cosign-installer.__run_3;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-12-22T12:05:03.4438016Z ##[end-action id=__helm_chart-testing-action.__sigstore_cosign-installer;outcome=success;conclusion=success;duration_ms=764]
+2026-12-22T12:05:03.4441886Z ##[start-action display=Run astral-sh/setup-uv@c18668ad3cf93ea998bef934396af7bb5c839dc7;id=__helm_chart-testing-action.__astral-sh_setup-uv]
+2026-12-22T12:05:03.4545601Z ##[group]Run astral-sh/setup-uv@c18668ad3cf93ea998bef934396af7bb5c839dc7
+2026-12-22T12:05:03.4546232Z with:
+2026-12-22T12:05:03.4546539Z   version: latest
+2026-12-22T12:05:03.4551218Z   github-token: ***
+2026-12-22T12:05:03.4551620Z   activate-environment: false
+2026-12-22T12:05:03.4552204Z   no-project: false
+2026-12-22T12:05:03.4552704Z   working-directory: /home/runner/work/helm-charts/helm-charts
+2026-12-22T12:05:03.4553283Z   enable-cache: auto
+2026-12-22T12:05:03.4554252Z   cache-dependency-glob: **/*requirements*.txt
+**/*requirements*.in
+**/*constraints*.txt
+**/*constraints*.in
+**/pyproject.toml
+**/uv.lock
+**/*.py.lock
+
+2026-12-22T12:05:03.4555323Z   restore-cache: true
+2026-12-22T12:05:03.4555679Z   save-cache: auto
+2026-12-22T12:05:03.4556019Z   prune-cache: false
+2026-12-22T12:05:03.4556380Z   cache-python: false
+2026-12-22T12:05:03.4556762Z   ignore-nothing-to-cache: false
+2026-12-22T12:05:03.4557250Z   ignore-empty-workdir: false
+2026-12-22T12:05:03.4557711Z   download-from-astral-mirror: true
+2026-12-22T12:05:03.4558165Z   add-problem-matchers: true
+2026-12-22T12:05:03.4558422Z   quiet: false
+2026-12-22T12:05:03.4558639Z   resolution-strategy: highest
+2026-12-22T12:05:03.4558885Z env:
+2026-12-22T12:05:03.4559142Z   pythonLocation: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-22T12:05:03.4559712Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib/pkgconfig
+2026-12-22T12:05:03.4560494Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-22T12:05:03.4561155Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-22T12:05:03.4561799Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-22T12:05:03.4562657Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib
+2026-12-22T12:05:03.4563206Z ##[endgroup]
+2026-12-22T12:05:03.6563755Z Fetching manifest data from https://raw.githubusercontent.com/astral-sh/versions/main/v1/uv.ndjson ...
+2026-12-22T12:05:03.7467065Z Downloading uv from "https://releases.astral.sh/github/uv/releases/download/0.14.0/uv-x86_64-unknown-linux-gnu.tar.gz" ...
+2026-12-22T12:05:03.9770336Z [command]/usr/bin/tar xz --warning=no-unknown-keyword --overwrite -C /home/runner/work/_temp/3c34d41a-1e64-4331-88be-6a11f1456880 -f /home/runner/work/_temp/7f4611c2-70c5-4398-a0d7-c89b2cc19973
+2026-12-22T12:05:04.2178780Z Added /home/runner/.local/bin to the path
+2026-12-22T12:05:04.2182867Z Added /opt/hostedtoolcache/uv/0.14.0/x86_64 to the path
+2026-12-22T12:05:04.2184506Z Set UV_PYTHON_INSTALL_DIR to /home/runner/work/_temp/uv-python-dir
+2026-12-22T12:05:04.2185311Z Added /home/runner/work/_temp/uv-python-dir to the path
+2026-12-22T12:05:04.2194268Z Set UV_CACHE_DIR to /home/runner/work/_temp/setup-uv-cache
+2026-12-22T12:05:04.2194977Z Successfully installed uv version 0.14.0
+2026-12-22T12:05:04.3392227Z Searching files using cache dependency glob: /home/runner/work/helm-charts/helm-charts/**/*requirements*.txt,/home/runner/work/helm-charts/helm-charts/**/*requirements*.in,/home/runner/work/helm-charts/helm-charts/**/*constraints*.txt,/home/runner/work/helm-charts/helm-charts/**/*constraints*.in,/home/runner/work/helm-charts/helm-charts/**/pyproject.toml,/home/runner/work/helm-charts/helm-charts/**/uv.lock,/home/runner/work/helm-charts/helm-charts/**/*.py.lock
+2026-12-22T12:05:04.6933494Z /home/runner/work/helm-charts/helm-charts/charts/kube-prometheus-stack/hack/requirements.txt
+2026-12-22T12:05:04.8094514Z Found 1 files to hash.
+2026-12-22T12:05:04.8177719Z Trying to restore cache from GitHub Actions cache with key: setup-uv-2-x86_64-unknown-linux-gnu-ubuntu-26.04-3.13.18-00000000000000000000000000000000
+2026-12-22T12:05:04.9389004Z No GitHub Actions cache found for key: setup-uv-2-x86_64-unknown-linux-gnu-ubuntu-26.04-3.13.18-00000000000000000000000000000000
+2026-12-22T12:05:05.0525571Z ##[end-action id=__helm_chart-testing-action.__astral-sh_setup-uv;outcome=success;conclusion=success;duration_ms=1608]
+2026-12-22T12:05:05.0529890Z ##[start-action display=Run cd "$GITHUB_ACTION_PATH" \;id=__helm_chart-testing-action.__run]
+2026-12-22T12:05:05.0549374Z ##[group]Run cd "$GITHUB_ACTION_PATH" \
+2026-12-22T12:05:05.0549702Z [36;1mcd "$GITHUB_ACTION_PATH" \[0m
+2026-12-22T12:05:05.0549983Z [36;1m&& ./ct.sh \[0m
+2026-12-22T12:05:05.0550235Z [36;1m    --verify-blob "$VERIFY_BLOB" \[0m
+2026-12-22T12:05:05.0550562Z [36;1m    --version "$CHART_TESTING_VERSION" \[0m
+2026-12-22T12:05:05.0550922Z [36;1m    --yamllint-version "$YAMLLINT_VERSION" \[0m
+2026-12-22T12:05:05.0551270Z [36;1m    --yamale-version "$YAMALE_VERSION"[0m
+2026-12-22T12:05:05.0588722Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-22T12:05:05.0589080Z env:
+2026-12-22T12:05:05.0589350Z   pythonLocation: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-22T12:05:05.0589796Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib/pkgconfig
+2026-12-22T12:05:05.0590234Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-22T12:05:05.0590629Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-22T12:05:05.0591011Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-22T12:05:05.0591420Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib
+2026-12-22T12:05:05.0591822Z   UV_PYTHON_INSTALL_DIR: /home/runner/work/_temp/uv-python-dir
+2026-12-22T12:05:05.0592328Z   UV_CACHE_DIR: /home/runner/work/_temp/setup-uv-cache
+2026-12-22T12:05:05.0592635Z   VERIFY_BLOB: true
+2026-12-22T12:05:05.0592865Z   CHART_TESTING_VERSION: v3.15.0
+2026-12-22T12:05:05.0593119Z   YAMLLINT_VERSION: 1.33.0
+2026-12-22T12:05:05.0593352Z   YAMALE_VERSION: 6.0.0
+2026-12-22T12:05:05.0593566Z ##[endgroup]
+2026-12-22T12:05:05.0734092Z Installing chart-testing v3.15.0...
+2026-12-22T12:05:06.3468846Z Verified OK
+2026-12-22T12:05:06.4293898Z Creating virtual Python environment...
+2026-12-22T12:05:06.4375206Z Using CPython 3.13.18 interpreter at: /opt/hostedtoolcache/Python/3.13.18/x64/bin/python
+2026-12-22T12:05:06.4376416Z Creating virtual environment at: /opt/hostedtoolcache/ct/3.15.0/amd64/venv
+2026-12-22T12:05:06.4382387Z Activate with: /opt/hostedtoolcache/ct/3.15.0/amd64/venv/bin/activate
+2026-12-22T12:05:06.4402226Z Installing yamllint...
+2026-12-22T12:05:06.4975233Z Using Python 3.13.18 environment at: /opt/hostedtoolcache/ct/3.15.0/amd64/venv
+2026-12-22T12:05:06.6666348Z Resolved 3 packages in 168ms
+2026-12-22T12:05:06.7327092Z Prepared 3 packages in 65ms
+2026-12-22T12:05:06.7391477Z Installed 3 packages in 6ms
+2026-12-22T12:05:06.7392298Z  + pathspec==1.1.1
+2026-12-22T12:05:06.7392661Z  + pyyaml==6.0.5
+2026-12-22T12:05:06.7392984Z  + yamllint==1.33.0
+2026-12-22T12:05:06.7418422Z Installing Yamale...
+2026-12-22T12:05:06.7483188Z Using Python 3.13.18 environment at: /opt/hostedtoolcache/ct/3.15.0/amd64/venv
+2026-12-22T12:05:06.8755707Z Resolved 2 packages in 126ms
+2026-12-22T12:05:06.9053526Z Prepared 1 package in 29ms
+2026-12-22T12:05:06.9214312Z Installed 1 package in 15ms
+2026-12-22T12:05:06.9214748Z  + yamale==6.0.0
+2026-12-22T12:05:06.9231674Z Adding ct directory to PATH...
+2026-12-22T12:05:06.9232350Z Setting CT_CONFIG_DIR...
+2026-12-22T12:05:06.9233160Z Configuring environment variables for virtual environment for subsequent workflow steps...
+2026-12-22T12:05:06.9267474Z Version:	 v3.15.0
+2026-12-22T12:05:06.9268140Z Git commit:	 c65afcebd6649d48179fc8b30db34fa9b1459cce
+2026-12-22T12:05:06.9268886Z Date:		 2026-10-06T08:30:28Z
+2026-12-22T12:05:06.9269454Z License:	 Apache 2.0
+2026-12-22T12:05:06.9314853Z ##[end-action id=__helm_chart-testing-action.__run;outcome=success;conclusion=success;duration_ms=1878]
+2026-12-22T12:05:06.9320058Z ##[start-action display=Run if [[ "${LINT_CONFIG}" == *[$'\n\r'%5D* %5D%5D%3B then;id=__helm_chart-testing-action.__run_2]
+2026-12-22T12:05:06.9327261Z ##[end-action id=__helm_chart-testing-action.__run_2;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-12-22T12:05:06.9374316Z ##[group]Run changed="$(ct list-changed --config .github/linters/ct.yaml)"
+2026-12-22T12:05:06.9375275Z [36;1mchanged="$(ct list-changed --config .github/linters/ct.yaml)"[0m
+2026-12-22T12:05:06.9375966Z [36;1mif [[ -n "$changed" ]]; then[0m
+2026-12-22T12:05:06.9376628Z [36;1m  num_changed="$(printf '%s\n' "$changed" | wc -l | tr -d ' ')"[0m
+2026-12-22T12:05:06.9377080Z [36;1m  if [ "$num_changed" -gt 1 ]; then[0m
+2026-12-22T12:05:06.9377491Z [36;1m    echo "More than one chart changed (count=$num_changed). Failing."[0m
+2026-12-22T12:05:06.9377887Z [36;1m    printf '%s\n' "$changed"[0m
+2026-12-22T12:05:06.9378149Z [36;1m    exit 1[0m
+2026-12-22T12:05:06.9378359Z [36;1m  fi[0m
+2026-12-22T12:05:06.9378546Z [36;1m[0m
+2026-12-22T12:05:06.9378774Z [36;1m  echo "changed=true" >> "$GITHUB_OUTPUT"[0m
+2026-12-22T12:05:06.9379150Z [36;1m  echo "changed_list=${changed//$'\n'/ }" >> "$GITHUB_OUTPUT"[0m
+2026-12-22T12:05:06.9379499Z [36;1mfi[0m
+2026-12-22T12:05:06.9417501Z shell: /usr/bin/bash -e {0}
+2026-12-22T12:05:06.9417759Z env:
+2026-12-22T12:05:06.9418036Z   pythonLocation: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-22T12:05:06.9418490Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib/pkgconfig
+2026-12-22T12:05:06.9418930Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-22T12:05:06.9431089Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-22T12:05:06.9431788Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-22T12:05:06.9432443Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib
+2026-12-22T12:05:06.9432878Z   UV_PYTHON_INSTALL_DIR: /home/runner/work/_temp/uv-python-dir
+2026-12-22T12:05:06.9433274Z   UV_CACHE_DIR: /home/runner/work/_temp/setup-uv-cache
+2026-12-22T12:05:06.9433634Z   CT_CONFIG_DIR: /opt/hostedtoolcache/ct/3.15.0/amd64/etc
+2026-12-22T12:05:06.9433997Z   VIRTUAL_ENV: /opt/hostedtoolcache/ct/3.15.0/amd64/venv
+2026-12-22T12:05:06.9434305Z ##[endgroup]
+2026-12-22T12:05:07.0578863Z ##[group]Run helm plugin install https://github.com/helm-unittest/helm-unittest.git --version "${VERSION}" --verify=false
+2026-12-22T12:05:07.0579763Z [36;1mhelm plugin install https://github.com/helm-unittest/helm-unittest.git --version "${VERSION}" --verify=false[0m
+2026-12-22T12:05:07.0616864Z shell: /usr/bin/bash -e {0}
+2026-12-22T12:05:07.0617121Z env:
+2026-12-22T12:05:07.0617394Z   pythonLocation: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-22T12:05:07.0617837Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib/pkgconfig
+2026-12-22T12:05:07.0618270Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-22T12:05:07.0618658Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-22T12:05:07.0619048Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-22T12:05:07.0619434Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib
+2026-12-22T12:05:07.0619870Z   UV_PYTHON_INSTALL_DIR: /home/runner/work/_temp/uv-python-dir
+2026-12-22T12:05:07.0620243Z   UV_CACHE_DIR: /home/runner/work/_temp/setup-uv-cache
+2026-12-22T12:05:07.0620593Z   CT_CONFIG_DIR: /opt/hostedtoolcache/ct/3.15.0/amd64/etc
+2026-12-22T12:05:07.0620946Z   VIRTUAL_ENV: /opt/hostedtoolcache/ct/3.15.0/amd64/venv
+2026-12-22T12:05:07.0621254Z   VERSION: 1.3.0
+2026-12-22T12:05:07.0621459Z ##[endgroup]
+2026-12-22T12:05:07.2486583Z WARNING: Skipping plugin signature verification
+2026-12-22T12:05:08.1412769Z Support linux-amd64
+2026-12-22T12:05:08.1432502Z No version found
+2026-12-22T12:05:08.1475748Z Downloading https://github.com/helm-unittest/helm-unittest/releases/download/v1.3.0/helm-unittest-linux-amd64-1.3.0.tgz to location /tmp/_dist/
+2026-12-22T12:05:08.1532843Z   % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
+2026-12-22T12:05:08.1533868Z                                  Dload  Upload  Total   Spent   Left   Speed
+2026-12-22T12:05:08.1535483Z 
+2026-12-22T12:05:08.3987375Z   0      0   0      0   0      0      0      0                              0
+2026-12-22T12:05:08.3988038Z   0      0   0      0   0      0      0      0                              0
+2026-12-22T12:05:08.3988635Z   0      0   0      0   0      0      0      0                              0
+2026-12-22T12:05:08.3989009Z 
+2026-12-22T12:05:08.6135384Z   0      0   0      0   0      0      0      0                              0
+2026-12-22T12:05:08.6136276Z 100 29.14M 100 29.14M   0      0 63.31M      0                              0
+2026-12-22T12:05:08.6136986Z 100 29.14M 100 29.14M   0      0 63.30M      0                              0
+2026-12-22T12:05:08.6137498Z 100 29.14M 100 29.14M   0      0 63.29M      0                              0
+2026-12-22T12:05:08.6189042Z found: ./_dist/helm-unittest-linux-amd64-1.3.0.tgz
+2026-12-22T12:05:08.6189442Z Validating Checksum.
+2026-12-22T12:05:08.8687503Z Preparing to install into /home/runner/.local/share/helm/plugins/helm-unittest.git
+2026-12-22T12:05:09.1332289Z helm-unittest installed into /home/runner/.local/share/helm/plugins/helm-unittest.git
+2026-12-22T12:05:09.1475080Z Running chart unittest written in YAML.
+2026-12-22T12:05:09.1475491Z 
+2026-12-22T12:05:09.1475755Z This renders your charts locally (without tiller) and
+2026-12-22T12:05:09.1476390Z validates the rendered output with the tests defined in
+2026-12-22T12:05:09.1476985Z test suite files. Simplest test suite file looks like
+2026-12-22T12:05:09.1477464Z below:
+2026-12-22T12:05:09.1477628Z 
+2026-12-22T12:05:09.1477749Z ---
+2026-12-22T12:05:09.1478098Z # CHART_PATH/tests/deployment_test.yaml
+2026-12-22T12:05:09.1478536Z suite: test my deployment
+2026-12-22T12:05:09.1478915Z templates:
+2026-12-22T12:05:09.1479241Z   - deployment.yaml
+2026-12-22T12:05:09.1479598Z tests:
+2026-12-22T12:05:09.1479932Z   - it: should be a Deployment
+2026-12-22T12:05:09.1480336Z     asserts:
+2026-12-22T12:05:09.1480554Z       - isKind:
+2026-12-22T12:05:09.1480765Z           of: Deployment
+2026-12-22T12:05:09.1480992Z ---
+2026-12-22T12:05:09.1481097Z 
+2026-12-22T12:05:09.1481632Z Put the test files in "tests" directory under your chart
+2026-12-22T12:05:09.1481984Z with suffix "_test.yaml", and run:
+2026-12-22T12:05:09.1482512Z 
+2026-12-22T12:05:09.1482669Z $ helm unittest my-chart
+2026-12-22T12:05:09.1482914Z 
+2026-12-22T12:05:09.1483121Z Or specify the suite files glob path pattern:
+2026-12-22T12:05:09.1483663Z 
+2026-12-22T12:05:09.1483857Z $ helm unittest -f 'my-tests/*.yaml' my-chart
+2026-12-22T12:05:09.1484185Z 
+2026-12-22T12:05:09.1484498Z Check https://github.com/helm-unittest/helm-unittest for more
+2026-12-22T12:05:09.1485231Z details about how to write tests.
+2026-12-22T12:05:09.1485531Z 
+2026-12-22T12:05:09.1485659Z Usage:
+2026-12-22T12:05:09.1485989Z   unittest [flags] CHART [...]
+2026-12-22T12:05:09.1486260Z 
+2026-12-22T12:05:09.1486387Z Flags:
+2026-12-22T12:05:09.1487298Z       --chart-tests-path string   chart-tests-path the folder location relative to the chart where a helm chart to render test suites is located
+2026-12-22T12:05:09.1489113Z       --color string[="true"]     enforce printing colored output even stdout is not a tty. Set to auto, never or false to disable color, always or true to enable color (default "false")
+2026-12-22T12:05:09.1490496Z       --coverage                  enable code coverage reporting for chart templates
+2026-12-22T12:05:09.1491418Z       --coverage-file string      write coverage report to the given path (implies --coverage)
+2026-12-22T12:05:09.1493596Z       --coverage-format string    format(s) for --coverage-file: cobertura | lcov. Comma-separated for multiple (e.g. cobertura,lcov); in that case --coverage-file is used as a path stem and per-format extensions are appended (.xml/.info) (default "cobertura")
+2026-12-22T12:05:09.1495346Z   -d, --debugPlugin               enable verbose output
+2026-12-22T12:05:09.1496046Z   -q, --failfast                  actually directly quit testing, when a test is failed
+2026-12-22T12:05:09.1497019Z   -f, --file stringArray          glob paths of test files location, default to tests/*_test.yaml
+2026-12-22T12:05:09.1497812Z   -h, --help                      help for unittest
+2026-12-22T12:05:09.1498748Z       --max-workers int           maximum number of parallel workers, 0 means the number of CPU cores (only used with --parallel)
+2026-12-22T12:05:09.1500184Z   -o, --output-file string        output-file the file where testresults are written in JUnit format, defaults no output is written to file
+2026-12-22T12:05:09.1501505Z   -t, --output-type string        output-type the file-format where testresults are written in, accepted types are (JUnit, NUnit, XUnit, Sonar) (default "XUnit")
+2026-12-22T12:05:09.1502552Z       --parallel                  run test suites in parallel (ignored when --debugPlugin is set)
+2026-12-22T12:05:09.1503984Z       --parallel-level string     granularity of --parallel: 'suite' runs test suites concurrently, 'test' runs the test cases of all suites in one shared worker pool (only used with --parallel) (default "suite")
+2026-12-22T12:05:09.1505680Z       --skip-schema-validation    skip values schema validation when rendering the chart
+2026-12-22T12:05:09.1506504Z       --strict                    strict parse the testsuites
+2026-12-22T12:05:09.1507442Z   -u, --update-snapshot           update the snapshot cached if needed, make sure you review the change before update
+2026-12-22T12:05:09.1508583Z   -v, --values stringArray        absolute or glob paths of values files location to override helmchart values
+2026-12-22T12:05:09.1509627Z   -s, --with-subchart charts      include tests of the subcharts within charts folder (default true)
+2026-12-22T12:05:09.1510384Z Installed plugin: unittest
+2026-12-22T12:05:09.1559591Z ##[group]Run helm plugin install https://github.com/losisin/helm-values-schema-json.git --version "${VERSION}" --verify=false
+2026-12-22T12:05:09.1560533Z [36;1mhelm plugin install https://github.com/losisin/helm-values-schema-json.git --version "${VERSION}" --verify=false[0m
+2026-12-22T12:05:09.1597925Z shell: /usr/bin/bash -e {0}
+2026-12-22T12:05:09.1598181Z env:
+2026-12-22T12:05:09.1598456Z   pythonLocation: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-22T12:05:09.1598897Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib/pkgconfig
+2026-12-22T12:05:09.1599332Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-22T12:05:09.1599875Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-22T12:05:09.1600257Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-22T12:05:09.1600650Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib
+2026-12-22T12:05:09.1601106Z   UV_PYTHON_INSTALL_DIR: /home/runner/work/_temp/uv-python-dir
+2026-12-22T12:05:09.1601490Z   UV_CACHE_DIR: /home/runner/work/_temp/setup-uv-cache
+2026-12-22T12:05:09.1601845Z   CT_CONFIG_DIR: /opt/hostedtoolcache/ct/3.15.0/amd64/etc
+2026-12-22T12:05:09.1602429Z   VIRTUAL_ENV: /opt/hostedtoolcache/ct/3.15.0/amd64/venv
+2026-12-22T12:05:09.1602743Z   VERSION: 2.6.1
+2026-12-22T12:05:09.1602954Z ##[endgroup]
+2026-12-22T12:05:09.7132964Z WARNING: Skipping plugin signature verification
+2026-12-22T12:05:10.5070525Z Support linux_amd64
+2026-12-22T12:05:10.5091573Z No version found
+2026-12-22T12:05:10.5132920Z Downloading https://github.com/losisin/helm-values-schema-json/releases/download/v2.6.1/helm-values-schema-json_2.6.1_linux_amd64.tgz to location /tmp/_dist/
+2026-12-22T12:05:10.5189435Z   % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
+2026-12-22T12:05:10.5190454Z                                  Dload  Upload  Total   Spent   Left   Speed
+2026-12-22T12:05:10.5191302Z 
+2026-12-22T12:05:10.7678254Z   0      0   0      0   0      0      0      0                              0
+2026-12-22T12:05:10.7679376Z   0      0   0      0   0      0      0      0                              0
+2026-12-22T12:05:10.7680133Z   0      0   0      0   0      0      0      0                              0
+2026-12-22T12:05:10.7680635Z 
+2026-12-22T12:05:10.8538087Z   0      0   0      0   0      0      0      0                              0
+2026-12-22T12:05:10.8538797Z 100  3.78M 100  3.78M   0      0 11.29M      0                              0
+2026-12-22T12:05:10.8539492Z 100  3.78M 100  3.78M   0      0 11.29M      0                              0
+2026-12-22T12:05:10.8540132Z 100  3.78M 100  3.78M   0      0 11.29M      0                              0
+2026-12-22T12:05:10.9056649Z Preparing to install into /home/runner/.local/share/helm/plugins/helm-values-schema-json.git
+2026-12-22T12:05:10.9150439Z helm-values-schema-json installed into /home/runner/.local/share/helm/plugins/helm-values-schema-json.git
+2026-12-22T12:05:10.9171380Z Usage:
+2026-12-22T12:05:10.9173353Z   helm schema [flags]
+2026-12-22T12:05:10.9173785Z   helm schema [command]
+2026-12-22T12:05:10.9174097Z 
+2026-12-22T12:05:10.9174249Z Examples:
+2026-12-22T12:05:10.9174559Z   # Reads values.yaml and outputs to values.schema.json
+2026-12-22T12:05:10.9174926Z   helm schema
+2026-12-22T12:05:10.9175043Z 
+2026-12-22T12:05:10.9175251Z   # Reads from other-values.yaml (only) and outputs to values.schema.json
+2026-12-22T12:05:10.9175852Z   helm schema -f other-values.yaml
+2026-12-22T12:05:10.9176165Z 
+2026-12-22T12:05:10.9176530Z   # Reads from multiple files, either comma-separated or use flag multiple times
+2026-12-22T12:05:10.9177292Z   helm schema -f values_1.yaml,values_2.yaml
+2026-12-22T12:05:10.9177810Z   helm schema -f values_1.yaml -f values_2.yaml
+2026-12-22T12:05:10.9178206Z 
+2026-12-22T12:05:10.9178485Z   # Bundle schemas mentioned by one of these comment formats:
+2026-12-22T12:05:10.9179066Z   #   myField: {} # @schema $ref: file://some/file/relative/to/values/file
+2026-12-22T12:05:10.9179965Z   #   myField: {} # @schema $ref: some/file/relative/to/values/file
+2026-12-22T12:05:10.9180572Z   #   myField: {} # @schema $ref: https://example.com/schema.json
+2026-12-22T12:05:10.9181042Z   helm schema --bundle
+2026-12-22T12:05:10.9181199Z 
+2026-12-22T12:05:10.9181303Z   # Use descriptions from helm-docs
+2026-12-22T12:05:10.9181587Z   # https://github.com/norwoodj/helm-docs
+2026-12-22T12:05:10.9181993Z   helm schema --use-helm-docs
+2026-12-22T12:05:10.9182422Z 
+2026-12-22T12:05:10.9182524Z Available Commands:
+2026-12-22T12:05:10.9182879Z   bundle      Bundle referenced ($ref) subschemas of a JSON schema file into $defs
+2026-12-22T12:05:10.9183531Z   completion  Generate the autocompletion script for the specified shell
+2026-12-22T12:05:10.9184260Z   help        Help about any command
+2026-12-22T12:05:10.9184583Z   lint        Lint the config file and its input values files
+2026-12-22T12:05:10.9185050Z   version     version for helm schema
+2026-12-22T12:05:10.9185234Z 
+2026-12-22T12:05:10.9185316Z Flags:
+2026-12-22T12:05:10.9185803Z       --bundle                              Bundle referenced ($ref) subschemas into a single file inside $defs
+2026-12-22T12:05:10.9186817Z       --bundle-cache-min string             Minimum cache duration for downloaded schemas, e.g. 24h or 30m. Raises short server Cache-Control max-age values; empty follows the server
+2026-12-22T12:05:10.9187988Z       --bundle-root string                  Root directory to allow local referenced files to be loaded from (default current working directory)
+2026-12-22T12:05:10.9189126Z       --bundle-without-id                   Bundle without using $id to reference bundled schemas, which improves compatibility with e.g the VS Code JSON extension
+2026-12-22T12:05:10.9190201Z       --config string                       Config file for setting defaults. (default ".schema.yaml")
+2026-12-22T12:05:10.9190897Z       --draft int                           Draft version (4, 6, 7, 2019, or 2020) (default 2020)
+2026-12-22T12:05:10.9191452Z   -h, --help                                help for helm schema
+2026-12-22T12:05:10.9191879Z       --indent int                          Indentation spaces (even number) (default 4)
+2026-12-22T12:05:10.9193379Z       --k8s-schema-url string               URL template used in $ref: $k8s/... alias (default "https://raw.githubusercontent.com/yannh/kubernetes-json-schema/master/{{ .K8sSchemaVersion }}/")
+2026-12-22T12:05:10.9194488Z       --k8s-schema-version string           Version used in the --k8s-schema-url template for $ref: $k8s/... alias
+2026-12-22T12:05:10.9195682Z       --no-additional-properties            Default additionalProperties to false for all objects in the schema, or unevaluatedProperties where properties also come from a $ref or allOf
+2026-12-22T12:05:10.9196795Z       --no-default-global                   Disable automatic injection of 'global' property when schema root does not allow it
+2026-12-22T12:05:10.9197557Z   -o, --output string                       Output file path (default "values.schema.json")
+2026-12-22T12:05:10.9198192Z       --schema-root.additional-properties   Allow additional properties
+2026-12-22T12:05:10.9198664Z       --schema-root.description string      JSON schema description
+2026-12-22T12:05:10.9199184Z       --schema-root.id string               JSON schema ID
+2026-12-22T12:05:10.9200337Z       --schema-root.ref string              JSON schema URI reference. Relative to current working directory when using "-bundle true".
+2026-12-22T12:05:10.9201308Z       --schema-root.title string            JSON schema title
+2026-12-22T12:05:10.9201844Z       --use-helm-docs                       Read description from https://github.com/norwoodj/helm-docs comments
+2026-12-22T12:05:10.9202949Z   -f, --values strings                      One or more YAML files as inputs. Use comma-separated list or supply flag multiple times (default [values.yaml])
+2026-12-22T12:05:10.9203624Z   -v, --version                             version for helm schema
+2026-12-22T12:05:10.9203880Z 
+2026-12-22T12:05:10.9204281Z Use "helm schema [command] --help" for more information about a command.
+2026-12-22T12:05:10.9204683Z Installed plugin: schema
+2026-12-22T12:05:10.9258174Z ##[group]Run ct lint --config .github/linters/ct.yaml
+2026-12-22T12:05:10.9258885Z [36;1mct lint --config .github/linters/ct.yaml[0m
+2026-12-22T12:05:10.9305335Z shell: /usr/bin/bash -e {0}
+2026-12-22T12:05:10.9305605Z env:
+2026-12-22T12:05:10.9305897Z   pythonLocation: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-22T12:05:10.9306359Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib/pkgconfig
+2026-12-22T12:05:10.9306802Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-22T12:05:10.9307195Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-22T12:05:10.9307814Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-22T12:05:10.9308212Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib
+2026-12-22T12:05:10.9308624Z   UV_PYTHON_INSTALL_DIR: /home/runner/work/_temp/uv-python-dir
+2026-12-22T12:05:10.9308993Z   UV_CACHE_DIR: /home/runner/work/_temp/setup-uv-cache
+2026-12-22T12:05:10.9309436Z   CT_CONFIG_DIR: /opt/hostedtoolcache/ct/3.15.0/amd64/etc
+2026-12-22T12:05:10.9309795Z   VIRTUAL_ENV: /opt/hostedtoolcache/ct/3.15.0/amd64/venv
+2026-12-22T12:05:10.9310096Z ##[endgroup]
+2026-12-22T12:05:10.9416169Z Linting charts...
+2026-12-22T12:05:11.0429898Z ##[group]Charts to be processed
+2026-12-22T12:05:11.0430775Z  prometheus-snmp-exporter => (version: "9.22.1", path: "charts/prometheus-snmp-exporter")
+2026-12-22T12:05:11.0431548Z ##[endgroup]
+2026-12-22T12:05:11.0849412Z Linting chart "prometheus-snmp-exporter => (version: \"9.22.1\", path: \"charts/prometheus-snmp-exporter\")"
+2026-12-22T12:05:11.0850392Z Checking chart "prometheus-snmp-exporter => (version: \"9.22.1\", path: \"charts/prometheus-snmp-exporter\")" for a version bump...
+2026-12-22T12:05:11.0890128Z Old chart version: 9.22.0
+2026-12-22T12:05:11.0890654Z New chart version: 9.22.1
+2026-12-22T12:05:11.0890952Z Chart version ok.
+2026-12-22T12:05:11.3076178Z Validating charts/prometheus-snmp-exporter/Chart.yaml...
+2026-12-22T12:05:11.3077032Z Validation success! 👍
+2026-12-22T12:05:11.5201575Z ##[group]charts/prometheus-snmp-exporter/Chart.yaml
+2026-12-22T12:05:11.5224008Z ##[error]20:39 [new-line-at-end-of-file] no new line character at the end of file
+2026-12-22T12:05:11.5231875Z ##[endgroup]
+2026-12-22T12:05:11.5232200Z 
+2026-12-22T12:05:11.5304708Z Error: failed linting charts: failed processing charts
+2026-12-22T12:05:11.5305639Z ##[group]Test Results
+2026-12-22T12:05:11.5306891Z  ✖︎ prometheus-snmp-exporter => (version: "9.22.1", path: "charts/prometheus-snmp-exporter") > failed waiting for process: exit status 1
+2026-12-22T12:05:11.5308101Z ##[endgroup]
+2026-12-22T12:05:11.5308475Z failed linting charts: failed processing charts
+2026-12-22T12:05:11.5319578Z ##[error]Process completed with exit code 1.
+2026-12-22T12:05:11.5441607Z Post job cleanup.
+2026-12-22T12:05:11.5445789Z ##[start-action display=Run astral-sh/setup-uv@c18668ad3cf93ea998bef934396af7bb5c839dc7;id=__e2caf5fc-b3db-41e9-ae29-c6d2a1184731.__astral-sh_setup-uv]
+2026-12-22T12:05:11.5448211Z ##[end-action id=__e2caf5fc-b3db-41e9-ae29-c6d2a1184731.__astral-sh_setup-uv;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-12-22T12:05:11.5528677Z Post job cleanup.
+2026-12-22T12:05:11.6428485Z [command]/usr/bin/git version
+2026-12-22T12:05:11.6479038Z git version 2.56.1
+2026-12-22T12:05:11.6518836Z Temporarily overriding HOME='/home/runner/work/_temp/141132b9-a6ac-47c3-9f28-a0c7a37e6fc6' before making global git config changes
+2026-12-22T12:05:11.6520147Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-22T12:05:11.6524915Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/helm-charts/helm-charts
+2026-12-22T12:05:11.6564641Z Removing SSH command configuration
+2026-12-22T12:05:11.6571966Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-22T12:05:11.6612362Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-22T12:05:11.6957365Z Removing HTTP extra header
+2026-12-22T12:05:11.6962546Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-22T12:05:11.7006921Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-22T12:05:11.7386509Z Removing includeIf entries pointing to credentials config files
+2026-12-22T12:05:11.7388065Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-22T12:05:11.7431499Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-22T12:05:11.7888341Z Evaluate and set job outputs
+2026-12-22T12:05:11.7894513Z Set output 'changed'
+2026-12-22T12:05:11.7896016Z Set output 'changed_list'
+2026-12-22T12:05:11.7896855Z Cleaning up orphan processes

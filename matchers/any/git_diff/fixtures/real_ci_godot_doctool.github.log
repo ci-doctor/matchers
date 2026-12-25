@@ -1,0 +1,205 @@
+﻿2026-12-24T05:09:19.0507882Z Current runner version: '2.338.2'
+2026-12-24T05:09:19.0530301Z ##[group]Runner Image Provisioner
+2026-12-24T05:09:19.0530987Z Hosted Compute Agent
+2026-12-24T05:09:19.0531747Z Version: 20261111.635
+2026-12-24T05:09:19.0532327Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-24T05:09:19.0532950Z Build Date: 2026-11-11T01:49:01Z
+2026-12-24T05:09:19.0533540Z Worker ID: {7fc1bedf-4363-41b8-bcb1-440a9d6975cd}
+2026-12-24T05:09:19.0534147Z Region: eastus2
+2026-12-24T05:45:22.0181416Z 
+2026-12-24T05:45:22.0181832Z [1;93mDebug options:[0m
+2026-12-24T05:45:22.0182691Z   [92m-d, --debug                        [1;94mD[0m  Debug (local stdout debugger).
+2026-12-24T05:45:22.0184246Z   [92m-b, --breakpoints [95m<list>[0m           [1;94mD[0m  Breakpoint list as source:line comma-separated pairs, no spaces (use %20 instead).
+2026-12-24T05:45:22.0185650Z   [92m--skip-breakpoints                 [1;94mD[0m  If debugger is connected, skips all breakpoints.
+2026-12-24T05:45:22.0186933Z   [92m--ignore-error-breaks              [1;94mD[0m  If debugger is connected, prevents sending error breakpoints.
+2026-12-24T05:45:22.0188085Z   [92m--profiling                        [1;94mD[0m  Enable profiling in the script debugger.
+2026-12-24T05:45:22.0189456Z   [92m--gpu-profile                      [1;92mR[0m  Show a GPU profile of the tasks that took the most time during frame rendering.
+2026-12-24T05:45:22.0190778Z   [92m--gpu-validation                   [1;92mR[0m  Enable graphics API validation layers for debugging.
+2026-12-24T05:45:22.0192935Z   [92m--gpu-abort                        [1;94mD[0m  Abort on graphics API usage errors (usually validation layer errors). May help see the problem if your system freezes.
+2026-12-24T05:45:22.0194955Z   [92m--generate-spirv-debug-info        [1;92mR[0m  Generate SPIR-V debug information (Vulkan only). This allows source-level shader debugging with RenderDoc.
+2026-12-24T05:45:22.0196593Z   [92m--clear-shader-cache               [1;92mR[0m  Clear the shader_cache directory at launch, so it's re-generated.
+2026-12-24T05:45:22.0200289Z   [92m--extra-gpu-memory-tracking        [1;94mD[0m  Enables additional memory tracking (see class reference for `RenderingDevice.get_driver_and_device_memory_report()` and linked methods). Currently only implemented for Vulkan. Enabling this feature may cause crashes on some systems due to buggy drivers or bugs in the Vulkan Loader. See https://github.com/godotengine/godot/issues/95967
+2026-12-24T05:45:22.0203810Z   [92m--accurate-breadcrumbs             [1;94mD[0m  Force barriers between breadcrumbs. Useful for narrowing down a command causing GPU resets. Currently only implemented for Vulkan.
+2026-12-24T05:45:22.0205819Z   [92m--remote-debug [95m<uri>[0m               [1;94mD[0m  Remote debug (<protocol>://<host/IP>[:<port>], e.g. tcp://127.0.0.1:6007).
+2026-12-24T05:45:22.0207240Z   [92m--debug-collisions                 [1;94mD[0m  Show collision shapes when running the scene.
+2026-12-24T05:45:22.0208409Z   [92m--debug-paths                      [1;94mD[0m  Show path lines when running the scene.
+2026-12-24T05:45:22.0209641Z   [92m--debug-navigation                 [1;94mD[0m  Show navigation polygons when running the scene.
+2026-12-24T05:45:22.0211040Z   [92m--debug-avoidance                  [1;94mD[0m  Show navigation avoidance debug visuals when running the scene.
+2026-12-24T05:45:22.0212798Z   [92m--debug-stringnames                [1;94mD[0m  Print all StringName allocations to stdout when the engine quits.
+2026-12-24T05:45:22.0214641Z   [92m--debug-canvas-item-redraw         [1;94mD[0m  Display a rectangle each time a canvas item requests a redraw (useful to troubleshoot low processor mode).
+2026-12-24T05:45:22.0216164Z   [92m--debug-mute-audio                 [1;94mD[0m  Mute all audio output when running the scene.
+2026-12-24T05:45:22.0218154Z   [92m--max-fps [95m<fps>[0m                    [1;92mR[0m  Set a maximum number of frames per second rendered (can be used to limit power usage). A value of 0 results in unlimited framerate.
+2026-12-24T05:45:22.0220509Z   [92m--frame-delay [95m<ms>[0m                 [1;92mR[0m  Simulate high CPU load (delay each frame by <ms> milliseconds). Do not use as a FPS limiter; use --max-fps instead.
+2026-12-24T05:45:22.0222468Z   [92m--time-scale [95m<scale>[0m               [1;92mR[0m  Force time scale (higher values are faster, 1.0 is normal speed).
+2026-12-24T05:45:22.0224587Z   [92m--disable-vsync                    [1;92mR[0m  Forces disabling of vertical synchronization, even if enabled in the project settings. Does not override driver-level V-Sync enforcement.
+2026-12-24T05:45:22.0226590Z   [92m--disable-render-loop              [1;92mR[0m  Disable render loop so rendering only occurs when called explicitly from script.
+2026-12-24T05:45:22.0228084Z   [92m--disable-crash-handler            [1;92mR[0m  Disable crash handler when supported by the platform code.
+2026-12-24T05:45:22.0229809Z   [92m--fixed-fps [95m<fps>[0m                  [1;92mR[0m  Force a fixed number of frames per second. This setting disables real-time synchronization.
+2026-12-24T05:45:22.0231468Z   [92m--delta-smoothing [95m<enable>[0m         [1;92mR[0m  Enable or disable frame delta smoothing ["enable", "disable"].
+2026-12-24T05:45:22.0232902Z   [92m--print-fps                        [1;92mR[0m  Print the frames per second to the stdout.
+2026-12-24T05:45:22.0234866Z   [92m--single-threaded-scene            [1;91mE[0m  Force scene tree to run in single-threaded mode. Sub-thread groups are disabled and run on the main thread.
+2026-12-24T05:45:22.0236658Z   [92m--editor-pseudolocalization        [1;91mE[0m  Enable pseudolocalization for the editor and the project manager.
+2026-12-24T05:45:22.0237252Z 
+2026-12-24T05:45:22.0237551Z [1;93mStandalone tools:[0m
+2026-12-24T05:45:22.0238391Z   [92m-s, --script [95m<script>[0m              [1;93mX[0m  Run a script.
+2026-12-24T05:45:22.0239679Z   [92m--main-loop [95m<main_loop_name>[0m       [1;93mX[0m  Run a MainLoop specified by its global class name.
+2026-12-24T05:45:22.0241002Z   [92m--check-only                       [1;93mX[0m  Only parse for errors and quit (use with --script).
+2026-12-24T05:45:22.0242580Z   [92m--import                           [1;91mE[0m  Starts the editor, waits for any resources to be imported, and then quits.
+2026-12-24T05:45:22.0244860Z   [92m--export-release [95m<preset>[0m [95m<path>[0m   [1;91mE[0m  Export the project in release mode using the given preset and output path. The preset name should match one defined in "export_presets.cfg".
+2026-12-24T05:45:22.0247561Z   [92m                                    [0m  [90m<path> should be absolute or relative to the project directory, and include the filename for the binary (e.g. "builds/game.exe").
+2026-12-24T05:45:22.0248998Z   [92m                                    [0m  [90mThe target directory must exist.
+2026-12-24T05:45:22.0250962Z   [92m--export-debug [95m<preset>[0m [95m<path>[0m     [1;91mE[0m  Export the project in debug mode using the given preset and output path. See --export-release description for other considerations.
+2026-12-24T05:45:22.0253655Z   [92m--export-pack [95m<preset>[0m [95m<path>[0m      [1;91mE[0m  Export the project data only using the given preset and output path. The <path> extension determines whether it will be in PCK or ZIP format.
+2026-12-24T05:45:22.0255892Z   [92m--export-patch [95m<preset>[0m [95m<path>[0m     [1;91mE[0m  Export pack with changed files only. See --export-pack description for other considerations.
+2026-12-24T05:45:22.0257682Z   [92m--patches [95m<paths>[0m                  [1;91mE[0m  List of patches to use with --export-patch. The list is comma-separated.
+2026-12-24T05:45:22.0259608Z   [92m--install-android-build-template   [1;91mE[0m  Install the Android build template. Used in conjunction with --export-release or --export-debug.
+2026-12-24T05:45:22.0260704Z   [92m--convert-3to4                      [0m  
+2026-12-24T05:45:22.0275433Z   [92m  [96m[max_file_kb][0m [96m[max_line_size][0m    [1;91mE[0m  Converts project from Godot 3.x to Godot 4.x.
+2026-12-24T05:45:22.0276467Z   [92m--validate-conversion-3to4          [0m  
+2026-12-24T05:45:22.0278196Z   [92m  [96m[max_file_kb][0m [96m[max_line_size][0m    [1;91mE[0m  Shows what elements will be renamed when converting project from Godot 3.x to Godot 4.x.
+2026-12-24T05:45:22.0280361Z   [92m--doctool [96m[path][0m                   [1;91mE[0m  Dump the engine API reference to the given <path> (defaults to current directory) in XML format, merging if existing files are found.
+2026-12-24T05:45:22.0282092Z   [92m--no-docbase                       [1;91mE[0m  Disallow dumping the base types (used with --doctool).
+2026-12-24T05:45:22.0284015Z   [92m--gdextension-docs                 [1;91mE[0m  Rather than dumping the engine API, generate API reference from all the GDExtensions loaded in the current project (used with --doctool).
+2026-12-24T05:45:22.0286461Z   [92m--gdscript-docs [95m<path>[0m             [1;91mE[0m  Rather than dumping the engine API, generate API reference from the inline documentation in the GDScript files found in <path> (used with --doctool).
+2026-12-24T05:45:22.0288599Z   [92m--build-solutions                  [1;91mE[0m  Build the scripting solutions (e.g. for C# projects). Implies --editor and requires a valid project to edit.
+2026-12-24T05:45:22.0291087Z   [92m--dump-gdextension-interface       [1;91mE[0m  Generate a GDExtension header file "gdextension_interface.h" in the current folder. This file is the base file required to implement a GDExtension.
+2026-12-24T05:45:22.0293530Z   [92m--dump-gdextension-interface-json  [1;91mE[0m  Generate a JSON dump of the GDExtension interface named "gdextension_interface.json" in the current folder.
+2026-12-24T05:45:22.0295497Z   [92m--dump-extension-api               [1;91mE[0m  Generate a JSON dump of the Godot API for GDExtension bindings named "extension_api.json" in the current folder.
+2026-12-24T05:45:22.0297406Z   [92m--dump-extension-api-with-docs     [1;91mE[0m  Generate JSON dump of the Godot API like the previous option, but including documentation.
+2026-12-24T05:45:22.0299761Z   [92m--validate-extension-api [95m<path>[0m    [1;91mE[0m  Validate an extension API file dumped (with one of the two previous options) from a previous version of the engine to ensure API compatibility.
+2026-12-24T05:45:22.0302063Z   [92m                                    [0m  [90mIf incompatibilities or errors are detected, the exit code will be non-zero.
+2026-12-24T05:45:22.0303161Z   [92m--benchmark                        [1;91mE[0m  Benchmark the run time and print it to console.
+2026-12-24T05:45:22.0304811Z   [92m--benchmark-file [95m<path>[0m            [1;91mE[0m  Benchmark the run time and save it to a given file in JSON format. The path should be absolute.
+2026-12-24T05:45:22.0306129Z   [92m--test [96m[--help][0m                    [1;92mR[0m  Run unit tests. Use --test --help for more information.
+2026-12-24T05:45:22.0306541Z 
+2026-12-24T05:45:30.9953079Z ERROR: Connection to remote host failed!
+2026-12-24T05:45:30.9953570Z    at: connect_to_host (core/io/stream_peer_uds.cpp:82)
+2026-12-24T05:45:31.1552485Z [0;36m[doctest] [0mdoctest version is "2.5.3"
+2026-12-24T05:45:31.1552998Z [0;36m[doctest] [0mrun with "--help" for options
+2026-12-24T05:45:34.9355343Z ERROR: Drawing is only allowed inside this node's `_draw()`, functions connected to its `draw` signal, or when it receives NOTIFICATION_DRAW.
+2026-12-24T05:45:34.9356470Z    at: draw_texture_rect_region (scene/main/canvas_item.cpp:996)
+2026-12-24T05:45:34.9419033Z ERROR: Drawing is only allowed inside this node's `_draw()`, functions connected to its `draw` signal, or when it receives NOTIFICATION_DRAW.
+2026-12-24T05:45:34.9420052Z    at: draw_texture_rect (scene/main/canvas_item.cpp:988)
+2026-12-24T05:45:34.9483378Z ERROR: Drawing is only allowed inside this node's `_draw()`, functions connected to its `draw` signal, or when it receives NOTIFICATION_DRAW.
+2026-12-24T05:45:34.9484842Z    at: draw_texture_rect_region (scene/main/canvas_item.cpp:996)
+2026-12-24T05:45:35.5404734Z [0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0m[0;33m===============================================================================
+2026-12-24T05:45:35.5413857Z [0;36m[doctest] [0mtest cases:   1460 | [0;32m  1460 passed[0m | [0m0 failed[0m | [0;33m3 skipped[0m
+2026-12-24T05:45:35.5414565Z [0;36m[doctest] [0massertions: 530719 | [0;32m530719 passed[0m | [0m0 failed[0m |
+2026-12-24T05:45:35.5415071Z [0;36m[doctest] [0mStatus: [0;32mSUCCESS![0m
+2026-12-24T05:45:35.5453638Z ##[group]Run dotnet test modules/mono/editor/Godot.NET.Sdk/Godot.SourceGenerators.Tests
+2026-12-24T05:45:35.5454450Z [36;1mdotnet test modules/mono/editor/Godot.NET.Sdk/Godot.SourceGenerators.Tests[0m
+2026-12-24T05:45:35.5507079Z shell: /usr/bin/bash -e {0}
+2026-12-24T05:45:35.5507402Z env:
+2026-12-24T05:45:35.5507741Z   SCONS_FLAGS: dev_mode=yes module_text_server_fb_enabled=yes
+2026-12-24T05:45:35.5508178Z   GODOT_CPP_BRANCH: 4.5
+2026-12-24T05:45:35.5508512Z   DOTNET_NOLOGO: true
+2026-12-24T05:45:35.5508791Z   DOTNET_CLI_TELEMETRY_OPTOUT: true
+2026-12-24T05:45:35.5509327Z   ASAN_OPTIONS: color=always:print_suppressions=1:suppressions=/home/runner/work/godot/godot/misc/error_suppressions/asan.txt:alloc_dealloc_mismatch=0
+2026-12-24T05:45:35.5510090Z   LSAN_OPTIONS: color=always:print_suppressions=1:suppressions=/home/runner/work/godot/godot/misc/error_suppressions/lsan.txt
+2026-12-24T05:45:35.5510759Z   TSAN_OPTIONS: color=always:print_suppressions=1:suppressions=/home/runner/work/godot/godot/misc/error_suppressions/tsan.txt
+2026-12-24T05:45:35.5511522Z   UBSAN_OPTIONS: color=always:print_suppressions=1:suppressions=/home/runner/work/godot/godot/misc/error_suppressions/ubsan.txt
+2026-12-24T05:45:35.5512194Z   CACHE_TIMESTAMP: 1798088987
+2026-12-24T05:45:35.5512453Z   pythonLocation: /opt/hostedtoolcache/Python/3.15.2/x64
+2026-12-24T05:45:35.5512800Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.15.2/x64/lib/pkgconfig
+2026-12-24T05:45:35.5513131Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.15.2/x64
+2026-12-24T05:45:35.5513429Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.15.2/x64
+2026-12-24T05:45:35.5513726Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.15.2/x64
+2026-12-24T05:45:35.5514108Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.15.2/x64/lib
+2026-12-24T05:45:35.5514382Z   DOTNET_ROOT: /usr/share/dotnet
+2026-12-24T05:45:35.5514591Z ##[endgroup]
+2026-12-24T05:45:36.0263757Z   Determining projects to restore...
+2026-12-24T05:45:36.7635895Z   All projects are up-to-date for restore.
+2026-12-24T05:45:37.2839712Z   Godot.SourceGenerators.Internal -> /home/runner/work/godot/godot/modules/mono/glue/GodotSharp/Godot.SourceGenerators.Internal/bin/Debug/netstandard2.0/Godot.SourceGenerators.Internal.dll
+2026-12-24T05:45:37.8633620Z   GodotSharp -> /home/runner/work/godot/godot/modules/mono/glue/GodotSharp/GodotSharp/bin/Debug/GodotSharp.dll
+2026-12-24T05:45:37.9744516Z   Godot.SourceGenerators -> /home/runner/work/godot/godot/modules/mono/editor/Godot.NET.Sdk/Godot.SourceGenerators/bin/Debug/netstandard2.0/Godot.SourceGenerators.dll
+2026-12-24T05:45:38.3960902Z   The package Godot.SourceGenerators.4.9.0-dev is missing a readme. Go to https://aka.ms/nuget/authoring-best-practices/readme to learn why package readmes are important.
+2026-12-24T05:45:38.3964047Z   Successfully created package '/home/runner/work/godot/godot/modules/mono/editor/Godot.NET.Sdk/Godot.SourceGenerators/bin/Debug/Godot.SourceGenerators.4.9.0-dev.nupkg'.
+2026-12-24T05:45:39.3570465Z   Godot.SourceGenerators.Tests -> /home/runner/work/godot/godot/modules/mono/editor/Godot.NET.Sdk/Godot.SourceGenerators.Tests/bin/Debug/net10.0/Godot.SourceGenerators.Tests.dll
+2026-12-24T05:45:39.3726243Z Test run for /home/runner/work/godot/godot/modules/mono/editor/Godot.NET.Sdk/Godot.SourceGenerators.Tests/bin/Debug/net10.0/Godot.SourceGenerators.Tests.dll (.NETCoreApp,Version=v10.0)
+2026-12-24T05:45:39.4092456Z VSTest version 18.0.1 (x64)
+2026-12-24T05:45:39.4114394Z 
+2026-12-24T05:45:39.4747918Z Starting test execution, please wait...
+2026-12-24T05:45:39.4963858Z A total of 1 test files matched the specified pattern.
+2026-12-24T05:45:46.7548571Z 
+2026-12-24T05:45:46.7580287Z Passed!  - Failed:     0, Passed:    44, Skipped:     0, Total:    44, Duration: 6 s - Godot.SourceGenerators.Tests.dll (net10.0)
+2026-12-24T05:45:46.8007002Z ##[group]Run echo "Running --doctool to see if this changes the public API without updating the documentation."
+2026-12-24T05:45:46.8007603Z [36;1mecho "Running --doctool to see if this changes the public API without updating the documentation."[0m
+2026-12-24T05:45:46.8008246Z [36;1mecho -e "If a diff is shown, it means that your code/doc changes are incomplete and you should update the class reference with --doctool.\n\n"[0m
+2026-12-24T05:45:46.8008845Z [36;1m./bin/godot.linuxbsd.editor.x86_64.mono --doctool --headless 2>&1 > /dev/null || true[0m
+2026-12-24T05:45:46.8009431Z [36;1mgit diff --color --exit-code && ! git ls-files --others --exclude-standard | sed -e 's/^/New doc file missing in PR: /' | grep 'xml$'[0m
+2026-12-24T05:45:46.8046903Z shell: /usr/bin/bash -e {0}
+2026-12-24T05:45:46.8047116Z env:
+2026-12-24T05:45:46.8047345Z   SCONS_FLAGS: dev_mode=yes module_text_server_fb_enabled=yes
+2026-12-24T05:45:46.8047634Z   GODOT_CPP_BRANCH: 4.5
+2026-12-24T05:45:46.8047859Z   DOTNET_NOLOGO: true
+2026-12-24T05:45:46.8048054Z   DOTNET_CLI_TELEMETRY_OPTOUT: true
+2026-12-24T05:45:46.8048566Z   ASAN_OPTIONS: color=always:print_suppressions=1:suppressions=/home/runner/work/godot/godot/misc/error_suppressions/asan.txt:alloc_dealloc_mismatch=0
+2026-12-24T05:45:46.8049415Z   LSAN_OPTIONS: color=always:print_suppressions=1:suppressions=/home/runner/work/godot/godot/misc/error_suppressions/lsan.txt
+2026-12-24T05:45:46.8050042Z   TSAN_OPTIONS: color=always:print_suppressions=1:suppressions=/home/runner/work/godot/godot/misc/error_suppressions/tsan.txt
+2026-12-24T05:45:46.8050665Z   UBSAN_OPTIONS: color=always:print_suppressions=1:suppressions=/home/runner/work/godot/godot/misc/error_suppressions/ubsan.txt
+2026-12-24T05:45:46.8051108Z   CACHE_TIMESTAMP: 1798088987
+2026-12-24T05:45:46.8051363Z   pythonLocation: /opt/hostedtoolcache/Python/3.15.2/x64
+2026-12-24T05:45:46.8051857Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.15.2/x64/lib/pkgconfig
+2026-12-24T05:45:46.8052278Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.15.2/x64
+2026-12-24T05:45:46.8052575Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.15.2/x64
+2026-12-24T05:45:46.8052875Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.15.2/x64
+2026-12-24T05:45:46.8053171Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.15.2/x64/lib
+2026-12-24T05:45:46.8053442Z   DOTNET_ROOT: /usr/share/dotnet
+2026-12-24T05:45:46.8053652Z ##[endgroup]
+2026-12-24T05:45:46.8115820Z Running --doctool to see if this changes the public API without updating the documentation.
+2026-12-24T05:45:46.8116939Z If a diff is shown, it means that your code/doc changes are incomplete and you should update the class reference with --doctool.
+2026-12-24T05:45:46.8117310Z 
+2026-12-24T05:45:46.8117315Z 
+2026-12-24T05:45:49.9981746Z [1mdiff --git a/doc/classes/StyleBox.xml b/doc/classes/StyleBox.xml[m
+2026-12-24T05:45:49.9982559Z [1mindex e478955..1749f0a 100644[m
+2026-12-24T05:45:49.9983146Z [1m--- a/doc/classes/StyleBox.xml[m
+2026-12-24T05:45:49.9983663Z [1m+++ b/doc/classes/StyleBox.xml[m
+2026-12-24T05:45:49.9984001Z [36m@@ -85,6 +85,12 @@[m
+2026-12-24T05:45:49.9984878Z  				Returns the "offset" of a stylebox. This helper function returns a value equivalent to [code]Vector2(style.get_margin(MARGIN_LEFT), style.get_margin(MARGIN_TOP))[/code].[m
+2026-12-24T05:45:49.9985505Z  			</description>[m
+2026-12-24T05:45:49.9985737Z  		</method>[m
+2026-12-24T05:45:49.9986186Z [32m+[m		[32m<method name="get_style_margin" qualifiers="const">[m
+2026-12-24T05:45:49.9986624Z [32m+[m			[32m<return type="float" />[m
+2026-12-24T05:45:49.9987112Z [32m+[m			[32m<param index="0" name="side" type="int" enum="Side" />[m
+2026-12-24T05:45:49.9987493Z [32m+[m			[32m<description>[m
+2026-12-24T05:45:49.9987805Z [32m+[m			[32m</description>[m
+2026-12-24T05:45:49.9988106Z [32m+[m		[32m</method>[m
+2026-12-24T05:45:49.9988414Z  		<method name="set_content_margin">[m
+2026-12-24T05:45:49.9988723Z  			<return type="void" />[m
+2026-12-24T05:45:49.9989478Z  			<param index="0" name="margin" type="int" enum="Side" />[m
+2026-12-24T05:45:50.8865804Z ##[error]Process completed with exit code 1.
+2026-12-24T05:45:50.8958445Z Post job cleanup.
+2026-12-24T05:45:50.8961054Z ##[start-action display=Checkout;id=__e9163724-b403-4b22-8f02-83a177d2bbec.__actions_checkout]
+2026-12-24T05:45:50.9003934Z Post job cleanup.
+2026-12-24T05:45:50.9737342Z [command]/usr/bin/git version
+2026-12-24T05:45:50.9770821Z git version 2.56.1
+2026-12-24T05:45:50.9797554Z Temporarily overriding HOME='/home/runner/work/_temp/80206b75-fff2-4963-87a1-909a6e076c10' before making global git config changes
+2026-12-24T05:45:50.9798795Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-24T05:45:50.9802237Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/godot/godot/godot-cpp
+2026-12-24T05:45:50.9829443Z Removing SSH command configuration
+2026-12-24T05:45:50.9834589Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-24T05:45:50.9872637Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-24T05:45:51.0063023Z Removing HTTP extra header
+2026-12-24T05:45:51.0067308Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-24T05:45:51.0098187Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-24T05:45:51.0294218Z Removing includeIf entries pointing to credentials config files
+2026-12-24T05:45:51.0299031Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-24T05:45:51.0324596Z includeif.gitdir:/home/runner/work/godot/godot/godot-cpp/.git.path
+2026-12-24T05:45:51.0325763Z includeif.gitdir:/home/runner/work/godot/godot/godot-cpp/.git/worktrees/*.path
+2026-12-24T05:45:51.0326321Z includeif.gitdir:/github/workspace/godot-cpp/.git.path
+2026-12-24T05:45:51.0326955Z includeif.gitdir:/github/workspace/godot-cpp/.git/worktrees/*.path
+2026-12-24T05:45:51.0331533Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/godot/godot/godot-cpp/.git.path
+2026-12-24T05:45:51.0351991Z /home/runner/work/_temp/git-credentials-c0c57439-6017-4156-a731-e05035c7becb.config
+2026-12-24T05:45:51.0359861Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/godot/godot/godot-cpp/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-c0c57439\-6017\-4156\-a731\-e05035c7becb\.config
+2026-12-24T05:45:51.0398391Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/godot/godot/godot-cpp/.git/worktrees/*.path
+2026-12-24T05:45:51.0418792Z /home/runner/work/_temp/git-credentials-c0c57439-6017-4156-a731-e05035c7becb.config
+2026-12-24T05:45:51.0427456Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/godot/godot/godot-cpp/.git/worktrees/*.path \/home\/runner\/work\/_temp\/git\-credentials\-c0c57439\-6017\-4156\-a731\-e05035c7becb\.config
+2026-12-24T05:45:51.0456150Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/godot-cpp/.git.path
+2026-12-24T05:45:51.0476147Z /github/runner_temp/git-credentials-c0c57439-6017-4156-a731-e05035c7becb.config
+2026-12-24T05:45:51.0483247Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/godot-cpp/.git.path \/github\/runner_temp\/git\-credentials\-c0c57439\-6017\-4156\-a731\-e05035c7becb\.config
+2026-12-24T05:45:51.2812432Z Removing credentials config '/home/runner/work/_temp/git-credentials-17d43e37-07b1-4692-bbba-52d79675c81c.config'
+2026-12-24T05:45:51.2949873Z Cleaning up orphan processes
+2026-12-24T05:45:51.3258814Z Terminate orphan process: pid (21960) (dotnet)
+2026-12-24T05:45:51.3280514Z Terminate orphan process: pid (21961) (dotnet)
+2026-12-24T05:45:51.3301107Z Terminate orphan process: pid (21962) (dotnet)
+2026-12-24T05:45:51.3331381Z Terminate orphan process: pid (22029) (VBCSCompiler)

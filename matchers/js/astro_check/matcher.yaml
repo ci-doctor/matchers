@@ -1,0 +1,10 @@
+schema: 1
+id: astro_check
+description: >-
+  A type error from `astro check`, the Astro type checker - file:line:col - error ts(2322): or
+  astro(...) in a .astro or .ts file, with the source under it. Warnings and hints do not fail it.
+tags: [js, types]
+match: {regex: '^(\S+:\S+: )?\S+:\d+:\d+ - error (ts|astro)\(\d+\): '}
+window:
+  until: {regex: '^\s*~+\s*$'}
+  max_lines: 15

@@ -1,0 +1,348 @@
+﻿2026-10-23T20:02:28.7947802Z Current runner version: '2.338.0'
+2026-10-23T20:02:28.7969309Z ##[group]Runner Image Provisioner
+2026-10-23T20:02:28.7970055Z Hosted Compute Agent
+2026-10-23T20:02:28.7970630Z Version: 20261012.601
+2026-10-23T20:02:28.7971164Z Commit: f3dc54e1fb89da6852db922499a0233137369e1d
+2026-10-23T20:02:28.7971759Z Build Date: 2026-10-12T17:48:21Z
+2026-10-23T20:02:28.7972421Z Worker ID: {2433cded-4bb5-4892-a222-f468186f38c7}
+2026-10-23T20:02:28.7973258Z Region: westus3
+2026-10-23T20:02:31.1252397Z ##[group]Run actions/checkout@v7
+2026-10-23T20:02:31.1253799Z with:
+2026-10-23T20:02:31.1254707Z   repository: Feuerwehr-Kronshagen/homepage
+2026-10-23T20:02:31.1261142Z   token: ***
+2026-10-23T20:02:31.1261796Z   ssh-strict: true
+2026-10-23T20:02:31.1262459Z   ssh-user: git
+2026-10-23T20:02:31.1271015Z ##[endgroup]
+2026-10-23T20:02:32.6451825Z ##[group]Run actions/setup-node@v7
+2026-10-23T20:02:32.6452087Z with:
+2026-10-23T20:02:32.6452262Z   node-version: lts/*
+2026-10-23T20:02:32.6452450Z   check-latest: false
+2026-10-23T20:02:32.6454691Z   token: ***
+2026-10-23T20:02:32.6454897Z   package-manager-cache: true
+2026-10-23T20:02:32.6455138Z ##[endgroup]
+2026-10-23T20:02:34.1060363Z node: v24.21.0
+2026-10-23T20:02:34.1060704Z npm: 11.19.0
+2026-10-23T20:02:34.1060996Z yarn: 1.22.22
+2026-10-23T20:02:34.1061633Z ##[endgroup]
+2026-10-23T20:02:34.1206517Z ##[group]Run make 21-lighthouse-vserver-test
+2026-10-23T20:02:34.1206864Z [36;1mmake 21-lighthouse-vserver-test[0m
+2026-10-23T20:02:34.1400544Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-10-23T20:02:34.1400885Z ##[endgroup]
+2026-10-23T20:02:34.2505751Z urls=$(curl -fsS "https://test.feuerwehr-kronshagen.de/4-lighthouse-ci/sitemap.xml" | grep -o '<loc>[^<]*</loc>' | sed -e 's:<loc>:--collect.url=:' -e 's:</loc>::'); \
+2026-10-23T20:02:34.2506677Z [ -n "$urls" ] || { echo "Keine URLs in der Sitemap gefunden"; exit 1; }; \
+2026-10-23T20:02:34.2507258Z npx --yes @lhci/cli@0.15.1 autorun $urls
+2026-10-23T20:02:42.3441165Z npm warn deprecated inflight@1.0.6: This module is not supported, and leaks memory. Do not use it. Check out lru-cache if you want a good and tested way to coalesce async requests by a key value, which is much more comprehensive and powerful.
+2026-10-23T20:02:42.6025161Z npm warn deprecated glob@7.2.3: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
+2026-10-23T20:02:42.9500674Z npm warn deprecated rimraf@3.0.2: Rimraf versions prior to v4 are no longer supported
+2026-10-23T20:02:43.1307345Z npm warn deprecated rimraf@2.7.1: Rimraf versions prior to v4 are no longer supported
+2026-10-23T20:02:43.6356439Z npm warn deprecated uuid@8.3.2: uuid@10 and below is no longer supported.  For ESM codebases, update to uuid@latest.  For CommonJS codebases, use uuid@11 (but be aware this version will likely be deprecated in 2028).
+2026-10-23T20:02:46.0923762Z ✅  .lighthouseci/ directory writable
+2026-10-23T20:02:46.0926203Z ✅  Configuration file found
+2026-10-23T20:02:46.1081939Z ✅  Chrome installation found
+2026-10-23T20:02:46.1082472Z ⚠️   GitHub token not set
+2026-10-23T20:02:46.1083411Z Healthcheck passed!
+2026-10-23T20:02:46.1157570Z 
+2026-10-23T20:02:46.3366030Z Running Lighthouse 3 time(s) on https://test.feuerwehr-kronshagen.de/4-lighthouse-ci/pages/accessibility/
+2026-10-23T20:03:00.7866426Z Run #1...done.
+2026-10-23T20:03:13.1497158Z Run #2...done.
+2026-10-23T20:03:25.2184439Z Run #3...done.
+2026-10-23T20:03:25.2185184Z Running Lighthouse 3 time(s) on https://test.feuerwehr-kronshagen.de/4-lighthouse-ci/pages/
+2026-10-23T20:03:37.6377002Z Run #1...done.
+2026-10-23T20:03:49.7788404Z Run #2...done.
+2026-10-23T20:04:01.8573994Z Run #3...done.
+2026-10-23T20:04:01.8574755Z Running Lighthouse 3 time(s) on https://test.feuerwehr-kronshagen.de/4-lighthouse-ci/pages/contact/
+2026-10-23T20:04:13.9287155Z Run #1...done.
+2026-10-23T20:04:26.2400056Z Run #2...done.
+2026-10-23T20:04:38.2872790Z Run #3...done.
+2026-10-23T20:04:38.2873496Z Running Lighthouse 3 time(s) on https://test.feuerwehr-kronshagen.de/4-lighthouse-ci/
+2026-10-23T20:04:52.6359143Z Run #1...done.
+2026-10-23T20:05:07.0009201Z Run #2...done.
+2026-10-23T20:05:21.5441802Z Run #3...done.
+2026-10-23T20:05:21.5442754Z Running Lighthouse 3 time(s) on https://test.feuerwehr-kronshagen.de/4-lighthouse-ci/pages/impressum/
+2026-10-23T20:05:33.5816079Z Run #1...done.
+2026-10-23T20:05:45.9174800Z Run #2...done.
+2026-10-23T20:05:57.9420664Z Run #3...done.
+2026-10-23T20:05:57.9421439Z Running Lighthouse 3 time(s) on https://test.feuerwehr-kronshagen.de/4-lighthouse-ci/pages/privacy/
+2026-10-23T20:06:10.0634132Z Run #1...done.
+2026-10-23T20:06:22.1512926Z Run #2...done.
+2026-10-23T20:06:34.5333922Z Run #3...done.
+2026-10-23T20:06:34.5335691Z Running Lighthouse 3 time(s) on https://test.feuerwehr-kronshagen.de/4-lighthouse-ci/categories/
+2026-10-23T20:06:46.5838663Z Run #1...done.
+2026-10-23T20:06:58.6385574Z Run #2...done.
+2026-10-23T20:07:10.6688426Z Run #3...done.
+2026-10-23T20:07:10.6689047Z Running Lighthouse 3 time(s) on https://test.feuerwehr-kronshagen.de/4-lighthouse-ci/tags/
+2026-10-23T20:07:22.8529339Z Run #1...done.
+2026-10-23T20:07:34.8695783Z Run #2...done.
+2026-10-23T20:07:47.0938922Z Run #3...done.
+2026-10-23T20:07:47.0939643Z Done running Lighthouse!
+2026-10-23T20:07:47.1070522Z 
+2026-10-23T20:07:47.3742951Z Checking assertions against 8 URL(s), 24 total run(s)
+2026-10-23T20:07:47.3743298Z 
+2026-10-23T20:07:47.3798806Z 3 result(s) for [1mhttps://test.feuerwehr-kronshagen.de/4-lighthouse-ci/pages/accessibility/[0m :
+2026-10-23T20:07:47.3799277Z 
+2026-10-23T20:07:47.3799975Z   [31m✘[0m  [1mmodern-image-formats[0m failure for [1mmaxLength[0m assertion
+2026-10-23T20:07:47.3800555Z        Serve images in next-gen formats
+2026-10-23T20:07:47.3801168Z        https://developer.chrome.com/docs/lighthouse/performance/uses-webp-images/
+2026-10-23T20:07:47.3801598Z 
+2026-10-23T20:07:47.3801833Z         expected: <=[32m0[0m
+2026-10-23T20:07:47.3802206Z            found: [31m1[0m
+2026-10-23T20:07:47.3802584Z       [2mall values: 1, 1, 1[0m
+2026-10-23T20:07:47.3802934Z 
+2026-10-23T20:07:47.3802940Z 
+2026-10-23T20:07:47.3803367Z   [31m✘[0m  [1muses-responsive-images[0m failure for [1mmaxLength[0m assertion
+2026-10-23T20:07:47.3803951Z        Properly size images
+2026-10-23T20:07:47.3804560Z        https://developer.chrome.com/docs/lighthouse/performance/uses-responsive-images/
+2026-10-23T20:07:47.3804987Z 
+2026-10-23T20:07:47.3805192Z         expected: <=[32m0[0m
+2026-10-23T20:07:47.3805545Z            found: [31m1[0m
+2026-10-23T20:07:47.3805918Z       [2mall values: 1, 1, 1[0m
+2026-10-23T20:07:47.3806121Z 
+2026-10-23T20:07:47.3806127Z 
+2026-10-23T20:07:47.3806484Z   ⚠️  [1munsized-images[0m warning for [1mmaxLength[0m assertion
+2026-10-23T20:07:47.3807060Z        Image elements do not have explicit `width` and `height`
+2026-10-23T20:07:47.3807641Z        https://web.dev/articles/optimize-cls#images_without_dimensions
+2026-10-23T20:07:47.3807978Z 
+2026-10-23T20:07:47.3808247Z         expected: <=[32m0[0m
+2026-10-23T20:07:47.3808599Z            found: [31m1[0m
+2026-10-23T20:07:47.3808979Z       [2mall values: 1, 1, 1[0m
+2026-10-23T20:07:47.3809433Z 
+2026-10-23T20:07:47.3809802Z 3 result(s) for [1mhttps://test.feuerwehr-kronshagen.de/4-lighthouse-ci/pages/[0m :
+2026-10-23T20:07:47.3810091Z 
+2026-10-23T20:07:47.3810367Z   [31m✘[0m  [1mmodern-image-formats[0m failure for [1mmaxLength[0m assertion
+2026-10-23T20:07:47.3810731Z        Serve images in next-gen formats
+2026-10-23T20:07:47.3811121Z        https://developer.chrome.com/docs/lighthouse/performance/uses-webp-images/
+2026-10-23T20:07:47.3811381Z 
+2026-10-23T20:07:47.3811512Z         expected: <=[32m0[0m
+2026-10-23T20:07:47.3811750Z            found: [31m1[0m
+2026-10-23T20:07:47.3812002Z       [2mall values: 1, 1, 1[0m
+2026-10-23T20:07:47.3812142Z 
+2026-10-23T20:07:47.3812178Z 
+2026-10-23T20:07:47.3812454Z   [31m✘[0m  [1muses-responsive-images[0m failure for [1mmaxLength[0m assertion
+2026-10-23T20:07:47.3813014Z        Properly size images
+2026-10-23T20:07:47.3813598Z        https://developer.chrome.com/docs/lighthouse/performance/uses-responsive-images/
+2026-10-23T20:07:47.3814036Z 
+2026-10-23T20:07:47.3814223Z         expected: <=[32m0[0m
+2026-10-23T20:07:47.3814459Z            found: [31m1[0m
+2026-10-23T20:07:47.3814712Z       [2mall values: 1, 1, 1[0m
+2026-10-23T20:07:47.3814847Z 
+2026-10-23T20:07:47.3814857Z 
+2026-10-23T20:07:47.3815079Z   ⚠️  [1munsized-images[0m warning for [1mmaxLength[0m assertion
+2026-10-23T20:07:47.3815451Z        Image elements do not have explicit `width` and `height`
+2026-10-23T20:07:47.3815828Z        https://web.dev/articles/optimize-cls#images_without_dimensions
+2026-10-23T20:07:47.3816042Z 
+2026-10-23T20:07:47.3816170Z         expected: <=[32m0[0m
+2026-10-23T20:07:47.3816396Z            found: [31m1[0m
+2026-10-23T20:07:47.3816638Z       [2mall values: 1, 1, 1[0m
+2026-10-23T20:07:47.3816774Z 
+2026-10-23T20:07:47.3817132Z 3 result(s) for [1mhttps://test.feuerwehr-kronshagen.de/4-lighthouse-ci/pages/contact/[0m :
+2026-10-23T20:07:47.3817425Z 
+2026-10-23T20:07:47.3817695Z   [31m✘[0m  [1mmodern-image-formats[0m failure for [1mmaxLength[0m assertion
+2026-10-23T20:07:47.3818223Z        Serve images in next-gen formats
+2026-10-23T20:07:47.3818594Z        https://developer.chrome.com/docs/lighthouse/performance/uses-webp-images/
+2026-10-23T20:07:47.3818847Z 
+2026-10-23T20:07:47.3818972Z         expected: <=[32m0[0m
+2026-10-23T20:07:47.3819198Z            found: [31m1[0m
+2026-10-23T20:07:47.3819445Z       [2mall values: 1, 1, 1[0m
+2026-10-23T20:07:47.3819572Z 
+2026-10-23T20:07:47.3819576Z 
+2026-10-23T20:07:47.3819844Z   [31m✘[0m  [1muses-responsive-images[0m failure for [1mmaxLength[0m assertion
+2026-10-23T20:07:47.3820175Z        Properly size images
+2026-10-23T20:07:47.3820526Z        https://developer.chrome.com/docs/lighthouse/performance/uses-responsive-images/
+2026-10-23T20:07:47.3820826Z 
+2026-10-23T20:07:47.3820948Z         expected: <=[32m0[0m
+2026-10-23T20:07:47.3821173Z            found: [31m1[0m
+2026-10-23T20:07:47.3821417Z       [2mall values: 1, 1, 1[0m
+2026-10-23T20:07:47.3821555Z 
+2026-10-23T20:07:47.3821559Z 
+2026-10-23T20:07:47.3821775Z   ⚠️  [1munsized-images[0m warning for [1mmaxLength[0m assertion
+2026-10-23T20:07:47.3822135Z        Image elements do not have explicit `width` and `height`
+2026-10-23T20:07:47.3822503Z        https://web.dev/articles/optimize-cls#images_without_dimensions
+2026-10-23T20:07:47.3823735Z 
+2026-10-23T20:07:47.3823938Z         expected: <=[32m0[0m
+2026-10-23T20:07:47.3824204Z            found: [31m1[0m
+2026-10-23T20:07:47.3824482Z       [2mall values: 1, 1, 1[0m
+2026-10-23T20:07:47.3824622Z 
+2026-10-23T20:07:47.3824946Z 4 result(s) for [1mhttps://test.feuerwehr-kronshagen.de/4-lighthouse-ci/[0m :
+2026-10-23T20:07:47.3825206Z 
+2026-10-23T20:07:47.3825519Z   [31m✘[0m  [1mcategories[0m.performance failure for [1mminScore[0m assertion
+2026-10-23T20:07:47.3825904Z         expected: >=[32m0.9[0m
+2026-10-23T20:07:47.3826168Z            found: [31m0.77[0m
+2026-10-23T20:07:47.3826437Z       [2mall values: 0.77, 0.77, 0.77[0m
+2026-10-23T20:07:47.3826753Z 
+2026-10-23T20:07:47.3826757Z 
+2026-10-23T20:07:47.3827028Z   [31m✘[0m  [1mmodern-image-formats[0m failure for [1mmaxLength[0m assertion
+2026-10-23T20:07:47.3827478Z        Serve images in next-gen formats
+2026-10-23T20:07:47.3827848Z        https://developer.chrome.com/docs/lighthouse/performance/uses-webp-images/
+2026-10-23T20:07:47.3828105Z 
+2026-10-23T20:07:47.3828231Z         expected: <=[32m0[0m
+2026-10-23T20:07:47.3828469Z            found: [31m3[0m
+2026-10-23T20:07:47.3828709Z       [2mall values: 3, 3, 3[0m
+2026-10-23T20:07:47.3828838Z 
+2026-10-23T20:07:47.3828842Z 
+2026-10-23T20:07:47.3829110Z   [31m✘[0m  [1muses-responsive-images[0m failure for [1mmaxLength[0m assertion
+2026-10-23T20:07:47.3829442Z        Properly size images
+2026-10-23T20:07:47.3829797Z        https://developer.chrome.com/docs/lighthouse/performance/uses-responsive-images/
+2026-10-23T20:07:47.3830064Z 
+2026-10-23T20:07:47.3830184Z         expected: <=[32m0[0m
+2026-10-23T20:07:47.3830406Z            found: [31m4[0m
+2026-10-23T20:07:47.3830650Z       [2mall values: 4, 4, 4[0m
+2026-10-23T20:07:47.3830787Z 
+2026-10-23T20:07:47.3830791Z 
+2026-10-23T20:07:47.3831007Z   ⚠️  [1munsized-images[0m warning for [1mmaxLength[0m assertion
+2026-10-23T20:07:47.3831374Z        Image elements do not have explicit `width` and `height`
+2026-10-23T20:07:47.3831743Z        https://web.dev/articles/optimize-cls#images_without_dimensions
+2026-10-23T20:07:47.3831975Z 
+2026-10-23T20:07:47.3832104Z         expected: <=[32m0[0m
+2026-10-23T20:07:47.3832328Z            found: [31m3[0m
+2026-10-23T20:07:47.3832561Z       [2mall values: 3, 3, 3[0m
+2026-10-23T20:07:47.3832883Z 
+2026-10-23T20:07:47.3833248Z 3 result(s) for [1mhttps://test.feuerwehr-kronshagen.de/4-lighthouse-ci/pages/impressum/[0m :
+2026-10-23T20:07:47.3833546Z 
+2026-10-23T20:07:47.3833807Z   [31m✘[0m  [1mmodern-image-formats[0m failure for [1mmaxLength[0m assertion
+2026-10-23T20:07:47.3834149Z        Serve images in next-gen formats
+2026-10-23T20:07:47.3834641Z        https://developer.chrome.com/docs/lighthouse/performance/uses-webp-images/
+2026-10-23T20:07:47.3834900Z 
+2026-10-23T20:07:47.3835020Z         expected: <=[32m0[0m
+2026-10-23T20:07:47.3835250Z            found: [31m1[0m
+2026-10-23T20:07:47.3835489Z       [2mall values: 1, 1, 1[0m
+2026-10-23T20:07:47.3835673Z 
+2026-10-23T20:07:47.3835678Z 
+2026-10-23T20:07:47.3836042Z   [31m✘[0m  [1muses-responsive-images[0m failure for [1mmaxLength[0m assertion
+2026-10-23T20:07:47.3836577Z        Properly size images
+2026-10-23T20:07:47.3837145Z        https://developer.chrome.com/docs/lighthouse/performance/uses-responsive-images/
+2026-10-23T20:07:47.3837585Z 
+2026-10-23T20:07:47.3837779Z         expected: <=[32m0[0m
+2026-10-23T20:07:47.3838140Z            found: [31m1[0m
+2026-10-23T20:07:47.3838510Z       [2mall values: 1, 1, 1[0m
+2026-10-23T20:07:47.3838717Z 
+2026-10-23T20:07:47.3838724Z 
+2026-10-23T20:07:47.3839059Z   ⚠️  [1munsized-images[0m warning for [1mmaxLength[0m assertion
+2026-10-23T20:07:47.3839649Z        Image elements do not have explicit `width` and `height`
+2026-10-23T20:07:47.3840220Z        https://web.dev/articles/optimize-cls#images_without_dimensions
+2026-10-23T20:07:47.3840544Z 
+2026-10-23T20:07:47.3840738Z         expected: <=[32m0[0m
+2026-10-23T20:07:47.3841096Z            found: [31m1[0m
+2026-10-23T20:07:47.3841471Z       [2mall values: 1, 1, 1[0m
+2026-10-23T20:07:47.3841678Z 
+2026-10-23T20:07:47.3842237Z 3 result(s) for [1mhttps://test.feuerwehr-kronshagen.de/4-lighthouse-ci/pages/privacy/[0m :
+2026-10-23T20:07:47.3842804Z 
+2026-10-23T20:07:47.3843201Z   [31m✘[0m  [1mmodern-image-formats[0m failure for [1mmaxLength[0m assertion
+2026-10-23T20:07:47.3843740Z        Serve images in next-gen formats
+2026-10-23T20:07:47.3844308Z        https://developer.chrome.com/docs/lighthouse/performance/uses-webp-images/
+2026-10-23T20:07:47.3844714Z 
+2026-10-23T20:07:47.3844898Z         expected: <=[32m0[0m
+2026-10-23T20:07:47.3845317Z            found: [31m1[0m
+2026-10-23T20:07:47.3845867Z       [2mall values: 1, 1, 1[0m
+2026-10-23T20:07:47.3846088Z 
+2026-10-23T20:07:47.3846095Z 
+2026-10-23T20:07:47.3846536Z   [31m✘[0m  [1muses-responsive-images[0m failure for [1mmaxLength[0m assertion
+2026-10-23T20:07:47.3847079Z        Properly size images
+2026-10-23T20:07:47.3847633Z        https://developer.chrome.com/docs/lighthouse/performance/uses-responsive-images/
+2026-10-23T20:07:47.3848028Z 
+2026-10-23T20:07:47.3848212Z         expected: <=[32m0[0m
+2026-10-23T20:07:47.3848544Z            found: [31m1[0m
+2026-10-23T20:07:47.3848892Z       [2mall values: 1, 1, 1[0m
+2026-10-23T20:07:47.3849089Z 
+2026-10-23T20:07:47.3849094Z 
+2026-10-23T20:07:47.3849404Z   ⚠️  [1munsized-images[0m warning for [1mmaxLength[0m assertion
+2026-10-23T20:07:47.3849937Z        Image elements do not have explicit `width` and `height`
+2026-10-23T20:07:47.3850464Z        https://web.dev/articles/optimize-cls#images_without_dimensions
+2026-10-23T20:07:47.3850766Z 
+2026-10-23T20:07:47.3850957Z         expected: <=[32m0[0m
+2026-10-23T20:07:47.3851282Z            found: [31m1[0m
+2026-10-23T20:07:47.3851628Z       [2mall values: 1, 1, 1[0m
+2026-10-23T20:07:47.3851815Z 
+2026-10-23T20:07:47.3852297Z 3 result(s) for [1mhttps://test.feuerwehr-kronshagen.de/4-lighthouse-ci/categories/[0m :
+2026-10-23T20:07:47.3852796Z 
+2026-10-23T20:07:47.3853156Z   [31m✘[0m  [1mmodern-image-formats[0m failure for [1mmaxLength[0m assertion
+2026-10-23T20:07:47.3853641Z        Serve images in next-gen formats
+2026-10-23T20:07:47.3854149Z        https://developer.chrome.com/docs/lighthouse/performance/uses-webp-images/
+2026-10-23T20:07:47.3854504Z 
+2026-10-23T20:07:47.3854676Z         expected: <=[32m0[0m
+2026-10-23T20:07:47.3855006Z            found: [31m1[0m
+2026-10-23T20:07:47.3855348Z       [2mall values: 1, 1, 1[0m
+2026-10-23T20:07:47.3855531Z 
+2026-10-23T20:07:47.3855537Z 
+2026-10-23T20:07:47.3855914Z   [31m✘[0m  [1muses-responsive-images[0m failure for [1mmaxLength[0m assertion
+2026-10-23T20:07:47.3856414Z        Properly size images
+2026-10-23T20:07:47.3857060Z        https://developer.chrome.com/docs/lighthouse/performance/uses-responsive-images/
+2026-10-23T20:07:47.3857466Z 
+2026-10-23T20:07:47.3857640Z         expected: <=[32m0[0m
+2026-10-23T20:07:47.3857972Z            found: [31m1[0m
+2026-10-23T20:07:47.3858322Z       [2mall values: 1, 1, 1[0m
+2026-10-23T20:07:47.3858509Z 
+2026-10-23T20:07:47.3858514Z 
+2026-10-23T20:07:47.3858812Z   ⚠️  [1munsized-images[0m warning for [1mmaxLength[0m assertion
+2026-10-23T20:07:47.3859355Z        Image elements do not have explicit `width` and `height`
+2026-10-23T20:07:47.3859882Z        https://web.dev/articles/optimize-cls#images_without_dimensions
+2026-10-23T20:07:47.3860195Z 
+2026-10-23T20:07:47.3860371Z         expected: <=[32m0[0m
+2026-10-23T20:07:47.3860691Z            found: [31m1[0m
+2026-10-23T20:07:47.3861035Z       [2mall values: 1, 1, 1[0m
+2026-10-23T20:07:47.3861221Z 
+2026-10-23T20:07:47.3861660Z 3 result(s) for [1mhttps://test.feuerwehr-kronshagen.de/4-lighthouse-ci/tags/[0m :
+2026-10-23T20:07:47.3862046Z 
+2026-10-23T20:07:47.3862421Z   [31m✘[0m  [1mmodern-image-formats[0m failure for [1mmaxLength[0m assertion
+2026-10-23T20:07:47.3863041Z        Serve images in next-gen formats
+2026-10-23T20:07:47.3863581Z        https://developer.chrome.com/docs/lighthouse/performance/uses-webp-images/
+2026-10-23T20:07:47.3863941Z 
+2026-10-23T20:07:47.3864128Z         expected: <=[32m0[0m
+2026-10-23T20:07:47.3864495Z            found: [31m1[0m
+2026-10-23T20:07:47.3864892Z       [2mall values: 1, 1, 1[0m
+2026-10-23T20:07:47.3865103Z 
+2026-10-23T20:07:47.3865115Z 
+2026-10-23T20:07:47.3865535Z   [31m✘[0m  [1muses-responsive-images[0m failure for [1mmaxLength[0m assertion
+2026-10-23T20:07:47.3866048Z        Properly size images
+2026-10-23T20:07:47.3866638Z        https://developer.chrome.com/docs/lighthouse/performance/uses-responsive-images/
+2026-10-23T20:07:47.3867055Z 
+2026-10-23T20:07:47.3867249Z         expected: <=[32m0[0m
+2026-10-23T20:07:47.3867783Z            found: [31m1[0m
+2026-10-23T20:07:47.3868178Z       [2mall values: 1, 1, 1[0m
+2026-10-23T20:07:47.3868399Z 
+2026-10-23T20:07:47.3868406Z 
+2026-10-23T20:07:47.3868742Z   ⚠️  [1munsized-images[0m warning for [1mmaxLength[0m assertion
+2026-10-23T20:07:47.3869317Z        Image elements do not have explicit `width` and `height`
+2026-10-23T20:07:47.3869895Z        https://web.dev/articles/optimize-cls#images_without_dimensions
+2026-10-23T20:07:47.3870233Z 
+2026-10-23T20:07:47.3870428Z         expected: <=[32m0[0m
+2026-10-23T20:07:47.3870775Z            found: [31m1[0m
+2026-10-23T20:07:47.3871151Z       [2mall values: 1, 1, 1[0m
+2026-10-23T20:07:47.3871364Z 
+2026-10-23T20:07:47.3871598Z Assertion failed. Exiting with status code 1.
+2026-10-23T20:07:47.3926745Z 
+2026-10-23T20:07:47.6620496Z Dumping 24 reports to disk at /home/runner/work/homepage/homepage/.lighthouseci/reports...
+2026-10-23T20:07:48.2462258Z Done writing reports to disk.
+2026-10-23T20:07:48.2655032Z assert command failed. Exiting with status code 1.
+2026-10-23T20:07:48.2655402Z 
+2026-10-23T20:07:48.3024928Z make: *** [makefile:76: 21-lighthouse-vserver-test] Error 1
+2026-10-23T20:07:48.3040115Z ##[error]Process completed with exit code 2.
+2026-10-23T20:07:48.3081832Z ##[group]Run manifest=.lighthouseci/reports/manifest.json
+2026-10-23T20:07:48.3082204Z [36;1mmanifest=.lighthouseci/reports/manifest.json[0m
+2026-10-23T20:07:48.3082471Z [36;1m[[ -f "$manifest" ]] || exit 0[0m
+2026-10-23T20:07:48.3082910Z [36;1m{[0m
+2026-10-23T20:07:48.3083124Z [36;1m  echo "## Lighthouse (Median aus 3 Läufen)"[0m
+2026-10-23T20:07:48.3083363Z [36;1m  echo[0m
+2026-10-23T20:07:48.3083622Z [36;1m  echo "| Seite | Performance | Barrierefreiheit | Best Practices | SEO |"[0m
+2026-10-23T20:07:48.3083936Z [36;1m  echo "|---|---|---|---|---|"[0m
+2026-10-23T20:07:48.3084176Z [36;1m  jq -r '.[] | select(.isRepresentativeRun)[0m
+2026-10-23T20:07:48.3084531Z [36;1m    | "| \(.url) | \(.summary | [.performance, .accessibility, ."best-practices", .seo][0m
+2026-10-23T20:07:48.3084942Z [36;1m    | map(. * 100 | round | tostring) | join(" | ")) |"' "$manifest"[0m
+2026-10-23T20:07:48.3085205Z [36;1m  echo[0m
+2026-10-23T20:07:48.3085541Z [36;1m  echo "SEO ist auf der Testumgebung durch \`noindex\` immer reduziert und wird nicht bewertet."[0m
+2026-10-23T20:07:48.3086002Z [36;1m  echo "Vollständige Berichte: Artefakt \`lighthouse-reports\`."[0m
+2026-10-23T20:07:48.3086312Z [36;1m} >> "$GITHUB_STEP_SUMMARY"[0m
+2026-10-23T20:07:48.3143531Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-10-23T20:07:48.3143820Z ##[endgroup]
+2026-10-23T20:07:48.3316359Z ##[group]Run actions/upload-artifact@v7
+2026-10-23T20:07:48.3316603Z with:
+2026-10-23T20:07:48.3316783Z   name: lighthouse-reports
+2026-10-23T20:07:48.3316986Z   path: .lighthouseci/reports
+2026-10-23T20:07:48.3317186Z   if-no-files-found: ignore
+2026-10-23T20:07:48.3317373Z   compression-level: 6
+2026-10-23T20:07:48.3318082Z ##[endgroup]
+2026-10-23T20:07:51.0850693Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-10-23T20:07:51.0873481Z /github/runner_temp/git-credentials-5800c449-bda7-4a2a-86e7-ac24230e8d95.config
+2026-10-23T20:07:51.0879009Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-5800c449\-bda7\-4a2a\-86e7\-ac24230e8d95\.config
+2026-10-23T20:07:51.0911291Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-10-23T20:07:51.1103309Z Removing credentials config '/home/runner/work/_temp/git-credentials-5800c449-bda7-4a2a-86e7-ac24230e8d95.config'
+2026-10-23T20:07:51.1233202Z Cleaning up orphan processes

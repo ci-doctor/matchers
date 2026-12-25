@@ -1,0 +1,62 @@
+… [20 lines elided] …
+ FAIL  test secure defaults	charts/opencost/tests/secure_defaults_test.yaml
+	- should run the pod as non-root with the RuntimeDefault seccomp profile
+		- asserts[0] `equal` fail
+			Template:	opencost/templates/deployment.yaml
+			DocumentIndex:	0
+			Error:
+				unknown path spec.template.spec.securityContext.runAsNonRoot
+		- asserts[1] `equal` fail
+			Template:	opencost/templates/deployment.yaml
+			DocumentIndex:	0
+			Error:
+				unknown path spec.template.spec.securityContext.seccompProfile.type
+	- should restrict every container and init container
+		- asserts[0] `equal` fail
+			Template:	opencost/templates/deployment.yaml
+			DocumentIndex:	0
+			Error:
+				unknown path spec.template.spec.containers[*].securityContext.allowPrivilegeEscalation
+		- asserts[1] `equal` fail
+			Template:	opencost/templates/deployment.yaml
+			DocumentIndex:	0
+			Error:
+				unknown path spec.template.spec.containers[*].securityContext.capabilities.drop
+		- asserts[2] `equal` fail
+			Template:	opencost/templates/deployment.yaml
+			DocumentIndex:	0
+			Error:
+				unknown path spec.template.spec.containers[*].securityContext.readOnlyRootFilesystem
+		- asserts[3] `equal` fail
+			Template:	opencost/templates/deployment.yaml
+			DocumentIndex:	0
+			Error:
+				unknown path spec.template.spec.initContainers[*].securityContext.allowPrivilegeEscalation
+		- asserts[4] `equal` fail
+			Template:	opencost/templates/deployment.yaml
+			DocumentIndex:	0
+			Error:
+				unknown path spec.template.spec.initContainers[*].securityContext.capabilities.drop
+		- asserts[5] `equal` fail
+			Template:	opencost/templates/deployment.yaml
+			DocumentIndex:	0
+			Error:
+				unknown path spec.template.spec.initContainers[*].securityContext.readOnlyRootFilesystem
+	- should restrict the optional containers too
+		- asserts[0] `lengthEqual` fail
+			Template:	opencost/templates/deployment.yaml
+			DocumentIndex:	0
+			Path:	spec.template.spec.initContainers
+			Expected to match count:
+				3
+			Actual:
+				2
+		- asserts[2] `equal` fail
+			Template:	opencost/templates/deployment.yaml
+			DocumentIndex:	0
+			Error:
+				unknown path spec.template.spec.containers[*].securityContext.allowPrivilegeEscalation
+		- asserts[3] `equal` fail
+			Template:	opencost/templates/deployment.yaml
+			DocumentIndex:	0
+… [127 lines elided] …

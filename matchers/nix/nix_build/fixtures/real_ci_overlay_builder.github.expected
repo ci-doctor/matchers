@@ -1,0 +1,28 @@
+… [166 lines elided] …
+error: Cannot build '/nix/store/cmb0r17jkr1h58h0hfnn58bqabd1za8g-zscene-0.5.drv'.
+       Reason: builder failed with exit code 1.
+       Output paths:
+         /nix/store/rayzwkfk8xvd78ll8x0vdi4zs04f2y29-zscene-0.5
+       Last 20 log lines:
+       > Running phase: unpackPhase
+       > unpacking source archive /nix/store/i8m6a5533k7jsn9k3cbsnsd1kxzrzxs5-source
+       > source root is source
+       > Running phase: patchPhase
+       > Running phase: updateAutotoolsGnuConfigScriptsPhase
+       > Running phase: configurePhase
+       > Running phase: buildPhase
+       > zig build flags: -j4 -Dcpu=baseline --release=safe
+       > info(verbose): /nix/store/z3jc03r1ak15vfiryslfpni81qafzn7s-zig-0.17.1/bin/zig build-exe --cache-dir .zig-cache --global-cache-dir /build/.zig-global-cache --build-root . --zig-lib-dir /nix/store/z3jc03r1ak15vfiryslfpni81qafzn7s-zig-0.17.1/lib/zig --name configurer -fsingle-threaded --dep @build --dep @dependencies -Mroot=/nix/store/z3jc03r1ak15vfiryslfpni81qafzn7s-zig-0.17.1/lib/zig/compiler/configurer.zig -Mvapoursynth-4.0.0-jLYMQw95AgBWLJymsYybHIFxNu7d6shoYn8y8WZfH8T3=zig-pkg/vapoursynth-4.0.0-jLYMQw95AgBWLJymsYybHIFxNu7d6shoYn8y8WZfH8T3/build.zig --dep vapoursynth-4.0.0-jLYMQw95AgBWLJymsYybHIFxNu7d6shoYn8y8WZfH8T3 -M@dependencies=.zig-cache/o/af5820ac194c93fc837eb36502aa65f3/dependencies.zig --dep vapoursynth=vapoursynth-4.0.0-jLYMQw95AgBWLJymsYybHIFxNu7d6shoYn8y8WZfH8T3 -M@build=build.zig --listen=-
+       > build.zig:45:31: error: no field named 'ReleaseFast' in enum 'lang.Optimize'
+       >         .strip = optimize == .ReleaseFast,
+       >                              ~^~~~~~~~~~~
+       > /nix/store/z3jc03r1ak15vfiryslfpni81qafzn7s-zig-0.17.1/lib/zig/std/lang.zig:113:22: note: enum declared here
+       > pub const Optimize = enum {
+       >                      ^~~~
+       > referenced by:
+       >     runPackageScript [inlined]: /nix/store/z3jc03r1ak15vfiryslfpni81qafzn7s-zig-0.17.1/lib/zig/std/Build.zig:2156:50
+       >     main: /nix/store/z3jc03r1ak15vfiryslfpni81qafzn7s-zig-0.17.1/lib/zig/compiler/configurer.zig:138:29
+       >     4 reference(s) hidden; use '-freference-trace=6' to see all references
+       > error: command reported 1 compilation errors: /nix/store/z3jc03r1ak15vfiryslfpni81qafzn7s-zig-0.17.1/bin/zig build-exe --cache-dir .zig-cache --global-cache-dir /build/.zig-global-cache --build-root . --zig-lib-dir /nix/store/z3jc03r1ak15vfiryslfpni81qafzn7s-zig-0.17.1/lib/zig --name configurer -fsingle-threaded --dep @build --dep @dependencies -Mroot=/nix/store/z3jc03r1ak15vfiryslfpni81qafzn7s-zig-0.17.1/lib/zig/compiler/configurer.zig -Mvapoursynth-4.0.0-jLYMQw95AgBWLJymsYybHIFxNu7d6shoYn8y8WZfH8T3=zig-pkg/vapoursynth-4.0.0-jLYMQw95AgBWLJymsYybHIFxNu7d6shoYn8y8WZfH8T3/build.zig --dep vapoursynth-4.0.0-jLYMQw95AgBWLJymsYybHIFxNu7d6shoYn8y8WZfH8T3 -M@dependencies=.zig-cache/o/af5820ac194c93fc837eb36502aa65f3/dependencies.zig --dep vapoursynth=vapoursynth-4.0.0-jLYMQw95AgBWLJymsYybHIFxNu7d6shoYn8y8WZfH8T3 -M@build=build.zig --listen=-
+       For full logs, run:
+         nix log /nix/store/cmb0r17jkr1h58h0hfnn58bqabd1za8g-zscene-0.5.drv

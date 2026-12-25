@@ -1,0 +1,498 @@
+﻿2026-12-11T22:45:51.2252067Z Current runner version: '2.338.2'
+2026-12-11T22:45:51.2273090Z ##[group]Runner Image Provisioner
+2026-12-11T22:45:51.2273820Z Hosted Compute Agent
+2026-12-11T22:45:51.2274329Z Version: 20261111.635
+2026-12-11T22:45:51.2274904Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-11T22:45:51.2275534Z Build Date: 2026-11-11T01:49:01Z
+2026-12-11T22:45:51.2276083Z Worker ID: {36b72f63-7d83-4863-a8f8-f1e56302229b}
+2026-12-11T22:45:51.2276763Z Region: westus2
+2026-12-11T22:46:01.1722003Z 
+2026-12-11T22:46:01.1722264Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-11T22:46:01.1722648Z 
+2026-12-11T22:46:01.1723084Z HEAD is now at 30e0379 Merge dfdc1d63b902bc373dda2676311189b75644fe5e into cb425636a10b4ea2ed122c398a62bebb6c989952
+2026-12-11T22:46:01.1729514Z ##[endgroup]
+2026-12-11T22:46:01.1772451Z [command]/usr/bin/git log -1 --format=%H
+2026-12-11T22:46:01.1794551Z 30e037916ab2d9bdd4ac9ca12f29d323becc5f2c
+2026-12-11T22:46:01.1802885Z ##[group]Removing auth
+2026-12-11T22:46:01.1803261Z Removing SSH command configuration
+2026-12-11T22:46:01.1806695Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-11T22:46:01.1833356Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-11T22:46:01.2070203Z Removing HTTP extra header
+2026-12-11T22:46:01.2073819Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-11T22:46:01.2100117Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-11T22:46:01.2328606Z Removing includeIf entries pointing to credentials config files
+2026-12-11T22:46:01.2332109Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-11T22:46:01.2353281Z includeif.gitdir:/home/runner/work/analytical-platform/analytical-platform/.git.path
+2026-12-11T22:46:01.2354475Z includeif.gitdir:/home/runner/work/analytical-platform/analytical-platform/.git/worktrees/*.path
+2026-12-11T22:46:01.2355139Z includeif.gitdir:/github/workspace/.git.path
+2026-12-11T22:46:01.2355598Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-11T22:46:01.2362560Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/analytical-platform/analytical-platform/.git.path
+2026-12-11T22:46:01.2381935Z /home/runner/work/_temp/git-credentials-0b9622f9-f914-4e5b-bda9-368182db34ad.config
+2026-12-11T22:46:01.2391451Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/analytical-platform/analytical-platform/.git.path /home/runner/work/_temp/git-credentials-0b9622f9-f914-4e5b-bda9-368182db34ad.config
+2026-12-11T22:46:01.2423082Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/analytical-platform/analytical-platform/.git/worktrees/*.path
+2026-12-11T22:46:01.2441686Z /home/runner/work/_temp/git-credentials-0b9622f9-f914-4e5b-bda9-368182db34ad.config
+2026-12-11T22:46:01.2449122Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/analytical-platform/analytical-platform/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-0b9622f9-f914-4e5b-bda9-368182db34ad.config
+2026-12-11T22:46:01.2479044Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+2026-12-11T22:46:01.2498069Z /github/runner_temp/git-credentials-0b9622f9-f914-4e5b-bda9-368182db34ad.config
+2026-12-11T22:46:01.2503913Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-0b9622f9-f914-4e5b-bda9-368182db34ad.config
+2026-12-11T22:46:01.2535153Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-11T22:46:01.2554341Z /github/runner_temp/git-credentials-0b9622f9-f914-4e5b-bda9-368182db34ad.config
+2026-12-11T22:46:01.2562116Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-0b9622f9-f914-4e5b-bda9-368182db34ad.config
+2026-12-11T22:46:01.2592070Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-11T22:46:01.2817701Z Removing credentials config '/home/runner/work/_temp/git-credentials-0b9622f9-f914-4e5b-bda9-368182db34ad.config'
+2026-12-11T22:46:01.2825770Z ##[endgroup]
+2026-12-11T22:46:01.3020637Z ##[group]Run bash scripts/path-filter/configuration-generator.sh terraform
+2026-12-11T22:46:01.3021143Z [36;1mbash scripts/path-filter/configuration-generator.sh terraform[0m
+2026-12-11T22:46:01.3054035Z shell: /usr/bin/bash -e {0}
+2026-12-11T22:46:01.3054267Z ##[endgroup]
+2026-12-11T22:46:01.4432144Z === Folders ===
+2026-12-11T22:46:01.4432473Z terraform/auth0/alpha-analytics-moj
+2026-12-11T22:46:01.4432764Z terraform/auth0/dev-analytics-moj
+2026-12-11T22:46:01.4433068Z terraform/auth0/ministryofjustice-data-platform-development
+2026-12-11T22:46:01.4433470Z terraform/aws/analytical-platform-data-engineering-production/dms-dev
+2026-12-11T22:46:01.4433911Z terraform/aws/analytical-platform-data-engineering-production/dms-preprod
+2026-12-11T22:46:01.4434437Z terraform/aws/analytical-platform-data-engineering-production/dms-prod
+2026-12-11T22:46:01.4434937Z terraform/aws/analytical-platform-data-engineering-production/dms-shared
+2026-12-11T22:46:01.4435433Z terraform/aws/analytical-platform-data-engineering-production/ppud-dev
+2026-12-11T22:46:01.4435871Z terraform/aws/analytical-platform-data-engineering-production/ppud-preprod
+2026-12-11T22:46:01.4436306Z terraform/aws/analytical-platform-data-engineering-production/ppud-prod
+2026-12-11T22:46:01.4436730Z terraform/aws/analytical-platform-data-engineering-production/terraform-state
+2026-12-11T22:46:01.4437200Z terraform/aws/analytical-platform-data-engineering-sandbox-a/airflow-create-a-pipeline
+2026-12-11T22:46:01.4438044Z terraform/aws/analytical-platform-data-engineering-sandbox-a/antony-terraform-training/task1
+2026-12-11T22:46:01.4438585Z terraform/aws/analytical-platform-data-engineering-sandbox-a/antony-terraform-training/task2
+2026-12-11T22:46:01.4439095Z terraform/aws/analytical-platform-data-engineering-sandbox-a/antony-terraform-training/task3
+2026-12-11T22:46:01.4439579Z terraform/aws/analytical-platform-data-engineering-sandbox-a/fabric-s3-access
+2026-12-11T22:46:01.4440037Z terraform/aws/analytical-platform-data-engineering-sandbox-a/github-actions-roles
+2026-12-11T22:46:01.4440495Z terraform/aws/analytical-platform-data-engineering-sandbox-a/opg-fabric-connector
+2026-12-11T22:46:01.4440937Z terraform/aws/analytical-platform-data-engineering-sandbox-a/ppud-sandbox
+2026-12-11T22:46:01.4441376Z terraform/aws/analytical-platform-data-engineering-sandbox-a/redshift-aurora-test
+2026-12-11T22:46:01.4441778Z terraform/aws/analytical-platform-data-production/airflow-service
+2026-12-11T22:46:01.4442143Z terraform/aws/analytical-platform-data-production/artifact-repos
+2026-12-11T22:46:01.4442489Z terraform/aws/analytical-platform-data-production/athena
+2026-12-11T22:46:01.4442842Z terraform/aws/analytical-platform-data-production/auth0-log-streams
+2026-12-11T22:46:01.4443245Z terraform/aws/analytical-platform-data-production/cloudtrail-athena-events
+2026-12-11T22:46:01.4443644Z terraform/aws/analytical-platform-data-production/coat-integration
+2026-12-11T22:46:01.4444075Z terraform/aws/analytical-platform-data-production/control-panel-message-broker
+2026-12-11T22:46:01.4444516Z terraform/aws/analytical-platform-data-production/create-a-derived-table
+2026-12-11T22:46:01.4444940Z terraform/aws/analytical-platform-data-production/data-engineering-pipelines
+2026-12-11T22:46:01.4445645Z terraform/aws/analytical-platform-data-production/data-warehouses-eu-west-2
+2026-12-11T22:46:01.4446059Z terraform/aws/analytical-platform-data-production/github-actions-roles
+2026-12-11T22:46:01.4446445Z terraform/aws/analytical-platform-data-production/ingestion-egress
+2026-12-11T22:46:01.4446825Z terraform/aws/analytical-platform-data-production/ingestion-ingress
+2026-12-11T22:46:01.4447220Z terraform/aws/analytical-platform-data-production/ingestion-ingress/datasync
+2026-12-11T22:46:01.4447922Z terraform/aws/analytical-platform-data-production/ingestion-ingress/dms
+2026-12-11T22:46:01.4448329Z terraform/aws/analytical-platform-data-production/laa-search-legal-aid-data
+2026-12-11T22:46:01.4448708Z terraform/aws/analytical-platform-data-production/opg-forms
+2026-12-11T22:46:01.4449232Z terraform/aws/analytical-platform-data-production/powerbi-gateway
+2026-12-11T22:46:01.4449600Z terraform/aws/analytical-platform-data-production/rds-s3-exports
+2026-12-11T22:46:01.4449958Z terraform/aws/analytical-platform-data-production/s3-glue-crawler
+2026-12-11T22:46:01.4450318Z terraform/aws/analytical-platform-data-production/s3-replication
+2026-12-11T22:46:01.4450684Z terraform/aws/analytical-platform-data-production/sagemaker-service
+2026-12-11T22:46:01.4451041Z terraform/aws/analytical-platform-data-production/tooling-iam
+2026-12-11T22:46:01.4451382Z terraform/aws/analytical-platform-data-production/transcribe
+2026-12-11T22:46:01.4451730Z terraform/aws/analytical-platform-development/auth0-log-streams
+2026-12-11T22:46:01.4452057Z terraform/aws/analytical-platform-development/cluster
+2026-12-11T22:46:01.4452413Z terraform/aws/analytical-platform-development/control-panel-message-broker
+2026-12-11T22:46:01.4452827Z terraform/aws/analytical-platform-development/tooling-iam
+2026-12-11T22:46:01.4453209Z terraform/aws/analytical-platform-management-production/aws-secrets-manager
+2026-12-11T22:46:01.4453660Z terraform/aws/analytical-platform-management-production/octo-sts-local-terraform-runs
+2026-12-11T22:46:01.4454146Z terraform/aws/analytical-platform-management-production/outbound-identity-federation
+2026-12-11T22:46:01.4454579Z terraform/aws/analytical-platform-management-production/terraform-state
+2026-12-11T22:46:01.4454928Z terraform/aws/analytical-platform-production/cluster
+2026-12-11T22:46:01.4455212Z terraform/aws/analytical-platform-production/route53
+2026-12-11T22:46:01.4455485Z terraform/aws/analytical-platform/baseline
+2026-12-11T22:46:01.4455741Z terraform/aws/analytical-platform/oidc
+2026-12-11T22:46:01.4455992Z terraform/aws/analytical-platform/secret-scan
+2026-12-11T22:46:01.4456313Z terraform/cloud-platform/live/analytical-platform-development/grafana
+2026-12-11T22:46:01.4456712Z terraform/cloud-platform/live/analytical-platform-production/observability
+2026-12-11T22:46:01.4457037Z terraform/pagerduty
+2026-12-11T22:46:01.4457239Z Generating .github/path-filter/terraform.yml
+2026-12-11T22:46:01.5608983Z ##[group]Run workingDirectory=$(yq -e ".${COMPONENT}" .github/path-filter/terraform.yml | sed 's/.\{3\}$//')
+2026-12-11T22:46:01.5609636Z [36;1mworkingDirectory=$(yq -e ".${COMPONENT}" .github/path-filter/terraform.yml | sed 's/.\{3\}$//')[0m
+2026-12-11T22:46:01.5610031Z [36;1mexport workingDirectory[0m
+2026-12-11T22:46:01.5610243Z [36;1m[0m
+2026-12-11T22:46:01.5610499Z [36;1mecho "working-directory=${workingDirectory}" >>"${GITHUB_ENV}"[0m
+2026-12-11T22:46:01.5642432Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-11T22:46:01.5642737Z env:
+2026-12-11T22:46:01.5643122Z   COMPONENT: aws-analytical-platform-data-engineering-sandbox-a-antony-terraform-training-task1
+2026-12-11T22:46:01.5643546Z ##[endgroup]
+2026-12-11T22:46:02.5206253Z ##[group]Run bridgecrewio/checkov-action@a32f8b5c5c7c958bc38947c65dfe139debaf0607
+2026-12-11T22:46:02.5206603Z with:
+2026-12-11T22:46:02.5207000Z   directory: terraform/aws/analytical-platform-data-engineering-sandbox-a/antony-terraform-training/task1
+2026-12-11T22:46:02.5207778Z   framework: terraform
+2026-12-11T22:46:02.5207983Z   download_external_modules: false
+2026-12-11T22:46:02.5208197Z   quiet: true
+2026-12-11T22:46:02.5208373Z   output_format: cli
+2026-12-11T22:46:02.5208569Z   log_level: WARNING
+2026-12-11T22:46:02.5208746Z   container_user: 0
+2026-12-11T22:46:02.5208928Z env:
+2026-12-11T22:46:02.5209316Z   working-directory: terraform/aws/analytical-platform-data-engineering-sandbox-a/antony-terraform-training/task1
+2026-12-11T22:46:02.5209746Z ##[endgroup]
+2026-12-11T22:46:02.5342852Z ##[command]/usr/bin/docker run --name ghcriobridgecrewiocheckov344_ae4473 --label 787e3d --workdir /github/workspace --rm -e "working-directory" -e "INPUT_DIRECTORY" -e "INPUT_FRAMEWORK" -e "INPUT_DOWNLOAD_EXTERNAL_MODULES" -e "INPUT_QUIET" -e "INPUT_OUTPUT_FORMAT" -e "INPUT_FILE" -e "INPUT_CHECK" -e "INPUT_SKIP_CHECK" -e "INPUT_COMPACT" -e "INPUT_API-KEY" -e "INPUT_OUTPUT_BC_IDS" -e "INPUT_USE_ENFORCEMENT_RULES" -e "INPUT_SKIP_RESULTS_UPLOAD" -e "INPUT_SOFT_FAIL" -e "INPUT_SKIP_FRAMEWORK" -e "INPUT_EXTERNAL_CHECKS_DIRS" -e "INPUT_EXTERNAL_CHECKS_REPOS" -e "INPUT_OUTPUT_FILE_PATH" -e "INPUT_ENABLE_SECRETS_SCAN_ALL_FILES" -e "INPUT_LOG_LEVEL" -e "INPUT_CONFIG_FILE" -e "INPUT_BASELINE" -e "INPUT_SOFT_FAIL_ON" -e "INPUT_HARD_FAIL_ON" -e "INPUT_CONTAINER_USER" -e "INPUT_DOCKER_IMAGE" -e "INPUT_DOCKERFILE_PATH" -e "INPUT_VAR_FILE" -e "INPUT_GITHUB_PAT" -e "INPUT_TFC_TOKEN" -e "INPUT_TF_REGISTRY_TOKEN" -e "INPUT_CKV_VALIDATE_SECRETS" -e "INPUT_VCS_BASE_URL" -e "INPUT_VCS_USERNAME" -e "INPUT_VCS_TOKEN" -e "INPUT_BITBUCKET_TOKEN" -e "INPUT_BITBUCKET_APP_PASSWORD" -e "INPUT_BITBUCKET_USERNAME" -e "INPUT_REPO_ROOT_FOR_PLAN_ENRICHMENT" -e "INPUT_DEEP_ANALYSIS" -e "INPUT_POLICY_METADATA_FILTER" -e "INPUT_POLICY_METADATA_FILTER_EXCEPTION" -e "INPUT_SKIP_PATH" -e "INPUT_SKIP_CVE_PACKAGE" -e "INPUT_SKIP_DOWNLOAD" -e "INPUT_PRISMA-API-URL" -e "API_KEY_VARIABLE" -e "GITHUB_PAT" -e "TFC_TOKEN" -e "TF_REGISTRY_TOKEN" -e "VCS_USERNAME" -e "VCS_BASE_URL" -e "VCS_TOKEN" -e "BITBUCKET_TOKEN" -e "BITBUCKET_USERNAME" -e "BITBUCKET_APP_PASSWORD" -e "PRISMA_API_URL" -e "CKV_VALIDATE_SECRETS" -e "HOME" -e "GITHUB_JOB" -e "GITHUB_REF" -e "GITHUB_SHA" -e "GITHUB_REPOSITORY" -e "GITHUB_REPOSITORY_OWNER" -e "GITHUB_REPOSITORY_OWNER_ID" -e "GITHUB_RUN_ID" -e "GITHUB_RUN_NUMBER" -e "GITHUB_RETENTION_DAYS" -e "GITHUB_RUN_ATTEMPT" -e "GITHUB_ACTOR_ID" -e "GITHUB_ACTOR" -e "GITHUB_WORKFLOW" -e "GITHUB_HEAD_REF" -e "GITHUB_BASE_REF" -e "GITHUB_EVENT_NAME" -e "GITHUB_SERVER_URL" -e "GITHUB_API_URL" -e "GITHUB_GRAPHQL_URL" -e "GITHUB_REF_NAME" -e "GITHUB_REF_PROTECTED" -e "GITHUB_REF_TYPE" -e "GITHUB_WORKFLOW_REF" -e "GITHUB_WORKFLOW_SHA" -e "GITHUB_REPOSITORY_ID" -e "GITHUB_TRIGGERING_ACTOR" -e "GITHUB_WORKSPACE" -e "GITHUB_ACTION" -e "GITHUB_EVENT_PATH" -e "GITHUB_ACTION_REPOSITORY" -e "GITHUB_ACTION_REF" -e "GITHUB_PATH" -e "GITHUB_ENV" -e "GITHUB_STEP_SUMMARY" -e "GITHUB_STATE" -e "GITHUB_OUTPUT" -e "GITHUB_ARTIFACTS" -e "GITHUB_ARTIFACTS_LIST" -e "RUNNER_OS" -e "RUNNER_ARCH" -e "RUNNER_NAME" -e "RUNNER_ENVIRONMENT" -e "RUNNER_TOOL_CACHE" -e "RUNNER_TEMP" -e "RUNNER_WORKSPACE" -e "ACTIONS_RUNTIME_URL" -e "ACTIONS_RUNTIME_TOKEN" -e "ACTIONS_CACHE_URL" -e "ACTIONS_ID_TOKEN_REQUEST_URL" -e "ACTIONS_ID_TOKEN_REQUEST_TOKEN" -e "ACTIONS_RESULTS_URL" -e "ACTIONS_CACHE_MODE" -e "ACTIONS_ORCHESTRATION_ID" -e GITHUB_ACTIONS=true -e CI=true -v "/var/run/docker.sock":"/var/run/docker.sock" -v "/home/runner/work/_temp":"/github/runner_temp" -v "/home/runner/work/_temp/_github_home":"/github/home" -v "/home/runner/work/_temp/_github_workflow":"/github/workflow" -v "/home/runner/work/_temp/_runner_file_commands":"/github/file_commands" -v "/home/runner/work/analytical-platform/analytical-platform":"/github/workspace" ghcr.io/bridgecrewio/checkov:3.4.4  "" "terraform/aws/analytical-platform-data-engineering-sandbox-a/antony-terraform-training/task1" "" "" "" "true" "" "" "" "" "terraform" "" "" "" "cli" "" "false" "" "WARNING" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "--user 0"
+2026-12-11T22:46:07.7002287Z running checkov on directory: terraform/aws/analytical-platform-data-engineering-sandbox-a/antony-terraform-training/task1
+2026-12-11T22:46:07.7024613Z BC_FROM_BRANCH=ap_sand
+2026-12-11T22:46:07.7024914Z BC_TO_BRANCH=main
+2026-12-11T22:46:07.7038994Z BC_PR_ID=11100
+2026-12-11T22:46:07.7039822Z BC_PR_URL=https://github.com/ministryofjustice/analytical-platform/pull/11100
+2026-12-11T22:46:07.7041514Z BC_COMMIT_HASH=30e037916ab2d9bdd4ac9ca12f29d323becc5f2c
+2026-12-11T22:46:07.7042096Z BC_COMMIT_URL=https://github.com/ministryofjustice/analytical-platform/commit/30e037916ab2d9bdd4ac9ca12f29d323becc5f2c
+2026-12-11T22:46:07.7042544Z BC_AUTHOR_NAME=raghavvidya
+2026-12-11T22:46:07.7042786Z BC_AUTHOR_URL=https://github.com/raghavvidya
+2026-12-11T22:46:07.7043050Z BC_RUN_ID=18705
+2026-12-11T22:46:07.7043377Z BC_RUN_URL=https://github.com/ministryofjustice/analytical-platform/actions/runs/48891936530
+2026-12-11T22:46:07.7043825Z BC_REPOSITORY_URL=https://github.com/ministryofjustice/analytical-platform
+2026-12-11T22:46:07.7044471Z checkov -d terraform/aws/analytical-platform-data-engineering-sandbox-a/antony-terraform-training/task1 --quiet --framework terraform --output cli
+2026-12-11T22:46:10.9508938Z terraform scan results:
+2026-12-11T22:46:10.9509159Z 
+2026-12-11T22:46:10.9509311Z Passed checks: 11, Failed checks: 5, Skipped checks: 0
+2026-12-11T22:46:10.9509516Z 
+2026-12-11T22:46:10.9516544Z Check: CKV2_AWS_62: "Ensure S3 buckets should have event notifications enabled"
+2026-12-11T22:46:10.9518672Z 	FAILED for resource: aws_s3_bucket.antony_terraform_training_task1_bucket
+2026-12-11T22:46:10.9533697Z ##[error]	File: /s3_bucket.tf:1-5
+2026-12-11T22:46:10.9545831Z 	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-logging-policies/bc-aws-2-62
+2026-12-11T22:46:10.9546330Z 
+2026-12-11T22:46:10.9546544Z 		1 | resource "aws_s3_bucket" "antony_terraform_training_task1_bucket" {
+2026-12-11T22:46:10.9546919Z 		2 |   bucket = "antony-terraform-training-task1-bucket"
+2026-12-11T22:46:10.9547254Z 		3 | 
+2026-12-11T22:46:10.9547681Z 		4 |   tags = var.tags
+2026-12-11T22:46:10.9547960Z 		5 | }
+2026-12-11T22:46:10.9548081Z 
+2026-12-11T22:46:10.9548410Z Check: CKV_AWS_144: "Ensure that S3 bucket has cross-region replication enabled"
+2026-12-11T22:46:10.9548865Z 	FAILED for resource: aws_s3_bucket.antony_terraform_training_task1_bucket
+2026-12-11T22:46:10.9549829Z ##[error]	File: /s3_bucket.tf:1-5
+2026-12-11T22:46:10.9551141Z 	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-general-policies/ensure-that-s3-bucket-has-cross-region-replication-enabled
+2026-12-11T22:46:10.9551744Z 
+2026-12-11T22:46:10.9551904Z 		1 | resource "aws_s3_bucket" "antony_terraform_training_task1_bucket" {
+2026-12-11T22:46:10.9552331Z 		2 |   bucket = "antony-terraform-training-task1-bucket"
+2026-12-11T22:46:10.9552600Z 		3 | 
+2026-12-11T22:46:10.9552774Z 		4 |   tags = var.tags
+2026-12-11T22:46:10.9553032Z 		5 | }
+2026-12-11T22:46:10.9553160Z 
+2026-12-11T22:46:10.9553348Z Check: CKV2_AWS_61: "Ensure that an S3 bucket has a lifecycle configuration"
+2026-12-11T22:46:10.9553797Z 	FAILED for resource: aws_s3_bucket.antony_terraform_training_task1_bucket
+2026-12-11T22:46:10.9554435Z ##[error]	File: /s3_bucket.tf:1-5
+2026-12-11T22:46:10.9555296Z 	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-logging-policies/bc-aws-2-61
+2026-12-11T22:46:10.9555759Z 
+2026-12-11T22:46:10.9555917Z 		1 | resource "aws_s3_bucket" "antony_terraform_training_task1_bucket" {
+2026-12-11T22:46:10.9556331Z 		2 |   bucket = "antony-terraform-training-task1-bucket"
+2026-12-11T22:46:10.9556602Z 		3 | 
+2026-12-11T22:46:10.9556774Z 		4 |   tags = var.tags
+2026-12-11T22:46:10.9556997Z 		5 | }
+2026-12-11T22:46:10.9557128Z 
+2026-12-11T22:46:10.9557834Z Check: CKV_AWS_18: "Ensure the S3 bucket has access logging enabled"
+2026-12-11T22:46:10.9558312Z 	FAILED for resource: aws_s3_bucket.antony_terraform_training_task1_bucket
+2026-12-11T22:46:10.9558912Z ##[error]	File: /s3_bucket.tf:1-5
+2026-12-11T22:46:10.9559799Z 	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/s3-policies/s3-13-enable-logging
+2026-12-11T22:46:10.9560375Z 
+2026-12-11T22:46:10.9560531Z 		1 | resource "aws_s3_bucket" "antony_terraform_training_task1_bucket" {
+2026-12-11T22:46:10.9560951Z 		2 |   bucket = "antony-terraform-training-task1-bucket"
+2026-12-11T22:46:10.9561205Z 		3 | 
+2026-12-11T22:46:10.9561373Z 		4 |   tags = var.tags
+2026-12-11T22:46:10.9561622Z 		5 | }
+2026-12-11T22:46:10.9561718Z 
+2026-12-11T22:46:10.9561890Z Check: CKV_AWS_145: "Ensure that S3 buckets are encrypted with KMS by default"
+2026-12-11T22:46:10.9562375Z 	FAILED for resource: aws_s3_bucket.antony_terraform_training_task1_bucket
+2026-12-11T22:46:10.9562938Z ##[error]	File: /s3_bucket.tf:1-5
+2026-12-11T22:46:10.9563995Z 	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-general-policies/ensure-that-s3-buckets-are-encrypted-with-kms-by-default
+2026-12-11T22:46:10.9564510Z 
+2026-12-11T22:46:10.9564734Z 		1 | resource "aws_s3_bucket" "antony_terraform_training_task1_bucket" {
+2026-12-11T22:46:10.9565083Z 		2 |   bucket = "antony-terraform-training-task1-bucket"
+2026-12-11T22:46:10.9565336Z 		3 | 
+2026-12-11T22:46:10.9565570Z 		4 |   tags = var.tags
+2026-12-11T22:46:10.9565755Z 		5 | }
+2026-12-11T22:46:11.0795240Z ##[group]Run actions/github-script@ed597411d8f924073f98dfc5c65a23a2325f34cd
+2026-12-11T22:46:11.0795568Z with:
+2026-12-11T22:46:11.0795755Z   result-encoding: string
+2026-12-11T22:46:11.0796865Z   script: const labels = await github.rest.issues.listLabelsOnIssue({
+  owner: context.repo.owner,
+  repo: context.repo.repo,
+  issue_number: context.issue.number,
+})
+
+const overrideStaticAnalysis = labels.data.find(label => {
+  return label.name === 'override-static-analysis'
+})
+
+if (overrideStaticAnalysis) {
+  console.log('Found label')
+  return "true"
+} else {
+  console.log('Did not find label')
+  return "false"
+}
+
+2026-12-11T22:46:11.0799852Z   github-token: ***
+2026-12-11T22:46:11.0800051Z   debug: false
+2026-12-11T22:46:11.0800263Z   user-agent: actions/github-script
+2026-12-11T22:46:11.0800485Z   retries: 0
+2026-12-11T22:46:11.0800690Z   retry-exempt-status-codes: 400,401,403,404,422
+2026-12-11T22:46:11.0800933Z env:
+2026-12-11T22:46:11.0801352Z   working-directory: terraform/aws/analytical-platform-data-engineering-sandbox-a/antony-terraform-training/task1
+2026-12-11T22:46:11.0807910Z   CHECKOV_RESULTS: terraform scan results:
+
+Passed checks: 11, Failed checks: 5, Skipped checks: 0
+
+Check: CKV2_AWS_62: "Ensure S3 buckets should have event notifications enabled"
+	FAILED for resource: aws_s3_bucket.antony_terraform_training_task1_bucket
+	File: /s3_bucket.tf:1-5
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-logging-policies/bc-aws-2-62
+
+		1 | resource "aws_s3_bucket" "antony_terraform_training_task1_bucket" {
+		2 |   bucket = "antony-terraform-training-task1-bucket"
+		3 | 
+		4 |   tags = var.tags
+		5 | }
+
+Check: CKV_AWS_144: "Ensure that S3 bucket has cross-region replication enabled"
+	FAILED for resource: aws_s3_bucket.antony_terraform_training_task1_bucket
+	File: /s3_bucket.tf:1-5
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-general-policies/ensure-that-s3-bucket-has-cross-region-replication-enabled
+
+		1 | resource "aws_s3_bucket" "antony_terraform_training_task1_bucket" {
+		2 |   bucket = "antony-terraform-training-task1-bucket"
+		3 | 
+		4 |   tags = var.tags
+		5 | }
+
+Check: CKV2_AWS_61: "Ensure that an S3 bucket has a lifecycle configuration"
+	FAILED for resource: aws_s3_bucket.antony_terraform_training_task1_bucket
+	File: /s3_bucket.tf:1-5
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-logging-policies/bc-aws-2-61
+
+		1 | resource "aws_s3_bucket" "antony_terraform_training_task1_bucket" {
+		2 |   bucket = "antony-terraform-training-task1-bucket"
+		3 | 
+		4 |   tags = var.tags
+		5 | }
+
+Check: CKV_AWS_18: "Ensure the S3 bucket has access logging enabled"
+	FAILED for resource: aws_s3_bucket.antony_terraform_training_task1_bucket
+	File: /s3_bucket.tf:1-5
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/s3-policies/s3-13-enable-logging
+
+		1 | resource "aws_s3_bucket" "antony_terraform_training_task1_bucket" {
+		2 |   bucket = "antony-terraform-training-task1-bucket"
+		3 | 
+		4 |   tags = var.tags
+		5 | }
+
+Check: CKV_AWS_145: "Ensure that S3 buckets are encrypted with KMS by default"
+	FAILED for resource: aws_s3_bucket.antony_terraform_training_task1_bucket
+	File: /s3_bucket.tf:1-5
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-general-policies/ensure-that-s3-buckets-are-encrypted-with-kms-by-default
+
+		1 | resource "aws_s3_bucket" "antony_terraform_training_task1_bucket" {
+		2 |   bucket = "antony-terraform-training-task1-bucket"
+		3 | 
+		4 |   tags = var.tags
+		5 | }
+2026-12-11T22:46:11.0814425Z ##[endgroup]
+2026-12-11T22:46:11.4472744Z Did not find label
+2026-12-11T22:46:11.5526632Z ##[group]Run actions/github-script@ed597411d8f924073f98dfc5c65a23a2325f34cd
+2026-12-11T22:46:11.5526977Z with:
+2026-12-11T22:46:11.5529929Z   script: const marker = `${process.env.COMPONENT}_static_analysis`;
+const output = `### Terraform Component 🧱: \`${process.env.COMPONENT}\`
+#### Checkov 🛂: \`${process.env.CHECKOV_OUTCOME}\`
+#### Static Analysis Override Label 🏷️: \`${process.env.STATIC_ANALYSIS_OVERRIDE}\`
+
+*Pusher: @${process.env.PUSHER}, Action: \`${process.env.EVENT_NAME}\`, Working Directory: \`${process.env.WORKING_DIRECTORY}\`, Workflow: \`${process.env.WORKFLOW_NAME}\`, Marker: \`${marker}\`*`;
+
+const { data: comments } = await github.rest.issues.listComments({
+  owner: context.repo.owner,
+  repo: context.repo.repo,
+  issue_number: context.issue.number,
+})
+
+const botComment = comments.find(comment => {
+  return comment.user.type === 'Bot' && comment.body.includes(marker)
+})
+
+if (botComment) {
+  github.rest.issues.updateComment({
+    owner: context.repo.owner,
+    repo: context.repo.repo,
+    comment_id: botComment.id,
+    body: output
+  })
+} else {
+  github.rest.issues.createComment({
+    issue_number: context.issue.number,
+    owner: context.repo.owner,
+    repo: context.repo.repo,
+    body: output
+  })
+}
+
+2026-12-11T22:46:11.5534406Z   github-token: ***
+2026-12-11T22:46:11.5534613Z   debug: false
+2026-12-11T22:46:11.5534805Z   user-agent: actions/github-script
+2026-12-11T22:46:11.5535036Z   result-encoding: json
+2026-12-11T22:46:11.5535233Z   retries: 0
+2026-12-11T22:46:11.5535435Z   retry-exempt-status-codes: 400,401,403,404,422
+2026-12-11T22:46:11.5535674Z env:
+2026-12-11T22:46:11.5536066Z   working-directory: terraform/aws/analytical-platform-data-engineering-sandbox-a/antony-terraform-training/task1
+2026-12-11T22:46:11.5542909Z   CHECKOV_RESULTS: terraform scan results:
+
+Passed checks: 11, Failed checks: 5, Skipped checks: 0
+
+Check: CKV2_AWS_62: "Ensure S3 buckets should have event notifications enabled"
+	FAILED for resource: aws_s3_bucket.antony_terraform_training_task1_bucket
+	File: /s3_bucket.tf:1-5
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-logging-policies/bc-aws-2-62
+
+		1 | resource "aws_s3_bucket" "antony_terraform_training_task1_bucket" {
+		2 |   bucket = "antony-terraform-training-task1-bucket"
+		3 | 
+		4 |   tags = var.tags
+		5 | }
+
+Check: CKV_AWS_144: "Ensure that S3 bucket has cross-region replication enabled"
+	FAILED for resource: aws_s3_bucket.antony_terraform_training_task1_bucket
+	File: /s3_bucket.tf:1-5
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-general-policies/ensure-that-s3-bucket-has-cross-region-replication-enabled
+
+		1 | resource "aws_s3_bucket" "antony_terraform_training_task1_bucket" {
+		2 |   bucket = "antony-terraform-training-task1-bucket"
+		3 | 
+		4 |   tags = var.tags
+		5 | }
+
+Check: CKV2_AWS_61: "Ensure that an S3 bucket has a lifecycle configuration"
+	FAILED for resource: aws_s3_bucket.antony_terraform_training_task1_bucket
+	File: /s3_bucket.tf:1-5
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-logging-policies/bc-aws-2-61
+
+		1 | resource "aws_s3_bucket" "antony_terraform_training_task1_bucket" {
+		2 |   bucket = "antony-terraform-training-task1-bucket"
+		3 | 
+		4 |   tags = var.tags
+		5 | }
+
+Check: CKV_AWS_18: "Ensure the S3 bucket has access logging enabled"
+	FAILED for resource: aws_s3_bucket.antony_terraform_training_task1_bucket
+	File: /s3_bucket.tf:1-5
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/s3-policies/s3-13-enable-logging
+
+		1 | resource "aws_s3_bucket" "antony_terraform_training_task1_bucket" {
+		2 |   bucket = "antony-terraform-training-task1-bucket"
+		3 | 
+		4 |   tags = var.tags
+		5 | }
+
+Check: CKV_AWS_145: "Ensure that S3 buckets are encrypted with KMS by default"
+	FAILED for resource: aws_s3_bucket.antony_terraform_training_task1_bucket
+	File: /s3_bucket.tf:1-5
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-general-policies/ensure-that-s3-buckets-are-encrypted-with-kms-by-default
+
+		1 | resource "aws_s3_bucket" "antony_terraform_training_task1_bucket" {
+		2 |   bucket = "antony-terraform-training-task1-bucket"
+		3 | 
+		4 |   tags = var.tags
+		5 | }
+2026-12-11T22:46:11.5549666Z   COMPONENT: aws-analytical-platform-data-engineering-sandbox-a-antony-terraform-training-task1
+2026-12-11T22:46:11.5550098Z   CHECKOV_OUTCOME: failure
+2026-12-11T22:46:11.5550307Z   STATIC_ANALYSIS_OVERRIDE: false
+2026-12-11T22:46:11.5550521Z   PUSHER: raghavvidya
+2026-12-11T22:46:11.5550716Z   EVENT_NAME: pull_request
+2026-12-11T22:46:11.5551119Z   WORKING_DIRECTORY: terraform/aws/analytical-platform-data-engineering-sandbox-a/antony-terraform-training/task1
+2026-12-11T22:46:11.5551549Z   WORKFLOW_NAME: Terraform
+2026-12-11T22:46:11.5551745Z ##[endgroup]
+2026-12-11T22:46:12.5021719Z ##[group]Run failBuild=false
+2026-12-11T22:46:12.5022134Z [36;1mfailBuild=false[0m
+2026-12-11T22:46:12.5022486Z [36;1m[0m
+2026-12-11T22:46:12.5022883Z [36;1mif [[ "${CHECKOV_OUTCOME}" != "success" ]] && [[ "${TRIGGERING_ACTOR}" == "dependabot[bot]" ]]; then[0m
+2026-12-11T22:46:12.5023519Z [36;1m  echo "OVERRIDDEN (Dependabot): Terraform Static Analysis - Checkov" >>"${GITHUB_STEP_SUMMARY}"[0m
+2026-12-11T22:46:12.5024116Z [36;1melif [[ "${CHECKOV_OUTCOME}" != "success" ]] && [[ "${STATIC_ANALYSIS_OVERRIDE}" == "false" ]]; then[0m
+2026-12-11T22:46:12.5024607Z [36;1m  export failBuild=true[0m
+2026-12-11T22:46:12.5025069Z [36;1m  echo "FAIL: Terraform Static Analysis - Checkov" >>"${GITHUB_STEP_SUMMARY}"[0m
+2026-12-11T22:46:12.5025606Z [36;1melif [[ "${CHECKOV_OUTCOME}" != "success" ]] && [[ "${STATIC_ANALYSIS_OVERRIDE}" == "true" ]]; then[0m
+2026-12-11T22:46:12.5026380Z [36;1m  echo "OVERRIDDEN (by label): Terraform Static Analysis - Checkov" >>"${GITHUB_STEP_SUMMARY}"[0m
+2026-12-11T22:46:12.5026910Z [36;1melif [[ "${CHECKOV_OUTCOME}" == "success" ]]; then[0m
+2026-12-11T22:46:12.5027953Z [36;1m  echo "PASS: Terraform Static Analysis - Checkov" >>"${GITHUB_STEP_SUMMARY}"[0m
+2026-12-11T22:46:12.5028531Z [36;1mfi[0m
+2026-12-11T22:46:12.5028790Z [36;1m[0m
+2026-12-11T22:46:12.5029114Z [36;1mif [[ "${failBuild}" == "true" ]]; then[0m
+2026-12-11T22:46:12.5043859Z [36;1m  exit 1[0m
+2026-12-11T22:46:12.5044089Z [36;1mfi[0m
+2026-12-11T22:46:12.5073904Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-11T22:46:12.5074196Z env:
+2026-12-11T22:46:12.5074593Z   working-directory: terraform/aws/analytical-platform-data-engineering-sandbox-a/antony-terraform-training/task1
+2026-12-11T22:46:12.5081437Z   CHECKOV_RESULTS: terraform scan results:
+
+Passed checks: 11, Failed checks: 5, Skipped checks: 0
+
+Check: CKV2_AWS_62: "Ensure S3 buckets should have event notifications enabled"
+	FAILED for resource: aws_s3_bucket.antony_terraform_training_task1_bucket
+	File: /s3_bucket.tf:1-5
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-logging-policies/bc-aws-2-62
+
+		1 | resource "aws_s3_bucket" "antony_terraform_training_task1_bucket" {
+		2 |   bucket = "antony-terraform-training-task1-bucket"
+		3 | 
+		4 |   tags = var.tags
+		5 | }
+
+Check: CKV_AWS_144: "Ensure that S3 bucket has cross-region replication enabled"
+	FAILED for resource: aws_s3_bucket.antony_terraform_training_task1_bucket
+	File: /s3_bucket.tf:1-5
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-general-policies/ensure-that-s3-bucket-has-cross-region-replication-enabled
+
+		1 | resource "aws_s3_bucket" "antony_terraform_training_task1_bucket" {
+		2 |   bucket = "antony-terraform-training-task1-bucket"
+		3 | 
+		4 |   tags = var.tags
+		5 | }
+
+Check: CKV2_AWS_61: "Ensure that an S3 bucket has a lifecycle configuration"
+	FAILED for resource: aws_s3_bucket.antony_terraform_training_task1_bucket
+	File: /s3_bucket.tf:1-5
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-logging-policies/bc-aws-2-61
+
+		1 | resource "aws_s3_bucket" "antony_terraform_training_task1_bucket" {
+		2 |   bucket = "antony-terraform-training-task1-bucket"
+		3 | 
+		4 |   tags = var.tags
+		5 | }
+
+Check: CKV_AWS_18: "Ensure the S3 bucket has access logging enabled"
+	FAILED for resource: aws_s3_bucket.antony_terraform_training_task1_bucket
+	File: /s3_bucket.tf:1-5
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/s3-policies/s3-13-enable-logging
+
+		1 | resource "aws_s3_bucket" "antony_terraform_training_task1_bucket" {
+		2 |   bucket = "antony-terraform-training-task1-bucket"
+		3 | 
+		4 |   tags = var.tags
+		5 | }
+
+Check: CKV_AWS_145: "Ensure that S3 buckets are encrypted with KMS by default"
+	FAILED for resource: aws_s3_bucket.antony_terraform_training_task1_bucket
+	File: /s3_bucket.tf:1-5
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-general-policies/ensure-that-s3-buckets-are-encrypted-with-kms-by-default
+
+		1 | resource "aws_s3_bucket" "antony_terraform_training_task1_bucket" {
+		2 |   bucket = "antony-terraform-training-task1-bucket"
+		3 | 
+		4 |   tags = var.tags
+		5 | }
+2026-12-11T22:46:12.5087998Z   CHECKOV_OUTCOME: failure
+2026-12-11T22:46:12.5088216Z   TRIGGERING_ACTOR: raghavvidya
+2026-12-11T22:46:12.5088444Z   STATIC_ANALYSIS_OVERRIDE: false
+2026-12-11T22:46:12.5088656Z ##[endgroup]
+2026-12-11T22:46:12.5140090Z ##[error]Process completed with exit code 1.
+2026-12-11T22:46:12.5221273Z Post job cleanup.
+2026-12-11T22:46:12.5893236Z [command]/usr/bin/git version
+2026-12-11T22:46:12.5957605Z git version 2.56.1
+2026-12-11T22:46:12.5986384Z Temporarily overriding HOME='/home/runner/work/_temp/cfa23cbf-9430-4ed9-a7c2-d7025d8ff64e' before making global git config changes
+2026-12-11T22:46:12.5987501Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-11T22:46:12.5990665Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/analytical-platform/analytical-platform
+2026-12-11T22:46:12.6017087Z Removing SSH command configuration
+2026-12-11T22:46:12.6022177Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-11T22:46:12.6050463Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-11T22:46:12.6286608Z Removing HTTP extra header
+2026-12-11T22:46:12.6291365Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-11T22:46:12.6322005Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-11T22:46:12.6554183Z Removing includeIf entries pointing to credentials config files
+2026-12-11T22:46:12.6561268Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-11T22:46:12.6590145Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-11T22:46:12.6956409Z Cleaning up orphan processes

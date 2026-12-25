@@ -1,0 +1,24 @@
+… [136 lines elided] …
+==3271==ERROR: LeakSanitizer: detected memory leaks
+Direct leak of 16 byte(s) in 1 object(s) allocated from:
+    #0 0x55673635e2a1 in operator new[](unsigned long) (/home/runner/work/assimp/assimp/build/bin/unit+0x38d2a1) (BuildId: 9eab3b07ecf462815c2a7803155f634bc0fefcf0)
+    #1 0x7f7c4f479dc4 in Assimp::MS3DImporter::InternReadFile(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>> const&, aiScene*, Assimp::IOSystem*) /home/runner/work/assimp/assimp/code/AssetLib/MS3D/MS3DLoader.cpp:619:27
+    #2 0x7f7c4ed37b31 in Assimp::BaseImporter::ReadFile(Assimp::Importer*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>> const&, Assimp::IOSystem*) /home/runner/work/assimp/assimp/code/Common/BaseImporter.cpp:127:9
+    #3 0x7f7c4ed79ce6 in Assimp::Importer::ReadFile(char const*, unsigned int) /home/runner/work/assimp/assimp/code/Common/Importer.cpp:711:30
+    #4 0x556736488965 in utMS3DImporter_importDuplicateJointNames_Test::TestBody() /home/runner/work/assimp/assimp/test/unit/utMS3DImportExport.cpp:83:37
+    #5 0x55673684602d in void testing::internal::HandleSehExceptionsInMethodIfSupported<testing::Test, void>(testing::Test*, void (testing::Test::*)(), char const*) /home/runner/work/assimp/assimp/contrib/googletest/googletest/src/gtest.cc:2612:10
+    #6 0x55673680e035 in void testing::internal::HandleExceptionsInMethodIfSupported<testing::Test, void>(testing::Test*, void (testing::Test::*)(), char const*) /home/runner/work/assimp/assimp/contrib/googletest/googletest/src/gtest.cc:2648:14
+    #7 0x5567367c4e1d in testing::Test::Run() /home/runner/work/assimp/assimp/contrib/googletest/googletest/src/gtest.cc:2687:5
+    #8 0x5567367c682a in testing::TestInfo::Run() /home/runner/work/assimp/assimp/contrib/googletest/googletest/src/gtest.cc:2836:11
+    #9 0x5567367c7bcc in testing::TestSuite::Run() /home/runner/work/assimp/assimp/contrib/googletest/googletest/src/gtest.cc:3015:30
+    #10 0x5567367e9ed8 in testing::internal::UnitTestImpl::RunAllTests() /home/runner/work/assimp/assimp/contrib/googletest/googletest/src/gtest.cc:5920:44
+    #11 0x556736852b1d in bool testing::internal::HandleSehExceptionsInMethodIfSupported<testing::internal::UnitTestImpl, bool>(testing::internal::UnitTestImpl*, bool (testing::internal::UnitTestImpl::*)(), char const*) /home/runner/work/assimp/assimp/contrib/googletest/googletest/src/gtest.cc:2612:10
+    #12 0x5567368134ea in bool testing::internal::HandleExceptionsInMethodIfSupported<testing::internal::UnitTestImpl, bool>(testing::internal::UnitTestImpl*, bool (testing::internal::UnitTestImpl::*)(), char const*) /home/runner/work/assimp/assimp/contrib/googletest/googletest/src/gtest.cc:2648:14
+    #13 0x5567367e92bb in testing::UnitTest::Run() /home/runner/work/assimp/assimp/contrib/googletest/googletest/src/gtest.cc:5484:10
+    #14 0x55673635f840 in RUN_ALL_TESTS() /home/runner/work/assimp/assimp/contrib/googletest/googletest/include/gtest/gtest.h:2317:73
+    #15 0x55673635f7a9 in main /home/runner/work/assimp/assimp/test/unit/Main.cpp:24:18
+    #16 0x7f7c4e02a8c0  (/usr/lib/x86_64-linux-gnu/libc.so.6+0x2a8c0) (BuildId: 59404906d6b64e1a5560431434746ec88c2237dc)
+    #17 0x7f7c4e02a9d7 in __libc_start_main (/usr/lib/x86_64-linux-gnu/libc.so.6+0x2a9d7) (BuildId: 59404906d6b64e1a5560431434746ec88c2237dc)
+    #18 0x556736235ff4 in _start (/home/runner/work/assimp/assimp/build/bin/unit+0x264ff4) (BuildId: 9eab3b07ecf462815c2a7803155f634bc0fefcf0)
+SUMMARY: AddressSanitizer: 16 byte(s) leaked in 1 allocation(s).
+… [35 lines elided] …

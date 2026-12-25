@@ -1,0 +1,260 @@
+﻿2026-12-22T11:20:21.7007985Z Current runner version: '2.338.2'
+2026-12-22T11:20:21.7030210Z ##[group]Runner Image Provisioner
+2026-12-22T11:20:21.7031091Z Hosted Compute Agent
+2026-12-22T11:20:21.7031574Z Version: 20261111.635
+2026-12-22T11:20:21.7032150Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-22T11:20:21.7032764Z Build Date: 2026-11-11T01:49:01Z
+2026-12-22T11:20:21.7033326Z Worker ID: {a3a7dc84-f02a-476c-bb0f-89dae43da5b3}
+2026-12-22T11:20:21.7033945Z Region: centralus
+2026-12-22T11:20:21.7034403Z Cloud: Azure
+2026-12-22T11:20:21.7034821Z ##[endgroup]
+2026-12-22T11:20:21.7035954Z ##[group]Operating System
+2026-12-22T11:20:21.7036455Z Ubuntu
+2026-12-22T11:20:21.7036890Z 24.04.5
+2026-12-22T11:20:21.7037341Z LTS
+2026-12-22T11:20:21.7037771Z ##[endgroup]
+2026-12-22T11:20:21.7038242Z ##[group]Runner Image
+2026-12-22T11:20:21.7038734Z Image: ubuntu-24.04
+2026-12-22T11:20:21.7039221Z Version: 20261129.29.1
+2026-12-22T11:20:21.7040636Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+2026-12-22T11:20:21.7041899Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+2026-12-22T11:20:21.7042679Z ##[endgroup]
+2026-12-22T11:20:21.7043684Z ##[group]GITHUB_TOKEN Permissions
+2026-12-22T11:20:21.7045477Z Contents: read
+2026-12-22T11:20:21.7045950Z Metadata: read
+2026-12-22T11:20:21.7046419Z PullRequests: read
+2026-12-22T11:20:21.7046972Z ##[endgroup]
+2026-12-22T11:20:21.7048703Z Secret source: None
+2026-12-22T11:20:21.7049481Z Cache mode: write
+2026-12-22T11:20:21.7050529Z Prepare workflow directory
+2026-12-22T11:20:21.7512201Z Prepare all required actions
+2026-12-22T11:20:21.7576139Z Getting action download info
+2026-12-22T11:20:22.1261567Z Download action repository 'actions/checkout@v7' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+2026-12-22T11:20:22.2865973Z Download action repository 'parkerbxyz/suggest-changes@v3' (SHA:e24c62a5a3235e6090721c7b0355b825a3a4ba9a)
+2026-12-22T11:20:22.7712119Z Complete job name: Check code formatting
+2026-12-22T11:20:22.8162426Z ##[group]Checking docker version
+2026-12-22T11:20:22.8173726Z ##[command]/usr/bin/docker version --format '{{.Server.APIVersion}}'
+2026-12-22T11:20:22.8900783Z '1.48'
+2026-12-22T11:20:22.8909199Z Docker daemon API version: '1.48'
+2026-12-22T11:20:22.8911075Z ##[command]/usr/bin/docker version --format '{{.Client.APIVersion}}'
+2026-12-22T11:20:22.9076382Z '1.48'
+2026-12-22T11:20:22.9088796Z Docker client API version: '1.48'
+2026-12-22T11:20:22.9094550Z ##[endgroup]
+2026-12-22T11:20:22.9097776Z ##[group]Clean up resources from previous jobs
+2026-12-22T11:20:22.9103259Z ##[command]/usr/bin/docker ps --all --quiet --no-trunc --filter "label=7dfb4b"
+2026-12-22T11:20:22.9241643Z ##[command]/usr/bin/docker network prune --force --filter "label=7dfb4b"
+2026-12-22T11:20:22.9369080Z ##[endgroup]
+2026-12-22T11:20:22.9370025Z ##[group]Create local container network
+2026-12-22T11:20:22.9378945Z ##[command]/usr/bin/docker network create --label 7dfb4b github_network_3962738694eb44f78006da0511e57a49
+2026-12-22T11:20:22.9829310Z 4c88b7adcc09d624dbbdded2eef63e93dec7ef42ae947d33142b1b27d6ae97d7
+2026-12-22T11:20:22.9841011Z ##[endgroup]
+2026-12-22T11:20:22.9863884Z ##[group]Starting job container
+2026-12-22T11:20:22.9886620Z ##[command]/usr/bin/docker --config /home/runner/work/_temp/.docker_17dee990-6305-4b50-b7f9-c11d3aa6b29c login ghcr.io -u CookiePLMonster --password-stdin
+2026-12-22T11:20:23.5450787Z ##[command]/usr/bin/docker --config /home/runner/work/_temp/.docker_17dee990-6305-4b50-b7f9-c11d3aa6b29c pull ghcr.io/openrct2/openrct2-build:26-format
+2026-12-22T11:20:24.4107726Z 26-format: Pulling from openrct2/openrct2-build
+2026-12-22T11:20:24.4111886Z 589002ba0eae: Pulling fs layer
+2026-12-22T11:20:24.4112763Z 951343d7dfc1: Pulling fs layer
+2026-12-22T11:20:24.7060228Z 589002ba0eae: Download complete
+2026-12-22T11:20:24.8023584Z 589002ba0eae: Pull complete
+2026-12-22T11:20:28.0605749Z 951343d7dfc1: Verifying Checksum
+2026-12-22T11:20:28.0606517Z 951343d7dfc1: Download complete
+2026-12-22T11:20:33.1205051Z 951343d7dfc1: Pull complete
+2026-12-22T11:20:33.1244840Z Digest: sha256:00000000000000000000000000000000
+2026-12-22T11:20:33.1259191Z Status: Downloaded newer image for ghcr.io/openrct2/openrct2-build:26-format
+2026-12-22T11:20:33.1270978Z ghcr.io/openrct2/openrct2-build:26-format
+2026-12-22T11:20:33.1343208Z ##[command]/usr/bin/docker create --name d595e550dce749e39494dceef555cefb_ghcrioopenrct2openrct2build26format_415e18 --label 7dfb4b --workdir /__w/OpenRCT2/OpenRCT2 --network github_network_3962738694eb44f78006da0511e57a49  -e "HOME=/github/home" -e GITHUB_ACTIONS=true -e CI=true -v "/var/run/docker.sock":"/var/run/docker.sock" -v "/home/runner/work":"/__w" -v "/home/runner/actions-runner/cached/2.338.2/externals":"/__e":ro -v "/home/runner/work/_temp":"/__w/_temp" -v "/home/runner/work/_actions":"/__w/_actions" -v "/opt/hostedtoolcache":"/__t" -v "/home/runner/work/_temp/_github_home":"/github/home" -v "/home/runner/work/_temp/_github_workflow":"/github/workflow" --entrypoint "tail" ghcr.io/openrct2/openrct2-build:26-format "-f" "/dev/null"
+2026-12-22T11:20:33.1641090Z daaa56a1673b9ed4ae062e7cd522c8ac8120382d7b03c0a41826cd39ff51d4ac
+2026-12-22T11:20:33.1658799Z ##[command]/usr/bin/docker start daaa56a1673b9ed4ae062e7cd522c8ac8120382d7b03c0a41826cd39ff51d4ac
+2026-12-22T11:20:33.3146662Z daaa56a1673b9ed4ae062e7cd522c8ac8120382d7b03c0a41826cd39ff51d4ac
+2026-12-22T11:20:33.3161716Z ##[command]/usr/bin/docker ps --all --filter id=daaa56a1673b9ed4ae062e7cd522c8ac8120382d7b03c0a41826cd39ff51d4ac --filter status=running --no-trunc --format "{{.ID}} {{.Status}}"
+2026-12-22T11:20:33.3281229Z daaa56a1673b9ed4ae062e7cd522c8ac8120382d7b03c0a41826cd39ff51d4ac Up Less than a second
+2026-12-22T11:20:33.3296467Z ##[command]/usr/bin/docker inspect --format "{{range .Config.Env}}{{println .}}{{end}}" daaa56a1673b9ed4ae062e7cd522c8ac8120382d7b03c0a41826cd39ff51d4ac
+2026-12-22T11:20:33.3413134Z HOME=/github/home
+2026-12-22T11:20:33.3413547Z GITHUB_ACTIONS=true
+2026-12-22T11:20:33.3414304Z CI=true
+2026-12-22T11:20:33.3414734Z PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+2026-12-22T11:20:33.3429496Z ##[endgroup]
+2026-12-22T11:20:33.3437506Z ##[group]Waiting for all services to be ready
+2026-12-22T11:20:33.3438979Z ##[endgroup]
+2026-12-22T11:20:33.3676032Z ##[group]Run actions/checkout@v7
+2026-12-22T11:20:33.3676561Z with:
+2026-12-22T11:20:33.3676975Z   repository: OpenRCT2/OpenRCT2
+2026-12-22T11:20:33.3679096Z   token: ***
+2026-12-22T11:20:33.3679435Z   ssh-strict: true
+2026-12-22T11:20:33.3679942Z   ssh-user: git
+2026-12-22T11:20:33.3680285Z   persist-credentials: true
+2026-12-22T11:20:33.3680667Z   clean: true
+2026-12-22T11:20:33.3680992Z   sparse-checkout-cone-mode: true
+2026-12-22T11:20:33.3681324Z   fetch-depth: 1
+2026-12-22T11:20:33.3681660Z   fetch-tags: false
+2026-12-22T11:20:33.3681970Z   show-progress: true
+2026-12-22T11:20:33.3682320Z   lfs: false
+2026-12-22T11:20:33.3682693Z   submodules: false
+2026-12-22T11:20:33.3682990Z   set-safe-directory: true
+2026-12-22T11:20:33.3683383Z   allow-unsafe-pr-checkout: false
+2026-12-22T11:20:33.3683863Z env:
+2026-12-22T11:20:33.3684185Z   OPENRCT2_BUILD_SERVER: GitHub
+2026-12-22T11:20:33.3684524Z   OPENRCT2_ORG_TOKEN: 
+2026-12-22T11:20:33.3684837Z   BACKTRACE_IO_TOKEN: 
+2026-12-22T11:20:33.3685252Z   OPENRCT2_VERSION: 0.5.8
+2026-12-22T11:20:33.3685565Z ##[endgroup]
+2026-12-22T11:20:33.3740812Z ##[command]/usr/bin/docker exec  daaa56a1673b9ed4ae062e7cd522c8ac8120382d7b03c0a41826cd39ff51d4ac sh -c "cat /etc/*release | grep ^ID"
+2026-12-22T11:20:37.5356351Z Syncing repository: OpenRCT2/OpenRCT2
+2026-12-22T11:20:37.5357330Z ##[group]Getting Git version info
+2026-12-22T11:20:37.5357601Z Working directory is '/__w/OpenRCT2/OpenRCT2'
+2026-12-22T11:20:37.5358013Z [command]/usr/bin/git version
+2026-12-22T11:20:37.5400894Z git version 2.52.0
+2026-12-22T11:20:37.5422333Z ##[endgroup]
+2026-12-22T11:20:37.5433400Z Temporarily overriding HOME='/__w/_temp/0035ab83-6c7c-4e8b-87aa-706d87327050' before making global git config changes
+2026-12-22T11:20:37.5434942Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-22T11:20:37.5438044Z [command]/usr/bin/git config --global --add safe.directory /__w/OpenRCT2/OpenRCT2
+2026-12-22T11:20:37.5460957Z Deleting the contents of '/__w/OpenRCT2/OpenRCT2'
+2026-12-22T11:20:37.5463598Z ##[group]Determining repository object format
+2026-12-22T11:20:37.5464711Z ##[endgroup]
+2026-12-22T11:20:37.5465296Z ##[group]Initializing the repository
+2026-12-22T11:20:37.5468267Z [command]/usr/bin/git init /__w/OpenRCT2/OpenRCT2
+2026-12-22T11:20:37.5502129Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-22T11:20:37.5502843Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-22T11:20:37.5503687Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-22T11:20:37.5504536Z hint: call:
+2026-12-22T11:20:37.5504911Z hint:
+2026-12-22T11:20:37.5505263Z hint: 	git config --global init.defaultBranch <name>
+2026-12-22T11:20:37.5505660Z hint:
+2026-12-22T11:20:37.5506018Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-22T11:20:37.5506634Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-22T11:20:37.5507106Z hint:
+2026-12-22T11:20:37.5507356Z hint: 	git branch -m <name>
+2026-12-22T11:20:37.5507652Z hint:
+2026-12-22T11:20:37.5507913Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-22T11:20:37.5508381Z Initialized empty Git repository in /__w/OpenRCT2/OpenRCT2/.git/
+2026-12-22T11:20:37.5511740Z [command]/usr/bin/git remote add origin https://github.com/OpenRCT2/OpenRCT2
+2026-12-22T11:20:37.5536860Z ##[endgroup]
+2026-12-22T11:20:37.5537201Z ##[group]Disabling automatic garbage collection
+2026-12-22T11:20:37.5539947Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-22T11:20:37.5562005Z ##[endgroup]
+2026-12-22T11:20:37.5562433Z ##[group]Setting up auth
+2026-12-22T11:20:37.5562737Z Removing SSH command configuration
+2026-12-22T11:20:37.5567699Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-22T11:20:37.5590400Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-22T11:20:37.5719042Z Removing HTTP extra header
+2026-12-22T11:20:37.5723759Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-22T11:20:37.5744347Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-22T11:20:37.5871112Z Removing includeIf entries pointing to credentials config files
+2026-12-22T11:20:37.5876943Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-22T11:20:37.5898999Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-22T11:20:37.6031828Z [command]/usr/bin/git config --file /__w/_temp/git-credentials-9e5cfe51-5365-42e8-b685-17c1ffe95b06.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-22T11:20:37.6065849Z [command]/usr/bin/git config --local includeIf.gitdir:/__w/OpenRCT2/OpenRCT2/.git.path /__w/_temp/git-credentials-9e5cfe51-5365-42e8-b685-17c1ffe95b06.config
+2026-12-22T11:20:37.6089164Z [command]/usr/bin/git config --local includeIf.gitdir:/__w/OpenRCT2/OpenRCT2/.git/worktrees/*.path /__w/_temp/git-credentials-9e5cfe51-5365-42e8-b685-17c1ffe95b06.config
+2026-12-22T11:20:37.6111875Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-9e5cfe51-5365-42e8-b685-17c1ffe95b06.config
+2026-12-22T11:20:37.6134004Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-9e5cfe51-5365-42e8-b685-17c1ffe95b06.config
+2026-12-22T11:20:37.6153402Z ##[endgroup]
+2026-12-22T11:20:37.6153870Z ##[group]Fetching the repository
+2026-12-22T11:20:37.6159469Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +f4090ddfb358ec0d70c66c80845356c435d28c17:refs/remotes/pull/27590/merge
+2026-12-22T11:20:40.5222949Z From https://github.com/OpenRCT2/OpenRCT2
+2026-12-22T11:20:40.5223396Z  * [new ref]         f4090ddfb358ec0d70c66c80845356c435d28c17 -> pull/27590/merge
+2026-12-22T11:20:40.5240454Z ##[endgroup]
+2026-12-22T11:20:40.5240963Z ##[group]Determining the checkout info
+2026-12-22T11:20:40.5241834Z ##[endgroup]
+2026-12-22T11:20:40.5246995Z [command]/usr/bin/git sparse-checkout disable
+2026-12-22T11:20:40.5280546Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-22T11:20:40.5300996Z ##[group]Checking out the ref
+2026-12-22T11:20:40.5304579Z [command]/usr/bin/git checkout --progress --force refs/remotes/pull/27590/merge
+2026-12-22T11:20:41.0061248Z Note: switching to 'refs/remotes/pull/27590/merge'.
+2026-12-22T11:20:41.0061578Z 
+2026-12-22T11:20:41.0063240Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-22T11:20:41.0063874Z changes and commit them, and you can discard any commits you make in this
+2026-12-22T11:20:41.0064429Z state without impacting any branches by switching back to a branch.
+2026-12-22T11:20:41.0064757Z 
+2026-12-22T11:20:41.0065003Z If you want to create a new branch to retain commits you create, you may
+2026-12-22T11:20:41.0065531Z do so (now or later) by using -c with the switch command. Example:
+2026-12-22T11:20:41.0065839Z 
+2026-12-22T11:20:41.0065969Z   git switch -c <new-branch-name>
+2026-12-22T11:20:41.0066186Z 
+2026-12-22T11:20:41.0066317Z Or undo this operation with:
+2026-12-22T11:20:41.0066511Z 
+2026-12-22T11:20:41.0066624Z   git switch -
+2026-12-22T11:20:41.0066785Z 
+2026-12-22T11:20:41.0067052Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-22T11:20:41.0067435Z 
+2026-12-22T11:20:41.0067852Z HEAD is now at f4090dd Merge 09389ef55da7e5d10b4f5cc5f54571653111f678 into 411eec39149428596189509e1a959b3accc99c33
+2026-12-22T11:20:41.0081432Z ##[endgroup]
+2026-12-22T11:20:41.0115330Z [command]/usr/bin/git log -1 --format=%H
+2026-12-22T11:20:41.0133779Z f4090ddfb358ec0d70c66c80845356c435d28c17
+2026-12-22T11:20:41.0539357Z ##[group]Run git config --global --add safe.directory $PWD
+2026-12-22T11:20:41.0540106Z [36;1mgit config --global --add safe.directory $PWD[0m
+2026-12-22T11:20:41.0544000Z shell: sh -e {0}
+2026-12-22T11:20:41.0544200Z env:
+2026-12-22T11:20:41.0544392Z   OPENRCT2_BUILD_SERVER: GitHub
+2026-12-22T11:20:41.0544610Z   OPENRCT2_ORG_TOKEN: 
+2026-12-22T11:20:41.0544808Z   BACKTRACE_IO_TOKEN: 
+2026-12-22T11:20:41.0544996Z   OPENRCT2_VERSION: 0.5.8
+2026-12-22T11:20:41.0545196Z ##[endgroup]
+2026-12-22T11:20:41.1050958Z ##[group]Run scripts/check-code-formatting
+2026-12-22T11:20:41.1051278Z [36;1mscripts/check-code-formatting[0m
+2026-12-22T11:20:41.1051624Z shell: sh -e {0}
+2026-12-22T11:20:41.1051807Z env:
+2026-12-22T11:20:41.1052004Z   OPENRCT2_BUILD_SERVER: GitHub
+2026-12-22T11:20:41.1052222Z   OPENRCT2_ORG_TOKEN: 
+2026-12-22T11:20:41.1052406Z   BACKTRACE_IO_TOKEN: 
+2026-12-22T11:20:41.1052593Z   OPENRCT2_VERSION: 0.5.8
+2026-12-22T11:20:41.1052786Z ##[endgroup]
+2026-12-22T11:21:05.1591605Z diff --git a/src/openrct2/actions/peep/StaffHireNewAction.cpp b/src/openrct2/actions/peep/StaffHireNewAction.cpp
+2026-12-22T11:21:05.1592257Z index 8d3547a..b9948c6 100644
+2026-12-22T11:21:05.1592563Z --- a/src/openrct2/actions/peep/StaffHireNewAction.cpp
+2026-12-22T11:21:05.1592937Z +++ b/src/openrct2/actions/peep/StaffHireNewAction.cpp
+2026-12-22T11:21:05.1597755Z @@ -209,7 +209,7 @@ namespace OpenRCT2::GameActions
+2026-12-22T11:21:05.1598053Z              newPeep->staffMowingTimeout = 0;
+2026-12-22T11:21:05.1598421Z              newPeep->patrolInfo = nullptr;
+2026-12-22T11:21:05.1598940Z  
+2026-12-22T11:21:05.1599185Z -            res.setData<StaffHireNewActionResult>(newPeep->id );
+2026-12-22T11:21:05.1599522Z +            res.setData<StaffHireNewActionResult>(newPeep->id);
+2026-12-22T11:21:05.1599987Z          }
+2026-12-22T11:21:05.1600210Z  
+2026-12-22T11:21:05.1600410Z          return res;
+2026-12-22T11:21:05.1639547Z ##[error]Process completed with exit code 1.
+2026-12-22T11:21:05.1733719Z ##[group]Run parkerbxyz/suggest-changes@v3
+2026-12-22T11:21:05.1733969Z with:
+2026-12-22T11:21:05.1734207Z   comment: Please commit the suggested changes from clang-format.
+2026-12-22T11:21:05.1734497Z   event: REQUEST_CHANGES
+2026-12-22T11:21:05.1736284Z   token: ***
+2026-12-22T11:21:05.1736459Z env:
+2026-12-22T11:21:05.1736632Z   OPENRCT2_BUILD_SERVER: GitHub
+2026-12-22T11:21:05.1736841Z   OPENRCT2_ORG_TOKEN: 
+2026-12-22T11:21:05.1737031Z   BACKTRACE_IO_TOKEN: 
+2026-12-22T11:21:05.1737224Z   OPENRCT2_VERSION: 0.5.8
+2026-12-22T11:21:05.1737418Z ##[endgroup]
+2026-12-22T11:21:05.1742522Z ##[command]/usr/bin/docker exec  daaa56a1673b9ed4ae062e7cd522c8ac8120382d7b03c0a41826cd39ff51d4ac sh -c "cat /etc/*release | grep ^ID"
+2026-12-22T11:21:06.6323477Z Suggestions to be included in review: 1
+2026-12-22T11:21:06.6323934Z - src/openrct2/actions/peep/StaffHireNewAction.cpp:212
+2026-12-22T11:21:06.8657158Z ##[error]Resource not accessible by integration - https://docs.github.com/rest/pulls/reviews#create-a-review-for-a-pull-request
+2026-12-22T11:21:06.8844530Z Post job cleanup.
+2026-12-22T11:21:06.8850692Z ##[command]/usr/bin/docker exec  daaa56a1673b9ed4ae062e7cd522c8ac8120382d7b03c0a41826cd39ff51d4ac sh -c "cat /etc/*release | grep ^ID"
+2026-12-22T11:21:07.0540260Z [command]/usr/bin/git version
+2026-12-22T11:21:07.0576779Z git version 2.52.0
+2026-12-22T11:21:07.0608147Z Copying '/github/home/.gitconfig' to '/__w/_temp/8886fa74-82cf-4b66-af5f-1070d4712170/.gitconfig'
+2026-12-22T11:21:07.0618491Z Temporarily overriding HOME='/__w/_temp/8886fa74-82cf-4b66-af5f-1070d4712170' before making global git config changes
+2026-12-22T11:21:07.0620198Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-22T11:21:07.0624680Z [command]/usr/bin/git config --global --add safe.directory /__w/OpenRCT2/OpenRCT2
+2026-12-22T11:21:07.0650117Z Removing SSH command configuration
+2026-12-22T11:21:07.0654717Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-22T11:21:07.0686476Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-22T11:21:07.0849652Z Removing HTTP extra header
+2026-12-22T11:21:07.0854524Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-22T11:21:07.0883255Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-22T11:21:07.1040298Z Removing includeIf entries pointing to credentials config files
+2026-12-22T11:21:07.1044876Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-22T11:21:07.1063659Z includeif.gitdir:/__w/OpenRCT2/OpenRCT2/.git.path
+2026-12-22T11:21:07.1064692Z includeif.gitdir:/__w/OpenRCT2/OpenRCT2/.git/worktrees/*.path
+2026-12-22T11:21:07.1065429Z includeif.gitdir:/github/workspace/.git.path
+2026-12-22T11:21:07.1066308Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-22T11:21:07.1072669Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/__w/OpenRCT2/OpenRCT2/.git.path
+2026-12-22T11:21:07.1087864Z /__w/_temp/git-credentials-9e5cfe51-5365-42e8-b685-17c1ffe95b06.config
+2026-12-22T11:21:07.1096664Z [command]/usr/bin/git config --local --unset includeif.gitdir:/__w/OpenRCT2/OpenRCT2/.git.path \/__w\/_temp\/git\-credentials\-9e5cfe51\-5365\-42e8\-b685\-17c1ffe95b06\.config
+2026-12-22T11:21:07.1128236Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/__w/OpenRCT2/OpenRCT2/.git/worktrees/*.path
+2026-12-22T11:21:07.1145490Z /__w/_temp/git-credentials-9e5cfe51-5365-42e8-b685-17c1ffe95b06.config
+2026-12-22T11:21:07.1587126Z ##[command]/usr/bin/docker rm --force daaa56a1673b9ed4ae062e7cd522c8ac8120382d7b03c0a41826cd39ff51d4ac
+2026-12-22T11:21:08.0142580Z daaa56a1673b9ed4ae062e7cd522c8ac8120382d7b03c0a41826cd39ff51d4ac
+2026-12-22T11:21:08.0165388Z Remove container network: github_network_3962738694eb44f78006da0511e57a49
+2026-12-22T11:21:08.0168846Z ##[command]/usr/bin/docker network rm github_network_3962738694eb44f78006da0511e57a49
+2026-12-22T11:21:08.0931564Z github_network_3962738694eb44f78006da0511e57a49
+2026-12-22T11:21:08.1007609Z Cleaning up orphan processes

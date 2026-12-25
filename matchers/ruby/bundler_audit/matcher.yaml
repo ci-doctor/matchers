@@ -1,0 +1,16 @@
+schema: 1
+id: bundler_audit
+role: gate
+description: >-
+  bundler-audit found a gem in Gemfile.lock with a published advisory - its name, version, CVE or
+  GHSA and the fixed version. A security gate, often a new advisory and not this change.
+tags: [ruby, security]
+match:
+  all:
+    - regex: '^Name: \S+$'
+    - followed_by: {regex: '^(CVE|GHSA|Advisory|Criticality): ', within: 3}
+    - followed_by: {regex: '^Vulnerabilities found!$', within: 500}
+window:
+  while: {regex: '^(Name|Version|CVE|GHSA|Advisory|Criticality|URL|Title|Solution): |^Vulnerabilities found!$'}
+  max_lines: 200
+  condense: {regex: '^(Name|Version|CVE|GHSA|Solution): '}

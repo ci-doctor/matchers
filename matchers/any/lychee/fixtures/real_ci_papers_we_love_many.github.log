@@ -1,0 +1,261 @@
+﻿2026-12-23T20:23:13.6977899Z Current runner version: '2.338.2'
+2026-12-23T20:23:13.7005619Z ##[group]Runner Image Provisioner
+2026-12-23T20:23:13.7006505Z Hosted Compute Agent
+2026-12-23T20:23:13.7007363Z Version: 20261207.648
+2026-12-23T20:23:13.7008076Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+2026-12-23T20:23:13.7008845Z Build Date: 2026-12-07T12:11:09Z
+2026-12-23T20:23:13.7009812Z Worker ID: {eee9a647-9020-4741-9110-a55e4a37a950}
+2026-12-23T20:23:13.7010524Z Region: us-east-1
+2026-12-23T20:23:18.9961511Z   jobSummary: false
+2026-12-23T20:23:18.9961744Z   checkbox: false
+2026-12-23T20:23:18.9961947Z   debug: false
+2026-12-23T20:23:18.9962196Z   fail: true
+2026-12-23T20:23:18.9962435Z   format: markdown
+2026-12-23T20:23:18.9962667Z   output: lychee/out.md
+2026-12-23T20:23:18.9964556Z   token: ***
+2026-12-23T20:23:18.9964847Z   workingDirectory: .
+2026-12-23T20:23:18.9965137Z ##[endgroup]
+2026-12-23T20:23:19.0013390Z ##[start-action display=Set up environment;id=__lycheeverse_lychee-action.__run]
+2026-12-23T20:23:19.0047446Z ##[group]Run # Install into $RUNNER_TEMP (not $HOME) so the install path is stable
+2026-12-23T20:23:19.0048152Z [36;1m# Install into $RUNNER_TEMP (not $HOME) so the install path is stable[0m
+2026-12-23T20:23:19.0048643Z [36;1m# across composite steps. On some runners $HOME is overridden per step[0m
+2026-12-23T20:23:19.0049080Z [36;1m# (e.g. actions/checkout temporarily sets it), which made the PATH[0m
+2026-12-23T20:23:19.0049508Z [36;1m# entry from one step and the install in another step diverge.[0m
+2026-12-23T20:23:19.0050134Z [36;1mecho "$RUNNER_TEMP/lychee/bin" >> "$GITHUB_PATH"[0m
+2026-12-23T20:23:19.0050470Z [36;1mmkdir -p "$RUNNER_TEMP/lychee/bin"[0m
+2026-12-23T20:23:19.4355456Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-23T20:23:19.4355828Z ##[endgroup]
+2026-12-23T20:23:19.4464559Z ##[end-action id=__lycheeverse_lychee-action.__run;outcome=success;conclusion=success;duration_ms=445]
+2026-12-23T20:23:19.4473452Z ##[start-action display=Download and extract lychee in temp directory;id=__lycheeverse_lychee-action.lychee-setup]
+2026-12-23T20:23:19.4490454Z ##[group]Run # Create a temporary directory for downloads and extraction
+2026-12-23T20:23:19.4491039Z [36;1m# Create a temporary directory for downloads and extraction[0m
+2026-12-23T20:23:19.4491390Z [36;1mTEMP_DIR="${RUNNER_TEMP}/lychee-download"[0m
+2026-12-23T20:23:19.4491771Z [36;1mrm -rf "${TEMP_DIR}" && mkdir -p "${TEMP_DIR}"[0m
+2026-12-23T20:23:19.4492063Z [36;1mcd "${TEMP_DIR}"[0m
+2026-12-23T20:23:19.4492298Z [36;1m[0m
+2026-12-23T20:23:19.4492520Z [36;1mARCH=$(uname -m)[0m
+2026-12-23T20:23:19.4492808Z [36;1m# Determine filename and download URL based on version[0m
+2026-12-23T20:23:19.4493198Z [36;1mif [[ "${LYCHEE_VERSION}" =~ ^v0\.0|^v0\.1[0-5]\. ]]; then[0m
+2026-12-23T20:23:19.4493619Z [36;1m  FILENAME="lychee-${LYCHEE_VERSION}-${ARCH}-unknown-linux-gnu.tar.gz"[0m
+2026-12-23T20:23:19.4494170Z [36;1m  DOWNLOAD_URL="https://github.com/lycheeverse/lychee/releases/download/${LYCHEE_VERSION}/${FILENAME}"[0m
+2026-12-23T20:23:19.4494598Z [36;1melse[0m
+2026-12-23T20:23:19.4494875Z [36;1m  FILENAME="lychee-${ARCH}-unknown-linux-gnu.tar.gz"[0m
+2026-12-23T20:23:19.4495355Z [36;1m  if [[ "${LYCHEE_VERSION}" == 'nightly' ]]; then[0m
+2026-12-23T20:23:19.4495796Z [36;1m    DOWNLOAD_URL="https://github.com/lycheeverse/lychee/releases/download/nightly/${FILENAME}"[0m
+2026-12-23T20:23:19.4496218Z [36;1m  elif [[ "${LYCHEE_VERSION}" == 'latest' ]]; then[0m
+2026-12-23T20:23:19.4496694Z [36;1m    DOWNLOAD_URL="https://github.com/lycheeverse/lychee/releases/latest/download/${FILENAME}"[0m
+2026-12-23T20:23:19.4497102Z [36;1m  else[0m
+2026-12-23T20:23:19.4497521Z [36;1m    DOWNLOAD_URL="https://github.com/lycheeverse/lychee/releases/download/lychee-${LYCHEE_VERSION}/${FILENAME}"[0m
+2026-12-23T20:23:19.4497942Z [36;1m  fi[0m
+2026-12-23T20:23:19.4498135Z [36;1mfi[0m
+2026-12-23T20:23:19.4498361Z [36;1m[0m
+2026-12-23T20:23:19.4498620Z [36;1mecho "Downloading from: ${DOWNLOAD_URL}"[0m
+2026-12-23T20:23:19.4498966Z [36;1mcurl -sfLO "${DOWNLOAD_URL}"[0m
+2026-12-23T20:23:19.4499256Z [36;1m[0m
+2026-12-23T20:23:19.4499466Z [36;1mecho "Extracting ${FILENAME}"[0m
+2026-12-23T20:23:19.4500078Z [36;1mtar -xvzf "${FILENAME}"[0m
+2026-12-23T20:23:19.4500364Z [36;1mrm -rv "${FILENAME}"[0m
+2026-12-23T20:23:19.4500600Z [36;1m[0m
+2026-12-23T20:23:19.4500903Z [36;1m# Detect if lychee binary is in a subfolder within the tar.gz[0m
+2026-12-23T20:23:19.4501242Z [36;1mif ! [[ -f "${TEMP_DIR}/lychee" ]]; then[0m
+2026-12-23T20:23:19.4501609Z [36;1m  TEMP_DIR="$(echo "${TEMP_DIR}"/lychee-*)"  # need `echo` to evaluate glob[0m
+2026-12-23T20:23:19.4501981Z [36;1mfi[0m
+2026-12-23T20:23:19.4502207Z [36;1mif ! [[ -f "${TEMP_DIR}/lychee" ]]; then[0m
+2026-12-23T20:23:19.4502596Z [36;1m  echo "Cannot find lychee binary in $TEMP_DIR. Did the archive structure change?" >&2[0m
+2026-12-23T20:23:19.4502960Z [36;1m  exit 1[0m
+2026-12-23T20:23:19.4503181Z [36;1mfi[0m
+2026-12-23T20:23:19.4503393Z [36;1m[0m
+2026-12-23T20:23:19.4503635Z [36;1m# Output temp directory for use in later steps[0m
+2026-12-23T20:23:19.4503976Z [36;1mecho "temp_dir=${TEMP_DIR}" >> $GITHUB_OUTPUT[0m
+2026-12-23T20:23:19.4534881Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-23T20:23:19.4535210Z env:
+2026-12-23T20:23:19.4535441Z   LYCHEE_VERSION: v0.24.2
+2026-12-23T20:23:19.4535687Z ##[endgroup]
+2026-12-23T20:23:19.4634237Z Downloading from: https://github.com/lycheeverse/lychee/releases/download/lychee-v0.24.2/lychee-x86_64-unknown-linux-gnu.tar.gz
+2026-12-23T20:23:19.5430144Z Extracting lychee-x86_64-unknown-linux-gnu.tar.gz
+2026-12-23T20:23:19.5454859Z lychee-x86_64-unknown-linux-gnu/
+2026-12-23T20:23:19.5455259Z lychee-x86_64-unknown-linux-gnu/README.md
+2026-12-23T20:23:19.5455707Z lychee-x86_64-unknown-linux-gnu/docs/
+2026-12-23T20:23:19.5456038Z lychee-x86_64-unknown-linux-gnu/docs/lychee.1
+2026-12-23T20:23:19.5456385Z lychee-x86_64-unknown-linux-gnu/docs/TROUBLESHOOTING.md
+2026-12-23T20:23:19.5456747Z lychee-x86_64-unknown-linux-gnu/docs/PRE_COMMIT.md
+2026-12-23T20:23:19.5457085Z lychee-x86_64-unknown-linux-gnu/complete/
+2026-12-23T20:23:19.5457572Z lychee-x86_64-unknown-linux-gnu/complete/_lychee.ps1
+2026-12-23T20:23:19.5457964Z lychee-x86_64-unknown-linux-gnu/complete/lychee.elv
+2026-12-23T20:23:19.5458294Z lychee-x86_64-unknown-linux-gnu/complete/lychee.fish
+2026-12-23T20:23:19.5458642Z lychee-x86_64-unknown-linux-gnu/complete/lychee.bash
+2026-12-23T20:23:19.5458952Z lychee-x86_64-unknown-linux-gnu/complete/_lychee
+2026-12-23T20:23:19.5459291Z lychee-x86_64-unknown-linux-gnu/lychee
+2026-12-23T20:23:19.6236028Z removed 'lychee-x86_64-unknown-linux-gnu.tar.gz'
+2026-12-23T20:23:19.6266011Z ##[end-action id=__lycheeverse_lychee-action.lychee-setup;outcome=success;conclusion=success;duration_ms=179]
+2026-12-23T20:23:19.6271070Z ##[start-action display=Install lychee;id=__lycheeverse_lychee-action.__run_2]
+2026-12-23T20:23:19.6305322Z ##[group]Run # Install lychee from the temporary directory
+2026-12-23T20:23:19.6305975Z [36;1m# Install lychee from the temporary directory[0m
+2026-12-23T20:23:19.6306504Z [36;1minstall -t "$RUNNER_TEMP/lychee/bin" -D "/home/runner/work/_temp/lychee-download/lychee-x86_64-unknown-linux-gnu/lychee"[0m
+2026-12-23T20:23:19.6336059Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-23T20:23:19.6336397Z ##[endgroup]
+2026-12-23T20:23:19.6484729Z ##[end-action id=__lycheeverse_lychee-action.__run_2;outcome=success;conclusion=success;duration_ms=21]
+2026-12-23T20:23:19.6492292Z ##[start-action display=Run Lychee;id=__lycheeverse_lychee-action.run-lychee]
+2026-12-23T20:23:19.6508880Z ##[group]Run /home/runner/work/_actions/lycheeverse/lychee-action/e7477775783ea5526144ba13e8db5eec57747ce8/entrypoint.sh
+2026-12-23T20:23:19.6509783Z [36;1m/home/runner/work/_actions/lycheeverse/lychee-action/e7477775783ea5526144ba13e8db5eec57747ce8/entrypoint.sh[0m
+2026-12-23T20:23:19.6535529Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-23T20:23:19.6535921Z env:
+2026-12-23T20:23:19.6537792Z   INPUT_TOKEN: ***
+2026-12-23T20:23:19.6538027Z   INPUT_ARGS: --version
+2026-12-23T20:23:19.6538266Z   INPUT_DEBUG: false
+2026-12-23T20:23:19.6538666Z   INPUT_FAIL: true
+2026-12-23T20:23:19.6538913Z   INPUT_FAILIFEMPTY: false
+2026-12-23T20:23:19.6539170Z   INPUT_FORMAT: markdown
+2026-12-23T20:23:19.6539412Z   INPUT_JOBSUMMARY: false
+2026-12-23T20:23:19.6539801Z   INPUT_CHECKBOX: false
+2026-12-23T20:23:19.6540037Z   INPUT_OUTPUT: lychee/out.md
+2026-12-23T20:23:19.6540488Z   SUMMARY_URL: https://github.com/papers-we-love/papers-we-love/actions/runs/51429809111#summary-158919508259
+2026-12-23T20:23:19.6540913Z ##[endgroup]
+2026-12-23T20:23:21.1507470Z lychee 0.24.2
+2026-12-23T20:23:21.1584190Z 
+2026-12-23T20:23:21.1601179Z ##[end-action id=__lycheeverse_lychee-action.run-lychee;outcome=success;conclusion=success;duration_ms=1510]
+2026-12-23T20:23:21.1651139Z ##[group]Run set -euo pipefail
+2026-12-23T20:23:21.1651457Z [36;1mset -euo pipefail[0m
+2026-12-23T20:23:21.1652003Z [36;1mjson="$RUNNER_TEMP/lychee-report.json"[0m
+2026-12-23T20:23:21.1652369Z [36;1mreport="$RUNNER_TEMP/lychee-report.md"[0m
+2026-12-23T20:23:21.1652658Z [36;1mstatus=0[0m
+2026-12-23T20:23:21.1652958Z [36;1mlychee --verbose --max-retries 4 --no-progress --format json \[0m
+2026-12-23T20:23:21.1653325Z [36;1m  --output "$json" -- '**/*.md' || status=$?[0m
+2026-12-23T20:23:21.1653689Z [36;1m# Lychee exits 2 when a link fails. The classifier decides whether[0m
+2026-12-23T20:23:21.1654072Z [36;1m# that link is broken or only unverifiable from here.[0m
+2026-12-23T20:23:21.1654392Z [36;1mif [[ "$status" != 0 && "$status" != 2 ]]; then[0m
+2026-12-23T20:23:21.1654773Z [36;1m  echo "Lychee did not complete (exit $status)." >&2[0m
+2026-12-23T20:23:21.1655075Z [36;1m  exit "$status"[0m
+2026-12-23T20:23:21.1655313Z [36;1mfi[0m
+2026-12-23T20:23:21.1655621Z [36;1mstatus=0[0m
+2026-12-23T20:23:21.1655910Z [36;1mpython3 scripts/check_lychee_report.py --input "$json" \[0m
+2026-12-23T20:23:21.1656349Z [36;1m  --baseline scripts/link_baseline.txt --expected-file scripts/pdf_link_targets.txt \[0m
+2026-12-23T20:23:21.1656807Z [36;1m  --fail-on-unverifiable --report "$report" \[0m
+2026-12-23T20:23:21.1657214Z [36;1m  --failures-output "$RUNNER_TEMP/lychee-failures.txt" || status=$?[0m
+2026-12-23T20:23:21.1657557Z [36;1mif [[ -f "$report" ]]; then[0m
+2026-12-23T20:23:21.1657833Z [36;1m  cat "$report" >> "$GITHUB_STEP_SUMMARY"[0m
+2026-12-23T20:23:21.1658131Z [36;1mfi[0m
+2026-12-23T20:23:21.1658349Z [36;1mexit "$status"[0m
+2026-12-23T20:23:21.1684397Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-23T20:23:21.1684789Z env:
+2026-12-23T20:23:21.1686754Z   GITHUB_TOKEN: ***
+2026-12-23T20:23:21.1687015Z ##[endgroup]
+2026-12-23T20:23:21.1852550Z [EXCLUDED] mailto:user@example.com (at 18:23) | This is due to your 'exclude' values
+2026-12-23T20:23:21.1854143Z [EXCLUDED] mailto:user@example.com (at 19:30) | This is due to your 'exclude' values
+2026-12-23T20:23:21.1854858Z [EXCLUDED] mailto:user@example.com (at 20:40) | This is due to your 'exclude' values
+2026-12-23T20:23:21.1855559Z [EXCLUDED] mailto:user@example.com (at 21:38) | This is due to your 'exclude' values
+2026-12-23T20:23:21.1856553Z [EXCLUDED] mailto:user@example.com (at 22:11) | This is due to your 'exclude' values
+2026-12-23T20:23:21.2121036Z [EXCLUDED] https://twitter.com/loveapaper (at 66:18) | This is due to your 'exclude' values
+2026-12-23T20:23:21.2309174Z [403] https://scirate.com/ (at 45:3) | Rejected status code: 403 Forbidden
+2026-12-23T20:23:21.2475466Z [403] https://onlinelibrary.wiley.com/doi/full/10.1111/j.1469-8986.2006.00456.x (at 4:3) | Rejected status code: 403 Forbidden
+2026-12-23T20:23:21.2535815Z  [ERROR] failed to verify TLS certificate: invalid peer certificate: UnknownIssuer
+2026-12-23T20:23:21.2536893Z [ERROR] https://www.cs.drexel.edu/~david/Classes/CS586/Papers/p343-whitted.pdf (at 6:3) | SSL certificate not trusted. Use --insecure if site is trusted
+2026-12-23T20:23:21.2555407Z [403] http://www.ams.org/journals/tran/1965-117-00/S0002-9947-1965-0170805-7/S0002-9947-1965-0170805-7.pdf (at 10:3) | Rejected status code: 403 Forbidden
+2026-12-23T20:23:21.2591439Z [403] https://doi.org/10.1093/bioinformatics/btu856 (at 6:3) | Rejected status code: 403 Forbidden | Followed 1 redirect. Redirects: https://doi.org/10.1093/bioinformatics/btu856 --[302]--> https://academic.oup.com/bioinformatics/article/31/10/1553/176591
+2026-12-23T20:23:21.2760291Z [403] https://www.researchgate.net/publication/220080099_MEXICA_A_computer_model_of_a_cognitive_account_of_creative_writing (at 3:88) | Rejected status code: 403 Forbidden
+2026-12-23T20:23:21.2831293Z [403] https://dl.acm.org/doi/10.1145/359340.359342 (at 3:3) | Rejected status code: 403 Forbidden
+2026-12-23T20:23:21.3361473Z [403] https://www.iacr.org/museum/shannon/shannon45.pdf (at 13:5) | Rejected status code: 403 Forbidden
+2026-12-23T20:23:21.4048838Z [405] http://infoscience.epfl.ch/record/169879/files/RMTrees.pdf (at 5:3) | Rejected status code: 405 Method Not Allowed | Followed 1 redirect. Redirects: http://infoscience.epfl.ch/record/169879/files/RMTrees.pdf --[301]--> https://infoscience.epfl.ch/record/169879/files/RMTrees.pdf
+2026-12-23T20:23:21.4086332Z [403] https://doi.org/10.1145/268998.266694 (at 13:3) | Rejected status code: 403 Forbidden | Followed 1 redirect. Redirects: https://doi.org/10.1145/268998.266694 --[302]--> https://dl.acm.org/doi/10.1145/268998.266694
+2026-12-23T20:23:21.4965645Z [403] https://doi.org/10.1145/358549.358563 (at 68:3) | Rejected status code: 403 Forbidden | Followed 1 redirect. Redirects: https://doi.org/10.1145/358549.358563 --[302]--> https://dl.acm.org/doi/10.1145/358549.358563
+2026-12-23T20:23:21.5428617Z [ERROR] http://www.proun-game.com/Oogst3D/CODING/InteriorMapping/InteriorMapping.pdf (at 34:3) | Network unreachable. Check internet connection or VPN settings
+2026-12-23T20:23:21.5531818Z [405] http://infoscience.epfl.ch/record/83409/files/neg--1184036295all.pdf (at 8:3) | Rejected status code: 405 Method Not Allowed | Followed 1 redirect. Redirects: http://infoscience.epfl.ch/record/83409/files/neg--1184036295all.pdf --[301]--> https://infoscience.epfl.ch/record/83409/files/neg--1184036295all.pdf
+2026-12-23T20:23:21.5642504Z [403] https://papers.ssrn.com/sol3/papers.cfm?abstract_id=224008 (at 13:3) | Rejected status code: 403 Forbidden
+2026-12-23T20:23:21.5928575Z [403] https://www.rand.org/content/dam/rand/pubs/papers/2005/P172.pdf (at 21:3) | Rejected status code: 403 Forbidden
+2026-12-23T20:23:21.6306371Z [403] https://www.researchgate.net/publication/259841647_Defining_Gamification_-_A_Service_Marketing_Perspective (at 5:3) | Rejected status code: 403 Forbidden
+2026-12-23T20:23:21.6365845Z [403] https://dl.acm.org/doi/pdf/10.1145/2145204.2145362 (at 15:3) | Rejected status code: 403 Forbidden
+2026-12-23T20:23:21.6550095Z [403] https://scholar.google.com/citations?view_op=top_venues&hl=en&vq=eng (at 36:3) | Rejected status code: 403 Forbidden
+2026-12-23T20:23:21.6568040Z [403] https://doi.org/10.1145/363269.363280 (at 3:3) | Rejected status code: 403 Forbidden | Followed 1 redirect. Redirects: https://doi.org/10.1145/363269.363280 --[302]--> https://dl.acm.org/doi/10.1145/363269.363280
+2026-12-23T20:23:21.6716342Z [405] http://infoscience.epfl.ch/record/169879/files/RMTrees.pdf (at 6:5) | Error (cached)
+2026-12-23T20:23:21.6791646Z [ERROR] http://infolab.stanford.edu/~backrub/google.html (at 28:3) | I/O error (HostUnreachable). Check network connectivity and server status
+2026-12-23T20:23:21.7100484Z [405] https://ecommons.cornell.edu/bitstream/handle/1813/7341/98-1687.pdf (at 19:3) | Rejected status code: 405 Method Not Allowed | Followed 1 redirect. Redirects: https://ecommons.cornell.edu/bitstream/handle/1813/7341/98-1687.pdf --[301]--> https://ecommons.cornell.edu/bitstreams/e78d24e8-024e-4e3d-872d-e3e682ac2505/download
+2026-12-23T20:23:21.7324329Z [403] https://www.sciencedirect.com/science/article/pii/016764239190036W (at 7:86) | Rejected status code: 403 Forbidden
+2026-12-23T20:23:21.7381228Z [403] https://dl.acm.org/doi/pdf/10.1145/199448.199528 (at 10:3) | Rejected status code: 403 Forbidden
+2026-12-23T20:23:21.7773797Z  [ERROR] failed to verify TLS certificate: invalid peer certificate: UnknownIssuer
+2026-12-23T20:23:21.7774621Z [ERROR] https://www.cs.williams.edu/~freund/cs334/static/auxread/OriginalJavaWhitepaper.pdf (at 3:3) | SSL certificate not trusted. Use --insecure if site is trusted
+2026-12-23T20:23:21.7866671Z [403] https://dl.acm.org/doi/pdf/10.1145/359576.359579 (at 3:3) | Rejected status code: 403 Forbidden
+2026-12-23T20:23:21.8082699Z [500] http://ilpubs.stanford.edu:8090/422/1/1999-66.pdf (at 20:75) | Rejected status code: 500 Internal Server Error
+2026-12-23T20:23:21.8158469Z [403] https://www.researchgate.net/publication/2415013_Event-driven_FRP (at 5:3) | Rejected status code: 403 Forbidden
+2026-12-23T20:23:21.8636859Z [403] http://gigavoxels.imag.fr/ (at 8:211) | Rejected status code: 403 Forbidden
+2026-12-23T20:23:21.8739374Z [403] https://www.researchgate.net/publication/29467751_Top_10_algorithms_in_data_mining (at 6:3) | Rejected status code: 403 Forbidden
+2026-12-23T20:23:21.9649422Z [403] https://dl.acm.org/citation.cfm?id=2486019 (at 7:3) | Rejected status code: 403 Forbidden
+2026-12-23T20:23:21.9871566Z [ERROR] https://reader.elsevier.com/reader/sd/pii/0024379594000395?token=000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 (at 57:3) | Network error: received fatal alert: HandshakeFailure
+2026-12-23T20:23:21.9881396Z [403] https://www.berkkapicioglu.com/wp-content/uploads/2013/11/thesis_final.pdf (at 29:3) | Rejected status code: 403 Forbidden
+2026-12-23T20:23:22.0192830Z [ERROR] https://neilsloane.com/doc/Me109.pdf (at 23:3) | Network error: Connection reset by peer (os error 104)
+2026-12-23T20:23:22.0294298Z [403] https://cacm.acm.org/magazines/2013/12/169948-and-then-there-were-none/fulltext (at 9:3) | Rejected status code: 403 Forbidden
+2026-12-23T20:23:22.1430092Z [403] https://www.researchgate.net/publication/279069631_The_Internet_Census_2012_Dataset_An_Ethical_Examination (at 4:3) | Rejected status code: 403 Forbidden
+2026-12-23T20:23:22.1636554Z [ERROR] http://www.ssw.uni-linz.ac.at/General/Staff/TW/Wuerthinger05Train.pdf (at 7:3) | Connection refused - server may be down or port blocked
+2026-12-23T20:23:22.1918854Z [403] https://www2.math.upenn.edu/~ghrist/preprints/ATSN.pdf (at 40:3) | Rejected status code: 403 Forbidden
+2026-12-23T20:23:22.1920009Z [403] https://www2.math.upenn.edu/~ghrist/EAT/EATchapter9.pdf (at 46:3) | Rejected status code: 403 Forbidden
+2026-12-23T20:23:22.2005139Z [403] https://www.sciencedirect.com/science/article/pii/S016740480900073X (at 9:3) | Rejected status code: 403 Forbidden
+2026-12-23T20:23:22.2204599Z [403] http://www.researchgate.net/profile/David-Woods-19/publication/227992178_Common_Ground_and_Coordination_in_Joint_Activity/links/5ba284c892851ca9ed15cdc0/Common-Ground-and-Coordination-in-Joint-Activity.pdf (at 18:68) | Rejected status code: 403 Forbidden | Followed 1 redirect. Redirects: http://www.researchgate.net/profile/David-Woods-19/publication/227992178_Common_Ground_and_Coordination_in_Joint_Activity/links/5ba284c892851ca9ed15cdc0/Common-Ground-and-Coordination-in-Joint-Activity.pdf --[301]--> https://www.researchgate.net/profile/David-Woods-19/publication/227992178_Common_Ground_and_Coordination_in_Joint_Activity/links/5ba284c892851ca9ed15cdc0/Common-Ground-and-Coordination-in-Joint-Activity.pdf
+2026-12-23T20:23:22.2626768Z [403] https://dl.acm.org/citation.cfm?id=122124 (at 6:3) | Rejected status code: 403 Forbidden
+2026-12-23T20:23:22.2672854Z [403] http://papers.ssrn.com/sol3/papers.cfm?abstract_id=208278 (at 9:129) | Rejected status code: 403 Forbidden | Followed 1 redirect. Redirects: http://papers.ssrn.com/sol3/papers.cfm?abstract_id=208278 --[301]--> https://papers.ssrn.com/sol3/papers.cfm?abstract_id=208278
+2026-12-23T20:23:22.3092910Z [405] https://infoscience.epfl.ch/record/223617/files/tocs16-ix.pdf (at 20:3) | Rejected status code: 405 Method Not Allowed
+2026-12-23T20:23:22.3135716Z [403] https://dl.acm.org/citation.cfm?id=2812806 (at 22:3) | Rejected status code: 403 Forbidden
+2026-12-23T20:23:22.3291951Z [403] https://cacm.acm.org/magazines/2014/1/170866-unikernels/fulltext (at 31:3) | Rejected status code: 403 Forbidden
+2026-12-23T20:23:22.3518895Z [520] http://www.ee.columbia.edu/~dpwe/pubs/BarkCE05-sfd-spcomm.pdf (at 9:1) | Rejected status code: 520 Unknown status code | Followed 1 redirect. Redirects: http://www.ee.columbia.edu/~dpwe/pubs/BarkCE05-sfd-spcomm.pdf --[301]--> https://www.ee.columbia.edu/~dpwe/pubs/BarkCE05-sfd-spcomm.pdf
+2026-12-23T20:23:22.3632394Z [403] https://dl.acm.org/citation.cfm?id=2931093 (at 48:3) | Rejected status code: 403 Forbidden
+2026-12-23T20:23:22.4142282Z [403] https://dl.acm.org/citation.cfm?id=3132763 (at 58:3) | Rejected status code: 403 Forbidden
+2026-12-23T20:23:22.4629968Z [403] https://dl.acm.org/doi/pdf/10.1145/3267809.3267845 (at 75:3) | Rejected status code: 403 Forbidden
+2026-12-23T20:23:22.5149807Z [403] https://dl.acm.org/citation.cfm?id=3050757 (at 68:3) | Rejected status code: 403 Forbidden
+2026-12-23T20:23:23.0056799Z [404] https://citeseerx.ist.psu.edu/document?repid=rep1&type=pdf&doi=b36c153be410c0d937d7583de557c0375506d15a (at 5:2) | Rejected status code: 404 Not Found | Followed 1 redirect. Redirects: https://citeseerx.ist.psu.edu/document?repid=rep1&type=pdf&doi=b36c153be410c0d937d7583de557c0375506d15a --[301]--> https://web.archive.org/web/20251230112235/https://citeseerx.ist.psu.edu//document?repid=rep1&type=pdf&doi=b36c153be410c0d937d7583de557c0375506d15a
+2026-12-23T20:23:36.3554151Z [ERROR] http://www.cs.cmu.edu/~tanja/BCI/BCIreview.pdf (at 3:3) | Connection failed. Check network connectivity and firewall settings
+2026-12-23T20:23:36.4286940Z [ERROR] http://www.cs.cmu.edu/~dga/papers/cops-sosp2011.pdf (at 19:3) | Connection failed. Check network connectivity and firewall settings
+2026-12-23T20:23:36.6538564Z [ERROR] http://www.cs.cmu.edu/~dga/papers/cops-sosp2011.pdf (at 208:3) | Connection failed. Check network connectivity and firewall settings
+2026-12-23T20:23:37.3264835Z [ERROR] http://www.cs.cmu.edu/~cga/behavior/rabiner1.pdf (at 5:1) | Connection failed. Check network connectivity and firewall settings
+2026-12-23T20:23:45.1123462Z [429] http://citeseerx.ist.psu.edu/viewdoc/summary?doi=10.1.1.148.524 (at 5:3) | Rejected status code: 429 Too Many Requests | Followed 5 redirects. Redirects: http://citeseerx.ist.psu.edu/viewdoc/summary?doi=10.1.1.148.524 --[301]--> https://web.archive.org/web/20251230112235/https://citeseerx.ist.psu.edu//viewdoc/summary?doi=10.1.1.148.524 --[301]--> https://web.archive.org/web/20251230112235/https://citeseerx.ist.psu.edu//viewdoc/summary?doi=10.1.1.148.524 --[301]--> https://web.archive.org/web/20251230112235/https://citeseerx.ist.psu.edu//viewdoc/summary?doi=10.1.1.148.524 --[301]--> https://web.archive.org/web/20251230112235/https://citeseerx.ist.psu.edu//viewdoc/summary?doi=10.1.1.148.524 --[301]--> https://web.archive.org/web/20251230112235/https://citeseerx.ist.psu.edu//viewdoc/summary?doi=10.1.1.148.524
+2026-12-23T20:24:26.1958389Z [TIMEOUT] https://hd.media.mit.edu/tech-reports/TR-321.pdf (at 3:12) | Request timed out
+2026-12-23T20:24:26.2254870Z [TIMEOUT] http://www.dna.caltech.edu/courses/cs191/paperscs191/turing.pdf (at 10:3) | Request timed out
+2026-12-23T20:24:26.2304615Z [TIMEOUT] http://www.cs.rpi.edu/~cutler/classes/advancedgraphics/S08/lectures/kajiya.pdf (at 14:3) | Request timed out
+2026-12-23T20:24:26.2396149Z [TIMEOUT] https://www.ppsloan.org/publications/bs.pdf (at 31:3) | Request timed out
+2026-12-23T20:24:26.3066507Z [TIMEOUT] https://people.csail.mit.edu/shanir/publications/disc2008_submission_98.pdf (at 8:3) | Request timed out
+2026-12-23T20:24:26.3996021Z [TIMEOUT] http://www.coda.cs.cmu.edu/ljpaper/lj.html (at 11:3) | Request timed out
+2026-12-23T20:24:26.4148318Z [TIMEOUT] http://pdos.csail.mit.edu/papers/chord:sigcomm01/chord_sigcomm.pdf (at 18:3) | Request timed out
+2026-12-23T20:24:26.4501144Z [TIMEOUT] http://people.csail.mit.edu/matei/papers/2013/sosp_sparrow.pdf (at 48:3) | Request timed out
+2026-12-23T20:24:26.5990490Z [TIMEOUT] https://dspace.jaist.ac.jp/dspace/bitstream/10119/4784/1/IS-RR-2004-010.pdf (at 20:3) | Request timed out
+2026-12-23T20:24:26.7523743Z [TIMEOUT] https://people.cs.kuleuven.be/~tom.schrijvers/Research/papers/mpc2015.pdf (at 15:3) | Request timed out
+2026-12-23T20:24:26.8398141Z [TIMEOUT] http://cseweb.ucsd.edu/~vahdat/papers/mop.pdf (at 2:4) | Request timed out
+2026-12-23T20:24:26.8416787Z [TIMEOUT] http://people.csail.mit.edu/jrb/Projects/dexprs.pdf (at 3:3) | Request timed out
+2026-12-23T20:24:27.0001199Z [TIMEOUT] https://people.csail.mit.edu/nickolai/papers/clements-sc.pdf (at 7:3) | Request timed out
+2026-12-23T20:24:27.2316270Z [TIMEOUT] https://www.zora.uzh.ch/id/eprint/62963/1/p433-dignos.pdf (at 16:3) | Request timed out
+2026-12-23T20:24:27.2840272Z [TIMEOUT] https://www.zora.uzh.ch/id/eprint/62963/ (at 16:73) | Request timed out
+2026-12-23T20:24:27.2911089Z [TIMEOUT] http://studies.ac.upc.es/doctorat/ENGRAP/hotos-jeremiad.pdf (at 16:3) | Request timed out
+2026-12-23T20:24:27.3245428Z [TIMEOUT] https://users.ece.cmu.edu/~koopman/ballista/ftcs99/ftcs99.pdf (at 35:3) | Request timed out
+2026-12-23T20:24:27.4741532Z [TIMEOUT] https://pdos.csail.mit.edu/6.1810/2019/readings/adams06vmware.pdf (at 5:3) | Request timed out
+2026-12-23T20:24:27.4761026Z Hint: Encountered rate limit responses. You might be able to work around this by adding `[hosts."citeseerx.ist.psu.edu"]` to the TOML config to adjust the `concurrency` and `request_interval` values.
+2026-12-23T20:24:27.4762100Z Hint: You can configure accepted/rejected response codes with `-a` or `--accept`
+2026-12-23T20:24:27.5462645Z ## Link reachability check
+2026-12-23T20:24:27.5462995Z 
+2026-12-23T20:24:27.5463236Z Checked 751 links: 670 reachable, 1 broken, 72 unverifiable, 6 excluded.
+2026-12-23T20:24:27.5463652Z 
+2026-12-23T20:24:27.5463815Z ### Broken
+2026-12-23T20:24:27.5463937Z 
+2026-12-23T20:24:27.5464143Z The link is gone: HTTP 404 or 410, or a missing file. Replace these links.
+2026-12-23T20:24:27.5464419Z 
+2026-12-23T20:24:27.5464921Z - <https://citeseerx.ist.psu.edu/document?repid=rep1&type=pdf&doi=b36c153be410c0d937d7583de557c0375506d15a>: HTTP 404 (`streaming_algorithms/README.md:5`)
+2026-12-23T20:24:27.5465464Z 
+2026-12-23T20:24:27.5465558Z ### Unverifiable
+2026-12-23T20:24:27.5465699Z 
+2026-12-23T20:24:27.5465938Z No definite answer: blocked, timed out or failing. The link may still work in a browser.
+2026-12-23T20:24:27.5466360Z 
+2026-12-23T20:24:27.5466646Z - <http://citeseerx.ist.psu.edu/viewdoc/summary?doi=10.1.1.148.524>: HTTP 429 (`logic_and_programming/README.md:5`)
+2026-12-23T20:24:27.5467434Z - <http://cseweb.ucsd.edu/~vahdat/papers/mop.pdf>: timeout (`languages-paradigms/object_oriented_programming/README.md:2`)
+2026-12-23T20:24:27.5468005Z - <http://gigavoxels.imag.fr/>: HTTP 403 (`computer_graphics/README.md:8`)
+2026-12-23T20:24:27.5468580Z - <http://ilpubs.stanford.edu:8090/422/1/1999-66.pdf>: HTTP 500 (`information_retrieval/README.md:20`)
+2026-12-23T20:24:27.5469272Z - <http://infolab.stanford.edu/~backrub/google.html>: `I/O error (HostUnreachable). Check network connectivity and server status` (`information_retrieval/README.md:28`)
+2026-12-23T20:24:27.5470436Z - <http://infoscience.epfl.ch/record/169879/files/RMTrees.pdf>: HTTP 405 (`data_structures/README.md:5`, `languages/clojure/README.md:6`)
+2026-12-23T20:24:27.5471063Z - <http://infoscience.epfl.ch/record/83409/files/neg--1184036295all.pdf>: HTTP 405 (`gossip/README.md:8`)
+2026-12-23T20:24:27.5471636Z - <http://papers.ssrn.com/sol3/papers.cfm?abstract_id=208278>: HTTP 403 (`time_series/README.md:9`)
+2026-12-23T20:24:27.5472202Z - <http://pdos.csail.mit.edu/papers/chord:sigcomm01/chord_sigcomm.pdf>: timeout (`distributed_systems/README.md:18`)
+2026-12-23T20:24:27.5472897Z - <http://people.csail.mit.edu/jrb/Projects/dexprs.pdf>: timeout (`macros/README.md:3`)
+2026-12-23T20:24:27.5473433Z - <http://people.csail.mit.edu/matei/papers/2013/sosp_sparrow.pdf>: timeout (`distributed_systems/README.md:48`)
+2026-12-23T20:24:27.5473995Z - <http://studies.ac.upc.es/doctorat/ENGRAP/hotos-jeremiad.pdf>: timeout (`unikernels/README.md:16`)
+2026-12-23T20:24:27.5474663Z - <http://www.ams.org/journals/tran/1965-117-00/S0002-9947-1965-0170805-7/S0002-9947-1965-0170805-7.pdf>: HTTP 403 (`comp_sci_fundamentals_and_history/README.md:10`)
+2026-12-23T20:24:27.5475331Z - <http://www.coda.cs.cmu.edu/ljpaper/lj.html>: timeout (`distributed-file-systems/README.md:11`)
+2026-12-23T20:26:21.8480868Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-23T20:26:21.8651393Z Removing includeIf entries pointing to credentials config files
+2026-12-23T20:26:21.8655686Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-23T20:26:21.8677333Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-23T20:26:21.8955909Z Cleaning up orphan processes
+2026-12-23T20:26:21.9191325Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: peter-evans/create-issue-from-file@433e51abf769039ee20ba1293a088ca19d573b7f. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

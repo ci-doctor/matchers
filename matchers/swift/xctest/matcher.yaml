@@ -1,0 +1,11 @@
+schema: 1
+id: xctest
+description: >-
+  A failed XCTest test - File.swift:37: error: with the test and the assertion that did not hold,
+  and the test case line. xcodebuild's parallel runs print only the failed test's name.
+tags: [swift, ios, test]
+match:
+  any:
+    - {regex: '\.swift:\d+: error: (-\[\S+ \S+\]|\S+\.\w+) : '}
+    - {regex: "^\\s*Test [Cc]ase '.+' failed (\\(|on ')"}
+window: {after: 0}

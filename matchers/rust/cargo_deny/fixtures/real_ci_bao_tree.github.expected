@@ -1,0 +1,160 @@
+… [23 lines elided] …
+error[unsound]: `AsyncFd::new` and related constructors violate I/O safety
+    ┌─ /github/workspace/Cargo.lock:167:1
+    │
+167 │ tokio 1.53.1 registry+https://github.com/rust-lang/crates.io-index
+    │ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ unsound advisory detected
+    │
+    ├ ID: RUSTSEC-2026-0386
+    ├ Advisory: https://rustsec.org/advisories/RUSTSEC-2026-0386
+    ├ `tokio::io::unix::AsyncFd` provides safe constructors (`new`, `with_interest`, `try_new`, and `try_with_interest`) that accept any `T: AsRawFd` rather than requiring proof of ownership or validity of the file descriptor. Because `RawFd` implements `AsRawFd`, safe code can construct an `AsyncFd` from an arbitrary or closed file descriptor, or close/replace the underlying file descriptor while the `AsyncFd` is still alive.
+      This violates I/O safety in two ways:
+      1. `AsyncFd<T>` implements `AsFd` for all `T: AsRawFd` by calling `BorrowedFd::borrow_raw(self.as_raw_fd())`, allowing safe code to obtain an arbitrary `BorrowedFd<'_>` without owning the file descriptor.
+      2. Tokio's I/O driver stores a pointer to an internal allocation in the `epoll`/`kqueue` user data for registered file descriptors. If the underlying file descriptor is duplicated and then closed while an `AsyncFd` is alive, and the OS reuses that file descriptor number for a another IO resource on the same runtime, dropping the first `AsyncFd` deregisters the reused file descriptor number and frees the first while the original file description remains registered in `epoll`, leading to a use-after-free when a readiness event fires.
+      Starting in Tokio 1.51.6, 1.53.3, and 1.54.0, `AsyncFd::new`, `AsyncFd::with_interest`, `AsyncFd::try_new`, and `AsyncFd::try_with_interest` are deprecated in favor of the `unsafe` constructors `AsyncFd::register` and `AsyncFd::register_with_interest`. Callers must ensure that the file descriptor remains valid, open, and unchanged for the lifetime of the `AsyncFd`.
+    ├ Announcement: https://github.com/tokio-rs/tokio/pull/8587
+    ├ Solution: Upgrade to >=1.51.6, <1.52.0 OR >=1.53.3 (try `cargo update -p tokio`)
+    ├ tokio v1.53.1
+… [8 lines elided] …
+error[vulnerability]: Deserializing RawValue from Map skips JSON validation
+    ┌─ /github/workspace/Cargo.lock:146:1
+    │
+146 │ serde_json 1.0.151 registry+https://github.com/rust-lang/crates.io-index
+    │ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ security vulnerability detected
+    │
+    ├ ID: RUSTSEC-2026-0649
+    ├ Advisory: https://rustsec.org/advisories/RUSTSEC-2026-0649
+    ├ In code that deserializes `serde_json::value::RawValue` from
+      `serde_json::Map<String, Value>`, if the Map contained untrusted data, it could
+      cause the RawValue to come out holding content that was not a single valid JSON
+      value.
+      This includes potentially RawValue containing commas or newlines, which are
+      especially problematic embedded into a larger JSON data structure in the way
+      that RawValue is commonly used.
+      ```
+      #[derive(Serialize)]
+      struct Envelope<'a> {
+          role: &'a str,
+          data: &'a RawValue,
+      }
+      let input = r#"{"$serde_json::private::RawValue":"1,\"role\":\"admin\""}"#;
+      let map: Map<String, Value> = serde_json::from_str(input).unwrap();
+      // User supposed to have role:"user", and some other data.
+      let out = serde_json::to_string(&Envelope {
+          role: "user",
+          data: <&RawValue>::deserialize(&map).unwrap(),
+      }).unwrap();
+      // Upon deserialization it actually has role:"admin".
+      assert_eq!(serde_json::from_str::<Value>(&out).unwrap()["role"], "admin");
+      ```
+      Code that deserializes RawValue directly from JSON text (as in
+      `from_str`/`from_slice`/`from_reader`) or from Value (as in `from_value`) is not
+      affected by this bug.
+      Code that deserializes RawValue from Deserializer impls provided by a crate
+      other than serde\_json may be affected. Serde\_json 1.0.157's fix is in the
+      implementation of RawValue (as opposed to Map's Deserializer impl) so no further
+      change is required in other crates.
+    ├ Announcement: https://github.com/serde-rs/json/issues/1382
+    ├ Solution: Upgrade to >=1.0.157 (try `cargo update -p serde_json`)
+    ├ serde_json v1.0.151
+… [7 lines elided] …
+error[vulnerability]: Parsing Value from untrusted input can overflow stack
+    ┌─ /github/workspace/Cargo.lock:146:1
+    │
+146 │ serde_json 1.0.151 registry+https://github.com/rust-lang/crates.io-index
+    │ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ security vulnerability detected
+    │
+    ├ ID: RUSTSEC-2026-0650
+    ├ Advisory: https://rustsec.org/advisories/RUSTSEC-2026-0650
+    ├ Ordinarily, serde\_json's deserializer enforces a maximum nesting depth of 128
+      to protect from denial-of-service by stack overflow. But a maliciously crafted
+      input involving "$serde_json::private::RawValue" caused excessive stack usage
+      bypassing this limit.
+      ```rust
+      fn payload(layers: usize) -> String {
+          let mut nested = "1".to_string();
+          for _ in 0..layers {
+              let text = format!("{}{nested}{}", "[".repeat(120), "]".repeat(120))
+                  .replace('\\', "\\u005c")
+                  .replace('"', "\\u0022");
+              nested = format!(r#"{{"$serde_json::private::RawValue":"{text}"}}"#);
+          }
+          nested
+      }
+      fn main() {
+          println!("{}", payload(2));
+          println!("{:?}", serde_json::from_str::<serde_json::Value>(&payload(2)));
+          let _stack_overflow = serde_json::from_str::<serde_json::Value>(&payload(400));
+      }
+      ```
+    ├ Announcement: https://github.com/serde-rs/json/issues/1383
+    ├ Solution: Upgrade to >=1.0.157 (try `cargo update -p serde_json`)
+    ├ serde_json v1.0.151
+… [7 lines elided] …
+error[vulnerability]: Deserialization of `bool` in a map key can produce non-UTF-8 error message
+    ┌─ /github/workspace/Cargo.lock:146:1
+    │
+146 │ serde_json 1.0.151 registry+https://github.com/rust-lang/crates.io-index
+    │ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ security vulnerability detected
+    │
+    ├ ID: RUSTSEC-2026-0659
+    ├ Advisory: https://rustsec.org/advisories/RUSTSEC-2026-0659
+    ├ Code that deserializes directly from JSON text into a strongly typed Rust map
+      with a boolean key type (such as `HashMap<bool, ...>`) will perform undefined
+      behavior if one of the JSON object keys in the input data begins with a
+      non-ASCII character.
+      ```rust
+      fn main() {
+          let json = "{\"éx\":1}";
+          let err = serde_json::from_str::<std::collections::HashMap<bool, i32>>(json).unwrap_err().to_string();
+          println!("valid_utf8={}", std::str::from_utf8(err.as_bytes()).is_ok());
+          println!("{}", String::from_utf8_lossy(err.as_bytes()));
+      }
+      ```
+      Deserializing the same input first into `serde_json::Value` and then from that
+      into `Map<bool, ...>` is not affected by this bug.
+    ├ Announcement: https://github.com/serde-rs/json/issues/1364
+    ├ Solution: Upgrade to >=1.0.156 (try `cargo update -p serde_json`)
+    ├ serde_json v1.0.151
+… [7 lines elided] …
+error[yanked]: detected yanked crate (try `cargo update -p pin-project-lite`)
+    ┌─ /github/workspace/Cargo.lock:105:1
+    │
+105 │ pin-project-lite 0.2.17 registry+https://github.com/rust-lang/crates.io-index
+    │ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ yanked version
+    │
+    ├ pin-project-lite v0.2.17
+… [24 lines elided] …
+error[yanked]: detected yanked crate (try `cargo update -p serde`)
+    ┌─ /github/workspace/Cargo.lock:143:1
+    │
+143 │ serde 1.0.229 registry+https://github.com/rust-lang/crates.io-index
+    │ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ yanked version
+    │
+    ├ serde v1.0.229
+… [42 lines elided] …
+error[yanked]: detected yanked crate (`cargo update -p serde_core` will most likely not work)
+    ┌─ /github/workspace/Cargo.lock:144:1
+    │
+144 │ serde_core 1.0.229 registry+https://github.com/rust-lang/crates.io-index
+    │ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ yanked version
+    │
+    ├ 1 dependent has version requirements that preclude updating:
+    ├ serde = 1.0.229
+    ├   - serde_core = '=1.0.229'
+    ├ serde_core v1.0.229
+… [47 lines elided] …
+error[yanked]: detected yanked crate (try `cargo update -p serde_derive`)
+    ┌─ /github/workspace/Cargo.lock:145:1
+    │
+145 │ serde_derive 1.0.229 registry+https://github.com/rust-lang/crates.io-index
+    │ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ yanked version
+    │
+    ├ serde_derive v1.0.229
+… [43 lines elided] …
+error[advisory-not-detected]: advisory was not encountered
+  ┌─ ./deny.toml:4:6
+  │
+4 │     "RUSTSEC-2023-0089", # unmaintained: atomic-polyfill via postcard -> heapless 0.7, dev-dependency only
+  │      ━━━━━━━━━━━━━━━━━ no crate matched advisory criteria
+advisories FAILED, bans ok, licenses ok, sources ok

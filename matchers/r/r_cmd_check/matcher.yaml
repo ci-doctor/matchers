@@ -1,0 +1,16 @@
+schema: 1
+id: r_cmd_check
+description: >-
+  R CMD check, R's package checker - the check that ended in ERROR (tests, examples,
+  installation) with the last lines of its output, then the closing Status line.
+tags: [r, test, build]
+variants:
+  check:
+    match: {regex: '^(\* checking .* \.\.\.)?\s*(\[[\w./]+\] )?ERROR$'}
+    window:
+      before: 1
+      while: {not: {regex: '^(\* |Status: )'}}
+      max_lines: 60
+      condense: {regex: 'ERROR|Error|FAIL|── |failed|Expected|Actual'}
+  status:
+    match: {regex: '^Status: [1-9]\d* ERRORs?\b'}

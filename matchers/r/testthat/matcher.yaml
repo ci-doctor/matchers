@@ -1,0 +1,15 @@
+schema: 1
+id: testthat
+description: >-
+  testthat, R's unit test framework - each Failure or Error with its test-file.R:line,
+  the expectation or condition message and the backtrace, then the [ FAIL n | PASS n ] count.
+tags: [r, test]
+variants:
+  failure:
+    match: {regex: "^\\s*── (Failure|Error) \\('?[\\w./-]+\\.[Rr]:\\d+"}
+    window:
+      while: {not: {regex: '^\s*(── |══ |\[ FAIL \d|Execution halted|Error:$)|^##\[error\]Process'}}
+      max_lines: 60
+      condense: {regex: '── |Error|Expected|Actual|threw|not equal|not (TRUE|FALSE)|difference|\.R:\d+:\d+$'}
+  count:
+    match: {regex: '^\s*\[ FAIL [1-9]\d* \| WARN \d+ \| SKIP \d+ \| PASS '}

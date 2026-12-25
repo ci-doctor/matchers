@@ -1,0 +1,12 @@
+schema: 1
+id: knip
+role: gate
+description: >-
+  Knip, which finds dead JavaScript/TypeScript code - lists of unused files, exports or
+  dependencies, and imports missing from package.json. Remove or declare them; nothing crashed.
+tags: [js, lint]
+match:
+  regex: '^([\w@./-]+( [\w:.-]+)?: )?(Unused (files|(dev|optional)?[dD]ependencies|exports|exported (types|\w+ members)|catalog entries)|Unlisted (dependencies|binaries)|Unresolved imports|Duplicate exports|Referenced optional peerDependencies|Export(s|ed types) in used namespace) \(\d+\)\s*$'
+window:
+  until: {regex: 'ELIFECYCLE|^npm (ERR!|error) |^error: script |^error Command failed|^##\[|^\s*$'}
+  max_lines: 100

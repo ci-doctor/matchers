@@ -1,0 +1,52 @@
+… [7 lines elided] …
+Diff in /home/runner/work/isotope/isotope/crates/isotope-cli/tests/integration_test.rs:1:
+ use chrono::Utc;
+ use isotope_crypto::ring_sig::{derive_ring_public_key, ring_sign, ring_verify};
++use isotope_crypto::PLAINTEXT_SIZE;
+ use isotope_crypto::{AnomalyType, BehaviorProfile, Identity, NoiseSession};
++use isotope_net::onion::{build_onion_packet, peel_onion_layer, Hop};
+ use isotope_net::{
+     parse_onion_address, parse_proxy_chain, parse_target_address, read_http_message, read_packet,
+     write_packet_as_client,
+Diff in /home/runner/work/isotope/isotope/crates/isotope-cli/tests/integration_test.rs:7:
+ };
+-use isotope_net::onion::{build_onion_packet, peel_onion_layer, Hop};
+ use isotope_protocol::{IsotopePacket, SignalType, WireMessage};
+ use isotope_server::run_with_listener;
+ use isotope_tui::ui::render::draw_ui;
+Diff in /home/runner/work/isotope/isotope/crates/isotope-cli/tests/integration_test.rs:12:
+ use isotope_tui::ui::{ActiveModal, AppState, MessageKind, RevealMode, Tab, ThemeKind};
+ use isotope_vault::{HiddenVault, Vault};
+-use isotope_crypto::PLAINTEXT_SIZE;
+ use pqcrypto_kyber::kyber1024::*;
+ use pqcrypto_traits::kem::{Ciphertext, PublicKey, SharedSecret};
+ use ratatui::backend::TestBackend;
+Diff in /home/runner/work/isotope/isotope/crates/isotope-cli/tests/integration_test.rs:75:
+     let restored = IsotopePacket::from_bytes(&wire_bytes).unwrap();
+     let restored_msg: WireMessage = bincode::deserialize(&restored.payload).unwrap();
+     match restored_msg {
+-        WireMessage::Chat { id, sender, content, .. } => {
++        WireMessage::Chat {
++            id,
++            sender,
++            content,
++            ..
++        } => {
+             assert_eq!(id, 42);
+             assert_eq!(sender, "Alice");
+             assert_eq!(content, "Hello Quantum World");
+Diff in /home/runner/work/isotope/isotope/crates/isotope-cli/tests/integration_test.rs:104:
+     let sig = ring_sign(message, &id2.keypair.private, &ring);
+     assert!(!sig.is_empty());
+-    assert!(ring_verify(message, &sig, &ring), "Valid ring signature must verify");
+-    assert!(!ring_verify(b"Tampered", &sig, &ring), "Tampered message must fail");
++    assert!(
++        ring_verify(message, &sig, &ring),
++        "Valid ring signature must verify"
++    );
++    assert!(
++        !ring_verify(b"Tampered", &sig, &ring),
++        "Tampered message must fail"
++    );
+     // Outsider cannot sign for the ring
+… [593 lines elided] …

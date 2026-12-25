@@ -1,0 +1,474 @@
+﻿2026-12-24T22:50:00.4389726Z Current runner version: '2.338.2'
+2026-12-24T22:50:00.4418358Z ##[group]Runner Image Provisioner
+2026-12-24T22:50:00.4419703Z Hosted Compute Agent
+2026-12-24T22:50:00.4420718Z Version: 20261207.648
+2026-12-24T22:50:00.4421769Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+2026-12-24T22:50:00.4423172Z Build Date: 2026-12-07T12:11:09Z
+2026-12-24T22:50:00.4424581Z Worker ID: {667e4d1f-d19e-400d-990e-68cc30ec25e4}
+2026-12-24T22:50:00.4425867Z Region: northcentralus
+2026-12-24T22:50:35.9240175Z ##[group]Run # Run the package tests
+2026-12-24T22:50:35.9240561Z [36;1m# Run the package tests[0m
+2026-12-24T22:50:35.9240851Z [36;1m[0m
+2026-12-24T22:50:35.9241186Z [36;1m# On Windows the executable is julia.exe, elsewhere it is julia[0m
+2026-12-24T22:50:35.9241599Z [36;1mjulia_bin=julia[0m
+2026-12-24T22:50:35.9242134Z [36;1m[[ "Linux" == "Windows" ]] && julia_bin=julia.exe[0m
+2026-12-24T22:50:35.9242478Z [36;1m[0m
+2026-12-24T22:50:35.9242852Z [36;1m# Optionally set the optimization level (empty means use the Julia default)[0m
+2026-12-24T22:50:35.9243295Z [36;1mopt_flag=()[0m
+2026-12-24T22:50:35.9243664Z [36;1m[[ -n "${OPTIMIZE}" ]] && opt_flag=( "--optimize=${OPTIMIZE}" )[0m
+2026-12-24T22:50:35.9244522Z [36;1m[0m
+2026-12-24T22:50:35.9244832Z [36;1m# The Julia command that will be executed[0m
+2026-12-24T22:50:35.9245551Z [36;1mjulia_cmd=( "${julia_bin:?}" --color=yes --inline=yes "${opt_flag[@]}" --project=@. -e 'include(joinpath(ENV["GITHUB_ACTION_PATH"], "test_harness.jl"))' --  )[0m
+2026-12-24T22:50:35.9246195Z [36;1m[0m
+2026-12-24T22:50:35.9246572Z [36;1m# Use the separately downloaded bounds-checked stdlib package images, if any[0m
+2026-12-24T23:09:37.9436078Z [33m[1m┌ [22m[39m[33m[1mWarning: [22m[39mlocalization stopped at iteration 56: the smallest diagonal overlap ⟨u_n(k)|u_n(k+b)⟩ fell to 0.00093, below 0.001. The discretized spread is discontinuous where an overlap vanishes, so this is not a converged minimum: the k-mesh is too coarse for these Wannier functions, or the (constrained) target cannot be realized by a smooth gauge. Refine the mesh or change the target; `subspace_angles` tells whether the mesh resolves the subspaces.
+2026-12-24T23:09:37.9438117Z [33m[1m└ [22m[39m[90m@ Wannier ~/work/Wannier.jl/Wannier.jl/src/localization/solver.jl:882[39m
+2026-12-24T23:10:05.8913912Z [33m[1m┌ [22m[39m[33m[1mWarning: [22m[39mdecomposing without the maximal kpoints H, A, L
+2026-12-24T23:10:05.8915597Z [33m[1m└ [22m[39m[90m@ WannierCrystallineExt ~/work/Wannier.jl/Wannier.jl/ext/WannierCrystallineExt/decomposition.jl:96[39m
+2026-12-24T23:10:06.0218283Z [33m[1m┌ [22m[39m[33m[1mWarning: [22m[39m`nontrivial_factors` is deprecated, use `indicator_group` instead.
+2026-12-24T23:10:06.0219520Z [33m[1m│ [22m[39m  caller = macro expansion at Test.jl:755 [inlined]
+2026-12-24T23:10:06.0220524Z [33m[1m└ [22m[39m[90m@ Core /opt/hostedtoolcache/julia/1.13.5/x64/share/julia/stdlib/v1.13/Test/src/Test.jl:755[39m
+2026-12-24T23:10:06.1126233Z [33m[1m┌ [22m[39m[33m[1mWarning: [22m[39mdecomposing without the maximal kpoints H, A, L
+2026-12-24T23:10:06.1127626Z [33m[1m└ [22m[39m[90m@ WannierCrystallineExt ~/work/Wannier.jl/Wannier.jl/ext/WannierCrystallineExt/decomposition.jl:96[39m
+2026-12-24T23:10:06.2387999Z [33m[1m┌ [22m[39m[33m[1mWarning: [22m[39mdecomposing without the maximal kpoints Z, U, R, T
+2026-12-24T23:10:06.2389574Z [33m[1m└ [22m[39m[90m@ WannierCrystallineExt ~/work/Wannier.jl/Wannier.jl/ext/WannierCrystallineExt/decomposition.jl:96[39m
+2026-12-24T23:11:18.3507696Z εF on input kgrid   :     4.607326196 eV, n_kpoints =     1728
+2026-12-24T23:11:19.3875945Z εF at iteration   1 :     4.638485892 eV, n_kpoints =    22320, ΔεF =  3.115969595e-02 eV
+2026-12-24T23:11:22.2939810Z εF at iteration   2 :     4.637370052 eV, n_kpoints =   136000, ΔεF = -1.115840260e-03 eV
+2026-12-24T23:11:22.7646267Z εF on input kgrid   :     0.000000000 eV, n_kpoints =       25
+2026-12-24T23:11:22.7671804Z εF at iteration   1 :    -1.036734082 eV, n_kpoints =      181, ΔεF = -1.036734082e+00 eV
+2026-12-24T23:11:22.7689070Z εF at iteration   2 :    -1.036734082 eV, n_kpoints =      202, ΔεF =  0.000000000e+00 eV
+2026-12-24T23:12:44.1275760Z [33m[1m┌ [22m[39m[33m[1mWarning: [22m[39mchk file does not contain info on atom positions and labels, set them to empty
+2026-12-24T23:12:44.1278745Z [33m[1m└ [22m[39m[90m@ Wannier ~/work/Wannier.jl/Wannier.jl/src/io/w90/chk.jl:107[39m
+2026-12-24T23:12:44.3723341Z [33m[1m┌ [22m[39m[33m[1mWarning: [22m[39mThe generated bvectors might be different from that used in the chk file, if the wannier90 input parameter `kmesh_tol` is different from its default value.
+2026-12-24T23:12:44.3724664Z [33m[1m└ [22m[39m[90m@ Wannier ~/work/Wannier.jl/Wannier.jl/src/io/w90/chk.jl:116[39m
+2026-12-24T23:12:44.3725423Z [33m[1m┌ [22m[39m[33m[1mWarning: [22m[39mchk file does not contain info on frozen bands, set all to false
+2026-12-24T23:12:44.3726138Z [33m[1m└ [22m[39m[90m@ Wannier ~/work/Wannier.jl/Wannier.jl/src/io/w90/chk.jl:123[39m
+2026-12-24T23:12:44.3814050Z [33m[1m┌ [22m[39m[33m[1mWarning: [22m[39mchk file only contains `overlaps` matrix rotated by the gauge transformation, thus the `gauges` matrix is set to identity.
+2026-12-24T23:12:44.3815621Z [33m[1m└ [22m[39m[90m@ Wannier ~/work/Wannier.jl/Wannier.jl/src/io/w90/chk.jl:140[39m
+2026-12-24T23:12:44.3817129Z [33m[1m┌ [22m[39m[33m[1mWarning: [22m[39mchk file does not contain energy eigenvalues, set all to zero
+2026-12-24T23:12:44.3818515Z [33m[1m└ [22m[39m[90m@ Wannier ~/work/Wannier.jl/Wannier.jl/src/io/w90/chk.jl:145[39m
+2026-12-24T23:12:45.5265695Z [33m[1m┌ [22m[39m[33m[1mWarning: [22m[39mchk file does not contain info on atom positions and labels, set them to empty
+2026-12-24T23:12:45.5267147Z [33m[1m└ [22m[39m[90m@ Wannier ~/work/Wannier.jl/Wannier.jl/src/io/w90/chk.jl:107[39m
+2026-12-24T23:12:45.5307530Z [33m[1m┌ [22m[39m[33m[1mWarning: [22m[39mThe generated bvectors might be different from that used in the chk file, if the wannier90 input parameter `kmesh_tol` is different from its default value.
+2026-12-24T23:12:45.5309131Z [33m[1m└ [22m[39m[90m@ Wannier ~/work/Wannier.jl/Wannier.jl/src/io/w90/chk.jl:116[39m
+2026-12-24T23:12:45.5310243Z [33m[1m┌ [22m[39m[33m[1mWarning: [22m[39mchk file does not contain info on frozen bands, set all to false
+2026-12-24T23:12:45.5311126Z [33m[1m└ [22m[39m[90m@ Wannier ~/work/Wannier.jl/Wannier.jl/src/io/w90/chk.jl:123[39m
+2026-12-24T23:12:45.5312087Z [33m[1m┌ [22m[39m[33m[1mWarning: [22m[39mchk file only contains `overlaps` matrix rotated by the gauge transformation, thus the `gauges` matrix is set to identity.
+2026-12-24T23:12:45.5312973Z [33m[1m└ [22m[39m[90m@ Wannier ~/work/Wannier.jl/Wannier.jl/src/io/w90/chk.jl:140[39m
+2026-12-24T23:12:45.5313700Z [33m[1m┌ [22m[39m[33m[1mWarning: [22m[39mchk file does not contain energy eigenvalues, set all to zero
+2026-12-24T23:12:45.5314728Z [33m[1m└ [22m[39m[90m@ Wannier ~/work/Wannier.jl/Wannier.jl/src/io/w90/chk.jl:145[39m
+2026-12-24T23:12:46.0393323Z [33m[1m┌ [22m[39m[33m[1mWarning: [22m[39mchk file does not contain info on atom positions and labels, set them to empty
+2026-12-24T23:12:46.0395049Z [33m[1m└ [22m[39m[90m@ Wannier ~/work/Wannier.jl/Wannier.jl/src/io/w90/chk.jl:107[39m
+2026-12-24T23:12:46.0435647Z [33m[1m┌ [22m[39m[33m[1mWarning: [22m[39mThe generated bvectors might be different from that used in the chk file, if the wannier90 input parameter `kmesh_tol` is different from its default value.
+2026-12-24T23:12:46.0437244Z [33m[1m└ [22m[39m[90m@ Wannier ~/work/Wannier.jl/Wannier.jl/src/io/w90/chk.jl:116[39m
+2026-12-24T23:12:46.0438246Z [33m[1m┌ [22m[39m[33m[1mWarning: [22m[39mchk file does not contain info on frozen bands, set all to false
+2026-12-24T23:12:46.0439361Z [33m[1m└ [22m[39m[90m@ Wannier ~/work/Wannier.jl/Wannier.jl/src/io/w90/chk.jl:123[39m
+2026-12-24T23:13:07.3090896Z [36m[1m┌ [22m[39m[36m[1mInfo: [22m[39mthe b-vector shells do not satisfy the completeness condition with wannier90's defaults; using
+2026-12-24T23:13:07.3092580Z [36m[1m│ [22m[39m  kmesh_tol = 1.0e-5
+2026-12-24T23:13:07.3093132Z [36m[1m└ [22m[39m  search_shells = 36
+2026-12-24T23:13:22.0343214Z [33m[1m┌ [22m[39m[33m[1mWarning: [22m[39mlocalize did not converge: stopped after 1 iterations (iteration_limit) at objective 15.822638, |g| = 1.76. Raise `max_iter`, or call `solve` for the full `LocalizationResult`.
+2026-12-24T23:13:22.0345855Z [33m[1m└ [22m[39m[90m@ Wannier ~/work/Wannier.jl/Wannier.jl/src/localization/localize.jl:104[39m
+2026-12-24T23:13:29.3054073Z [33m[1m┌ [22m[39m[33m[1mWarning: [22m[39mlocalize did not converge: stopped after 1 iterations (iteration_limit) at objective 15.822638, |g| = 1.76. Raise `max_iter`, or call `solve` for the full `LocalizationResult`.
+2026-12-24T23:13:29.3056420Z [33m[1m└ [22m[39m[90m@ Wannier ~/work/Wannier.jl/Wannier.jl/src/localization/localize.jl:104[39m
+2026-12-24T23:13:31.5303545Z [33m[1m┌ [22m[39m[33m[1mWarning: [22m[39mlocalize did not converge: stopped after 1 iterations (iteration_limit) at objective 13.082842, |g| = 0.298. Raise `max_iter`, or call `solve` for the full `LocalizationResult`.
+2026-12-24T23:13:31.5305543Z [33m[1m└ [22m[39m[90m@ Wannier ~/work/Wannier.jl/Wannier.jl/src/localization/localize.jl:104[39m
+2026-12-24T23:13:32.1290718Z [33m[1m┌ [22m[39m[33m[1mWarning: [22m[39mlocalize did not converge: stopped after 4 iterations (iteration_limit) at objective 12.640151, |g| = 0.0322. Raise `max_iter`, or call `solve` for the full `LocalizationResult`.
+2026-12-24T23:13:32.1292566Z [33m[1m└ [22m[39m[90m@ Wannier ~/work/Wannier.jl/Wannier.jl/src/localization/localize.jl:104[39m
+2026-12-24T23:13:33.1238494Z [33m[1m┌ [22m[39m[33m[1mWarning: [22m[39mlocalize did not converge: stopped after 1 iterations (iteration_limit) at objective 59.380163, |g| = 1.65e-5. Raise `max_iter`, or call `solve` for the full `LocalizationResult`.
+2026-12-24T23:13:33.1239769Z [33m[1m└ [22m[39m[90m@ Wannier ~/work/Wannier.jl/Wannier.jl/src/localization/localize.jl:104[39m
+2026-12-24T23:13:39.4179192Z [33m[1m┌ [22m[39m[33m[1mWarning: [22m[39mlocalize did not converge: stopped after 5 iterations (iteration_limit) at objective 22.437573, |g| = 0.371. Raise `max_iter`, or call `solve` for the full `LocalizationResult`.
+2026-12-24T23:13:39.4181130Z [33m[1m└ [22m[39m[90m@ Wannier ~/work/Wannier.jl/Wannier.jl/src/localization/localize.jl:104[39m
+2026-12-24T23:13:40.8460856Z [33m[1m┌ [22m[39m[33m[1mWarning: [22m[39mlocalize did not converge: stopped after 5 iterations (iteration_limit) at objective 21.950496, |g| = 0.0101. Raise `max_iter`, or call `solve` for the full `LocalizationResult`.
+2026-12-24T23:13:40.8462575Z [33m[1m└ [22m[39m[90m@ Wannier ~/work/Wannier.jl/Wannier.jl/src/localization/localize.jl:104[39m
+2026-12-24T23:13:42.9216207Z [33m[1m┌ [22m[39m[33m[1mWarning: [22m[39mlocalize did not converge: stopped after 5 iterations (iteration_limit) at objective 22.079298, |g| = 0.254. Raise `max_iter`, or call `solve` for the full `LocalizationResult`.
+2026-12-24T23:13:42.9218021Z [33m[1m└ [22m[39m[90m@ Wannier ~/work/Wannier.jl/Wannier.jl/src/localization/localize.jl:104[39m
+2026-12-24T23:13:44.5743631Z [33m[1m┌ [22m[39m[33m[1mWarning: [22m[39mlocalize did not converge: stopped after 5 iterations (iteration_limit) at objective 22.437573, |g| = 0.371. Raise `max_iter`, or call `solve` for the full `LocalizationResult`.
+2026-12-24T23:13:44.5745307Z [33m[1m└ [22m[39m[90m@ Wannier ~/work/Wannier.jl/Wannier.jl/src/localization/localize.jl:104[39m
+2026-12-24T23:13:46.5749600Z [33m[1m┌ [22m[39m[33m[1mWarning: [22m[39mlocalize did not converge: stopped after 3 iterations (iteration_limit) at objective 23.444774, |g| = 0.936. Raise `max_iter`, or call `solve` for the full `LocalizationResult`.
+2026-12-24T23:13:46.5750823Z [33m[1m└ [22m[39m[90m@ Wannier ~/work/Wannier.jl/Wannier.jl/src/localization/localize.jl:104[39m
+2026-12-24T23:14:17.9187174Z [33m[1m┌ [22m[39m[33m[1mWarning: [22m[39mlocalize did not converge: stopped after 1 iterations (iteration_limit) at objective 12.371863, |g| = 0.0325. Raise `max_iter`, or call `solve` for the full `LocalizationResult`.
+2026-12-24T23:14:17.9190029Z [33m[1m└ [22m[39m[90m@ Wannier ~/work/Wannier.jl/Wannier.jl/src/localization/localize.jl:104[39m
+2026-12-24T23:14:18.5312835Z [33m[1m┌ [22m[39m[33m[1mWarning: [22m[39mlocalize did not converge: stopped after 4 iterations (iteration_limit) at objective 12.362335, |g| = 9.88e-5. Raise `max_iter`, or call `solve` for the full `LocalizationResult`.
+2026-12-24T23:14:18.5315571Z [33m[1m└ [22m[39m[90m@ Wannier ~/work/Wannier.jl/Wannier.jl/src/localization/localize.jl:104[39m
+2026-12-24T23:14:23.5045124Z [33m[1m┌ [22m[39m[33m[1mWarning: [22m[39mFréchet centers of WF [1, 6] are not certified as the global minimum over the centers (center margin [-0.0007, -0.00806] Å²): an ambiguous or delocalized Wannier function, or negative stencil weights too large for the bound
+2026-12-24T23:14:23.5047062Z [33m[1m└ [22m[39m[90m@ Wannier ~/work/Wannier.jl/Wannier.jl/src/localization/frechet.jl:389[39m
+2026-12-24T23:14:24.7202047Z [33m[1m┌ [22m[39m[33m[1mWarning: [22m[39mFréchet centers of WF [1, 6] are not certified as the global minimum over the centers (center margin [-0.0007, -0.00806] Å²): an ambiguous or delocalized Wannier function, or negative stencil weights too large for the bound
+2026-12-24T23:14:24.7204840Z [33m[1m└ [22m[39m[90m@ Wannier ~/work/Wannier.jl/Wannier.jl/src/localization/frechet.jl:389[39m
+2026-12-24T23:14:29.7876632Z Initial spread:
+2026-12-24T23:14:29.8328316Z    WF         center [rx, ry, rz] (Å)         spread (Å²)
+2026-12-24T23:14:29.8329002Z     1   0.67881611  -0.67881623  -0.67881623   1.93070834
+2026-12-24T23:14:29.8329505Z     2  -0.67881643  -0.67881636   0.67881633   1.93070847
+2026-12-24T23:14:29.8329990Z     3  -0.67881628   0.67881632  -0.67881622   1.93070826
+2026-12-24T23:14:29.8330480Z     4   0.67881611   0.67881609   0.67881624   1.93070832
+2026-12-24T23:14:29.8331091Z Sum spread: Ω = ΩI + Ω̃, Ω̃ = ΩOD + ΩD
+2026-12-24T23:14:29.9138456Z    ΩI  = 7.15332947
+2026-12-24T23:14:29.9138974Z    Ω̃   = 0.56950393
+2026-12-24T23:14:29.9139385Z    ΩOD = 0.56950393
+2026-12-24T23:14:29.9139750Z    ΩD  = 0.0
+2026-12-24T23:14:29.9140101Z    Ω   = 7.7228334
+2026-12-24T23:14:29.9140299Z 
+2026-12-24T23:14:29.9140757Z  iter             Ω            ΩI           ΩOD            ΩD             Δ       |g|
+2026-12-24T23:14:29.9335014Z     0    7.72283340    7.15332947    0.56950393    0.00000000                4.919e-01
+2026-12-24T23:14:29.9863612Z     6    7.71671571    7.15332947    0.56338624    0.00000000   -0.00000003  2.946e-06
+2026-12-24T23:14:29.9910200Z 
+2026-12-24T23:14:30.0856238Z Stopped after 6 iterations: gradient_tolerance, |g| = 2.946e-06
+2026-12-24T23:14:30.0890761Z Final spread:
+2026-12-24T23:14:30.0891841Z    WF         center [rx, ry, rz] (Å)         spread (Å²)
+2026-12-24T23:14:30.0892307Z     1   0.6788161   -0.67881623  -0.67881624   1.92917894
+2026-12-24T23:14:30.0892804Z     2  -0.67881643  -0.67881636   0.67881631   1.92917903
+2026-12-24T23:14:30.0893270Z     3  -0.67881629   0.67881633  -0.67881621   1.92917885
+2026-12-24T23:14:30.0893637Z     4   0.67881612   0.67881608   0.67881626   1.92917889
+2026-12-24T23:14:30.0894044Z Sum spread: Ω = ΩI + Ω̃, Ω̃ = ΩOD + ΩD
+2026-12-24T23:14:30.0894591Z    ΩI  = 7.15332947
+2026-12-24T23:14:30.0894882Z    Ω̃   = 0.56338624
+2026-12-24T23:14:30.0895251Z    ΩOD = 0.56338624
+2026-12-24T23:14:30.0895512Z    ΩD  = 0.0
+2026-12-24T23:14:30.0895774Z    Ω   = 7.71671571
+2026-12-24T23:14:32.0041071Z [33m[1m┌ [22m[39m[33m[1mWarning: [22m[39mlocalize did not converge: stopped after 2 iterations (iteration_limit) at objective 8.017189, |g| = 0.000314. Raise `max_iter`, or call `solve` for the full `LocalizationResult`.
+2026-12-24T23:14:32.0043051Z [33m[1m└ [22m[39m[90m@ Wannier ~/work/Wannier.jl/Wannier.jl/src/localization/localize.jl:104[39m
+2026-12-24T23:14:34.5981438Z Initial spread:
+2026-12-24T23:14:34.5983389Z    WF       center [rx, ry, rz] (Å)        spread (Å²)
+2026-12-24T23:14:34.5983843Z     1  0.5         0.28867513  0.0          0.14225986
+2026-12-24T23:14:34.5984397Z     2  0.5         0.28867513  0.0          0.14225986
+2026-12-24T23:14:34.5984812Z Sum spread: Ω = ΩI + Ω̃, Ω̃ = ΩOD + ΩD
+2026-12-24T23:14:34.5985147Z    ΩI  = 0.22815676
+2026-12-24T23:14:34.5985592Z    Ω̃   = 0.05636296
+2026-12-24T23:14:34.5985858Z    ΩOD = 0.0
+2026-12-24T23:14:34.5986116Z    ΩD  = 0.05636296
+2026-12-24T23:14:34.5986373Z    Ω   = 0.28451972
+2026-12-24T23:14:34.5986512Z 
+2026-12-24T23:14:34.5986770Z  iter             Ω            ΩI           ΩOD            ΩD             Δ       |g|
+2026-12-24T23:14:34.5987269Z     0    0.28451972    0.22815676    0.00000000    0.05636296                2.685e+00
+2026-12-24T23:14:34.6076759Z    10    6.49752155    0.22815676    0.00000000    6.26936479   -0.00317914  2.571e-03
+2026-12-24T23:14:34.6117271Z    15    6.49466233    0.22815676    0.00000000    6.26650556   -0.00000003  9.280e-06
+2026-12-24T23:14:34.6117772Z 
+2026-12-24T23:14:34.6118094Z Stopped after 15 iterations: gradient_tolerance, |g| = 9.280e-06
+2026-12-24T23:14:34.6118675Z Final spread:
+2026-12-24T23:14:34.6119240Z    WF       center [rx, ry, rz] (Å)        spread (Å²)
+2026-12-24T23:14:34.6119761Z     1  0.58333333  0.14433757  0.0          6.01404014
+2026-12-24T23:14:34.6120248Z     2  0.5         0.28867513  0.0          0.48062219
+2026-12-24T23:14:34.6120627Z Sum spread: Ω = ΩI + Ω̃, Ω̃ = ΩOD + ΩD
+2026-12-24T23:14:34.6120964Z    ΩI  = 0.22815676
+2026-12-24T23:14:34.6121232Z    Ω̃   = 6.26650556
+2026-12-24T23:14:34.6121498Z    ΩOD = 0.0
+2026-12-24T23:14:34.6121762Z    ΩD  = 6.26650556
+2026-12-24T23:14:34.6122019Z    Ω   = 6.49466233
+2026-12-24T23:15:13.8036359Z [33m[1m┌ [22m[39m[33m[1mWarning: [22m[39mlocalize did not converge: stopped after 1 iterations (iteration_limit) at objective 39.775379, |g| = 4.87. Raise `max_iter`, or call `solve` for the full `LocalizationResult`.
+2026-12-24T23:15:13.8038053Z [33m[1m└ [22m[39m[90m@ Wannier ~/work/Wannier.jl/Wannier.jl/src/localization/localize.jl:104[39m
+2026-12-24T23:15:18.8031325Z [33m[1m┌ [22m[39m[33m[1mWarning: [22m[39mlocalization stopped at iteration 39: the smallest diagonal overlap ⟨u_n(k)|u_n(k+b)⟩ fell to 0.00031, below 0.001. The discretized spread is discontinuous where an overlap vanishes, so this is not a converged minimum: the k-mesh is too coarse for these Wannier functions, or the (constrained) target cannot be realized by a smooth gauge. Refine the mesh or change the target; `subspace_angles` tells whether the mesh resolves the subspaces.
+2026-12-24T23:15:18.8033386Z [33m[1m└ [22m[39m[90m@ Wannier ~/work/Wannier.jl/Wannier.jl/src/localization/solver.jl:882[39m
+2026-12-24T23:15:19.6548230Z [33m[1m┌ [22m[39m[33m[1mWarning: [22m[39mlocalization stopped at iteration 80: the smallest diagonal overlap ⟨u_n(k)|u_n(k+b)⟩ fell to 0.00089, below 0.001. The discretized spread is discontinuous where an overlap vanishes, so this is not a converged minimum: the k-mesh is too coarse for these Wannier functions, or the (constrained) target cannot be realized by a smooth gauge. Refine the mesh or change the target; `subspace_angles` tells whether the mesh resolves the subspaces.
+2026-12-24T23:15:19.6551645Z [33m[1m└ [22m[39m[90m@ Wannier ~/work/Wannier.jl/Wannier.jl/src/localization/solver.jl:882[39m
+2026-12-24T23:15:19.6561321Z 
+2026-12-24T23:15:20.2027850Z parallel_transport: 3D Z2 insulator needs the face 2-homotopy: [91m[1mTest Failed[22m[39m at [39m[1m/home/runner/work/Wannier.jl/Wannier.jl/test/localization/parallel_transport.jl:102[22m
+2026-12-24T23:15:20.2028730Z   Expression: ml(ti, U_log) > 1.0
+2026-12-24T23:15:21.5054482Z    Evaluated: 0.43139344829849 > 1.0
+2026-12-24T23:15:21.5055061Z   Stacktrace:
+2026-12-24T23:15:21.5055409Z    [1] top-level scope
+2026-12-24T23:15:21.5056482Z    [90m  @[39m [90m~/work/Wannier.jl/Wannier.jl/test/localization/[39m[90m[4mparallel_transport.jl:539[24m[39m
+2026-12-24T23:15:21.5057949Z    [2] [0m[1mmacro expansion[22m
+2026-12-24T23:15:21.5061216Z    [90m  @[39m [90m/opt/hostedtoolcache/julia/1.13.5/x64/share/julia/stdlib/v1.13/Test/src/[39m[90m[4mTest.jl:758[24m[39m[90m [inlined][39m
+2026-12-24T23:15:23.9744667Z 
+2026-12-24T23:15:23.9966062Z parallel_transport: flux-adapted tree removes tears of the comb: [91m[1mTest Failed[22m[39m at [39m[1m/home/runner/work/Wannier.jl/Wannier.jl/test/localization/parallel_transport.jl:168[22m
+2026-12-24T23:15:23.9967867Z   Expression: torn(ti, U_tree) < torn(ti, U_comb) / 2
+2026-12-24T23:15:23.9968457Z    Evaluated: 11 < 5.0
+2026-12-24T23:15:23.9968855Z   Stacktrace:
+2026-12-24T23:15:23.9969226Z    [1] top-level scope
+2026-12-24T23:15:23.9969840Z    [90m  @[39m [90m~/work/Wannier.jl/Wannier.jl/test/localization/[39m[90m[4mparallel_transport.jl:539[24m[39m
+2026-12-24T23:15:23.9970428Z    [2] [0m[1mmacro expansion[22m
+2026-12-24T23:15:23.9971173Z    [90m  @[39m [90m/opt/hostedtoolcache/julia/1.13.5/x64/share/julia/stdlib/v1.13/Test/src/[39m[90m[4mTest.jl:758[24m[39m[90m [inlined][39m
+2026-12-24T23:15:24.3839372Z [33m[1m┌ [22m[39m[33m[1mWarning: [22m[39mlocalization stopped at iteration 22: the smallest diagonal overlap ⟨u_n(k)|u_n(k+b)⟩ fell to 0.00013, below 0.001. The discretized spread is discontinuous where an overlap vanishes, so this is not a converged minimum: the k-mesh is too coarse for these Wannier functions, or the (constrained) target cannot be realized by a smooth gauge. Refine the mesh or change the target; `subspace_angles` tells whether the mesh resolves the subspaces.
+2026-12-24T23:15:24.3842714Z [33m[1m└ [22m[39m[90m@ Wannier ~/work/Wannier.jl/Wannier.jl/src/localization/solver.jl:882[39m
+2026-12-24T23:15:26.8561157Z [33m[1m┌ [22m[39m[33m[1mWarning: [22m[39mlocalization stopped at iteration 19: the smallest diagonal overlap ⟨u_n(k)|u_n(k+b)⟩ fell to 0.0003, below 0.001. The discretized spread is discontinuous where an overlap vanishes, so this is not a converged minimum: the k-mesh is too coarse for these Wannier functions, or the (constrained) target cannot be realized by a smooth gauge. Refine the mesh or change the target; `subspace_angles` tells whether the mesh resolves the subspaces.
+2026-12-24T23:15:26.8566525Z [33m[1m└ [22m[39m[90m@ Wannier ~/work/Wannier.jl/Wannier.jl/src/localization/solver.jl:882[39m
+2026-12-24T23:15:26.9602010Z [33m[1m┌ [22m[39m[33m[1mWarning: [22m[39mlocalization stopped at iteration 14: the smallest diagonal overlap ⟨u_n(k)|u_n(k+b)⟩ fell to 6.6e-5, below 0.001. The discretized spread is discontinuous where an overlap vanishes, so this is not a converged minimum: the k-mesh is too coarse for these Wannier functions, or the (constrained) target cannot be realized by a smooth gauge. Refine the mesh or change the target; `subspace_angles` tells whether the mesh resolves the subspaces.
+2026-12-24T23:15:26.9606038Z [33m[1m└ [22m[39m[90m@ Wannier ~/work/Wannier.jl/Wannier.jl/src/localization/solver.jl:882[39m
+2026-12-24T23:15:29.5053635Z [33m[1m┌ [22m[39m[33m[1mWarning: [22m[39mlocalization stopped at iteration 12: the smallest diagonal overlap ⟨u_n(k)|u_n(k+b)⟩ fell to 0.00071, below 0.001. The discretized spread is discontinuous where an overlap vanishes, so this is not a converged minimum: the k-mesh is too coarse for these Wannier functions, or the (constrained) target cannot be realized by a smooth gauge. Refine the mesh or change the target; `subspace_angles` tells whether the mesh resolves the subspaces.
+2026-12-24T23:15:29.5057031Z [33m[1m└ [22m[39m[90m@ Wannier ~/work/Wannier.jl/Wannier.jl/src/localization/solver.jl:882[39m
+2026-12-24T23:15:30.0674487Z [37mcoulomb_gauge: exact for one band, covariant, smooths the tree gauge: [39m[91m[1mLog Test Failed[22m[39m at [39m[1m/home/runner/work/Wannier.jl/Wannier.jl/test/localization/parallel_transport.jl:301[22m
+2026-12-24T23:15:31.6985754Z   Expression: redirect_stdout(devnull) do
+2026-12-24T23:15:31.6986198Z     coulomb_gauge(ti, U_comb)
+2026-12-24T23:15:31.6986945Z end
+2026-12-24T23:15:31.7237051Z   Log Pattern: (:warn, r"not resolved") match_mode = :any
+2026-12-24T23:15:31.7237495Z   Captured Logs: 
+2026-12-24T23:15:31.9164473Z 
+2026-12-24T23:15:31.9165053Z Stacktrace:
+2026-12-24T23:15:31.9176077Z   [1] [0m[1mrecord[22m[0m[1m([22m[90mts[39m::[0mTest.DefaultTestSet, [90mt[39m::[0mTest.LogTestFailure[0m[1m)[22m
+2026-12-24T23:15:31.9177695Z  [90m   @[39m [35mTest[39m [90m/opt/hostedtoolcache/julia/1.13.5/x64/share/julia/stdlib/v1.13/Test/src/[39m[90m[4mlogging.jl:166[24m[39m
+2026-12-24T23:15:31.9178451Z   [2] top-level scope
+2026-12-24T23:15:31.9179041Z  [90m   @[39m [90m~/work/Wannier.jl/Wannier.jl/test/localization/[39m[90m[4mparallel_transport.jl:301[24m[39m
+2026-12-24T23:15:31.9179824Z   [3] [0m[1meval[22m[0m[1m([22m[90mm[39m::[0mModule, [90me[39m::[0mAny[0m[1m)[22m
+2026-12-24T23:15:31.9180382Z  [90m   @[39m [90mCore[39m [90m./[39m[90m[4mboot.jl:489[24m[39m
+2026-12-24T23:15:31.9181421Z   [4] [0m[1minclude_string[22m[0m[1m([22m[90mmapexpr[39m::[0mtypeof(identity), [90mmod[39m::[0mModule, [90mcode[39m::[0mString, [90mfilename[39m::[0mString[0m[1m)[22m
+2026-12-24T23:15:31.9182276Z  [90m   @[39m [90mBase[39m [90m./[39m[90m[4mloading.jl:3091[24m[39m
+2026-12-24T23:15:31.9183050Z   [5] [0m[1minclude_string[22m[0m[1m([22m[90mm[39m::[0mModule, [90mtxt[39m::[0mString, [90mfname[39m::[0mString[0m[1m)[22m
+2026-12-24T23:15:31.9183722Z  [90m   @[39m [90mBase[39m [90m./[39m[90m[4mloading.jl:3101[24m[39m
+2026-12-24T23:15:31.9184143Z   [6] [0m[1m#run_testitem##6[22m
+2026-12-24T23:15:31.9185033Z  [90m   @[39m [90m~/.julia/packages/TestItemRunner/uGBn3/src/[39m[90m[4mTestItemRunner.jl:258[24m[39m[90m [inlined][39m
+2026-12-24T23:15:31.9186146Z   [7] [0m[1mwithpath[22m[0m[1m([22m[90mf[39m::[0mTestItemRunner.var"#run_testitem##6#run_testitem##7"[90m{Module, String, String}[39m, [90mpath[39m::[0mString[0m[1m)[22m
+2026-12-24T23:15:31.9187215Z  [90m   @[39m [36mTestItemRunner[39m [90m~/.julia/packages/TestItemRunner/uGBn3/src/[39m[90m[4mvendored_code.jl:7[24m[39m
+2026-12-24T23:15:31.9187840Z   [8] [0m[1m#run_testitem##4[22m
+2026-12-24T23:15:31.9188481Z  [90m   @[39m [90m~/.julia/packages/TestItemRunner/uGBn3/src/[39m[90m[4mTestItemRunner.jl:257[24m[39m[90m [inlined][39m
+2026-12-24T23:15:31.9189552Z   [9] [0m[1mcd[22m[0m[1m([22m[90mf[39m::[0mTestItemRunner.var"#run_testitem##4#run_testitem##5"[90m{Module, String, String}[39m, [90mdir[39m::[0mString[0m[1m)[22m
+2026-12-24T23:15:31.9190398Z  [90m   @[39m [90mBase.Filesystem[39m [90m./[39m[90m[4mfile.jl:112[24m[39m
+2026-12-24T23:15:31.9192799Z  [10] [0m[1mrun_testitem[22m[0m[1m([22m[90mmod[39m::[0mModule, [90mfilepath[39m::[0mString, [90muse_default_usings[39m::[0mBool, [90msetups[39m::[0mVector[90m{Symbol}[39m, [90mpackage_name[39m::[0mString, [90moriginal_code[39m::[0mString, [90mline[39m::[0mInt64, [90mcolumn[39m::[0mInt64, [90mtest_setup_module_set[39m::[0mTestItemRunner.TestSetupModuleSet, [90mtestsetups[39m::[0mDict[90m{Symbol, Any}[39m[0m[1m)[22m
+2026-12-24T23:15:31.9194875Z  [90m   @[39m [36mTestItemRunner[39m [90m~/.julia/packages/TestItemRunner/uGBn3/src/[39m[90m[4mTestItemRunner.jl:256[24m[39m
+2026-12-24T23:15:31.9353228Z  [11] [0m[1mrun_testitem_in_testset[22m[0m[1m([22m[90mts[39m::[0mTest.DefaultTestSet, [90mtestitem[39m::[0m@NamedTuple[90m{filename::String, code::String, name::String, option_tags::Vector{Symbol}, option_default_imports::Bool, option_setup::Vector{Symbol}, skip::Bool, line::Int64, column::Int64}[39m, [90mpackage_name[39m::[0mString, [90mtest_setup_module_set[39m::[0mTestItemRunner.TestSetupModuleSet, [90mtestsetups[39m::[0mDict[90m{Symbol, Any}[39m[0m[1m)[22m
+2026-12-24T23:15:31.9355819Z  [90m   @[39m [36mTestItemRunner[39m [90m~/.julia/packages/TestItemRunner/uGBn3/src/[39m[90m[4mTestItemRunner.jl:298[24m[39m
+2026-12-24T23:15:31.9356823Z  [12] [0m[1m#run_node!##0[22m
+2026-12-24T23:15:31.9357469Z  [90m   @[39m [90m~/.julia/packages/TestItemRunner/uGBn3/src/[39m[90m[4mTestItemRunner.jl:737[24m[39m[90m [inlined][39m
+2026-12-24T23:15:31.9358080Z  [13] [0m[1mmacro expansion[22m
+2026-12-24T23:15:31.9358692Z  [90m   @[39m [90m~/.julia/packages/TestItemRunner/uGBn3/src/[39m[90m[4mTestItemRunner.jl:703[24m[39m[90m [inlined][39m
+2026-12-24T23:15:31.9359431Z  [14] [0m[1mmacro expansion[22m
+2026-12-24T23:15:31.9360131Z  [90m   @[39m [90m/opt/hostedtoolcache/julia/1.13.5/x64/share/julia/stdlib/v1.13/Test/src/[39m[90m[4mTest.jl:2136[24m[39m[90m [inlined][39m
+2026-12-24T23:15:31.9373266Z  [15] [0m[1mwith_testset[22m[0m[1m([22m[90mf[39m::[0mTestItemRunner.var"#run_node!##0#run_node!##1"[90m{String, TestItemRunner.TestSetupModuleSet, Dict{Symbol, Any}, @NamedTuple{filename::String, code::String, name::String, option_tags::Vector{Symbol}, option_default_imports::Bool, option_setup::Vector{Symbol}, skip::Bool, line::Int64, column::Int64}, Test.DefaultTestSet}[39m, [90mts[39m::[0mTest.DefaultTestSet[0m[1m)[22m
+2026-12-24T23:15:31.9375329Z  [90m   @[39m [36mTestItemRunner[39m [90m~/.julia/packages/TestItemRunner/uGBn3/src/[39m[90m[4mTestItemRunner.jl:702[24m[39m
+2026-12-24T23:15:32.1656369Z [33m[1m┌ [22m[39m[33m[1mWarning: [22m[39mparallel_transport: a plaquette carries a Berry flux of 1.05 rad; the straight-line transport will not be resolved by this k-mesh (see `plaquette_flux`). Use `tree = :flux_adapted`, a denser mesh, or start the localization from a projection gauge instead.
+2026-12-24T23:15:32.1657989Z [33m[1m└ [22m[39m[90m@ Wannier ~/work/Wannier.jl/Wannier.jl/src/localization/parallel_transport/parallel_transport.jl:379[39m
+2026-12-24T23:15:42.5294683Z 
+2026-12-24T23:15:42.5296220Z foster_boys_rotation: closed-form constant rotation of a transport gauge: [91m[1mTest Failed[22m[39m at [39m[1m/home/runner/work/Wannier.jl/Wannier.jl/test/localization/parallel_transport.jl:350[22m
+2026-12-24T23:15:42.5297336Z   Expression: (spread(ti, rot(Ut, Gt))).Ω <= (spread(ti, Ut)).Ω + 1.0e-8
+2026-12-24T23:15:42.5298719Z    Evaluated: 0.5176824753267155 <= 0.5166138746306571
+2026-12-24T23:15:42.5299235Z   Stacktrace:
+2026-12-24T23:15:42.5299487Z    [1] top-level scope
+2026-12-24T23:15:42.5300791Z    [90m  @[39m [90m~/work/Wannier.jl/Wannier.jl/test/localization/[39m[90m[4mparallel_transport.jl:539[24m[39m
+2026-12-24T23:15:42.5301447Z    [2] [0m[1mmacro expansion[22m
+2026-12-24T23:15:42.5302187Z    [90m  @[39m [90m/opt/hostedtoolcache/julia/1.13.5/x64/share/julia/stdlib/v1.13/Test/src/[39m[90m[4mTest.jl:758[24m[39m[90m [inlined][39m
+2026-12-24T23:15:51.5422132Z [33m[1m┌ [22m[39m[33m[1mWarning: [22m[39mlocalize did not converge: stopped after 2 iterations (iteration_limit) at objective 209.52314, |g| = 0.126. Raise `max_iter`, or call `solve` for the full `LocalizationResult`.
+2026-12-24T23:15:51.5424032Z [33m[1m└ [22m[39m[90m@ Wannier ~/work/Wannier.jl/Wannier.jl/src/localization/localize.jl:104[39m
+2026-12-24T23:16:03.7500198Z [33m[1m┌ [22m[39m[33m[1mWarning: [22m[39mlocalize did not converge: stopped after 1 iterations (iteration_limit) at objective 12.598429, |g| = 0.341. Raise `max_iter`, or call `solve` for the full `LocalizationResult`.
+2026-12-24T23:16:03.7501908Z [33m[1m└ [22m[39m[90m@ Wannier ~/work/Wannier.jl/Wannier.jl/src/localization/localize.jl:104[39m
+2026-12-24T23:16:10.2298153Z [33m[1m┌ [22m[39m[33m[1mWarning: [22m[39mlocalize did not converge: stopped after 1 iterations (iteration_limit) at objective 12.598429, |g| = 0.341. Raise `max_iter`, or call `solve` for the full `LocalizationResult`.
+2026-12-24T23:16:10.2299368Z [33m[1m└ [22m[39m[90m@ Wannier ~/work/Wannier.jl/Wannier.jl/src/localization/localize.jl:104[39m
+2026-12-24T23:18:39.0208133Z Initial spread:
+2026-12-24T23:18:39.0209047Z    WF         center [rx, ry, rz] (Å)         spread (Å²)
+2026-12-24T23:18:39.0210286Z     1   0.67881611  -0.67881623  -0.67881623   1.93070834
+2026-12-24T23:18:39.0211436Z     2  -0.67881643  -0.67881636   0.67881633   1.93070847
+2026-12-24T23:18:39.0212222Z     3  -0.67881628   0.67881632  -0.67881622   1.93070826
+2026-12-24T23:18:39.0212641Z     4   0.67881611   0.67881609   0.67881624   1.93070832
+2026-12-24T23:18:39.0213123Z Sum spread: Ω = ΩI + Ω̃, Ω̃ = ΩOD + ΩD
+2026-12-24T23:18:39.0213801Z    ΩI  = 7.15332947
+2026-12-24T23:18:39.0214076Z    Ω̃   = 0.56950393
+2026-12-24T23:18:39.0214602Z    ΩOD = 0.56950393
+2026-12-24T23:18:39.0214853Z    ΩD  = 0.0
+2026-12-24T23:18:39.0215111Z    Ω   = 7.7228334
+2026-12-24T23:18:39.0215251Z 
+2026-12-24T23:18:39.0215529Z  iter             Ω            ΩI           ΩOD            ΩD             Δ       |g|
+2026-12-24T23:18:39.0216019Z     0    7.72283340    7.15332947    0.56950393    0.00000000                4.919e-01
+2026-12-24T23:18:39.0740956Z     6    7.71671571    7.15332947    0.56338624    0.00000000   -0.00000003  2.946e-06
+2026-12-24T23:18:39.0741477Z 
+2026-12-24T23:18:39.0741822Z Stopped after 6 iterations: gradient_tolerance, |g| = 2.946e-06
+2026-12-24T23:18:39.0742376Z Final spread:
+2026-12-24T23:18:39.0743056Z    WF         center [rx, ry, rz] (Å)         spread (Å²)
+2026-12-24T23:18:39.0743605Z     1   0.6788161   -0.67881623  -0.67881624   1.92917894
+2026-12-24T23:18:39.0743983Z     2  -0.67881643  -0.67881636   0.67881631   1.92917903
+2026-12-24T23:18:39.0744577Z     3  -0.67881629   0.67881633  -0.67881621   1.92917885
+2026-12-24T23:18:39.0744920Z     4   0.67881612   0.67881608   0.67881626   1.92917889
+2026-12-24T23:18:39.0745296Z Sum spread: Ω = ΩI + Ω̃, Ω̃ = ΩOD + ΩD
+2026-12-24T23:18:39.0745633Z    ΩI  = 7.15332947
+2026-12-24T23:18:39.0745896Z    Ω̃   = 0.56338624
+2026-12-24T23:18:39.0746165Z    ΩOD = 0.56338624
+2026-12-24T23:18:39.0746418Z    ΩD  = 0.0
+2026-12-24T23:18:39.0746676Z    Ω   = 7.71671571
+2026-12-24T23:18:40.4978438Z [33m[1m┌ [22m[39m[33m[1mWarning: [22m[39mlocalize did not converge: stopped after 2 iterations (iteration_limit) at objective 8.017189, |g| = 0.000314. Raise `max_iter`, or call `solve` for the full `LocalizationResult`.
+2026-12-24T23:18:40.4980176Z [33m[1m└ [22m[39m[90m@ Wannier ~/work/Wannier.jl/Wannier.jl/src/localization/localize.jl:104[39m
+2026-12-24T23:18:40.7507645Z Initial spread:
+2026-12-24T23:18:40.7508575Z    WF         center [rx, ry, rz] (Å)         spread (Å²)
+2026-12-24T23:18:40.7509239Z     1   0.67881612  -0.67881622  -0.67881624   2.00612934
+2026-12-24T23:18:40.7509785Z     2  -0.67881642  -0.67881636   0.67881633   2.00612945
+2026-12-24T23:18:40.7510309Z     3  -0.67881628   0.67881632  -0.67881622   2.00612924
+2026-12-24T23:18:40.7510853Z     4   0.67881612   0.6788161    0.67881624   2.0061293
+2026-12-24T23:18:40.7511489Z Stengel-Spaldin spread: Ω = 2 Σ_b w_b Σ_n (1 - |z_nb|)
+2026-12-24T23:18:40.7512035Z    Ω = 8.02451732
+2026-12-24T23:18:40.7512427Z 
+2026-12-24T23:18:40.7512737Z  iter             Ω             Δ       |g|
+2026-12-24T23:18:40.7695453Z     0    8.02451732                4.949e-01
+2026-12-24T23:18:40.8149624Z     6    8.01716105   -0.00000008  4.362e-06
+2026-12-24T23:18:40.8149946Z 
+2026-12-24T23:18:40.8150212Z Stopped after 6 iterations: gradient_tolerance, |g| = 4.362e-06
+2026-12-24T23:18:40.8150733Z Final spread:
+2026-12-24T23:18:40.8151515Z    WF         center [rx, ry, rz] (Å)         spread (Å²)
+2026-12-24T23:18:40.8152025Z     1   0.6788161   -0.67881623  -0.67881624   2.00429029
+2026-12-24T23:18:40.8152876Z     2  -0.67881643  -0.67881636   0.67881631   2.00429036
+2026-12-24T23:18:40.8153353Z     3  -0.67881629   0.67881633  -0.67881621   2.00429018
+2026-12-24T23:18:40.8153815Z     4   0.67881612   0.67881608   0.67881626   2.00429022
+2026-12-24T23:18:40.8155163Z Stengel-Spaldin spread: Ω = 2 Σ_b w_b Σ_n (1 - |z_nb|)
+2026-12-24T23:18:40.8155666Z    Ω = 8.01716105
+2026-12-24T23:18:50.2198260Z [33m[1m┌ [22m[39m[33m[1mWarning: [22m[39mlocalize did not converge: stopped after 3 iterations (iteration_limit) at objective 23.257035, |g| = 1.07. Raise `max_iter`, or call `solve` for the full `LocalizationResult`.
+2026-12-24T23:18:50.2200740Z [33m[1m└ [22m[39m[90m@ Wannier ~/work/Wannier.jl/Wannier.jl/src/localization/localize.jl:104[39m
+2026-12-24T23:20:17.0662555Z [33m[1m┌ [22m[39m[33m[1mWarning: [22m[39mlocalize did not converge: stopped after 1 iterations (iteration_limit) at objective 71.018251, |g| = 0.475. Raise `max_iter`, or call `solve` for the full `LocalizationResult`.
+2026-12-24T23:20:17.0665275Z [33m[1m└ [22m[39m[90m@ Wannier ~/work/Wannier.jl/Wannier.jl/src/localization/localize.jl:104[39m
+2026-12-24T23:20:17.2294297Z [33m[1m┌ [22m[39m[33m[1mWarning: [22m[39mlocalize did not converge: stopped after 1 iterations (iteration_limit) at objective 71.018252, |g| = 0.475. Raise `max_iter`, or call `solve` for the full `LocalizationResult`.
+2026-12-24T23:20:17.2296161Z [33m[1m└ [22m[39m[90m@ Wannier ~/work/Wannier.jl/Wannier.jl/src/localization/localize.jl:104[39m
+2026-12-24T23:20:17.8231969Z [33m[1m┌ [22m[39m[33m[1mWarning: [22m[39mthe win projections are not those of the nnkp; keeping the nnkp ones, which define the amn columns
+2026-12-24T23:20:17.8233318Z [33m[1m└ [22m[39m[90m@ Wannier ~/work/Wannier.jl/Wannier.jl/src/io/w90/nnkp.jl:243[39m
+2026-12-24T23:20:18.0493952Z [33m[1m┌ [22m[39m[33m[1mWarning: [22m[39mthe win projections are not those of the nnkp; keeping the nnkp ones, which define the amn columns
+2026-12-24T23:20:18.0495377Z [33m[1m└ [22m[39m[90m@ Wannier ~/work/Wannier.jl/Wannier.jl/src/io/w90/nnkp.jl:243[39m
+2026-12-24T23:20:31.6709898Z [33m[1m┌ [22m[39m[33m[1mWarning: [22m[39mlocalize did not converge: stopped after 3 iterations (iteration_limit) at objective 22.303831, |g| = 0.0251. Raise `max_iter`, or call `solve` for the full `LocalizationResult`.
+2026-12-24T23:20:31.6711630Z [33m[1m└ [22m[39m[90m@ Wannier ~/work/Wannier.jl/Wannier.jl/src/localization/localize.jl:104[39m
+2026-12-24T23:20:31.8554154Z [33m[1m┌ [22m[39m[33m[1mWarning: [22m[39mlocalize did not converge: stopped after 3 iterations (iteration_limit) at objective 23.414374, |g| = 0.936. Raise `max_iter`, or call `solve` for the full `LocalizationResult`.
+2026-12-24T23:20:31.8555526Z [33m[1m└ [22m[39m[90m@ Wannier ~/work/Wannier.jl/Wannier.jl/src/localization/localize.jl:104[39m
+2026-12-24T23:20:47.1325915Z [33m[1m┌ [22m[39m[33m[1mWarning: [22m[39mAssignment to `reference` in soft scope is ambiguous because a global variable by the same name exists: `reference` will be treated as a new local. Disambiguate by using `local reference` to suppress this warning or `global reference` to assign to the existing global variable.
+2026-12-24T23:20:47.1327971Z [33m[1m└ [22m[39m[90m@ ~/work/Wannier.jl/Wannier.jl/test/tightbinding/ibz_construction.jl:61[39m
+2026-12-24T23:20:47.1329594Z [33m[1m┌ [22m[39m[33m[1mWarning: [22m[39mAssignment to `factorized` in soft scope is ambiguous because a global variable by the same name exists: `factorized` will be treated as a new local. Disambiguate by using `local factorized` to suppress this warning or `global factorized` to assign to the existing global variable.
+2026-12-24T23:20:47.1330983Z [33m[1m└ [22m[39m[90m@ ~/work/Wannier.jl/Wannier.jl/test/tightbinding/ibz_construction.jl:62[39m
+2026-12-24T23:22:20.2341050Z [33m[1m┌ [22m[39m[33m[1mWarning: [22m[39mlocalize did not converge: stopped after 20 iterations (iteration_limit) at objective 3.4531812, |g| = 0.0269. Raise `max_iter`, or call `solve` for the full `LocalizationResult`.
+2026-12-24T23:22:20.2342614Z [33m[1m└ [22m[39m[90m@ Wannier ~/work/Wannier.jl/Wannier.jl/src/localization/localize.jl:104[39m
+2026-12-24T23:22:21.0884635Z [33m[1m┌ [22m[39m[33m[1mWarning: [22m[39mlocalize did not converge: stopped after 20 iterations (iteration_limit) at objective 3.059527, |g| = 0.00233. Raise `max_iter`, or call `solve` for the full `LocalizationResult`.
+2026-12-24T23:22:21.0886438Z [33m[1m└ [22m[39m[90m@ Wannier ~/work/Wannier.jl/Wannier.jl/src/localization/localize.jl:104[39m
+2026-12-24T23:22:45.3297743Z Model will be split into 2 groups
+2026-12-24T23:22:45.3298138Z   Group 1:
+2026-12-24T23:22:45.3298397Z     indices: 1:16
+2026-12-24T23:22:45.3298660Z     outdir : /tmp/jl_S5S6ht
+2026-12-24T23:22:45.3298935Z   Group 2:
+2026-12-24T23:22:45.3299164Z     indices: 17:26
+2026-12-24T23:22:45.3299430Z     outdir : /tmp/jl_xjUWpN
+2026-12-24T23:22:47.3499916Z Model will be split into 2 groups
+2026-12-24T23:22:47.3500918Z   Group 1:
+2026-12-24T23:22:47.3501195Z     indices: 1:2
+2026-12-24T23:22:47.3501466Z     outdir : /tmp/jl_S5S6ht
+2026-12-24T23:22:47.3501762Z   Group 2:
+2026-12-24T23:22:47.3502001Z     indices: 3:4
+2026-12-24T23:22:47.3502262Z     outdir : /tmp/jl_xjUWpN
+2026-12-24T23:23:44.2417638Z [33m[1m┌ [22m[39m[33m[1mWarning: [22m[39mlocalize did not converge: stopped after 20 iterations (iteration_limit) at objective 3.0595156, |g| = 3.95e-5. Raise `max_iter`, or call `solve` for the full `LocalizationResult`.
+2026-12-24T23:23:44.2418885Z [33m[1m└ [22m[39m[90m@ Wannier ~/work/Wannier.jl/Wannier.jl/src/localization/localize.jl:104[39m
+2026-12-24T23:23:44.7784356Z [33m[1m┌ [22m[39m[33m[1mWarning: [22m[39mlocalize did not converge: stopped after 20 iterations (iteration_limit) at objective 3.059527, |g| = 0.00233. Raise `max_iter`, or call `solve` for the full `LocalizationResult`.
+2026-12-24T23:23:44.7786228Z [33m[1m└ [22m[39m[90m@ Wannier ~/work/Wannier.jl/Wannier.jl/src/localization/localize.jl:104[39m
+2026-12-24T23:24:05.9155769Z [0m[1mTest Summary:                                                                                | [22m[32m[1m Pass  [22m[39m[91m[1mFail  [22m[39m[36m[1mTotal  [22m[39m[0m[1m    Time[22m
+2026-12-24T23:24:05.9158832Z Wannier                                                                                      | [32m19894  [39m[91m   4  [39m[36m19898  [39m[0m23m56.6s
+2026-12-24T23:24:05.9162100Z   Wannier                                                                                    | [32m19894  [39m[91m   4  [39m[36m19898  [39m[0m23m55.0s
+2026-12-24T23:24:05.9165795Z     test                                                                                     | [32m19894  [39m[91m   4  [39m[36m19898  [39m[0m23m54.9s
+2026-12-24T23:24:05.9168638Z       analytic_models                                                                        | [32m 3351  [39m[91m      [39m[36m 3351  [39m[0m 2m24.9s
+2026-12-24T23:24:05.9169930Z         kane_mele.jl                                                                         | [32m  690  [39m[91m      [39m[36m  690  [39m[0m 2m09.6s
+2026-12-24T23:24:05.9171204Z           Kane-Mele reconstruction identities                                                | [32m  358  [39m[91m      [39m[36m  358  [39m[0m 1m07.0s
+2026-12-24T23:24:05.9172499Z           Kane-Mele symmetry operations                                                      | [32m  299  [39m[91m      [39m[36m  299  [39m[0m    1.5s
+2026-12-24T23:24:05.9173828Z           Kane-Mele feasibility outcomes                                                     | [32m   10  [39m[91m      [39m[36m   10  [39m[0m   17.3s
+2026-12-24T23:24:05.9175314Z           Kane-Mele spread growth on K-free meshes                                           | [32m    6  [39m[91m      [39m[36m    6  [39m[0m    7.0s
+2026-12-24T23:24:05.9176638Z           Kane-Mele time-reversal-only obstruction                                           | [32m   17  [39m[91m      [39m[36m   17  [39m[0m   36.7s
+2026-12-24T23:24:05.9177943Z         qi_hughes_zhang.jl                                                                   | [32m 2661  [39m[91m      [39m[36m 2661  [39m[0m   15.3s
+2026-12-24T23:24:05.9179279Z           Qi-Hughes-Zhang Hamiltonian and symmetry operations                                | [32m 2636  [39m[91m      [39m[36m 2636  [39m[0m    3.1s
+2026-12-24T23:24:05.9180649Z           Qi-Hughes-Zhang feasibility outcomes                                               | [32m   13  [39m[91m      [39m[36m   13  [39m[0m    0.8s
+2026-12-24T23:24:05.9182550Z           Qi-Hughes-Zhang Kramers-paired spread converges                                    | [32m   12  [39m[91m      [39m[36m   12  [39m[0m   11.4s
+2026-12-24T23:24:05.9183836Z       band_topology                                                                          | [32m 2303  [39m[91m      [39m[36m 2303  [39m[0m 2m46.2s
+2026-12-24T23:24:05.9195456Z         band_representations.jl                                                              | [32m  406  [39m[91m      [39m[36m  406  [39m[0m 1m16.6s
+2026-12-24T23:24:05.9205574Z           standard_setting: BCS setting of diamond Si                                        | [32m   17  [39m[91m      [39m[36m   17  [39m[0m   14.9s
+2026-12-24T23:24:05.9206986Z           standard_setting, Crystal(setting): supercells                                     | [32m   12  [39m[91m      [39m[36m   12  [39m[0m   10.2s
+2026-12-24T23:24:05.9208406Z           wyckoff_position: special and general positions of Fd-3m                           | [32m   15  [39m[91m      [39m[36m   15  [39m[0m    0.2s
+2026-12-24T23:24:05.9209837Z           irreps_mismatch: Si valence bands against the three targets                        | [32m    8  [39m[91m      [39m[36m    8  [39m[0m   10.7s
+2026-12-24T23:24:05.9211234Z           induced_irreps: the target of a SymmetricModel                                     | [32m   16  [39m[91m      [39m[36m   16  [39m[0m    3.1s
+2026-12-24T23:24:05.9212606Z           bloch_irreps: a SymmetricModel labels as its .isym                                 | [32m    8  [39m[91m      [39m[36m    8  [39m[0m    0.7s
+2026-12-24T23:24:05.9214022Z           bloch_irreps, induced_irreps: Si valence bands and trial orbitals                  | [32m   17  [39m[91m      [39m[36m   17  [39m[0m    0.9s
+2026-12-24T23:24:05.9215668Z           decompose_band_representation + suggest_projections: Si                            | [32m   11  [39m[91m      [39m[36m   11  [39m[0m    9.1s
+2026-12-24T23:24:05.9217208Z           suggest_projections: every s/p/d site irrep of Fd-3m, loud failure otherwise       | [32m   32  [39m[91m      [39m[36m   32  [39m[0m    0.7s
+2026-12-24T23:24:05.9218738Z           classify_band_topology: Si valence bands and synthetic contents                    | [32m    6  [39m[91m      [39m[36m    6  [39m[0m    1.5s
+2026-12-24T23:24:05.9220232Z           decompose_band_representation: meshes missing maximal kpoints                      | [32m    5  [39m[91m      [39m[36m    5  [39m[0m    0.3s
+2026-12-24T23:24:05.9221755Z           band representations: Ge4Ru4 (P2₁3, free Wyckoff parameters)                       | [32m    7  [39m[91m      [39m[36m    7  [39m[0m    0.6s
+2026-12-24T23:24:05.9223320Z           band representations: BCS site-irrep labels and unsupported data                   | [32m    8  [39m[91m      [39m[36m    8  [39m[0m    1.2s
+2026-12-24T23:24:05.9225027Z           spinful band representations: complete site coreps (BCS double-group table)        | [32m   20  [39m[91m      [39m[36m   20  [39m[0m    1.3s
+2026-12-24T23:24:05.9226536Z           spinful band representations: Bi2Se3 (strong Z2)                                   | [32m   14  [39m[91m      [39m[36m   14  [39m[0m    0.6s
+2026-12-24T23:24:05.9228007Z           spinful band representations: CsAu3S2 (fragile quartet, composite block)           | [32m   14  [39m[91m      [39m[36m   14  [39m[0m    3.3s
+2026-12-24T23:24:05.9229604Z           suggest_projections: spinful :elementary coreps via relativistic orbitals          | [32m   34  [39m[91m      [39m[36m   34  [39m[0m    5.5s
+2026-12-24T23:24:05.9231140Z           spinful band representations: Kane-Mele (subgroup constraints)                     | [32m   20  [39m[91m      [39m[36m   20  [39m[0m    2.0s
+2026-12-24T23:24:05.9234842Z           decompose_site_orbitals: cubic perovskite (SrVO₃-like)                             | [32m   38  [39m[91m      [39m[36m   38  [39m[0m    3.0s
+2026-12-24T23:24:05.9236328Z           decompose_site_orbitals: diamond Si 8a and the 16c bond centers                    | [32m   22  [39m[91m      [39m[36m   22  [39m[0m    0.6s
+2026-12-24T23:24:05.9237729Z           site_irreps: diamond Si and the cubic perovskite                                   | [32m   37  [39m[91m      [39m[36m   37  [39m[0m    1.9s
+2026-12-24T23:24:05.9239342Z           induced_irreps: from site irreps and combinations                                  | [32m   22  [39m[91m      [39m[36m   22  [39m[0m    1.9s
+2026-12-24T23:24:05.9240675Z           projection_options: Ge4Ru4 valence bands 1:24                                      | [32m   17  [39m[91m      [39m[36m   17  [39m[0m    2.4s
+2026-12-24T23:24:05.9241844Z           projection_options: orbital preferences that cannot work                           | [32m    6  [39m[91m      [39m[36m    6  [39m[0m    0.1s
+2026-12-24T23:24:05.9243172Z         basis_selection.jl                                                                   | [32m   51  [39m[91m      [39m[36m   51  [39m[0m 1m11.8s
+2026-12-24T23:24:05.9244766Z           basis_candidates: band representations realized inside the superset                | [32m    9  [39m[91m      [39m[36m    9  [39m[0m   15.6s
+2026-12-24T23:24:05.9246230Z           detached_groups: the valence bands of CsSnI3                                       | [32m   11  [39m[91m      [39m[36m   11  [39m[0m    3.1s
+2026-12-24T23:24:05.9247603Z           select_basis enumerates the candidates by dimension                                | [32m   22  [39m[91m      [39m[36m   22  [39m[0m   50.2s
+2026-12-24T23:24:05.9249005Z           select_basis leaves a detached group and its orbitals out                          | [32m    9  [39m[91m      [39m[36m    9  [39m[0m    2.9s
+2026-12-24T23:24:05.9250276Z         kpath_irreps.jl                                                                      | [32m 1846  [39m[91m      [39m[36m 1846  [39m[0m   17.7s
+2026-12-24T23:24:05.9251612Z           kpath_irreps: Si SAWF model reproduces the DFT irreps at the maximal kpoints       | [32m   28  [39m[91m      [39m[36m   28  [39m[0m    4.7s
+2026-12-24T23:24:05.9253128Z           compatibility_relations: Si labels along the path, bcc against Crystalline         | [32m   31  [39m[91m      [39m[36m   31  [39m[0m    2.8s
+2026-12-24T23:24:05.9254699Z           kpath_irreps: models without a closed symmetry                                     | [32m    9  [39m[91m      [39m[36m    9  [39m[0m    2.9s
+2026-12-24T23:24:05.9256084Z           kpath_irreps: Ge4Ru4 (P2₁3) frozen bands and compatibility violations              | [32m   24  [39m[91m      [39m[36m   24  [39m[0m    1.5s
+2026-12-24T23:24:05.9257614Z           kpoint_label, kpoint_locus: maximal kpoints, lines and the general position        | [32m 1752  [39m[91m      [39m[36m 1752  [39m[0m    5.1s
+2026-12-24T23:24:05.9259125Z           kpoint_label: k and -k apart without time reversal (P3)                            | [32m    2  [39m[91m      [39m[36m    2  [39m[0m    0.7s
+2026-12-24T23:24:05.9260387Z       basis_selection                                                                        | [32m   70  [39m[91m      [39m[36m   70  [39m[0m   11.1s
+2026-12-24T23:24:05.9261530Z         candidates.jl                                                                        | [32m   25  [39m[91m      [39m[36m   25  [39m[0m    7.1s
+2026-12-24T23:24:05.9262906Z           _radial_variants: one candidate per radial shell of the superset                   | [32m   13  [39m[91m      [39m[36m   13  [39m[0m    3.8s
+2026-12-24T23:24:05.9264503Z           _radial_variants: |l j m_j⟩ shells of a fully relativistic superset                | [32m   12  [39m[91m      [39m[36m   12  [39m[0m    3.3s
+2026-12-24T23:24:05.9266039Z         select_basis.jl                                                                      | [32m   28  [39m[91m      [39m[36m   28  [39m[0m    3.5s
+2026-12-24T23:24:05.9267377Z           _rank: fewest functions, then spread, then largest residual, then order            | [32m    5  [39m[91m      [39m[36m    5  [39m[0m    0.1s
+2026-12-24T23:24:05.9268692Z           _outcome of a search                                                               | [32m    8  [39m[91m      [39m[36m    8  [39m[0m    0.0s
+2026-12-24T23:24:05.9270126Z           _test_candidates!: an exception fails one candidate                                | [32m    7  [39m[91m      [39m[36m    7  [39m[0m    0.4s
+2026-12-24T23:24:05.9271542Z           _without_bands: the span of the remaining orbitals in the remaining bands          | [32m    8  [39m[91m      [39m[36m    8  [39m[0m    3.0s
+2026-12-24T23:24:05.9272836Z         windows.jl                                                                           | [32m   17  [39m[91m      [39m[36m   17  [39m[0m    0.5s
+2026-12-24T23:24:05.9274105Z           _selection_states: margin, multiplets and the outer window                         | [32m   12  [39m[91m      [39m[36m   12  [39m[0m    0.2s
+2026-12-24T23:24:05.9275530Z           _band_coverage and _off_mesh                                                       | [32m    5  [39m[91m      [39m[36m    5  [39m[0m    0.3s
+2026-12-24T23:24:05.9276721Z       integration                                                                            | [32m 1842  [39m[91m      [39m[36m 1842  [39m[0m 5m21.0s
+2026-12-24T23:24:05.9277858Z         bi2se3_soc.jl                                                                        | [32m   61  [39m[91m      [39m[36m   61  [39m[0m    7.3s
+2026-12-24T23:24:05.9279101Z           Bi2Se3: the Se-p target is infeasible exactly at Γ                                 | [32m   21  [39m[91m      [39m[36m   21  [39m[0m    1.6s
+2026-12-24T23:24:05.9280462Z           Bi2Se3: unconstrained MLWF of the same bands                                       | [32m   14  [39m[91m      [39m[36m   14  [39m[0m    1.3s
+2026-12-24T23:24:05.9281824Z           Bi2Se3: time reversal alone, feasible target and quartic gap                       | [32m   26  [39m[91m      [39m[36m   26  [39m[0m    4.3s
+2026-12-24T23:24:05.9283096Z         csau3s2_soc.jl                                                                       | [32m   47  [39m[91m      [39m[36m   47  [39m[0m    3.8s
+2026-12-24T23:24:05.9284617Z           CsAu3S2: fragile quartet rejected, the 42-band composite feasible                  | [32m   32  [39m[91m      [39m[36m   32  [39m[0m    2.0s
+2026-12-24T23:24:05.9285847Z           CsAu3S2: composite spreads on the 4^3 mesh                                         | [32m    6  [39m[91m      [39m[36m    6  [39m[0m    1.0s
+2026-12-24T23:24:05.9287181Z           CsAu3S2: the complement of the quartet, reference tables                           | [32m    9  [39m[91m      [39m[36m    9  [39m[0m    0.8s
+2026-12-24T23:24:05.9288515Z         cssni3.jl                                                                            | [32m  143  [39m[91m      [39m[36m  143  [39m[0m 1m02.3s
+2026-12-24T23:24:05.9289947Z           CsSnI3: irreps of the window and band representations of the frozen windows        | [32m   25  [39m[91m      [39m[36m   25  [39m[0m   16.4s
+2026-12-24T23:24:05.9291491Z           CsSnI3: candidate models from the superset, feasibility, cross-check               | [32m   31  [39m[91m      [39m[36m   31  [39m[0m   22.1s
+2026-12-24T23:24:05.9293011Z           CsSnI3: spreads of the shipped gauges and interpolation of the frozen bands        | [32m   87  [39m[91m      [39m[36m   87  [39m[0m   23.8s
+2026-12-24T23:24:05.9294604Z         cssni3_select_basis.jl                                                               | [32m   33  [39m[91m      [39m[36m   33  [39m[0m   21.5s
+2026-12-24T23:24:05.9296208Z           select_basis on CsSnI3: the mesh decides between 4 and 12 functions                | [32m   20  [39m[91m      [39m[36m   20  [39m[0m   11.1s
+2026-12-24T23:24:05.9297629Z           select_basis on CsSnI3: outcomes without a selection                               | [32m   13  [39m[91m      [39m[36m   13  [39m[0m   10.4s
+2026-12-24T23:24:05.9298863Z         fe_soc.jl                                                                            | [32m   76  [39m[91m      [39m[36m   76  [39m[0m   54.6s
+2026-12-24T23:24:05.9300208Z           Fe SOC: IBZ files, gauges and residuals                                            | [32m   14  [39m[91m      [39m[36m   14  [39m[0m   21.7s
+2026-12-24T23:24:05.9301476Z           Fe SOC: bands along the DFT path                                                   | [32m   24  [39m[91m      [39m[36m   24  [39m[0m    2.3s
+2026-12-24T23:24:05.9302727Z           Fe SOC: Berry-curvature covariance                                                 | [32m   17  [39m[91m      [39m[36m   17  [39m[0m    9.2s
+2026-12-24T23:24:05.9304096Z           Fe SOC: dense-mesh observables from the irreducible kpoints                        | [32m    8  [39m[91m      [39m[36m    8  [39m[0m   17.6s
+2026-12-24T23:24:05.9305562Z           Fe SOC: spin from the IBZ run                                                      | [32m   13  [39m[91m      [39m[36m   13  [39m[0m    3.8s
+2026-12-24T23:24:05.9306744Z         gaas_soc.jl                                                                          | [32m  317  [39m[91m      [39m[36m  317  [39m[0m   48.3s
+2026-12-24T23:24:05.9308086Z           GaAs SOC: pseudo-atomic projectors, l and j bases, projectability                  | [32m  317  [39m[91m      [39m[36m  317  [39m[0m   48.3s
+2026-12-24T23:24:05.9309407Z         gaas_wyckoff.jl                                                                      | [32m  209  [39m[91m      [39m[36m  209  [39m[0m    5.6s
+2026-12-24T23:24:05.9310656Z           GaAs_wyckoff: irreps and decompositions                                            | [32m   79  [39m[91m      [39m[36m   79  [39m[0m    1.5s
+2026-12-24T23:24:05.9311984Z           GaAs_wyckoff: feasibility of the six targets                                       | [32m   63  [39m[91m      [39m[36m   63  [39m[0m    0.9s
+2026-12-24T23:24:05.9313376Z           GaAs_wyckoff: constrained spreads and the vanishing-overlap stop                   | [32m   57  [39m[91m      [39m[36m   57  [39m[0m    1.6s
+2026-12-24T23:24:05.9314890Z           GaAs_wyckoff: MLWF bond orbitals on 16e                                            | [32m   10  [39m[91m      [39m[36m   10  [39m[0m    1.5s
+2026-12-24T23:24:05.9316098Z         ge4ru4.jl                                                                            | [32m  135  [39m[91m      [39m[36m  135  [39m[0m   34.6s
+2026-12-24T23:24:05.9317308Z           Ge4Ru4 SAWF: sectors and variable counts                                           | [32m   14  [39m[91m      [39m[36m   14  [39m[0m    5.8s
+2026-12-24T23:24:05.9318706Z           Ge4Ru4 SAWF: spreads and symmetry residuals of the published gauges                | [32m   24  [39m[91m      [39m[36m   24  [39m[0m    0.9s
+2026-12-24T23:24:05.9320128Z           Ge4Ru4 SAWF: uniformity within symmetry sectors                                    | [32m   58  [39m[91m      [39m[36m   58  [39m[0m    0.6s
+2026-12-24T23:24:05.9321492Z           Ge4Ru4 SAWF: centroid covariance in every sector                                   | [32m   31  [39m[91m      [39m[36m   31  [39m[0m    3.8s
+2026-12-24T23:24:05.9322830Z           Ge4Ru4 SAWF: symmetry cost of the converged gauge                                  | [32m    8  [39m[91m      [39m[36m    8  [39m[0m   23.4s
+2026-12-24T23:24:05.9324072Z         ge4ru4_bandrep.jl                                                                    | [32m  105  [39m[91m      [39m[36m  105  [39m[0m    7.5s
+2026-12-24T23:24:05.9325780Z           Ge4Ru4_bandrep: one band representation, many orbital sets                         | [32m   37  [39m[91m      [39m[36m   37  [39m[0m    3.7s
+2026-12-24T23:24:05.9327165Z           Ge4Ru4_bandrep: ranking by the constrained spread                                  | [32m   68  [39m[91m      [39m[36m   68  [39m[0m    3.8s
+2026-12-24T23:24:05.9328418Z         graphene_sawf.jl                                                                     | [32m   58  [39m[91m      [39m[36m   58  [39m[0m    6.3s
+2026-12-24T23:24:05.9329795Z           graphene SAWF: inputs and constraint                                               | [32m   11  [39m[91m      [39m[36m   11  [39m[0m    1.8s
+2026-12-24T23:24:05.9331069Z           graphene SAWF: published gauges                                                    | [32m   15  [39m[91m      [39m[36m   15  [39m[0m    0.2s
+2026-12-24T23:24:05.9332494Z           graphene SAWF: K splitting with minimum-distance and Wigner-Seitz replicas         | [32m   32  [39m[91m      [39m[36m   32  [39m[0m    4.2s
+2026-12-24T23:24:05.9333862Z         inp_select_basis.jl                                                                  | [32m   18  [39m[91m      [39m[36m   18  [39m[0m   19.1s
+2026-12-24T23:24:05.9335267Z           InP select_basis: sp3 and the d doublets for the bands up to 2 eV                  | [32m   15  [39m[91m      [39m[36m   15  [39m[0m   18.5s
+2026-12-24T23:24:05.9336678Z           InP select_basis: a band outside the superset stops the search                     | [32m    3  [39m[91m      [39m[36m    3  [39m[0m    0.6s
+2026-12-24T23:24:05.9337955Z         kane_mele_tqc.jl                                                                     | [32m   91  [39m[91m      [39m[36m   91  [39m[0m   11.3s
+2026-12-24T23:24:05.9339246Z           Kane-Mele: constructive band-representation table                                  | [32m   46  [39m[91m      [39m[36m   46  [39m[0m    1.8s
+2026-12-24T23:24:05.9340717Z           Kane-Mele: trivial indicator group of p3m1 and p6mm with spin and Θ                | [32m   18  [39m[91m      [39m[36m   18  [39m[0m    1.2s
+2026-12-24T23:24:05.9342236Z           Kane-Mele: logarithmic growth, Kramers overlap and quartic gap under Θ alone       | [32m   27  [39m[91m      [39m[36m   27  [39m[0m    8.4s
+2026-12-24T23:24:05.9343564Z         si2_hse.jl                                                                           | [32m   23  [39m[91m      [39m[36m   23  [39m[0m    2.3s
+2026-12-24T23:24:05.9344809Z           Si HSE: sizes                                                                      | [32m    6  [39m[91m      [39m[36m    6  [39m[0m    0.6s
+2026-12-24T23:24:05.9346059Z           Si HSE: noise with and without diago_full_acc                                      | [32m    9  [39m[91m      [39m[36m    9  [39m[0m    1.3s
+2026-12-24T23:24:05.9347386Z           Si HSE: raw vs cleaned representations                                             | [32m    8  [39m[91m      [39m[36m    8  [39m[0m    0.3s
+2026-12-24T23:24:05.9348612Z         si2_wyckoff.jl                                                                       | [32m  217  [39m[91m      [39m[36m  217  [39m[0m   11.2s
+2026-12-24T23:24:05.9349896Z           Si2_wyckoff: feasibility of the three targets on every mesh                        | [32m   88  [39m[91m      [39m[36m   88  [39m[0m    3.8s
+2026-12-24T23:24:05.9351286Z           Si2_wyckoff: converged spreads and centers                                         | [32m   72  [39m[91m      [39m[36m   72  [39m[0m    1.9s
+2026-12-24T23:24:05.9352666Z           Si2_wyckoff: principal angles and the projection starts                            | [32m   40  [39m[91m      [39m[36m   40  [39m[0m    3.4s
+2026-12-24T23:24:05.9354024Z           Si2_wyckoff: hopping decay on the 9^3 mesh                                         | [32m   12  [39m[91m      [39m[36m   12  [39m[0m    1.5s
+2026-12-24T23:24:05.9355664Z           Si2_wyckoff: isolated Schur blocks carry only the rotation                         | [32m    5  [39m[91m      [39m[36m    5  [39m[0m    0.5s
+2026-12-24T23:24:05.9356979Z         srvo3.jl                                                                             | [32m  144  [39m[91m      [39m[36m  144  [39m[0m   10.0s
+2026-12-24T23:24:05.9358234Z           SrVO3: standard setting and crystal-field splitting                                | [32m   10  [39m[91m      [39m[36m   10  [39m[0m    0.5s
+2026-12-24T23:24:05.9359771Z           SrVO3: irreps, decompositions and projections                                      | [32m   57  [39m[91m      [39m[36m   57  [39m[0m    1.2s
+2026-12-24T23:24:05.9361166Z           SrVO3: feasibility and spreads of the shipped gauges                               | [32m   44  [39m[91m      [39m[36m   44  [39m[0m    5.8s
+2026-12-24T23:24:05.9362586Z           SrVO3: irrep labels of the t2g model along a path                                  | [32m    7  [39m[91m      [39m[36m    7  [39m[0m    0.4s
+2026-12-24T23:24:05.9364029Z           SrVO3: entangled decomposition and candidate models from the dp superset           | [32m   26  [39m[91m      [39m[36m   26  [39m[0m    2.1s
+2026-12-24T23:24:07.1829335Z ##[error]Process completed with exit code 1.
+2026-12-24T23:24:27.3510250Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-24T23:24:27.3535901Z /github/runner_temp/git-credentials-7c3c677b-7f8f-412d-abdc-45e3167bba5f.config
+2026-12-24T23:24:27.3543637Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-7c3c677b\-7f8f\-412d\-abdc\-45e3167bba5f\.config
+2026-12-24T23:24:27.3580220Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-24T23:24:27.3875245Z Removing credentials config '/home/runner/work/_temp/git-credentials-7c3c677b-7f8f-412d-abdc-45e3167bba5f.config'
+2026-12-24T23:24:27.4049072Z Cleaning up orphan processes

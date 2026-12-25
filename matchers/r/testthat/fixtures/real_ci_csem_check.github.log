@@ -1,0 +1,715 @@
+﻿2026-12-24T22:16:08.4577050Z Current runner version: '2.338.2'
+2026-12-24T22:16:08.4593635Z ##[group]Runner Image Provisioner
+2026-12-24T22:16:08.4594235Z Hosted Compute Agent
+2026-12-24T22:16:08.4594611Z Version: 20261207.648
+2026-12-24T22:16:08.4595055Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+2026-12-24T22:16:08.4595541Z Build Date: 2026-12-07T12:11:09Z
+2026-12-24T22:16:08.4595960Z Worker ID: {41241d3e-7ecb-4460-8b4f-5a1592af3915}
+2026-12-24T22:16:08.4596410Z Region: westus3
+2026-12-24T22:17:22.0125270Z ##[group]Run ## --------------------------------------------------------------------
+2026-12-24T22:17:22.0125560Z [36;1m## --------------------------------------------------------------------[0m
+2026-12-24T22:17:22.0125778Z [36;1moptions(crayon.enabled = TRUE)[0m
+2026-12-24T22:17:22.0126037Z [36;1mcat("LOGNAME=", Sys.info()[["user"]], "\n", sep = "", file = Sys.getenv("GITHUB_ENV"), append = TRUE)[0m
+2026-12-24T22:17:22.0126499Z [36;1mif (Sys.getenv("_R_CHECK_FORCE_SUGGESTS_", "") == "") Sys.setenv("_R_CHECK_FORCE_SUGGESTS_" = "false")[0m
+2026-12-24T22:17:22.0126855Z [36;1mif (Sys.getenv("_R_CHECK_CRAN_INCOMING_", "") == "") Sys.setenv("_R_CHECK_CRAN_INCOMING_" = "false")[0m
+2026-12-24T22:17:22.0127244Z [36;1mcat("check-dir-path=", file.path(getwd(), ("check")), "\n", file = Sys.getenv("GITHUB_OUTPUT"), sep = "", append = TRUE)[0m
+2026-12-24T22:17:22.0127786Z [36;1mcheck_results <- rcmdcheck::rcmdcheck(args = (c("--no-manual", "--as-cran")), build_args = (c("--no-manual","--compact-vignettes=gs+qpdf")), error_on = ("warning"), check_dir = ("check"))[0m
+2026-12-24T22:17:22.0132693Z shell: /usr/local/bin/Rscript {0}
+2026-12-24T22:17:22.0132846Z env:
+2026-12-24T22:17:22.0134283Z   GITHUB_PAT: ***
+2026-12-24T22:17:22.0134420Z   R_KEEP_PKG_SOURCE: yes
+2026-12-24T22:17:22.0134574Z   R_LIBS_USER: /home/runner/work/_temp/Library
+2026-12-24T22:17:22.0134750Z   TZ: UTC
+2026-12-24T22:17:22.0134873Z   _R_CHECK_SYSTEM_CLOCK_: FALSE
+2026-12-24T22:20:16.8024895Z Last 13 lines of output:
+2026-12-24T22:20:16.8025204Z       ▆
+2026-12-24T22:20:16.8025763Z    1. ├─testthat::expect_s3_class(...) at test-predict.R:26:3
+2026-12-24T22:20:16.8026447Z    2. │ └─testthat::quasi_label(enquo(object)) at testthat/R/expect-inheritance.R:91:3
+2026-12-24T22:20:16.8026937Z    3. │   └─rlang::eval_bare(expr, quo_get_env(quo)) at testthat/R/quasi-label.R:55:3
+2026-12-24T22:20:16.8027367Z    4. ├─stats::predict(res_multi_linear, .cv_folds = 2, .r = 2) at test-predict.R:27:5
+2026-12-24T22:20:16.8027751Z    5. └─cSEM:::predict.cSEMResults(res_multi_linear, .cv_folds = 2, .r = 2)
+2026-12-24T22:20:16.8028422Z    6.   └─base::lapply(...) at cSEM/R/postestimate_predict.R:150:5
+2026-12-24T22:20:16.8028848Z    7.     ├─stats (local) FUN(X[[i]], ...)
+2026-12-24T22:20:16.8029118Z    8.     └─cSEM:::predict.cSEMResults(X[[i]], ...)
+2026-12-24T22:20:16.8029422Z    9.       └─cSEM:::stop2(...) at cSEM/R/postestimate_predict.R:638:13
+2026-12-24T22:20:16.8029624Z   
+2026-12-24T22:20:16.8029780Z   [ FAIL 1 | WARN 138 | SKIP 18 | PASS 437 ]
+2026-12-24T22:20:16.8030158Z   Error:
+2026-12-24T22:20:16.8030290Z   ! Test failures.
+2026-12-24T22:20:16.8030433Z   Execution halted
+2026-12-24T22:20:17.2690027Z * checking for unstated dependencies in vignettes ... OK
+2026-12-24T22:20:27.1149704Z [1] "File saved as: 'test_testOMF' in: ../test_results_exportToExcel"
+2026-12-24T22:20:27.1149945Z Saving _problems/test-predict-27.R
+2026-12-24T22:20:27.1150140Z [ FAIL 1 | WARN 138 | SKIP 18 | PASS 437 ]
+2026-12-24T22:20:27.1150344Z 
+2026-12-24T22:20:27.1150617Z ══ Skipped tests (18) ══════════════════════════════════════════════════════════
+2026-12-24T22:20:27.1150956Z • empty test (18): , , 'test-testOMF.R:16:3', 'test-testOMF.R:24:3',
+2026-12-24T22:20:27.1151257Z   'test-testOMF.R:16:3', 'test-testOMF.R:24:3', 'test-testOMF.R:16:3',
+2026-12-24T22:20:27.1158761Z  1. ├─testthat::expect_equal(class(assess(res_multi_2ndorder)), "list") at test-assess.R:94:3
+2026-12-24T22:20:27.1159187Z  2. │ └─testthat::quasi_label(enquo(object), label) at testthat/R/expect-equality.R:66:3
+2026-12-24T22:20:27.1159579Z  3. │   └─rlang::eval_bare(expr, quo_get_env(quo)) at testthat/R/quasi-label.R:55:3
+2026-12-24T22:20:27.1159913Z  4. └─cSEM::assess(res_multi_2ndorder) at rlang/R/eval.R:96:3
+2026-12-24T22:20:27.1160219Z  5.   └─base::lapply(...) at cSEM/R/postestimate_assess.R:257:5
+2026-12-24T22:20:27.1160463Z  6.     └─cSEM (local) FUN(X[[i]], ...)
+2026-12-24T22:20:27.1160768Z ── Warning ('test-assess.R:94:3'): assess() works for list of data ─────────────
+2026-12-24T22:20:27.1162151Z  1. ├─testthat::expect_equal(class(assess(res_multi_2ndorder)), "list") at test-assess.R:94:3
+2026-12-24T22:20:27.1162566Z  2. │ └─testthat::quasi_label(enquo(object), label) at testthat/R/expect-equality.R:66:3
+2026-12-24T22:20:27.1162956Z  3. │   └─rlang::eval_bare(expr, quo_get_env(quo)) at testthat/R/quasi-label.R:55:3
+2026-12-24T22:20:27.1163283Z  4. └─cSEM::assess(res_multi_2ndorder) at rlang/R/eval.R:96:3
+2026-12-24T22:20:27.1163585Z  5.   └─base::lapply(...) at cSEM/R/postestimate_assess.R:257:5
+2026-12-24T22:20:27.1163822Z  6.     └─cSEM (local) FUN(X[[i]], ...)
+2026-12-24T22:20:27.1164215Z ── Warning ('test-assess.R:94:3'): assess() works for list of data ─────────────
+2026-12-24T22:20:27.1165396Z  1. ├─testthat::expect_equal(class(assess(res_multi_2ndorder)), "list") at test-assess.R:94:3
+2026-12-24T22:20:27.1165811Z  2. │ └─testthat::quasi_label(enquo(object), label) at testthat/R/expect-equality.R:66:3
+2026-12-24T22:20:27.1166193Z  3. │   └─rlang::eval_bare(expr, quo_get_env(quo)) at testthat/R/quasi-label.R:55:3
+2026-12-24T22:20:27.1166524Z  4. └─cSEM::assess(res_multi_2ndorder) at rlang/R/eval.R:96:3
+2026-12-24T22:20:27.1166820Z  5.   └─base::lapply(...) at cSEM/R/postestimate_assess.R:257:5
+2026-12-24T22:20:27.1167053Z  6.     └─cSEM (local) FUN(X[[i]], ...)
+2026-12-24T22:20:27.1167347Z ── Warning ('test-assess.R:94:3'): assess() works for list of data ─────────────
+2026-12-24T22:20:27.1169164Z  1. ├─testthat::expect_equal(class(assess(res_multi_2ndorder)), "list") at test-assess.R:94:3
+2026-12-24T22:20:27.1169814Z  2. │ └─testthat::quasi_label(enquo(object), label) at testthat/R/expect-equality.R:66:3
+2026-12-24T22:20:27.1170412Z  3. │   └─rlang::eval_bare(expr, quo_get_env(quo)) at testthat/R/quasi-label.R:55:3
+2026-12-24T22:20:27.1170950Z  4. └─cSEM::assess(res_multi_2ndorder) at rlang/R/eval.R:96:3
+2026-12-24T22:20:27.1171444Z  5.   └─base::lapply(...) at cSEM/R/postestimate_assess.R:257:5
+2026-12-24T22:20:27.1171863Z  6.     └─cSEM (local) FUN(X[[i]], ...)
+2026-12-24T22:20:27.1172361Z ── Warning ('test-assess.R:94:3'): assess() works for list of data ─────────────
+2026-12-24T22:20:27.1173989Z  1. ├─testthat::expect_equal(class(assess(res_multi_2ndorder)), "list") at test-assess.R:94:3
+2026-12-24T22:20:27.1174405Z  2. │ └─testthat::quasi_label(enquo(object), label) at testthat/R/expect-equality.R:66:3
+2026-12-24T22:20:27.1174796Z  3. │   └─rlang::eval_bare(expr, quo_get_env(quo)) at testthat/R/quasi-label.R:55:3
+2026-12-24T22:20:27.1175120Z  4. └─cSEM::assess(res_multi_2ndorder) at rlang/R/eval.R:96:3
+2026-12-24T22:20:27.1175413Z  5.   └─base::lapply(...) at cSEM/R/postestimate_assess.R:257:5
+2026-12-24T22:20:27.1175648Z  6.     └─cSEM (local) FUN(X[[i]], ...)
+2026-12-24T22:20:27.1175944Z ── Warning ('test-assess.R:94:3'): assess() works for list of data ─────────────
+2026-12-24T22:20:27.1177106Z  1. ├─testthat::expect_equal(class(assess(res_multi_2ndorder)), "list") at test-assess.R:94:3
+2026-12-24T22:20:27.1177524Z  2. │ └─testthat::quasi_label(enquo(object), label) at testthat/R/expect-equality.R:66:3
+2026-12-24T22:20:27.1178156Z  3. │   └─rlang::eval_bare(expr, quo_get_env(quo)) at testthat/R/quasi-label.R:55:3
+2026-12-24T22:20:27.1178487Z  4. └─cSEM::assess(res_multi_2ndorder) at rlang/R/eval.R:96:3
+2026-12-24T22:20:27.1178779Z  5.   └─base::lapply(...) at cSEM/R/postestimate_assess.R:257:5
+2026-12-24T22:20:27.1179015Z  6.     └─cSEM (local) FUN(X[[i]], ...)
+2026-12-24T22:20:27.1179338Z ── Warning ('test-assess.R:122:3'): Test that calculateDf() returns the correct output: ──
+2026-12-24T22:20:27.1401663Z     ▆
+2026-12-24T22:20:27.1401878Z  1. ├─testthat::expect_s3_class(...) at test-predict.R:23:3
+2026-12-24T22:20:27.1402229Z  2. │ └─testthat::quasi_label(enquo(object)) at testthat/R/expect-inheritance.R:91:3
+2026-12-24T22:20:27.1402708Z  3. │   └─rlang::eval_bare(expr, quo_get_env(quo)) at testthat/R/quasi-label.R:55:3
+2026-12-24T22:20:27.1403099Z  4. ├─stats::predict(res_single_linear, .cv_folds = 2, .r = 2) at test-predict.R:24:5
+2026-12-24T22:20:27.1403393Z  5. └─cSEM:::predict.cSEMResults(...)
+2026-12-24T22:20:27.1403677Z  6.   └─cSEM:::warning2(...) at cSEM/R/postestimate_predict.R:236:7
+2026-12-24T22:20:27.1404011Z ── Warning ('test-predict.R:27:5'): predict() works for linear models ──────────
+2026-12-24T22:20:27.1404759Z Backtrace:
+2026-12-24T22:20:27.1404875Z     ▆
+2026-12-24T22:20:27.1405093Z  1. ├─testthat::expect_s3_class(...) at test-predict.R:26:3
+2026-12-24T22:20:27.1405441Z  2. │ └─testthat::quasi_label(enquo(object)) at testthat/R/expect-inheritance.R:91:3
+2026-12-24T22:20:27.1405827Z  3. │   └─rlang::eval_bare(expr, quo_get_env(quo)) at testthat/R/quasi-label.R:55:3
+2026-12-24T22:20:27.1406199Z  4. ├─stats::predict(res_multi_linear, .cv_folds = 2, .r = 2) at test-predict.R:27:5
+2026-12-24T22:20:27.1406563Z  5. └─cSEM:::predict.cSEMResults(res_multi_linear, .cv_folds = 2, .r = 2)
+2026-12-24T22:20:27.1406888Z  6.   └─base::lapply(...) at cSEM/R/postestimate_predict.R:150:5
+2026-12-24T22:20:27.1407132Z  7.     ├─stats (local) FUN(X[[i]], ...)
+2026-12-24T22:20:27.1407367Z  8.     └─cSEM:::predict.cSEMResults(X[[i]], ...)
+2026-12-24T22:20:27.1407665Z  9.       └─cSEM:::warning2(...) at cSEM/R/postestimate_predict.R:236:7
+2026-12-24T22:20:27.1408093Z ── Warning ('test-predict.R:27:5'): predict() works for linear models ──────────
+2026-12-24T22:20:27.1408371Z The following warning occured in the `predict()` function:
+2026-12-24T22:20:27.1408634Z Disattenuation is not applicable to benchmark `lm` and ignored.
+2026-12-24T22:20:27.1408838Z Backtrace:
+2026-12-24T22:20:27.1408960Z     ▆
+2026-12-24T22:20:27.1409175Z  1. ├─testthat::expect_s3_class(...) at test-predict.R:26:3
+2026-12-24T22:20:27.1409524Z  2. │ └─testthat::quasi_label(enquo(object)) at testthat/R/expect-inheritance.R:91:3
+2026-12-24T22:20:27.1409902Z  3. │   └─rlang::eval_bare(expr, quo_get_env(quo)) at testthat/R/quasi-label.R:55:3
+2026-12-24T22:20:27.1410368Z  4. ├─stats::predict(res_multi_linear, .cv_folds = 2, .r = 2) at test-predict.R:27:5
+2026-12-24T22:20:27.1410722Z  5. └─cSEM:::predict.cSEMResults(res_multi_linear, .cv_folds = 2, .r = 2)
+2026-12-24T22:20:27.1411046Z  6.   └─base::lapply(...) at cSEM/R/postestimate_predict.R:150:5
+2026-12-24T22:20:27.1411284Z  7.     ├─stats (local) FUN(X[[i]], ...)
+2026-12-24T22:20:27.1411516Z  8.     └─cSEM:::predict.cSEMResults(X[[i]], ...)
+2026-12-24T22:20:27.1411816Z  9.       └─cSEM:::warning2(...) at cSEM/R/postestimate_predict.R:236:7
+2026-12-24T22:20:27.1412147Z ── Warning ('test-predict.R:27:5'): predict() works for linear models ──────────
+2026-12-24T22:20:27.1412434Z The following warning occured in the `predict()` function:
+2026-12-24T22:20:27.1412697Z Disattenuation is not applicable to benchmark `lm` and ignored.
+2026-12-24T22:20:27.1412901Z Backtrace:
+2026-12-24T22:20:27.1413016Z     ▆
+2026-12-24T22:20:27.1413230Z  1. ├─testthat::expect_s3_class(...) at test-predict.R:26:3
+2026-12-24T22:20:27.1413576Z  2. │ └─testthat::quasi_label(enquo(object)) at testthat/R/expect-inheritance.R:91:3
+2026-12-24T22:20:27.1413956Z  3. │   └─rlang::eval_bare(expr, quo_get_env(quo)) at testthat/R/quasi-label.R:55:3
+2026-12-24T22:20:27.1414328Z  4. ├─stats::predict(res_multi_linear, .cv_folds = 2, .r = 2) at test-predict.R:27:5
+2026-12-24T22:20:27.1414674Z  5. └─cSEM:::predict.cSEMResults(res_multi_linear, .cv_folds = 2, .r = 2)
+2026-12-24T22:20:27.1414998Z  6.   └─base::lapply(...) at cSEM/R/postestimate_predict.R:150:5
+2026-12-24T22:20:27.1415237Z  7.     ├─stats (local) FUN(X[[i]], ...)
+2026-12-24T22:20:27.1415470Z  8.     └─cSEM:::predict.cSEMResults(X[[i]], ...)
+2026-12-24T22:20:27.1415854Z  9.       └─cSEM:::warning2(...) at cSEM/R/postestimate_predict.R:236:7
+2026-12-24T22:20:27.1416217Z ── Warning ('test-predict.R:36:5'): predict() works with ordinal categorical indicators ──
+2026-12-24T22:20:27.1416517Z The following warning occured in the `predict()` function:
+2026-12-24T22:20:27.1416786Z Disattenuation is not applicable to benchmark `lm` and ignored.
+2026-12-24T22:20:27.1417107Z     ▆
+2026-12-24T22:20:27.1417320Z  1. ├─testthat::expect_s3_class(...) at test-predict.R:35:3
+2026-12-24T22:20:27.1417662Z  2. │ └─testthat::quasi_label(enquo(object)) at testthat/R/expect-inheritance.R:91:3
+2026-12-24T22:20:27.1418128Z  3. │   └─rlang::eval_bare(expr, quo_get_env(quo)) at testthat/R/quasi-label.R:55:3
+2026-12-24T22:20:27.1418517Z  4. ├─stats::predict(res_OrdPLS_all_ordinal, .cv_folds = 2, .r = 2) at test-predict.R:36:5
+2026-12-24T22:20:27.1418806Z  5. └─cSEM:::predict.cSEMResults(...)
+2026-12-24T22:20:27.1419077Z  6.   └─cSEM:::warning2(...) at cSEM/R/postestimate_predict.R:236:7
+2026-12-24T22:20:27.1419444Z ── Warning ('test-predict.R:39:5'): predict() works with ordinal categorical indicators ──
+2026-12-24T22:20:27.1420325Z     ▆
+2026-12-24T22:20:27.1420536Z  1. ├─testthat::expect_s3_class(...) at test-predict.R:38:3
+2026-12-24T22:20:27.1420874Z  2. │ └─testthat::quasi_label(enquo(object)) at testthat/R/expect-inheritance.R:91:3
+2026-12-24T22:20:27.1421250Z  3. │   └─rlang::eval_bare(expr, quo_get_env(quo)) at testthat/R/quasi-label.R:55:3
+2026-12-24T22:20:27.1421540Z  4. ├─stats::predict(...) at test-predict.R:39:5
+2026-12-24T22:20:27.1421766Z  5. └─cSEM:::predict.cSEMResults(...)
+2026-12-24T22:20:27.1422033Z  6.   └─cSEM:::warning2(...) at cSEM/R/postestimate_predict.R:236:7
+2026-12-24T22:20:27.1422401Z ── Warning ('test-predict.R:52:5'): predict() works for linear models if test data is given  ──
+2026-12-24T22:20:27.1423286Z     ▆
+2026-12-24T22:20:27.1423590Z  1. ├─testthat::expect_s3_class(...) at test-predict.R:51:3
+2026-12-24T22:20:27.1423936Z  2. │ └─testthat::quasi_label(enquo(object)) at testthat/R/expect-inheritance.R:91:3
+2026-12-24T22:20:27.1424314Z  3. │   └─rlang::eval_bare(expr, quo_get_env(quo)) at testthat/R/quasi-label.R:55:3
+2026-12-24T22:20:27.1424721Z  4. ├─stats::predict(csem(train_dat, model_linear), .test_data = test_dat) at test-predict.R:52:5
+2026-12-24T22:20:27.1425123Z  5. └─cSEM:::predict.cSEMResults(csem(train_dat, model_linear), .test_data = test_dat)
+2026-12-24T22:20:27.1425469Z  6.   └─cSEM:::warning2(...) at cSEM/R/postestimate_predict.R:236:7
+2026-12-24T22:20:27.1425921Z ── Warning ('test-predict.R:55:5'): predict() works for linear models if test data is given  ──
+2026-12-24T22:20:27.1426799Z     ▆
+2026-12-24T22:20:27.1427019Z  1. ├─testthat::expect_s3_class(...) at test-predict.R:54:3
+2026-12-24T22:20:27.1427360Z  2. │ └─testthat::quasi_label(enquo(object)) at testthat/R/expect-inheritance.R:91:3
+2026-12-24T22:20:27.1427738Z  3. │   └─rlang::eval_bare(expr, quo_get_env(quo)) at testthat/R/quasi-label.R:55:3
+2026-12-24T22:20:27.1428282Z  4. ├─stats::predict(csem(dat, model_linear), .test_data = test_dat) at test-predict.R:55:5
+2026-12-24T22:20:27.1428664Z  5. └─cSEM:::predict.cSEMResults(csem(dat, model_linear), .test_data = test_dat)
+2026-12-24T22:20:27.1428997Z  6.   └─base::lapply(...) at cSEM/R/postestimate_predict.R:150:5
+2026-12-24T22:20:27.1429243Z  7.     ├─stats (local) FUN(X[[i]], ...)
+2026-12-24T22:20:27.1429475Z  8.     └─cSEM:::predict.cSEMResults(X[[i]], ...)
+2026-12-24T22:20:27.1429768Z  9.       └─cSEM:::warning2(...) at cSEM/R/postestimate_predict.R:236:7
+2026-12-24T22:20:27.1430138Z ── Warning ('test-predict.R:55:5'): predict() works for linear models if test data is given  ──
+2026-12-24T22:20:27.1430445Z The following warning occured in the `predict()` function:
+2026-12-24T22:20:27.1430704Z Disattenuation is not applicable to benchmark `lm` and ignored.
+2026-12-24T22:20:27.1431023Z     ▆
+2026-12-24T22:20:27.1431235Z  1. ├─testthat::expect_s3_class(...) at test-predict.R:54:3
+2026-12-24T22:20:27.1431574Z  2. │ └─testthat::quasi_label(enquo(object)) at testthat/R/expect-inheritance.R:91:3
+2026-12-24T22:20:27.1431951Z  3. │   └─rlang::eval_bare(expr, quo_get_env(quo)) at testthat/R/quasi-label.R:55:3
+2026-12-24T22:20:27.1432337Z  4. ├─stats::predict(csem(dat, model_linear), .test_data = test_dat) at test-predict.R:55:5
+2026-12-24T22:20:27.1432716Z  5. └─cSEM:::predict.cSEMResults(csem(dat, model_linear), .test_data = test_dat)
+2026-12-24T22:20:27.1433044Z  6.   └─base::lapply(...) at cSEM/R/postestimate_predict.R:150:5
+2026-12-24T22:20:27.1433287Z  7.     ├─stats (local) FUN(X[[i]], ...)
+2026-12-24T22:20:27.1433519Z  8.     └─cSEM:::predict.cSEMResults(X[[i]], ...)
+2026-12-24T22:20:27.1433812Z  9.       └─cSEM:::warning2(...) at cSEM/R/postestimate_predict.R:236:7
+2026-12-24T22:20:27.1434182Z ── Warning ('test-predict.R:55:5'): predict() works for linear models if test data is given  ──
+2026-12-24T22:20:27.1434480Z The following warning occured in the `predict()` function:
+2026-12-24T22:20:27.1434743Z Disattenuation is not applicable to benchmark `lm` and ignored.
+2026-12-24T22:20:27.1435064Z     ▆
+2026-12-24T22:20:27.1435279Z  1. ├─testthat::expect_s3_class(...) at test-predict.R:54:3
+2026-12-24T22:20:27.1435622Z  2. │ └─testthat::quasi_label(enquo(object)) at testthat/R/expect-inheritance.R:91:3
+2026-12-24T22:20:27.1436003Z  3. │   └─rlang::eval_bare(expr, quo_get_env(quo)) at testthat/R/quasi-label.R:55:3
+2026-12-24T22:20:27.1436391Z  4. ├─stats::predict(csem(dat, model_linear), .test_data = test_dat) at test-predict.R:55:5
+2026-12-24T22:20:27.1436768Z  5. └─cSEM:::predict.cSEMResults(csem(dat, model_linear), .test_data = test_dat)
+2026-12-24T22:20:27.1437193Z  6.   └─base::lapply(...) at cSEM/R/postestimate_predict.R:150:5
+2026-12-24T22:20:27.1437439Z  7.     ├─stats (local) FUN(X[[i]], ...)
+2026-12-24T22:20:27.1437672Z  8.     └─cSEM:::predict.cSEMResults(X[[i]], ...)
+2026-12-24T22:20:27.1438128Z  9.       └─cSEM:::warning2(...) at cSEM/R/postestimate_predict.R:236:7
+2026-12-24T22:20:27.1438491Z ── Warning ('test-predict.R:58:5'): predict() works for linear models if test data is given  ──
+2026-12-24T22:20:27.1438800Z The following warning occured in the `predict()` function:
+2026-12-24T22:20:27.1439062Z Disattenuation is not applicable to benchmark `lm` and ignored.
+2026-12-24T22:20:27.1454677Z ##[error]Error: R CMD check found ERRORs
+2026-12-24T22:20:27.1454997Z Execution halted
+2026-12-24T22:20:27.1455449Z  2. │ └─testthat::quasi_label(enquo(object)) at testthat/R/expect-inheritance.R:91:3
+2026-12-24T22:20:27.1455864Z  3. │   └─rlang::eval_bare(expr, quo_get_env(quo)) at testthat/R/quasi-label.R:55:3
+2026-12-24T22:20:27.1456171Z  4. ├─stats::predict(...) at test-predict.R:58:5
+2026-12-24T22:20:27.1456408Z  5. └─cSEM:::predict.cSEMResults(...)
+2026-12-24T22:20:27.1456679Z  6.   └─base::lapply(...) at cSEM/R/postestimate_predict.R:150:5
+2026-12-24T22:20:27.1456931Z  7.     ├─stats (local) FUN(X[[i]], ...)
+2026-12-24T22:20:27.1457167Z  8.     └─cSEM:::predict.cSEMResults(X[[i]], ...)
+2026-12-24T22:20:27.1457461Z  9.       └─cSEM:::warning2(...) at cSEM/R/postestimate_predict.R:236:7
+2026-12-24T22:20:27.1457975Z ── Warning ('test-predict.R:58:5'): predict() works for linear models if test data is given  ──
+2026-12-24T22:20:27.1458290Z The following warning occured in the `predict()` function:
+2026-12-24T22:20:27.1458558Z Disattenuation is not applicable to benchmark `lm` and ignored.
+2026-12-24T22:20:27.1458880Z     ▆
+2026-12-24T22:20:27.1459108Z  1. ├─testthat::expect_s3_class(...) at test-predict.R:57:3
+2026-12-24T22:20:27.1459453Z  2. │ └─testthat::quasi_label(enquo(object)) at testthat/R/expect-inheritance.R:91:3
+2026-12-24T22:20:27.1459831Z  3. │   └─rlang::eval_bare(expr, quo_get_env(quo)) at testthat/R/quasi-label.R:55:3
+2026-12-24T22:20:27.1460121Z  4. ├─stats::predict(...) at test-predict.R:58:5
+2026-12-24T22:20:27.1460344Z  5. └─cSEM:::predict.cSEMResults(...)
+2026-12-24T22:20:27.1460604Z  6.   └─base::lapply(...) at cSEM/R/postestimate_predict.R:150:5
+2026-12-24T22:20:27.1460839Z  7.     ├─stats (local) FUN(X[[i]], ...)
+2026-12-24T22:20:27.1461063Z  8.     └─cSEM:::predict.cSEMResults(X[[i]], ...)
+2026-12-24T22:20:27.1461353Z  9.       └─cSEM:::warning2(...) at cSEM/R/postestimate_predict.R:236:7
+2026-12-24T22:20:27.1461714Z ── Warning ('test-predict.R:58:5'): predict() works for linear models if test data is given  ──
+2026-12-24T22:20:27.1462014Z The following warning occured in the `predict()` function:
+2026-12-24T22:20:27.1462276Z Disattenuation is not applicable to benchmark `lm` and ignored.
+2026-12-24T22:20:27.1462579Z     ▆
+2026-12-24T22:20:27.1462792Z  1. ├─testthat::expect_s3_class(...) at test-predict.R:57:3
+2026-12-24T22:20:27.1463132Z  2. │ └─testthat::quasi_label(enquo(object)) at testthat/R/expect-inheritance.R:91:3
+2026-12-24T22:20:27.1463501Z  3. │   └─rlang::eval_bare(expr, quo_get_env(quo)) at testthat/R/quasi-label.R:55:3
+2026-12-24T22:20:27.1463792Z  4. ├─stats::predict(...) at test-predict.R:58:5
+2026-12-24T22:20:27.1464015Z  5. └─cSEM:::predict.cSEMResults(...)
+2026-12-24T22:20:27.1464275Z  6.   └─base::lapply(...) at cSEM/R/postestimate_predict.R:150:5
+2026-12-24T22:20:27.1464515Z  7.     ├─stats (local) FUN(X[[i]], ...)
+2026-12-24T22:20:27.1464751Z  8.     └─cSEM:::predict.cSEMResults(X[[i]], ...)
+2026-12-24T22:20:27.1465035Z  9.       └─cSEM:::warning2(...) at cSEM/R/postestimate_predict.R:236:7
+2026-12-24T22:20:27.1465553Z ── Warning ('test-predict.R:61:5'): predict() works for linear models if test data is given  ──
+2026-12-24T22:20:27.1465858Z The following warning occured in the `predict()` function:
+2026-12-24T22:20:27.1466124Z Disattenuation is not applicable to benchmark `lm` and ignored.
+2026-12-24T22:20:27.1466439Z     ▆
+2026-12-24T22:20:27.1466649Z  1. ├─testthat::expect_s3_class(...) at test-predict.R:60:3
+2026-12-24T22:20:27.1466991Z  2. │ └─testthat::quasi_label(enquo(object)) at testthat/R/expect-inheritance.R:91:3
+2026-12-24T22:20:27.1467365Z  3. │   └─rlang::eval_bare(expr, quo_get_env(quo)) at testthat/R/quasi-label.R:55:3
+2026-12-24T22:20:27.1467741Z  4. ├─stats::predict(...) at test-predict.R:61:5
+2026-12-24T22:20:27.1468045Z  5. └─cSEM:::predict.cSEMResults(...)
+2026-12-24T22:20:27.1468316Z  6.   └─cSEM:::warning2(...) at cSEM/R/postestimate_predict.R:236:7
+2026-12-24T22:20:27.1468653Z ── Warning ('test-predict.R:83:9'): predict() works with all benchmarks ────────
+2026-12-24T22:20:27.1469524Z     ▆
+2026-12-24T22:20:27.1469734Z  1. ├─testthat::expect_s3_class(...) at test-predict.R:82:7
+2026-12-24T22:20:27.1470081Z  2. │ └─testthat::quasi_label(enquo(object)) at testthat/R/expect-inheritance.R:91:3
+2026-12-24T22:20:27.1470456Z  3. │   └─rlang::eval_bare(expr, quo_get_env(quo)) at testthat/R/quasi-label.R:55:3
+2026-12-24T22:20:27.1470747Z  4. ├─stats::predict(...) at test-predict.R:83:9
+2026-12-24T22:20:27.1470968Z  5. └─cSEM:::predict.cSEMResults(...)
+2026-12-24T22:20:27.1471235Z  6.   └─cSEM:::warning2(...) at cSEM/R/postestimate_predict.R:236:7
+2026-12-24T22:20:27.1471798Z ── Warning ('test-predict.R:99:3'): predict() does not mask stats::predict() and dispatches via S3 ──
+2026-12-24T22:20:27.1472741Z     ▆
+2026-12-24T22:20:27.1473045Z  1. ├─testthat::expect_s3_class(...) at test-predict.R:99:3
+2026-12-24T22:20:27.1473388Z  2. │ └─testthat::quasi_label(enquo(object)) at testthat/R/expect-inheritance.R:91:3
+2026-12-24T22:20:27.1473759Z  3. │   └─rlang::eval_bare(expr, quo_get_env(quo)) at testthat/R/quasi-label.R:55:3
+2026-12-24T22:20:27.1474166Z  4. ├─stats::predict(res_single_linear, .cv_folds = 2, .r = 1, .seed = 123) at rlang/R/eval.R:96:3
+2026-12-24T22:20:27.1474469Z  5. └─cSEM:::predict.cSEMResults(...)
+2026-12-24T22:20:27.1474744Z  6.   └─cSEM:::warning2(...) at cSEM/R/postestimate_predict.R:236:7
+2026-12-24T22:20:27.1475151Z ── Warning ('test-predict.R:103:3'): predict() does not mask stats::predict() and dispatches via S3 ──
+2026-12-24T22:20:27.1476149Z     ▆
+2026-12-24T22:20:27.1476367Z  1. ├─testthat::expect_s3_class(...) at test-predict.R:103:3
+2026-12-24T22:20:27.1476714Z  2. │ └─testthat::quasi_label(enquo(object)) at testthat/R/expect-inheritance.R:91:3
+2026-12-24T22:20:27.1477088Z  3. │   └─rlang::eval_bare(expr, quo_get_env(quo)) at testthat/R/quasi-label.R:55:3
+2026-12-24T22:20:27.1477379Z  4. ├─stats::predict(...) at rlang/R/eval.R:96:3
+2026-12-24T22:20:27.1477606Z  5. └─cSEM:::predict.cSEMResults(...)
+2026-12-24T22:20:27.1478009Z  6.   └─cSEM:::warning2(...) at cSEM/R/postestimate_predict.R:236:7
+2026-12-24T22:20:27.1478396Z ── Warning ('test-predict.R:124:3'): predict(.object = ) is deprecated but still works ──
+2026-12-24T22:20:27.1481555Z  1. ├─testthat::expect_equal(...) at test-predict.R:127:3
+2026-12-24T22:20:27.1481813Z  2. │ └─testthat::quasi_label(enquo(expected), expected.label) at testthat/R/expect-equality.R:67:3
+2026-12-24T22:20:27.1482025Z  3. │   └─rlang::eval_bare(expr, quo_get_env(quo)) at testthat/R/quasi-label.R:55:3
+2026-12-24T22:20:27.1482246Z  4. ├─stats::predict(res_single_linear, .cv_folds = 2, .seed = 1) at rlang/R/eval.R:96:3
+2026-12-24T22:20:27.1482354Z  5. └─cSEM:::predict.cSEMResults(...)
+2026-12-24T22:20:27.1482526Z  6.   └─cSEM:::warning2(...) at cSEM/R/postestimate_predict.R:236:7
+2026-12-24T22:20:27.1482726Z ── Warning ('test-predict.R:132:3'): predict() passes .seed to all groups ──────
+2026-12-24T22:20:27.1483233Z  1. ├─testthat::expect_equal(...) at test-predict.R:132:3
+2026-12-24T22:20:27.1483457Z  2. │ └─testthat::quasi_label(enquo(object), label) at testthat/R/expect-equality.R:66:3
+2026-12-24T22:20:27.1483655Z  3. │   └─rlang::eval_bare(expr, quo_get_env(quo)) at testthat/R/quasi-label.R:55:3
+2026-12-24T22:20:27.1483881Z  4. ├─stats::predict(res_multi_linear, .cv_folds = 2, .seed = 1) at rlang/R/eval.R:96:3
+2026-12-24T22:20:27.1484073Z  5. └─cSEM:::predict.cSEMResults(res_multi_linear, .cv_folds = 2, .seed = 1)
+2026-12-24T22:20:27.1484234Z  6.   └─base::lapply(...) at cSEM/R/postestimate_predict.R:150:5
+2026-12-24T22:20:27.1484425Z  7.     ├─stats (local) FUN(X[[i]], ...)
+2026-12-24T22:20:27.1484562Z  8.     └─cSEM:::predict.cSEMResults(X[[i]], ...)
+2026-12-24T22:20:27.1484735Z  9.       └─cSEM:::warning2(...) at cSEM/R/postestimate_predict.R:236:7
+2026-12-24T22:20:27.1484930Z ── Warning ('test-predict.R:132:3'): predict() passes .seed to all groups ──────
+2026-12-24T22:20:27.1485052Z The following warning occured in the `predict()` function:
+2026-12-24T22:20:27.1485177Z Disattenuation is not applicable to benchmark `lm` and ignored.
+2026-12-24T22:20:27.1485446Z  1. ├─testthat::expect_equal(...) at test-predict.R:132:3
+2026-12-24T22:20:27.1485670Z  2. │ └─testthat::quasi_label(enquo(object), label) at testthat/R/expect-equality.R:66:3
+2026-12-24T22:20:27.1485876Z  3. │   └─rlang::eval_bare(expr, quo_get_env(quo)) at testthat/R/quasi-label.R:55:3
+2026-12-24T22:20:27.1486092Z  4. ├─stats::predict(res_multi_linear, .cv_folds = 2, .seed = 1) at rlang/R/eval.R:96:3
+2026-12-24T22:20:27.1486285Z  5. └─cSEM:::predict.cSEMResults(res_multi_linear, .cv_folds = 2, .seed = 1)
+2026-12-24T22:20:27.1486450Z  6.   └─base::lapply(...) at cSEM/R/postestimate_predict.R:150:5
+2026-12-24T22:20:27.1486550Z  7.     ├─stats (local) FUN(X[[i]], ...)
+2026-12-24T22:20:27.1486680Z  8.     └─cSEM:::predict.cSEMResults(X[[i]], ...)
+2026-12-24T22:20:27.1486856Z  9.       └─cSEM:::warning2(...) at cSEM/R/postestimate_predict.R:236:7
+2026-12-24T22:20:27.1487045Z ── Warning ('test-predict.R:132:3'): predict() passes .seed to all groups ──────
+2026-12-24T22:20:27.1487164Z The following warning occured in the `predict()` function:
+2026-12-24T22:20:27.1487358Z Disattenuation is not applicable to benchmark `lm` and ignored.
+2026-12-24T22:20:27.1487617Z  1. ├─testthat::expect_equal(...) at test-predict.R:132:3
+2026-12-24T22:20:27.1487920Z  2. │ └─testthat::quasi_label(enquo(object), label) at testthat/R/expect-equality.R:66:3
+2026-12-24T22:20:27.1488126Z  3. │   └─rlang::eval_bare(expr, quo_get_env(quo)) at testthat/R/quasi-label.R:55:3
+2026-12-24T22:20:27.1488341Z  4. ├─stats::predict(res_multi_linear, .cv_folds = 2, .seed = 1) at rlang/R/eval.R:96:3
+2026-12-24T22:20:27.1488528Z  5. └─cSEM:::predict.cSEMResults(res_multi_linear, .cv_folds = 2, .seed = 1)
+2026-12-24T22:20:27.1488690Z  6.   └─base::lapply(...) at cSEM/R/postestimate_predict.R:150:5
+2026-12-24T22:20:27.1488793Z  7.     ├─stats (local) FUN(X[[i]], ...)
+2026-12-24T22:20:27.1488919Z  8.     └─cSEM:::predict.cSEMResults(X[[i]], ...)
+2026-12-24T22:20:27.1489093Z  9.       └─cSEM:::warning2(...) at cSEM/R/postestimate_predict.R:236:7
+2026-12-24T22:20:27.1489293Z ── Warning ('test-predict.R:132:3'): predict() passes .seed to all groups ──────
+2026-12-24T22:20:27.1489406Z The following warning occured in the `predict()` function:
+2026-12-24T22:20:27.1489539Z Disattenuation is not applicable to benchmark `lm` and ignored.
+2026-12-24T22:20:27.1489799Z  1. ├─testthat::expect_equal(...) at test-predict.R:132:3
+2026-12-24T22:20:27.1490053Z  2. │ └─testthat::quasi_label(enquo(expected), expected.label) at testthat/R/expect-equality.R:67:3
+2026-12-24T22:20:27.1490252Z  3. │   └─rlang::eval_bare(expr, quo_get_env(quo)) at testthat/R/quasi-label.R:55:3
+2026-12-24T22:20:27.1490466Z  4. ├─stats::predict(res_multi_linear, .cv_folds = 2, .seed = 1) at rlang/R/eval.R:96:3
+2026-12-24T22:20:27.1490659Z  5. └─cSEM:::predict.cSEMResults(res_multi_linear, .cv_folds = 2, .seed = 1)
+2026-12-24T22:20:27.1490819Z  6.   └─base::lapply(...) at cSEM/R/postestimate_predict.R:150:5
+2026-12-24T22:20:27.1490928Z  7.     ├─stats (local) FUN(X[[i]], ...)
+2026-12-24T22:20:27.1491056Z  8.     └─cSEM:::predict.cSEMResults(X[[i]], ...)
+2026-12-24T22:20:27.1491227Z  9.       └─cSEM:::warning2(...) at cSEM/R/postestimate_predict.R:236:7
+2026-12-24T22:20:27.1491507Z ── Warning ('test-predict.R:132:3'): predict() passes .seed to all groups ──────
+2026-12-24T22:20:27.1491627Z The following warning occured in the `predict()` function:
+2026-12-24T22:20:27.1491756Z Disattenuation is not applicable to benchmark `lm` and ignored.
+2026-12-24T22:20:27.1492014Z  1. ├─testthat::expect_equal(...) at test-predict.R:132:3
+2026-12-24T22:20:27.1492268Z  2. │ └─testthat::quasi_label(enquo(expected), expected.label) at testthat/R/expect-equality.R:67:3
+2026-12-24T22:20:27.1492471Z  3. │   └─rlang::eval_bare(expr, quo_get_env(quo)) at testthat/R/quasi-label.R:55:3
+2026-12-24T22:20:27.1492682Z  4. ├─stats::predict(res_multi_linear, .cv_folds = 2, .seed = 1) at rlang/R/eval.R:96:3
+2026-12-24T22:20:27.1492878Z  5. └─cSEM:::predict.cSEMResults(res_multi_linear, .cv_folds = 2, .seed = 1)
+2026-12-24T22:20:27.1493041Z  6.   └─base::lapply(...) at cSEM/R/postestimate_predict.R:150:5
+2026-12-24T22:20:27.1493144Z  7.     ├─stats (local) FUN(X[[i]], ...)
+2026-12-24T22:20:27.1493279Z  8.     └─cSEM:::predict.cSEMResults(X[[i]], ...)
+2026-12-24T22:20:27.1493451Z  9.       └─cSEM:::warning2(...) at cSEM/R/postestimate_predict.R:236:7
+2026-12-24T22:20:27.1498009Z ── Warning ('test-predict.R:132:3'): predict() passes .seed to all groups ──────
+2026-12-24T22:20:27.1498150Z The following warning occured in the `predict()` function:
+2026-12-24T22:20:27.1498289Z Disattenuation is not applicable to benchmark `lm` and ignored.
+2026-12-24T22:20:27.1498572Z  1. ├─testthat::expect_equal(...) at test-predict.R:132:3
+2026-12-24T22:20:27.1498825Z  2. │ └─testthat::quasi_label(enquo(expected), expected.label) at testthat/R/expect-equality.R:67:3
+2026-12-24T22:20:27.1499161Z  3. │   └─rlang::eval_bare(expr, quo_get_env(quo)) at testthat/R/quasi-label.R:55:3
+2026-12-24T22:20:27.1499380Z  4. ├─stats::predict(res_multi_linear, .cv_folds = 2, .seed = 1) at rlang/R/eval.R:96:3
+2026-12-24T22:20:27.1499572Z  5. └─cSEM:::predict.cSEMResults(res_multi_linear, .cv_folds = 2, .seed = 1)
+2026-12-24T22:20:27.1499737Z  6.   └─base::lapply(...) at cSEM/R/postestimate_predict.R:150:5
+2026-12-24T22:20:27.1499843Z  7.     ├─stats (local) FUN(X[[i]], ...)
+2026-12-24T22:20:27.1499971Z  8.     └─cSEM:::predict.cSEMResults(X[[i]], ...)
+2026-12-24T22:20:27.1500147Z  9.       └─cSEM:::warning2(...) at cSEM/R/postestimate_predict.R:236:7
+2026-12-24T22:20:27.1500367Z ── Warning ('test-predict.R:143:3'): predict() fits the lm benchmark with an intercept ──
+2026-12-24T22:20:27.1500485Z The following warning occured in the `predict()` function:
+2026-12-24T22:20:27.1500618Z Disattenuation is not applicable to benchmark `lm` and ignored.
+2026-12-24T22:20:27.1501157Z 
+2026-12-24T22:20:27.1501362Z ══ Failed tests ════════════════════════════════════════════════════════════════
+2026-12-24T22:20:27.1501560Z ── Error ('test-predict.R:27:5'): predict() works for linear models ────────────
+2026-12-24T22:20:27.1502369Z ##[error]Error: Estimation based on one of the cross-validation folds yielded an inadmissible results.
+2026-12-24T22:20:27.1502503Z  Consider setting handle_inadmissibles = 'ignore'.
+2026-12-24T22:20:27.1502560Z Backtrace:
+2026-12-24T22:20:27.1502616Z     ▆
+2026-12-24T22:20:27.1502779Z  1. ├─testthat::expect_s3_class(...) at test-predict.R:26:3
+2026-12-24T22:20:27.1503003Z  2. │ └─testthat::quasi_label(enquo(object)) at testthat/R/expect-inheritance.R:91:3
+2026-12-24T22:20:27.1503210Z  3. │   └─rlang::eval_bare(expr, quo_get_env(quo)) at testthat/R/quasi-label.R:55:3
+2026-12-24T22:20:27.1503421Z  4. ├─stats::predict(res_multi_linear, .cv_folds = 2, .r = 2) at test-predict.R:27:5
+2026-12-24T22:20:27.1503703Z  5. └─cSEM:::predict.cSEMResults(res_multi_linear, .cv_folds = 2, .r = 2)
+2026-12-24T22:20:27.1503872Z  6.   └─base::lapply(...) at cSEM/R/postestimate_predict.R:150:5
+2026-12-24T22:20:27.1503976Z  7.     ├─stats (local) FUN(X[[i]], ...)
+2026-12-24T22:20:27.1504103Z  8.     └─cSEM:::predict.cSEMResults(X[[i]], ...)
+2026-12-24T22:20:27.1504279Z  9.       └─cSEM:::stop2(...) at cSEM/R/postestimate_predict.R:638:13
+2026-12-24T22:20:27.1504285Z 
+2026-12-24T22:20:27.1504377Z [ FAIL 1 | WARN 138 | SKIP 18 | PASS 437 ]
+2026-12-24T22:20:27.1504426Z Error:
+2026-12-24T22:20:27.1504490Z ! Test failures.
+2026-12-24T22:20:27.1504552Z Execution halted
+2026-12-24T22:20:27.1504556Z 
+2026-12-24T22:20:27.1506341Z ##[error]Process completed with exit code 1.
+2026-12-24T22:20:27.1657708Z [1] "File saved as: 'test_testOMF' in: ../test_results_exportToExcel"
+2026-12-24T22:20:27.1657799Z Saving _problems/test-predict-27.R
+2026-12-24T22:20:27.1658063Z [ FAIL 1 | WARN 138 | SKIP 18 | PASS 437 ]
+2026-12-24T22:20:27.1658069Z 
+2026-12-24T22:20:27.1658357Z ══ Skipped tests (18) ══════════════════════════════════════════════════════════
+2026-12-24T22:20:27.1658546Z • empty test (18): , , 'test-testOMF.R:16:3', 'test-testOMF.R:24:3',
+2026-12-24T22:20:27.1658696Z   'test-testOMF.R:16:3', 'test-testOMF.R:24:3', 'test-testOMF.R:16:3',
+2026-12-24T22:20:27.1662669Z  1. ├─testthat::expect_equal(class(assess(res_multi_2ndorder)), "list") at test-assess.R:94:3
+2026-12-24T22:20:27.1662899Z  2. │ └─testthat::quasi_label(enquo(object), label) at testthat/R/expect-equality.R:66:3
+2026-12-24T22:20:27.1663110Z  3. │   └─rlang::eval_bare(expr, quo_get_env(quo)) at testthat/R/quasi-label.R:55:3
+2026-12-24T22:20:27.1663286Z  4. └─cSEM::assess(res_multi_2ndorder) at rlang/R/eval.R:96:3
+2026-12-24T22:20:27.1663455Z  5.   └─base::lapply(...) at cSEM/R/postestimate_assess.R:257:5
+2026-12-24T22:20:27.1663559Z  6.     └─cSEM (local) FUN(X[[i]], ...)
+2026-12-24T22:20:27.1663761Z ── Warning ('test-assess.R:94:3'): assess() works for list of data ─────────────
+2026-12-24T22:20:27.1664433Z  1. ├─testthat::expect_equal(class(assess(res_multi_2ndorder)), "list") at test-assess.R:94:3
+2026-12-24T22:20:27.1664747Z  2. │ └─testthat::quasi_label(enquo(object), label) at testthat/R/expect-equality.R:66:3
+2026-12-24T22:20:27.1664956Z  3. │   └─rlang::eval_bare(expr, quo_get_env(quo)) at testthat/R/quasi-label.R:55:3
+2026-12-24T22:20:27.1665119Z  4. └─cSEM::assess(res_multi_2ndorder) at rlang/R/eval.R:96:3
+2026-12-24T22:20:27.1665284Z  5.   └─base::lapply(...) at cSEM/R/postestimate_assess.R:257:5
+2026-12-24T22:20:27.1665390Z  6.     └─cSEM (local) FUN(X[[i]], ...)
+2026-12-24T22:20:27.1665581Z ── Warning ('test-assess.R:94:3'): assess() works for list of data ─────────────
+2026-12-24T22:20:27.1666326Z  1. ├─testthat::expect_equal(class(assess(res_multi_2ndorder)), "list") at test-assess.R:94:3
+2026-12-24T22:20:27.1666675Z  2. │ └─testthat::quasi_label(enquo(object), label) at testthat/R/expect-equality.R:66:3
+2026-12-24T22:20:27.1667021Z  3. │   └─rlang::eval_bare(expr, quo_get_env(quo)) at testthat/R/quasi-label.R:55:3
+2026-12-24T22:20:27.1667220Z  4. └─cSEM::assess(res_multi_2ndorder) at rlang/R/eval.R:96:3
+2026-12-24T22:20:27.1667488Z  5.   └─base::lapply(...) at cSEM/R/postestimate_assess.R:257:5
+2026-12-24T22:20:27.1667609Z  6.     └─cSEM (local) FUN(X[[i]], ...)
+2026-12-24T22:20:27.1667806Z ── Warning ('test-assess.R:94:3'): assess() works for list of data ─────────────
+2026-12-24T22:20:27.1675525Z  1. ├─testthat::expect_equal(class(assess(res_multi_2ndorder)), "list") at test-assess.R:94:3
+2026-12-24T22:20:27.1675809Z  2. │ └─testthat::quasi_label(enquo(object), label) at testthat/R/expect-equality.R:66:3
+2026-12-24T22:20:27.1676030Z  3. │   └─rlang::eval_bare(expr, quo_get_env(quo)) at testthat/R/quasi-label.R:55:3
+2026-12-24T22:20:27.1676192Z  4. └─cSEM::assess(res_multi_2ndorder) at rlang/R/eval.R:96:3
+2026-12-24T22:20:27.1676357Z  5.   └─base::lapply(...) at cSEM/R/postestimate_assess.R:257:5
+2026-12-24T22:20:27.1676587Z  6.     └─cSEM (local) FUN(X[[i]], ...)
+2026-12-24T22:20:27.1676796Z ── Warning ('test-assess.R:94:3'): assess() works for list of data ─────────────
+2026-12-24T22:20:27.1677750Z  1. ├─testthat::expect_equal(class(assess(res_multi_2ndorder)), "list") at test-assess.R:94:3
+2026-12-24T22:20:27.1678235Z  2. │ └─testthat::quasi_label(enquo(object), label) at testthat/R/expect-equality.R:66:3
+2026-12-24T22:20:27.1678585Z  3. │   └─rlang::eval_bare(expr, quo_get_env(quo)) at testthat/R/quasi-label.R:55:3
+2026-12-24T22:20:27.1678836Z  4. └─cSEM::assess(res_multi_2ndorder) at rlang/R/eval.R:96:3
+2026-12-24T22:20:27.1679099Z  5.   └─base::lapply(...) at cSEM/R/postestimate_assess.R:257:5
+2026-12-24T22:20:27.1679270Z  6.     └─cSEM (local) FUN(X[[i]], ...)
+2026-12-24T22:20:27.1679583Z ── Warning ('test-assess.R:94:3'): assess() works for list of data ─────────────
+2026-12-24T22:20:27.1680558Z  1. ├─testthat::expect_equal(class(assess(res_multi_2ndorder)), "list") at test-assess.R:94:3
+2026-12-24T22:20:27.1680849Z  2. │ └─testthat::quasi_label(enquo(object), label) at testthat/R/expect-equality.R:66:3
+2026-12-24T22:20:27.1681161Z  3. │   └─rlang::eval_bare(expr, quo_get_env(quo)) at testthat/R/quasi-label.R:55:3
+2026-12-24T22:20:27.1681318Z  4. └─cSEM::assess(res_multi_2ndorder) at rlang/R/eval.R:96:3
+2026-12-24T22:20:27.1681475Z  5.   └─base::lapply(...) at cSEM/R/postestimate_assess.R:257:5
+2026-12-24T22:20:27.1681575Z  6.     └─cSEM (local) FUN(X[[i]], ...)
+2026-12-24T22:20:27.1681804Z ── Warning ('test-assess.R:122:3'): Test that calculateDf() returns the correct output: ──
+2026-12-24T22:20:27.1795799Z     ▆
+2026-12-24T22:20:27.1795964Z  1. ├─testthat::expect_s3_class(...) at test-predict.R:23:3
+2026-12-24T22:20:27.1796183Z  2. │ └─testthat::quasi_label(enquo(object)) at testthat/R/expect-inheritance.R:91:3
+2026-12-24T22:20:27.1796393Z  3. │   └─rlang::eval_bare(expr, quo_get_env(quo)) at testthat/R/quasi-label.R:55:3
+2026-12-24T22:20:27.1796611Z  4. ├─stats::predict(res_single_linear, .cv_folds = 2, .r = 2) at test-predict.R:24:5
+2026-12-24T22:20:27.1796728Z  5. └─cSEM:::predict.cSEMResults(...)
+2026-12-24T22:20:27.1796903Z  6.   └─cSEM:::warning2(...) at cSEM/R/postestimate_predict.R:236:7
+2026-12-24T22:20:27.1797101Z ── Warning ('test-predict.R:27:5'): predict() works for linear models ──────────
+2026-12-24T22:20:27.1797414Z Backtrace:
+2026-12-24T22:20:27.1797471Z     ▆
+2026-12-24T22:20:27.1797632Z  1. ├─testthat::expect_s3_class(...) at test-predict.R:26:3
+2026-12-24T22:20:27.1797953Z  2. │ └─testthat::quasi_label(enquo(object)) at testthat/R/expect-inheritance.R:91:3
+2026-12-24T22:20:27.1798211Z  3. │   └─rlang::eval_bare(expr, quo_get_env(quo)) at testthat/R/quasi-label.R:55:3
+2026-12-24T22:20:27.1798427Z  4. ├─stats::predict(res_multi_linear, .cv_folds = 2, .r = 2) at test-predict.R:27:5
+2026-12-24T22:20:27.1798610Z  5. └─cSEM:::predict.cSEMResults(res_multi_linear, .cv_folds = 2, .r = 2)
+2026-12-24T22:20:27.1798777Z  6.   └─base::lapply(...) at cSEM/R/postestimate_predict.R:150:5
+2026-12-24T22:20:27.1798883Z  7.     ├─stats (local) FUN(X[[i]], ...)
+2026-12-24T22:20:27.1799018Z  8.     └─cSEM:::predict.cSEMResults(X[[i]], ...)
+2026-12-24T22:20:27.1799197Z  9.       └─cSEM:::warning2(...) at cSEM/R/postestimate_predict.R:236:7
+2026-12-24T22:20:27.1799392Z ── Warning ('test-predict.R:27:5'): predict() works for linear models ──────────
+2026-12-24T22:20:27.1799594Z The following warning occured in the `predict()` function:
+2026-12-24T22:20:27.1799729Z Disattenuation is not applicable to benchmark `lm` and ignored.
+2026-12-24T22:20:27.1799784Z Backtrace:
+2026-12-24T22:20:27.1799841Z     ▆
+2026-12-24T22:20:27.1800001Z  1. ├─testthat::expect_s3_class(...) at test-predict.R:26:3
+2026-12-24T22:20:27.1800213Z  2. │ └─testthat::quasi_label(enquo(object)) at testthat/R/expect-inheritance.R:91:3
+2026-12-24T22:20:27.1800423Z  3. │   └─rlang::eval_bare(expr, quo_get_env(quo)) at testthat/R/quasi-label.R:55:3
+2026-12-24T22:20:27.1800632Z  4. ├─stats::predict(res_multi_linear, .cv_folds = 2, .r = 2) at test-predict.R:27:5
+2026-12-24T22:20:27.1800907Z  5. └─cSEM:::predict.cSEMResults(res_multi_linear, .cv_folds = 2, .r = 2)
+2026-12-24T22:20:27.1801070Z  6.   └─base::lapply(...) at cSEM/R/postestimate_predict.R:150:5
+2026-12-24T22:20:27.1801180Z  7.     ├─stats (local) FUN(X[[i]], ...)
+2026-12-24T22:20:27.1801313Z  8.     └─cSEM:::predict.cSEMResults(X[[i]], ...)
+2026-12-24T22:20:27.1801494Z  9.       └─cSEM:::warning2(...) at cSEM/R/postestimate_predict.R:236:7
+2026-12-24T22:20:27.1801688Z ── Warning ('test-predict.R:27:5'): predict() works for linear models ──────────
+2026-12-24T22:20:27.1801808Z The following warning occured in the `predict()` function:
+2026-12-24T22:20:27.1801937Z Disattenuation is not applicable to benchmark `lm` and ignored.
+2026-12-24T22:20:27.1801999Z Backtrace:
+2026-12-24T22:20:27.1802052Z     ▆
+2026-12-24T22:20:27.1802210Z  1. ├─testthat::expect_s3_class(...) at test-predict.R:26:3
+2026-12-24T22:20:27.1802424Z  2. │ └─testthat::quasi_label(enquo(object)) at testthat/R/expect-inheritance.R:91:3
+2026-12-24T22:20:27.1802636Z  3. │   └─rlang::eval_bare(expr, quo_get_env(quo)) at testthat/R/quasi-label.R:55:3
+2026-12-24T22:20:27.1802841Z  4. ├─stats::predict(res_multi_linear, .cv_folds = 2, .r = 2) at test-predict.R:27:5
+2026-12-24T22:20:27.1803026Z  5. └─cSEM:::predict.cSEMResults(res_multi_linear, .cv_folds = 2, .r = 2)
+2026-12-24T22:20:27.1803195Z  6.   └─base::lapply(...) at cSEM/R/postestimate_predict.R:150:5
+2026-12-24T22:20:27.1803299Z  7.     ├─stats (local) FUN(X[[i]], ...)
+2026-12-24T22:20:27.1803429Z  8.     └─cSEM:::predict.cSEMResults(X[[i]], ...)
+2026-12-24T22:20:27.1803604Z  9.       └─cSEM:::warning2(...) at cSEM/R/postestimate_predict.R:236:7
+2026-12-24T22:20:27.1803821Z ── Warning ('test-predict.R:36:5'): predict() works with ordinal categorical indicators ──
+2026-12-24T22:20:27.1803941Z The following warning occured in the `predict()` function:
+2026-12-24T22:20:27.1804073Z Disattenuation is not applicable to benchmark `lm` and ignored.
+2026-12-24T22:20:27.1804187Z     ▆
+2026-12-24T22:20:27.1804341Z  1. ├─testthat::expect_s3_class(...) at test-predict.R:35:3
+2026-12-24T22:20:27.1804629Z  2. │ └─testthat::quasi_label(enquo(object)) at testthat/R/expect-inheritance.R:91:3
+2026-12-24T22:20:27.1804874Z  3. │   └─rlang::eval_bare(expr, quo_get_env(quo)) at testthat/R/quasi-label.R:55:3
+2026-12-24T22:20:27.1811923Z  4. ├─stats::predict(res_OrdPLS_all_ordinal, .cv_folds = 2, .r = 2) at test-predict.R:36:5
+2026-12-24T22:20:27.1812143Z  5. └─cSEM:::predict.cSEMResults(...)
+2026-12-24T22:20:27.1812340Z  6.   └─cSEM:::warning2(...) at cSEM/R/postestimate_predict.R:236:7
+2026-12-24T22:20:27.1812569Z ── Warning ('test-predict.R:39:5'): predict() works with ordinal categorical indicators ──
+2026-12-24T22:20:27.1812944Z     ▆
+2026-12-24T22:20:27.1813109Z  1. ├─testthat::expect_s3_class(...) at test-predict.R:38:3
+2026-12-24T22:20:27.1813338Z  2. │ └─testthat::quasi_label(enquo(object)) at testthat/R/expect-inheritance.R:91:3
+2026-12-24T22:20:27.1813542Z  3. │   └─rlang::eval_bare(expr, quo_get_env(quo)) at testthat/R/quasi-label.R:55:3
+2026-12-24T22:20:27.1813677Z  4. ├─stats::predict(...) at test-predict.R:39:5
+2026-12-24T22:20:27.1813930Z  5. └─cSEM:::predict.cSEMResults(...)
+2026-12-24T22:20:27.1814101Z  6.   └─cSEM:::warning2(...) at cSEM/R/postestimate_predict.R:236:7
+2026-12-24T22:20:27.1814338Z ── Warning ('test-predict.R:52:5'): predict() works for linear models if test data is given  ──
+2026-12-24T22:20:27.1814701Z     ▆
+2026-12-24T22:20:27.1814853Z  1. ├─testthat::expect_s3_class(...) at test-predict.R:51:3
+2026-12-24T22:20:27.1815067Z  2. │ └─testthat::quasi_label(enquo(object)) at testthat/R/expect-inheritance.R:91:3
+2026-12-24T22:20:27.1815365Z  3. │   └─rlang::eval_bare(expr, quo_get_env(quo)) at testthat/R/quasi-label.R:55:3
+2026-12-24T22:20:27.1815610Z  4. ├─stats::predict(csem(train_dat, model_linear), .test_data = test_dat) at test-predict.R:52:5
+2026-12-24T22:20:27.1815835Z  5. └─cSEM:::predict.cSEMResults(csem(train_dat, model_linear), .test_data = test_dat)
+2026-12-24T22:20:27.1816004Z  6.   └─cSEM:::warning2(...) at cSEM/R/postestimate_predict.R:236:7
+2026-12-24T22:20:27.1816229Z ── Warning ('test-predict.R:55:5'): predict() works for linear models if test data is given  ──
+2026-12-24T22:20:27.1816587Z     ▆
+2026-12-24T22:20:27.1816743Z  1. ├─testthat::expect_s3_class(...) at test-predict.R:54:3
+2026-12-24T22:20:27.1816959Z  2. │ └─testthat::quasi_label(enquo(object)) at testthat/R/expect-inheritance.R:91:3
+2026-12-24T22:20:27.1817162Z  3. │   └─rlang::eval_bare(expr, quo_get_env(quo)) at testthat/R/quasi-label.R:55:3
+2026-12-24T22:20:27.1817391Z  4. ├─stats::predict(csem(dat, model_linear), .test_data = test_dat) at test-predict.R:55:5
+2026-12-24T22:20:27.1817592Z  5. └─cSEM:::predict.cSEMResults(csem(dat, model_linear), .test_data = test_dat)
+2026-12-24T22:20:27.1817759Z  6.   └─base::lapply(...) at cSEM/R/postestimate_predict.R:150:5
+2026-12-24T22:20:27.1818011Z  7.     ├─stats (local) FUN(X[[i]], ...)
+2026-12-24T22:20:27.1818149Z  8.     └─cSEM:::predict.cSEMResults(X[[i]], ...)
+2026-12-24T22:20:27.1818326Z  9.       └─cSEM:::warning2(...) at cSEM/R/postestimate_predict.R:236:7
+2026-12-24T22:20:27.1818554Z ── Warning ('test-predict.R:55:5'): predict() works for linear models if test data is given  ──
+2026-12-24T22:20:27.1818671Z The following warning occured in the `predict()` function:
+2026-12-24T22:20:27.1818803Z Disattenuation is not applicable to benchmark `lm` and ignored.
+2026-12-24T22:20:27.1818918Z     ▆
+2026-12-24T22:20:27.1819071Z  1. ├─testthat::expect_s3_class(...) at test-predict.R:54:3
+2026-12-24T22:20:27.1819284Z  2. │ └─testthat::quasi_label(enquo(object)) at testthat/R/expect-inheritance.R:91:3
+2026-12-24T22:20:27.1819488Z  3. │   └─rlang::eval_bare(expr, quo_get_env(quo)) at testthat/R/quasi-label.R:55:3
+2026-12-24T22:20:27.1819715Z  4. ├─stats::predict(csem(dat, model_linear), .test_data = test_dat) at test-predict.R:55:5
+2026-12-24T22:20:27.1819913Z  5. └─cSEM:::predict.cSEMResults(csem(dat, model_linear), .test_data = test_dat)
+2026-12-24T22:20:27.1820075Z  6.   └─base::lapply(...) at cSEM/R/postestimate_predict.R:150:5
+2026-12-24T22:20:27.1820182Z  7.     ├─stats (local) FUN(X[[i]], ...)
+2026-12-24T22:20:27.1820312Z  8.     └─cSEM:::predict.cSEMResults(X[[i]], ...)
+2026-12-24T22:20:27.1820482Z  9.       └─cSEM:::warning2(...) at cSEM/R/postestimate_predict.R:236:7
+2026-12-24T22:20:27.1820717Z ── Warning ('test-predict.R:55:5'): predict() works for linear models if test data is given  ──
+2026-12-24T22:20:27.1820835Z The following warning occured in the `predict()` function:
+2026-12-24T22:20:27.1820963Z Disattenuation is not applicable to benchmark `lm` and ignored.
+2026-12-24T22:20:27.1821078Z     ▆
+2026-12-24T22:20:27.1821352Z  1. ├─testthat::expect_s3_class(...) at test-predict.R:54:3
+2026-12-24T22:20:27.1821572Z  2. │ └─testthat::quasi_label(enquo(object)) at testthat/R/expect-inheritance.R:91:3
+2026-12-24T22:20:27.1821779Z  3. │   └─rlang::eval_bare(expr, quo_get_env(quo)) at testthat/R/quasi-label.R:55:3
+2026-12-24T22:20:27.1822002Z  4. ├─stats::predict(csem(dat, model_linear), .test_data = test_dat) at test-predict.R:55:5
+2026-12-24T22:20:27.1822202Z  5. └─cSEM:::predict.cSEMResults(csem(dat, model_linear), .test_data = test_dat)
+2026-12-24T22:20:27.1822367Z  6.   └─base::lapply(...) at cSEM/R/postestimate_predict.R:150:5
+2026-12-24T22:20:27.1822558Z  7.     ├─stats (local) FUN(X[[i]], ...)
+2026-12-24T22:20:27.1822689Z  8.     └─cSEM:::predict.cSEMResults(X[[i]], ...)
+2026-12-24T22:20:27.1822866Z  9.       └─cSEM:::warning2(...) at cSEM/R/postestimate_predict.R:236:7
+2026-12-24T22:20:27.1823091Z ── Warning ('test-predict.R:58:5'): predict() works for linear models if test data is given  ──
+2026-12-24T22:20:27.1823220Z The following warning occured in the `predict()` function:
+2026-12-24T22:20:27.1823350Z Disattenuation is not applicable to benchmark `lm` and ignored.
+2026-12-24T22:20:27.1823461Z     ▆
+2026-12-24T22:20:27.1823619Z  1. ├─testthat::expect_s3_class(...) at test-predict.R:57:3
+2026-12-24T22:20:27.1823828Z  2. │ └─testthat::quasi_label(enquo(object)) at testthat/R/expect-inheritance.R:91:3
+2026-12-24T22:20:27.1824035Z  3. │   └─rlang::eval_bare(expr, quo_get_env(quo)) at testthat/R/quasi-label.R:55:3
+2026-12-24T22:20:27.1824168Z  4. ├─stats::predict(...) at test-predict.R:58:5
+2026-12-24T22:20:27.1824283Z  5. └─cSEM:::predict.cSEMResults(...)
+2026-12-24T22:20:27.1824446Z  6.   └─base::lapply(...) at cSEM/R/postestimate_predict.R:150:5
+2026-12-24T22:20:27.1824547Z  7.     ├─stats (local) FUN(X[[i]], ...)
+2026-12-24T22:20:27.1824674Z  8.     └─cSEM:::predict.cSEMResults(X[[i]], ...)
+2026-12-24T22:20:27.1824852Z  9.       └─cSEM:::warning2(...) at cSEM/R/postestimate_predict.R:236:7
+2026-12-24T22:20:27.1825080Z ── Warning ('test-predict.R:58:5'): predict() works for linear models if test data is given  ──
+2026-12-24T22:20:27.1825196Z The following warning occured in the `predict()` function:
+2026-12-24T22:20:27.1825327Z Disattenuation is not applicable to benchmark `lm` and ignored.
+2026-12-24T22:20:27.1825435Z     ▆
+2026-12-24T22:20:27.1825589Z  1. ├─testthat::expect_s3_class(...) at test-predict.R:57:3
+2026-12-24T22:20:27.1825806Z  2. │ └─testthat::quasi_label(enquo(object)) at testthat/R/expect-inheritance.R:91:3
+2026-12-24T22:20:27.1826011Z  3. │   └─rlang::eval_bare(expr, quo_get_env(quo)) at testthat/R/quasi-label.R:55:3
+2026-12-24T22:20:27.1826141Z  4. ├─stats::predict(...) at test-predict.R:58:5
+2026-12-24T22:20:27.1826253Z  5. └─cSEM:::predict.cSEMResults(...)
+2026-12-24T22:20:27.1826413Z  6.   └─base::lapply(...) at cSEM/R/postestimate_predict.R:150:5
+2026-12-24T22:20:27.1826522Z  7.     ├─stats (local) FUN(X[[i]], ...)
+2026-12-24T22:20:27.1826652Z  8.     └─cSEM:::predict.cSEMResults(X[[i]], ...)
+2026-12-24T22:20:27.1826823Z  9.       └─cSEM:::warning2(...) at cSEM/R/postestimate_predict.R:236:7
+2026-12-24T22:20:27.1827051Z ── Warning ('test-predict.R:58:5'): predict() works for linear models if test data is given  ──
+2026-12-24T22:20:27.1827172Z The following warning occured in the `predict()` function:
+2026-12-24T22:20:27.1827298Z Disattenuation is not applicable to benchmark `lm` and ignored.
+2026-12-24T22:20:27.1827408Z     ▆
+2026-12-24T22:20:27.1827560Z  1. ├─testthat::expect_s3_class(...) at test-predict.R:57:3
+2026-12-24T22:20:27.1827776Z  2. │ └─testthat::quasi_label(enquo(object)) at testthat/R/expect-inheritance.R:91:3
+2026-12-24T22:20:27.1828164Z  3. │   └─rlang::eval_bare(expr, quo_get_env(quo)) at testthat/R/quasi-label.R:55:3
+2026-12-24T22:20:27.1828294Z  4. ├─stats::predict(...) at test-predict.R:58:5
+2026-12-24T22:20:27.1828507Z  5. └─cSEM:::predict.cSEMResults(...)
+2026-12-24T22:20:27.1828675Z  6.   └─base::lapply(...) at cSEM/R/postestimate_predict.R:150:5
+2026-12-24T22:20:27.1828777Z  7.     ├─stats (local) FUN(X[[i]], ...)
+2026-12-24T22:20:27.1828910Z  8.     └─cSEM:::predict.cSEMResults(X[[i]], ...)
+2026-12-24T22:20:27.1829088Z  9.       └─cSEM:::warning2(...) at cSEM/R/postestimate_predict.R:236:7
+2026-12-24T22:20:27.1829312Z ── Warning ('test-predict.R:61:5'): predict() works for linear models if test data is given  ──
+2026-12-24T22:20:27.1829433Z The following warning occured in the `predict()` function:
+2026-12-24T22:20:27.1829564Z Disattenuation is not applicable to benchmark `lm` and ignored.
+2026-12-24T22:20:27.1829801Z     ▆
+2026-12-24T22:20:27.1829958Z  1. ├─testthat::expect_s3_class(...) at test-predict.R:60:3
+2026-12-24T22:20:27.1830169Z  2. │ └─testthat::quasi_label(enquo(object)) at testthat/R/expect-inheritance.R:91:3
+2026-12-24T22:20:27.1830378Z  3. │   └─rlang::eval_bare(expr, quo_get_env(quo)) at testthat/R/quasi-label.R:55:3
+2026-12-24T22:20:27.1830507Z  4. ├─stats::predict(...) at test-predict.R:61:5
+2026-12-24T22:20:27.1830616Z  5. └─cSEM:::predict.cSEMResults(...)
+2026-12-24T22:20:27.1830786Z  6.   └─cSEM:::warning2(...) at cSEM/R/postestimate_predict.R:236:7
+2026-12-24T22:20:27.1830979Z ── Warning ('test-predict.R:83:9'): predict() works with all benchmarks ────────
+2026-12-24T22:20:27.1831333Z     ▆
+2026-12-24T22:20:27.1831495Z  1. ├─testthat::expect_s3_class(...) at test-predict.R:82:7
+2026-12-24T22:20:27.1831705Z  2. │ └─testthat::quasi_label(enquo(object)) at testthat/R/expect-inheritance.R:91:3
+2026-12-24T22:20:27.1831910Z  3. │   └─rlang::eval_bare(expr, quo_get_env(quo)) at testthat/R/quasi-label.R:55:3
+2026-12-24T22:20:27.1832049Z  4. ├─stats::predict(...) at test-predict.R:83:9
+2026-12-24T22:20:27.1832163Z  5. └─cSEM:::predict.cSEMResults(...)
+2026-12-24T22:20:27.1832331Z  6.   └─cSEM:::warning2(...) at cSEM/R/postestimate_predict.R:236:7
+2026-12-24T22:20:27.1832645Z ── Warning ('test-predict.R:99:3'): predict() does not mask stats::predict() and dispatches via S3 ──
+2026-12-24T22:20:27.1833004Z     ▆
+2026-12-24T22:20:27.1833160Z  1. ├─testthat::expect_s3_class(...) at test-predict.R:99:3
+2026-12-24T22:20:27.1833378Z  2. │ └─testthat::quasi_label(enquo(object)) at testthat/R/expect-inheritance.R:91:3
+2026-12-24T22:20:27.1833578Z  3. │   └─rlang::eval_bare(expr, quo_get_env(quo)) at testthat/R/quasi-label.R:55:3
+2026-12-24T22:20:27.1833828Z  4. ├─stats::predict(res_single_linear, .cv_folds = 2, .r = 1, .seed = 123) at rlang/R/eval.R:96:3
+2026-12-24T22:20:27.1834005Z  5. └─cSEM:::predict.cSEMResults(...)
+2026-12-24T22:20:27.1834180Z  6.   └─cSEM:::warning2(...) at cSEM/R/postestimate_predict.R:236:7
+2026-12-24T22:20:27.1834451Z ── Warning ('test-predict.R:103:3'): predict() does not mask stats::predict() and dispatches via S3 ──
+2026-12-24T22:20:27.1834811Z     ▆
+2026-12-24T22:20:27.1834969Z  1. ├─testthat::expect_s3_class(...) at test-predict.R:103:3
+2026-12-24T22:20:27.1835189Z  2. │ └─testthat::quasi_label(enquo(object)) at testthat/R/expect-inheritance.R:91:3
+2026-12-24T22:20:27.1835394Z  3. │   └─rlang::eval_bare(expr, quo_get_env(quo)) at testthat/R/quasi-label.R:55:3
+2026-12-24T22:20:27.1835524Z  4. ├─stats::predict(...) at rlang/R/eval.R:96:3
+2026-12-24T22:20:27.1835631Z  5. └─cSEM:::predict.cSEMResults(...)
+2026-12-24T22:20:27.1835805Z  6.   └─cSEM:::warning2(...) at cSEM/R/postestimate_predict.R:236:7
+2026-12-24T22:20:27.1836023Z ── Warning ('test-predict.R:124:3'): predict(.object = ) is deprecated but still works ──
+2026-12-24T22:20:27.1839331Z  1. ├─testthat::expect_equal(...) at test-predict.R:127:3
+2026-12-24T22:20:27.1839593Z  2. │ └─testthat::quasi_label(enquo(expected), expected.label) at testthat/R/expect-equality.R:67:3
+2026-12-24T22:20:27.1839795Z  3. │   └─rlang::eval_bare(expr, quo_get_env(quo)) at testthat/R/quasi-label.R:55:3
+2026-12-24T22:20:27.1840015Z  4. ├─stats::predict(res_single_linear, .cv_folds = 2, .seed = 1) at rlang/R/eval.R:96:3
+2026-12-24T22:20:27.1840124Z  5. └─cSEM:::predict.cSEMResults(...)
+2026-12-24T22:20:27.1840290Z  6.   └─cSEM:::warning2(...) at cSEM/R/postestimate_predict.R:236:7
+2026-12-24T22:20:27.1840487Z ── Warning ('test-predict.R:132:3'): predict() passes .seed to all groups ──────
+2026-12-24T22:20:27.1840992Z  1. ├─testthat::expect_equal(...) at test-predict.R:132:3
+2026-12-24T22:20:27.1841213Z  2. │ └─testthat::quasi_label(enquo(object), label) at testthat/R/expect-equality.R:66:3
+2026-12-24T22:20:27.1841509Z  3. │   └─rlang::eval_bare(expr, quo_get_env(quo)) at testthat/R/quasi-label.R:55:3
+2026-12-24T22:20:27.1841728Z  4. ├─stats::predict(res_multi_linear, .cv_folds = 2, .seed = 1) at rlang/R/eval.R:96:3
+2026-12-24T22:20:27.1841918Z  5. └─cSEM:::predict.cSEMResults(res_multi_linear, .cv_folds = 2, .seed = 1)
+2026-12-24T22:20:27.1842080Z  6.   └─base::lapply(...) at cSEM/R/postestimate_predict.R:150:5
+2026-12-24T22:20:27.1842183Z  7.     ├─stats (local) FUN(X[[i]], ...)
+2026-12-24T22:20:27.1842316Z  8.     └─cSEM:::predict.cSEMResults(X[[i]], ...)
+2026-12-24T22:20:27.1842493Z  9.       └─cSEM:::warning2(...) at cSEM/R/postestimate_predict.R:236:7
+2026-12-24T22:20:27.1842692Z ── Warning ('test-predict.R:132:3'): predict() passes .seed to all groups ──────
+2026-12-24T22:20:27.1842808Z The following warning occured in the `predict()` function:
+2026-12-24T22:20:27.1842935Z Disattenuation is not applicable to benchmark `lm` and ignored.
+2026-12-24T22:20:27.1843194Z  1. ├─testthat::expect_equal(...) at test-predict.R:132:3
+2026-12-24T22:20:27.1843414Z  2. │ └─testthat::quasi_label(enquo(object), label) at testthat/R/expect-equality.R:66:3
+2026-12-24T22:20:27.1843615Z  3. │   └─rlang::eval_bare(expr, quo_get_env(quo)) at testthat/R/quasi-label.R:55:3
+2026-12-24T22:20:27.1843830Z  4. ├─stats::predict(res_multi_linear, .cv_folds = 2, .seed = 1) at rlang/R/eval.R:96:3
+2026-12-24T22:20:27.1844016Z  5. └─cSEM:::predict.cSEMResults(res_multi_linear, .cv_folds = 2, .seed = 1)
+2026-12-24T22:20:27.1844179Z  6.   └─base::lapply(...) at cSEM/R/postestimate_predict.R:150:5
+2026-12-24T22:20:27.1844369Z  7.     ├─stats (local) FUN(X[[i]], ...)
+2026-12-24T22:20:27.1844496Z  8.     └─cSEM:::predict.cSEMResults(X[[i]], ...)
+2026-12-24T22:20:27.1844668Z  9.       └─cSEM:::warning2(...) at cSEM/R/postestimate_predict.R:236:7
+2026-12-24T22:20:27.1844861Z ── Warning ('test-predict.R:132:3'): predict() passes .seed to all groups ──────
+2026-12-24T22:20:27.1844983Z The following warning occured in the `predict()` function:
+2026-12-24T22:20:27.1845116Z Disattenuation is not applicable to benchmark `lm` and ignored.
+2026-12-24T22:20:27.1845375Z  1. ├─testthat::expect_equal(...) at test-predict.R:132:3
+2026-12-24T22:20:27.1845595Z  2. │ └─testthat::quasi_label(enquo(object), label) at testthat/R/expect-equality.R:66:3
+2026-12-24T22:20:27.1845796Z  3. │   └─rlang::eval_bare(expr, quo_get_env(quo)) at testthat/R/quasi-label.R:55:3
+2026-12-24T22:20:27.1846012Z  4. ├─stats::predict(res_multi_linear, .cv_folds = 2, .seed = 1) at rlang/R/eval.R:96:3
+2026-12-24T22:20:27.1846210Z  5. └─cSEM:::predict.cSEMResults(res_multi_linear, .cv_folds = 2, .seed = 1)
+2026-12-24T22:20:27.1846371Z  6.   └─base::lapply(...) at cSEM/R/postestimate_predict.R:150:5
+2026-12-24T22:20:27.1846475Z  7.     ├─stats (local) FUN(X[[i]], ...)
+2026-12-24T22:20:27.1846610Z  8.     └─cSEM:::predict.cSEMResults(X[[i]], ...)
+2026-12-24T22:20:27.1846782Z  9.       └─cSEM:::warning2(...) at cSEM/R/postestimate_predict.R:236:7
+2026-12-24T22:20:27.1846975Z ── Warning ('test-predict.R:132:3'): predict() passes .seed to all groups ──────
+2026-12-24T22:20:27.1847091Z The following warning occured in the `predict()` function:
+2026-12-24T22:20:27.1847219Z Disattenuation is not applicable to benchmark `lm` and ignored.
+2026-12-24T22:20:27.1847475Z  1. ├─testthat::expect_equal(...) at test-predict.R:132:3
+2026-12-24T22:20:27.1847727Z  2. │ └─testthat::quasi_label(enquo(expected), expected.label) at testthat/R/expect-equality.R:67:3
+2026-12-24T22:20:27.1848125Z  3. │   └─rlang::eval_bare(expr, quo_get_env(quo)) at testthat/R/quasi-label.R:55:3
+2026-12-24T22:20:27.1848340Z  4. ├─stats::predict(res_multi_linear, .cv_folds = 2, .seed = 1) at rlang/R/eval.R:96:3
+2026-12-24T22:20:27.1848626Z  5. └─cSEM:::predict.cSEMResults(res_multi_linear, .cv_folds = 2, .seed = 1)
+2026-12-24T22:20:27.1848790Z  6.   └─base::lapply(...) at cSEM/R/postestimate_predict.R:150:5
+2026-12-24T22:20:27.1848892Z  7.     ├─stats (local) FUN(X[[i]], ...)
+2026-12-24T22:20:27.1849021Z  8.     └─cSEM:::predict.cSEMResults(X[[i]], ...)
+2026-12-24T22:20:27.1849195Z  9.       └─cSEM:::warning2(...) at cSEM/R/postestimate_predict.R:236:7
+2026-12-24T22:20:27.1849386Z ── Warning ('test-predict.R:132:3'): predict() passes .seed to all groups ──────
+2026-12-24T22:20:27.1849504Z The following warning occured in the `predict()` function:
+2026-12-24T22:20:27.1849635Z Disattenuation is not applicable to benchmark `lm` and ignored.
+2026-12-24T22:20:27.1849985Z  1. ├─testthat::expect_equal(...) at test-predict.R:132:3
+2026-12-24T22:20:27.1850238Z  2. │ └─testthat::quasi_label(enquo(expected), expected.label) at testthat/R/expect-equality.R:67:3
+2026-12-24T22:20:27.1850450Z  3. │   └─rlang::eval_bare(expr, quo_get_env(quo)) at testthat/R/quasi-label.R:55:3
+2026-12-24T22:20:27.1850668Z  4. ├─stats::predict(res_multi_linear, .cv_folds = 2, .seed = 1) at rlang/R/eval.R:96:3
+2026-12-24T22:20:27.1850856Z  5. └─cSEM:::predict.cSEMResults(res_multi_linear, .cv_folds = 2, .seed = 1)
+2026-12-24T22:20:27.1851019Z  6.   └─base::lapply(...) at cSEM/R/postestimate_predict.R:150:5
+2026-12-24T22:20:27.1851121Z  7.     ├─stats (local) FUN(X[[i]], ...)
+2026-12-24T22:20:27.1851249Z  8.     └─cSEM:::predict.cSEMResults(X[[i]], ...)
+2026-12-24T22:20:27.1851423Z  9.       └─cSEM:::warning2(...) at cSEM/R/postestimate_predict.R:236:7
+2026-12-24T22:20:27.1851619Z ── Warning ('test-predict.R:132:3'): predict() passes .seed to all groups ──────
+2026-12-24T22:20:27.1851740Z The following warning occured in the `predict()` function:
+2026-12-24T22:20:27.1851870Z Disattenuation is not applicable to benchmark `lm` and ignored.
+2026-12-24T22:20:27.1852133Z  1. ├─testthat::expect_equal(...) at test-predict.R:132:3
+2026-12-24T22:20:27.1852386Z  2. │ └─testthat::quasi_label(enquo(expected), expected.label) at testthat/R/expect-equality.R:67:3
+2026-12-24T22:20:27.1852589Z  3. │   └─rlang::eval_bare(expr, quo_get_env(quo)) at testthat/R/quasi-label.R:55:3
+2026-12-24T22:20:27.1852806Z  4. ├─stats::predict(res_multi_linear, .cv_folds = 2, .seed = 1) at rlang/R/eval.R:96:3
+2026-12-24T22:20:27.1852995Z  5. └─cSEM:::predict.cSEMResults(res_multi_linear, .cv_folds = 2, .seed = 1)
+2026-12-24T22:20:27.1853157Z  6.   └─base::lapply(...) at cSEM/R/postestimate_predict.R:150:5
+2026-12-24T22:20:27.1853262Z  7.     ├─stats (local) FUN(X[[i]], ...)
+2026-12-24T22:20:27.1853399Z  8.     └─cSEM:::predict.cSEMResults(X[[i]], ...)
+2026-12-24T22:20:27.1853569Z  9.       └─cSEM:::warning2(...) at cSEM/R/postestimate_predict.R:236:7
+2026-12-24T22:20:27.1853785Z ── Warning ('test-predict.R:143:3'): predict() fits the lm benchmark with an intercept ──
+2026-12-24T22:20:27.1853908Z The following warning occured in the `predict()` function:
+2026-12-24T22:20:27.1854035Z Disattenuation is not applicable to benchmark `lm` and ignored.
+2026-12-24T22:20:27.1854567Z 
+2026-12-24T22:20:27.1854766Z ══ Failed tests ════════════════════════════════════════════════════════════════
+2026-12-24T22:20:27.1854962Z ── Error ('test-predict.R:27:5'): predict() works for linear models ────────────
+2026-12-24T22:20:27.1855353Z ##[error]Error: Estimation based on one of the cross-validation folds yielded an inadmissible results.
+2026-12-24T22:20:27.1855479Z  Consider setting handle_inadmissibles = 'ignore'.
+2026-12-24T22:20:27.1855539Z Backtrace:
+2026-12-24T22:20:27.1855590Z     ▆
+2026-12-24T22:20:27.1855824Z  1. ├─testthat::expect_s3_class(...) at test-predict.R:26:3
+2026-12-24T22:20:27.1856052Z  2. │ └─testthat::quasi_label(enquo(object)) at testthat/R/expect-inheritance.R:91:3
+2026-12-24T22:20:27.1856259Z  3. │   └─rlang::eval_bare(expr, quo_get_env(quo)) at testthat/R/quasi-label.R:55:3
+2026-12-24T22:20:27.1856473Z  4. ├─stats::predict(res_multi_linear, .cv_folds = 2, .r = 2) at test-predict.R:27:5
+2026-12-24T22:20:27.1856661Z  5. └─cSEM:::predict.cSEMResults(res_multi_linear, .cv_folds = 2, .r = 2)
+2026-12-24T22:20:27.1856824Z  6.   └─base::lapply(...) at cSEM/R/postestimate_predict.R:150:5
+2026-12-24T22:20:27.1856930Z  7.     ├─stats (local) FUN(X[[i]], ...)
+2026-12-24T22:20:27.1857133Z  8.     └─cSEM:::predict.cSEMResults(X[[i]], ...)
+2026-12-24T22:20:27.1857308Z  9.       └─cSEM:::stop2(...) at cSEM/R/postestimate_predict.R:638:13
+2026-12-24T22:20:27.1857312Z 
+2026-12-24T22:20:27.1857405Z [ FAIL 1 | WARN 138 | SKIP 18 | PASS 437 ]
+2026-12-24T22:20:27.1857455Z Error:
+2026-12-24T22:20:27.1857518Z ! Test failures.
+2026-12-24T22:20:27.1857589Z Execution halted
+2026-12-24T22:20:27.1857770Z ##[endgroup]
+2026-12-24T22:20:29.8274993Z http.https://github.com/.extraheader
+2026-12-24T22:20:29.8284185Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-24T22:20:29.8320680Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-24T22:20:29.8559285Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-24T22:20:29.8587613Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-24T22:20:29.8919704Z Cleaning up orphan processes

@@ -1,0 +1,9 @@
+schema: 1
+id: clang_tidy
+description: >-
+  clang-tidy, the C and C++ linter - `file.cpp:12:5: error: message [check-name]`. With
+  `-warnings-as-errors` a lint check failed; `clang-diagnostic-error` means the file does not
+  even compile, often a header not generated or found.
+tags: [c, lint]
+match: {regex: '^(#\d+ )?([\d.]+ )?(##\[error\])?\S+\.(c|cc|cpp|cxx|cu|h|hh|hpp|hxx|inl|ipp|m|mm):\d+:\d+: error: .*\[[a-z][\w.-]*(,[\w.-]+)*\]$'}
+window: {after: 2}

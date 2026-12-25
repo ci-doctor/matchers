@@ -1,0 +1,1156 @@
+﻿2026-12-07T20:32:01.3499654Z Current runner version: '2.338.2'
+2026-12-07T20:32:01.3522022Z ##[group]Runner Image Provisioner
+2026-12-07T20:32:01.3523079Z Hosted Compute Agent
+2026-12-07T20:32:01.3523571Z Version: 20261111.635
+2026-12-07T20:32:01.3524142Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-07T20:32:01.3524747Z Build Date: 2026-11-11T01:49:01Z
+2026-12-07T20:32:01.3525441Z Worker ID: {7f77a8aa-346f-45f1-a112-bd84f4366201}
+2026-12-07T20:32:01.3526149Z Region: westus3
+2026-12-07T20:32:02.9069420Z ##[group]Run actions/checkout@v7
+2026-12-07T20:32:02.9070660Z with:
+2026-12-07T20:32:02.9071443Z   repository: chuchipirat/chuchipirat.github.io
+2026-12-07T20:32:02.9078505Z   token: ***
+2026-12-07T20:32:02.9079200Z   ssh-strict: true
+2026-12-07T20:32:02.9079906Z   ssh-user: git
+2026-12-07T20:32:02.9088831Z ##[endgroup]
+2026-12-07T20:32:06.3594142Z ##[group]Run ruby/setup-ruby@v1
+2026-12-07T20:32:06.3594377Z with:
+2026-12-07T20:32:06.3594544Z   ruby-version: 3.4
+2026-12-07T20:32:06.3594735Z   bundler-cache: true
+2026-12-07T20:32:06.3596579Z   token: ***
+2026-12-07T20:32:06.3596750Z ##[endgroup]
+2026-12-07T20:32:16.7142200Z ##[group]Run bundle exec rspec
+2026-12-07T20:32:16.7142513Z [36;1mbundle exec rspec[0m
+2026-12-07T20:32:16.7176816Z shell: /usr/bin/bash -e {0}
+2026-12-07T20:32:16.7177056Z ##[endgroup]
+2026-12-07T20:33:26.2640836Z      Failure/Error: raise ex, cause: cause
+2026-12-07T20:33:26.2641110Z 
+2026-12-07T20:33:26.2648002Z      Selenium::WebDriver::Error::InvalidArgumentError:
+2026-12-07T20:33:26.2648475Z        invalid argument: * is not a valid URL
+2026-12-07T20:33:26.2648867Z          (Session info: chrome=158.0.8127.88)
+2026-12-07T20:33:26.2649391Z      Shared Example Group: "a11y tests" called from ./spec/accessibility_spec.rb:64
+2026-12-07T20:33:26.2650509Z      # ./vendor/bundle/ruby/3.4.0/gems/selenium-webdriver-4.54.0/lib/selenium/webdriver/remote/response.rb:63:in 'Selenium::WebDriver::Remote::Response#add_cause'
+2026-12-07T20:33:26.2651830Z      # ./vendor/bundle/ruby/3.4.0/gems/selenium-webdriver-4.54.0/lib/selenium/webdriver/remote/response.rb:41:in 'Selenium::WebDriver::Remote::Response#error'
+2026-12-07T20:33:26.2680019Z #19 0x645455a8e922 <unknown>
+2026-12-07T20:33:26.2680308Z #20 0x72bdc98abdeb <unknown>
+2026-12-07T20:33:26.2680593Z #21 0x72bdc993f4dc <unknown>
+2026-12-07T20:33:26.2680782Z 
+2026-12-07T20:33:26.2680787Z 
+2026-12-07T20:33:26.2680948Z   2) / is accessible when light mode meets WCAG 2.2
+2026-12-07T20:33:26.2681339Z      Got 1 failure and 1 other error:
+2026-12-07T20:33:26.2681827Z      Shared Example Group: "a11y tests" called from ./spec/accessibility_spec.rb:64
+2026-12-07T20:33:26.2682218Z 
+2026-12-07T20:33:26.2682338Z      2.1) Failure/Error:
+2026-12-07T20:33:26.2682650Z             expect(page).to be_axe_clean
+2026-12-07T20:33:26.2683159Z               .according_to(*complete_a11y_standards)
+2026-12-07T20:33:26.2683555Z               .skipping(*skipped_rules)
+2026-12-07T20:33:26.2683914Z               .excluding(*excluded_elements)
+2026-12-07T20:33:26.2684148Z 
+2026-12-07T20:33:26.2684280Z             Found 1 accessibility violation:
+2026-12-07T20:33:26.2684520Z 
+2026-12-07T20:33:26.2684782Z             1) empty-table-header: Table header text should not be empty (minor)
+2026-12-07T20:33:26.2685502Z                 https://dequeuniversity.com/rules/axe/4.14/empty-table-header?application=axeAPI
+2026-12-07T20:33:26.2686110Z                 The following 2 nodes violate this rule:
+2026-12-07T20:33:26.2686486Z                 
+2026-12-07T20:33:26.2686770Z                     Selector: th:nth-child(1)
+2026-12-07T20:33:26.2687202Z                     HTML: <th style="text-align: left">&nbsp;</th>
+2026-12-07T20:33:26.2687629Z                     Fix any of the following:
+2026-12-07T20:33:26.2688440Z                     - Element does not have text that is visible to screen readers
+2026-12-07T20:33:26.2688917Z                     
+2026-12-07T20:33:26.2689211Z                     Selector: th:nth-child(2)
+2026-12-07T20:33:26.2689640Z                     HTML: <th style="text-align: left">&nbsp;</th>
+2026-12-07T20:33:26.2690062Z                     Fix any of the following:
+2026-12-07T20:33:26.2690581Z                     - Element does not have text that is visible to screen readers
+2026-12-07T20:33:26.2691117Z                     
+2026-12-07T20:33:26.2692452Z             Invocation: axe.run({exclude: [["[data-a11y-errors=\"true\"]"], ["[class=\"reversefootnote\"]"], ["[type=\"checkbox\"]"]]}, {runOnly: {type: :tag, values: [:wcag22aa, :"best-practice", :section508]}}, callback);
+2026-12-07T20:33:26.2693689Z           # ./spec/accessibility_spec.rb:39:in 'block (2 levels) in <top (required)>'
+2026-12-07T20:33:26.2694079Z 
+2026-12-07T20:33:26.2694218Z      2.2) Failure/Error: raise ex, cause: cause
+2026-12-07T20:33:26.2723385Z #19 0x645455a8e922 <unknown>
+2026-12-07T20:33:26.2723646Z #20 0x72bdc98abdeb <unknown>
+2026-12-07T20:33:26.2723932Z #21 0x72bdc993f4dc <unknown>
+2026-12-07T20:33:26.2724115Z 
+2026-12-07T20:33:26.2724120Z 
+2026-12-07T20:33:26.2724304Z   3) /about/ is accessible when light mode meets WCAG 2.1
+2026-12-07T20:33:26.2724712Z      Got 1 failure and 1 other error:
+2026-12-07T20:33:26.2725159Z      Shared Example Group: "a11y tests" called from ./spec/accessibility_spec.rb:64
+2026-12-07T20:33:26.2725513Z 
+2026-12-07T20:33:26.2725614Z      3.1) Failure/Error:
+2026-12-07T20:33:26.2725905Z             expect(page).to be_axe_clean
+2026-12-07T20:33:26.2726274Z               .according_to(*required_a11y_standards)
+2026-12-07T20:33:26.2726656Z               .skipping(*skipped_rules)
+2026-12-07T20:33:26.2726978Z               .excluding(*excluded_elements)
+2026-12-07T20:33:26.2727206Z 
+2026-12-07T20:33:26.2727333Z             Found 1 accessibility violation:
+2026-12-07T20:33:26.2727563Z 
+2026-12-07T20:33:26.2727865Z             1) color-contrast: Elements must meet minimum color contrast ratio thresholds (serious)
+2026-12-07T20:33:26.2728515Z                 https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI
+2026-12-07T20:33:26.2729010Z                 The following 1 node violate this rule:
+2026-12-07T20:33:26.2729314Z                 
+2026-12-07T20:33:26.2729556Z                     Selector: #page-feedback
+2026-12-07T20:33:26.2729913Z                     HTML: <div class="page-feedback" id="page-feedback">
+2026-12-07T20:33:26.2730317Z                     Fix any of the following:
+2026-12-07T20:33:26.2731187Z                     - Element has insufficient color contrast of 3.04 (foreground color: #959396, background color: #ffffff, font size: 10.2pt (13.6px), font weight: normal). Expected contrast ratio of 4.5:1
+2026-12-07T20:33:26.2732074Z                     
+2026-12-07T20:33:26.2733034Z             Invocation: axe.run({exclude: [["[data-a11y-errors=\"true\"]"], ["[class=\"reversefootnote\"]"], ["[type=\"checkbox\"]"]]}, {runOnly: {type: :tag, values: [:wcag2a, :wcag2aa, :wcag21a, :wcag21aa]}}, callback);
+2026-12-07T20:33:26.2734374Z           # ./spec/accessibility_spec.rb:32:in 'block (2 levels) in <top (required)>'
+2026-12-07T20:33:26.2734902Z 
+2026-12-07T20:33:26.2735063Z      3.2) Failure/Error: raise ex, cause: cause
+2026-12-07T20:33:26.2735326Z 
+2026-12-07T20:33:26.2735521Z           Selenium::WebDriver::Error::InvalidArgumentError:
+2026-12-07T20:33:26.2767869Z      Failure/Error: raise ex, cause: cause
+2026-12-07T20:33:26.2768116Z 
+2026-12-07T20:33:26.2768295Z      Selenium::WebDriver::Error::InvalidArgumentError:
+2026-12-07T20:33:26.2768722Z        invalid argument: * is not a valid URL
+2026-12-07T20:33:26.2769097Z          (Session info: chrome=158.0.8127.88)
+2026-12-07T20:33:26.2769620Z      Shared Example Group: "a11y tests" called from ./spec/accessibility_spec.rb:64
+2026-12-07T20:33:26.2770658Z      # ./vendor/bundle/ruby/3.4.0/gems/selenium-webdriver-4.54.0/lib/selenium/webdriver/remote/response.rb:63:in 'Selenium::WebDriver::Remote::Response#add_cause'
+2026-12-07T20:33:26.2771953Z      # ./vendor/bundle/ruby/3.4.0/gems/selenium-webdriver-4.54.0/lib/selenium/webdriver/remote/response.rb:41:in 'Selenium::WebDriver::Remote::Response#error'
+2026-12-07T20:33:26.2790198Z      Failure/Error: raise ex, cause: cause
+2026-12-07T20:33:26.2790344Z 
+2026-12-07T20:33:26.2790466Z      Selenium::WebDriver::Error::InvalidArgumentError:
+2026-12-07T20:33:26.2790732Z        invalid argument: * is not a valid URL
+2026-12-07T20:33:26.2791055Z          (Session info: chrome=158.0.8127.88)
+2026-12-07T20:33:26.2791375Z      Shared Example Group: "a11y tests" called from ./spec/accessibility_spec.rb:64
+2026-12-07T20:33:26.2792005Z      # ./vendor/bundle/ruby/3.4.0/gems/selenium-webdriver-4.54.0/lib/selenium/webdriver/remote/response.rb:63:in 'Selenium::WebDriver::Remote::Response#add_cause'
+2026-12-07T20:33:26.2792884Z      # ./vendor/bundle/ruby/3.4.0/gems/selenium-webdriver-4.54.0/lib/selenium/webdriver/remote/response.rb:41:in 'Selenium::WebDriver::Remote::Response#error'
+2026-12-07T20:33:26.2810202Z      Failure/Error: raise ex, cause: cause
+2026-12-07T20:33:26.2810355Z 
+2026-12-07T20:33:26.2810475Z      Selenium::WebDriver::Error::InvalidArgumentError:
+2026-12-07T20:33:26.2810745Z        invalid argument: * is not a valid URL
+2026-12-07T20:33:26.2810980Z          (Session info: chrome=158.0.8127.88)
+2026-12-07T20:33:26.2811499Z      Shared Example Group: "a11y tests" called from ./spec/accessibility_spec.rb:64
+2026-12-07T20:33:26.2812108Z      # ./vendor/bundle/ruby/3.4.0/gems/selenium-webdriver-4.54.0/lib/selenium/webdriver/remote/response.rb:63:in 'Selenium::WebDriver::Remote::Response#add_cause'
+2026-12-07T20:33:26.2812981Z      # ./vendor/bundle/ruby/3.4.0/gems/selenium-webdriver-4.54.0/lib/selenium/webdriver/remote/response.rb:41:in 'Selenium::WebDriver::Remote::Response#error'
+2026-12-07T20:33:26.2830404Z      Failure/Error: raise ex, cause: cause
+2026-12-07T20:33:26.2830555Z 
+2026-12-07T20:33:26.2830676Z      Selenium::WebDriver::Error::InvalidArgumentError:
+2026-12-07T20:33:26.2830949Z        invalid argument: * is not a valid URL
+2026-12-07T20:33:26.2831177Z          (Session info: chrome=158.0.8127.88)
+2026-12-07T20:33:26.2831498Z      Shared Example Group: "a11y tests" called from ./spec/accessibility_spec.rb:64
+2026-12-07T20:33:26.2832114Z      # ./vendor/bundle/ruby/3.4.0/gems/selenium-webdriver-4.54.0/lib/selenium/webdriver/remote/response.rb:63:in 'Selenium::WebDriver::Remote::Response#add_cause'
+2026-12-07T20:33:26.2832998Z      # ./vendor/bundle/ruby/3.4.0/gems/selenium-webdriver-4.54.0/lib/selenium/webdriver/remote/response.rb:41:in 'Selenium::WebDriver::Remote::Response#error'
+2026-12-07T20:33:26.2900835Z      Failure/Error: raise ex, cause: cause
+2026-12-07T20:33:26.2900991Z 
+2026-12-07T20:33:26.2901116Z      Selenium::WebDriver::Error::InvalidArgumentError:
+2026-12-07T20:33:26.2901387Z        invalid argument: * is not a valid URL
+2026-12-07T20:33:26.2901627Z          (Session info: chrome=158.0.8127.88)
+2026-12-07T20:33:26.2901949Z      Shared Example Group: "a11y tests" called from ./spec/accessibility_spec.rb:64
+2026-12-07T20:33:26.2902582Z      # ./vendor/bundle/ruby/3.4.0/gems/selenium-webdriver-4.54.0/lib/selenium/webdriver/remote/response.rb:63:in 'Selenium::WebDriver::Remote::Response#add_cause'
+2026-12-07T20:33:26.2903636Z      # ./vendor/bundle/ruby/3.4.0/gems/selenium-webdriver-4.54.0/lib/selenium/webdriver/remote/response.rb:41:in 'Selenium::WebDriver::Remote::Response#error'
+2026-12-07T20:33:26.2921480Z      Failure/Error: raise ex, cause: cause
+2026-12-07T20:33:26.2921636Z 
+2026-12-07T20:33:26.2921758Z      Selenium::WebDriver::Error::InvalidArgumentError:
+2026-12-07T20:33:26.2922018Z        invalid argument: * is not a valid URL
+2026-12-07T20:33:26.2922253Z          (Session info: chrome=158.0.8127.88)
+2026-12-07T20:33:26.2922566Z      Shared Example Group: "a11y tests" called from ./spec/accessibility_spec.rb:64
+2026-12-07T20:33:26.2923364Z      # ./vendor/bundle/ruby/3.4.0/gems/selenium-webdriver-4.54.0/lib/selenium/webdriver/remote/response.rb:63:in 'Selenium::WebDriver::Remote::Response#add_cause'
+2026-12-07T20:33:26.2924156Z      # ./vendor/bundle/ruby/3.4.0/gems/selenium-webdriver-4.54.0/lib/selenium/webdriver/remote/response.rb:41:in 'Selenium::WebDriver::Remote::Response#error'
+2026-12-07T20:33:26.2942487Z       Failure/Error: raise ex, cause: cause
+2026-12-07T20:33:26.2942643Z 
+2026-12-07T20:33:26.2942873Z       Selenium::WebDriver::Error::InvalidArgumentError:
+2026-12-07T20:33:26.2943145Z         invalid argument: * is not a valid URL
+2026-12-07T20:33:26.2943379Z           (Session info: chrome=158.0.8127.88)
+2026-12-07T20:33:26.2943693Z       Shared Example Group: "a11y tests" called from ./spec/accessibility_spec.rb:64
+2026-12-07T20:33:26.2944309Z       # ./vendor/bundle/ruby/3.4.0/gems/selenium-webdriver-4.54.0/lib/selenium/webdriver/remote/response.rb:63:in 'Selenium::WebDriver::Remote::Response#add_cause'
+2026-12-07T20:33:26.2945091Z       # ./vendor/bundle/ruby/3.4.0/gems/selenium-webdriver-4.54.0/lib/selenium/webdriver/remote/response.rb:41:in 'Selenium::WebDriver::Remote::Response#error'
+2026-12-07T20:33:26.2962441Z       Failure/Error: raise ex, cause: cause
+2026-12-07T20:33:26.2962588Z 
+2026-12-07T20:33:26.2962792Z       Selenium::WebDriver::Error::InvalidArgumentError:
+2026-12-07T20:33:26.2963057Z         invalid argument: * is not a valid URL
+2026-12-07T20:33:26.2963293Z           (Session info: chrome=158.0.8127.88)
+2026-12-07T20:33:26.2963612Z       Shared Example Group: "a11y tests" called from ./spec/accessibility_spec.rb:64
+2026-12-07T20:33:26.2964226Z       # ./vendor/bundle/ruby/3.4.0/gems/selenium-webdriver-4.54.0/lib/selenium/webdriver/remote/response.rb:63:in 'Selenium::WebDriver::Remote::Response#add_cause'
+2026-12-07T20:33:26.2964997Z       # ./vendor/bundle/ruby/3.4.0/gems/selenium-webdriver-4.54.0/lib/selenium/webdriver/remote/response.rb:41:in 'Selenium::WebDriver::Remote::Response#error'
+2026-12-07T20:33:26.2982586Z       Failure/Error: raise ex, cause: cause
+2026-12-07T20:33:26.2982852Z 
+2026-12-07T20:33:26.2982971Z       Selenium::WebDriver::Error::InvalidArgumentError:
+2026-12-07T20:33:26.2983229Z         invalid argument: * is not a valid URL
+2026-12-07T20:33:26.2983459Z           (Session info: chrome=158.0.8127.88)
+2026-12-07T20:33:26.2983763Z       Shared Example Group: "a11y tests" called from ./spec/accessibility_spec.rb:64
+2026-12-07T20:33:26.2984363Z       # ./vendor/bundle/ruby/3.4.0/gems/selenium-webdriver-4.54.0/lib/selenium/webdriver/remote/response.rb:63:in 'Selenium::WebDriver::Remote::Response#add_cause'
+2026-12-07T20:33:26.2985133Z       # ./vendor/bundle/ruby/3.4.0/gems/selenium-webdriver-4.54.0/lib/selenium/webdriver/remote/response.rb:41:in 'Selenium::WebDriver::Remote::Response#error'
+2026-12-07T20:33:26.3003226Z       Failure/Error: raise ex, cause: cause
+2026-12-07T20:33:26.3003384Z 
+2026-12-07T20:33:26.3003499Z       Selenium::WebDriver::Error::InvalidArgumentError:
+2026-12-07T20:33:26.3003767Z         invalid argument: * is not a valid URL
+2026-12-07T20:33:26.3004075Z           (Session info: chrome=158.0.8127.88)
+2026-12-07T20:33:26.3004506Z       Shared Example Group: "a11y tests" called from ./spec/accessibility_spec.rb:64
+2026-12-07T20:33:26.3005295Z       # ./vendor/bundle/ruby/3.4.0/gems/selenium-webdriver-4.54.0/lib/selenium/webdriver/remote/response.rb:63:in 'Selenium::WebDriver::Remote::Response#add_cause'
+2026-12-07T20:33:26.3006075Z       # ./vendor/bundle/ruby/3.4.0/gems/selenium-webdriver-4.54.0/lib/selenium/webdriver/remote/response.rb:41:in 'Selenium::WebDriver::Remote::Response#error'
+2026-12-07T20:33:26.3023870Z       Failure/Error: raise ex, cause: cause
+2026-12-07T20:33:26.3024022Z 
+2026-12-07T20:33:26.3024145Z       Selenium::WebDriver::Error::InvalidArgumentError:
+2026-12-07T20:33:26.3024405Z         invalid argument: * is not a valid URL
+2026-12-07T20:33:26.3024640Z           (Session info: chrome=158.0.8127.88)
+2026-12-07T20:33:26.3024957Z       Shared Example Group: "a11y tests" called from ./spec/accessibility_spec.rb:64
+2026-12-07T20:33:26.3025558Z       # ./vendor/bundle/ruby/3.4.0/gems/selenium-webdriver-4.54.0/lib/selenium/webdriver/remote/response.rb:63:in 'Selenium::WebDriver::Remote::Response#add_cause'
+2026-12-07T20:33:26.3026343Z       # ./vendor/bundle/ruby/3.4.0/gems/selenium-webdriver-4.54.0/lib/selenium/webdriver/remote/response.rb:41:in 'Selenium::WebDriver::Remote::Response#error'
+2026-12-07T20:33:26.3044034Z       Failure/Error: raise ex, cause: cause
+2026-12-07T20:33:26.3044187Z 
+2026-12-07T20:33:26.3044302Z       Selenium::WebDriver::Error::InvalidArgumentError:
+2026-12-07T20:33:26.3044570Z         invalid argument: * is not a valid URL
+2026-12-07T20:33:26.3044803Z           (Session info: chrome=158.0.8127.88)
+2026-12-07T20:33:26.3045115Z       Shared Example Group: "a11y tests" called from ./spec/accessibility_spec.rb:64
+2026-12-07T20:33:26.3045737Z       # ./vendor/bundle/ruby/3.4.0/gems/selenium-webdriver-4.54.0/lib/selenium/webdriver/remote/response.rb:63:in 'Selenium::WebDriver::Remote::Response#add_cause'
+2026-12-07T20:33:26.3046507Z       # ./vendor/bundle/ruby/3.4.0/gems/selenium-webdriver-4.54.0/lib/selenium/webdriver/remote/response.rb:41:in 'Selenium::WebDriver::Remote::Response#error'
+2026-12-07T20:33:26.3064078Z       Failure/Error: raise ex, cause: cause
+2026-12-07T20:33:26.3064236Z 
+2026-12-07T20:33:26.3064352Z       Selenium::WebDriver::Error::InvalidArgumentError:
+2026-12-07T20:33:26.3064729Z         invalid argument: * is not a valid URL
+2026-12-07T20:33:26.3065054Z           (Session info: chrome=158.0.8127.88)
+2026-12-07T20:33:26.3065363Z       Shared Example Group: "a11y tests" called from ./spec/accessibility_spec.rb:64
+2026-12-07T20:33:26.3065967Z       # ./vendor/bundle/ruby/3.4.0/gems/selenium-webdriver-4.54.0/lib/selenium/webdriver/remote/response.rb:63:in 'Selenium::WebDriver::Remote::Response#add_cause'
+2026-12-07T20:33:26.3066740Z       # ./vendor/bundle/ruby/3.4.0/gems/selenium-webdriver-4.54.0/lib/selenium/webdriver/remote/response.rb:41:in 'Selenium::WebDriver::Remote::Response#error'
+2026-12-07T20:33:26.3084156Z       Failure/Error: raise ex, cause: cause
+2026-12-07T20:33:26.3084308Z 
+2026-12-07T20:33:26.3084426Z       Selenium::WebDriver::Error::InvalidArgumentError:
+2026-12-07T20:33:26.3084687Z         invalid argument: * is not a valid URL
+2026-12-07T20:33:26.3084922Z           (Session info: chrome=158.0.8127.88)
+2026-12-07T20:33:26.3085235Z       Shared Example Group: "a11y tests" called from ./spec/accessibility_spec.rb:64
+2026-12-07T20:33:26.3085837Z       # ./vendor/bundle/ruby/3.4.0/gems/selenium-webdriver-4.54.0/lib/selenium/webdriver/remote/response.rb:63:in 'Selenium::WebDriver::Remote::Response#add_cause'
+2026-12-07T20:33:26.3086615Z       # ./vendor/bundle/ruby/3.4.0/gems/selenium-webdriver-4.54.0/lib/selenium/webdriver/remote/response.rb:41:in 'Selenium::WebDriver::Remote::Response#error'
+2026-12-07T20:33:26.3104246Z       Failure/Error: raise ex, cause: cause
+2026-12-07T20:33:26.3104394Z 
+2026-12-07T20:33:26.3104518Z       Selenium::WebDriver::Error::InvalidArgumentError:
+2026-12-07T20:33:26.3104783Z         invalid argument: * is not a valid URL
+2026-12-07T20:33:26.3105016Z           (Session info: chrome=158.0.8127.88)
+2026-12-07T20:33:26.3105322Z       Shared Example Group: "a11y tests" called from ./spec/accessibility_spec.rb:64
+2026-12-07T20:33:26.3105924Z       # ./vendor/bundle/ruby/3.4.0/gems/selenium-webdriver-4.54.0/lib/selenium/webdriver/remote/response.rb:63:in 'Selenium::WebDriver::Remote::Response#add_cause'
+2026-12-07T20:33:26.3106697Z       # ./vendor/bundle/ruby/3.4.0/gems/selenium-webdriver-4.54.0/lib/selenium/webdriver/remote/response.rb:41:in 'Selenium::WebDriver::Remote::Response#error'
+2026-12-07T20:33:26.3124069Z       Failure/Error: raise ex, cause: cause
+2026-12-07T20:33:26.3124219Z 
+2026-12-07T20:33:26.3124337Z       Selenium::WebDriver::Error::InvalidArgumentError:
+2026-12-07T20:33:26.3124594Z         invalid argument: * is not a valid URL
+2026-12-07T20:33:26.3124831Z           (Session info: chrome=158.0.8127.88)
+2026-12-07T20:33:26.3125139Z       Shared Example Group: "a11y tests" called from ./spec/accessibility_spec.rb:64
+2026-12-07T20:33:26.3125852Z       # ./vendor/bundle/ruby/3.4.0/gems/selenium-webdriver-4.54.0/lib/selenium/webdriver/remote/response.rb:63:in 'Selenium::WebDriver::Remote::Response#add_cause'
+2026-12-07T20:33:26.3126727Z       # ./vendor/bundle/ruby/3.4.0/gems/selenium-webdriver-4.54.0/lib/selenium/webdriver/remote/response.rb:41:in 'Selenium::WebDriver::Remote::Response#error'
+2026-12-07T20:33:26.3155320Z       Failure/Error: raise ex, cause: cause
+2026-12-07T20:33:26.3155477Z 
+2026-12-07T20:33:26.3155600Z       Selenium::WebDriver::Error::InvalidArgumentError:
+2026-12-07T20:33:26.3155883Z         invalid argument: * is not a valid URL
+2026-12-07T20:33:26.3156140Z           (Session info: chrome=158.0.8127.88)
+2026-12-07T20:33:26.3156478Z       Shared Example Group: "a11y tests" called from ./spec/accessibility_spec.rb:64
+2026-12-07T20:33:26.3157112Z       # ./vendor/bundle/ruby/3.4.0/gems/selenium-webdriver-4.54.0/lib/selenium/webdriver/remote/response.rb:63:in 'Selenium::WebDriver::Remote::Response#add_cause'
+2026-12-07T20:33:26.3157897Z       # ./vendor/bundle/ruby/3.4.0/gems/selenium-webdriver-4.54.0/lib/selenium/webdriver/remote/response.rb:41:in 'Selenium::WebDriver::Remote::Response#error'
+2026-12-07T20:33:26.3175771Z       Failure/Error: raise ex, cause: cause
+2026-12-07T20:33:26.3175781Z 
+2026-12-07T20:33:26.3175907Z       Selenium::WebDriver::Error::InvalidArgumentError:
+2026-12-07T20:33:26.3175999Z         invalid argument: * is not a valid URL
+2026-12-07T20:33:26.3176087Z           (Session info: chrome=158.0.8127.88)
+2026-12-07T20:33:26.3176269Z       Shared Example Group: "a11y tests" called from ./spec/accessibility_spec.rb:64
+2026-12-07T20:33:26.3176658Z       # ./vendor/bundle/ruby/3.4.0/gems/selenium-webdriver-4.54.0/lib/selenium/webdriver/remote/response.rb:63:in 'Selenium::WebDriver::Remote::Response#add_cause'
+2026-12-07T20:33:26.3177019Z       # ./vendor/bundle/ruby/3.4.0/gems/selenium-webdriver-4.54.0/lib/selenium/webdriver/remote/response.rb:41:in 'Selenium::WebDriver::Remote::Response#error'
+2026-12-07T20:33:26.3184822Z       Failure/Error: raise ex, cause: cause
+2026-12-07T20:33:26.3184826Z 
+2026-12-07T20:33:26.3184943Z       Selenium::WebDriver::Error::InvalidArgumentError:
+2026-12-07T20:33:26.3185033Z         invalid argument: * is not a valid URL
+2026-12-07T20:33:26.3185122Z           (Session info: chrome=158.0.8127.88)
+2026-12-07T20:33:26.3185296Z       Shared Example Group: "a11y tests" called from ./spec/accessibility_spec.rb:64
+2026-12-07T20:33:26.3185666Z       # ./vendor/bundle/ruby/3.4.0/gems/selenium-webdriver-4.54.0/lib/selenium/webdriver/remote/response.rb:63:in 'Selenium::WebDriver::Remote::Response#add_cause'
+2026-12-07T20:33:26.3186014Z       # ./vendor/bundle/ruby/3.4.0/gems/selenium-webdriver-4.54.0/lib/selenium/webdriver/remote/response.rb:41:in 'Selenium::WebDriver::Remote::Response#error'
+2026-12-07T20:33:26.3193972Z       Failure/Error: raise ex, cause: cause
+2026-12-07T20:33:26.3193975Z 
+2026-12-07T20:33:26.3194093Z       Selenium::WebDriver::Error::InvalidArgumentError:
+2026-12-07T20:33:26.3194186Z         invalid argument: * is not a valid URL
+2026-12-07T20:33:26.3194268Z           (Session info: chrome=158.0.8127.88)
+2026-12-07T20:33:26.3194441Z       Shared Example Group: "a11y tests" called from ./spec/accessibility_spec.rb:64
+2026-12-07T20:33:26.3194809Z       # ./vendor/bundle/ruby/3.4.0/gems/selenium-webdriver-4.54.0/lib/selenium/webdriver/remote/response.rb:63:in 'Selenium::WebDriver::Remote::Response#add_cause'
+2026-12-07T20:33:26.3195171Z       # ./vendor/bundle/ruby/3.4.0/gems/selenium-webdriver-4.54.0/lib/selenium/webdriver/remote/response.rb:41:in 'Selenium::WebDriver::Remote::Response#error'
+2026-12-07T20:33:26.3202763Z       Failure/Error: raise ex, cause: cause
+2026-12-07T20:33:26.3202767Z 
+2026-12-07T20:33:26.3202883Z       Selenium::WebDriver::Error::InvalidArgumentError:
+2026-12-07T20:33:26.3202983Z         invalid argument: * is not a valid URL
+2026-12-07T20:33:26.3203065Z           (Session info: chrome=158.0.8127.88)
+2026-12-07T20:33:26.3203242Z       Shared Example Group: "a11y tests" called from ./spec/accessibility_spec.rb:64
+2026-12-07T20:33:26.3203620Z       # ./vendor/bundle/ruby/3.4.0/gems/selenium-webdriver-4.54.0/lib/selenium/webdriver/remote/response.rb:63:in 'Selenium::WebDriver::Remote::Response#add_cause'
+2026-12-07T20:33:26.3203976Z       # ./vendor/bundle/ruby/3.4.0/gems/selenium-webdriver-4.54.0/lib/selenium/webdriver/remote/response.rb:41:in 'Selenium::WebDriver::Remote::Response#error'
+2026-12-07T20:33:26.3211165Z #19 0x645455a8e922 <unknown>
+2026-12-07T20:33:26.3211244Z #20 0x72bdc98abdeb <unknown>
+2026-12-07T20:33:26.3211321Z #21 0x72bdc993f4dc <unknown>
+2026-12-07T20:33:26.3211325Z 
+2026-12-07T20:33:26.3211328Z 
+2026-12-07T20:33:26.3211490Z   25) /docs/event/donations/ is accessible when light mode meets WCAG 2.1
+2026-12-07T20:33:26.3211576Z       Got 1 failure and 1 other error:
+2026-12-07T20:33:26.3211756Z       Shared Example Group: "a11y tests" called from ./spec/accessibility_spec.rb:64
+2026-12-07T20:33:26.3211762Z 
+2026-12-07T20:33:26.3211841Z       25.1) Failure/Error:
+2026-12-07T20:33:26.3211928Z               expect(page).to be_axe_clean
+2026-12-07T20:33:26.3212036Z                 .according_to(*required_a11y_standards)
+2026-12-07T20:33:26.3212124Z                 .skipping(*skipped_rules)
+2026-12-07T20:33:26.3212218Z                 .excluding(*excluded_elements)
+2026-12-07T20:33:26.3212222Z 
+2026-12-07T20:33:26.3212307Z               Found 1 accessibility violation:
+2026-12-07T20:33:26.3212310Z 
+2026-12-07T20:33:26.3212518Z               1) color-contrast: Elements must meet minimum color contrast ratio thresholds (serious)
+2026-12-07T20:33:26.3212846Z                   https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI
+2026-12-07T20:33:26.3212952Z                   The following 1 node violate this rule:
+2026-12-07T20:33:26.3213020Z                   
+2026-12-07T20:33:26.3213115Z                       Selector: #page-feedback
+2026-12-07T20:33:26.3213247Z                       HTML: <div class="page-feedback" id="page-feedback">
+2026-12-07T20:33:26.3213534Z                       Fix any of the following:
+2026-12-07T20:33:26.3213979Z                       - Element has insufficient color contrast of 3.04 (foreground color: #959396, background color: #ffffff, font size: 10.2pt (13.6px), font weight: normal). Expected contrast ratio of 4.5:1
+2026-12-07T20:33:26.3214056Z                       
+2026-12-07T20:33:26.3214508Z               Invocation: axe.run({exclude: [["[data-a11y-errors=\"true\"]"], ["[class=\"reversefootnote\"]"], ["[type=\"checkbox\"]"]]}, {runOnly: {type: :tag, values: [:wcag2a, :wcag2aa, :wcag21a, :wcag21aa]}}, callback);
+2026-12-07T20:33:26.3214675Z             # ./spec/accessibility_spec.rb:32:in 'block (2 levels) in <top (required)>'
+2026-12-07T20:33:26.3214679Z 
+2026-12-07T20:33:26.3214785Z       25.2) Failure/Error: raise ex, cause: cause
+2026-12-07T20:33:26.3214788Z 
+2026-12-07T20:33:26.3214919Z             Selenium::WebDriver::Error::InvalidArgumentError:
+2026-12-07T20:33:26.3223633Z       Failure/Error: raise ex, cause: cause
+2026-12-07T20:33:26.3223637Z 
+2026-12-07T20:33:26.3223760Z       Selenium::WebDriver::Error::InvalidArgumentError:
+2026-12-07T20:33:26.3223849Z         invalid argument: * is not a valid URL
+2026-12-07T20:33:26.3223936Z           (Session info: chrome=158.0.8127.88)
+2026-12-07T20:33:26.3224119Z       Shared Example Group: "a11y tests" called from ./spec/accessibility_spec.rb:64
+2026-12-07T20:33:26.3224504Z       # ./vendor/bundle/ruby/3.4.0/gems/selenium-webdriver-4.54.0/lib/selenium/webdriver/remote/response.rb:63:in 'Selenium::WebDriver::Remote::Response#add_cause'
+2026-12-07T20:33:26.3224854Z       # ./vendor/bundle/ruby/3.4.0/gems/selenium-webdriver-4.54.0/lib/selenium/webdriver/remote/response.rb:41:in 'Selenium::WebDriver::Remote::Response#error'
+2026-12-07T20:33:26.3232091Z #19 0x645455a8e922 <unknown>
+2026-12-07T20:33:26.3232170Z #20 0x72bdc98abdeb <unknown>
+2026-12-07T20:33:26.3232248Z #21 0x72bdc993f4dc <unknown>
+2026-12-07T20:33:26.3232254Z 
+2026-12-07T20:33:26.3232257Z 
+2026-12-07T20:33:26.3232399Z   27) /docs/event/event/ is accessible when light mode meets WCAG 2.1
+2026-12-07T20:33:26.3232488Z       Got 1 failure and 1 other error:
+2026-12-07T20:33:26.3232666Z       Shared Example Group: "a11y tests" called from ./spec/accessibility_spec.rb:64
+2026-12-07T20:33:26.3232751Z 
+2026-12-07T20:33:26.3232826Z       27.1) Failure/Error:
+2026-12-07T20:33:26.3232920Z               expect(page).to be_axe_clean
+2026-12-07T20:33:26.3233026Z                 .according_to(*required_a11y_standards)
+2026-12-07T20:33:26.3233116Z                 .skipping(*skipped_rules)
+2026-12-07T20:33:26.3233203Z                 .excluding(*excluded_elements)
+2026-12-07T20:33:26.3233206Z 
+2026-12-07T20:33:26.3233298Z               Found 1 accessibility violation:
+2026-12-07T20:33:26.3233301Z 
+2026-12-07T20:33:26.3233510Z               1) color-contrast: Elements must meet minimum color contrast ratio thresholds (serious)
+2026-12-07T20:33:26.3233907Z                   https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI
+2026-12-07T20:33:26.3234008Z                   The following 1 node violate this rule:
+2026-12-07T20:33:26.3234085Z                   
+2026-12-07T20:33:26.3234177Z                       Selector: #page-feedback
+2026-12-07T20:33:26.3234302Z                       HTML: <div class="page-feedback" id="page-feedback">
+2026-12-07T20:33:26.3234395Z                       Fix any of the following:
+2026-12-07T20:33:26.3234833Z                       - Element has insufficient color contrast of 3.04 (foreground color: #959396, background color: #ffffff, font size: 10.2pt (13.6px), font weight: normal). Expected contrast ratio of 4.5:1
+2026-12-07T20:33:26.3234904Z                       
+2026-12-07T20:33:26.3235351Z               Invocation: axe.run({exclude: [["[data-a11y-errors=\"true\"]"], ["[class=\"reversefootnote\"]"], ["[type=\"checkbox\"]"]]}, {runOnly: {type: :tag, values: [:wcag2a, :wcag2aa, :wcag21a, :wcag21aa]}}, callback);
+2026-12-07T20:33:26.3235529Z             # ./spec/accessibility_spec.rb:32:in 'block (2 levels) in <top (required)>'
+2026-12-07T20:33:26.3235533Z 
+2026-12-07T20:33:26.3235634Z       27.2) Failure/Error: raise ex, cause: cause
+2026-12-07T20:33:26.3235637Z 
+2026-12-07T20:33:26.3235766Z             Selenium::WebDriver::Error::InvalidArgumentError:
+2026-12-07T20:33:26.3244479Z       Failure/Error: raise ex, cause: cause
+2026-12-07T20:33:26.3244482Z 
+2026-12-07T20:33:26.3244603Z       Selenium::WebDriver::Error::InvalidArgumentError:
+2026-12-07T20:33:26.3244700Z         invalid argument: * is not a valid URL
+2026-12-07T20:33:26.3244788Z           (Session info: chrome=158.0.8127.88)
+2026-12-07T20:33:26.3244959Z       Shared Example Group: "a11y tests" called from ./spec/accessibility_spec.rb:64
+2026-12-07T20:33:26.3245334Z       # ./vendor/bundle/ruby/3.4.0/gems/selenium-webdriver-4.54.0/lib/selenium/webdriver/remote/response.rb:63:in 'Selenium::WebDriver::Remote::Response#add_cause'
+2026-12-07T20:33:26.3245692Z       # ./vendor/bundle/ruby/3.4.0/gems/selenium-webdriver-4.54.0/lib/selenium/webdriver/remote/response.rb:41:in 'Selenium::WebDriver::Remote::Response#error'
+2026-12-07T20:33:26.3252967Z #19 0x645455a8e922 <unknown>
+2026-12-07T20:33:26.3253039Z #20 0x72bdc98abdeb <unknown>
+2026-12-07T20:33:26.3253115Z #21 0x72bdc993f4dc <unknown>
+2026-12-07T20:33:26.3253119Z 
+2026-12-07T20:33:26.3253122Z 
+2026-12-07T20:33:26.3253301Z   29) /docs/event/expensetracking/ is accessible when light mode meets WCAG 2.1
+2026-12-07T20:33:26.3253386Z       Got 1 failure and 1 other error:
+2026-12-07T20:33:26.3253564Z       Shared Example Group: "a11y tests" called from ./spec/accessibility_spec.rb:64
+2026-12-07T20:33:26.3253568Z 
+2026-12-07T20:33:26.3253645Z       29.1) Failure/Error:
+2026-12-07T20:33:26.3253846Z               expect(page).to be_axe_clean
+2026-12-07T20:33:26.3254031Z                 .according_to(*required_a11y_standards)
+2026-12-07T20:33:26.3254127Z                 .skipping(*skipped_rules)
+2026-12-07T20:33:26.3254218Z                 .excluding(*excluded_elements)
+2026-12-07T20:33:26.3254221Z 
+2026-12-07T20:33:26.3254310Z               Found 1 accessibility violation:
+2026-12-07T20:33:26.3254313Z 
+2026-12-07T20:33:26.3254515Z               1) color-contrast: Elements must meet minimum color contrast ratio thresholds (serious)
+2026-12-07T20:33:26.3254715Z                   https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI
+2026-12-07T20:33:26.3254822Z                   The following 2 nodes violate this rule:
+2026-12-07T20:33:26.3254890Z                   
+2026-12-07T20:33:26.3255008Z                       Selector: blockquote > p:nth-child(1)
+2026-12-07T20:33:26.3255470Z                       HTML: <p>Wieso muss ich für diese Funktionalität zahlen?</p>
+2026-12-07T20:33:26.3255572Z                       Fix any of the following:
+2026-12-07T20:33:26.3256022Z                       - Element has insufficient color contrast of 1.91 (foreground color: #e7af06, background color: #fffbe6, font size: 9.0pt (12px), font weight: bold). Expected contrast ratio of 4.5:1
+2026-12-07T20:33:26.3256097Z                       
+2026-12-07T20:33:26.3256188Z                       Selector: #page-feedback
+2026-12-07T20:33:26.3256321Z                       HTML: <div class="page-feedback" id="page-feedback">
+2026-12-07T20:33:26.3256405Z                       Fix any of the following:
+2026-12-07T20:33:26.3256831Z                       - Element has insufficient color contrast of 3.04 (foreground color: #959396, background color: #ffffff, font size: 10.2pt (13.6px), font weight: normal). Expected contrast ratio of 4.5:1
+2026-12-07T20:33:26.3256902Z                       
+2026-12-07T20:33:26.3257351Z               Invocation: axe.run({exclude: [["[data-a11y-errors=\"true\"]"], ["[class=\"reversefootnote\"]"], ["[type=\"checkbox\"]"]]}, {runOnly: {type: :tag, values: [:wcag2a, :wcag2aa, :wcag21a, :wcag21aa]}}, callback);
+2026-12-07T20:33:26.3257534Z             # ./spec/accessibility_spec.rb:32:in 'block (2 levels) in <top (required)>'
+2026-12-07T20:33:26.3257539Z 
+2026-12-07T20:33:26.3257649Z       29.2) Failure/Error: raise ex, cause: cause
+2026-12-07T20:33:26.3267883Z       Failure/Error: raise ex, cause: cause
+2026-12-07T20:33:26.3267888Z 
+2026-12-07T20:33:26.3268052Z       Selenium::WebDriver::Error::InvalidArgumentError:
+2026-12-07T20:33:26.3268174Z         invalid argument: * is not a valid URL
+2026-12-07T20:33:26.3268281Z           (Session info: chrome=158.0.8127.88)
+2026-12-07T20:33:26.3268521Z       Shared Example Group: "a11y tests" called from ./spec/accessibility_spec.rb:64
+2026-12-07T20:33:26.3269366Z       # ./vendor/bundle/ruby/3.4.0/gems/selenium-webdriver-4.54.0/lib/selenium/webdriver/remote/response.rb:63:in 'Selenium::WebDriver::Remote::Response#add_cause'
+2026-12-07T20:33:26.3269965Z       # ./vendor/bundle/ruby/3.4.0/gems/selenium-webdriver-4.54.0/lib/selenium/webdriver/remote/response.rb:41:in 'Selenium::WebDriver::Remote::Response#error'
+2026-12-07T20:33:26.3277829Z #19 0x645455a8e922 <unknown>
+2026-12-07T20:33:26.3277906Z #20 0x72bdc98abdeb <unknown>
+2026-12-07T20:33:26.3277982Z #21 0x72bdc993f4dc <unknown>
+2026-12-07T20:33:26.3277988Z 
+2026-12-07T20:33:26.3277990Z 
+2026-12-07T20:33:26.3278195Z   31) /docs/event/groupconfiguration/ is accessible when light mode meets WCAG 2.1
+2026-12-07T20:33:26.3278277Z       Got 1 failure and 1 other error:
+2026-12-07T20:33:26.3278455Z       Shared Example Group: "a11y tests" called from ./spec/accessibility_spec.rb:64
+2026-12-07T20:33:26.3278458Z 
+2026-12-07T20:33:26.3278564Z       31.1) Failure/Error:
+2026-12-07T20:33:26.3278665Z               expect(page).to be_axe_clean
+2026-12-07T20:33:26.3278765Z                 .according_to(*required_a11y_standards)
+2026-12-07T20:33:26.3278855Z                 .skipping(*skipped_rules)
+2026-12-07T20:33:26.3278945Z                 .excluding(*excluded_elements)
+2026-12-07T20:33:26.3278950Z 
+2026-12-07T20:33:26.3279033Z               Found 1 accessibility violation:
+2026-12-07T20:33:26.3279036Z 
+2026-12-07T20:33:26.3279260Z               1) color-contrast: Elements must meet minimum color contrast ratio thresholds (serious)
+2026-12-07T20:33:26.3279484Z                   https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI
+2026-12-07T20:33:26.3279592Z                   The following 1 node violate this rule:
+2026-12-07T20:33:26.3279658Z                   
+2026-12-07T20:33:26.3279751Z                       Selector: #page-feedback
+2026-12-07T20:33:26.3279879Z                       HTML: <div class="page-feedback" id="page-feedback">
+2026-12-07T20:33:26.3279973Z                       Fix any of the following:
+2026-12-07T20:33:26.3280429Z                       - Element has insufficient color contrast of 3.04 (foreground color: #959396, background color: #ffffff, font size: 10.2pt (13.6px), font weight: normal). Expected contrast ratio of 4.5:1
+2026-12-07T20:33:26.3280506Z                       
+2026-12-07T20:33:26.3280977Z               Invocation: axe.run({exclude: [["[data-a11y-errors=\"true\"]"], ["[class=\"reversefootnote\"]"], ["[type=\"checkbox\"]"]]}, {runOnly: {type: :tag, values: [:wcag2a, :wcag2aa, :wcag21a, :wcag21aa]}}, callback);
+2026-12-07T20:33:26.3281148Z             # ./spec/accessibility_spec.rb:32:in 'block (2 levels) in <top (required)>'
+2026-12-07T20:33:26.3281158Z 
+2026-12-07T20:33:26.3281252Z       31.2) Failure/Error: raise ex, cause: cause
+2026-12-07T20:33:26.3281256Z 
+2026-12-07T20:33:26.3281388Z             Selenium::WebDriver::Error::InvalidArgumentError:
+2026-12-07T20:33:26.3290915Z       Failure/Error: raise ex, cause: cause
+2026-12-07T20:33:26.3290919Z 
+2026-12-07T20:33:26.3291033Z       Selenium::WebDriver::Error::InvalidArgumentError:
+2026-12-07T20:33:26.3291129Z         invalid argument: * is not a valid URL
+2026-12-07T20:33:26.3291217Z           (Session info: chrome=158.0.8127.88)
+2026-12-07T20:33:26.3291394Z       Shared Example Group: "a11y tests" called from ./spec/accessibility_spec.rb:64
+2026-12-07T20:33:26.3291792Z       # ./vendor/bundle/ruby/3.4.0/gems/selenium-webdriver-4.54.0/lib/selenium/webdriver/remote/response.rb:63:in 'Selenium::WebDriver::Remote::Response#add_cause'
+2026-12-07T20:33:26.3292178Z       # ./vendor/bundle/ruby/3.4.0/gems/selenium-webdriver-4.54.0/lib/selenium/webdriver/remote/response.rb:41:in 'Selenium::WebDriver::Remote::Response#error'
+2026-12-07T20:33:26.3299861Z #19 0x645455a8e922 <unknown>
+2026-12-07T20:33:26.3299943Z #20 0x72bdc98abdeb <unknown>
+2026-12-07T20:33:26.3300018Z #21 0x72bdc993f4dc <unknown>
+2026-12-07T20:33:26.3300022Z 
+2026-12-07T20:33:26.3300024Z 
+2026-12-07T20:33:26.3300213Z   33) /docs/event/materiallist/ is accessible when light mode meets WCAG 2.1
+2026-12-07T20:33:26.3300301Z       Got 1 failure and 1 other error:
+2026-12-07T20:33:26.3300478Z       Shared Example Group: "a11y tests" called from ./spec/accessibility_spec.rb:64
+2026-12-07T20:33:26.3300482Z 
+2026-12-07T20:33:26.3300553Z       33.1) Failure/Error:
+2026-12-07T20:33:26.3300642Z               expect(page).to be_axe_clean
+2026-12-07T20:33:26.3300744Z                 .according_to(*required_a11y_standards)
+2026-12-07T20:33:26.3300827Z                 .skipping(*skipped_rules)
+2026-12-07T20:33:26.3300935Z                 .excluding(*excluded_elements)
+2026-12-07T20:33:26.3300939Z 
+2026-12-07T20:33:26.3301042Z               Found 1 accessibility violation:
+2026-12-07T20:33:26.3301046Z 
+2026-12-07T20:33:26.3301255Z               1) color-contrast: Elements must meet minimum color contrast ratio thresholds (serious)
+2026-12-07T20:33:26.3301459Z                   https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI
+2026-12-07T20:33:26.3301565Z                   The following 1 node violate this rule:
+2026-12-07T20:33:26.3301644Z                   
+2026-12-07T20:33:26.3301746Z                       Selector: #page-feedback
+2026-12-07T20:33:26.3301880Z                       HTML: <div class="page-feedback" id="page-feedback">
+2026-12-07T20:33:26.3301973Z                       Fix any of the following:
+2026-12-07T20:33:26.3302412Z                       - Element has insufficient color contrast of 3.04 (foreground color: #959396, background color: #ffffff, font size: 10.2pt (13.6px), font weight: normal). Expected contrast ratio of 4.5:1
+2026-12-07T20:33:26.3302494Z                       
+2026-12-07T20:33:26.3303158Z               Invocation: axe.run({exclude: [["[data-a11y-errors=\"true\"]"], ["[class=\"reversefootnote\"]"], ["[type=\"checkbox\"]"]]}, {runOnly: {type: :tag, values: [:wcag2a, :wcag2aa, :wcag21a, :wcag21aa]}}, callback);
+2026-12-07T20:33:26.3303356Z             # ./spec/accessibility_spec.rb:32:in 'block (2 levels) in <top (required)>'
+2026-12-07T20:33:26.3303361Z 
+2026-12-07T20:33:26.3303491Z       33.2) Failure/Error: raise ex, cause: cause
+2026-12-07T20:33:26.3303496Z 
+2026-12-07T20:33:26.3303619Z             Selenium::WebDriver::Error::InvalidArgumentError:
+2026-12-07T20:33:26.3313051Z       Failure/Error: raise ex, cause: cause
+2026-12-07T20:33:26.3313055Z 
+2026-12-07T20:33:26.3313184Z       Selenium::WebDriver::Error::InvalidArgumentError:
+2026-12-07T20:33:26.3313303Z         invalid argument: * is not a valid URL
+2026-12-07T20:33:26.3313387Z           (Session info: chrome=158.0.8127.88)
+2026-12-07T20:33:26.3313573Z       Shared Example Group: "a11y tests" called from ./spec/accessibility_spec.rb:64
+2026-12-07T20:33:26.3313996Z       # ./vendor/bundle/ruby/3.4.0/gems/selenium-webdriver-4.54.0/lib/selenium/webdriver/remote/response.rb:63:in 'Selenium::WebDriver::Remote::Response#add_cause'
+2026-12-07T20:33:26.3314363Z       # ./vendor/bundle/ruby/3.4.0/gems/selenium-webdriver-4.54.0/lib/selenium/webdriver/remote/response.rb:41:in 'Selenium::WebDriver::Remote::Response#error'
+2026-12-07T20:33:26.3321854Z #19 0x645455a8e922 <unknown>
+2026-12-07T20:33:26.3321932Z #20 0x72bdc98abdeb <unknown>
+2026-12-07T20:33:26.3322013Z #21 0x72bdc993f4dc <unknown>
+2026-12-07T20:33:26.3322017Z 
+2026-12-07T20:33:26.3322019Z 
+2026-12-07T20:33:26.3322179Z   35) /docs/event/menueplan/ is accessible when light mode meets WCAG 2.1
+2026-12-07T20:33:26.3322275Z       Got 1 failure and 1 other error:
+2026-12-07T20:33:26.3322458Z       Shared Example Group: "a11y tests" called from ./spec/accessibility_spec.rb:64
+2026-12-07T20:33:26.3322462Z 
+2026-12-07T20:33:26.3322538Z       35.1) Failure/Error:
+2026-12-07T20:33:26.3322626Z               expect(page).to be_axe_clean
+2026-12-07T20:33:26.3322897Z                 .according_to(*required_a11y_standards)
+2026-12-07T20:33:26.3322989Z                 .skipping(*skipped_rules)
+2026-12-07T20:33:26.3323081Z                 .excluding(*excluded_elements)
+2026-12-07T20:33:26.3323085Z 
+2026-12-07T20:33:26.3323186Z               Found 1 accessibility violation:
+2026-12-07T20:33:26.3323191Z 
+2026-12-07T20:33:26.3323405Z               1) color-contrast: Elements must meet minimum color contrast ratio thresholds (serious)
+2026-12-07T20:33:26.3323611Z                   https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI
+2026-12-07T20:33:26.3323719Z                   The following 1 node violate this rule:
+2026-12-07T20:33:26.3323787Z                   
+2026-12-07T20:33:26.3323901Z                       Selector: #page-feedback
+2026-12-07T20:33:26.3324073Z                       HTML: <div class="page-feedback" id="page-feedback">
+2026-12-07T20:33:26.3324164Z                       Fix any of the following:
+2026-12-07T20:33:26.3324612Z                       - Element has insufficient color contrast of 3.04 (foreground color: #959396, background color: #ffffff, font size: 10.2pt (13.6px), font weight: normal). Expected contrast ratio of 4.5:1
+2026-12-07T20:33:26.3324687Z                       
+2026-12-07T20:33:26.3325153Z               Invocation: axe.run({exclude: [["[data-a11y-errors=\"true\"]"], ["[class=\"reversefootnote\"]"], ["[type=\"checkbox\"]"]]}, {runOnly: {type: :tag, values: [:wcag2a, :wcag2aa, :wcag21a, :wcag21aa]}}, callback);
+2026-12-07T20:33:26.3325321Z             # ./spec/accessibility_spec.rb:32:in 'block (2 levels) in <top (required)>'
+2026-12-07T20:33:26.3325325Z 
+2026-12-07T20:33:26.3325423Z       35.2) Failure/Error: raise ex, cause: cause
+2026-12-07T20:33:26.3325427Z 
+2026-12-07T20:33:26.3325575Z             Selenium::WebDriver::Error::InvalidArgumentError:
+2026-12-07T20:33:26.3334834Z       Failure/Error: raise ex, cause: cause
+2026-12-07T20:33:26.3334839Z 
+2026-12-07T20:33:26.3334957Z       Selenium::WebDriver::Error::InvalidArgumentError:
+2026-12-07T20:33:26.3335053Z         invalid argument: * is not a valid URL
+2026-12-07T20:33:26.3335142Z           (Session info: chrome=158.0.8127.88)
+2026-12-07T20:33:26.3335316Z       Shared Example Group: "a11y tests" called from ./spec/accessibility_spec.rb:64
+2026-12-07T20:33:26.3335692Z       # ./vendor/bundle/ruby/3.4.0/gems/selenium-webdriver-4.54.0/lib/selenium/webdriver/remote/response.rb:63:in 'Selenium::WebDriver::Remote::Response#add_cause'
+2026-12-07T20:33:26.3336051Z       # ./vendor/bundle/ruby/3.4.0/gems/selenium-webdriver-4.54.0/lib/selenium/webdriver/remote/response.rb:41:in 'Selenium::WebDriver::Remote::Response#error'
+2026-12-07T20:33:26.3343520Z #19 0x645455a8e922 <unknown>
+2026-12-07T20:33:26.3343599Z #20 0x72bdc98abdeb <unknown>
+2026-12-07T20:33:26.3343677Z #21 0x72bdc993f4dc <unknown>
+2026-12-07T20:33:26.3343685Z 
+2026-12-07T20:33:26.3343689Z 
+2026-12-07T20:33:26.3343864Z   37) /docs/event/overview/ is accessible when light mode meets WCAG 2.1
+2026-12-07T20:33:26.3343959Z       Got 1 failure and 1 other error:
+2026-12-07T20:33:26.3344130Z       Shared Example Group: "a11y tests" called from ./spec/accessibility_spec.rb:64
+2026-12-07T20:33:26.3344143Z 
+2026-12-07T20:33:26.3344213Z       37.1) Failure/Error:
+2026-12-07T20:33:26.3344302Z               expect(page).to be_axe_clean
+2026-12-07T20:33:26.3344405Z                 .according_to(*required_a11y_standards)
+2026-12-07T20:33:26.3344488Z                 .skipping(*skipped_rules)
+2026-12-07T20:33:26.3344582Z                 .excluding(*excluded_elements)
+2026-12-07T20:33:26.3344585Z 
+2026-12-07T20:33:26.3344677Z               Found 1 accessibility violation:
+2026-12-07T20:33:26.3344680Z 
+2026-12-07T20:33:26.3344887Z               1) color-contrast: Elements must meet minimum color contrast ratio thresholds (serious)
+2026-12-07T20:33:26.3345082Z                   https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI
+2026-12-07T20:33:26.3345186Z                   The following 1 node violate this rule:
+2026-12-07T20:33:26.3345259Z                   
+2026-12-07T20:33:26.3345343Z                       Selector: #page-feedback
+2026-12-07T20:33:26.3345480Z                       HTML: <div class="page-feedback" id="page-feedback">
+2026-12-07T20:33:26.3345568Z                       Fix any of the following:
+2026-12-07T20:33:26.3346003Z                       - Element has insufficient color contrast of 3.04 (foreground color: #959396, background color: #ffffff, font size: 10.2pt (13.6px), font weight: normal). Expected contrast ratio of 4.5:1
+2026-12-07T20:33:26.3346070Z                       
+2026-12-07T20:33:26.3346514Z               Invocation: axe.run({exclude: [["[data-a11y-errors=\"true\"]"], ["[class=\"reversefootnote\"]"], ["[type=\"checkbox\"]"]]}, {runOnly: {type: :tag, values: [:wcag2a, :wcag2aa, :wcag21a, :wcag21aa]}}, callback);
+2026-12-07T20:33:26.3346885Z             # ./spec/accessibility_spec.rb:32:in 'block (2 levels) in <top (required)>'
+2026-12-07T20:33:26.3346890Z 
+2026-12-07T20:33:26.3346990Z       37.2) Failure/Error: raise ex, cause: cause
+2026-12-07T20:33:26.3346994Z 
+2026-12-07T20:33:26.3347114Z             Selenium::WebDriver::Error::InvalidArgumentError:
+2026-12-07T20:33:26.3355915Z       Failure/Error: raise ex, cause: cause
+2026-12-07T20:33:26.3355918Z 
+2026-12-07T20:33:26.3356035Z       Selenium::WebDriver::Error::InvalidArgumentError:
+2026-12-07T20:33:26.3356127Z         invalid argument: * is not a valid URL
+2026-12-07T20:33:26.3356212Z           (Session info: chrome=158.0.8127.88)
+2026-12-07T20:33:26.3356389Z       Shared Example Group: "a11y tests" called from ./spec/accessibility_spec.rb:64
+2026-12-07T20:33:26.3356764Z       # ./vendor/bundle/ruby/3.4.0/gems/selenium-webdriver-4.54.0/lib/selenium/webdriver/remote/response.rb:63:in 'Selenium::WebDriver::Remote::Response#add_cause'
+2026-12-07T20:33:26.3357128Z       # ./vendor/bundle/ruby/3.4.0/gems/selenium-webdriver-4.54.0/lib/selenium/webdriver/remote/response.rb:41:in 'Selenium::WebDriver::Remote::Response#error'
+2026-12-07T20:33:26.3364596Z #19 0x645455a8e922 <unknown>
+2026-12-07T20:33:26.3364701Z #20 0x72bdc98abdeb <unknown>
+2026-12-07T20:33:26.3364808Z #21 0x72bdc993f4dc <unknown>
+2026-12-07T20:33:26.3364812Z 
+2026-12-07T20:33:26.3364815Z 
+2026-12-07T20:33:26.3364977Z   39) /docs/event/shoppinglist/ is accessible when light mode meets WCAG 2.1
+2026-12-07T20:33:26.3365069Z       Got 1 failure and 1 other error:
+2026-12-07T20:33:26.3365245Z       Shared Example Group: "a11y tests" called from ./spec/accessibility_spec.rb:64
+2026-12-07T20:33:26.3365248Z 
+2026-12-07T20:33:26.3365325Z       39.1) Failure/Error:
+2026-12-07T20:33:26.3365416Z               expect(page).to be_axe_clean
+2026-12-07T20:33:26.3365525Z                 .according_to(*required_a11y_standards)
+2026-12-07T20:33:26.3365615Z                 .skipping(*skipped_rules)
+2026-12-07T20:33:26.3365702Z                 .excluding(*excluded_elements)
+2026-12-07T20:33:26.3365711Z 
+2026-12-07T20:33:26.3365799Z               Found 1 accessibility violation:
+2026-12-07T20:33:26.3365803Z 
+2026-12-07T20:33:26.3366015Z               1) color-contrast: Elements must meet minimum color contrast ratio thresholds (serious)
+2026-12-07T20:33:26.3366215Z                   https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI
+2026-12-07T20:33:26.3366316Z                   The following 2 nodes violate this rule:
+2026-12-07T20:33:26.3366392Z                   
+2026-12-07T20:33:26.3366501Z                       Selector: blockquote > p:nth-child(1)
+2026-12-07T20:33:26.3366642Z                       HTML: <p>Wieso kommen einzelne Artikel mehrmals vor?</p>
+2026-12-07T20:33:26.3366846Z                       Fix any of the following:
+2026-12-07T20:33:26.3367373Z                       - Element has insufficient color contrast of 1.91 (foreground color: #e7af06, background color: #fffbe6, font size: 9.0pt (12px), font weight: bold). Expected contrast ratio of 4.5:1
+2026-12-07T20:33:26.3367447Z                       
+2026-12-07T20:33:26.3367533Z                       Selector: #page-feedback
+2026-12-07T20:33:26.3367667Z                       HTML: <div class="page-feedback" id="page-feedback">
+2026-12-07T20:33:26.3367754Z                       Fix any of the following:
+2026-12-07T20:33:26.3368175Z                       - Element has insufficient color contrast of 3.04 (foreground color: #959396, background color: #ffffff, font size: 10.2pt (13.6px), font weight: normal). Expected contrast ratio of 4.5:1
+2026-12-07T20:33:26.3368241Z                       
+2026-12-07T20:33:26.3368689Z               Invocation: axe.run({exclude: [["[data-a11y-errors=\"true\"]"], ["[class=\"reversefootnote\"]"], ["[type=\"checkbox\"]"]]}, {runOnly: {type: :tag, values: [:wcag2a, :wcag2aa, :wcag21a, :wcag21aa]}}, callback);
+2026-12-07T20:33:26.3368861Z             # ./spec/accessibility_spec.rb:32:in 'block (2 levels) in <top (required)>'
+2026-12-07T20:33:26.3368865Z 
+2026-12-07T20:33:26.3368968Z       39.2) Failure/Error: raise ex, cause: cause
+2026-12-07T20:33:26.3383400Z       Failure/Error: raise ex, cause: cause
+2026-12-07T20:33:26.3383403Z 
+2026-12-07T20:33:26.3383529Z       Selenium::WebDriver::Error::InvalidArgumentError:
+2026-12-07T20:33:26.3383623Z         invalid argument: * is not a valid URL
+2026-12-07T20:33:26.3383714Z           (Session info: chrome=158.0.8127.88)
+2026-12-07T20:33:26.3383900Z       Shared Example Group: "a11y tests" called from ./spec/accessibility_spec.rb:64
+2026-12-07T20:33:26.3384292Z       # ./vendor/bundle/ruby/3.4.0/gems/selenium-webdriver-4.54.0/lib/selenium/webdriver/remote/response.rb:63:in 'Selenium::WebDriver::Remote::Response#add_cause'
+2026-12-07T20:33:26.3384656Z       # ./vendor/bundle/ruby/3.4.0/gems/selenium-webdriver-4.54.0/lib/selenium/webdriver/remote/response.rb:41:in 'Selenium::WebDriver::Remote::Response#error'
+2026-12-07T20:33:26.3391900Z #19 0x645455a8e922 <unknown>
+2026-12-07T20:33:26.3391979Z #20 0x72bdc98abdeb <unknown>
+2026-12-07T20:33:26.3392059Z #21 0x72bdc993f4dc <unknown>
+2026-12-07T20:33:26.3392063Z 
+2026-12-07T20:33:26.3392066Z 
+2026-12-07T20:33:26.3392236Z   41) /docs/home/user/ is accessible when light mode meets WCAG 2.1
+2026-12-07T20:33:26.3392320Z       Got 1 failure and 1 other error:
+2026-12-07T20:33:26.3392495Z       Shared Example Group: "a11y tests" called from ./spec/accessibility_spec.rb:64
+2026-12-07T20:33:26.3392499Z 
+2026-12-07T20:33:26.3392576Z       41.1) Failure/Error:
+2026-12-07T20:33:26.3392850Z               expect(page).to be_axe_clean
+2026-12-07T20:33:26.3393052Z                 .according_to(*required_a11y_standards)
+2026-12-07T20:33:26.3393142Z                 .skipping(*skipped_rules)
+2026-12-07T20:33:26.3393235Z                 .excluding(*excluded_elements)
+2026-12-07T20:33:26.3393238Z 
+2026-12-07T20:33:26.3393323Z               Found 1 accessibility violation:
+2026-12-07T20:33:26.3393326Z 
+2026-12-07T20:33:26.3393535Z               1) color-contrast: Elements must meet minimum color contrast ratio thresholds (serious)
+2026-12-07T20:33:26.3393743Z                   https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI
+2026-12-07T20:33:26.3393850Z                   The following 1 node violate this rule:
+2026-12-07T20:33:26.3393921Z                   
+2026-12-07T20:33:26.3394009Z                       Selector: #page-feedback
+2026-12-07T20:33:26.3394142Z                       HTML: <div class="page-feedback" id="page-feedback">
+2026-12-07T20:33:26.3394231Z                       Fix any of the following:
+2026-12-07T20:33:26.3394674Z                       - Element has insufficient color contrast of 3.04 (foreground color: #959396, background color: #ffffff, font size: 10.2pt (13.6px), font weight: normal). Expected contrast ratio of 4.5:1
+2026-12-07T20:33:26.3394748Z                       
+2026-12-07T20:33:26.3395201Z               Invocation: axe.run({exclude: [["[data-a11y-errors=\"true\"]"], ["[class=\"reversefootnote\"]"], ["[type=\"checkbox\"]"]]}, {runOnly: {type: :tag, values: [:wcag2a, :wcag2aa, :wcag21a, :wcag21aa]}}, callback);
+2026-12-07T20:33:26.3395367Z             # ./spec/accessibility_spec.rb:32:in 'block (2 levels) in <top (required)>'
+2026-12-07T20:33:26.3395370Z 
+2026-12-07T20:33:26.3395472Z       41.2) Failure/Error: raise ex, cause: cause
+2026-12-07T20:33:26.3395477Z 
+2026-12-07T20:33:26.3395603Z             Selenium::WebDriver::Error::InvalidArgumentError:
+2026-12-07T20:33:26.3404392Z       Failure/Error: raise ex, cause: cause
+2026-12-07T20:33:26.3404400Z 
+2026-12-07T20:33:26.3404512Z       Selenium::WebDriver::Error::InvalidArgumentError:
+2026-12-07T20:33:26.3404608Z         invalid argument: * is not a valid URL
+2026-12-07T20:33:26.3404694Z           (Session info: chrome=158.0.8127.88)
+2026-12-07T20:33:26.3404874Z       Shared Example Group: "a11y tests" called from ./spec/accessibility_spec.rb:64
+2026-12-07T20:33:26.3405387Z       # ./vendor/bundle/ruby/3.4.0/gems/selenium-webdriver-4.54.0/lib/selenium/webdriver/remote/response.rb:63:in 'Selenium::WebDriver::Remote::Response#add_cause'
+2026-12-07T20:33:26.3405844Z       # ./vendor/bundle/ruby/3.4.0/gems/selenium-webdriver-4.54.0/lib/selenium/webdriver/remote/response.rb:41:in 'Selenium::WebDriver::Remote::Response#error'
+2026-12-07T20:33:26.3413454Z #19 0x645455a8e922 <unknown>
+2026-12-07T20:33:26.3413530Z #20 0x72bdc98abdeb <unknown>
+2026-12-07T20:33:26.3413714Z #21 0x72bdc993f4dc <unknown>
+2026-12-07T20:33:26.3413719Z 
+2026-12-07T20:33:26.3413829Z 
+2026-12-07T20:33:26.3413974Z   43) /docs/home/user/ is accessible when light mode meets WCAG 2.1
+2026-12-07T20:33:26.3414065Z       Got 1 failure and 1 other error:
+2026-12-07T20:33:26.3414233Z       Shared Example Group: "a11y tests" called from ./spec/accessibility_spec.rb:64
+2026-12-07T20:33:26.3414245Z 
+2026-12-07T20:33:26.3414316Z       43.1) Failure/Error:
+2026-12-07T20:33:26.3414406Z               expect(page).to be_axe_clean
+2026-12-07T20:33:26.3414510Z                 .according_to(*required_a11y_standards)
+2026-12-07T20:33:26.3414594Z                 .skipping(*skipped_rules)
+2026-12-07T20:33:26.3414692Z                 .excluding(*excluded_elements)
+2026-12-07T20:33:26.3414696Z 
+2026-12-07T20:33:26.3414787Z               Found 1 accessibility violation:
+2026-12-07T20:33:26.3414790Z 
+2026-12-07T20:33:26.3414998Z               1) color-contrast: Elements must meet minimum color contrast ratio thresholds (serious)
+2026-12-07T20:33:26.3415201Z                   https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI
+2026-12-07T20:33:26.3415307Z                   The following 1 node violate this rule:
+2026-12-07T20:33:26.3415381Z                   
+2026-12-07T20:33:26.3415464Z                       Selector: #page-feedback
+2026-12-07T20:33:26.3415594Z                       HTML: <div class="page-feedback" id="page-feedback">
+2026-12-07T20:33:26.3415685Z                       Fix any of the following:
+2026-12-07T20:33:26.3416123Z                       - Element has insufficient color contrast of 3.04 (foreground color: #959396, background color: #ffffff, font size: 10.2pt (13.6px), font weight: normal). Expected contrast ratio of 4.5:1
+2026-12-07T20:33:26.3416189Z                       
+2026-12-07T20:33:26.3416636Z               Invocation: axe.run({exclude: [["[data-a11y-errors=\"true\"]"], ["[class=\"reversefootnote\"]"], ["[type=\"checkbox\"]"]]}, {runOnly: {type: :tag, values: [:wcag2a, :wcag2aa, :wcag21a, :wcag21aa]}}, callback);
+2026-12-07T20:33:26.3416814Z             # ./spec/accessibility_spec.rb:32:in 'block (2 levels) in <top (required)>'
+2026-12-07T20:33:26.3416818Z 
+2026-12-07T20:33:26.3416915Z       43.2) Failure/Error: raise ex, cause: cause
+2026-12-07T20:33:26.3416918Z 
+2026-12-07T20:33:26.3417038Z             Selenium::WebDriver::Error::InvalidArgumentError:
+2026-12-07T20:33:26.3430103Z       Failure/Error: raise ex, cause: cause
+2026-12-07T20:33:26.3430108Z 
+2026-12-07T20:33:26.3430286Z       Selenium::WebDriver::Error::InvalidArgumentError:
+2026-12-07T20:33:26.3430422Z         invalid argument: * is not a valid URL
+2026-12-07T20:33:26.3430543Z           (Session info: chrome=158.0.8127.88)
+2026-12-07T20:33:26.3430817Z       Shared Example Group: "a11y tests" called from ./spec/accessibility_spec.rb:64
+2026-12-07T20:33:26.3431575Z       # ./vendor/bundle/ruby/3.4.0/gems/selenium-webdriver-4.54.0/lib/selenium/webdriver/remote/response.rb:63:in 'Selenium::WebDriver::Remote::Response#add_cause'
+2026-12-07T20:33:26.3432287Z       # ./vendor/bundle/ruby/3.4.0/gems/selenium-webdriver-4.54.0/lib/selenium/webdriver/remote/response.rb:41:in 'Selenium::WebDriver::Remote::Response#error'
+2026-12-07T20:33:26.3444657Z #19 0x645455a8e922 <unknown>
+2026-12-07T20:33:26.3444769Z #20 0x72bdc98abdeb <unknown>
+2026-12-07T20:33:26.3444883Z #21 0x72bdc993f4dc <unknown>
+2026-12-07T20:33:26.3444888Z 
+2026-12-07T20:33:26.3444893Z 
+2026-12-07T20:33:26.3445161Z   45) /docs/masterdata/departments/ is accessible when light mode meets WCAG 2.1
+2026-12-07T20:33:26.3445292Z       Got 1 failure and 1 other error:
+2026-12-07T20:33:26.3445561Z       Shared Example Group: "a11y tests" called from ./spec/accessibility_spec.rb:64
+2026-12-07T20:33:26.3445566Z 
+2026-12-07T20:33:26.3445671Z       45.1) Failure/Error:
+2026-12-07T20:33:26.3445778Z               expect(page).to be_axe_clean
+2026-12-07T20:33:26.3445927Z                 .according_to(*required_a11y_standards)
+2026-12-07T20:33:26.3446041Z                 .skipping(*skipped_rules)
+2026-12-07T20:33:26.3446164Z                 .excluding(*excluded_elements)
+2026-12-07T20:33:26.3446177Z 
+2026-12-07T20:33:26.3446301Z               Found 1 accessibility violation:
+2026-12-07T20:33:26.3446306Z 
+2026-12-07T20:33:26.3446609Z               1) color-contrast: Elements must meet minimum color contrast ratio thresholds (serious)
+2026-12-07T20:33:26.3446889Z                   https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI
+2026-12-07T20:33:26.3447032Z                   The following 1 node violate this rule:
+2026-12-07T20:33:26.3447135Z                   
+2026-12-07T20:33:26.3447262Z                       Selector: #page-feedback
+2026-12-07T20:33:26.3447446Z                       HTML: <div class="page-feedback" id="page-feedback">
+2026-12-07T20:33:26.3447558Z                       Fix any of the following:
+2026-12-07T20:33:26.3448207Z                       - Element has insufficient color contrast of 3.04 (foreground color: #959396, background color: #ffffff, font size: 10.2pt (13.6px), font weight: normal). Expected contrast ratio of 4.5:1
+2026-12-07T20:33:26.3448296Z                       
+2026-12-07T20:33:26.3448920Z               Invocation: axe.run({exclude: [["[data-a11y-errors=\"true\"]"], ["[class=\"reversefootnote\"]"], ["[type=\"checkbox\"]"]]}, {runOnly: {type: :tag, values: [:wcag2a, :wcag2aa, :wcag21a, :wcag21aa]}}, callback);
+2026-12-07T20:33:26.3449150Z             # ./spec/accessibility_spec.rb:32:in 'block (2 levels) in <top (required)>'
+2026-12-07T20:33:26.3449156Z 
+2026-12-07T20:33:26.3449287Z       45.2) Failure/Error: raise ex, cause: cause
+2026-12-07T20:33:26.3449291Z 
+2026-12-07T20:33:26.3449468Z             Selenium::WebDriver::Error::InvalidArgumentError:
+2026-12-07T20:33:26.3460367Z       Failure/Error: raise ex, cause: cause
+2026-12-07T20:33:26.3460462Z 
+2026-12-07T20:33:26.3460693Z       Selenium::WebDriver::Error::InvalidArgumentError:
+2026-12-07T20:33:26.3460790Z         invalid argument: * is not a valid URL
+2026-12-07T20:33:26.3460870Z           (Session info: chrome=158.0.8127.88)
+2026-12-07T20:33:26.3461049Z       Shared Example Group: "a11y tests" called from ./spec/accessibility_spec.rb:64
+2026-12-07T20:33:26.3461424Z       # ./vendor/bundle/ruby/3.4.0/gems/selenium-webdriver-4.54.0/lib/selenium/webdriver/remote/response.rb:63:in 'Selenium::WebDriver::Remote::Response#add_cause'
+2026-12-07T20:33:26.3461798Z       # ./vendor/bundle/ruby/3.4.0/gems/selenium-webdriver-4.54.0/lib/selenium/webdriver/remote/response.rb:41:in 'Selenium::WebDriver::Remote::Response#error'
+2026-12-07T20:33:26.3469210Z #19 0x645455a8e922 <unknown>
+2026-12-07T20:33:26.3469290Z #20 0x72bdc98abdeb <unknown>
+2026-12-07T20:33:26.3469365Z #21 0x72bdc993f4dc <unknown>
+2026-12-07T20:33:26.3469373Z 
+2026-12-07T20:33:26.3469376Z 
+2026-12-07T20:33:26.3469559Z   47) /docs/masterdata/masterdata/ is accessible when light mode meets WCAG 2.1
+2026-12-07T20:33:26.3469643Z       Got 1 failure and 1 other error:
+2026-12-07T20:33:26.3469826Z       Shared Example Group: "a11y tests" called from ./spec/accessibility_spec.rb:64
+2026-12-07T20:33:26.3469829Z 
+2026-12-07T20:33:26.3469905Z       47.1) Failure/Error:
+2026-12-07T20:33:26.3469993Z               expect(page).to be_axe_clean
+2026-12-07T20:33:26.3470092Z                 .according_to(*required_a11y_standards)
+2026-12-07T20:33:26.3470181Z                 .skipping(*skipped_rules)
+2026-12-07T20:33:26.3470273Z                 .excluding(*excluded_elements)
+2026-12-07T20:33:26.3470277Z 
+2026-12-07T20:33:26.3470361Z               Found 1 accessibility violation:
+2026-12-07T20:33:26.3470364Z 
+2026-12-07T20:33:26.3470656Z               1) color-contrast: Elements must meet minimum color contrast ratio thresholds (serious)
+2026-12-07T20:33:26.3470927Z                   https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI
+2026-12-07T20:33:26.3471063Z                   The following 1 node violate this rule:
+2026-12-07T20:33:26.3471147Z                   
+2026-12-07T20:33:26.3471265Z                       Selector: #page-feedback
+2026-12-07T20:33:26.3471449Z                       HTML: <div class="page-feedback" id="page-feedback">
+2026-12-07T20:33:26.3471565Z                       Fix any of the following:
+2026-12-07T20:33:26.3472158Z                       - Element has insufficient color contrast of 3.04 (foreground color: #959396, background color: #ffffff, font size: 10.2pt (13.6px), font weight: normal). Expected contrast ratio of 4.5:1
+2026-12-07T20:33:26.3472268Z                       
+2026-12-07T20:33:26.3474628Z               Invocation: axe.run({exclude: [["[data-a11y-errors=\"true\"]"], ["[class=\"reversefootnote\"]"], ["[type=\"checkbox\"]"]]}, {runOnly: {type: :tag, values: [:wcag2a, :wcag2aa, :wcag21a, :wcag21aa]}}, callback);
+2026-12-07T20:33:26.3474886Z             # ./spec/accessibility_spec.rb:32:in 'block (2 levels) in <top (required)>'
+2026-12-07T20:33:26.3474902Z 
+2026-12-07T20:33:26.3475024Z       47.2) Failure/Error: raise ex, cause: cause
+2026-12-07T20:33:26.3475028Z 
+2026-12-07T20:33:26.3475193Z             Selenium::WebDriver::Error::InvalidArgumentError:
+2026-12-07T20:33:26.3488788Z       Failure/Error: raise ex, cause: cause
+2026-12-07T20:33:26.3488792Z 
+2026-12-07T20:33:26.3488952Z       Selenium::WebDriver::Error::InvalidArgumentError:
+2026-12-07T20:33:26.3489084Z         invalid argument: * is not a valid URL
+2026-12-07T20:33:26.3489204Z           (Session info: chrome=158.0.8127.88)
+2026-12-07T20:33:26.3489467Z       Shared Example Group: "a11y tests" called from ./spec/accessibility_spec.rb:64
+2026-12-07T20:33:26.3490057Z       # ./vendor/bundle/ruby/3.4.0/gems/selenium-webdriver-4.54.0/lib/selenium/webdriver/remote/response.rb:63:in 'Selenium::WebDriver::Remote::Response#add_cause'
+2026-12-07T20:33:26.3490643Z       # ./vendor/bundle/ruby/3.4.0/gems/selenium-webdriver-4.54.0/lib/selenium/webdriver/remote/response.rb:41:in 'Selenium::WebDriver::Remote::Response#error'
+2026-12-07T20:33:26.3502153Z #19 0x645455a8e922 <unknown>
+2026-12-07T20:33:26.3502269Z #20 0x72bdc98abdeb <unknown>
+2026-12-07T20:33:26.3502370Z #21 0x72bdc993f4dc <unknown>
+2026-12-07T20:33:26.3502376Z 
+2026-12-07T20:33:26.3502380Z 
+2026-12-07T20:33:26.3502645Z   49) /docs/masterdata/materials/ is accessible when light mode meets WCAG 2.1
+2026-12-07T20:33:26.3502909Z       Got 1 failure and 1 other error:
+2026-12-07T20:33:26.3503181Z       Shared Example Group: "a11y tests" called from ./spec/accessibility_spec.rb:64
+2026-12-07T20:33:26.3503186Z 
+2026-12-07T20:33:26.3503285Z       49.1) Failure/Error:
+2026-12-07T20:33:26.3503416Z               expect(page).to be_axe_clean
+2026-12-07T20:33:26.3503573Z                 .according_to(*required_a11y_standards)
+2026-12-07T20:33:26.3503698Z                 .skipping(*skipped_rules)
+2026-12-07T20:33:26.3503835Z                 .excluding(*excluded_elements)
+2026-12-07T20:33:26.3503839Z 
+2026-12-07T20:33:26.3503974Z               Found 1 accessibility violation:
+2026-12-07T20:33:26.3503979Z 
+2026-12-07T20:33:26.3504298Z               1) color-contrast: Elements must meet minimum color contrast ratio thresholds (serious)
+2026-12-07T20:33:26.3504605Z                   https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI
+2026-12-07T20:33:26.3504761Z                   The following 1 node violate this rule:
+2026-12-07T20:33:26.3504861Z                   
+2026-12-07T20:33:26.3504996Z                       Selector: #page-feedback
+2026-12-07T20:33:26.3505184Z                       HTML: <div class="page-feedback" id="page-feedback">
+2026-12-07T20:33:26.3505315Z                       Fix any of the following:
+2026-12-07T20:33:26.3506023Z                       - Element has insufficient color contrast of 3.04 (foreground color: #959396, background color: #ffffff, font size: 10.2pt (13.6px), font weight: normal). Expected contrast ratio of 4.5:1
+2026-12-07T20:33:26.3506116Z                       
+2026-12-07T20:33:26.3506812Z               Invocation: axe.run({exclude: [["[data-a11y-errors=\"true\"]"], ["[class=\"reversefootnote\"]"], ["[type=\"checkbox\"]"]]}, {runOnly: {type: :tag, values: [:wcag2a, :wcag2aa, :wcag21a, :wcag21aa]}}, callback);
+2026-12-07T20:33:26.3507071Z             # ./spec/accessibility_spec.rb:32:in 'block (2 levels) in <top (required)>'
+2026-12-07T20:33:26.3507076Z 
+2026-12-07T20:33:26.3507220Z       49.2) Failure/Error: raise ex, cause: cause
+2026-12-07T20:33:26.3507225Z 
+2026-12-07T20:33:26.3507405Z             Selenium::WebDriver::Error::InvalidArgumentError:
+2026-12-07T20:33:26.3521223Z       Failure/Error: raise ex, cause: cause
+2026-12-07T20:33:26.3521234Z 
+2026-12-07T20:33:26.3521419Z       Selenium::WebDriver::Error::InvalidArgumentError:
+2026-12-07T20:33:26.3521548Z         invalid argument: * is not a valid URL
+2026-12-07T20:33:26.3521669Z           (Session info: chrome=158.0.8127.88)
+2026-12-07T20:33:26.3521934Z       Shared Example Group: "a11y tests" called from ./spec/accessibility_spec.rb:64
+2026-12-07T20:33:26.3522528Z       # ./vendor/bundle/ruby/3.4.0/gems/selenium-webdriver-4.54.0/lib/selenium/webdriver/remote/response.rb:63:in 'Selenium::WebDriver::Remote::Response#add_cause'
+2026-12-07T20:33:26.3523217Z       # ./vendor/bundle/ruby/3.4.0/gems/selenium-webdriver-4.54.0/lib/selenium/webdriver/remote/response.rb:41:in 'Selenium::WebDriver::Remote::Response#error'
+2026-12-07T20:33:26.3534484Z #19 0x645455a8e922 <unknown>
+2026-12-07T20:33:26.3534597Z #20 0x72bdc98abdeb <unknown>
+2026-12-07T20:33:26.3534704Z #21 0x72bdc993f4dc <unknown>
+2026-12-07T20:33:26.3534713Z 
+2026-12-07T20:33:26.3534717Z 
+2026-12-07T20:33:26.3534976Z   51) /docs/masterdata/products/ is accessible when light mode meets WCAG 2.1
+2026-12-07T20:33:26.3535103Z       Got 1 failure and 1 other error:
+2026-12-07T20:33:26.3535368Z       Shared Example Group: "a11y tests" called from ./spec/accessibility_spec.rb:64
+2026-12-07T20:33:26.3535373Z 
+2026-12-07T20:33:26.3535476Z       51.1) Failure/Error:
+2026-12-07T20:33:26.3535593Z               expect(page).to be_axe_clean
+2026-12-07T20:33:26.3535742Z                 .according_to(*required_a11y_standards)
+2026-12-07T20:33:26.3535864Z                 .skipping(*skipped_rules)
+2026-12-07T20:33:26.3535985Z                 .excluding(*excluded_elements)
+2026-12-07T20:33:26.3535989Z 
+2026-12-07T20:33:26.3536120Z               Found 1 accessibility violation:
+2026-12-07T20:33:26.3536125Z 
+2026-12-07T20:33:26.3536433Z               1) color-contrast: Elements must meet minimum color contrast ratio thresholds (serious)
+2026-12-07T20:33:26.3536736Z                   https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI
+2026-12-07T20:33:26.3536877Z                   The following 1 node violate this rule:
+2026-12-07T20:33:26.3536982Z                   
+2026-12-07T20:33:26.3537110Z                       Selector: #page-feedback
+2026-12-07T20:33:26.3537288Z                       HTML: <div class="page-feedback" id="page-feedback">
+2026-12-07T20:33:26.3537420Z                       Fix any of the following:
+2026-12-07T20:33:26.3538112Z                       - Element has insufficient color contrast of 3.04 (foreground color: #959396, background color: #ffffff, font size: 10.2pt (13.6px), font weight: normal). Expected contrast ratio of 4.5:1
+2026-12-07T20:33:26.3538211Z                       
+2026-12-07T20:33:26.3538901Z               Invocation: axe.run({exclude: [["[data-a11y-errors=\"true\"]"], ["[class=\"reversefootnote\"]"], ["[type=\"checkbox\"]"]]}, {runOnly: {type: :tag, values: [:wcag2a, :wcag2aa, :wcag21a, :wcag21aa]}}, callback);
+2026-12-07T20:33:26.3539460Z             # ./spec/accessibility_spec.rb:32:in 'block (2 levels) in <top (required)>'
+2026-12-07T20:33:26.3539466Z 
+2026-12-07T20:33:26.3539611Z       51.2) Failure/Error: raise ex, cause: cause
+2026-12-07T20:33:26.3539616Z 
+2026-12-07T20:33:26.3539852Z             Selenium::WebDriver::Error::InvalidArgumentError:
+2026-12-07T20:33:26.3553637Z #19 0x645455a8e922 <unknown>
+2026-12-07T20:33:26.3553844Z #20 0x72bdc98abdeb <unknown>
+2026-12-07T20:33:26.3554029Z #21 0x72bdc993f4dc <unknown>
+2026-12-07T20:33:26.3554037Z 
+2026-12-07T20:33:26.3554041Z 
+2026-12-07T20:33:26.3554461Z   52) /docs/masterdata/products/ is accessible when light mode meets WCAG 2.2
+2026-12-07T20:33:26.3554583Z       Got 1 failure and 1 other error:
+2026-12-07T20:33:26.3554891Z       Shared Example Group: "a11y tests" called from ./spec/accessibility_spec.rb:64
+2026-12-07T20:33:26.3554897Z 
+2026-12-07T20:33:26.3555051Z       52.1) Failure/Error:
+2026-12-07T20:33:26.3555238Z               expect(page).to be_axe_clean
+2026-12-07T20:33:26.3555408Z                 .according_to(*complete_a11y_standards)
+2026-12-07T20:33:26.3555557Z                 .skipping(*skipped_rules)
+2026-12-07T20:33:26.3555712Z                 .excluding(*excluded_elements)
+2026-12-07T20:33:26.3555723Z 
+2026-12-07T20:33:26.3555846Z               Found 1 accessibility violation:
+2026-12-07T20:33:26.3555856Z 
+2026-12-07T20:33:26.3556148Z               1) heading-order: Heading levels should only increase by one (moderate)
+2026-12-07T20:33:26.3556510Z                   https://dequeuniversity.com/rules/axe/4.14/heading-order?application=axeAPI
+2026-12-07T20:33:26.3556699Z                   The following 1 node violate this rule:
+2026-12-07T20:33:26.3556794Z                   
+2026-12-07T20:33:26.3556938Z                       Selector: #abteilung
+2026-12-07T20:33:26.3557871Z                       HTML: <h3 id="abteilung"> <a href="#abteilung" class="anchor-heading" aria-labelledby="abteilung"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Abteilung</h3>
+2026-12-07T20:33:26.3558025Z                       Fix any of the following:
+2026-12-07T20:33:26.3558173Z                       - Heading order invalid
+2026-12-07T20:33:26.3558317Z                       
+2026-12-07T20:33:26.3559241Z               Invocation: axe.run({exclude: [["[data-a11y-errors=\"true\"]"], ["[class=\"reversefootnote\"]"], ["[type=\"checkbox\"]"]]}, {runOnly: {type: :tag, values: [:wcag22aa, :"best-practice", :section508]}}, callback);
+2026-12-07T20:33:26.3559521Z             # ./spec/accessibility_spec.rb:39:in 'block (2 levels) in <top (required)>'
+2026-12-07T20:33:26.3559555Z 
+2026-12-07T20:33:26.3559695Z       52.2) Failure/Error: raise ex, cause: cause
+2026-12-07T20:33:26.3559700Z 
+2026-12-07T20:33:26.3559878Z             Selenium::WebDriver::Error::InvalidArgumentError:
+2026-12-07T20:33:26.3574326Z #19 0x645455a8e922 <unknown>
+2026-12-07T20:33:26.3574435Z #20 0x72bdc98abdeb <unknown>
+2026-12-07T20:33:26.3574534Z #21 0x72bdc993f4dc <unknown>
+2026-12-07T20:33:26.3574540Z 
+2026-12-07T20:33:26.3574543Z 
+2026-12-07T20:33:26.3574823Z   53) /docs/masterdata/unitconversion/ is accessible when light mode meets WCAG 2.1
+2026-12-07T20:33:26.3574952Z       Got 1 failure and 1 other error:
+2026-12-07T20:33:26.3575206Z       Shared Example Group: "a11y tests" called from ./spec/accessibility_spec.rb:64
+2026-12-07T20:33:26.3575212Z 
+2026-12-07T20:33:26.3575318Z       53.1) Failure/Error:
+2026-12-07T20:33:26.3575444Z               expect(page).to be_axe_clean
+2026-12-07T20:33:26.3575596Z                 .according_to(*required_a11y_standards)
+2026-12-07T20:33:26.3575718Z                 .skipping(*skipped_rules)
+2026-12-07T20:33:26.3575843Z                 .excluding(*excluded_elements)
+2026-12-07T20:33:26.3575848Z 
+2026-12-07T20:33:26.3575972Z               Found 1 accessibility violation:
+2026-12-07T20:33:26.3575976Z 
+2026-12-07T20:33:26.3576283Z               1) color-contrast: Elements must meet minimum color contrast ratio thresholds (serious)
+2026-12-07T20:33:26.3576585Z                   https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI
+2026-12-07T20:33:26.3576731Z                   The following 1 node violate this rule:
+2026-12-07T20:33:26.3576827Z                   
+2026-12-07T20:33:26.3576942Z                       Selector: #page-feedback
+2026-12-07T20:33:26.3577134Z                       HTML: <div class="page-feedback" id="page-feedback">
+2026-12-07T20:33:26.3577255Z                       Fix any of the following:
+2026-12-07T20:33:26.3577948Z                       - Element has insufficient color contrast of 3.04 (foreground color: #959396, background color: #ffffff, font size: 10.2pt (13.6px), font weight: normal). Expected contrast ratio of 4.5:1
+2026-12-07T20:33:26.3578032Z                       
+2026-12-07T20:33:26.3578662Z               Invocation: axe.run({exclude: [["[data-a11y-errors=\"true\"]"], ["[class=\"reversefootnote\"]"], ["[type=\"checkbox\"]"]]}, {runOnly: {type: :tag, values: [:wcag2a, :wcag2aa, :wcag21a, :wcag21aa]}}, callback);
+2026-12-07T20:33:26.3578894Z             # ./spec/accessibility_spec.rb:32:in 'block (2 levels) in <top (required)>'
+2026-12-07T20:33:26.3578900Z 
+2026-12-07T20:33:26.3579025Z       53.2) Failure/Error: raise ex, cause: cause
+2026-12-07T20:33:26.3579030Z 
+2026-12-07T20:33:26.3579185Z             Selenium::WebDriver::Error::InvalidArgumentError:
+2026-12-07T20:33:26.3591894Z       Failure/Error: raise ex, cause: cause
+2026-12-07T20:33:26.3595730Z 
+2026-12-07T20:33:26.3596126Z       Selenium::WebDriver::Error::InvalidArgumentError:
+2026-12-07T20:33:26.3596270Z         invalid argument: * is not a valid URL
+2026-12-07T20:33:26.3596404Z           (Session info: chrome=158.0.8127.88)
+2026-12-07T20:33:26.3596667Z       Shared Example Group: "a11y tests" called from ./spec/accessibility_spec.rb:64
+2026-12-07T20:33:26.3597267Z       # ./vendor/bundle/ruby/3.4.0/gems/selenium-webdriver-4.54.0/lib/selenium/webdriver/remote/response.rb:63:in 'Selenium::WebDriver::Remote::Response#add_cause'
+2026-12-07T20:33:26.3597817Z       # ./vendor/bundle/ruby/3.4.0/gems/selenium-webdriver-4.54.0/lib/selenium/webdriver/remote/response.rb:41:in 'Selenium::WebDriver::Remote::Response#error'
+2026-12-07T20:33:26.3610153Z #19 0x645455a8e922 <unknown>
+2026-12-07T20:33:26.3610262Z #20 0x72bdc98abdeb <unknown>
+2026-12-07T20:33:26.3610367Z #21 0x72bdc993f4dc <unknown>
+2026-12-07T20:33:26.3610380Z 
+2026-12-07T20:33:26.3610384Z 
+2026-12-07T20:33:26.3610657Z   55) /docs/others/cost_transparency/ is accessible when light mode meets WCAG 2.1
+2026-12-07T20:33:26.3610779Z       Got 1 failure and 1 other error:
+2026-12-07T20:33:26.3611044Z       Shared Example Group: "a11y tests" called from ./spec/accessibility_spec.rb:64
+2026-12-07T20:33:26.3611049Z 
+2026-12-07T20:33:26.3611155Z       55.1) Failure/Error:
+2026-12-07T20:33:26.3611270Z               expect(page).to be_axe_clean
+2026-12-07T20:33:26.3611880Z                 .according_to(*required_a11y_standards)
+2026-12-07T20:33:26.3612002Z                 .skipping(*skipped_rules)
+2026-12-07T20:33:26.3612121Z                 .excluding(*excluded_elements)
+2026-12-07T20:33:26.3612132Z 
+2026-12-07T20:33:26.3612248Z               Found 1 accessibility violation:
+2026-12-07T20:33:26.3612252Z 
+2026-12-07T20:33:26.3612566Z               1) color-contrast: Elements must meet minimum color contrast ratio thresholds (serious)
+2026-12-07T20:33:26.3612977Z                   https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI
+2026-12-07T20:33:26.3613127Z                   The following 1 node violate this rule:
+2026-12-07T20:33:26.3613227Z                   
+2026-12-07T20:33:26.3613352Z                       Selector: #page-feedback
+2026-12-07T20:33:26.3613542Z                       HTML: <div class="page-feedback" id="page-feedback">
+2026-12-07T20:33:26.3613655Z                       Fix any of the following:
+2026-12-07T20:33:26.3614351Z                       - Element has insufficient color contrast of 3.04 (foreground color: #959396, background color: #ffffff, font size: 10.2pt (13.6px), font weight: normal). Expected contrast ratio of 4.5:1
+2026-12-07T20:33:26.3614448Z                       
+2026-12-07T20:33:26.3615155Z               Invocation: axe.run({exclude: [["[data-a11y-errors=\"true\"]"], ["[class=\"reversefootnote\"]"], ["[type=\"checkbox\"]"]]}, {runOnly: {type: :tag, values: [:wcag2a, :wcag2aa, :wcag21a, :wcag21aa]}}, callback);
+2026-12-07T20:33:26.3615412Z             # ./spec/accessibility_spec.rb:32:in 'block (2 levels) in <top (required)>'
+2026-12-07T20:33:26.3615418Z 
+2026-12-07T20:33:26.3615554Z       55.2) Failure/Error: raise ex, cause: cause
+2026-12-07T20:33:26.3615559Z 
+2026-12-07T20:33:26.3615737Z             Selenium::WebDriver::Error::InvalidArgumentError:
+2026-12-07T20:33:26.3629480Z       Failure/Error: raise ex, cause: cause
+2026-12-07T20:33:26.3629484Z 
+2026-12-07T20:33:26.3629650Z       Selenium::WebDriver::Error::InvalidArgumentError:
+2026-12-07T20:33:26.3629781Z         invalid argument: * is not a valid URL
+2026-12-07T20:33:26.3629921Z           (Session info: chrome=158.0.8127.88)
+2026-12-07T20:33:26.3630175Z       Shared Example Group: "a11y tests" called from ./spec/accessibility_spec.rb:64
+2026-12-07T20:33:26.3630816Z       # ./vendor/bundle/ruby/3.4.0/gems/selenium-webdriver-4.54.0/lib/selenium/webdriver/remote/response.rb:63:in 'Selenium::WebDriver::Remote::Response#add_cause'
+2026-12-07T20:33:26.3631464Z       # ./vendor/bundle/ruby/3.4.0/gems/selenium-webdriver-4.54.0/lib/selenium/webdriver/remote/response.rb:41:in 'Selenium::WebDriver::Remote::Response#error'
+2026-12-07T20:33:26.3643717Z #19 0x645455a8e922 <unknown>
+2026-12-07T20:33:26.3643821Z #20 0x72bdc98abdeb <unknown>
+2026-12-07T20:33:26.3643927Z #21 0x72bdc993f4dc <unknown>
+2026-12-07T20:33:26.3643936Z 
+2026-12-07T20:33:26.3643940Z 
+2026-12-07T20:33:26.3644548Z   57) /docs/recipe/recipe/ is accessible when light mode meets WCAG 2.1
+2026-12-07T20:33:26.3644675Z       Got 1 failure and 1 other error:
+2026-12-07T20:33:26.3644949Z       Shared Example Group: "a11y tests" called from ./spec/accessibility_spec.rb:64
+2026-12-07T20:33:26.3644956Z 
+2026-12-07T20:33:26.3645068Z       57.1) Failure/Error:
+2026-12-07T20:33:26.3645198Z               expect(page).to be_axe_clean
+2026-12-07T20:33:26.3645424Z                 .according_to(*required_a11y_standards)
+2026-12-07T20:33:26.3645604Z                 .skipping(*skipped_rules)
+2026-12-07T20:33:26.3645754Z                 .excluding(*excluded_elements)
+2026-12-07T20:33:26.3645761Z 
+2026-12-07T20:33:26.3645885Z               Found 1 accessibility violation:
+2026-12-07T20:33:26.3645889Z 
+2026-12-07T20:33:26.3646191Z               1) color-contrast: Elements must meet minimum color contrast ratio thresholds (serious)
+2026-12-07T20:33:26.3646515Z                   https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI
+2026-12-07T20:33:26.3646655Z                   The following 1 node violate this rule:
+2026-12-07T20:33:26.3646747Z                   
+2026-12-07T20:33:26.3646862Z                       Selector: #page-feedback
+2026-12-07T20:33:26.3647042Z                       HTML: <div class="page-feedback" id="page-feedback">
+2026-12-07T20:33:26.3647165Z                       Fix any of the following:
+2026-12-07T20:33:26.3647924Z                       - Element has insufficient color contrast of 3.04 (foreground color: #959396, background color: #ffffff, font size: 10.2pt (13.6px), font weight: normal). Expected contrast ratio of 4.5:1
+2026-12-07T20:33:26.3648024Z                       
+2026-12-07T20:33:26.3648727Z               Invocation: axe.run({exclude: [["[data-a11y-errors=\"true\"]"], ["[class=\"reversefootnote\"]"], ["[type=\"checkbox\"]"]]}, {runOnly: {type: :tag, values: [:wcag2a, :wcag2aa, :wcag21a, :wcag21aa]}}, callback);
+2026-12-07T20:33:26.3648979Z             # ./spec/accessibility_spec.rb:32:in 'block (2 levels) in <top (required)>'
+2026-12-07T20:33:26.3648984Z 
+2026-12-07T20:33:26.3649125Z       57.2) Failure/Error: raise ex, cause: cause
+2026-12-07T20:33:26.3649129Z 
+2026-12-07T20:33:26.3649304Z             Selenium::WebDriver::Error::InvalidArgumentError:
+2026-12-07T20:33:26.3670234Z       Failure/Error: raise ex, cause: cause
+2026-12-07T20:33:26.3670240Z 
+2026-12-07T20:33:26.3670421Z       Selenium::WebDriver::Error::InvalidArgumentError:
+2026-12-07T20:33:26.3670575Z         invalid argument: * is not a valid URL
+2026-12-07T20:33:26.3670703Z           (Session info: chrome=158.0.8127.88)
+2026-12-07T20:33:26.3670996Z       Shared Example Group: "a11y tests" called from ./spec/accessibility_spec.rb:64
+2026-12-07T20:33:26.3671657Z       # ./vendor/bundle/ruby/3.4.0/gems/selenium-webdriver-4.54.0/lib/selenium/webdriver/remote/response.rb:63:in 'Selenium::WebDriver::Remote::Response#add_cause'
+2026-12-07T20:33:26.3672290Z       # ./vendor/bundle/ruby/3.4.0/gems/selenium-webdriver-4.54.0/lib/selenium/webdriver/remote/response.rb:41:in 'Selenium::WebDriver::Remote::Response#error'
+2026-12-07T20:33:26.3685466Z #19 0x645455a8e922 <unknown>
+2026-12-07T20:33:26.3685591Z #20 0x72bdc98abdeb <unknown>
+2026-12-07T20:33:26.3685698Z #21 0x72bdc993f4dc <unknown>
+2026-12-07T20:33:26.3685705Z 
+2026-12-07T20:33:26.3685713Z 
+2026-12-07T20:33:26.3685995Z   59) /docs/request/requests/ is accessible when light mode meets WCAG 2.1
+2026-12-07T20:33:26.3686121Z       Got 1 failure and 1 other error:
+2026-12-07T20:33:26.3686433Z       Shared Example Group: "a11y tests" called from ./spec/accessibility_spec.rb:64
+2026-12-07T20:33:26.3686440Z 
+2026-12-07T20:33:26.3686566Z       59.1) Failure/Error:
+2026-12-07T20:33:26.3686700Z               expect(page).to be_axe_clean
+2026-12-07T20:33:26.3686901Z                 .according_to(*required_a11y_standards)
+2026-12-07T20:33:26.3687051Z                 .skipping(*skipped_rules)
+2026-12-07T20:33:26.3687178Z                 .excluding(*excluded_elements)
+2026-12-07T20:33:26.3687183Z 
+2026-12-07T20:33:26.3687337Z               Found 1 accessibility violation:
+2026-12-07T20:33:26.3687343Z 
+2026-12-07T20:33:26.3687710Z               1) color-contrast: Elements must meet minimum color contrast ratio thresholds (serious)
+2026-12-07T20:33:26.3688062Z                   https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI
+2026-12-07T20:33:26.3688237Z                   The following 1 node violate this rule:
+2026-12-07T20:33:26.3688364Z                   
+2026-12-07T20:33:26.3688499Z                       Selector: #page-feedback
+2026-12-07T20:33:26.3688736Z                       HTML: <div class="page-feedback" id="page-feedback">
+2026-12-07T20:33:26.3688866Z                       Fix any of the following:
+2026-12-07T20:33:26.3689666Z                       - Element has insufficient color contrast of 3.04 (foreground color: #959396, background color: #ffffff, font size: 10.2pt (13.6px), font weight: normal). Expected contrast ratio of 4.5:1
+2026-12-07T20:33:26.3689793Z                       
+2026-12-07T20:33:26.3690599Z               Invocation: axe.run({exclude: [["[data-a11y-errors=\"true\"]"], ["[class=\"reversefootnote\"]"], ["[type=\"checkbox\"]"]]}, {runOnly: {type: :tag, values: [:wcag2a, :wcag2aa, :wcag21a, :wcag21aa]}}, callback);
+2026-12-07T20:33:26.3690923Z             # ./spec/accessibility_spec.rb:32:in 'block (2 levels) in <top (required)>'
+2026-12-07T20:33:26.3691237Z 
+2026-12-07T20:33:26.3691420Z       59.2) Failure/Error: raise ex, cause: cause
+2026-12-07T20:33:26.3691427Z 
+2026-12-07T20:33:26.3699275Z             Selenium::WebDriver::Error::InvalidArgumentError:
+2026-12-07T20:33:26.3713604Z       Failure/Error: raise ex, cause: cause
+2026-12-07T20:33:26.3713610Z 
+2026-12-07T20:33:26.3713784Z       Selenium::WebDriver::Error::InvalidArgumentError:
+2026-12-07T20:33:26.3713929Z         invalid argument: * is not a valid URL
+2026-12-07T20:33:26.3714062Z           (Session info: chrome=158.0.8127.88)
+2026-12-07T20:33:26.3714340Z       Shared Example Group: "a11y tests" called from ./spec/accessibility_spec.rb:64
+2026-12-07T20:33:26.3714943Z       # ./vendor/bundle/ruby/3.4.0/gems/selenium-webdriver-4.54.0/lib/selenium/webdriver/remote/response.rb:63:in 'Selenium::WebDriver::Remote::Response#add_cause'
+2026-12-07T20:33:26.3715539Z       # ./vendor/bundle/ruby/3.4.0/gems/selenium-webdriver-4.54.0/lib/selenium/webdriver/remote/response.rb:41:in 'Selenium::WebDriver::Remote::Response#error'
+2026-12-07T20:33:26.3727058Z #19 0x645455a8e922 <unknown>
+2026-12-07T20:33:26.3727178Z #20 0x72bdc98abdeb <unknown>
+2026-12-07T20:33:26.3727286Z #21 0x72bdc993f4dc <unknown>
+2026-12-07T20:33:26.3727293Z 
+2026-12-07T20:33:26.3727297Z 
+2026-12-07T20:33:26.3727574Z   61) /docs/user/email_password_change/ is accessible when light mode meets WCAG 2.1
+2026-12-07T20:33:26.3727702Z       Got 1 failure and 1 other error:
+2026-12-07T20:33:26.3727973Z       Shared Example Group: "a11y tests" called from ./spec/accessibility_spec.rb:64
+2026-12-07T20:33:26.3727978Z 
+2026-12-07T20:33:26.3728086Z       61.1) Failure/Error:
+2026-12-07T20:33:26.3728210Z               expect(page).to be_axe_clean
+2026-12-07T20:33:26.3728364Z                 .according_to(*required_a11y_standards)
+2026-12-07T20:33:26.3728498Z                 .skipping(*skipped_rules)
+2026-12-07T20:33:26.3728631Z                 .excluding(*excluded_elements)
+2026-12-07T20:33:26.3728636Z 
+2026-12-07T20:33:26.3728769Z               Found 1 accessibility violation:
+2026-12-07T20:33:26.3728774Z 
+2026-12-07T20:33:26.3729105Z               1) color-contrast: Elements must meet minimum color contrast ratio thresholds (serious)
+2026-12-07T20:33:26.3729420Z                   https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI
+2026-12-07T20:33:26.3729566Z                   The following 1 node violate this rule:
+2026-12-07T20:33:26.3729670Z                   
+2026-12-07T20:33:26.3729797Z                       Selector: #page-feedback
+2026-12-07T20:33:26.3730020Z                       HTML: <div class="page-feedback" id="page-feedback">
+2026-12-07T20:33:26.3730147Z                       Fix any of the following:
+2026-12-07T20:33:26.3731001Z                       - Element has insufficient color contrast of 3.04 (foreground color: #959396, background color: #ffffff, font size: 10.2pt (13.6px), font weight: normal). Expected contrast ratio of 4.5:1
+2026-12-07T20:33:26.3731289Z                       
+2026-12-07T20:33:26.3732455Z               Invocation: axe.run({exclude: [["[data-a11y-errors=\"true\"]"], ["[class=\"reversefootnote\"]"], ["[type=\"checkbox\"]"]]}, {runOnly: {type: :tag, values: [:wcag2a, :wcag2aa, :wcag21a, :wcag21aa]}}, callback);
+2026-12-07T20:33:26.3733624Z             # ./spec/accessibility_spec.rb:32:in 'block (2 levels) in <top (required)>'
+2026-12-07T20:33:26.3733635Z 
+2026-12-07T20:33:26.3733794Z       61.2) Failure/Error: raise ex, cause: cause
+2026-12-07T20:33:26.3733799Z 
+2026-12-07T20:33:26.3733981Z             Selenium::WebDriver::Error::InvalidArgumentError:
+2026-12-07T20:33:26.3747395Z       Failure/Error: raise ex, cause: cause
+2026-12-07T20:33:26.3747407Z 
+2026-12-07T20:33:26.3747578Z       Selenium::WebDriver::Error::InvalidArgumentError:
+2026-12-07T20:33:26.3747724Z         invalid argument: * is not a valid URL
+2026-12-07T20:33:26.3747851Z           (Session info: chrome=158.0.8127.88)
+2026-12-07T20:33:26.3748109Z       Shared Example Group: "a11y tests" called from ./spec/accessibility_spec.rb:64
+2026-12-07T20:33:26.3748723Z       # ./vendor/bundle/ruby/3.4.0/gems/selenium-webdriver-4.54.0/lib/selenium/webdriver/remote/response.rb:63:in 'Selenium::WebDriver::Remote::Response#add_cause'
+2026-12-07T20:33:26.3749305Z       # ./vendor/bundle/ruby/3.4.0/gems/selenium-webdriver-4.54.0/lib/selenium/webdriver/remote/response.rb:41:in 'Selenium::WebDriver::Remote::Response#error'
+2026-12-07T20:33:26.3760681Z #19 0x645455a8e922 <unknown>
+2026-12-07T20:33:26.3760789Z #20 0x72bdc98abdeb <unknown>
+2026-12-07T20:33:26.3760902Z #21 0x72bdc993f4dc <unknown>
+2026-12-07T20:33:26.3760909Z 
+2026-12-07T20:33:26.3760914Z 
+2026-12-07T20:33:26.3761183Z   63) /docs/user/passwordReset/ is accessible when light mode meets WCAG 2.1
+2026-12-07T20:33:26.3761317Z       Got 1 failure and 1 other error:
+2026-12-07T20:33:26.3761587Z       Shared Example Group: "a11y tests" called from ./spec/accessibility_spec.rb:64
+2026-12-07T20:33:26.3761592Z 
+2026-12-07T20:33:26.3761703Z       63.1) Failure/Error:
+2026-12-07T20:33:26.3761835Z               expect(page).to be_axe_clean
+2026-12-07T20:33:26.3761981Z                 .according_to(*required_a11y_standards)
+2026-12-07T20:33:26.3762110Z                 .skipping(*skipped_rules)
+2026-12-07T20:33:26.3762246Z                 .excluding(*excluded_elements)
+2026-12-07T20:33:26.3762250Z 
+2026-12-07T20:33:26.3762383Z               Found 1 accessibility violation:
+2026-12-07T20:33:26.3762388Z 
+2026-12-07T20:33:26.3763177Z               1) color-contrast: Elements must meet minimum color contrast ratio thresholds (serious)
+2026-12-07T20:33:26.3763504Z                   https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI
+2026-12-07T20:33:26.3763929Z                   The following 1 node violate this rule:
+2026-12-07T20:33:26.3764034Z                   
+2026-12-07T20:33:26.3764168Z                       Selector: #page-feedback
+2026-12-07T20:33:26.3764370Z                       HTML: <div class="page-feedback" id="page-feedback">
+2026-12-07T20:33:26.3764506Z                       Fix any of the following:
+2026-12-07T20:33:26.3765225Z                       - Element has insufficient color contrast of 3.04 (foreground color: #959396, background color: #ffffff, font size: 10.2pt (13.6px), font weight: normal). Expected contrast ratio of 4.5:1
+2026-12-07T20:33:26.3765326Z                       
+2026-12-07T20:33:26.3766043Z               Invocation: axe.run({exclude: [["[data-a11y-errors=\"true\"]"], ["[class=\"reversefootnote\"]"], ["[type=\"checkbox\"]"]]}, {runOnly: {type: :tag, values: [:wcag2a, :wcag2aa, :wcag21a, :wcag21aa]}}, callback);
+2026-12-07T20:33:26.3766299Z             # ./spec/accessibility_spec.rb:32:in 'block (2 levels) in <top (required)>'
+2026-12-07T20:33:26.3766313Z 
+2026-12-07T20:33:26.3766454Z       63.2) Failure/Error: raise ex, cause: cause
+2026-12-07T20:33:26.3766459Z 
+2026-12-07T20:33:26.3766650Z             Selenium::WebDriver::Error::InvalidArgumentError:
+2026-12-07T20:33:26.3780139Z       Failure/Error: raise ex, cause: cause
+2026-12-07T20:33:26.3780144Z 
+2026-12-07T20:33:26.3780319Z       Selenium::WebDriver::Error::InvalidArgumentError:
+2026-12-07T20:33:26.3780450Z         invalid argument: * is not a valid URL
+2026-12-07T20:33:26.3780580Z           (Session info: chrome=158.0.8127.88)
+2026-12-07T20:33:26.3780854Z       Shared Example Group: "a11y tests" called from ./spec/accessibility_spec.rb:64
+2026-12-07T20:33:26.3781476Z       # ./vendor/bundle/ruby/3.4.0/gems/selenium-webdriver-4.54.0/lib/selenium/webdriver/remote/response.rb:63:in 'Selenium::WebDriver::Remote::Response#add_cause'
+2026-12-07T20:33:26.3782073Z       # ./vendor/bundle/ruby/3.4.0/gems/selenium-webdriver-4.54.0/lib/selenium/webdriver/remote/response.rb:41:in 'Selenium::WebDriver::Remote::Response#error'
+2026-12-07T20:33:26.3793934Z #19 0x645455a8e922 <unknown>
+2026-12-07T20:33:26.3794042Z #20 0x72bdc98abdeb <unknown>
+2026-12-07T20:33:26.3794147Z #21 0x72bdc993f4dc <unknown>
+2026-12-07T20:33:26.3794153Z 
+2026-12-07T20:33:26.3794156Z 
+2026-12-07T20:33:26.3794376Z   65) /docs/user/profile/ is accessible when light mode meets WCAG 2.1
+2026-12-07T20:33:26.3794499Z       Got 1 failure and 1 other error:
+2026-12-07T20:33:26.3794773Z       Shared Example Group: "a11y tests" called from ./spec/accessibility_spec.rb:64
+2026-12-07T20:33:26.3794778Z 
+2026-12-07T20:33:26.3794893Z       65.1) Failure/Error:
+2026-12-07T20:33:26.3795016Z               expect(page).to be_axe_clean
+2026-12-07T20:33:26.3795167Z                 .according_to(*required_a11y_standards)
+2026-12-07T20:33:26.3795440Z                 .skipping(*skipped_rules)
+2026-12-07T20:33:26.3795674Z                 .excluding(*excluded_elements)
+2026-12-07T20:33:26.3795680Z 
+2026-12-07T20:33:26.3795816Z               Found 1 accessibility violation:
+2026-12-07T20:33:26.3795820Z 
+2026-12-07T20:33:26.3796147Z               1) color-contrast: Elements must meet minimum color contrast ratio thresholds (serious)
+2026-12-07T20:33:26.3796458Z                   https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI
+2026-12-07T20:33:26.3796605Z                   The following 1 node violate this rule:
+2026-12-07T20:33:26.3796706Z                   
+2026-12-07T20:33:26.3796837Z                       Selector: #page-feedback
+2026-12-07T20:33:26.3797021Z                       HTML: <div class="page-feedback" id="page-feedback">
+2026-12-07T20:33:26.3797151Z                       Fix any of the following:
+2026-12-07T20:33:26.3797866Z                       - Element has insufficient color contrast of 3.04 (foreground color: #959396, background color: #ffffff, font size: 10.2pt (13.6px), font weight: normal). Expected contrast ratio of 4.5:1
+2026-12-07T20:33:26.3797980Z                       
+2026-12-07T20:33:26.3798689Z               Invocation: axe.run({exclude: [["[data-a11y-errors=\"true\"]"], ["[class=\"reversefootnote\"]"], ["[type=\"checkbox\"]"]]}, {runOnly: {type: :tag, values: [:wcag2a, :wcag2aa, :wcag21a, :wcag21aa]}}, callback);
+2026-12-07T20:33:26.3798956Z             # ./spec/accessibility_spec.rb:32:in 'block (2 levels) in <top (required)>'
+2026-12-07T20:33:26.3798963Z 
+2026-12-07T20:33:26.3799106Z       65.2) Failure/Error: raise ex, cause: cause
+2026-12-07T20:33:26.3799111Z 
+2026-12-07T20:33:26.3799294Z             Selenium::WebDriver::Error::InvalidArgumentError:
+2026-12-07T20:33:26.3813101Z       Failure/Error: raise ex, cause: cause
+2026-12-07T20:33:26.3813106Z 
+2026-12-07T20:33:26.3813262Z       Selenium::WebDriver::Error::InvalidArgumentError:
+2026-12-07T20:33:26.3813392Z         invalid argument: * is not a valid URL
+2026-12-07T20:33:26.3813509Z           (Session info: chrome=158.0.8127.88)
+2026-12-07T20:33:26.3813753Z       Shared Example Group: "a11y tests" called from ./spec/accessibility_spec.rb:64
+2026-12-07T20:33:26.3814302Z       # ./vendor/bundle/ruby/3.4.0/gems/selenium-webdriver-4.54.0/lib/selenium/webdriver/remote/response.rb:63:in 'Selenium::WebDriver::Remote::Response#add_cause'
+2026-12-07T20:33:26.3814818Z       # ./vendor/bundle/ruby/3.4.0/gems/selenium-webdriver-4.54.0/lib/selenium/webdriver/remote/response.rb:41:in 'Selenium::WebDriver::Remote::Response#error'
+2026-12-07T20:33:26.5775139Z ##[error]Process completed with exit code 1.
+2026-12-07T20:33:26.5821985Z ##[group]Run ruby spec/support/spec_summary.rb
+2026-12-07T20:33:26.5822305Z [36;1mruby spec/support/spec_summary.rb[0m
+2026-12-07T20:33:26.5851622Z shell: /usr/bin/bash -e {0}
+2026-12-07T20:33:26.5851861Z ##[endgroup]
+2026-12-07T20:33:26.6788012Z ##[group]Run actions/upload-artifact@v7
+2026-12-07T20:33:26.6788263Z with:
+2026-12-07T20:33:26.6788437Z   name: screenshots
+2026-12-07T20:33:26.6788748Z   path: /home/runner/work/chuchipirat.github.io/chuchipirat.github.io/tmp/capybara
+2026-12-07T20:33:26.6789095Z   if-no-files-found: ignore
+2026-12-07T20:33:26.6789306Z   retention-days: 7
+2026-12-07T20:33:26.6790256Z ##[endgroup]
+2026-12-07T20:33:28.9760872Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-07T20:33:28.9780614Z /github/runner_temp/git-credentials-2a875a5a-f4a3-4ceb-a385-f061f6783da3.config
+2026-12-07T20:33:28.9787335Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-2a875a5a\-f4a3\-4ceb\-a385\-f061f6783da3\.config
+2026-12-07T20:33:28.9817319Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-07T20:33:29.0058046Z Removing credentials config '/home/runner/work/_temp/git-credentials-2a875a5a-f4a3-4ceb-a385-f061f6783da3.config'
+2026-12-07T20:33:29.0211905Z Cleaning up orphan processes

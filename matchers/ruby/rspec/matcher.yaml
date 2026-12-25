@@ -7,7 +7,10 @@ description: >-
 tags: [ruby, test]
 variants:
   failures:
-    match: {regex: '^Failures:$'}
+    match:
+      all:
+        - regex: '^Failures:$'
+        - not: {followed_by: {regex: '^\s+\S+\.hs:\d+:\d+: ?$', within: 4}}  # Haskell's hspec
   outside:
     match: {regex: '^An error occurred (while loading |in an? `[a-z]+\(:\w+\)` hook)'}
     window:

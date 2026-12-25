@@ -1,0 +1,9 @@
+schema: 1
+id: android_lint
+role: gate
+description: >-
+  Android Lint finding an error that aborts the build - File.kt:line: Error: message [IssueId], with
+  the source line under it. The code compiles; it breaks a lint check.
+tags: [android, lint]
+match: {regex: '^(##\[error\])?(\S+\.(kts?|java|xml|gradle|toml|pro|properties):\d+: Error: |\S+: Error: .+ \[[A-Z]\w+( from [\w.:-]+)?\]$)'}
+window: {after: 2}

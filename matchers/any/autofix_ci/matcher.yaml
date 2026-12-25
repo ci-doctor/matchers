@@ -1,0 +1,12 @@
+schema: 1
+id: autofix_ci
+role: gate
+description: >-
+  autofix.ci failing the job on purpose because the formatters or generators it ran changed
+  files; the diff is what it will push. Not a build error - apply the diff or let it commit.
+tags: [any, ci, format]
+match: {regex: 'Autofix task started\.$'}
+window:
+  until: {regex: '^Post job cleanup|^Cleaning up orphan|^##\[(end)?group'}
+  max_lines: 120
+  condense: {regex: '^##\[error\]|^diff --git |^[+-]'}

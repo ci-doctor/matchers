@@ -1,0 +1,15 @@
+schema: 1
+id: cargo_deny
+role: gate
+description: >-
+  cargo-deny refusing a crate in Cargo.lock - a RustSec advisory, a banned or duplicate crate, a
+  licence that is not allowed, or an unknown source. A policy gate, not a compile error.
+tags: [rust, security]
+match:
+  all:
+    - regex: '^error\[[a-z-]+\]: '
+    - followed_by: {regex: '^\s+┌─ ', within: 2}
+window:
+  until: {regex: '^\s+├ [\w-]+ v\d|^\s+[└├]── |^(advisories|bans|licenses|sources) '}
+  max_lines: 60
+  condense: {regex: '^error\[|┌─ |^\s*\d+ │ |├ (ID|Solution|[\w-]+ v\d|\d+ dependent)'}

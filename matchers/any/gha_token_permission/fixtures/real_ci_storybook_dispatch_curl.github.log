@@ -1,0 +1,69 @@
+﻿2026-12-23T16:06:10.5012497Z Current runner version: '2.338.2'
+2026-12-23T16:06:10.5033125Z ##[group]Runner Image Provisioner
+2026-12-23T16:06:10.5033872Z Hosted Compute Agent
+2026-12-23T16:06:10.5034582Z Version: 20261207.648
+2026-12-23T16:06:10.5035187Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+2026-12-23T16:06:10.5035833Z Build Date: 2026-12-07T12:11:09Z
+2026-12-23T16:06:10.5036386Z Worker ID: {d740a859-2941-44e9-b6e5-5399d38e125c}
+2026-12-23T16:06:10.5037026Z Region: eastus2
+2026-12-23T16:06:10.5037529Z Cloud: Azure
+2026-12-23T16:06:10.5038024Z ##[endgroup]
+2026-12-23T16:06:10.5039083Z ##[group]Operating System
+2026-12-23T16:06:10.5039605Z Ubuntu
+2026-12-23T16:06:10.5040064Z 26.04.1
+2026-12-23T16:06:10.5040597Z LTS
+2026-12-23T16:06:10.5041079Z ##[endgroup]
+2026-12-23T16:06:10.5041560Z ##[group]Runner Image
+2026-12-23T16:06:10.5042135Z Image: ubuntu-26.04
+2026-12-23T16:06:10.5042657Z Version: 20261214.36.1
+2026-12-23T16:06:10.5043567Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261214.36/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-23T16:06:10.5044805Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261214.36
+2026-12-23T16:06:10.5045544Z ##[endgroup]
+2026-12-23T16:06:10.5046491Z ##[group]GITHUB_TOKEN Permissions
+2026-12-23T16:06:10.5047981Z Contents: read
+2026-12-23T16:06:10.5048471Z Metadata: read
+2026-12-23T16:06:10.5049010Z ##[endgroup]
+2026-12-23T16:06:10.5050531Z Secret source: Actions
+2026-12-23T16:06:10.5051377Z Cache mode: write
+2026-12-23T16:06:10.5052030Z Prepare workflow directory
+2026-12-23T16:06:10.5277363Z Prepare all required actions
+2026-12-23T16:06:10.5324408Z Getting action download info
+2026-12-23T16:06:10.8321661Z Download action repository 'actions/create-github-app-token@bcd2ba49218906704ab6c1aa796996da409d3eb1' (SHA:bcd2ba49218906704ab6c1aa796996da409d3eb1)
+2026-12-23T16:06:11.1058837Z Complete job name: request-create-frontpage-branch
+2026-12-23T16:06:11.1606078Z ##[group]Run actions/create-github-app-token@bcd2ba49218906704ab6c1aa796996da409d3eb1
+2026-12-23T16:06:11.1606786Z with:
+2026-12-23T16:06:11.1607127Z   client-id: 940602
+2026-12-23T16:06:11.1613394Z   private-key: ***
+
+2026-12-23T16:06:11.1613755Z   owner: storybookjs
+2026-12-23T16:06:11.1614220Z   repositories: frontpage
+2026-12-23T16:06:11.1614606Z   permission-contents: write
+2026-12-23T16:06:11.1615000Z   skip-token-revoke: false
+2026-12-23T16:06:11.1615402Z   github-api-url: https://api.github.com
+2026-12-23T16:06:11.1615906Z ##[endgroup]
+2026-12-23T16:06:11.2219609Z Inputs 'owner' and 'repositories' are set. Creating token for the following repositories:
+2026-12-23T16:06:11.2220653Z - storybookjs/frontpage
+2026-12-23T16:06:11.6792435Z ##[group]Run DISPATCH_PAYLOAD=$(jq -n --arg branch "$BRANCH" \
+2026-12-23T16:06:11.6793137Z [36;1mDISPATCH_PAYLOAD=$(jq -n --arg branch "$BRANCH" \[0m
+2026-12-23T16:06:11.6793849Z [36;1m  '{event_type: "request-create-frontpage-branch", client_payload: {branch: $branch}}')[0m
+2026-12-23T16:06:11.6794912Z [36;1mcurl -sS --fail-with-body -X POST https://api.github.com/repos/storybookjs/frontpage/dispatches \[0m
+2026-12-23T16:06:11.6795662Z [36;1m  -H 'Accept: application/vnd.github.v3+json' \[0m
+2026-12-23T16:06:11.6796364Z [36;1m  -H "Authorization: ***" \[0m
+2026-12-23T16:06:11.6796836Z [36;1m  --data "$DISPATCH_PAYLOAD"[0m
+2026-12-23T16:06:11.6829132Z shell: /usr/bin/bash -e {0}
+2026-12-23T16:06:11.6829561Z env:
+2026-12-23T16:06:11.6829927Z   BRANCH: release-11-2
+2026-12-23T16:06:11.6832335Z   FRONTPAGE_TOKEN: ***
+2026-12-23T16:06:11.6832734Z ##[endgroup]
+2026-12-23T16:06:11.9316122Z curl: (22) The requested URL returned error: 403
+2026-12-23T16:06:11.9318044Z {
+2026-12-23T16:06:11.9319252Z   "message": "Resource not accessible by integration",
+2026-12-23T16:06:11.9321338Z   "documentation_url": "https://docs.github.com/rest/repos/repos#create-a-repository-dispatch-event",
+2026-12-23T16:06:11.9323095Z   "status": "403"
+2026-12-23T16:06:11.9324207Z }
+2026-12-23T16:06:11.9350576Z ##[error]Process completed with exit code 22.
+2026-12-23T16:06:11.9653124Z Post job cleanup.
+2026-12-23T16:06:12.2647498Z Token revoked
+2026-12-23T16:06:12.2955563Z Uploading runner diagnostic logs
+2026-12-23T16:06:12.3055705Z Completed runner diagnostic log upload
+2026-12-23T16:06:12.3056653Z Cleaning up orphan processes

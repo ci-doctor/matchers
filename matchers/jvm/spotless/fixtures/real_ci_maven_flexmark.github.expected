@@ -1,0 +1,57 @@
+… [123 lines elided] …
+[ERROR] Failed to execute goal com.diffplug.spotless:spotless-maven-plugin:3.12.0:check (default) on project flexmark-util-format: The following files had format violations:
+[ERROR]     src/main/java/com/vladsch/flexmark/util/format/TableCellOffsetInfo.java
+[ERROR]         @@ -214,39 +214,38 @@
+[ERROR]          ····BinaryOperator<Integer>·aggregator·=
+[ERROR]          ········nextOffset·?·new·BoundedMinAggregator(offset)·:·new·BoundedMaxAggregator(offset);
+[ERROR]          
+[ERROR]         -····table.forAllSectionRows(
+[ERROR]         -········(row,·allRowsIndex,·sectionRows,·sectionRowIndex)·->·{
+[ERROR]         -··········TableSection·section·=·table.getAllRowsSection(allRowsIndex);
+[ERROR]         -··········if·(!row.cells.isEmpty()·&&·useStopPointsMap.containsKey(section.sectionType))·{
+[ERROR]         -············int·flags·=·useStopPointsMap.get(section.sectionType);
+[ERROR]         +····table.forAllSectionRows((row,·allRowsIndex,·sectionRows,·sectionRowIndex)·->·{
+[ERROR]         +······TableSection·section·=·table.getAllRowsSection(allRowsIndex);
+[ERROR]         +······if·(!row.cells.isEmpty()·&&·useStopPointsMap.containsKey(section.sectionType))·{
+[ERROR]         +········int·flags·=·useStopPointsMap.get(section.sectionType);
+[ERROR]          
+[ERROR]         -············if·(flags·!=·0)·{
+[ERROR]         -··············int·rowStart·=·row.cells.get(0).getStartOffset(null);
+[ERROR]         -··············int·rowEnd·=·row.cells.get(row.cells.size()·-·1).getEndOffset();
+[ERROR]         +········if·(flags·!=·0)·{
+[ERROR]         +··········int·rowStart·=·row.cells.get(0).getStartOffset(null);
+[ERROR]         +··········int·rowEnd·=·row.cells.get(row.cells.size()·-·1).getEndOffset();
+[ERROR]          
+[ERROR]         -··············if·(haveRowStart(flags))·result[0]·=·aggregator.apply(result[0],·rowStart);
+[ERROR]         +··········if·(haveRowStart(flags))·result[0]·=·aggregator.apply(result[0],·rowStart);
+[ERROR]          
+[ERROR]         -··············if·(haveStopPoint(flags,·TEXT_START·|·TEXT_END))·{
+[ERROR]         -················TableCell·previousCell·=·null;
+[ERROR]         -················for·(TableCell·cell·:·row.cells)·{
+[ERROR]         -··················if·(haveTextStart(flags))·{
+[ERROR]         -····················int·textStart·=·cell.getTextStartOffset(previousCell);
+[ERROR]         -····················result[0]·=·aggregator.apply(result[0],·textStart);
+[ERROR]         -··················}
+[ERROR]         +··········if·(haveStopPoint(flags,·TEXT_START·|·TEXT_END))·{
+[ERROR]         +············TableCell·previousCell·=·null;
+[ERROR]         +············for·(TableCell·cell·:·row.cells)·{
+[ERROR]         +··············if·(haveTextStart(flags))·{
+[ERROR]         +················int·textStart·=·cell.getTextStartOffset(previousCell);
+[ERROR]         +················result[0]·=·aggregator.apply(result[0],·textStart);
+[ERROR]         +··············}
+[ERROR]          
+[ERROR]         -··················if·(haveTextEnd(flags))·{
+[ERROR]         -····················int·textEnd·=·cell.getTextEndOffset(previousCell);
+[ERROR]         -····················result[0]·=·aggregator.apply(result[0],·textEnd);
+[ERROR]         -··················}
+[ERROR]         -··················previousCell·=·cell;
+[ERROR]         -················}
+[ERROR]         +··············if·(haveTextEnd(flags))·{
+[ERROR]         +················int·textEnd·=·cell.getTextEndOffset(previousCell);
+[ERROR]         +················result[0]·=·aggregator.apply(result[0],·textEnd);
+[ERROR]          ··············}
+[ERROR]     ... (16 more lines that didn't fit)
+[ERROR] Violations also present in:
+[ERROR]     src/main/java/com/vladsch/flexmark/util/format/MarkdownTable.java
+[ERROR] Run 'mvn spotless:apply' to fix these violations.
+… [35 lines elided] …

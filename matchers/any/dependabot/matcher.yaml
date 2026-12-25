@@ -1,0 +1,21 @@
+schema: 1
+id: dependabot
+role: tool
+description: >-
+  Dependabot's update job and its table of dependencies it could not update, with the error type.
+  No pull request code is broken - the resolver message in Error Details says why.
+tags: [any, ci, dependencies]
+variants:
+  table:
+    match: {regex: '^Dependabot encountered ''\d+'' error\(s\) during execution'}
+    window:
+      until: {regex: '^Failure running container |^##\[error\]Dependabot encountered an error'}
+      max_lines: 200
+      condense: {regex: '^Dependabot encountered|^\| [^ |]|"(message|error-(type|message)|explanation|dependency-name|latest-resolvable-version|lowest-non-vulnerable-version)"'}
+  # The updater died before it could print a table (its image did not pull, ...).
+  crashed:
+    match:
+      all:
+        - regex: '^##\[error\]Dependabot encountered an error performing the update'
+        - not: {preceded_by: {regex: '^Dependabot encountered ''\d+'' error', within: 500}}
+    window: {after: 3}

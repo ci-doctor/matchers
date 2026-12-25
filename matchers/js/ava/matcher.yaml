@@ -1,0 +1,10 @@
+schema: 1
+id: ava
+description: >-
+  The AVA test runner - a test file that crashed (Uncaught exception in FILE, then the error and
+  its stack), usually an import or API mismatch, so its tests never ran.
+tags: [js, test]
+match: {regex: '^\s*Uncaught exception in \S+\.[cm]?[jt]sx?$'}
+window:
+  until: {regex: '^\s*(✘ .+ exited with a non-zero exit code|\d+ uncaught exceptions?$)'}
+  max_lines: 40

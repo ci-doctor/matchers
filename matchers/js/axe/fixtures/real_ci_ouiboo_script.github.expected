@@ -1,0 +1,18 @@
+… [13 lines elided] …
+  NEXT_PUBLIC_MEDIA_URL: http://127.0.0.1:3000/api/v1/media
+  NEXT_PUBLIC_TRAVELER_URL: http://localhost:3001
+  NEXT_PUBLIC_AGENCY_URL: http://localhost:3002
+  SESSION_SECRET: e2e-test-secret
+✅ http://localhost:3001/: no serious/critical violations
+✅ http://localhost:3001/search: no serious/critical violations
+✅ http://localhost:3001/login: no serious/critical violations
+✅ http://localhost:3001/signup: no serious/critical violations
+❌ http://localhost:3001/trip/trip-1: 1 serious/critical violation(s)
+   [serious] aria-prohibited-attr: Ensure ARIA attributes are not prohibited for an element's role
+   help: https://dequeuniversity.com/rules/axe/4.13/aria-prohibited-attr?application=playwright
+   nodes: span[aria-label="5 stars"] | span[aria-label="4 stars"] | span[aria-label="3 stars"]
+❌ http://localhost:3001/checkout/trip-1: 1 serious/critical violation(s)
+   [serious] color-contrast: Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds
+   help: https://dequeuniversity.com/rules/axe/4.13/color-contrast?application=playwright
+   nodes: .hover\:text-orange-600 | .text-ocean-700.dark\:text-ocean-300.dark\:text-blue-300:nth-child(2) | .text-ocean-700.dark\:text-ocean-300.dark\:text-blue-300:nth-child(3)
+2 serious/critical axe violation(s) found.
