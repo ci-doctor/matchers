@@ -1,0 +1,200 @@
+﻿2026-11-06T10:15:42.3110773Z Current runner version: '2.338.2'
+2026-11-06T10:15:42.3129325Z ##[group]Runner Image Provisioner
+2026-11-06T10:15:42.3130084Z Hosted Compute Agent
+2026-11-06T10:15:42.3130575Z Version: 20261028.624
+2026-11-06T10:15:42.3130999Z Commit: 54898b74c23fde5556c9b3c3a2290865feef0dfe
+2026-11-06T10:15:42.3131476Z Build Date: 2026-10-28T21:51:42Z
+2026-11-06T10:15:42.3131887Z Worker ID: {d3353037-724f-41dc-86f1-26f95f1e1337}
+2026-11-06T10:15:42.3132376Z Region: centralus
+2026-11-06T10:16:03.3175026Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-f35c3522-582d-47f6-bb3c-382d00df6e36.config
+2026-11-06T10:16:03.3200057Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-f35c3522-582d-47f6-bb3c-382d00df6e36.config
+2026-11-06T10:16:03.3223560Z ##[endgroup]
+2026-11-06T10:16:03.3224368Z ##[group]Fetching the repository
+2026-11-06T10:16:03.3228400Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +4ea3f4de6a71a5719c248bcc2b45ed2b53e95e64:refs/remotes/pull/88/merge
+2026-11-06T10:16:04.2751547Z From https://github.com/pulumi/automation-api-examples
+2026-11-06T10:16:04.2752382Z  * [new ref]         4ea3f4de6a71a5719c248bcc2b45ed2b53e95e64 -> pull/88/merge
+2026-11-06T10:16:04.2756481Z ##[endgroup]
+2026-11-06T10:16:04.2757339Z ##[group]Determining the checkout info
+2026-11-06T10:16:04.2758318Z ##[endgroup]
+2026-11-06T10:16:04.2761394Z [command]/usr/bin/git sparse-checkout disable
+2026-11-06T10:16:04.3008792Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-11-06T10:16:04.3033595Z ##[group]Checking out the ref
+2026-11-06T10:16:04.3035899Z [command]/usr/bin/git checkout --progress --force refs/remotes/pull/88/merge
+2026-11-06T10:16:04.4163374Z Note: switching to 'refs/remotes/pull/88/merge'.
+2026-11-06T10:16:04.4163802Z 
+2026-11-06T10:16:04.4164182Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-11-06T10:16:04.4164951Z changes and commit them, and you can discard any commits you make in this
+2026-11-06T10:16:04.4165719Z state without impacting any branches by switching back to a branch.
+2026-11-06T10:16:04.4166118Z 
+2026-11-06T10:16:04.4166481Z If you want to create a new branch to retain commits you create, you may
+2026-11-06T10:16:04.4167242Z do so (now or later) by using -c with the switch command. Example:
+2026-11-06T10:16:04.4167642Z 
+2026-11-06T10:16:04.4168181Z   git switch -c <new-branch-name>
+2026-11-06T10:16:04.4168542Z 
+2026-11-06T10:16:04.4168806Z Or undo this operation with:
+2026-11-06T10:16:04.4169111Z 
+2026-11-06T10:16:04.4169352Z   git switch -
+2026-11-06T10:16:04.4169772Z 
+2026-11-06T10:16:04.4170223Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-11-06T10:16:04.4170657Z 
+2026-11-06T10:16:04.4171120Z HEAD is now at 4ea3f4d Merge fd9c8bf2e84d4572ad85dba3384b84fac1cbfd0e into 7409be1032fd6e6048bcfaa7fe13e3522a1e4831
+2026-11-06T10:16:04.4216657Z ##[endgroup]
+2026-11-06T10:16:04.4301966Z [command]/usr/bin/git log -1 --format=%H
+2026-11-06T10:16:04.4323427Z 4ea3f4de6a71a5719c248bcc2b45ed2b53e95e64
+2026-11-06T10:16:04.4488407Z ##[group]Run pulumi login --local
+2026-11-06T10:16:04.4489084Z [36;1mpulumi login --local[0m
+2026-11-06T10:16:04.4530485Z shell: /usr/bin/bash -e {0}
+2026-11-06T10:16:04.4531028Z env:
+2026-11-06T10:16:04.4531538Z   ARM_ENVIRONMENT: public
+2026-11-06T10:16:04.4532085Z   ARM_LOCATION: westus
+2026-11-06T10:16:04.4532723Z   AWS_ACCESS_KEY_ID: ***
+2026-11-06T10:16:04.4533269Z   AWS_REGION: us-west-2
+2026-11-06T10:16:04.4533907Z   AWS_SECRET_ACCESS_KEY: ***
+2026-11-06T10:16:04.4534476Z   PULUMI_CONFIG_PASSPHRASE: password
+2026-11-06T10:16:04.4535083Z   ESC_ACTION_OIDC_AUTH: true
+2026-11-06T10:16:04.4535658Z   ESC_ACTION_OIDC_ORGANIZATION: pulumi
+2026-11-06T10:16:04.4536405Z   ESC_ACTION_OIDC_REQUESTED_TOKEN_TYPE: urn:pulumi:token-type:access_token:organization
+2026-11-06T10:16:04.4537140Z   ESC_ACTION_ENVIRONMENT: imports/github-secrets
+2026-11-06T10:16:04.4537933Z   ESC_ACTION_EXPORT_ENVIRONMENT_VARIABLES: ARM_CLIENT_ID,ARM_CLIENT_SECRET,ARM_SUBSCRIPTION_ID,ARM_TENANT_ID
+2026-11-06T10:16:04.4538753Z   ARM_CLIENT_ID: ***
+2026-11-06T10:16:04.4539389Z   ARM_CLIENT_SECRET: ***
+2026-11-06T10:16:04.4540129Z   ARM_SUBSCRIPTION_ID: ***
+2026-11-06T10:16:04.4540680Z   ARM_TENANT_ID: ***
+2026-11-06T10:16:04.4541222Z   DOTNET_ROOT: /usr/share/dotnet
+2026-11-06T10:16:04.4541816Z   AWS_DEFAULT_REGION: us-west-2
+2026-11-06T10:16:04.4546123Z   AWS_SESSION_TOKEN: ***
+2026-11-06T10:16:04.4546662Z ##[endgroup]
+2026-11-06T10:16:04.5225246Z Logged in to runnervmwuk1x as runner (file://~)
+2026-11-06T10:16:04.5305707Z ##[group]Run dotnet run
+2026-11-06T10:16:04.5306280Z [36;1mdotnet run[0m
+2026-11-06T10:16:04.5347346Z shell: /usr/bin/bash -e {0}
+2026-11-06T10:16:04.5347881Z env:
+2026-11-06T10:16:04.5348385Z   ARM_ENVIRONMENT: public
+2026-11-06T10:16:04.5348903Z   ARM_LOCATION: westus
+2026-11-06T10:16:04.5349497Z   AWS_ACCESS_KEY_ID: ***
+2026-11-06T10:16:04.5350187Z   AWS_REGION: us-west-2
+2026-11-06T10:16:04.5350818Z   AWS_SECRET_ACCESS_KEY: ***
+2026-11-06T10:16:04.5351384Z   PULUMI_CONFIG_PASSPHRASE: password
+2026-11-06T10:16:04.5351976Z   ESC_ACTION_OIDC_AUTH: true
+2026-11-06T10:16:04.5352525Z   ESC_ACTION_OIDC_ORGANIZATION: pulumi
+2026-11-06T10:16:04.5353234Z   ESC_ACTION_OIDC_REQUESTED_TOKEN_TYPE: urn:pulumi:token-type:access_token:organization
+2026-11-06T10:16:04.5353956Z   ESC_ACTION_ENVIRONMENT: imports/github-secrets
+2026-11-06T10:16:04.5354736Z   ESC_ACTION_EXPORT_ENVIRONMENT_VARIABLES: ARM_CLIENT_ID,ARM_CLIENT_SECRET,ARM_SUBSCRIPTION_ID,ARM_TENANT_ID
+2026-11-06T10:16:04.5355554Z   ARM_CLIENT_ID: ***
+2026-11-06T10:16:04.5356206Z   ARM_CLIENT_SECRET: ***
+2026-11-06T10:16:04.5356792Z   ARM_SUBSCRIPTION_ID: ***
+2026-11-06T10:16:04.5357376Z   ARM_TENANT_ID: ***
+2026-11-06T10:16:04.5357914Z   DOTNET_ROOT: /usr/share/dotnet
+2026-11-06T10:16:04.5358492Z   AWS_DEFAULT_REGION: us-west-2
+2026-11-06T10:16:04.5363026Z   AWS_SESSION_TOKEN: ***
+2026-11-06T10:16:04.5363558Z ##[endgroup]
+2026-11-06T10:16:08.8399617Z ##[warning]/usr/share/dotnet/sdk/192.0.2.1/Sdks/Microsoft.NET.Sdk/targets/Microsoft.NET.EolTargetFrameworks.targets(32,5): warning NETSDK1138: The target framework 'net6.0' is out of support and will not receive security updates in the future. Please refer to https://aka.ms/dotnet-core-support for more information about the support policy. [/home/runner/work/automation-api-examples/automation-api-examples/dotnet/DatabaseMigration/DatabaseMigration.csproj]
+2026-11-06T10:16:09.0792744Z ##[warning]/usr/share/dotnet/sdk/192.0.2.1/Sdks/Microsoft.NET.Sdk/targets/Microsoft.NET.EolTargetFrameworks.targets(32,5): warning NETSDK1138: The target framework 'net6.0' is out of support and will not receive security updates in the future. Please refer to https://aka.ms/dotnet-core-support for more information about the support policy. [/home/runner/work/automation-api-examples/automation-api-examples/dotnet/DatabaseMigration/DatabaseMigration.csproj]
+2026-11-06T10:16:11.3246029Z ##[warning]/usr/share/dotnet/sdk/192.0.2.1/Sdks/Microsoft.NET.Sdk/targets/Microsoft.NET.EolTargetFrameworks.targets(32,5): warning NETSDK1138: The target framework 'net6.0' is out of support and will not receive security updates in the future. Please refer to https://aka.ms/dotnet-core-support for more information about the support policy. [/home/runner/work/automation-api-examples/automation-api-examples/dotnet/DatabaseMigration/DatabaseMigration.csproj]
+2026-11-06T10:16:14.7482200Z successfully initialized stack
+2026-11-06T10:16:14.7483235Z installing plugins...
+2026-11-06T10:16:17.1179287Z plugins installed
+2026-11-06T10:16:17.1180860Z setting up config...
+2026-11-06T10:16:17.2024033Z config set
+2026-11-06T10:16:17.2025043Z refreshing stack...
+2026-11-06T10:16:17.4797669Z Refreshing (dev):
+2026-11-06T10:16:17.4800256Z 
+2026-11-06T10:16:17.4801130Z Resources:
+2026-11-06T10:16:17.4802083Z 
+2026-11-06T10:16:17.4802751Z Duration: 1s
+2026-11-06T10:16:17.4803420Z 
+2026-11-06T10:16:17.7368675Z refresh complete
+2026-11-06T10:16:17.7369915Z updating stack...
+2026-11-06T10:16:18.0547838Z Updating (dev):
+2026-11-06T10:16:18.0685546Z 
+2026-11-06T10:16:18.2699995Z  +  pulumi:pulumi:Stack database_migration_project-dev creating (0s) 
+2026-11-06T10:16:18.4328204Z  +  pulumi:pulumi:Stack database_migration_project-dev creating (0s) Downloading provider: aws
+2026-11-06T10:16:21.4367006Z @ updating......
+2026-11-06T10:16:21.4367817Z  +  aws:ec2:SecurityGroup public-security-group creating (0s) 
+2026-11-06T10:16:22.3185041Z @ updating....
+2026-11-06T10:16:22.3187261Z  +  pulumi:pulumi:Stack database_migration_project-dev creating (4s) warning: aws:ec2/getSubnetIds:getSubnetIds verification warning: The aws_subnet_ids data source has been deprecated and will be removed in a future version. Use the aws_subnets data source instead: https://registry.terraform.io/providers/hashicorp/aws/latest/docs/data-sources/subnets
+2026-11-06T10:16:22.4807893Z  +  aws:rds:SubnetGroup db-subnet creating (0s) 
+2026-11-06T10:16:23.7104291Z @ updating....
+2026-11-06T10:16:23.7105339Z  +  aws:rds:SubnetGroup db-subnet created (1s) 
+2026-11-06T10:16:24.3003590Z @ updating....
+2026-11-06T10:16:24.3005944Z  +  aws:ec2:SecurityGroup public-security-group created (2s) 
+2026-11-06T10:16:24.3071248Z  +  aws:rds:Cluster db creating (0s) 
+2026-11-06T10:16:55.6362234Z @ updating..................................
+2026-11-06T10:16:55.6365567Z  +  aws:rds:Cluster db created (31s) 
+2026-11-06T10:16:55.6443611Z  +  aws:rds:ClusterInstance db-instance creating (0s) 
+2026-11-06T10:21:51.2517216Z @ updating...........................................................................................................................................................................................................................................................................................................
+2026-11-06T10:21:51.2521802Z  +  aws:rds:ClusterInstance db-instance created (295s) 
+2026-11-06T10:21:51.2700389Z  +  pulumi:pulumi:Stack database_migration_project-dev created (332s) 1 warning; 1 message
+2026-11-06T10:21:51.2701434Z Diagnostics:
+2026-11-06T10:21:51.2702303Z   pulumi:pulumi:Stack (database_migration_project-dev):
+2026-11-06T10:21:51.2703257Z     Downloading provider: aws
+2026-11-06T10:21:51.2705033Z     warning: aws:ec2/getSubnetIds:getSubnetIds verification warning: The aws_subnet_ids data source has been deprecated and will be removed in a future version. Use the aws_subnets data source instead: https://registry.terraform.io/providers/hashicorp/aws/latest/docs/data-sources/subnets
+2026-11-06T10:21:51.2706093Z 
+2026-11-06T10:21:51.2706415Z Outputs:
+2026-11-06T10:21:51.2706936Z     db_name: "hellosql"
+2026-11-06T10:21:51.2707443Z     db_pass: "hellosql"
+2026-11-06T10:21:51.2707951Z     db_user: "hellosql"
+2026-11-06T10:21:51.2708618Z     host   : "tf-20261106101624309700000001.cluster-cws0ah986urg.us-west-2.rds.amazonaws.com"
+2026-11-06T10:21:51.2709037Z 
+2026-11-06T10:21:51.2709271Z Resources:
+2026-11-06T10:21:51.2709935Z     + 5 created
+2026-11-06T10:21:51.2710193Z 
+2026-11-06T10:21:51.2710417Z Duration: 5m34s
+2026-11-06T10:21:51.2710675Z 
+2026-11-06T10:21:51.7628767Z update summary:
+2026-11-06T10:21:51.7646774Z     Create: 5
+2026-11-06T10:21:51.7650880Z db host url: tf-20261106101624309700000001.cluster-cws0ah986urg.us-west-2.rds.amazonaws.com
+2026-11-06T10:21:52.7374314Z configuring db...
+2026-11-06T10:21:52.7374894Z db configured!
+2026-11-06T10:21:52.8888118Z Unhandled exception. System.Collections.Generic.KeyNotFoundException: The given key '0' was not present in the dictionary.
+2026-11-06T10:21:52.8889304Z    at System.Collections.Generic.Dictionary`2.get_Item(TKey key)
+2026-11-06T10:21:52.8890152Z    at MySql.Data.MySqlClient.MySqlField.SetFieldEncoding()
+2026-11-06T10:21:52.8890890Z    at MySql.Data.MySqlClient.MySqlField.set_CharacterSetIndex(Int32 value)
+2026-11-06T10:21:52.8891658Z    at MySql.Data.MySqlClient.NativeDriver.GetColumnData(MySqlField field)
+2026-11-06T10:21:52.8892425Z    at MySql.Data.MySqlClient.NativeDriver.GetColumnsData(MySqlField[] columns)
+2026-11-06T10:21:52.8893153Z    at MySql.Data.MySqlClient.Driver.GetColumns(Int32 count)
+2026-11-06T10:21:52.8893878Z    at MySql.Data.MySqlClient.ResultSet.LoadColumns(Int32 numCols)
+2026-11-06T10:21:52.8894651Z    at MySql.Data.MySqlClient.ResultSet..ctor(Driver d, Int32 statementId, Int32 numCols)
+2026-11-06T10:21:52.8895421Z    at MySql.Data.MySqlClient.Driver.NextResult(Int32 statementId, Boolean force)
+2026-11-06T10:21:52.8896146Z    at MySql.Data.MySqlClient.MySqlDataReader.NextResult()
+2026-11-06T10:21:52.8896823Z    at MySql.Data.MySqlClient.MySqlDataReader.Close()
+2026-11-06T10:21:52.8897862Z    at MySql.Data.MySqlClient.MySqlDataReader.Dispose(Boolean disposing)
+2026-11-06T10:21:52.8898564Z    at MySql.Data.MySqlClient.MySqlDataReader.Dispose()
+2026-11-06T10:21:52.8899260Z    at MySql.Data.MySqlClient.MySqlCommand.ExecuteNonQuery()
+2026-11-06T10:21:52.8900215Z    at System.Data.Common.DbCommand.ExecuteNonQueryAsync(CancellationToken cancellationToken)
+2026-11-06T10:21:52.8900934Z --- End of stack trace from previous location ---
+2026-11-06T10:21:52.8901893Z    at DatabaseMigration.Program.Main(String[] args) in /home/runner/work/automation-api-examples/automation-api-examples/dotnet/DatabaseMigration/Program.cs:line 164
+2026-11-06T10:21:52.8902780Z    at DatabaseMigration.Program.<Main>(String[] args)
+2026-11-06T10:21:53.6805159Z ##[error]Process completed with exit code 134.
+2026-11-06T10:21:53.6971426Z Post job cleanup.
+2026-11-06T10:21:53.7530338Z [command]/usr/bin/git version
+2026-11-06T10:21:53.7564896Z git version 2.56.0
+2026-11-06T10:21:53.7597277Z Temporarily overriding HOME='/home/runner/work/_temp/bf9fa446-19cd-44c3-a134-782fbed0853e' before making global git config changes
+2026-11-06T10:21:53.7598965Z Adding repository directory to the temporary git global config as a safe directory
+2026-11-06T10:21:53.7601485Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/automation-api-examples/automation-api-examples
+2026-11-06T10:21:53.7633380Z Removing SSH command configuration
+2026-11-06T10:21:53.7634502Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-06T10:21:53.7674809Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-06T10:21:53.7883045Z Removing HTTP extra header
+2026-11-06T10:21:53.7887065Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-06T10:21:53.7913329Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-06T10:21:53.8116878Z Removing includeIf entries pointing to credentials config files
+2026-11-06T10:21:53.8121733Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-06T10:21:53.8141393Z includeif.gitdir:/home/runner/work/automation-api-examples/automation-api-examples/.git.path
+2026-11-06T10:21:53.8142988Z includeif.gitdir:/home/runner/work/automation-api-examples/automation-api-examples/.git/worktrees/*.path
+2026-11-06T10:21:53.8144295Z includeif.gitdir:/github/workspace/.git.path
+2026-11-06T10:21:53.8145389Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-11-06T10:21:53.8148126Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/automation-api-examples/automation-api-examples/.git.path
+2026-11-06T10:21:53.8165545Z /home/runner/work/_temp/git-credentials-f35c3522-582d-47f6-bb3c-382d00df6e36.config
+2026-11-06T10:21:53.8173348Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/automation-api-examples/automation-api-examples/.git.path /home/runner/work/_temp/git-credentials-f35c3522-582d-47f6-bb3c-382d00df6e36.config
+2026-11-06T10:21:53.8233871Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/automation-api-examples/automation-api-examples/.git/worktrees/*.path
+2026-11-06T10:21:53.8253784Z /home/runner/work/_temp/git-credentials-f35c3522-582d-47f6-bb3c-382d00df6e36.config
+2026-11-06T10:21:53.8263302Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/automation-api-examples/automation-api-examples/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-f35c3522-582d-47f6-bb3c-382d00df6e36.config
+2026-11-06T10:21:53.8294585Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+2026-11-06T10:21:53.8310830Z /github/runner_temp/git-credentials-f35c3522-582d-47f6-bb3c-382d00df6e36.config
+2026-11-06T10:21:53.8392502Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-11-06T10:21:53.8595052Z Removing credentials config '/home/runner/work/_temp/git-credentials-f35c3522-582d-47f6-bb3c-382d00df6e36.config'
+2026-11-06T10:21:53.8783044Z Post job cleanup.
+2026-11-06T10:21:53.9326900Z Cleaning up orphan processes
+2026-11-06T10:21:53.9695335Z Terminate orphan process: pid (3589) (VBCSCompiler)
+2026-11-06T10:21:53.9846355Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: pulumi/action-install-pulumi-cli@v1.0.1, pulumi/esc-action@v1. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

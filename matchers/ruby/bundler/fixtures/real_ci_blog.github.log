@@ -1,0 +1,190 @@
+﻿2026-11-29T08:01:29.9870909Z Current runner version: '2.338.2'
+2026-11-29T08:01:29.9889707Z ##[group]Runner Image Provisioner
+2026-11-29T08:01:29.9890326Z Hosted Compute Agent
+2026-11-29T08:01:29.9890779Z Version: 20261111.635
+2026-11-29T08:01:29.9891233Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-11-29T08:01:29.9891768Z Build Date: 2026-11-11T01:49:01Z
+2026-11-29T08:01:29.9892286Z Worker ID: {0b60bf17-44a3-40f6-976f-341f293f8e76}
+2026-11-29T08:01:29.9892827Z Region: us-east-1
+2026-11-29T08:01:29.9899636Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261122.23
+2026-11-29T08:01:29.9900331Z ##[endgroup]
+2026-11-29T08:01:29.9901166Z ##[group]GITHUB_TOKEN Permissions
+2026-11-29T08:01:29.9902961Z Contents: read
+2026-11-29T08:01:29.9903362Z Metadata: read
+2026-11-29T08:01:29.9903839Z Packages: read
+2026-11-29T08:01:29.9904237Z ##[endgroup]
+2026-11-29T08:01:29.9905776Z Secret source: Actions
+2026-11-29T08:01:29.9906441Z Cache mode: write
+2026-11-29T08:01:29.9907038Z Prepare workflow directory
+2026-11-29T08:01:30.0132479Z Prepare all required actions
+2026-11-29T08:01:30.0168432Z Getting action download info
+2026-11-29T08:01:30.1985890Z Download action repository 'actions/checkout@v7' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+2026-11-29T08:01:31.7345560Z Download action repository 'ruby/setup-ruby@v1' (SHA:145243922b4465b78e04dd66294782c7de45901f)
+2026-11-29T08:01:31.9750844Z Complete job name: jekyll (ubuntu-24.04, 3.3)
+2026-11-29T08:01:32.0512622Z ##[group]Run actions/checkout@v7
+2026-11-29T08:01:32.0514153Z with:
+2026-11-29T08:01:32.0515179Z   repository: blablatdinov/blog
+2026-11-29T08:01:32.0523756Z   token: ***
+2026-11-29T08:01:32.0524700Z   ssh-strict: true
+2026-11-29T08:01:32.0525679Z   ssh-user: git
+2026-11-29T08:01:32.0526565Z   persist-credentials: true
+2026-11-29T08:01:32.0527513Z   clean: true
+2026-11-29T08:01:32.0528481Z   sparse-checkout-cone-mode: true
+2026-11-29T08:01:32.0529367Z   fetch-depth: 1
+2026-11-29T08:01:32.0530132Z   fetch-tags: false
+2026-11-29T08:01:32.0530890Z   show-progress: true
+2026-11-29T08:01:32.0531656Z   lfs: false
+2026-11-29T08:01:32.0532382Z   submodules: false
+2026-11-29T08:01:32.0533160Z   set-safe-directory: true
+2026-11-29T08:01:32.0534044Z   allow-unsafe-pr-checkout: false
+2026-11-29T08:01:32.0535381Z ##[endgroup]
+2026-11-29T08:01:35.7866694Z Syncing repository: blablatdinov/blog
+2026-11-29T08:01:35.7868287Z ##[group]Getting Git version info
+2026-11-29T08:01:35.7868831Z Working directory is '/home/runner/work/blog/blog'
+2026-11-29T08:01:35.7869435Z [command]/usr/bin/git version
+2026-11-29T08:01:36.1314749Z git version 2.56.1
+2026-11-29T08:01:36.1329428Z ##[endgroup]
+2026-11-29T08:01:36.1338705Z Temporarily overriding HOME='/home/runner/work/_temp/e85ac349-6841-4353-b0ba-8371242c8464' before making global git config changes
+2026-11-29T08:01:36.1339633Z Adding repository directory to the temporary git global config as a safe directory
+2026-11-29T08:01:36.1343391Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/blog/blog
+2026-11-29T08:01:36.1703117Z Deleting the contents of '/home/runner/work/blog/blog'
+2026-11-29T08:01:36.1705467Z ##[group]Determining repository object format
+2026-11-29T08:01:36.1706410Z ##[endgroup]
+2026-11-29T08:01:36.1706969Z ##[group]Initializing the repository
+2026-11-29T08:01:36.1710225Z [command]/usr/bin/git init /home/runner/work/blog/blog
+2026-11-29T08:01:36.2237626Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-11-29T08:01:36.2238632Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-11-29T08:01:36.2239243Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-11-29T08:01:36.2239617Z hint: call:
+2026-11-29T08:01:36.2239850Z hint:
+2026-11-29T08:01:36.2240161Z hint: 	git config --global init.defaultBranch <name>
+2026-11-29T08:01:36.2240485Z hint:
+2026-11-29T08:01:36.2240778Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-11-29T08:01:36.2241181Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-11-29T08:01:36.2241650Z hint:
+2026-11-29T08:01:36.2241896Z hint: 	git branch -m <name>
+2026-11-29T08:01:36.2242115Z hint:
+2026-11-29T08:01:36.2242446Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-11-29T08:01:36.2251379Z Initialized empty Git repository in /home/runner/work/blog/blog/.git/
+2026-11-29T08:01:36.2258207Z [command]/usr/bin/git remote add origin https://github.com/blablatdinov/blog
+2026-11-29T08:01:36.2308658Z ##[endgroup]
+2026-11-29T08:01:36.2309537Z ##[group]Disabling automatic garbage collection
+2026-11-29T08:01:36.2310750Z [command]/usr/bin/git config --local gc.auto 0
+2026-11-29T08:01:36.2333547Z ##[endgroup]
+2026-11-29T08:01:36.2333895Z ##[group]Setting up auth
+2026-11-29T08:01:36.2334269Z Removing SSH command configuration
+2026-11-29T08:01:36.2337549Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-29T08:01:36.2365053Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-29T08:01:36.6992888Z Removing HTTP extra header
+2026-11-29T08:01:36.6998011Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-29T08:01:36.7028350Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-29T08:01:36.7173330Z Removing includeIf entries pointing to credentials config files
+2026-11-29T08:01:36.7177369Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-29T08:01:36.7200448Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-11-29T08:01:36.7350715Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-a85b6d54-82a9-4e92-9c3d-6f948b37fd1a.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-11-29T08:01:36.7379856Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/blog/blog/.git.path /home/runner/work/_temp/git-credentials-a85b6d54-82a9-4e92-9c3d-6f948b37fd1a.config
+2026-11-29T08:01:36.7401280Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/blog/blog/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-a85b6d54-82a9-4e92-9c3d-6f948b37fd1a.config
+2026-11-29T08:01:36.7423965Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-a85b6d54-82a9-4e92-9c3d-6f948b37fd1a.config
+2026-11-29T08:01:36.7446704Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-a85b6d54-82a9-4e92-9c3d-6f948b37fd1a.config
+2026-11-29T08:01:36.7467042Z ##[endgroup]
+2026-11-29T08:01:36.7467492Z ##[group]Fetching the repository
+2026-11-29T08:01:36.7471791Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +e09c6afeb8c4a900c3cce981ef50e048b4adb8d2:refs/remotes/pull/16/merge
+2026-11-29T08:01:37.0325361Z From https://github.com/blablatdinov/blog
+2026-11-29T08:01:37.0349312Z  * [new ref]         e09c6afeb8c4a900c3cce981ef50e048b4adb8d2 -> pull/16/merge
+2026-11-29T08:01:37.0350838Z ##[endgroup]
+2026-11-29T08:01:37.0351420Z ##[group]Determining the checkout info
+2026-11-29T08:01:37.0352034Z ##[endgroup]
+2026-11-29T08:01:37.0352417Z [command]/usr/bin/git sparse-checkout disable
+2026-11-29T08:01:37.0418769Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-11-29T08:01:37.0420111Z ##[group]Checking out the ref
+2026-11-29T08:01:37.0424913Z [command]/usr/bin/git checkout --progress --force refs/remotes/pull/16/merge
+2026-11-29T08:01:37.0474195Z Note: switching to 'refs/remotes/pull/16/merge'.
+2026-11-29T08:01:37.0474565Z 
+2026-11-29T08:01:37.0474774Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-11-29T08:01:37.0475181Z changes and commit them, and you can discard any commits you make in this
+2026-11-29T08:01:37.0475596Z state without impacting any branches by switching back to a branch.
+2026-11-29T08:01:37.0475829Z 
+2026-11-29T08:01:37.0476022Z If you want to create a new branch to retain commits you create, you may
+2026-11-29T08:01:37.0476509Z do so (now or later) by using -c with the switch command. Example:
+2026-11-29T08:01:37.0476732Z 
+2026-11-29T08:01:37.0476863Z   git switch -c <new-branch-name>
+2026-11-29T08:01:37.0477045Z 
+2026-11-29T08:01:37.0477169Z Or undo this operation with:
+2026-11-29T08:01:37.0477328Z 
+2026-11-29T08:01:37.0477421Z   git switch -
+2026-11-29T08:01:37.0477575Z 
+2026-11-29T08:01:37.0477912Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-11-29T08:01:37.0478251Z 
+2026-11-29T08:01:37.0478592Z HEAD is now at e09c6af Merge 779f91be6a28e8c358f9b8ea2773497c7565091b into 4968bc48f04b9df4f00dfc4d05200f9ab0c16737
+2026-11-29T08:01:37.0500329Z ##[endgroup]
+2026-11-29T08:01:37.0513525Z [command]/usr/bin/git log -1 --format=%H
+2026-11-29T08:01:37.0531354Z e09c6afeb8c4a900c3cce981ef50e048b4adb8d2
+2026-11-29T08:01:37.0733825Z ##[group]Run ruby/setup-ruby@v1
+2026-11-29T08:01:37.0734078Z with:
+2026-11-29T08:01:37.0734286Z   ruby-version: 3.3
+2026-11-29T08:01:37.0734530Z   bundler-cache: false
+2026-11-29T08:01:37.0736429Z   token: ***
+2026-11-29T08:01:37.0736673Z ##[endgroup]
+2026-11-29T08:01:37.3298918Z ##[group]Modifying PATH
+2026-11-29T08:01:37.3299420Z Entries added to PATH to use selected Ruby:
+2026-11-29T08:01:37.3299735Z   /opt/hostedtoolcache/Ruby/3.3.14/x64/bin
+2026-11-29T08:01:37.3302261Z ##[endgroup]
+2026-11-29T08:01:37.3302659Z ##[group]Print Ruby version
+2026-11-29T08:01:37.3360533Z [command]/opt/hostedtoolcache/Ruby/3.3.14/x64/bin/ruby --version
+2026-11-29T08:01:37.7863123Z ruby 3.3.14 (2026-11-19 revision f4c37f481b) [x86_64-linux]
+2026-11-29T08:01:37.7886517Z Took   0.46 seconds
+2026-11-29T08:01:37.7887551Z ##[endgroup]
+2026-11-29T08:01:37.7888396Z ##[group]Installing Bundler
+2026-11-29T08:01:37.7893296Z Using Bundler 2.5.4 from Gemfile.lock BUNDLED WITH 2.5.4
+2026-11-29T08:01:37.7896941Z [command]/opt/hostedtoolcache/Ruby/3.3.14/x64/bin/gem install bundler -v 2.5.4
+2026-11-29T08:01:39.8267646Z Successfully installed bundler-2.5.4
+2026-11-29T08:01:39.8268369Z 1 gem installed
+2026-11-29T08:01:39.8298236Z Took   2.04 seconds
+2026-11-29T08:01:39.8299016Z ##[endgroup]
+2026-11-29T08:01:39.8385641Z ##[group]Run bundle update
+2026-11-29T08:01:39.8386023Z [36;1mbundle update[0m
+2026-11-29T08:01:40.2946367Z shell: /usr/bin/bash -e {0}
+2026-11-29T08:01:40.2946696Z ##[endgroup]
+2026-11-29T08:01:42.8769674Z Fetching gem metadata from https://rubygems.org/.........
+2026-11-29T08:01:42.8944943Z Resolving dependencies...
+2026-11-29T08:01:42.9453482Z Could not find compatible versions
+2026-11-29T08:01:42.9453999Z 
+2026-11-29T08:01:42.9455058Z Because rubocop-rspec >= 3.11.0 depends on rubocop ~> 1.92
+2026-11-29T08:01:42.9455676Z   and Gemfile depends on rubocop = 1.90.0,
+2026-11-29T08:01:42.9456066Z   rubocop-rspec >= 3.11.0 cannot be used.
+2026-11-29T08:01:42.9456551Z So, because Gemfile depends on rubocop-rspec = 3.11.0,
+2026-11-29T08:01:42.9456979Z   version solving has failed.
+2026-11-29T08:01:42.9781892Z ##[error]Process completed with exit code 6.
+2026-11-29T08:01:42.9895257Z Post job cleanup.
+2026-11-29T08:01:43.0566688Z [command]/usr/bin/git version
+2026-11-29T08:01:43.0609022Z git version 2.56.1
+2026-11-29T08:01:43.0622598Z Temporarily overriding HOME='/home/runner/work/_temp/0d1030cf-e546-4056-8e0a-df046c78cbc0' before making global git config changes
+2026-11-29T08:01:43.0625705Z Adding repository directory to the temporary git global config as a safe directory
+2026-11-29T08:01:43.0626470Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/blog/blog
+2026-11-29T08:01:43.0648528Z Removing SSH command configuration
+2026-11-29T08:01:43.0652808Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-29T08:01:43.0678259Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-29T08:01:43.0858745Z Removing HTTP extra header
+2026-11-29T08:01:43.0865668Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-29T08:01:43.0874188Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-29T08:01:43.1049603Z Removing includeIf entries pointing to credentials config files
+2026-11-29T08:01:43.1059021Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-29T08:01:43.1078866Z includeif.gitdir:/home/runner/work/blog/blog/.git.path
+2026-11-29T08:01:43.1085040Z includeif.gitdir:/home/runner/work/blog/blog/.git/worktrees/*.path
+2026-11-29T08:01:43.1085669Z includeif.gitdir:/github/workspace/.git.path
+2026-11-29T08:01:43.1086487Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-11-29T08:01:43.1088175Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/blog/blog/.git.path
+2026-11-29T08:01:43.1101774Z /home/runner/work/_temp/git-credentials-a85b6d54-82a9-4e92-9c3d-6f948b37fd1a.config
+2026-11-29T08:01:43.1107641Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/blog/blog/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-a85b6d54\-82a9\-4e92\-9c3d\-6f948b37fd1a\.config
+2026-11-29T08:01:43.1132413Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/blog/blog/.git/worktrees/*.path
+2026-11-29T08:01:43.1159076Z /home/runner/work/_temp/git-credentials-a85b6d54-82a9-4e92-9c3d-6f948b37fd1a.config
+2026-11-29T08:01:43.1161846Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/blog/blog/.git/worktrees/*.path \/home\/runner\/work\/_temp\/git\-credentials\-a85b6d54\-82a9\-4e92\-9c3d\-6f948b37fd1a\.config
+2026-11-29T08:01:43.1181365Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+2026-11-29T08:01:43.1196481Z /github/runner_temp/git-credentials-a85b6d54-82a9-4e92-9c3d-6f948b37fd1a.config
+2026-11-29T08:01:43.1201774Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-a85b6d54\-82a9\-4e92\-9c3d\-6f948b37fd1a\.config
+2026-11-29T08:01:43.1225944Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-11-29T08:01:43.1242408Z /github/runner_temp/git-credentials-a85b6d54-82a9-4e92-9c3d-6f948b37fd1a.config
+2026-11-29T08:01:43.1246537Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-a85b6d54\-82a9\-4e92\-9c3d\-6f948b37fd1a\.config
+2026-11-29T08:01:43.1269787Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-11-29T08:01:43.1424404Z Removing credentials config '/home/runner/work/_temp/git-credentials-a85b6d54-82a9-4e92-9c3d-6f948b37fd1a.config'
+2026-11-29T08:01:43.1525234Z Cleaning up orphan processes

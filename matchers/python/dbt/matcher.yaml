@@ -15,7 +15,7 @@ outputs:
     window: {after: 3}
   run:
     description: >-
-      The warehouse rejecting dbt's SQL - Database Error in model x, with the database's own
+      The warehouse rejecting dbt's SQL - Database (DuckDB: Runtime) Error in model x, with the database's own
       message under it: a missing column, a permission, a type that does not fit.
-    match: {regex: '%{HEAD}(Database Error in %{NODE} |%{OP}Database Error)'}
+    match: {regex: '%{HEAD}((Database|Runtime) Error in %{NODE} |%{OP}Database Error)'}
     window: {after: 4}

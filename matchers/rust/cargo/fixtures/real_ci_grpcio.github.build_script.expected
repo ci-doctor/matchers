@@ -1,0 +1,109 @@
+… [146 lines elided] …
+error: failed to run custom build command for `grpcio-sys v0.10.3+1.44.0-patched`
+Caused by:
+  process didn't exit successfully: `/home/runner/work/tidis/tidis/target/debug/build/grpcio-sys-0c32aa7aefa0ff59/build-script-build` (exit status: 101)
+  --- stdout
+  cargo:rerun-if-changed=grpc_wrap.cc
+  cargo:rerun-if-changed=grpc
+  cargo:rerun-if-env-changed=CARGO_CFG_TARGET_OS
+  cargo:rerun-if-env-changed=GRPCIO_SYS_USE_PKG_CONFIG
+  cargo:rerun-if-env-changed=CARGO_CFG_TARGET_OS  (×3)
+  cargo:rerun-if-env-changed=CXX
+  OPT_LEVEL = Some("0")
+  TARGET = Some("x86_64-unknown-linux-gnu")
+  HOST = Some("x86_64-unknown-linux-gnu")
+  CC_x86_64-unknown-linux-gnu = None
+  CC_x86_64_unknown_linux_gnu = None
+  HOST_CC = None
+  CC = None
+  CFLAGS_x86_64-unknown-linux-gnu = None
+  CFLAGS_x86_64_unknown_linux_gnu = None
+  HOST_CFLAGS = None
+  CFLAGS = None
+  CRATE_CC_NO_DEFAULTS = None
+  DEBUG = Some("true")
+  CARGO_CFG_TARGET_FEATURE = Some("fxsr,llvm14-builtins-abi,sse,sse2")
+  cargo:rustc-link-search=native=/home/runner/work/tidis/tidis/target/debug/build/libz-sys-8c34abcbaa56b496/out/build
+  cargo:rustc-link-search=native=/home/runner/work/tidis/tidis/target/debug/build/libz-sys-8c34abcbaa56b496/out/lib
+  CMAKE_TOOLCHAIN_FILE_x86_64-unknown-linux-gnu = None
+  CMAKE_TOOLCHAIN_FILE_x86_64_unknown_linux_gnu = None
+  HOST_CMAKE_TOOLCHAIN_FILE = None
+  CMAKE_TOOLCHAIN_FILE = None
+  CMAKE_GENERATOR_x86_64-unknown-linux-gnu = None
+  CMAKE_GENERATOR_x86_64_unknown_linux_gnu = None
+  HOST_CMAKE_GENERATOR = None
+  CMAKE_GENERATOR = None
+  CMAKE_PREFIX_PATH_x86_64-unknown-linux-gnu = None
+  CMAKE_PREFIX_PATH_x86_64_unknown_linux_gnu = None
+  HOST_CMAKE_PREFIX_PATH = None
+  CMAKE_PREFIX_PATH = Some("/home/runner/work/tidis/tidis/target/debug/build/libz-sys-8c34abcbaa56b496/out/build")
+  CMAKE_x86_64-unknown-linux-gnu = None
+  CMAKE_x86_64_unknown_linux_gnu = None
+  HOST_CMAKE = None
+  CMAKE = None
+  running: "cmake" "/home/runner/.cargo/registry/src/github.com-1ecc6299db9ec823/grpcio-sys-0.10.3+1.44.0-patched/grpc" "-DgRPC_INSTALL=false" "-DgRPC_BUILD_CSHARP_EXT=false" "-DgRPC_BUILD_CODEGEN=false" "-DgRPC_BENCHMARK_PROVIDER=none" "-DgRPC_SSL_PROVIDER=package" "-DgRPC_ZLIB_PROVIDER=package" "-DCMAKE_INSTALL_PREFIX=/home/runner/work/tidis/tidis/target/debug/build/grpcio-sys-71858695431adf71/out" "-DCMAKE_C_FLAGS= -ffunction-sections -fdata-sections -fPIC -m64" "-DCMAKE_C_COMPILER=/usr/bin/cc" "-DCMAKE_CXX_FLAGS= -ffunction-sections -fdata-sections -fPIC -m64" "-DCMAKE_CXX_COMPILER=/usr/bin/c++" "-DCMAKE_ASM_FLAGS= -ffunction-sections -fdata-sections -fPIC -m64" "-DCMAKE_ASM_COMPILER=/usr/bin/cc" "-DCMAKE_BUILD_TYPE=Debug"
+  -- The C compiler identification is GNU 15.2.0
+  -- The CXX compiler identification is GNU 15.2.0
+  -- Detecting C compiler ABI info
+  -- Detecting C compiler ABI info - done
+  -- Check for working C compiler: /usr/bin/cc - skipped
+  -- Detecting C compile features
+  -- Detecting C compile features - done
+  -- Detecting CXX compiler ABI info
+  -- Detecting CXX compiler ABI info - done
+  -- Check for working CXX compiler: /usr/bin/c++ - skipped
+  -- Detecting CXX compile features
+  -- Detecting CXX compile features - done
+  -- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+  -- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+  -- Found Threads: TRUE
+  -- Configuring incomplete, errors occurred!
+  --- stderr
+  CMake Warning (deprecated) at CMakeLists.txt:25 (cmake_minimum_required):
+    Compatibility with CMake < 3.10 will be removed from a future version of
+    CMake.
+    Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+    to tell CMake that the project requires at least <min> but has been updated
+    to work with policies introduced by <max> or earlier.
+  This warning is for project developers.  Use -Wno-author or -Wno-deprecated
+  to suppress it.
+  CMake Warning (deprecated) at third_party/abseil-cpp/CMakeLists.txt:22 (cmake_minimum_required):
+    Compatibility with CMake < 3.10 will be removed from a future version of
+    CMake.
+    Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+    to tell CMake that the project requires at least <min> but has been updated
+    to work with policies introduced by <max> or earlier.
+  This warning is for project developers.  Use -Wno-author or -Wno-deprecated
+  to suppress it.
+  CMake Warning at third_party/abseil-cpp/CMakeLists.txt:74 (message):
+    A future Abseil release will default ABSL_PROPAGATE_CXX_STD to ON for CMake
+    3.8 and up.  We recommend enabling this option to ensure your project still
+    builds correctly.
+  CMake Error at third_party/cares/cares/CMakeLists.txt:1 (CMAKE_MINIMUM_REQUIRED):
+    Compatibility with CMake < 3.5 has been removed from CMake.
+    Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+    to tell CMake that the project requires at least <min> but has been updated
+    to work with policies introduced by <max> or earlier.
+    Or, add -DCMAKE_POLICY_VERSION_MINIMUM=3.5 to try configuring anyway.
+  thread 'main' panicked at '
+  command did not execute successfully, got: exit status: 1
+  build script failed, must exit now', /home/runner/.cargo/registry/src/github.com-1ecc6299db9ec823/cmake-0.1.48/src/lib.rs:975:5
+  stack backtrace:
+     0: rust_begin_unwind
+               at /rustc/4d6d601c8a83284d6b23c253a3e2a060fd197316/library/std/src/panicking.rs:584:5
+     1: core::panicking::panic_fmt
+               at /rustc/4d6d601c8a83284d6b23c253a3e2a060fd197316/library/core/src/panicking.rs:142:14
+     2: cmake::fail
+               at /home/runner/.cargo/registry/src/github.com-1ecc6299db9ec823/cmake-0.1.48/src/lib.rs:975:5
+     3: cmake::run
+               at /home/runner/.cargo/registry/src/github.com-1ecc6299db9ec823/cmake-0.1.48/src/lib.rs:953:9
+     4: cmake::Config::build
+               at /home/runner/.cargo/registry/src/github.com-1ecc6299db9ec823/cmake-0.1.48/src/lib.rs:780:13
+     5: build_script_build::build_grpc
+               at ./build.rs:249:9
+     6: build_script_build::main
+               at ./build.rs:519:9
+     7: core::ops::function::FnOnce::call_once
+               at /rustc/4d6d601c8a83284d6b23c253a3e2a060fd197316/library/core/src/ops/function.rs:248:5
+  note: Some details are omitted, run with `RUST_BACKTRACE=full` for a verbose backtrace.
+… [19 lines elided] …
