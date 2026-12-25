@@ -1,0 +1,364 @@
+2026-12-24T07:12:17.6735361Z Current runner version: '2.338.2'
+2026-12-24T07:12:17.6764353Z ##[group]Runner Image Provisioner
+2026-12-24T07:12:17.6765616Z Hosted Compute Agent
+2026-12-24T07:12:17.6766160Z Version: 20261111.635
+2026-12-24T07:12:17.6767002Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-24T07:12:17.6767712Z Build Date: 2026-11-11T01:49:01Z
+2026-12-24T07:12:17.6768375Z Worker ID: {9bbeb6a3-9623-4493-aa9a-e345daad27a9}
+2026-12-24T07:12:17.6769079Z Region: eastus2
+2026-12-24T07:12:17.6769635Z Cloud: Azure
+2026-12-24T07:12:17.6770263Z ##[endgroup]
+2026-12-24T07:12:17.6772054Z ##[group]Operating System
+2026-12-24T07:12:17.6772681Z Ubuntu
+2026-12-24T07:12:17.6773405Z 24.04.5
+2026-12-24T07:12:17.6773909Z LTS
+2026-12-24T07:12:17.6774827Z ##[endgroup]
+2026-12-24T07:12:17.6775389Z ##[group]Runner Image
+2026-12-24T07:12:17.6776100Z Image: ubuntu-24.04
+2026-12-24T07:12:17.6776719Z Version: 20261129.29.1
+2026-12-24T07:12:17.6777990Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+2026-12-24T07:12:17.6779582Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+2026-12-24T07:12:17.6780653Z ##[endgroup]
+2026-12-24T07:12:17.6781998Z ##[group]GITHUB_TOKEN Permissions
+2026-12-24T07:12:17.6784800Z Contents: read
+2026-12-24T07:12:17.6785515Z Metadata: read
+2026-12-24T07:12:17.6786099Z ##[endgroup]
+2026-12-24T07:12:18.7606762Z Complete job name: VM integration (almalinux-10, systemd, runc)
+2026-12-24T07:12:18.8392810Z ##[group]Run set -x
+2026-12-24T07:12:18.8439693Z ##[endgroup]
+2026-12-24T07:12:18.9085227Z ##[group]Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+2026-12-24T07:12:18.9114476Z ##[endgroup]
+2026-12-24T07:12:19.1764906Z ##[endgroup]
+2026-12-24T07:12:19.1829328Z ##[endgroup]
+2026-12-24T07:12:19.1990198Z ##[endgroup]
+2026-12-24T07:12:19.2021305Z ##[endgroup]
+2026-12-24T07:12:19.2922431Z ##[endgroup]
+2026-12-24T07:12:19.9980240Z ##[endgroup]
+2026-12-24T07:12:19.9981901Z ##[endgroup]
+2026-12-24T07:12:20.3825377Z ##[endgroup]
+2026-12-24T07:12:20.4795481Z ##[endgroup]
+2026-12-24T07:12:20.5008122Z ##[group]Run lima-vm/lima-actions/setup@55627e31b78637bf254a8b2a14da8ea7d12564e5
+2026-12-24T07:12:20.5013521Z ##[endgroup]
+2026-12-24T07:12:20.5130000Z ##[group]Run set -eux -o pipefail
+2026-12-24T07:12:20.5169982Z ##[endgroup]
+2026-12-24T07:12:35.8883395Z ##[group]Run set -eux -o pipefail
+2026-12-24T07:12:35.8919529Z ##[endgroup]
+2026-12-24T07:12:42.2097339Z ##[group]Run set -eux -o pipefail
+2026-12-24T07:12:42.2129675Z ##[endgroup]
+2026-12-24T07:12:42.2305252Z ##[group]Run actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+2026-12-24T07:12:42.2309723Z ##[endgroup]
+2026-12-24T07:12:42.4382489Z ##[group]Run limactl start --plain --name=default --cpus=2 --memory=4 --disk=60 "template:$LIMA_TEMPLATE" || {
+2026-12-24T07:12:42.4413818Z ##[endgroup]
+2026-12-24T07:13:13.0257234Z ##[group]Run limactl cp -r . default:containerd
+2026-12-24T07:13:13.0287972Z ##[endgroup]
+2026-12-24T07:13:14.0474924Z ##[group]Run lima sudo RUNC_FLAVOR="$RUNC_FLAVOR" script/vm/provision.sh
+2026-12-24T07:13:14.0505105Z ##[endgroup]
+2026-12-24T07:18:31.1887414Z ##[group]Run lima sudo RUNC_FLAVOR="$RUNC_FLAVOR" script/vm/test-integration.sh
+2026-12-24T07:18:31.1925993Z ##[endgroup]
+2026-12-24T07:22:34.3560807Z ##[group]Run lima sudo CGROUP_DRIVER="$CGROUP_DRIVER" RUNC_FLAVOR="$RUNC_FLAVOR" script/vm/test-cri-integration.sh
+2026-12-24T07:22:34.3589379Z ##[endgroup]
+2026-12-24T07:27:15.3576506Z --- SKIP: TestNriPluginIdleDisconnect (0.00s)
+2026-12-24T07:27:15.3576955Z === RUN   TestNriPluginFailurePolicyPodTeardown
+2026-12-24T07:27:15.3577453Z     nri_test.go:65: SELinux relabeling is not supported for NRI yet
+2026-12-24T07:27:15.3578058Z --- SKIP: TestNriPluginFailurePolicyPodTeardown (0.00s)
+2026-12-24T07:27:15.3578595Z === RUN   TestNriPluginSynchronization
+2026-12-24T07:27:15.3579110Z     nri_test.go:65: SELinux relabeling is not supported for NRI yet
+2026-12-24T07:27:15.3579660Z --- SKIP: TestNriPluginSynchronization (0.00s)
+2026-12-24T07:27:15.3580141Z === RUN   TestNriMountInjection
+2026-12-24T07:27:15.3580612Z     nri_test.go:65: SELinux relabeling is not supported for NRI yet
+2026-12-24T07:27:15.3581152Z --- SKIP: TestNriMountInjection (0.00s)
+2026-12-24T07:27:15.3581604Z === RUN   TestNriEnvironmentInjection
+2026-12-24T07:27:15.3582096Z     nri_test.go:65: SELinux relabeling is not supported for NRI yet
+2026-12-24T07:27:15.3582592Z --- SKIP: TestNriEnvironmentInjection (0.00s)
+2026-12-24T07:27:15.3582969Z === RUN   TestNriAnnotationInjection
+2026-12-24T07:27:15.3583384Z     nri_test.go:65: SELinux relabeling is not supported for NRI yet
+2026-12-24T07:27:15.3584135Z --- SKIP: TestNriAnnotationInjection (0.00s)
+2026-12-24T07:27:15.3584662Z === RUN   TestNriLinuxDeviceInjection
+2026-12-24T07:27:15.3585103Z     nri_test.go:65: SELinux relabeling is not supported for NRI yet
+2026-12-24T07:27:15.3585563Z --- SKIP: TestNriLinuxDeviceInjection (0.00s)
+2026-12-24T07:27:15.3585972Z === RUN   TestNriLinuxCpusetAdjustment
+2026-12-24T07:27:15.3586408Z     nri_test.go:65: SELinux relabeling is not supported for NRI yet
+2026-12-24T07:27:15.3586869Z --- SKIP: TestNriLinuxCpusetAdjustment (0.00s)
+2026-12-24T07:27:15.3587297Z === RUN   TestNriLinuxMemsetAdjustment
+2026-12-24T07:27:15.3587735Z     nri_test.go:65: SELinux relabeling is not supported for NRI yet
+2026-12-24T07:27:15.3588204Z --- SKIP: TestNriLinuxMemsetAdjustment (0.00s)
+2026-12-24T07:27:15.3588653Z === RUN   TestNriLinuxCpusetAdjustmentUpdate
+2026-12-24T07:27:15.3589134Z     nri_test.go:65: SELinux relabeling is not supported for NRI yet
+2026-12-24T07:27:15.3589861Z --- SKIP: TestNriLinuxCpusetAdjustmentUpdate (0.00s)
+2026-12-24T07:27:15.3590264Z === RUN   TestNriLinuxMemsetAdjustmentUpdate
+2026-12-24T07:27:15.3590760Z     nri_test.go:65: SELinux relabeling is not supported for NRI yet
+2026-12-24T07:27:15.3591264Z --- SKIP: TestNriLinuxMemsetAdjustmentUpdate (0.00s)
+2026-12-24T07:27:15.3591698Z === RUN   TestNriUpdatePodSandbox
+2026-12-24T07:27:15.3592149Z     nri_test.go:65: SELinux relabeling is not supported for NRI yet
+2026-12-24T07:27:15.3592816Z --- SKIP: TestNriUpdatePodSandbox (0.00s)
+2026-12-24T07:27:15.3593245Z === RUN   TestUpdatePodSandboxWithRestart
+2026-12-24T07:27:15.3593695Z     nri_test.go:65: SELinux relabeling is not supported for NRI yet
+2026-12-24T07:27:15.3594192Z --- SKIP: TestUpdatePodSandboxWithRestart (0.00s)
+2026-12-24T07:27:15.3594877Z === RUN   TestNriPluginContainerdRestart
+2026-12-24T07:27:15.3595373Z     nri_test.go:65: SELinux relabeling is not supported for NRI yet
+2026-12-24T07:27:15.3595889Z --- SKIP: TestNriPluginContainerdRestart (0.00s)
+2026-12-24T07:27:15.3596312Z === RUN   TestOOMEventMonitor
+2026-12-24T07:27:15.5621773Z time="2026-12-24T07:27:15Z" level=info msg="CRI is ready at /tmp/TestOOMEventMonitor1980722869/001/containerd.sock: containerd 97eb607 (CRI v1)"
+2026-12-24T07:27:15.5629828Z     release_upgrade_linux_test.go:735: Pulling image "ghcr.io/containerd/busybox:1.36"
+2026-12-24T07:27:16.7212442Z     oom_linux_test.go:57: Creating 8 pod sandboxes
+2026-12-24T07:27:18.3253502Z     oom_linux_test.go:72: Creating 8 running container and wait for them OOMKilled
+2026-12-24T07:27:19.8287317Z     oom_linux_test.go:72: Creating 8 running container and wait for them OOMKilled
+2026-12-24T07:27:21.2970807Z     oom_linux_test.go:72: Creating 8 running container and wait for them OOMKilled
+2026-12-24T07:27:22.6059992Z     oom_linux_test.go:72: Creating 8 running container and wait for them OOMKilled
+2026-12-24T07:27:23.9041722Z     oom_linux_test.go:72: Creating 8 running container and wait for them OOMKilled
+2026-12-24T07:27:25.3553700Z     oom_linux_test.go:72: Creating 8 running container and wait for them OOMKilled
+2026-12-24T07:27:26.7424409Z     oom_linux_test.go:72: Creating 8 running container and wait for them OOMKilled
+2026-12-24T07:27:28.0221500Z     oom_linux_test.go:72: Creating 8 running container and wait for them OOMKilled
+2026-12-24T07:27:29.3376632Z     oom_linux_test.go:72: Creating 8 running container and wait for them OOMKilled
+2026-12-24T07:27:30.8077512Z     oom_linux_test.go:72: Creating 8 running container and wait for them OOMKilled
+2026-12-24T07:27:32.2365075Z     release_upgrade_linux_test.go:702: Stopping pod 7228e6535e44a4723aa52477a34e1d57d75db2a4a7c49b67344986a8dc9be0ba
+2026-12-24T07:27:32.2681870Z     release_upgrade_linux_test.go:705: Removing pod 7228e6535e44a4723aa52477a34e1d57d75db2a4a7c49b67344986a8dc9be0ba
+2026-12-24T07:27:32.2733697Z     release_upgrade_linux_test.go:702: Stopping pod ef13f3ed1255ffb24f219672c14e470760f5df311d4416af3c5872ac25f7e6f1
+2026-12-24T07:27:32.3037515Z     release_upgrade_linux_test.go:705: Removing pod ef13f3ed1255ffb24f219672c14e470760f5df311d4416af3c5872ac25f7e6f1
+2026-12-24T07:27:32.3081096Z     release_upgrade_linux_test.go:702: Stopping pod 524237f4b1a62a53074476ceeb6e8c5e2a968dbee315aef61bce4067170f5f0f
+2026-12-24T07:27:32.3370196Z     release_upgrade_linux_test.go:705: Removing pod 524237f4b1a62a53074476ceeb6e8c5e2a968dbee315aef61bce4067170f5f0f
+2026-12-24T07:27:32.3436341Z     release_upgrade_linux_test.go:702: Stopping pod 49379e4fa84f957a876e02a3f6bbfa427bcced96d3c7fa048521bfd1a5e16af5
+2026-12-24T07:27:32.3718309Z     release_upgrade_linux_test.go:705: Removing pod 49379e4fa84f957a876e02a3f6bbfa427bcced96d3c7fa048521bfd1a5e16af5
+2026-12-24T07:27:32.3762015Z     release_upgrade_linux_test.go:702: Stopping pod 8598e84bb2aef10dfc80e6fe2e9fa973a4488f45e30cebb25c8279b12b9dcb31
+2026-12-24T07:27:32.4028690Z     release_upgrade_linux_test.go:705: Removing pod 8598e84bb2aef10dfc80e6fe2e9fa973a4488f45e30cebb25c8279b12b9dcb31
+2026-12-24T07:27:32.4091175Z     release_upgrade_linux_test.go:702: Stopping pod 6a2523dc3fbe134ec7729a02db0169612cf1137f62df6aaafcdab391280b7eeb
+2026-12-24T07:27:32.4380039Z     release_upgrade_linux_test.go:705: Removing pod 6a2523dc3fbe134ec7729a02db0169612cf1137f62df6aaafcdab391280b7eeb
+2026-12-24T07:27:32.4423924Z     release_upgrade_linux_test.go:702: Stopping pod 7f92c6cf26fffff1635892e7b8f336d93037bd25776a641828f32557d528ec63
+2026-12-24T07:27:32.4680921Z     release_upgrade_linux_test.go:705: Removing pod 7f92c6cf26fffff1635892e7b8f336d93037bd25776a641828f32557d528ec63
+2026-12-24T07:27:32.4725382Z     release_upgrade_linux_test.go:702: Stopping pod 6acb27b4ca4759c4d271426297ed54aba03fd34d7f084ad6d9de44960fe3c43f
+2026-12-24T07:27:32.4995804Z     release_upgrade_linux_test.go:705: Removing pod 6acb27b4ca4759c4d271426297ed54aba03fd34d7f084ad6d9de44960fe3c43f
+2026-12-24T07:27:32.5318880Z --- PASS: TestOOMEventMonitor (17.17s)
+2026-12-24T07:27:32.5319374Z === RUN   TestPodDualStack
+2026-12-24T07:27:32.5319837Z     pod_dualstack_test.go:37: Create a sandbox
+2026-12-24T07:27:32.6894393Z     main_test.go:893: Image "ghcr.io/containerd/busybox:1.36" already exists, not pulling.
+2026-12-24T07:27:32.6895172Z     pod_dualstack_test.go:47: Create a container to print env
+2026-12-24T07:27:32.6988667Z     pod_dualstack_test.go:63: Start the container
+2026-12-24T07:27:32.7404881Z     pod_dualstack_test.go:66: Wait for container to finish running
+2026-12-24T07:27:33.7431086Z     pod_dualstack_test.go:100: Dualstack should be enabled
+2026-12-24T07:27:33.8809250Z --- PASS: TestPodDualStack (1.35s)
+2026-12-24T07:27:33.8809714Z === RUN   TestPodHostname
+2026-12-24T07:27:33.8810108Z === RUN   TestPodHostname/regular_pod_with_custom_hostname
+2026-12-24T07:27:33.8810459Z     pod_hostname_test.go:74: Create a sandbox with hostname
+2026-12-24T07:27:34.0063270Z     main_test.go:893: Image "ghcr.io/containerd/busybox:1.36" already exists, not pulling.
+2026-12-24T07:27:34.0063973Z     pod_hostname_test.go:99: Create a container to print env
+2026-12-24T07:27:34.0143585Z     pod_hostname_test.go:110: Start the container
+2026-12-24T07:27:34.0612465Z     pod_hostname_test.go:113: Wait for container to finish running
+2026-12-24T07:27:35.0631868Z     pod_hostname_test.go:128: Search hostname env in container log
+2026-12-24T07:27:35.0632524Z     pod_hostname_test.go:135: Search /etc/hostname content in container log
+2026-12-24T07:27:35.1922014Z === RUN   TestPodHostname/host_network_pod_without_custom_hostname
+2026-12-24T07:27:35.1923100Z     pod_hostname_test.go:74: Create a sandbox with hostname
+2026-12-24T07:27:35.2470755Z     main_test.go:893: Image "ghcr.io/containerd/busybox:1.36" already exists, not pulling.
+2026-12-24T07:27:35.2471494Z     pod_hostname_test.go:99: Create a container to print env
+2026-12-24T07:27:35.2541904Z     pod_hostname_test.go:110: Start the container
+2026-12-24T07:27:35.2961248Z     pod_hostname_test.go:113: Wait for container to finish running
+2026-12-24T07:27:36.2977858Z     pod_hostname_test.go:128: Search hostname env in container log
+2026-12-24T07:27:36.2978703Z     pod_hostname_test.go:135: Search /etc/hostname content in container log
+2026-12-24T07:27:36.3442128Z === RUN   TestPodHostname/host_network_pod_with_custom_hostname_should_fail
+2026-12-24T07:27:36.3442899Z     pod_hostname_test.go:74: Create a sandbox with hostname
+2026-12-24T07:31:56.1843907Z ##[group]Run lima sudo GITHUB_ACTIONS="$GITHUB_ACTIONS" CGROUP_DRIVER="$CGROUP_DRIVER" script/vm/test-cri.sh
+2026-12-24T07:31:56.1873084Z ##[endgroup]
+2026-12-24T07:31:56.3547425Z + [[ 0 != \0 ]]
+2026-12-24T07:31:56.3552783Z +++ dirname -- script/vm/test-cri.sh
+2026-12-24T07:31:56.3557215Z ++ cd -- script/vm
+2026-12-24T07:31:56.3563737Z ++ pwd -P
+2026-12-24T07:31:56.3564303Z + script_dir=/go/src/github.com/containerd/containerd/script/vm
+2026-12-24T07:31:56.3566017Z ++ cd -- /go/src/github.com/containerd/containerd/script/vm/../..
+2026-12-24T07:31:56.3570249Z ++ pwd -P
+2026-12-24T07:31:56.3570971Z + containerd_dir=/go/src/github.com/containerd/containerd
+2026-12-24T07:31:56.3571766Z + : systemd
+2026-12-24T07:31:56.3572279Z + : ''
+2026-12-24T07:31:56.3572691Z + : podsandbox
+2026-12-24T07:31:56.3573102Z + [[ podsandbox != podsandbox ]]
+2026-12-24T07:31:56.3573569Z + export GOPATH=/go
+2026-12-24T07:31:56.3574010Z + GOPATH=/go
+2026-12-24T07:31:56.3574903Z + export PATH=/usr/local/go/bin:/go/bin:/usr/local/bin:/usr/local/sbin:/sbin:/bin:/usr/sbin:/usr/bin
+2026-12-24T07:31:56.3575805Z + PATH=/usr/local/go/bin:/go/bin:/usr/local/bin:/usr/local/sbin:/sbin:/bin:/usr/sbin:/usr/bin
+2026-12-24T07:31:56.3576830Z + systemctl disable --now containerd
+2026-12-24T07:31:56.3667219Z Failed to disable unit: Unit containerd.service does not exist
+2026-12-24T07:31:56.3675719Z + true
+2026-12-24T07:31:56.3676572Z + rm -rf /var/lib/containerd /run/containerd
+2026-12-24T07:31:56.3682224Z + config=/etc/containerd/config.toml
+2026-12-24T07:31:56.3682663Z + trap cleanup EXIT
+2026-12-24T07:31:56.3682979Z + [[ podsandbox == shim ]]
+2026-12-24T07:31:56.3686782Z ++ getenforce
+2026-12-24T07:31:56.3704042Z + selinux=Enforcing
+2026-12-24T07:31:56.3704425Z + [[ Enforcing == Enforcing ]]
+2026-12-24T07:31:56.3705372Z + setenforce 0
+2026-12-24T07:31:56.3846489Z + systemctl enable --now /go/src/github.com/containerd/containerd/containerd.service
+2026-12-24T07:31:56.3905331Z Created symlink '/etc/systemd/system/containerd.service' → '/go/src/github.com/containerd/containerd/containerd.service'.
+2026-12-24T07:31:56.3907414Z Created symlink '/etc/systemd/system/multi-user.target.wants/containerd.service' → '/go/src/github.com/containerd/containerd/containerd.service'.
+2026-12-24T07:31:56.6819584Z + [[ Enforcing == Enforcing ]]
+2026-12-24T07:31:56.6820027Z + setenforce 1
+2026-12-24T07:31:56.6980379Z + ctr version
+2026-12-24T07:31:56.7195705Z Client:
+2026-12-24T07:31:56.7196035Z   Version:  97eb607
+2026-12-24T07:31:56.7196308Z   Revision: 97eb607c5fc966c3b69530df769827a0fa510f4e
+2026-12-24T07:31:56.7196603Z   Go version: go1.27.5
+2026-12-24T07:31:56.7196744Z 
+2026-12-24T07:31:56.7235609Z Server:
+2026-12-24T07:31:56.7235879Z   Version:  97eb607
+2026-12-24T07:31:56.7236233Z   Revision: 97eb607c5fc966c3b69530df769827a0fa510f4e
+2026-12-24T07:31:56.7242175Z   UUID: c53b877a-eb85-4003-aa0a-aa499653bde6
+2026-12-24T07:31:56.7253421Z + skip_tests=('HostIpc is true')
+2026-12-24T07:31:56.7254009Z + [[ systemd == \s\y\s\t\e\m\d ]]
+2026-12-24T07:31:56.7254716Z + skip_tests+=("should terminate with exitCode 137 and reason OOMKilled")
+2026-12-24T07:31:56.7257836Z ++ IFS='|'
+2026-12-24T07:31:56.7258343Z ++ echo 'HostIpc is true|should terminate with exitCode 137 and reason OOMKilled'
+2026-12-24T07:31:56.7260245Z + skip_test_args='HostIpc is true|should terminate with exitCode 137 and reason OOMKilled'
+2026-12-24T07:31:56.7263178Z ++ nproc
+2026-12-24T07:31:56.7285651Z + ginkgo_procs=4
+2026-12-24T07:31:56.7286772Z + critest_args=(--parallel="${ginkgo_procs}" --ginkgo.skip="${skip_test_args}")
+2026-12-24T07:31:56.7287343Z + [[ -n '' ]]
+2026-12-24T07:31:56.7287866Z + critest --parallel=4 '--ginkgo.skip=HostIpc is true|should terminate with exitCode 137 and reason OOMKilled'
+2026-12-24T07:31:56.7375830Z critest version: 1.38.0
+2026-12-24T07:39:35.3628505Z 
+2026-12-24T07:39:35.3629765Z [38;5;10m[1mRan 151 of 186 Specs in 458.570 seconds[0m
+2026-12-24T07:39:35.3631007Z [38;5;10m[1mSUCCESS![0m -- [38;5;10m[1m151 Passed[0m | [38;5;9m[1m0 Failed[0m | [38;5;11m[1m0 Pending[0m | [38;5;14m[1m35 Skipped[0m
+2026-12-24T07:39:35.3631660Z 
+2026-12-24T07:39:35.3631805Z 
+2026-12-24T07:39:35.3632140Z Ginkgo ran 1 suite in 7m38.61433539s
+2026-12-24T07:39:35.3632583Z Test Suite Passed
+2026-12-24T07:39:35.3639491Z PASS
+2026-12-24T07:39:35.3706150Z + cleanup
+2026-12-24T07:39:35.3706684Z + local status=0
+2026-12-24T07:39:35.3707356Z + [[ -f /etc/containerd/config.toml.orig ]]
+2026-12-24T07:39:35.3711007Z + journalctl -u containerd
+2026-12-24T07:39:35.9886034Z + [[ 0 != 0 ]]
+2026-12-24T07:39:35.9886329Z + systemctl stop containerd
+2026-12-24T07:39:36.1541244Z ##[group]Run lima sudo GITHUB_ACTIONS="$GITHUB_ACTIONS" CGROUP_DRIVER="$CGROUP_DRIVER" SANDBOXER=shim script/vm/test-cri.sh
+2026-12-24T07:39:36.1541902Z [36;1mlima sudo GITHUB_ACTIONS="$GITHUB_ACTIONS" CGROUP_DRIVER="$CGROUP_DRIVER" SANDBOXER=shim script/vm/test-cri.sh[0m
+2026-12-24T07:39:36.1566714Z shell: /usr/bin/bash -e {0}
+2026-12-24T07:39:36.1566964Z env:
+2026-12-24T07:39:36.1567146Z   GOTOOLCHAIN: local
+2026-12-24T07:39:36.1567360Z   LIMA_TEMPLATE: almalinux-10
+2026-12-24T07:39:36.1567582Z   CGROUP_DRIVER: systemd
+2026-12-24T07:39:36.1567878Z   RUNC_FLAVOR: runc
+2026-12-24T07:39:36.1568107Z   LIMA_WORKDIR: /go/src/github.com/containerd/containerd
+2026-12-24T07:39:36.1568385Z ##[endgroup]
+2026-12-24T07:39:36.3685702Z ++ id -u
+2026-12-24T07:39:36.3708255Z + [[ 0 != \0 ]]
+2026-12-24T07:39:36.3714429Z +++ dirname -- script/vm/test-cri.sh
+2026-12-24T07:39:36.3750658Z ++ cd -- script/vm
+2026-12-24T07:39:36.3805612Z ++ pwd -P
+2026-12-24T07:39:36.3806329Z + script_dir=/go/src/github.com/containerd/containerd/script/vm
+2026-12-24T07:39:36.3807121Z ++ cd -- /go/src/github.com/containerd/containerd/script/vm/../..
+2026-12-24T07:39:36.3807542Z ++ pwd -P
+2026-12-24T07:39:36.3807860Z + containerd_dir=/go/src/github.com/containerd/containerd
+2026-12-24T07:39:36.3808232Z + : systemd
+2026-12-24T07:39:36.3808473Z + : ''
+2026-12-24T07:39:36.3808672Z + : shim
+2026-12-24T07:39:36.3808904Z + [[ shim != podsandbox ]]
+2026-12-24T07:39:36.3809182Z + [[ shim != shim ]]
+2026-12-24T07:39:36.3809454Z + export GOPATH=/go
+2026-12-24T07:39:36.3809951Z + GOPATH=/go
+2026-12-24T07:39:36.3810452Z + export PATH=/usr/local/go/bin:/go/bin:/usr/local/bin:/usr/local/sbin:/sbin:/bin:/usr/sbin:/usr/bin
+2026-12-24T07:39:36.3811199Z + PATH=/usr/local/go/bin:/go/bin:/usr/local/bin:/usr/local/sbin:/sbin:/bin:/usr/sbin:/usr/bin
+2026-12-24T07:39:36.3811739Z + systemctl disable --now containerd
+2026-12-24T07:39:36.3847585Z Failed to disable unit: Access denied
+2026-12-24T07:39:36.3848464Z + true
+2026-12-24T07:39:36.3848913Z + rm -rf /var/lib/containerd /run/containerd
+2026-12-24T07:39:36.7611273Z + config=/etc/containerd/config.toml
+2026-12-24T07:39:36.7611719Z + trap cleanup EXIT
+2026-12-24T07:39:36.7611993Z + [[ shim == shim ]]
+2026-12-24T07:39:36.7615756Z ++ type -p containerd-shim-sandboxed-runc-v2
+2026-12-24T07:39:36.7637655Z + shim=/usr/local/bin/containerd-shim-sandboxed-runc-v2
+2026-12-24T07:39:36.7639300Z + cp /etc/containerd/config.toml /etc/containerd/config.toml.orig
+2026-12-24T07:39:36.7688665Z + cat
+2026-12-24T07:39:36.7701615Z + [[ systemd == \s\y\s\t\e\m\d ]]
+2026-12-24T07:39:36.7701878Z + cat
+2026-12-24T07:39:36.7720324Z ++ getenforce
+2026-12-24T07:39:36.7738258Z + selinux=Enforcing
+2026-12-24T07:39:36.7738639Z + [[ Enforcing == Enforcing ]]
+2026-12-24T07:39:36.7739095Z + setenforce 0
+2026-12-24T07:39:36.7866345Z + systemctl enable --now /go/src/github.com/containerd/containerd/containerd.service
+2026-12-24T07:39:37.1818132Z + [[ Enforcing == Enforcing ]]
+2026-12-24T07:39:37.1818631Z + setenforce 1
+2026-12-24T07:39:37.1986585Z + ctr version
+2026-12-24T07:39:37.2173751Z Client:
+2026-12-24T07:39:37.2174033Z   Version:  97eb607
+2026-12-24T07:39:37.2174384Z   Revision: 97eb607c5fc966c3b69530df769827a0fa510f4e
+2026-12-24T07:39:37.2175031Z   Go version: go1.27.5
+2026-12-24T07:39:37.2175203Z 
+2026-12-24T07:39:37.2205683Z Server:
+2026-12-24T07:39:37.2205973Z   Version:  97eb607
+2026-12-24T07:39:37.2206427Z   Revision: 97eb607c5fc966c3b69530df769827a0fa510f4e
+2026-12-24T07:39:37.2215806Z   UUID: 5db94db9-5e8e-47c4-bb98-5469b43fe909
+2026-12-24T07:39:37.2219603Z + skip_tests=('HostIpc is true')
+2026-12-24T07:39:37.2219989Z + [[ systemd == \s\y\s\t\e\m\d ]]
+2026-12-24T07:39:37.2220430Z + skip_tests+=("should terminate with exitCode 137 and reason OOMKilled")
+2026-12-24T07:39:37.2223279Z ++ IFS='|'
+2026-12-24T07:39:37.2223692Z ++ echo 'HostIpc is true|should terminate with exitCode 137 and reason OOMKilled'
+2026-12-24T07:39:37.2226395Z + skip_test_args='HostIpc is true|should terminate with exitCode 137 and reason OOMKilled'
+2026-12-24T07:39:37.2230289Z ++ nproc
+2026-12-24T07:39:37.2250312Z + ginkgo_procs=4
+2026-12-24T07:39:37.2251164Z + critest_args=(--parallel="${ginkgo_procs}" --ginkgo.skip="${skip_test_args}")
+2026-12-24T07:39:37.2251633Z + [[ -n '' ]]
+2026-12-24T07:39:37.2252150Z + critest --parallel=4 '--ginkgo.skip=HostIpc is true|should terminate with exitCode 137 and reason OOMKilled'
+2026-12-24T07:39:37.2341473Z critest version: 1.38.0
+2026-12-24T07:41:34.7965799Z 
+2026-12-24T07:41:34.7966806Z [38;5;9m[1mSummarizing 1 Failure:[0m
+2026-12-24T07:41:34.7967990Z   [38;5;9m[FAIL][0m [0m[k8s.io] CRI list streaming [38;5;9m[1m[It] should list more than 5000 containers beyond the unary message size limit [Conformance][0m [38;5;204m[Serial, Slow][0m
+2026-12-24T07:41:34.7969406Z   [38;5;243msigs.k8s.io/cri-tools/pkg/validate/streaming_list.go:242[0m
+2026-12-24T07:41:34.7969751Z 
+2026-12-24T07:41:34.7970542Z [38;5;9m[1mRan 151 of 186 Specs in 117.510 seconds[0m
+2026-12-24T07:41:34.7971353Z [38;5;9m[1mFAIL![0m -- [38;5;10m[1m150 Passed[0m | [38;5;9m[1m1 Failed[0m | [38;5;11m[1m0 Pending[0m | [38;5;14m[1m35 Skipped[0m
+2026-12-24T07:41:34.7991250Z 
+2026-12-24T07:41:34.7991385Z 
+2026-12-24T07:41:34.7991836Z Ginkgo ran 1 suite in 1m57.549212965s
+2026-12-24T07:41:34.7992051Z 
+2026-12-24T07:41:34.7992148Z Test Suite Failed
+2026-12-24T07:41:34.8013570Z --- FAIL: TestCRISuite (117.57s)
+2026-12-24T07:41:34.8014308Z     cri_test.go:217: critest path: /usr/local/bin/critest
+2026-12-24T07:41:34.8015145Z     cri_test.go:217: Failed to run tests in parallel: exit status 1
+2026-12-24T07:41:34.8015977Z FAIL
+2026-12-24T07:41:34.8023335Z + cleanup
+2026-12-24T07:41:34.8023643Z + local status=1
+2026-12-24T07:41:34.8024014Z + [[ -f /etc/containerd/config.toml.orig ]]
+2026-12-24T07:41:34.8025360Z + mv /etc/containerd/config.toml.orig /etc/containerd/config.toml
+2026-12-24T07:41:34.8070286Z + journalctl -u containerd
+2026-12-24T07:41:35.5425080Z + [[ 1 != 0 ]]
+2026-12-24T07:41:35.5425541Z + echo ::group::containerd logs
+2026-12-24T07:41:35.5425951Z + [[ -n true ]]
+2026-12-24T07:41:35.5427549Z ##[group]containerd logs
+2026-12-24T07:41:35.5436002Z + echo 'Last 200 lines. See containerd.log in the job'\''s artifact for the rest.'
+2026-12-24T07:41:35.5436674Z Last 200 lines. See containerd.log in the job's artifact for the rest.
+2026-12-24T07:41:35.5437314Z + tail -n 200 /tmp/containerd.log
+2026-12-24T07:41:35.5493386Z + echo ::endgroup::
+2026-12-24T07:41:35.5493663Z + systemctl stop containerd
+2026-12-24T07:41:35.5494834Z Dec 24 07:41:33 lima-default containerd[412435]: time="2026-12-24T07:41:33.910956206Z" level=info msg="TearDown network for sandbox \"d491d78c204a871fb3c53d00b96cd0c13f88626ae5330b55f95c41f437aabb83\" successfully"
+2026-12-24T07:41:35.5496700Z Dec 24 07:41:33 lima-default containerd[412435]: time="2026-12-24T07:41:33.910999881Z" level=info msg="StopPodSandbox for \"d491d78c204a871fb3c53d00b96cd0c13f88626ae5330b55f95c41f437aabb83\" returns successfully"
+2026-12-24T07:41:35.5497765Z Dec 24 07:41:33 lima-default containerd[412435]: time="2026-12-24T07:41:33.912076626Z" level=info msg="RemovePodSandbox for \"d491d78c204a871fb3c53d00b96cd0c13f88626ae5330b55f95c41f437aabb83\""
+2026-12-24T07:41:35.5498769Z Dec 24 07:41:33 lima-default containerd[412435]: time="2026-12-24T07:41:33.912106170Z" level=info msg="Forcibly stopping sandbox \"d491d78c204a871fb3c53d00b96cd0c13f88626ae5330b55f95c41f437aabb83\""
+2026-12-24T07:41:35.5500752Z Dec 24 07:41:33 lima-default containerd[412435]: time="2026-12-24T07:41:33.926326009Z" level=warning msg="warnings while cleaning up dead shim" id=cac7ac39a20cfa46b3c2593c49fc1a8ad6164aa20d5d0e01d1675bb25f645db5 namespace=k8s.io warnings="time=\"2026-12-24T07:41:33Z\" level=warning msg=\"failed to read init pid file\" error=\"open /run/containerd/io.containerd.sandbox.controller.v1.shim/k8s.io/cac7ac39a20cfa46b3c2593c49fc1a8ad6164aa20d5d0e01d1675bb25f645db5/init.pid: no such file or directory\" runtime=io.containerd.runc.v2\n"
+2026-12-24T07:41:35.5503034Z Dec 24 07:41:33 lima-default containerd[412435]: time="2026-12-24T07:41:33.928752371Z" level=info msg="RemovePodSandbox \"cac7ac39a20cfa46b3c2593c49fc1a8ad6164aa20d5d0e01d1675bb25f645db5\" returns successfully"
+2026-12-24T07:41:35.5504386Z Dec 24 07:41:33 lima-default containerd[412435]: time="2026-12-24T07:41:33.929388331Z" level=info msg="StopPodSandbox for \"3867e5793f81396bdca7c48b83f203df2d09f3b659b3caeba7d3c3ef86e363f7\""
+2026-12-24T07:41:35.5505630Z Dec 24 07:41:33 lima-default containerd[412435]: time="2026-12-24T07:41:33.930391790Z" level=info msg="TearDown network for sandbox \"d2cec721da0d9ac87f5c2baae22611a5e68c497af26cb952787d87be5a523a1c\" successfully"
+2026-12-24T07:41:35.5506952Z Dec 24 07:41:33 lima-default containerd[412435]: time="2026-12-24T07:41:33.932173672Z" level=info msg="shim disconnected" id=d2cec721da0d9ac87f5c2baae22611a5e68c497af26cb952787d87be5a523a1c namespace=k8s.io
+2026-12-24T07:41:35.5508109Z Dec 24 07:41:33 lima-default containerd[412435]: time="2026-12-24T07:41:33.932357147Z" level=info msg="cleaning up after shim disconnected" id=d2cec721da0d9ac87f5c2baae22611a5e68c497af26cb952787d87be5a523a1c namespace=k8s.io
+2026-12-24T07:41:35.5509224Z Dec 24 07:41:33 lima-default containerd[412435]: time="2026-12-24T07:41:33.932394091Z" level=info msg="cleaning up dead shim" id=d2cec721da0d9ac87f5c2baae22611a5e68c497af26cb952787d87be5a523a1c namespace=k8s.io
+2026-12-24T07:41:35.5510580Z Dec 24 07:41:33 lima-default containerd[412435]: time="2026-12-24T07:41:33.937055446Z" level=info msg="received sandbox container exit event sandbox_id:\"3867e5793f81396bdca7c48b83f203df2d09f3b659b3caeba7d3c3ef86e363f7\" exit_status:137 exited_at:{seconds:1798098093 nanos:933763300}" monitor_name=criService
+2026-12-24T07:41:35.5511973Z Dec 24 07:41:33 lima-default containerd[412435]: time="2026-12-24T07:41:33.960628190Z" level=info msg="TearDown network for sandbox \"d491d78c204a871fb3c53d00b96cd0c13f88626ae5330b55f95c41f437aabb83\" successfully"
+2026-12-24T07:41:35.5831760Z ##[endgroup]
+2026-12-24T07:41:35.5842350Z ##[error]Process completed with exit code 1.
+2026-12-24T07:41:35.5894080Z ##[group]Run mkdir -p report
+2026-12-24T07:41:35.5922156Z ##[endgroup]
+2026-12-24T07:41:36.8510327Z ##[group]Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+2026-12-24T07:41:36.8513918Z ##[endgroup]
+2026-12-24T07:41:37.9993252Z ##[group]Run lima sudo dmesg -T -f kern
+2026-12-24T07:41:38.0021305Z ##[endgroup]
+2026-12-24T07:41:38.2915379Z Post job cleanup.
+2026-12-24T07:41:38.3846272Z Temporarily overriding HOME='/home/runner/work/_temp/4d092d3a-5c89-474e-84b0-faf78751cfb6' before making global git config changes
+2026-12-24T07:41:38.3846561Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-24T07:41:38.3851393Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/containerd/containerd
+2026-12-24T07:41:38.3879822Z Removing SSH command configuration
+2026-12-24T07:41:38.3887295Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-24T07:41:38.3920244Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-24T07:41:38.4140792Z Removing HTTP extra header
+2026-12-24T07:41:38.4147658Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-24T07:41:38.4181443Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-24T07:41:38.4389407Z Removing includeIf entries pointing to credentials config files
+2026-12-24T07:41:38.4395283Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-24T07:41:38.4424053Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-24T07:41:38.4752061Z Cleaning up orphan processes
+2026-12-24T07:41:38.4964342Z Terminate orphan process: pid (3405) (limactl)
+2026-12-24T07:41:38.4988775Z Terminate orphan process: pid (3426) (qemu-system-x86_64)

@@ -1,0 +1,610 @@
+﻿2026-12-14T17:00:13.4153146Z Current runner version: '2.338.2'
+2026-12-14T17:00:13.4179349Z ##[group]Runner Image Provisioner
+2026-12-14T17:00:13.4180219Z Hosted Compute Agent
+2026-12-14T17:00:13.4180806Z Version: 20261111.635
+2026-12-14T17:00:13.4181569Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-14T17:00:13.4182343Z Build Date: 2026-11-11T01:49:01Z
+2026-12-14T17:00:13.4183059Z Worker ID: {778b10ce-7921-466f-bd42-6c8d76eee841}
+2026-12-14T17:00:13.4183791Z Region: southcentralus
+2026-12-14T17:00:13.4184357Z Cloud: Azure
+2026-12-14T17:00:13.4185331Z ##[endgroup]
+2026-12-14T17:00:13.4187300Z ##[group]Operating System
+2026-12-14T17:00:13.4188036Z Ubuntu
+2026-12-14T17:00:13.4188976Z 26.04.1
+2026-12-14T17:00:13.4189604Z LTS
+2026-12-14T17:00:13.4190190Z ##[endgroup]
+2026-12-14T17:00:13.4190753Z ##[group]Runner Image
+2026-12-14T17:00:13.4191338Z Image: ubuntu-26.04
+2026-12-14T17:00:13.4191968Z Version: 20261129.15.1
+2026-12-14T17:00:13.4193246Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-14T17:00:13.4194896Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+2026-12-14T17:00:13.4195873Z ##[endgroup]
+2026-12-14T17:00:13.4197050Z ##[group]GITHUB_TOKEN Permissions
+2026-12-14T17:00:13.4199545Z Contents: read
+2026-12-14T17:00:13.4200267Z Metadata: read
+2026-12-14T17:00:13.4200838Z ##[endgroup]
+2026-12-14T17:00:13.4203667Z Secret source: Actions
+2026-12-14T17:00:13.4204673Z Cache mode: write
+2026-12-14T17:00:13.4205701Z Prepare workflow directory
+2026-12-14T17:00:13.4821986Z Prepare all required actions
+2026-12-14T17:00:13.4894792Z Getting action download info
+2026-12-14T17:00:13.7685489Z Download action repository 'actions/checkout@v7' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+2026-12-14T17:00:13.8595629Z Download action repository 'ruby/setup-ruby@v1' (SHA:d04e0ade5751d863a3a446549819cebffb0a6973)
+2026-12-14T17:00:14.3348724Z Complete job name: ruby-3.2 / rails 7.1 / redis-7.0.15
+2026-12-14T17:00:14.3960881Z ##[group]Checking docker version
+2026-12-14T17:00:14.3973836Z ##[command]/usr/bin/docker version --format '{{.Server.APIVersion}}'
+2026-12-14T17:00:14.4993651Z '1.54'
+2026-12-14T17:00:14.5020397Z Docker daemon API version: '1.54'
+2026-12-14T17:00:14.5021275Z ##[command]/usr/bin/docker version --format '{{.Client.APIVersion}}'
+2026-12-14T17:00:14.5229016Z '1.54'
+2026-12-14T17:00:14.5249613Z Docker client API version: '1.54'
+2026-12-14T17:00:14.5254655Z ##[endgroup]
+2026-12-14T17:00:14.5257854Z ##[group]Clean up resources from previous jobs
+2026-12-14T17:00:14.5264224Z ##[command]/usr/bin/docker ps --all --quiet --no-trunc --filter "label=b28f69"
+2026-12-14T17:00:14.5437867Z ##[command]/usr/bin/docker network prune --force --filter "label=b28f69"
+2026-12-14T17:00:14.5634382Z ##[endgroup]
+2026-12-14T17:00:14.5634998Z ##[group]Create local container network
+2026-12-14T17:00:14.5646475Z ##[command]/usr/bin/docker network create --label b28f69 github_network_1f9344fee5c141509b7db8806649e992
+2026-12-14T17:00:14.6100625Z 0a70426df74cfd8a0a431d9a5ab15222cb0ab8869ce31a72f477b18cc41debf0
+2026-12-14T17:00:14.6125059Z ##[endgroup]
+2026-12-14T17:00:14.6151349Z ##[group]Starting redis service container
+2026-12-14T17:00:14.6173423Z ##[command]/usr/bin/docker pull redis:7.0.15
+2026-12-14T17:00:16.1480408Z 7.0.15: Pulling from library/redis
+2026-12-14T17:00:16.5067399Z 73586727588c: Pulling fs layer
+2026-12-14T17:00:16.5068965Z b8c430d0189b: Pulling fs layer
+2026-12-14T17:00:16.5069877Z b59068c7715f: Pulling fs layer
+2026-12-14T17:00:16.5070540Z fcf1b4feeffd: Pulling fs layer
+2026-12-14T17:00:16.5071526Z 96796a2514ff: Pulling fs layer
+2026-12-14T17:00:16.5072173Z a2318d6c47ec: Pulling fs layer
+2026-12-14T17:00:16.5072901Z bcec16c47e35: Pulling fs layer
+2026-12-14T17:00:16.5073483Z 4f4fb700ef54: Pulling fs layer
+2026-12-14T17:00:16.5351543Z 4f4fb700ef54: Already exists
+2026-12-14T17:00:16.6360214Z b59068c7715f: Download complete
+2026-12-14T17:00:16.7350930Z 73586727588c: Download complete
+2026-12-14T17:00:16.7369281Z b8c430d0189b: Download complete
+2026-12-14T17:00:16.7373592Z 96796a2514ff: Download complete
+2026-12-14T17:00:16.7377203Z bcec16c47e35: Download complete
+2026-12-14T17:00:16.8341635Z fcf1b4feeffd: Download complete
+2026-12-14T17:00:16.9349886Z a2318d6c47ec: Download complete
+2026-12-14T17:00:17.0365108Z b161831c5131: Download complete
+2026-12-14T17:00:17.1351093Z 28736f73c42f: Download complete
+2026-12-14T17:00:17.6456186Z a2318d6c47ec: Pull complete
+2026-12-14T17:00:17.7369451Z b59068c7715f: Pull complete
+2026-12-14T17:00:17.7410321Z b8c430d0189b: Pull complete
+2026-12-14T17:00:17.7420621Z 96796a2514ff: Pull complete
+2026-12-14T17:00:17.8379937Z bcec16c47e35: Pull complete
+2026-12-14T17:00:17.8391023Z fcf1b4feeffd: Pull complete
+2026-12-14T17:00:17.8629966Z 4f4fb700ef54: Pull complete
+2026-12-14T17:00:17.8640038Z 73586727588c: Pull complete
+2026-12-14T17:00:17.8640806Z Digest: sha256:352c1fdadc91926edda08f45aeb3f27f37194c2f14101229c0523a11195c96e3
+2026-12-14T17:00:17.8642300Z Status: Downloaded newer image for redis:7.0.15
+2026-12-14T17:00:17.8649346Z docker.io/library/redis:7.0.15
+2026-12-14T17:00:17.8715886Z ##[command]/usr/bin/docker create --name 40912cf24f6b476f890ac2e7a9081556_redis7015_c4f23b --label b28f69 --network github_network_1f9344fee5c141509b7db8806649e992 --network-alias redis -p 6379:6379 --health-cmd="redis-cli ping || exit 1" --health-interval=10s --health-timeout=5s --health-retries=5 -e GITHUB_ACTIONS=true -e CI=true redis:7.0.15
+2026-12-14T17:00:18.0341417Z 54f287869042eb5c01dc6f787d52bde1888f75922e2ee0a22600ab03b821f9f6
+2026-12-14T17:00:18.0370738Z ##[command]/usr/bin/docker start 54f287869042eb5c01dc6f787d52bde1888f75922e2ee0a22600ab03b821f9f6
+2026-12-14T17:00:18.2585963Z 54f287869042eb5c01dc6f787d52bde1888f75922e2ee0a22600ab03b821f9f6
+2026-12-14T17:00:18.2610430Z ##[command]/usr/bin/docker ps --all --filter id=54f287869042eb5c01dc6f787d52bde1888f75922e2ee0a22600ab03b821f9f6 --filter status=running --no-trunc --format "{{.ID}} {{.Status}}"
+2026-12-14T17:00:18.2884927Z 54f287869042eb5c01dc6f787d52bde1888f75922e2ee0a22600ab03b821f9f6 Up Less than a second (health: starting)
+2026-12-14T17:00:18.2909104Z ##[command]/usr/bin/docker port 54f287869042eb5c01dc6f787d52bde1888f75922e2ee0a22600ab03b821f9f6
+2026-12-14T17:00:18.3048675Z 6379/tcp -> 0.0.0.0:6379
+2026-12-14T17:00:18.3049116Z 6379/tcp -> [::]:6379
+2026-12-14T17:00:18.3099024Z ##[endgroup]
+2026-12-14T17:00:18.3107485Z ##[group]Waiting for all services to be ready
+2026-12-14T17:00:18.3121429Z ##[command]/usr/bin/docker inspect --format="{{if .Config.Healthcheck}}{{print .State.Health.Status}}{{end}}" 54f287869042eb5c01dc6f787d52bde1888f75922e2ee0a22600ab03b821f9f6
+2026-12-14T17:00:18.3261376Z starting
+2026-12-14T17:00:18.3285079Z redis service is starting, waiting 2 seconds before checking again.
+2026-12-14T17:00:20.3278953Z ##[command]/usr/bin/docker inspect --format="{{if .Config.Healthcheck}}{{print .State.Health.Status}}{{end}}" 54f287869042eb5c01dc6f787d52bde1888f75922e2ee0a22600ab03b821f9f6
+2026-12-14T17:00:20.3416799Z starting
+2026-12-14T17:00:20.3432889Z redis service is starting, waiting 3 seconds before checking again.
+2026-12-14T17:00:24.2573984Z ##[command]/usr/bin/docker inspect --format="{{if .Config.Healthcheck}}{{print .State.Health.Status}}{{end}}" 54f287869042eb5c01dc6f787d52bde1888f75922e2ee0a22600ab03b821f9f6
+2026-12-14T17:00:24.2719936Z starting
+2026-12-14T17:00:24.2736403Z redis service is starting, waiting 7 seconds before checking again.
+2026-12-14T17:00:32.1170450Z ##[command]/usr/bin/docker inspect --format="{{if .Config.Healthcheck}}{{print .State.Health.Status}}{{end}}" 54f287869042eb5c01dc6f787d52bde1888f75922e2ee0a22600ab03b821f9f6
+2026-12-14T17:00:32.1315199Z healthy
+2026-12-14T17:00:32.1336883Z redis service is healthy.
+2026-12-14T17:00:32.1337634Z ##[endgroup]
+2026-12-14T17:00:32.1614737Z ##[group]Run actions/checkout@v7
+2026-12-14T17:00:32.1615322Z with:
+2026-12-14T17:00:32.1615534Z   repository: sidekiq/sidekiq
+2026-12-14T17:00:32.1618141Z   token: ***
+2026-12-14T17:00:32.1618349Z   ssh-strict: true
+2026-12-14T17:00:32.1619007Z   ssh-user: git
+2026-12-14T17:00:32.1619218Z   persist-credentials: true
+2026-12-14T17:00:32.1619447Z   clean: true
+2026-12-14T17:00:32.1619649Z   sparse-checkout-cone-mode: true
+2026-12-14T17:00:32.1619903Z   fetch-depth: 1
+2026-12-14T17:00:32.1620098Z   fetch-tags: false
+2026-12-14T17:00:32.1620296Z   show-progress: true
+2026-12-14T17:00:32.1620493Z   lfs: false
+2026-12-14T17:00:32.1620667Z   submodules: false
+2026-12-14T17:00:32.1620866Z   set-safe-directory: true
+2026-12-14T17:00:32.1621100Z   allow-unsafe-pr-checkout: false
+2026-12-14T17:00:32.1621610Z env:
+2026-12-14T17:00:32.1621798Z   RAILS_VERSION: 7.1
+2026-12-14T17:00:32.1621999Z ##[endgroup]
+2026-12-14T17:00:32.4321318Z Syncing repository: sidekiq/sidekiq
+2026-12-14T17:00:32.4322684Z ##[group]Getting Git version info
+2026-12-14T17:00:32.4400833Z Working directory is '/home/runner/work/sidekiq/sidekiq'
+2026-12-14T17:00:32.4401877Z [command]/usr/bin/git version
+2026-12-14T17:00:32.4402252Z git version 2.56.1
+2026-12-14T17:00:32.4403888Z ##[endgroup]
+2026-12-14T17:00:32.4411342Z Temporarily overriding HOME='/home/runner/work/_temp/7ba53535-bffb-465e-90f6-2853e9673308' before making global git config changes
+2026-12-14T17:00:32.4412652Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-14T17:00:32.4413702Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/sidekiq/sidekiq
+2026-12-14T17:00:32.4441247Z Deleting the contents of '/home/runner/work/sidekiq/sidekiq'
+2026-12-14T17:00:32.4444346Z ##[group]Determining repository object format
+2026-12-14T17:00:32.4445814Z ##[endgroup]
+2026-12-14T17:00:32.4446439Z ##[group]Initializing the repository
+2026-12-14T17:00:32.4450362Z [command]/usr/bin/git init /home/runner/work/sidekiq/sidekiq
+2026-12-14T17:00:32.4547811Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-14T17:00:32.4548806Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-14T17:00:32.4549686Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-14T17:00:32.4550255Z hint: call:
+2026-12-14T17:00:32.4550446Z hint:
+2026-12-14T17:00:32.4550733Z hint: 	git config --global init.defaultBranch <name>
+2026-12-14T17:00:32.4551060Z hint:
+2026-12-14T17:00:32.4551361Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-14T17:00:32.4551861Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-14T17:00:32.4552244Z hint:
+2026-12-14T17:00:32.4552442Z hint: 	git branch -m <name>
+2026-12-14T17:00:32.4552673Z hint:
+2026-12-14T17:00:32.4552989Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-14T17:00:32.4558783Z Initialized empty Git repository in /home/runner/work/sidekiq/sidekiq/.git/
+2026-12-14T17:00:32.4570127Z [command]/usr/bin/git remote add origin https://github.com/sidekiq/sidekiq
+2026-12-14T17:00:32.4620886Z ##[endgroup]
+2026-12-14T17:00:32.4621414Z ##[group]Disabling automatic garbage collection
+2026-12-14T17:00:32.4625017Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-14T17:00:32.4658017Z ##[endgroup]
+2026-12-14T17:00:32.4659369Z ##[group]Setting up auth
+2026-12-14T17:00:32.4659915Z Removing SSH command configuration
+2026-12-14T17:00:32.4664904Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-14T17:00:32.4697257Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-14T17:00:32.5095790Z Removing HTTP extra header
+2026-12-14T17:00:32.5101974Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-14T17:00:32.5136995Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-14T17:00:32.5401308Z Removing includeIf entries pointing to credentials config files
+2026-12-14T17:00:32.5409790Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-14T17:00:32.5449965Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-14T17:00:32.5729724Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-0f131552-fbac-4170-8ba7-9bc0cb8172da.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-14T17:00:32.5770354Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/sidekiq/sidekiq/.git.path /home/runner/work/_temp/git-credentials-0f131552-fbac-4170-8ba7-9bc0cb8172da.config
+2026-12-14T17:00:32.5802617Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/sidekiq/sidekiq/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-0f131552-fbac-4170-8ba7-9bc0cb8172da.config
+2026-12-14T17:00:32.5839168Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-0f131552-fbac-4170-8ba7-9bc0cb8172da.config
+2026-12-14T17:00:32.5871673Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-0f131552-fbac-4170-8ba7-9bc0cb8172da.config
+2026-12-14T17:00:32.5901067Z ##[endgroup]
+2026-12-14T17:00:32.5901691Z ##[group]Fetching the repository
+2026-12-14T17:00:32.5908345Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +55159229bcf032e1ad1acada6ea923c8afd78c39:refs/remotes/origin/main
+2026-12-14T17:00:33.1557937Z From https://github.com/sidekiq/sidekiq
+2026-12-14T17:00:33.1559045Z  * [new ref]         55159229bcf032e1ad1acada6ea923c8afd78c39 -> origin/main
+2026-12-14T17:00:33.1569692Z [command]/usr/bin/git branch --list --remote origin/main
+2026-12-14T17:00:33.1599576Z   origin/main
+2026-12-14T17:00:33.1607640Z [command]/usr/bin/git rev-parse refs/remotes/origin/main
+2026-12-14T17:00:33.1632964Z 55159229bcf032e1ad1acada6ea923c8afd78c39
+2026-12-14T17:00:33.1638010Z ##[endgroup]
+2026-12-14T17:00:33.1638999Z ##[group]Determining the checkout info
+2026-12-14T17:00:33.1639949Z ##[endgroup]
+2026-12-14T17:00:33.1644476Z [command]/usr/bin/git sparse-checkout disable
+2026-12-14T17:00:33.1699668Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-14T17:00:33.1732227Z ##[group]Checking out the ref
+2026-12-14T17:00:33.1739467Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+2026-12-14T17:00:33.2037471Z Switched to a new branch 'main'
+2026-12-14T17:00:33.2043181Z branch 'main' set up to track 'origin/main'.
+2026-12-14T17:00:33.2050760Z ##[endgroup]
+2026-12-14T17:00:33.2101802Z [command]/usr/bin/git log -1 --format=%H
+2026-12-14T17:00:33.2130846Z 55159229bcf032e1ad1acada6ea923c8afd78c39
+2026-12-14T17:00:33.2394995Z ##[group]Run ruby/setup-ruby@v1
+2026-12-14T17:00:33.2395288Z with:
+2026-12-14T17:00:33.2395497Z   bundler-cache: true
+2026-12-14T17:00:33.2395715Z   ruby-version: ruby-3.2
+2026-12-14T17:00:33.2398226Z   token: ***
+2026-12-14T17:00:33.2398645Z env:
+2026-12-14T17:00:33.2398835Z   RAILS_VERSION: 7.1
+2026-12-14T17:00:33.2399039Z ##[endgroup]
+2026-12-14T17:00:33.3662957Z ##[group]Modifying PATH
+2026-12-14T17:00:33.3663792Z Entries added to PATH to use selected Ruby:
+2026-12-14T17:00:33.3665074Z   /opt/hostedtoolcache/Ruby/3.2.11/x64/bin
+2026-12-14T17:00:33.3669527Z ##[endgroup]
+2026-12-14T17:00:33.3670876Z ##[group]Print Ruby version
+2026-12-14T17:00:33.3706942Z [command]/opt/hostedtoolcache/Ruby/3.2.11/x64/bin/ruby --version
+2026-12-14T17:00:33.5973151Z ruby 3.2.11 (2026-03-27 revision 5483bfc1ae) [x86_64-linux]
+2026-12-14T17:00:33.6032322Z Took   0.24 seconds
+2026-12-14T17:00:33.6033652Z ##[endgroup]
+2026-12-14T17:00:33.6034760Z ##[group]Installing Bundler
+2026-12-14T17:00:33.6039091Z Using Bundler shipped with ruby-3.2.11
+2026-12-14T17:00:33.6040142Z Took   0.00 seconds
+2026-12-14T17:00:33.6041318Z ##[endgroup]
+2026-12-14T17:00:33.6041685Z > bundle install
+2026-12-14T17:00:33.6045298Z Setting BUNDLER_VERSION=2 for "bundle config|lock" commands below to ensure Bundler 2 is used
+2026-12-14T17:00:33.6063637Z [command]/opt/hostedtoolcache/Ruby/3.2.11/x64/bin/bundle config set --local path /home/runner/work/sidekiq/sidekiq/vendor/bundle
+2026-12-14T17:00:34.6478196Z [command]/opt/hostedtoolcache/Ruby/3.2.11/x64/bin/bundle lock
+2026-12-14T17:00:38.0824509Z Fetching gem metadata from https://gem.coop/..........
+2026-12-14T17:00:38.1928782Z Resolving dependencies...
+2026-12-14T17:00:39.5649749Z Writing lockfile to /home/runner/work/sidekiq/sidekiq/Gemfile.lock
+2026-12-14T17:00:39.5961080Z ##[group]Print lockfile
+2026-12-14T17:00:39.5976267Z [command]/usr/bin/cat Gemfile.lock
+2026-12-14T17:00:39.6019273Z PATH
+2026-12-14T17:00:39.6019689Z   remote: .
+2026-12-14T17:00:39.6020011Z   specs:
+2026-12-14T17:00:39.6020376Z     sidekiq (8.1.8)
+2026-12-14T17:00:39.6020767Z       connection_pool (>= 3.0.0)
+2026-12-14T17:00:39.6021196Z       json (>= 2.16.0)
+2026-12-14T17:00:39.6021532Z       logger (>= 1.7.0)
+2026-12-14T17:00:39.6021901Z       rack (>= 3.2.0)
+2026-12-14T17:00:39.6022282Z       redis-client (>= 0.29.0)
+2026-12-14T17:00:39.6022596Z 
+2026-12-14T17:00:39.6022739Z GEM
+2026-12-14T17:00:39.6023099Z   remote: https://gem.coop/
+2026-12-14T17:00:39.6023510Z   specs:
+2026-12-14T17:00:39.6023869Z     actionmailer (7.1.6)
+2026-12-14T17:00:39.6024280Z       actionpack (= 7.1.6)
+2026-12-14T17:00:39.6024686Z       actionview (= 7.1.6)
+2026-12-14T17:00:39.6025082Z       activejob (= 7.1.6)
+2026-12-14T17:00:39.6025497Z       activesupport (= 7.1.6)
+2026-12-14T17:00:39.6025986Z       mail (~> 2.5, >= 2.5.4)
+2026-12-14T17:00:39.6026353Z       net-imap
+2026-12-14T17:00:39.6026662Z       net-pop
+2026-12-14T17:00:39.6026969Z       net-smtp
+2026-12-14T17:00:39.6027315Z       rails-dom-testing (~> 2.2)
+2026-12-14T17:00:39.6027753Z     actionpack (7.1.6)
+2026-12-14T17:00:39.6028124Z       actionview (= 7.1.6)
+2026-12-14T17:00:39.6028826Z       activesupport (= 7.1.6)
+2026-12-14T17:00:39.6029220Z       cgi
+2026-12-14T17:00:39.6029542Z       nokogiri (>= 1.8.5)
+2026-12-14T17:00:39.6029891Z       racc
+2026-12-14T17:00:39.6030195Z       rack (>= 2.2.4)
+2026-12-14T17:00:39.6030562Z       rack-session (>= 1.0.1)
+2026-12-14T17:00:39.6030962Z       rack-test (>= 0.6.3)
+2026-12-14T17:00:39.6031358Z       rails-dom-testing (~> 2.2)
+2026-12-14T17:00:39.6031769Z       rails-html-sanitizer (~> 1.6)
+2026-12-14T17:00:39.6032175Z     actionview (7.1.6)
+2026-12-14T17:00:39.6032525Z       activesupport (= 7.1.6)
+2026-12-14T17:00:39.6032914Z       builder (~> 3.1)
+2026-12-14T17:00:39.6033221Z       cgi
+2026-12-14T17:00:39.6033533Z       erubi (~> 1.11)
+2026-12-14T17:00:39.6033894Z       rails-dom-testing (~> 2.2)
+2026-12-14T17:00:39.6034372Z       rails-html-sanitizer (~> 1.6)
+2026-12-14T17:00:39.6034714Z     activejob (7.1.6)
+2026-12-14T17:00:39.6035289Z       activesupport (= 7.1.6)
+2026-12-14T17:00:39.6035772Z       globalid (>= 0.3.6)
+2026-12-14T17:00:39.6036216Z     activemodel (7.1.6)
+2026-12-14T17:00:39.6036607Z       activesupport (= 7.1.6)
+2026-12-14T17:00:39.6036995Z     activerecord (7.1.6)
+2026-12-14T17:00:39.6037337Z       activemodel (= 7.1.6)
+2026-12-14T17:00:39.6037732Z       activesupport (= 7.1.6)
+2026-12-14T17:00:39.6038088Z       timeout (>= 0.4.0)
+2026-12-14T17:00:39.6038722Z     activesupport (7.1.6)
+2026-12-14T17:00:39.6039135Z       base64
+2026-12-14T17:00:39.6039480Z       benchmark (>= 0.3)
+2026-12-14T17:00:39.6039850Z       bigdecimal
+2026-12-14T17:00:39.6040218Z       concurrent-ruby (~> 1.0, >= 1.0.2)
+2026-12-14T17:00:39.6040702Z       connection_pool (>= 2.2.5)
+2026-12-14T17:00:39.6041125Z       drb
+2026-12-14T17:00:39.6041440Z       i18n (>= 1.6, < 2)
+2026-12-14T17:00:39.6041825Z       logger (>= 1.4.2)
+2026-12-14T17:00:39.6042198Z       minitest (>= 5.1)
+2026-12-14T17:00:39.6042563Z       mutex_m
+2026-12-14T17:00:39.6042910Z       securerandom (>= 0.3)
+2026-12-14T17:00:39.6043310Z       tzinfo (~> 2.0)
+2026-12-14T17:00:39.6044063Z     after_commit_everywhere (1.6.0)
+2026-12-14T17:00:39.6044551Z       activerecord (>= 4.2)
+2026-12-14T17:00:39.6044965Z       activesupport
+2026-12-14T17:00:39.6045313Z     ast (2.4.3)
+2026-12-14T17:00:39.6045698Z     base64 (0.3.0)
+2026-12-14T17:00:39.6046041Z     benchmark (0.5.0)
+2026-12-14T17:00:39.6046366Z     bigdecimal (4.1.4)
+2026-12-14T17:00:39.6046712Z     builder (3.3.0)
+2026-12-14T17:00:39.6047048Z     cgi (0.5.2)
+2026-12-14T17:00:39.6047392Z     concurrent-ruby (1.3.8)
+2026-12-14T17:00:39.6047804Z     connection_pool (3.0.3)
+2026-12-14T17:00:39.6048193Z     crass (1.0.9)
+2026-12-14T17:00:39.6048810Z     csv (3.3.7)
+2026-12-14T17:00:39.6049152Z     date (3.7.0)
+2026-12-14T17:00:39.6049481Z     debug (1.11.2)
+2026-12-14T17:00:39.6049815Z       irb (~> 1.10)
+2026-12-14T17:00:39.6050167Z       reline (>= 0.3.8)
+2026-12-14T17:00:39.6050531Z     drb (2.3.0)
+2026-12-14T17:00:39.6050909Z     erb (6.1.0)
+2026-12-14T17:00:39.6051229Z     erubi (1.13.1)
+2026-12-14T17:00:39.6051567Z     globalid (1.5.0)
+2026-12-14T17:00:39.6051936Z       activesupport (>= 6.1)
+2026-12-14T17:00:39.6052376Z     herb (0.11.3-x86_64-linux-gnu)
+2026-12-14T17:00:39.6052790Z     i18n (1.15.2)
+2026-12-14T17:00:39.6053143Z       concurrent-ruby (~> 1.0)
+2026-12-14T17:00:39.6053565Z     io-console (0.9.6)
+2026-12-14T17:00:39.6053922Z     irb (1.19.0)
+2026-12-14T17:00:39.6054266Z       pp (>= 0.6.0)
+2026-12-14T17:00:39.6054625Z       prism (>= 1.3.0)
+2026-12-14T17:00:39.6055027Z       rdoc (>= 4.0.0)
+2026-12-14T17:00:39.6055395Z       reline (>= 0.4.2)
+2026-12-14T17:00:39.6055762Z     json (3.3.0)
+2026-12-14T17:00:39.6056152Z     language_server-protocol (3.17.0.6)
+2026-12-14T17:00:39.6056650Z     lint_roller (1.1.0)
+2026-12-14T17:00:39.6057033Z     logger (1.7.0)
+2026-12-14T17:00:39.6057377Z     loofah (2.25.3)
+2026-12-14T17:00:39.6057729Z       crass (~> 1.0.2)
+2026-12-14T17:00:39.6058103Z       nokogiri (>= 1.19.5)
+2026-12-14T17:00:39.6058679Z     mail (2.9.1)
+2026-12-14T17:00:39.6059020Z       logger
+2026-12-14T17:00:39.6059355Z       mini_mime (>= 0.1.1)
+2026-12-14T17:00:39.6059743Z       net-imap
+2026-12-14T17:00:39.6060068Z       net-pop
+2026-12-14T17:00:39.6060392Z       net-smtp
+2026-12-14T17:00:39.6060736Z     mini_mime (1.1.5)
+2026-12-14T17:00:39.6061108Z     minitest (5.27.0)
+2026-12-14T17:00:39.6061478Z     mutex_m (0.3.0)
+2026-12-14T17:00:39.6061846Z     net-imap (0.6.9)
+2026-12-14T17:00:39.6062248Z       date
+2026-12-14T17:00:39.6062569Z       net-protocol
+2026-12-14T17:00:39.6062924Z     net-pop (0.1.2)
+2026-12-14T17:00:39.6063273Z       net-protocol
+2026-12-14T17:00:39.6063624Z     net-protocol (0.4.0)
+2026-12-14T17:00:39.6063999Z       timeout
+2026-12-14T17:00:39.6064488Z     net-smtp (0.5.2)
+2026-12-14T17:00:39.6064879Z       net-protocol
+2026-12-14T17:00:39.6065260Z     nokogiri (1.19.7-x86_64-linux-gnu)
+2026-12-14T17:00:39.6065710Z       racc (~> 1.4)
+2026-12-14T17:00:39.6066055Z     ostruct (0.6.3)
+2026-12-14T17:00:39.6066690Z     parallel (1.28.0)
+2026-12-14T17:00:39.6067087Z     parser (3.3.14.0)
+2026-12-14T17:00:39.6067474Z       ast (~> 2.4.1)
+2026-12-14T17:00:39.6067877Z       racc
+2026-12-14T17:00:39.6068212Z     pp (0.6.4)
+2026-12-14T17:00:39.6068769Z       prettyprint
+2026-12-14T17:00:39.6069153Z     prettyprint (0.2.1)
+2026-12-14T17:00:39.6069530Z     prism (2.3.0)
+2026-12-14T17:00:39.6069865Z     racc (1.8.1)
+2026-12-14T17:00:39.6070201Z     rack (3.2.9)
+2026-12-14T17:00:39.6070555Z     rack-session (2.1.2)
+2026-12-14T17:00:39.6070932Z       base64 (>= 0.1.0)
+2026-12-14T17:00:39.6071167Z       rack (>= 3.0.0)
+2026-12-14T17:00:39.6071372Z     rack-test (2.3.0)
+2026-12-14T17:00:39.6071580Z       rack (>= 1.3)
+2026-12-14T17:00:39.6071768Z     rackup (2.3.1)
+2026-12-14T17:00:39.6071949Z       rack (>= 3)
+2026-12-14T17:00:39.6072149Z     rails-dom-testing (2.3.0)
+2026-12-14T17:00:39.6072441Z       activesupport (>= 5.0.0)
+2026-12-14T17:00:39.6072668Z       minitest
+2026-12-14T17:00:39.6072860Z       nokogiri (>= 1.6)
+2026-12-14T17:00:39.6073076Z     rails-html-sanitizer (1.7.2)
+2026-12-14T17:00:39.6073797Z       loofah (~> 2.25, >= 2.25.3)
+2026-12-14T17:00:39.6074542Z       nokogiri (>= 1.15.7, != 1.16.7, != 1.16.6, != 1.16.5, != 1.16.4, != 1.16.3, != 1.16.2, != 1.16.1, != 1.16.0.rc1, != 1.16.0)
+2026-12-14T17:00:39.6075367Z     railties (7.1.6)
+2026-12-14T17:00:39.6075766Z       actionpack (= 7.1.6)
+2026-12-14T17:00:39.6076185Z       activesupport (= 7.1.6)
+2026-12-14T17:00:39.6076595Z       cgi
+2026-12-14T17:00:39.6076903Z       irb
+2026-12-14T17:00:39.6077225Z       rackup (>= 1.0.0)
+2026-12-14T17:00:39.6077593Z       rake (>= 12.2)
+2026-12-14T17:00:39.6077800Z       thor (~> 1.0, >= 1.2.2)
+2026-12-14T17:00:39.6078012Z       tsort (>= 0.2)
+2026-12-14T17:00:39.6078202Z       zeitwerk (~> 2.6)
+2026-12-14T17:00:39.6078615Z     rainbow (3.1.1)
+2026-12-14T17:00:39.6078863Z     rake (13.4.2)
+2026-12-14T17:00:39.6079079Z     rake-compiler-dock (1.12.0)
+2026-12-14T17:00:39.6079337Z     ratatui_ruby (1.5.2-x86_64-linux)
+2026-12-14T17:00:39.6079585Z       rb_sys (~> 0.9, >= 0.9.129)
+2026-12-14T17:00:39.6079926Z       rexml (~> 3.4)
+2026-12-14T17:00:39.6080283Z     rb_sys (0.9.130)
+2026-12-14T17:00:39.6080660Z       rake-compiler-dock (= 1.12.0)
+2026-12-14T17:00:39.6081094Z     rbs (4.1.3)
+2026-12-14T17:00:39.6081425Z       logger
+2026-12-14T17:00:39.6081753Z       prism (>= 1.6.0)
+2026-12-14T17:00:39.6082110Z       tsort
+2026-12-14T17:00:39.6082431Z     rdoc (8.1.0)
+2026-12-14T17:00:39.6082768Z       erb
+2026-12-14T17:00:39.6083093Z       prism (>= 1.6.0)
+2026-12-14T17:00:39.6083464Z       rbs (>= 4.0.0)
+2026-12-14T17:00:39.6083817Z       tsort
+2026-12-14T17:00:39.6084149Z     redis-client (0.32.0)
+2026-12-14T17:00:39.6084552Z       connection_pool
+2026-12-14T17:00:39.6084944Z     regexp_parser (2.13.4)
+2026-12-14T17:00:39.6085337Z     reline (0.8.0)
+2026-12-14T17:00:39.6085694Z       io-console (~> 0.9)
+2026-12-14T17:00:39.6086077Z     rexml (3.4.7)
+2026-12-14T17:00:39.6086425Z     rubocop (1.91.0)
+2026-12-14T17:00:39.6086794Z       json (>= 2.3)
+2026-12-14T17:00:39.6087199Z       language_server-protocol (~> 3.17.0.2)
+2026-12-14T17:00:39.6087721Z       lint_roller (~> 1.1.0)
+2026-12-14T17:00:39.6088144Z       parallel (>= 1.10)
+2026-12-14T17:00:39.6088773Z       parser (>= 3.3.0.2)
+2026-12-14T17:00:39.6089151Z       rainbow (>= 2.2.2, < 4.0)
+2026-12-14T17:00:39.6089572Z       regexp_parser (>= 2.9.3, < 3.0)
+2026-12-14T17:00:39.6090026Z       rubocop-ast (>= 1.49.0, < 2.0)
+2026-12-14T17:00:39.6090481Z       ruby-progressbar (~> 1.7)
+2026-12-14T17:00:39.6090929Z       unicode-display_width (>= 2.4.0, < 4.0)
+2026-12-14T17:00:39.6091421Z     rubocop-ast (1.54.0)
+2026-12-14T17:00:39.6091850Z       ast (~> 2.4)
+2026-12-14T17:00:39.6092210Z       parser (>= 3.3.7.2)
+2026-12-14T17:00:39.6092598Z       prism (>= 1.7)
+2026-12-14T17:00:39.6092948Z       racc
+2026-12-14T17:00:39.6093291Z     rubocop-performance (1.26.1)
+2026-12-14T17:00:39.6093583Z       lint_roller (~> 1.1)
+2026-12-14T17:00:39.6093995Z       rubocop (>= 1.75.0, < 2.0)
+2026-12-14T17:00:39.6094248Z       rubocop-ast (>= 1.47.1, < 2.0)
+2026-12-14T17:00:39.6094502Z     ruby-prof (2.0.5)
+2026-12-14T17:00:39.6094701Z       base64
+2026-12-14T17:00:39.6094874Z       ostruct
+2026-12-14T17:00:39.6095066Z     ruby-progressbar (1.13.0)
+2026-12-14T17:00:39.6095298Z     securerandom (0.4.1)
+2026-12-14T17:00:39.6095507Z     simplecov (1.2.0)
+2026-12-14T17:00:39.6095719Z     sqlite3 (2.10.2-x86_64-linux-gnu)
+2026-12-14T17:00:39.6096190Z     standard (1.57.0)
+2026-12-14T17:00:39.6096594Z       language_server-protocol (~> 3.17.0.2)
+2026-12-14T17:00:39.6097090Z       lint_roller (~> 1.0)
+2026-12-14T17:00:39.6097487Z       rubocop (~> 1.91.0)
+2026-12-14T17:00:39.6097901Z       standard-custom (~> 1.0.0)
+2026-12-14T17:00:39.6098348Z       standard-performance (~> 1.8)
+2026-12-14T17:00:39.6099012Z     standard-custom (1.0.2)
+2026-12-14T17:00:39.6099402Z       lint_roller (~> 1.0)
+2026-12-14T17:00:39.6099759Z       rubocop (~> 1.50)
+2026-12-14T17:00:39.6100154Z     standard-performance (1.9.0)
+2026-12-14T17:00:39.6100616Z       lint_roller (~> 1.1)
+2026-12-14T17:00:39.6101054Z       rubocop-performance (~> 1.26.0)
+2026-12-14T17:00:39.6101745Z     thor (1.5.0)
+2026-12-14T17:00:39.6102046Z     timeout (0.6.1)
+2026-12-14T17:00:39.6102396Z     toxiproxy (2.0.2)
+2026-12-14T17:00:39.6102757Z     tsort (0.2.0)
+2026-12-14T17:00:39.6103087Z     tzinfo (2.0.6)
+2026-12-14T17:00:39.6103448Z       concurrent-ruby (~> 1.0)
+2026-12-14T17:00:39.6103899Z     unicode-display_width (3.3.0)
+2026-12-14T17:00:39.6104336Z       unicode-emoji (~> 4.3)
+2026-12-14T17:00:39.6104715Z     unicode-emoji (4.3.0)
+2026-12-14T17:00:39.6105075Z     vernier (1.11.0)
+2026-12-14T17:00:39.6105416Z     zeitwerk (2.8.3)
+2026-12-14T17:00:39.6105642Z 
+2026-12-14T17:00:39.6105779Z PLATFORMS
+2026-12-14T17:00:39.6106092Z   x86_64-linux
+2026-12-14T17:00:39.6106298Z 
+2026-12-14T17:00:39.6106437Z DEPENDENCIES
+2026-12-14T17:00:39.6106789Z   actionmailer (~> 7.1.0)
+2026-12-14T17:00:39.6107187Z   actionpack (~> 7.1.0)
+2026-12-14T17:00:39.6107575Z   activejob (~> 7.1.0)
+2026-12-14T17:00:39.6107935Z   activerecord (~> 7.1.0)
+2026-12-14T17:00:39.6108368Z   activerecord-jdbcsqlite3-adapter
+2026-12-14T17:00:39.6109052Z   after_commit_everywhere
+2026-12-14T17:00:39.6109399Z   csv
+2026-12-14T17:00:39.6109670Z   debug
+2026-12-14T17:00:39.6109945Z   herb
+2026-12-14T17:00:39.6110229Z   minitest (< 6)
+2026-12-14T17:00:39.6110547Z   railties (~> 7.1.0)
+2026-12-14T17:00:39.6110876Z   ratatui_ruby
+2026-12-14T17:00:39.6111210Z   redis-client
+2026-12-14T17:00:39.6111544Z   ruby-prof
+2026-12-14T17:00:39.6111866Z   sidekiq!
+2026-12-14T17:00:39.6112187Z   simplecov
+2026-12-14T17:00:39.6112494Z   sqlite3
+2026-12-14T17:00:39.6112802Z   standard
+2026-12-14T17:00:39.6113112Z   toxiproxy
+2026-12-14T17:00:39.6113418Z   vernier
+2026-12-14T17:00:39.6113601Z 
+2026-12-14T17:00:39.6113742Z BUNDLED WITH
+2026-12-14T17:00:39.6114071Z    2.4.19
+2026-12-14T17:00:39.6114828Z ##[endgroup]
+2026-12-14T17:00:39.6116410Z Cache key: setup-ruby-bundler-cache-v6-ubuntu-26.04-x64-ruby-3.2.11-wd-/home/runner/work/sidekiq/sidekiq-with--without--only--Gemfile.lock-28275fcebe21190ddf32fd3745d6ccd0f3dc9772fec0192d162306a2b1bec409
+2026-12-14T17:00:39.7766454Z Cache hit for: setup-ruby-bundler-cache-v6-ubuntu-26.04-x64-ruby-3.2.11-wd-/home/runner/work/sidekiq/sidekiq-with--without--only--Gemfile.lock-28275fcebe21190ddf32fd3745d6ccd0f3dc9772fec0192d162306a2b1bec409
+2026-12-14T17:00:40.8872407Z Received 97888899 of 97888899 (100.0%), 97.4 MBs/sec
+2026-12-14T17:00:40.8873044Z Cache Size: ~93 MB (97888899 B)
+2026-12-14T17:00:40.8896798Z [command]/usr/bin/tar -xf /home/runner/work/_temp/2c690e71-8d4d-455a-b0fc-70c83ff99d48/cache.tzst -P -C /home/runner/work/sidekiq/sidekiq --use-compress-program unzstd
+2026-12-14T17:00:41.5613938Z Cache restored successfully
+2026-12-14T17:00:41.5659838Z Found cache for key: setup-ruby-bundler-cache-v6-ubuntu-26.04-x64-ruby-3.2.11-wd-/home/runner/work/sidekiq/sidekiq-with--without--only--Gemfile.lock-28275fcebe21190ddf32fd3745d6ccd0f3dc9772fec0192d162306a2b1bec409
+2026-12-14T17:00:41.5673968Z [command]/opt/hostedtoolcache/Ruby/3.2.11/x64/bin/bundle install --jobs 4
+2026-12-14T17:00:41.9426904Z Bundle complete! 20 Gemfile dependencies, 89 gems now installed.
+2026-12-14T17:00:41.9427835Z Bundled gems are installed into `./vendor/bundle`
+2026-12-14T17:00:41.9429200Z 1 installed gem you directly depend on is looking for funding.
+2026-12-14T17:00:41.9429934Z   Run `bundle fund` for details
+2026-12-14T17:00:41.9644050Z Took   8.36 seconds
+2026-12-14T17:00:41.9867513Z ##[group]Run bundle exec rake lint:herb
+2026-12-14T17:00:41.9867896Z [36;1mbundle exec rake lint:herb[0m
+2026-12-14T17:00:41.9907044Z shell: /usr/bin/bash -e {0}
+2026-12-14T17:00:41.9907310Z env:
+2026-12-14T17:00:41.9907501Z   RAILS_VERSION: 7.1
+2026-12-14T17:00:41.9907719Z ##[endgroup]
+2026-12-14T17:00:42.8630004Z 
+2026-12-14T17:00:42.8656582Z  ────────────────────────────────────────────────────────────
+2026-12-14T17:00:42.8657051Z 
+2026-12-14T17:00:42.8657201Z  Summary:
+2026-12-14T17:00:42.8657823Z   Version      herb gem v0.11.3, libprism v2.1.0+4691667, libherb v0.11.3 (Ruby C native extension)
+2026-12-14T17:00:42.8659205Z   Checked      22 files
+2026-12-14T17:00:42.8659574Z   Files        22 clean
+2026-12-14T17:00:42.8659940Z   Parser       22 parsed
+2026-12-14T17:00:42.8660314Z   Engine       22 compiled
+2026-12-14T17:00:42.8660700Z   Duration     186.36ms
+2026-12-14T17:00:42.8660920Z 
+2026-12-14T17:00:42.8661174Z  ✓ All files are clean!
+2026-12-14T17:00:42.8758183Z ##[group]Run bundle exec rake test
+2026-12-14T17:00:42.8758831Z [36;1mbundle exec rake test[0m
+2026-12-14T17:00:42.8790541Z shell: /usr/bin/bash -e {0}
+2026-12-14T17:00:42.8790794Z env:
+2026-12-14T17:00:42.8790993Z   RAILS_VERSION: 7.1
+2026-12-14T17:00:42.8791208Z ##[endgroup]
+2026-12-14T17:00:45.3779795Z Run options: --seed 37978
+2026-12-14T17:00:45.3797484Z 
+2026-12-14T17:00:45.3797717Z # Running:
+2026-12-14T17:00:45.3797917Z 
+2026-12-14T17:00:45.4042577Z ⛔️ `require "sidekiq/testing"` is deprecated and will be removed in Sidekiq 9.0. See https://sidekiq.org/wiki/Testing#new-api
+2026-12-14T17:00:46.0487372Z .....SS........................................................................Signal INFO not supported
+2026-12-14T17:00:46.0501589Z .Signal INFO not supported
+2026-12-14T17:00:46.1686558Z ..............................................Signal INFO not supported
+2026-12-14T17:00:48.4749081Z .............................................................................................................................................................................................................................................................................................................Signal INFO not supported
+2026-12-14T17:00:48.4769362Z .Signal INFO not supported
+2026-12-14T17:00:48.4813896Z ⛔️ `require "sidekiq/testing/inline"` is deprecated and will be removed in Sidekiq 9.0. See https://sidekiq.org/wiki/Testing#new-api
+2026-12-14T17:00:48.4838679Z ......[1;34mINFO [0m 2026-12-14T17:00:48.483Z pid=2890 tid=122: Sidekiq 8.1.8 connecting to Redis with options {:size=>10, :pool_name=>"internal", :url=>"redis://localhost:6379/0"}
+2026-12-14T17:00:48.4845673Z /home/runner/work/sidekiq/sidekiq/test/sidekiq_test.rb:149: warning: Ractor is experimental, and the behavior may change in future versions of Ruby! Also there are many implementation issues.
+2026-12-14T17:00:48.5455394Z #<Thread:0x000075d71e624088 run> terminated with exception (report_on_exception is true):
+2026-12-14T17:00:48.5462163Z /home/runner/work/sidekiq/sidekiq/vendor/bundle/ruby/3.2.0/gems/connection_pool-3.0.3/lib/connection_pool.rb:65:in `initialize': can not access non-shareable objects in constant ConnectionPool::INSTANCES by non-main ractor. (Ractor::IsolationError)
+2026-12-14T17:00:48.5464202Z 	from /home/runner/work/sidekiq/sidekiq/lib/sidekiq/redis_connection.rb:36:in `new'
+2026-12-14T17:00:48.5465298Z 	from /home/runner/work/sidekiq/sidekiq/lib/sidekiq/redis_connection.rb:36:in `create'
+2026-12-14T17:00:48.5466151Z 	from /home/runner/work/sidekiq/sidekiq/test/sidekiq_test.rb:150:in `block (4 levels) in <top (required)>'
+2026-12-14T17:00:48.5467222Z E
+2026-12-14T17:00:48.5467542Z 
+2026-12-14T17:00:48.5467895Z Error:
+2026-12-14T17:00:48.5468644Z Sidekiq::ractor support#test_0001_allows Redis access within a Ractor:
+2026-12-14T17:00:48.5469345Z Ractor::RemoteError: thrown by remote Ractor.
+2026-12-14T17:00:48.5469874Z     <internal:ractor>:698:in `take'
+2026-12-14T17:00:48.5470365Z     test/sidekiq_test.rb:141:in `ractor_result'
+2026-12-14T17:00:48.5471009Z     test/sidekiq_test.rb:153:in `block (3 levels) in <top (required)>'
+2026-12-14T17:00:48.5471468Z 
+2026-12-14T17:00:48.5471804Z bin/rails test /home/runner/work/sidekiq/sidekiq/test/sidekiq_test.rb:144
+2026-12-14T17:00:48.5472300Z 
+2026-12-14T17:00:51.5542317Z S..........................................................................................................................................................................................................................................................................................................................................................
+2026-12-14T17:00:51.5543129Z 
+2026-12-14T17:00:51.5543734Z Finished in 6.176203s, 126.6150 runs/s, 909.7822 assertions/s.
+2026-12-14T17:00:51.5544139Z 782 runs, 5619 assertions, 0 failures, 1 errors, 3 skips
+2026-12-14T17:00:51.5544377Z 
+2026-12-14T17:00:51.5544540Z You have skipped tests. Run with --verbose for details.
+2026-12-14T17:00:51.5764437Z rake aborted!
+2026-12-14T17:00:51.5764876Z Command failed with status (1)
+2026-12-14T17:00:51.5770046Z /home/runner/work/sidekiq/sidekiq/vendor/bundle/ruby/3.2.0/gems/rake-13.4.2/exe/rake:27:in `<top (required)>'
+2026-12-14T17:00:51.5771694Z /opt/hostedtoolcache/Ruby/3.2.11/x64/bin/bundle:25:in `load'
+2026-12-14T17:00:51.5772788Z /opt/hostedtoolcache/Ruby/3.2.11/x64/bin/bundle:25:in `<main>'
+2026-12-14T17:00:51.5773606Z Tasks: TOP => test
+2026-12-14T17:00:51.5774181Z (See full trace by running task with --trace)
+2026-12-14T17:00:51.5821854Z ##[error]Process completed with exit code 1.
+2026-12-14T17:00:51.5933867Z Post job cleanup.
+2026-12-14T17:00:51.6801384Z [command]/usr/bin/git version
+2026-12-14T17:00:51.6849050Z git version 2.56.1
+2026-12-14T17:00:51.6887052Z Temporarily overriding HOME='/home/runner/work/_temp/3334adcd-9f26-4e2f-880d-f1bc11a283d4' before making global git config changes
+2026-12-14T17:00:51.6888342Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-14T17:00:51.6892774Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/sidekiq/sidekiq
+2026-12-14T17:00:51.6926279Z Removing SSH command configuration
+2026-12-14T17:00:51.6933015Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-14T17:00:51.6971751Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-14T17:00:51.7247693Z Removing HTTP extra header
+2026-12-14T17:00:51.7253232Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-14T17:00:51.7290101Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-14T17:00:51.7559463Z Removing includeIf entries pointing to credentials config files
+2026-12-14T17:00:51.7565802Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-14T17:00:51.7593022Z includeif.gitdir:/home/runner/work/sidekiq/sidekiq/.git.path
+2026-12-14T17:00:51.7593860Z includeif.gitdir:/home/runner/work/sidekiq/sidekiq/.git/worktrees/*.path
+2026-12-14T17:00:51.7594645Z includeif.gitdir:/github/workspace/.git.path
+2026-12-14T17:00:51.7595331Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-14T17:00:51.7602794Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/sidekiq/sidekiq/.git.path
+2026-12-14T17:00:51.7626679Z /home/runner/work/_temp/git-credentials-0f131552-fbac-4170-8ba7-9bc0cb8172da.config
+2026-12-14T17:00:51.7635960Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/sidekiq/sidekiq/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-0f131552\-fbac\-4170\-8ba7\-9bc0cb8172da\.config
+2026-12-14T17:00:51.7672986Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/sidekiq/sidekiq/.git/worktrees/*.path
+2026-12-14T17:00:51.7696771Z /home/runner/work/_temp/git-credentials-0f131552-fbac-4170-8ba7-9bc0cb8172da.config
+2026-12-14T17:00:51.7706379Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/sidekiq/sidekiq/.git/worktrees/*.path \/home\/runner\/work\/_temp\/git\-credentials\-0f131552\-fbac\-4170\-8ba7\-9bc0cb8172da\.config
+2026-12-14T17:00:51.7747990Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+2026-12-14T17:00:51.7771020Z /github/runner_temp/git-credentials-0f131552-fbac-4170-8ba7-9bc0cb8172da.config
+2026-12-14T17:00:51.7778863Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-0f131552\-fbac\-4170\-8ba7\-9bc0cb8172da\.config
+2026-12-14T17:00:51.7810819Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-14T17:00:51.7833809Z /github/runner_temp/git-credentials-0f131552-fbac-4170-8ba7-9bc0cb8172da.config
+2026-12-14T17:00:51.7842771Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-0f131552\-fbac\-4170\-8ba7\-9bc0cb8172da\.config
+2026-12-14T17:00:51.7877832Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-14T17:00:51.8141624Z Removing credentials config '/home/runner/work/_temp/git-credentials-0f131552-fbac-4170-8ba7-9bc0cb8172da.config'
+2026-12-14T17:00:51.8263866Z Print service container logs: 40912cf24f6b476f890ac2e7a9081556_redis7015_c4f23b
+2026-12-14T17:00:51.8269029Z ##[command]/usr/bin/docker logs --details 54f287869042eb5c01dc6f787d52bde1888f75922e2ee0a22600ab03b821f9f6
+2026-12-14T17:00:51.8410108Z  1:C 14 Dec 2026 17:00:18.267 # oO0OoO0OoO0Oo Redis is starting oO0OoO0OoO0Oo
+2026-12-14T17:00:51.8411078Z  1:C 14 Dec 2026 17:00:18.267 # Redis version=7.0.15, bits=64, commit=00000000, modified=0, pid=1, just started
+2026-12-14T17:00:51.8412107Z  1:C 14 Dec 2026 17:00:18.268 # Warning: no config file specified, using the default config. In order to specify a config file use redis-server /path/to/redis.conf
+2026-12-14T17:00:51.8412849Z  1:M 14 Dec 2026 17:00:18.268 * monotonic clock: POSIX clock_gettime
+2026-12-14T17:00:51.8413259Z  1:M 14 Dec 2026 17:00:18.268 * Running mode=standalone, port=6379.
+2026-12-14T17:00:51.8413624Z  1:M 14 Dec 2026 17:00:18.269 # Server initialized
+2026-12-14T17:00:51.8415281Z  1:M 14 Dec 2026 17:00:18.269 # WARNING Memory overcommit must be enabled! Without it, a background save or replication may fail under low memory condition. Being disabled, it can can also cause failures without low memory condition, see https://github.com/jemalloc/jemalloc/issues/1328. To fix this issue add 'vm.overcommit_memory = 1' to /etc/sysctl.conf and then reboot or run the command 'sysctl vm.overcommit_memory=1' for this to take effect.
+2026-12-14T17:00:51.8417026Z  1:M 14 Dec 2026 17:00:18.269 * Ready to accept connections
+2026-12-14T17:00:51.8437784Z Stop and remove container: 40912cf24f6b476f890ac2e7a9081556_redis7015_c4f23b
+2026-12-14T17:00:51.8443181Z ##[command]/usr/bin/docker rm --force 54f287869042eb5c01dc6f787d52bde1888f75922e2ee0a22600ab03b821f9f6
+2026-12-14T17:00:52.0031035Z 54f287869042eb5c01dc6f787d52bde1888f75922e2ee0a22600ab03b821f9f6
+2026-12-14T17:00:52.0064311Z Remove container network: github_network_1f9344fee5c141509b7db8806649e992
+2026-12-14T17:00:52.0069070Z ##[command]/usr/bin/docker network rm github_network_1f9344fee5c141509b7db8806649e992
+2026-12-14T17:00:52.0683311Z github_network_1f9344fee5c141509b7db8806649e992
+2026-12-14T17:00:52.0775650Z Cleaning up orphan processes

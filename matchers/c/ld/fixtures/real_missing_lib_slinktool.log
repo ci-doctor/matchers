@@ -1,0 +1,61 @@
+Sorry for the long delay on this! I should have included the error with the
+original post.
+
+This was the process I used and the error that came up.
+
+$ git clone https://github.com/iris-edu/slinktool.git
+$cd slinktool
+
+$ make
+Running make all in libslink
+make[1]: Entering directory '/home/user/seedlink/slinktool/libslink'
+cc  -c gswap.c -o gswap.o
+cc  -c unpack.c -o unpack.o
+cc  -c msrecord.c -o msrecord.o
+cc  -c genutils.c -o genutils.o
+cc  -c strutils.c -o strutils.o
+cc  -c logging.c -o logging.o
+cc  -c network.c -o network.o
+cc  -c statefile.c -o statefile.o
+cc  -c config.c -o config.o
+cc  -c globmatch.c -o globmatch.o
+cc  -c slplatform.c -o slplatform.o
+cc  -c slutils.c -o slutils.o
+rm -f libslink.a
+ar -crs libslink.a gswap.o unpack.o msrecord.o genutils.o strutils.o
+logging.o network.o statefile.o config.o globmatch.o slplatform.o slutils.o
+make[1]: Leaving directory '/home/user/seedlink/slinktool/libslink'
+Running make all in ezxml
+make[1]: Entering directory '/home/user/seedlink/slinktool/ezxml'
+cc  -c ezxml.c
+ezxml.c: In function ‘ezxml_toxml_r’:
+ezxml.c:725:5: error: ‘for’ loop initial declarations are only allowed in
+C99 or C11 mode
+     for (size_t d = 0; d < depth; ++d)
+     ^
+ezxml.c:725:5: note: use option -std=c99, -std=gnu99, -std=c11 or
+-std=gnu11 to compile your code
+ezxml.c:760:13: error: ‘for’ loop initial declarations are only allowed in
+C99 or C11 mode
+             for (size_t d = 0; d < depth; ++d)
+             ^
+Makefile:22: recipe for target 'ezxml.o' failed
+make[1]: *** [ezxml.o] Error 1
+make[1]: Leaving directory '/home/user/seedlink/slinktool/ezxml'
+Running make all in src
+make[1]: Entering directory '/home/user/seedlink/slinktool/src'
+cc -I../libslink -I../ezxml -c dsarchive.c -o dsarchive.o
+cc -I../libslink -I../ezxml -c archive.c -o archive.o
+cc -I../libslink -I../ezxml -c slinkxml.c -o slinkxml.o
+cc -I../libslink -I../ezxml -c slinktool.c -o slinktool.o
+cc -o ../slinktool dsarchive.o archive.o slinkxml.o slinktool.o
+-L../libslink -L../ezxml -lslink -lezxml
+/usr/bin/ld: cannot find -lezxml
+collect2: error: ld returned 1 exit status
+Makefile:28: recipe for target '../slinktool' failed
+make[1]: *** [../slinktool] Error 1
+make[1]: Leaving directory '/home/user/seedlink/slinktool/src'
+Makefile:5: recipe for target 'all' failed
+make: *** [all] Error 2
+
+>

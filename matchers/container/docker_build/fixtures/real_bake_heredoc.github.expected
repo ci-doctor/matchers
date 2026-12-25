@@ -1,0 +1,36 @@
+… [58 lines elided] …
+ > [gotestsum 1/2] RUN --mount=target=/root/.cache,type=cache <<EOT (set -ex...):
+1.155 go: downloading github.com/google/shlex v0.0.0-20191202100458-e7afc7fbc510
+1.416 go: downloading github.com/bitfield/gotestdox v0.2.2
+1.419 go: downloading golang.org/x/sync v0.17.0
+1.464 go: downloading golang.org/x/term v0.35.0
+1.759 go: downloading github.com/mattn/go-colorable v0.1.13
+1.763 go: downloading github.com/mattn/go-isatty v0.0.20
+1.774 go: downloading github.com/fsnotify/fsnotify v1.9.0
+1.940 go: downloading golang.org/x/sys v0.36.0
+2.391 go: downloading golang.org/x/text v0.17.0
+##[error]3.835 pkg/mod/gotest.tools/gotestsum@v1.13.0/cmd/tool/slowest/ast.go:12:2: golang.org/x/tools@v0.36.0: read "https://proxy.golang.org/golang.org/x/tools/@v/v0.36.0.zip": stream error: stream ID 19; INTERNAL_ERROR; received from peer
+------
+Dockerfile:355
+--------------------
+ 354 |     ARG TARGETPLATFORM
+ 355 | >>> RUN --mount=target=/root/.cache,type=cache <<EOT
+ 356 | >>>   set -ex
+ 357 | >>>   xx-go install "gotest.tools/gotestsum@${GOTESTSUM_VERSION}"
+ 358 | >>>   xx-go install "github.com/wadey/gocovmerge@latest"
+ 359 | >>>   mkdir /out
+ 360 | >>>   if ! xx-info is-cross; then
+ 361 | >>>     /go/bin/gotestsum --version
+ 362 | >>>     mv /go/bin/gotestsum /out
+ 363 | >>>     mv /go/bin/gocovmerge /out
+ 364 | >>>   else
+ 365 | >>>     mv /go/bin/*/gotestsum* /out
+ 366 | >>>     mv /go/bin/*/gocovmerge* /out
+ 367 | >>>   fi
+ 368 | >>> EOT
+ 369 |     COPY --chmod=755 <<"EOF" /out/gotestsumandcover
+--------------------
+ERROR: failed to solve: process "/bin/sh -c   set -ex\n  xx-go install \"gotest.tools/gotestsum@${GOTESTSUM_VERSION}\"\n  xx-go install \"github.com/wadey/gocovmerge@latest\"\n  mkdir /out\n  if ! xx-info is-cross; then\n    /go/bin/gotestsum --version\n    mv /go/bin/gotestsum /out\n    mv /go/bin/gocovmerge /out\n  else\n    mv /go/bin/*/gotestsum* /out\n    mv /go/bin/*/gocovmerge* /out\n  fi\n" did not complete successfully: exit code: 1
+builder-587bea1b-6ba6-4332-bb24-975a43d59df4/builder-587bea1b-6ba6-4332-bb24-975a43d59df40/ovuwihifvdw9cqw9sqd7mgywv
+Build summary supported!
+##[error]buildx bake failed with: failed to solve: process "/bin/sh -c   set -ex\n  xx-go install \"gotest.tools/gotestsum@${GOTESTSUM_VERSION}\"\n  xx-go install \"github.com/wadey/gocovmerge@latest\"\n  mkdir /out\n  if ! xx-info is-cross; then\n    /go/bin/gotestsum --version\n    mv /go/bin/gotestsum /out\n    mv /go/bin/gocovmerge /out\n  else\n    mv /go/bin/*/gotestsum* /out\n    mv /go/bin/*/gocovmerge* /out\n  fi\n" did not complete successfully: exit code: 1

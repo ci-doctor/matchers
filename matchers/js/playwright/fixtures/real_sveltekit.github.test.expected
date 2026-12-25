@@ -1,0 +1,37 @@
+… [28 lines elided] …
+  1) [chromium-dev-resolution] › test/playwright/cross-platform/client.test.js:750:2 › Scrolling › Scroll position is correct after going back from a shallow route 
+    Test timeout of 45000ms exceeded.
+    Error: page.waitForFunction: Target page, context or browser has been closed
+       at ../../../utils.js:67
+      65 | 			x = Math.trunc(x);
+      66 | 			y = Math.trunc(y);
+    > 67 | 			const watcher = page.waitForFunction(
+         | 			                     ^
+      68 | 				/** @param {{ x: number, y: number }} opt */ (opt) =>
+      69 | 					// check if the scroll position reached the desired or maximum position
+      70 | 					window.scrollX ===
+        at scroll_to (/home/runner/work/kit/kit/packages/kit/test/utils.js:67:25)
+        at /home/runner/work/kit/kit/packages/kit/test/apps/basics/test/playwright/cross-platform/client.test.js:758:9
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+… [52 lines elided] …
+  2) [chromium-dev-resolution] › test/playwright/client.test.js:1588:2 › Snapshots › captures and restores function snapshots on shallow navigations 
+    Error: expect(locator).toHaveValue(expected) failed
+    Locator:  locator('[data-testid="default"]')
+    Expected: "one"
+    Received: "two"
+    Timeout:  5000ms
+    Call log:
+      - Expect "toHaveValue" locator('[data-testid="default"]') with timeout 5000ms
+      - waiting for locator('[data-testid="default"]')
+        14 × locator resolved to <input data-testid="default"/>
+           - unexpected value "two"
+      1595 |
+      1596 | 		await page.goBack();
+    > 1597 | 		await expect(input).toHaveValue('one');
+           | 		                    ^
+      1598 |
+      1599 | 		await page.goForward();
+      1600 | 		await expect(input).toHaveValue('two');
+        at /home/runner/work/kit/kit/packages/kit/test/apps/basics/test/playwright/client.test.js:1597:23
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+… [22 lines elided] …

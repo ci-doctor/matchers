@@ -1,0 +1,374 @@
+﻿2026-12-23T21:57:19.5478727Z Current runner version: '2.338.2'
+2026-12-23T21:57:19.5496993Z ##[group]Runner Image Provisioner
+2026-12-23T21:57:19.5497812Z Hosted Compute Agent
+2026-12-23T21:57:19.5498349Z Version: 20261207.648
+2026-12-23T21:57:19.5498879Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+2026-12-23T21:57:19.5499480Z Build Date: 2026-12-07T12:11:09Z
+2026-12-23T21:57:19.5500085Z Worker ID: {d4648cb5-dda2-43f5-b8fa-f540f9077144}
+2026-12-23T21:57:19.5500665Z Region: centralus
+2026-12-23T21:57:19.5501104Z Cloud: Azure
+2026-12-23T21:57:19.5501574Z ##[endgroup]
+2026-12-23T21:57:19.5502647Z ##[group]Operating System
+2026-12-23T21:57:19.5503220Z Ubuntu
+2026-12-23T21:57:19.5503647Z 26.04.1
+2026-12-23T21:57:19.5504109Z LTS
+2026-12-23T21:57:19.5504789Z ##[endgroup]
+2026-12-23T21:57:19.5505270Z ##[group]Runner Image
+2026-12-23T21:57:19.5505761Z Image: ubuntu-26.04
+2026-12-23T21:57:19.5506253Z Version: 20261214.36.1
+2026-12-23T21:57:19.5507277Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261214.36/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-23T21:57:19.5508487Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261214.36
+2026-12-23T21:57:19.5509343Z ##[endgroup]
+2026-12-23T21:57:19.5510294Z ##[group]GITHUB_TOKEN Permissions
+2026-12-23T21:57:19.5512138Z Metadata: read
+2026-12-23T21:57:19.5512630Z ##[endgroup]
+2026-12-23T21:57:19.5514249Z Secret source: None
+2026-12-23T21:57:19.5515231Z Cache mode: write
+2026-12-23T21:57:19.5515801Z Prepare workflow directory
+2026-12-23T21:57:19.5832841Z Prepare all required actions
+2026-12-23T21:57:19.5888403Z Getting action download info
+2026-12-23T21:57:19.8008164Z Download action repository 'angular/dev-infra@e06a4b5d27accc1c6a1c73501d8585b17ddf9b52' (SHA:e06a4b5d27accc1c6a1c73501d8585b17ddf9b52)
+2026-12-23T21:57:21.3360598Z Getting action download info
+2026-12-23T21:57:21.4654137Z Download action repository 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+2026-12-23T21:57:21.4961551Z Download action repository 'pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115' (SHA:73e46992e05b19abd31f2f3c20e0e7370d762115)
+2026-12-23T21:57:21.8639727Z Download action repository 'actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce' (SHA:8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce)
+2026-12-23T21:57:22.3330148Z Download action repository 'actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9' (SHA:55cc8345863c7cc4c66a329aec7e433d2d1c52a9)
+2026-12-23T21:57:22.5157309Z Complete job name: e2e (22, esbuild, 0)
+2026-12-23T21:57:22.5886730Z ##[group]Run angular/dev-infra/github-actions/npm/checkout-and-setup-node@e06a4b5d27accc1c6a1c73501d8585b17ddf9b52
+2026-12-23T21:57:22.5887469Z with:
+2026-12-23T21:57:22.5887806Z   node-version-file-path: .nvmrc
+2026-12-23T21:57:22.5888185Z   disable-package-manager-cache: false
+2026-12-23T21:57:22.5888567Z   cache-dependency-path: pnpm-lock.yaml
+2026-12-23T21:57:22.5888921Z   clean: true
+2026-12-23T21:57:22.5889268Z   skip-checkout: false
+2026-12-23T21:57:22.5889685Z ##[endgroup]
+2026-12-23T21:57:22.5946414Z ##[start-action display=Run git config --global core.autocrlf false;id=__angular_dev-infra.__run]
+2026-12-23T21:57:22.5998555Z ##[group]Run git config --global core.autocrlf false
+2026-12-23T21:57:22.6343940Z ##[group]Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+2026-12-23T21:57:23.9675298Z ##[group]Run PM=$(jq -r '.packageManager | match("^(npm|pnpm|yarn)@").captures[0].string' package.json || echo "")
+2026-12-23T21:57:23.9842511Z ##[group]Run pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115
+2026-12-23T21:57:24.1048730Z ##[group]Running self-installer...
+2026-12-23T21:57:32.7193552Z ##[group]Run actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+2026-12-23T21:57:33.1775591Z ##[group]Run echo "::add-matcher::$GITHUB_ACTION_PATH/matchers.json"
+2026-12-23T21:57:33.2023151Z ##[group]Run pnpm install --frozen-lockfile
+2026-12-23T21:57:38.2286298Z ##[group]Run angular/dev-infra/github-actions/bazel/setup@e06a4b5d27accc1c6a1c73501d8585b17ddf9b52
+2026-12-23T21:57:41.9510285Z ##[group]Run actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+2026-12-23T21:57:43.2394698Z ##[group]Run node $GITHUB_ACTION_PATH/setup-ci-bazelrc.mjs
+2026-12-23T21:57:50.6606420Z ##[group]Run actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+2026-12-23T21:58:00.3981227Z ##[group]Run angular/dev-infra/github-actions/bazel/configure-remote@e06a4b5d27accc1c6a1c73501d8585b17ddf9b52
+2026-12-23T21:58:00.4861384Z ##[group]Run pnpm bazel test --test_env=E2E_SHARD_TOTAL=6 --test_env=E2E_SHARD_INDEX=0 --config=e2e //tests:e2e.esbuild_node22
+2026-12-23T21:58:00.4862051Z [36;1mpnpm bazel test --test_env=E2E_SHARD_TOTAL=6 --test_env=E2E_SHARD_INDEX=0 --config=e2e //tests:e2e.esbuild_node22[0m
+2026-12-23T21:58:00.4883317Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-23T21:58:00.4883650Z env:
+2026-12-23T21:58:00.4883907Z   PNPM_HOME: /home/runner/setup-pnpm/node_modules/.bin
+2026-12-23T21:58:00.4884354Z   GOOGLE_APPLICATION_CREDENTIALS: /home/runner/.config/gcloud/application_default_credentials.json
+2026-12-23T21:58:00.4884986Z   BAZEL_BEP_PATH: /home/runner/work/_temp/bazel-bep.jsonl
+2026-12-23T21:58:00.4885262Z ##[endgroup]
+2026-12-23T21:58:00.5337731Z $ bazelisk test --test_env=E2E_SHARD_TOTAL=6 --test_env=E2E_SHARD_INDEX=0 --config=e2e //tests:e2e.esbuild_node22
+2026-12-23T21:58:00.5612868Z Extracting Bazel installation...
+2026-12-23T21:58:06.0969529Z Starting local Bazel server (8.9.0) and connecting to it...
+2026-12-23T21:58:07.4176420Z [32mINFO: [0mInvocation ID: f32fa428-b5a9-430e-8406-5822bfe6f170
+2026-12-23T21:58:07.4193985Z [32mINFO: [0mReading 'startup' options from /home/runner/work/angular-cli/angular-cli/.bazelrc: --host_jvm_args=-DBAZEL_TRACK_SOURCE_DIRECTORIES=1
+2026-12-23T21:58:07.4195209Z [32mINFO: [0mOptions provided by the client:
+2026-12-23T21:58:07.4195734Z   Inherited 'common' options: --isatty=0 --terminal_columns=80
+2026-12-23T21:58:07.4196627Z [32mINFO: [0mReading rc options for 'test' from /home/runner/work/angular-cli/angular-cli/.bazelrc:
+2026-12-23T21:58:07.4197905Z   Inherited 'common' options: --@aspect_rules_ts//ts:skipLibCheck=always --@aspect_rules_ts//ts:default_to_tsc_transpiler --lockfile_mode=error --incompatible_allow_tags_propagation
+2026-12-23T21:58:07.4199386Z [32mINFO: [0mReading rc options for 'test' from /home/runner/work/angular-cli/angular-cli/.bazelrc.user:
+2026-12-23T21:58:07.4200145Z   Inherited 'common' options: --color=yes
+2026-12-23T21:58:07.4201037Z [32mINFO: [0mReading rc options for 'test' from /home/runner/work/angular-cli/angular-cli/.bazelrc:
+2026-12-23T21:58:07.4203043Z   Inherited 'build' options: --action_env=NG_FORCE_TTY=false --strategy=TypeScriptCompile=worker --symlink_prefix=dist/ --nolegacy_external_runfiles --incompatible_strict_action_env --experimental_remote_merkle_tree_cache --experimental_inprocess_symlink_creation --modify_execution_info=NpmPackageExtract=+no-remote
+2026-12-23T21:58:07.4205680Z [32mINFO: [0mReading rc options for 'test' from /home/runner/work/angular-cli/angular-cli/.bazelrc.user:
+2026-12-23T21:58:07.4207102Z   Inherited 'build' options: --announce_rc --repository_cache=/home/runner/.cache/bazel_repo_cache --verbose_failures=true --config=remote --build_event_json_file=/home/runner/work/_temp/bazel-bep.jsonl
+2026-12-23T21:58:07.4208669Z [32mINFO: [0mReading rc options for 'test' from /home/runner/work/angular-cli/angular-cli/.bazelrc:
+2026-12-23T21:58:07.4209706Z   'test' options: --incompatible_strict_action_env --incompatible_exclusive_test_sandboxed --test_output=errors
+2026-12-23T21:58:07.4210913Z [32mINFO: [0mReading rc options for 'test' from /home/runner/work/angular-cli/angular-cli/.bazelrc.user:
+2026-12-23T21:58:07.4211616Z   'test' options: --flaky_test_attempts=3
+2026-12-23T21:58:07.4226799Z [32mINFO: [0mFound applicable config definition build:remote in file /home/runner/work/angular-cli/angular-cli/.bazelrc: --remote_instance_name=projects/internal-200822/instances/primary_instance --bes_instance_name=internal-200822 --define=EXECUTOR=remote --remote_cache=remotebuildexecution.googleapis.com --remote_executor=remotebuildexecution.googleapis.com --remote_timeout=600 --jobs=150 --extra_execution_platforms=@devinfra//bazel/remote-execution:platform_with_network --host_platform=@devinfra//bazel/remote-execution:platform_with_network --platforms=@devinfra//bazel/remote-execution:platform_with_network --remote_accept_cached=true --remote_upload_local_results=false --cpu=k8 --host_cpu=k8 --google_default_credentials
+2026-12-23T21:58:07.4231627Z [32mINFO: [0mFound applicable config definition build:e2e in file /home/runner/work/angular-cli/angular-cli/.bazelrc: --workspace_status_command=pnpm --silent ng-dev release build-env-stamp --mode=release --stamp
+2026-12-23T21:58:07.4256128Z [32mINFO: [0mFound applicable config definition test:e2e in file /home/runner/work/angular-cli/angular-cli/.bazelrc: --test_timeout=3600 --experimental_ui_max_stdouterr_bytes=2097152 --flaky_test_attempts=2
+2026-12-23T21:58:07.5155196Z [32mComputing main repo mapping:[0m 
+2026-12-23T21:58:08.5174921Z [32mComputing main repo mapping:[0m 
+2026-12-23T21:58:09.5187909Z [32mComputing main repo mapping:[0m 
+2026-12-23T21:58:10.5183784Z [32mComputing main repo mapping:[0m 
+2026-12-23T21:58:10.8631564Z [32mLoading:[0m 
+2026-12-23T21:58:10.8980171Z [32mLoading:[0m 1 packages loaded
+2026-12-23T21:58:11.9336117Z [32mLoading:[0m 1 packages loaded
+2026-12-23T21:58:11.9341269Z     currently loading: tests
+2026-12-23T21:58:13.4937558Z [32mLoading:[0m 1 packages loaded
+2026-12-23T21:58:13.4955892Z     currently loading: tests
+2026-12-23T22:03:33.7798410Z   Output location: /home/runner/.cache/bazel/_bazel_runner/f47b8283cc0f5922f9455b06771398a1/sandbox/processwrapper-sandbox/2834/execroot/_main/_tmp/a8fdd4ae2ee6a1d7a46346aaa5c5e47d/angular-cli-e2e-Jq3rni/e2e-test/test-project/dist/test-project
+2026-12-23T22:03:33.7799765Z   Initial chunk files | Names |  Raw size
+2026-12-23T22:03:33.7800217Z   main.js             | main  | 126 bytes | 
+2026-12-23T22:03:33.7800847Z   Application bundle generation complete. [0.119 seconds] - 2026-12-23T22:01:22.065Z
+2026-12-23T22:03:33.7802539Z   Output location: /home/runner/.cache/bazel/_bazel_runner/f47b8283cc0f5922f9455b06771398a1/sandbox/processwrapper-sandbox/2834/execroot/_main/_tmp/a8fdd4ae2ee6a1d7a46346aaa5c5e47d/angular-cli-e2e-Jq3rni/e2e-test/test-project/dist/test-project
+2026-12-23T22:03:33.7804001Z ==========================================================================================
+2026-12-23T22:03:33.7804676Z Running `/usr/bin/git "clean" "-df"` [silent]...
+2026-12-23T22:03:33.7806104Z CWD: /home/runner/.cache/bazel/_bazel_runner/f47b8283cc0f5922f9455b06771398a1/sandbox/processwrapper-sandbox/2834/execroot/_main/_tmp/a8fdd4ae2ee6a1d7a46346aaa5c5e47d/angular-cli-e2e-Jq3rni/e2e-test/test-project
+2026-12-23T22:03:33.7807399Z ==========================================================================================
+2026-12-23T22:03:33.7807996Z Running `/usr/bin/git "reset" "--hard"` [silent]...
+2026-12-23T22:03:33.7809431Z CWD: /home/runner/.cache/bazel/_bazel_runner/f47b8283cc0f5922f9455b06771398a1/sandbox/processwrapper-sandbox/2834/execroot/_main/_tmp/a8fdd4ae2ee6a1d7a46346aaa5c5e47d/angular-cli-e2e-Jq3rni/e2e-test/test-project
+2026-12-23T22:03:33.7810412Z ----
+2026-12-23T22:03:33.7810778Z Test "tests/build/rebuild-symlink" took 4.73s...
+2026-12-23T22:03:33.7811060Z 
+2026-12-23T22:03:33.7811331Z Running test "tests/build/styles/scss-partial-resolution" (4 of 7) [2:24] (75/157)...
+2026-12-23T22:03:33.7811793Z ==========================================================================================
+2026-12-23T22:03:33.7812227Z Running `npm "install" "@material/button@14.0.0"` [silent]...
+2026-12-23T22:03:33.7813184Z CWD: /home/runner/.cache/bazel/_bazel_runner/f47b8283cc0f5922f9455b06771398a1/sandbox/processwrapper-sandbox/2834/execroot/_main/_tmp/a8fdd4ae2ee6a1d7a46346aaa5c5e47d/angular-cli-e2e-Jq3rni/e2e-test/test-project
+2026-12-23T22:03:33.7814041Z ==========================================================================================
+2026-12-23T22:03:33.7814439Z Running `ng "build" "--configuration=development"` [silent]...
+2026-12-23T22:03:33.7815602Z CWD: /home/runner/.cache/bazel/_bazel_runner/f47b8283cc0f5922f9455b06771398a1/sandbox/processwrapper-sandbox/2834/execroot/_main/_tmp/a8fdd4ae2ee6a1d7a46346aaa5c5e47d/angular-cli-e2e-Jq3rni/e2e-test/test-project
+2026-12-23T22:03:33.7816935Z Test Process error Error: Process exit error - "ng build --configuration=development": 1...
+2026-12-23T22:03:33.7817419Z 
+2026-12-23T22:03:33.7817556Z STDOUT:
+2026-12-23T22:03:33.7818120Z Application bundle generation failed. [2.333 seconds] - 2026-12-23T22:01:37.285Z
+2026-12-23T22:03:33.7818521Z 
+2026-12-23T22:03:33.7818779Z 
+2026-12-23T22:03:33.7818788Z 
+2026-12-23T22:03:33.7818918Z STDERR:
+2026-12-23T22:03:33.7820659Z Warning: Failed to detect linux-musl, fallback to linux-gnu: /home/runner/.cache/bazel/_bazel_runner/f47b8283cc0f5922f9455b06771398a1/sandbox/processwrapper-sandbox/2834/execroot/_main/bazel-out/k8-fastbuild/bin/tests/e2e.esbuild_node22_/e2e.esbuild_node22.runfiles/aspect_rules_js+/js/private/node_bin/node is not an ELF file.
+2026-12-23T22:03:33.7822440Z ✘ [ERROR] Error: color.red() is no longer supported. Suggestion:
+2026-12-23T22:03:33.7822746Z 
+2026-12-23T22:03:33.7822963Z color.channel($color, "red", $space: rgb)
+2026-12-23T22:03:33.7823211Z 
+2026-12-23T22:03:33.7823481Z More info: https://sass-lang.com/d/color-functions
+2026-12-23T22:03:33.7823896Z    ╷
+2026-12-23T22:03:33.7824334Z 44 │   $red: _linear-channel-value(color.red($color));
+2026-12-23T22:03:33.7825101Z    │                               ^^^^^^^^^^^^^^^^^
+2026-12-23T22:03:33.7825512Z    ╵
+2026-12-23T22:03:33.7825913Z   ../../../../../../@material/theme/_theme-color.scss 44:31   luminance()
+2026-12-23T22:03:33.7826545Z   ../../../../../../@material/theme/_theme-color.scss 54:13   contrast()
+2026-12-23T22:03:33.7827134Z   ../../../../../../@material/theme/_theme-color.scss 73:19   tone()
+2026-12-23T22:03:33.7827727Z   ../../../../../../@material/theme/_theme-color.scss 86:14   contrast-tone()
+2026-12-23T22:03:33.7828275Z   ../../../../../../@material/theme/_theme-color.scss 137:17  @use
+2026-12-23T22:03:33.7828970Z   ../../../../../../@material/theme/_theme.scss 32:1          @use
+2026-12-23T22:03:33.7829494Z   ../../../../../../@material/rtl/_rtl.scss 28:1              @use
+2026-12-23T22:03:33.7829986Z   ../../../../../../@material/button/_button.scss 27:1        @use
+2026-12-23T22:03:33.7830571Z   ../../../../../../../src/app/app.scss 2:7                   root stylesheet [plugin angular-sass]
+2026-12-23T22:03:33.7830956Z 
+2026-12-23T22:03:33.7831202Z     node_modules/@material/theme/_theme-color.scss:44:30:
+2026-12-23T22:03:33.7831859Z       44 │   $red: _linear-channel-value(color.red($color));
+2026-12-23T22:03:33.7832353Z          ╵                               ^
+2026-12-23T22:03:33.7832589Z 
+2026-12-23T22:03:33.7832599Z 
+2026-12-23T22:03:33.7832606Z 
+2026-12-23T22:03:33.7832993Z ✘ [ERROR] Error: color.red() is no longer supported. Suggestion:
+2026-12-23T22:03:33.7833285Z 
+2026-12-23T22:03:33.7833508Z color.channel($color, "red", $space: rgb)
+2026-12-23T22:03:33.7833762Z 
+2026-12-23T22:03:33.7834038Z More info: https://sass-lang.com/d/color-functions
+2026-12-23T22:03:33.7834679Z    ╷
+2026-12-23T22:03:33.7835140Z 44 │   $red: _linear-channel-value(color.red($color));
+2026-12-23T22:03:33.7835647Z    │                               ^^^^^^^^^^^^^^^^^
+2026-12-23T22:03:33.7836013Z    ╵
+2026-12-23T22:03:33.7836407Z   ../../../../../../@material/theme/_theme-color.scss 44:31   luminance()
+2026-12-23T22:03:33.7836978Z   ../../../../../../@material/theme/_theme-color.scss 54:13   contrast()
+2026-12-23T22:03:33.7837508Z   ../../../../../../@material/theme/_theme-color.scss 73:19   tone()
+2026-12-23T22:03:33.7838032Z   ../../../../../../@material/theme/_theme-color.scss 86:14   contrast-tone()
+2026-12-23T22:03:33.7838551Z   ../../../../../../@material/theme/_theme-color.scss 137:17  @use
+2026-12-23T22:03:33.7838993Z   ../../../../../../@material/theme/_theme.scss 32:1          @use
+2026-12-23T22:03:33.7839448Z   ../../../../../../@material/rtl/_rtl.scss 28:1              @use
+2026-12-23T22:03:33.7839938Z   ../../../../../../@material/button/_button.scss 27:1        @use
+2026-12-23T22:03:33.7840527Z   ../../../../../../../src/styles.scss 2:7                    root stylesheet [plugin angular-sass]
+2026-12-23T22:03:33.7840897Z 
+2026-12-23T22:03:33.7841148Z     node_modules/@material/theme/_theme-color.scss:44:30:
+2026-12-23T22:03:33.7841786Z       44 │   $red: _linear-channel-value(color.red($color));
+2026-12-23T22:03:33.7842274Z          ╵                               ^
+2026-12-23T22:03:33.7842497Z 
+2026-12-23T22:03:33.7842510Z 
+2026-12-23T22:03:33.7842953Z   The plugin "angular-sass" was triggered by this import
+2026-12-23T22:03:33.7843228Z 
+2026-12-23T22:03:33.7843409Z     angular:styles/global:styles:1:8:
+2026-12-23T22:03:33.7844042Z       1 │ @import "src/styles.scss";
+2026-12-23T22:03:33.7844458Z         ╵         ~~~~~~~~~~~~~~~~~
+2026-12-23T22:03:33.7844855Z 
+2026-12-23T22:03:33.7844867Z 
+2026-12-23T22:03:33.7844875Z 
+2026-12-23T22:03:33.7844882Z 
+2026-12-23T22:03:33.7846112Z     at _exec (/home/runner/.cache/bazel/_bazel_runner/f47b8283cc0f5922f9455b06771398a1/sandbox/processwrapper-sandbox/2834/execroot/_main/bazel-out/k8-fastbuild/bin/tests/e2e.esbuild_node22_/e2e.esbuild_node22.runfiles/_main/tests/runner_bundled_out/process-Cb5WGDeh.js:172:20)
+2026-12-23T22:03:33.7848527Z     at silentNg (/home/runner/.cache/bazel/_bazel_runner/f47b8283cc0f5922f9455b06771398a1/sandbox/processwrapper-sandbox/2834/execroot/_main/bazel-out/k8-fastbuild/bin/tests/e2e.esbuild_node22_/e2e.esbuild_node22.runfiles/_main/tests/runner_bundled_out/process-Cb5WGDeh.js:410:13)
+2026-12-23T22:03:33.7851006Z     at ng (/home/runner/.cache/bazel/_bazel_runner/f47b8283cc0f5922f9455b06771398a1/sandbox/processwrapper-sandbox/2834/execroot/_main/bazel-out/k8-fastbuild/bin/tests/e2e.esbuild_node22_/e2e.esbuild_node22.runfiles/_main/tests/runner_bundled_out/process-Cb5WGDeh.js:400:17)
+2026-12-23T22:03:33.7853783Z     at default_1 (/home/runner/.cache/bazel/_bazel_runner/f47b8283cc0f5922f9455b06771398a1/sandbox/processwrapper-sandbox/2834/execroot/_main/bazel-out/k8-fastbuild/bin/tests/e2e.esbuild_node22_/e2e.esbuild_node22.runfiles/_main/tests/runner_bundled_out/e2e/tests/build/styles/scss-partial-resolution.js:57:29)
+2026-12-23T22:03:33.7856573Z     at async /home/runner/.cache/bazel/_bazel_runner/f47b8283cc0f5922f9455b06771398a1/sandbox/processwrapper-sandbox/2834/execroot/_main/bazel-out/k8-fastbuild/bin/tests/e2e.esbuild_node22_/e2e.esbuild_node22.runfiles/_main/tests/runner_bundled_out/e2e/utils/test_process.js:41:10
+2026-12-23T22:03:33.7857853Z 
+2026-12-23T22:03:33.7857882Z 
+2026-12-23T22:03:33.7858166Z Test "tests/build/styles/scss-partial-resolution" failed...
+2026-12-23T22:03:33.7861346Z Process error - "/home/runner/.cache/bazel/_bazel_runner/f47b8283cc0f5922f9455b06771398a1/sandbox/processwrapper-sandbox/2834/execroot/_main/bazel-out/k8-fastbuild/bin/tests/e2e.esbuild_node22_/e2e.esbuild_node22.runfiles/_main/tests/runner_bundled_out/e2e/utils/test_process.js,/home/runner/.cache/bazel/_bazel_runner/f47b8283cc0f5922f9455b06771398a1/sandbox/processwrapper-sandbox/2834/execroot/_main/bazel-out/k8-fastbuild/bin/tests/e2e.esbuild_node22_/e2e.esbuild_node22.runfiles/_main/tests/runner_bundled_out/e2e/tests/build/styles/scss-partial-resolution
+2026-12-23T22:03:33.7863913Z ================================================================================
+2026-12-23T22:03:33.7864711Z ==================== Test output for //tests:e2e.esbuild_node22 (shard 3 of 4):
+2026-12-23T22:03:33.7865202Z Running with shard configuration:
+2026-12-23T22:03:33.7865599Z Total shards: 24, current shard: 2
+2026-12-23T22:03:33.7865943Z Running shard 2 of 24
+2026-12-23T22:03:33.7866238Z Running 7 tests (157 total)
+2026-12-23T22:03:33.7866525Z Tests:
+2026-12-23T22:03:33.7866781Z  tests/basic/command-scope.js
+2026-12-23T22:03:33.7867145Z  tests/build/jit-ngmodule.js
+2026-12-23T22:03:33.8225482Z   Output location: /home/runner/.cache/bazel/_bazel_runner/f47b8283cc0f5922f9455b06771398a1/sandbox/processwrapper-sandbox/2837/execroot/_main/_tmp/a8fdd4ae2ee6a1d7a46346aaa5c5e47d/angular-cli-e2e-MovkTu/e2e-test/test-project/dist/test-project
+2026-12-23T22:03:33.8226860Z   Initial chunk files | Names |  Raw size
+2026-12-23T22:03:33.8227328Z   main.js             | main  | 126 bytes | 
+2026-12-23T22:03:33.8227934Z   Application bundle generation complete. [0.055 seconds] - 2026-12-23T22:03:19.740Z
+2026-12-23T22:03:33.8229504Z   Output location: /home/runner/.cache/bazel/_bazel_runner/f47b8283cc0f5922f9455b06771398a1/sandbox/processwrapper-sandbox/2837/execroot/_main/_tmp/a8fdd4ae2ee6a1d7a46346aaa5c5e47d/angular-cli-e2e-MovkTu/e2e-test/test-project/dist/test-project
+2026-12-23T22:03:33.8230920Z ==========================================================================================
+2026-12-23T22:03:33.8231479Z Running `/usr/bin/git "clean" "-df"` [silent]...
+2026-12-23T22:03:33.8232941Z CWD: /home/runner/.cache/bazel/_bazel_runner/f47b8283cc0f5922f9455b06771398a1/sandbox/processwrapper-sandbox/2837/execroot/_main/_tmp/a8fdd4ae2ee6a1d7a46346aaa5c5e47d/angular-cli-e2e-MovkTu/e2e-test/test-project
+2026-12-23T22:03:33.8234272Z ==========================================================================================
+2026-12-23T22:03:33.8235274Z Running `/usr/bin/git "reset" "--hard"` [silent]...
+2026-12-23T22:03:33.8236752Z CWD: /home/runner/.cache/bazel/_bazel_runner/f47b8283cc0f5922f9455b06771398a1/sandbox/processwrapper-sandbox/2837/execroot/_main/_tmp/a8fdd4ae2ee6a1d7a46346aaa5c5e47d/angular-cli-e2e-MovkTu/e2e-test/test-project
+2026-12-23T22:03:33.8237872Z ----
+2026-12-23T22:03:33.8238260Z Test "tests/build/rebuild-symlink" took 2.43s...
+2026-12-23T22:03:33.8238563Z 
+2026-12-23T22:03:33.8239008Z Running test "tests/build/styles/scss-partial-resolution" (4 of 7) [2:24] (75/157)...
+2026-12-23T22:03:33.8239670Z ==========================================================================================
+2026-12-23T22:03:33.8240299Z Running `npm "install" "@material/button@14.0.0"` [silent]...
+2026-12-23T22:03:33.8241655Z CWD: /home/runner/.cache/bazel/_bazel_runner/f47b8283cc0f5922f9455b06771398a1/sandbox/processwrapper-sandbox/2837/execroot/_main/_tmp/a8fdd4ae2ee6a1d7a46346aaa5c5e47d/angular-cli-e2e-MovkTu/e2e-test/test-project
+2026-12-23T22:03:33.8242906Z ==========================================================================================
+2026-12-23T22:03:33.8243505Z Running `ng "build" "--configuration=development"` [silent]...
+2026-12-23T22:03:33.8245260Z CWD: /home/runner/.cache/bazel/_bazel_runner/f47b8283cc0f5922f9455b06771398a1/sandbox/processwrapper-sandbox/2837/execroot/_main/_tmp/a8fdd4ae2ee6a1d7a46346aaa5c5e47d/angular-cli-e2e-MovkTu/e2e-test/test-project
+2026-12-23T22:03:33.8246647Z Test Process error Error: Process exit error - "ng build --configuration=development": 1...
+2026-12-23T22:03:33.8247093Z 
+2026-12-23T22:03:33.8247220Z STDOUT:
+2026-12-23T22:03:33.8247774Z Application bundle generation failed. [1.590 seconds] - 2026-12-23T22:03:27.944Z
+2026-12-23T22:03:33.8248183Z 
+2026-12-23T22:03:33.8248194Z 
+2026-12-23T22:03:33.8248204Z 
+2026-12-23T22:03:33.8248331Z STDERR:
+2026-12-23T22:03:33.8250192Z Warning: Failed to detect linux-musl, fallback to linux-gnu: /home/runner/.cache/bazel/_bazel_runner/f47b8283cc0f5922f9455b06771398a1/sandbox/processwrapper-sandbox/2837/execroot/_main/bazel-out/k8-fastbuild/bin/tests/e2e.esbuild_node22_/e2e.esbuild_node22.runfiles/aspect_rules_js+/js/private/node_bin/node is not an ELF file.
+2026-12-23T22:03:33.8252269Z ✘ [ERROR] Error: color.red() is no longer supported. Suggestion:
+2026-12-23T22:03:33.8252623Z 
+2026-12-23T22:03:33.8252848Z color.channel($color, "red", $space: rgb)
+2026-12-23T22:03:33.8253101Z 
+2026-12-23T22:03:33.8253388Z More info: https://sass-lang.com/d/color-functions
+2026-12-23T22:03:33.8253841Z    ╷
+2026-12-23T22:03:33.8254315Z 44 │   $red: _linear-channel-value(color.red($color));
+2026-12-23T22:03:33.8255051Z    │                               ^^^^^^^^^^^^^^^^^
+2026-12-23T22:03:33.8255438Z    ╵
+2026-12-23T22:03:33.8255801Z   ../../../../../../@material/theme/_theme-color.scss 44:31   luminance()
+2026-12-23T22:03:33.8256383Z   ../../../../../../@material/theme/_theme-color.scss 54:13   contrast()
+2026-12-23T22:03:33.8256949Z   ../../../../../../@material/theme/_theme-color.scss 73:19   tone()
+2026-12-23T22:03:33.8257532Z   ../../../../../../@material/theme/_theme-color.scss 86:14   contrast-tone()
+2026-12-23T22:03:33.8258115Z   ../../../../../../@material/theme/_theme-color.scss 137:17  @use
+2026-12-23T22:03:33.8258634Z   ../../../../../../@material/theme/_theme.scss 32:1          @use
+2026-12-23T22:03:33.8259147Z   ../../../../../../@material/rtl/_rtl.scss 28:1              @use
+2026-12-23T22:03:33.8259702Z   ../../../../../../@material/button/_button.scss 27:1        @use
+2026-12-23T22:03:33.8260379Z   ../../../../../../../src/app/app.scss 2:7                   root stylesheet [plugin angular-sass]
+2026-12-23T22:03:33.8260801Z 
+2026-12-23T22:03:33.8261054Z     node_modules/@material/theme/_theme-color.scss:44:30:
+2026-12-23T22:03:33.8261743Z       44 │   $red: _linear-channel-value(color.red($color));
+2026-12-23T22:03:33.8262288Z          ╵                               ^
+2026-12-23T22:03:33.8262533Z 
+2026-12-23T22:03:33.8262785Z 
+2026-12-23T22:03:33.8262794Z 
+2026-12-23T22:03:33.8263229Z ✘ [ERROR] Error: color.red() is no longer supported. Suggestion:
+2026-12-23T22:03:33.8263580Z 
+2026-12-23T22:03:33.8263802Z color.channel($color, "red", $space: rgb)
+2026-12-23T22:03:33.8264058Z 
+2026-12-23T22:03:33.8264345Z More info: https://sass-lang.com/d/color-functions
+2026-12-23T22:03:33.8264949Z    ╷
+2026-12-23T22:03:33.8265450Z 44 │   $red: _linear-channel-value(color.red($color));
+2026-12-23T22:03:33.8266028Z    │                               ^^^^^^^^^^^^^^^^^
+2026-12-23T22:03:33.8266430Z    ╵
+2026-12-23T22:03:33.8266886Z   ../../../../../../@material/theme/_theme-color.scss 44:31   luminance()
+2026-12-23T22:03:33.8267507Z   ../../../../../../@material/theme/_theme-color.scss 54:13   contrast()
+2026-12-23T22:03:33.8268126Z   ../../../../../../@material/theme/_theme-color.scss 73:19   tone()
+2026-12-23T22:03:33.8268773Z   ../../../../../../@material/theme/_theme-color.scss 86:14   contrast-tone()
+2026-12-23T22:03:33.8269407Z   ../../../../../../@material/theme/_theme-color.scss 137:17  @use
+2026-12-23T22:03:33.8269980Z   ../../../../../../@material/theme/_theme.scss 32:1          @use
+2026-12-23T22:03:33.8270511Z   ../../../../../../@material/rtl/_rtl.scss 28:1              @use
+2026-12-23T22:03:33.8271057Z   ../../../../../../@material/button/_button.scss 27:1        @use
+2026-12-23T22:03:33.8271710Z   ../../../../../../../src/styles.scss 2:7                    root stylesheet [plugin angular-sass]
+2026-12-23T22:03:33.8272319Z 
+2026-12-23T22:03:33.8272597Z     node_modules/@material/theme/_theme-color.scss:44:30:
+2026-12-23T22:03:33.8273275Z       44 │   $red: _linear-channel-value(color.red($color));
+2026-12-23T22:03:33.8274208Z          ╵                               ^
+2026-12-23T22:03:33.8274633Z 
+2026-12-23T22:03:33.8274645Z 
+2026-12-23T22:03:33.8274925Z   The plugin "angular-sass" was triggered by this import
+2026-12-23T22:03:33.8275240Z 
+2026-12-23T22:03:33.8275443Z     angular:styles/global:styles:1:8:
+2026-12-23T22:03:33.8276187Z       1 │ @import "src/styles.scss";
+2026-12-23T22:03:33.8276711Z         ╵         ~~~~~~~~~~~~~~~~~
+2026-12-23T22:03:33.8277016Z 
+2026-12-23T22:03:33.8277028Z 
+2026-12-23T22:03:33.8277038Z 
+2026-12-23T22:03:33.8277055Z 
+2026-12-23T22:03:33.8278374Z     at _exec (/home/runner/.cache/bazel/_bazel_runner/f47b8283cc0f5922f9455b06771398a1/sandbox/processwrapper-sandbox/2837/execroot/_main/bazel-out/k8-fastbuild/bin/tests/e2e.esbuild_node22_/e2e.esbuild_node22.runfiles/_main/tests/runner_bundled_out/process-Cb5WGDeh.js:172:20)
+2026-12-23T22:03:33.8280955Z     at silentNg (/home/runner/.cache/bazel/_bazel_runner/f47b8283cc0f5922f9455b06771398a1/sandbox/processwrapper-sandbox/2837/execroot/_main/bazel-out/k8-fastbuild/bin/tests/e2e.esbuild_node22_/e2e.esbuild_node22.runfiles/_main/tests/runner_bundled_out/process-Cb5WGDeh.js:410:13)
+2026-12-23T22:03:33.8283583Z     at ng (/home/runner/.cache/bazel/_bazel_runner/f47b8283cc0f5922f9455b06771398a1/sandbox/processwrapper-sandbox/2837/execroot/_main/bazel-out/k8-fastbuild/bin/tests/e2e.esbuild_node22_/e2e.esbuild_node22.runfiles/_main/tests/runner_bundled_out/process-Cb5WGDeh.js:400:17)
+2026-12-23T22:03:33.8286510Z     at default_1 (/home/runner/.cache/bazel/_bazel_runner/f47b8283cc0f5922f9455b06771398a1/sandbox/processwrapper-sandbox/2837/execroot/_main/bazel-out/k8-fastbuild/bin/tests/e2e.esbuild_node22_/e2e.esbuild_node22.runfiles/_main/tests/runner_bundled_out/e2e/tests/build/styles/scss-partial-resolution.js:57:29)
+2026-12-23T22:03:33.8289363Z     at async /home/runner/.cache/bazel/_bazel_runner/f47b8283cc0f5922f9455b06771398a1/sandbox/processwrapper-sandbox/2837/execroot/_main/bazel-out/k8-fastbuild/bin/tests/e2e.esbuild_node22_/e2e.esbuild_node22.runfiles/_main/tests/runner_bundled_out/e2e/utils/test_process.js:41:10
+2026-12-23T22:03:33.8290642Z 
+2026-12-23T22:03:33.8290657Z 
+2026-12-23T22:03:33.8290987Z Test "tests/build/styles/scss-partial-resolution" failed...
+2026-12-23T22:03:33.8294938Z Process error - "/home/runner/.cache/bazel/_bazel_runner/f47b8283cc0f5922f9455b06771398a1/sandbox/processwrapper-sandbox/2837/execroot/_main/bazel-out/k8-fastbuild/bin/tests/e2e.esbuild_node22_/e2e.esbuild_node22.runfiles/_main/tests/runner_bundled_out/e2e/utils/test_process.js,/home/runner/.cache/bazel/_bazel_runner/f47b8283cc0f5922f9455b06771398a1/sandbox/processwrapper-sandbox/2837/execroot/_main/bazel-out/k8-fastbuild/bin/tests/e2e.esbuild_node22_/e2e.esbuild_node22.runfiles/_main/tests/runner_bundled_out/e2e/tests/build/styles/scss-partial-resolution
+2026-12-23T22:03:33.8297755Z ================================================================================
+2026-12-23T22:03:33.8298384Z Target //tests:e2e.esbuild_node22 up-to-date:
+2026-12-23T22:03:33.8298937Z   dist/bin/tests/e2e.esbuild_node22_/e2e.esbuild_node22
+2026-12-23T22:03:33.8691862Z [32mINFO: [0mElapsed time: 333.211s, Critical Path: 292.75s
+2026-12-23T22:03:33.8696687Z [32mINFO: [0m5877 processes: 1 action cache hit, 1426 remote cache hit, 3036 internal, 1384 processwrapper-sandbox, 31 remote.
+2026-12-23T22:03:33.8698340Z [32mINFO: [0mBuild completed, 1 test FAILED, 5877 total actions
+2026-12-23T22:03:33.8699148Z [32mINFO:[0m 
+2026-12-23T22:03:33.8742312Z //tests:e2e.esbuild_node22                                               [0m[31m[1mFAILED[0m in 2 out of 5 in 253.2s
+2026-12-23T22:03:33.8743426Z   Stats over 5 runs: max = 253.2s, min = 105.5s, avg = 187.8s, dev = 49.9s
+2026-12-23T22:03:33.8755643Z   /home/runner/.cache/bazel/_bazel_runner/f47b8283cc0f5922f9455b06771398a1/execroot/_main/bazel-out/k8-fastbuild/testlogs/tests/e2e.esbuild_node22/shard_3_of_4/test.log
+2026-12-23T22:03:33.8757336Z   /home/runner/.cache/bazel/_bazel_runner/f47b8283cc0f5922f9455b06771398a1/execroot/_main/bazel-out/k8-fastbuild/testlogs/tests/e2e.esbuild_node22/shard_3_of_4/test_attempts/attempt_1.log
+2026-12-23T22:03:33.8757946Z 
+2026-12-23T22:03:33.8758331Z Executed 1 out of 1 test: [0m[31m[1m1 fails locally[0m.
+2026-12-23T22:03:33.8759081Z There were tests whose specified size is too big. Use the --test_verbose_timeout_warnings command line option to see which ones these are.
+2026-12-23T22:03:34.0692087Z [32mINFO: [0mBuild Event Protocol files produced successfully.
+2026-12-23T22:03:34.0907232Z [0m[ELIFECYCLE] Command failed with exit code 3.
+2026-12-23T22:03:34.0961092Z ##[error]Process completed with exit code 3.
+2026-12-23T22:03:34.1068676Z Post job cleanup.
+2026-12-23T22:03:34.1525936Z ##[error]  ../../../../../../@material/theme/_theme.scss 32:1          @use
+  ../../../../../../@material/rtl/_rtl.scss 28:1              @use
+  ../../../../../../@material/button/_button.scss 27:1        @use
+  ../../../../../../../src/app/app.scss 2:7                   root stylesheet [plugin angular-sass]
+    node_modules/@material/theme/_theme-color.scss:44:30:
+      44 │   $red: _linear-channel-value(color.red($color));
+         ╵                               ^
+✘ [ERROR] Error: color.red() is no longer supported. Suggestion:
+color.channel($color, "red", $space: rgb)
+More info: https://sass-lang.com/d/color-functions
+   ╷
+44 │   $red: _linear-channel-value(color.red($color));
+   │                               ^^^^^^^^^^^^^^^^^
+   ╵
+  ../../../../../../@material/theme/_theme-color.scss 44:31   luminance()
+  ../../../../../../@material/theme/_theme-color.scss 54:13   contrast()
+  ../../../../../../@material/theme/_theme-color.scss 73:19   tone()
+  ../../../../../../@material/theme/_theme-color.scss 86:14   contrast-tone()
+  ../../../../../../@material/theme/_theme-color.scss 137:17  @use
+  ../../../../../../@material/theme/_theme.scss 32:1          @use
+  ../../../../../../@material/rtl/_rtl.scss 28:1              @use
+  ../../../../../../@material/button/_button.scss 27:1        @use
+  ../../../../../../../src/styles.scss 2:7                    root stylesheet [plugin angular-sass]
+    node_modules/@material/theme/_theme-color.scss:44:30:
+      44 │   $red: _linear-channel-value(color.red($color));
+         ╵                               ^
+  The plugin "angular-sass" was triggered by this import
+    angular:styles/global:styles:1:8:
+      1 │ @import "src/styles.scss";
+        ╵         ~~~~~~~~~~~~~~~~~
+    at _exec (/home/runner/.cache/bazel/_bazel_runner/f47b8283cc0f5922f9455b06771398a1/sandbox/processwrapper-sandbox/2837/execroot/_main/bazel-out/k8-fastbuild/bin/tests/e2e.esbuild_node22_/e2e.esbuild_node22.runfiles/_main/tests/runner_bundled_out/process-Cb5WGDeh.js:172:20)
+    at silentNg (/home/runner/.cache/bazel/_bazel_runner/f47b8283cc0f5922f9455b06771398a1/sandbox/processwrapper-sandbox/2837/execroot/_main/bazel-out/k8-fastbuild/bin/tests/e2e.esbuild_node22_/e2e.esbuild_node22.runfiles/_main/tests/runner_bundled_out/process-Cb5WGDeh.js:410:13)
+    at ng (/home/runner/.cache/bazel/_bazel_runner/f47b8283cc0f5922f9455b06771398a1/sandbox/processwrapper-sandbox/2837/execroot/_main/bazel-out/k8-fastbuild/bin/tests/e2e.esbuild_node22_/e2e.esbuild_node22.runfiles/_main/tests/runner_bundled_out/process-Cb5WGDeh.js:400:17)
+    at default_1 (/home/runner/.cache/bazel/_bazel_runner/f47b8283cc0f5922f9455b06771398a1/sandbox/processwrapper-sandbox/2837/execroot/_main/bazel-out/k8-fastbuild/bin/tests/e2e.esbuild_node22_/e2e.esbuild_node22.runfiles/_main/tests/runner_bundled_out/e2e/tests/build/styles/scss-partial-resolution.js:57:29)
+    at async /home/runner/.cache/bazel/_bazel_runner/f47b8283cc0f5922f9455b06771398a1/sandbox/processwrapper-sandbox/2837/execroot/_main/bazel-out/k8-fastbuild/bin/tests/e2e.esbuild_node22_/e2e.esbuild_node22.runfiles/_main/tests/runner_bundled_out/e2e/utils/test_process.js:41:10
+Test "tests/build/styles/scss-partial-resolution" failed...
+Process error - "/home/runner/.cache/bazel/_bazel_runner/f47b8283cc0f5922f9455b06771398a1/sandbox/processwrapper-sandbox/2837/execroot/_main/bazel-out/k8-fastbuild/bin/tests/e2e.esbuild_node22_/e2e.esbuild_node22.runfiles/_main/tests/runner_bundled_out/e2e/utils/test_process.js,/home/runner/.cache/bazel/_bazel_runner/f47b8283cc0f5922f9455b06771398a1/sandbox/processwrapper-sandbox/2837/execroot/_main/bazel-out/k8-fastbuild/bin/tests/e2e.esbuild_node22_/e2e.esbuild_node22.runfiles/_main/tests/runner_bundled_out/e2e/tests/build/styles/scss-partial-resolution
+2026-12-23T22:03:34.1599061Z Post job cleanup.
+2026-12-23T22:03:34.1604767Z ##[start-action display=Configure action caching for bazel repository cache;id=__ff14ffb3-6276-4c95-9b95-14d55ecf8a04.__actions_cache_2]
+2026-12-23T22:03:34.1608479Z ##[end-action id=__ff14ffb3-6276-4c95-9b95-14d55ecf8a04.__actions_cache_2;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-12-23T22:03:34.1611066Z ##[start-action display=Configure action caching for bazel version downloaded by bazelisk;id=__ff14ffb3-6276-4c95-9b95-14d55ecf8a04.__actions_cache]
+2026-12-23T22:03:34.1613500Z ##[end-action id=__ff14ffb3-6276-4c95-9b95-14d55ecf8a04.__actions_cache;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-12-23T22:03:34.1677696Z Post job cleanup.
+2026-12-23T22:03:34.1681408Z ##[start-action display=Run actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce;id=__f9ff4a84-9bc7-4d80-a757-36aeb53609d2.__actions_setup-node]
+2026-12-23T22:03:34.1683301Z ##[end-action id=__f9ff4a84-9bc7-4d80-a757-36aeb53609d2.__actions_setup-node;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-12-23T22:03:34.1685195Z ##[start-action display=Run pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115;id=__f9ff4a84-9bc7-4d80-a757-36aeb53609d2.__pnpm_action-setup]
+2026-12-23T22:03:34.1714766Z Post job cleanup.
+2026-12-23T22:03:34.3165029Z Pruning is unnecessary.
+2026-12-23T22:03:34.3168789Z Cache hit occurred on the primary key pnpm-cache-Linux-x64-7ccb2f960b16bf9b247a0a3f1ff73850520288af61646bbb848c5a9c4d663db4, not saving cache.
+2026-12-23T22:03:34.3242440Z ##[end-action id=__f9ff4a84-9bc7-4d80-a757-36aeb53609d2.__pnpm_action-setup;outcome=success;conclusion=success;duration_ms=155]
+2026-12-23T22:03:34.3245174Z ##[start-action display=Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1;id=__f9ff4a84-9bc7-4d80-a757-36aeb53609d2.__actions_checkout]
+2026-12-23T22:03:34.3301255Z Post job cleanup.
+2026-12-23T22:03:34.4068919Z [command]/usr/bin/git version
+2026-12-23T22:03:34.4104611Z git version 2.56.1
+2026-12-23T22:03:34.4125895Z Copying '/home/runner/.gitconfig' to '/home/runner/work/_temp/abf7adf4-aa52-4bf2-9b7b-9808e236c438/.gitconfig'

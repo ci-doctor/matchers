@@ -1,0 +1,168 @@
+﻿2026-12-22T08:44:30.7847810Z Current runner version: '2.338.2'
+2026-12-22T08:44:30.7863780Z ##[group]Runner Image Provisioner
+2026-12-22T08:44:30.7864360Z Hosted Compute Agent
+2026-12-22T08:44:30.7864740Z Version: 20261207.648
+2026-12-22T08:44:30.7865190Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+2026-12-22T08:44:30.7865750Z Build Date: 2026-12-07T12:11:09Z
+2026-12-22T08:44:30.7866300Z Worker ID: {fb6d7986-8172-421f-aea9-0f601a36d841}
+2026-12-22T08:44:30.7866880Z Region: westus
+2026-12-22T08:44:30.7867260Z Cloud: MacCloud
+2026-12-22T08:44:30.7867710Z ##[endgroup]
+2026-12-22T08:44:30.7868630Z ##[group]Operating System
+2026-12-22T08:44:30.7869050Z macOS
+2026-12-22T08:44:30.7869490Z 26.7.3
+2026-12-22T08:44:30.7869940Z 25G342
+2026-12-22T08:44:30.7870360Z ##[endgroup]
+2026-12-22T08:44:30.7870790Z ##[group]Runner Image
+2026-12-22T08:44:30.7871180Z Image: macos-26-arm64
+2026-12-22T08:44:30.7871570Z Version: 20261215.0569.1
+2026-12-22T08:44:30.7872410Z Included Software: https://github.com/actions/runner-images/blob/macos-26-arm64/20261215.0569/images/macos/macos-26-arm64-Readme.md
+2026-12-22T08:44:30.7873690Z Image Release: https://github.com/actions/runner-images/releases/tag/macos-26-arm64%2F20261215.0569
+2026-12-22T08:44:30.7874380Z ##[endgroup]
+2026-12-22T08:44:30.7875340Z ##[group]GITHUB_TOKEN Permissions
+2026-12-22T08:44:30.7876420Z Contents: read
+2026-12-22T08:44:30.7876880Z Metadata: read
+2026-12-22T08:44:30.7877330Z ##[endgroup]
+2026-12-22T08:44:30.7878680Z Secret source: Actions
+2026-12-22T08:44:30.7879390Z Cache mode: write
+2026-12-22T08:44:30.7879850Z Prepare workflow directory
+2026-12-22T08:44:30.8418540Z Prepare all required actions
+2026-12-22T08:44:30.8489440Z Getting action download info
+2026-12-22T08:44:33.8030610Z ##[group]Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+2026-12-22T08:44:33.8045610Z ##[endgroup]
+2026-12-22T08:44:34.2840530Z ##[endgroup]
+2026-12-22T08:44:34.2961970Z ##[endgroup]
+2026-12-22T08:44:34.3327680Z ##[endgroup]
+2026-12-22T08:44:34.3401380Z ##[endgroup]
+2026-12-22T08:44:34.7540990Z ##[endgroup]
+2026-12-22T08:44:40.4520190Z ##[endgroup]
+2026-12-22T08:44:40.4521340Z ##[endgroup]
+2026-12-22T08:44:41.5556460Z ##[endgroup]
+2026-12-22T08:44:41.6066750Z ##[group]Run set -euo pipefail
+2026-12-22T08:44:41.6116570Z ##[endgroup]
+2026-12-22T08:44:41.6746670Z ##[group]Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+2026-12-22T08:44:41.6755560Z ##[endgroup]
+2026-12-22T08:44:46.6044800Z ##[endgroup]
+2026-12-22T08:44:46.6399890Z ##[group]Run dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31
+2026-12-22T08:44:46.6405370Z ##[endgroup]
+2026-12-22T08:44:46.6556670Z ##[group]Run if [[ -z $toolchain ]]; then
+2026-12-22T08:44:46.6608230Z ##[endgroup]
+2026-12-22T08:44:46.6927700Z ##[group]Run echo CARGO_HOME=${CARGO_HOME:-"$HOME/.cargo"} >> $GITHUB_ENV
+2026-12-22T08:44:46.6987000Z ##[endgroup]
+2026-12-22T08:44:46.7257300Z ##[group]Run if ! command -v rustup &>/dev/null; then
+2026-12-22T08:44:46.7309720Z ##[endgroup]
+2026-12-22T08:44:46.7595530Z ##[group]Run set -f  # split targets and components on commas and whitespace, without glob expansion
+2026-12-22T08:44:46.7649970Z ##[endgroup]
+2026-12-22T08:44:47.2801220Z ##[group]Run rustup default "$toolchain" --force-non-host
+2026-12-22T08:44:47.2840630Z ##[endgroup]
+2026-12-22T08:44:47.3393150Z ##[group]Run DATE=$(rustc +"$toolchain" --version --verbose | sed -ne 's/^commit-date: \(20[0-9][0-9]\)-\([01][0-9]\)-\([0-3][0-9]\)$/\1\2\3/p')
+2026-12-22T08:44:47.3433520Z ##[endgroup]
+2026-12-22T08:44:47.4504140Z ##[group]Run if [ -z "${CARGO_INCREMENTAL+set}" ]; then
+2026-12-22T08:44:47.4549510Z ##[endgroup]
+2026-12-22T08:44:47.4830670Z ##[group]Run if [ -z "${CARGO_TERM_COLOR+set}" ]; then
+2026-12-22T08:44:47.4872880Z ##[endgroup]
+2026-12-22T08:44:47.5172970Z ##[group]Run # implemented in 1.66, stabilized in 1.68, made default in 1.70
+2026-12-22T08:44:47.5231900Z ##[endgroup]
+2026-12-22T08:44:47.6343280Z ##[group]Run # https://rust-lang.zulipchat.com/#narrow/stream/246057-t-cargo/topic/timeout.20investigation
+2026-12-22T08:44:47.6425370Z ##[endgroup]
+2026-12-22T08:44:47.7208260Z ##[group]Run rustc +"$toolchain" --version --verbose
+2026-12-22T08:44:47.7291410Z ##[endgroup]
+2026-12-22T08:44:47.8734880Z ##[group]Run gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb
+2026-12-22T08:44:47.8749070Z ##[endgroup]
+2026-12-22T08:45:06.7785320Z ##[endgroup]
+2026-12-22T08:45:06.8354180Z ##[endgroup]
+2026-12-22T08:45:06.8776200Z ##[group]Run set -euo pipefail
+2026-12-22T08:45:06.8879750Z ##[endgroup]
+2026-12-22T08:45:34.6596420Z ##[group]Run for attempt in 1 2 3; do
+2026-12-22T08:45:34.6652770Z ##[endgroup]
+2026-12-22T08:46:01.7935930Z ##[group]Run ./gradlew :shared:desktopTest :desktopApp:test
+2026-12-22T08:46:01.7991400Z ##[endgroup]
+2026-12-22T08:58:35.9006410Z w: file:///Users/runner/work/aive/aive/shared/src/commonTest/kotlin/com/hereliesaz/geministrator/workflow/FailureEscalationAtomicityTest.kt:113:26 Unnecessary safe call on a receiver of non-null type 'ApprovalGate'.
+2026-12-22T08:58:35.9008820Z w: file:///Users/runner/work/aive/aive/shared/src/commonTest/kotlin/com/hereliesaz/geministrator/workflow/HabitReplayRoutingTest.kt:130:9 This declaration needs opt-in. Its usage should be marked with '@kotlinx.coroutines.ExperimentalCoroutinesApi' or '@OptIn(kotlinx.coroutines.ExperimentalCoroutinesApi::class)'
+2026-12-22T08:58:35.9011430Z w: file:///Users/runner/work/aive/aive/shared/src/commonTest/kotlin/com/hereliesaz/geministrator/workflow/HabitReplayRoutingTest.kt:134:9 This declaration needs opt-in. Its usage should be marked with '@kotlinx.coroutines.ExperimentalCoroutinesApi' or '@OptIn(kotlinx.coroutines.ExperimentalCoroutinesApi::class)'
+2026-12-22T08:58:35.9013750Z w: file:///Users/runner/work/aive/aive/shared/src/commonTest/kotlin/com/hereliesaz/geministrator/workflow/InjectionScanTest.kt:41:39 Unnecessary non-null assertion (!!) on a non-null receiver of type 'String'.
+2026-12-22T08:58:35.9015490Z w: file:///Users/runner/work/aive/aive/shared/src/commonTest/kotlin/com/hereliesaz/geministrator/workflow/NestedWorkflowRuntimeTest.kt:354:17 'lateinit' is unnecessary: definitely initialized in constructors.
+2026-12-22T08:58:35.9017020Z w: file:///Users/runner/work/aive/aive/shared/src/commonTest/kotlin/com/hereliesaz/geministrator/workflow/RemoteRepositoryOperationClientsTest.kt:549:9 Unused return value of 'runCatching'.
+2026-12-22T08:58:35.9018940Z w: file:///Users/runner/work/aive/aive/shared/src/commonTest/kotlin/com/hereliesaz/geministrator/workflow/RemoteRepositoryOperationClientsTest.kt:550:9 Unused return value of 'runCatching'.
+2026-12-22T08:58:35.9021580Z w: file:///Users/runner/work/aive/aive/shared/src/commonTest/kotlin/com/hereliesaz/geministrator/workflow/RemoteRepositoryOperationClientsTest.kt:561:9 Unused return value of 'runCatching'.
+2026-12-22T08:58:35.9025190Z w: file:///Users/runner/work/aive/aive/shared/src/commonTest/kotlin/com/hereliesaz/geministrator/workflow/SessionUsageAndLifecycleTest.kt:102:63 Unnecessary non-null assertion (!!) on a non-null receiver of type 'Double'.
+2026-12-22T08:58:35.9027470Z w: file:///Users/runner/work/aive/aive/shared/src/commonTest/kotlin/com/hereliesaz/geministrator/workflow/SessionUsageAndLifecycleTest.kt:102:93 Unnecessary non-null assertion (!!) on a non-null receiver of type 'Double'.
+2026-12-22T08:58:35.9030040Z w: file:///Users/runner/work/aive/aive/shared/src/commonTest/kotlin/com/hereliesaz/geministrator/workflow/SourcePacingTest.kt:56:56 This declaration needs opt-in. Its usage should be marked with '@kotlinx.coroutines.ExperimentalCoroutinesApi' or '@OptIn(kotlinx.coroutines.ExperimentalCoroutinesApi::class)'
+2026-12-22T08:58:35.9033390Z w: file:///Users/runner/work/aive/aive/shared/src/commonTest/kotlin/com/hereliesaz/geministrator/workflow/SourcePacingTest.kt:61:45 This declaration needs opt-in. Its usage should be marked with '@kotlinx.coroutines.ExperimentalCoroutinesApi' or '@OptIn(kotlinx.coroutines.ExperimentalCoroutinesApi::class)'
+2026-12-22T08:58:35.9037710Z w: file:///Users/runner/work/aive/aive/shared/src/commonTest/kotlin/com/hereliesaz/geministrator/workflow/SourcePacingTest.kt:69:56 This declaration needs opt-in. Its usage should be marked with '@kotlinx.coroutines.ExperimentalCoroutinesApi' or '@OptIn(kotlinx.coroutines.ExperimentalCoroutinesApi::class)'
+2026-12-22T08:58:35.9049690Z w: file:///Users/runner/work/aive/aive/shared/src/commonTest/kotlin/com/hereliesaz/geministrator/workflow/SourcePacingTest.kt:73:40 This declaration needs opt-in. Its usage should be marked with '@kotlinx.coroutines.ExperimentalCoroutinesApi' or '@OptIn(kotlinx.coroutines.ExperimentalCoroutinesApi::class)'
+2026-12-22T08:58:35.9052680Z w: file:///Users/runner/work/aive/aive/shared/src/commonTest/kotlin/com/hereliesaz/geministrator/workflow/SourcePacingTest.kt:78:56 This declaration needs opt-in. Its usage should be marked with '@kotlinx.coroutines.ExperimentalCoroutinesApi' or '@OptIn(kotlinx.coroutines.ExperimentalCoroutinesApi::class)'
+2026-12-22T08:58:35.9056130Z w: file:///Users/runner/work/aive/aive/shared/src/commonTest/kotlin/com/hereliesaz/geministrator/workflow/SourcePacingTest.kt:92:56 This declaration needs opt-in. Its usage should be marked with '@kotlinx.coroutines.ExperimentalCoroutinesApi' or '@OptIn(kotlinx.coroutines.ExperimentalCoroutinesApi::class)'
+2026-12-22T08:58:35.9059030Z w: file:///Users/runner/work/aive/aive/shared/src/commonTest/kotlin/com/hereliesaz/geministrator/workflow/SourcePacingTest.kt:108:56 This declaration needs opt-in. Its usage should be marked with '@kotlinx.coroutines.ExperimentalCoroutinesApi' or '@OptIn(kotlinx.coroutines.ExperimentalCoroutinesApi::class)'
+2026-12-22T08:58:35.9060900Z w: file:///Users/runner/work/aive/aive/shared/src/commonTest/kotlin/com/hereliesaz/geministrator/workflow/WorkflowEngineFailureTest.kt:322:95 Unnecessary non-null assertion (!!) on a non-null receiver of type 'BlockingReason'.
+2026-12-22T08:58:35.9063040Z w: file:///Users/runner/work/aive/aive/shared/src/commonTest/kotlin/com/hereliesaz/geministrator/workflow/improvement/ImprovementLedgerQueenTest.kt:19:21 Redundant creation of Json format. Creating instances for each use can be slow.
+2026-12-22T08:58:35.9064810Z w: file:///Users/runner/work/aive/aive/shared/src/commonTest/kotlin/com/hereliesaz/geministrator/workflow/schedule/ScheduleTriggersTest.kt:118:20 Redundant creation of Json format. Creating instances for each use can be slow.
+2026-12-22T08:58:35.9066970Z w: file:///Users/runner/work/aive/aive/shared/src/desktopTest/kotlin/com/hereliesaz/geministrator/CliAgentProviderTest.kt:135:33 Unused return value of 'runCatching'. It was coerced to 'Unit' due to a functional parameter type.
+2026-12-22T08:58:35.9068500Z w: file:///Users/runner/work/aive/aive/shared/src/desktopTest/kotlin/com/hereliesaz/geministrator/CliAgentProviderTest.kt:287:89 Unnecessary non-null assertion (!!) on a non-null receiver of type 'String'.
+2026-12-22T08:58:35.9071140Z w: file:///Users/runner/work/aive/aive/shared/src/desktopTest/kotlin/com/hereliesaz/geministrator/ConfiguredCliProvidersTest.kt:17:33 Unused return value of 'runCatching'. It was coerced to 'Unit' due to a functional parameter type.
+2026-12-22T08:58:35.9072890Z w: file:///Users/runner/work/aive/aive/shared/src/desktopTest/kotlin/com/hereliesaz/geministrator/CreatureCardTest.kt:166:16 Unnecessary safe call on a receiver of non-null type '() -> Unit'.
+2026-12-22T08:58:35.9074510Z w: file:///Users/runner/work/aive/aive/shared/src/desktopTest/kotlin/com/hereliesaz/geministrator/DesktopCliAgentsTest.kt:20:33 Unused return value of 'runCatching'. It was coerced to 'Unit' due to a functional parameter type.
+2026-12-22T08:58:35.9077430Z w: file:///Users/runner/work/aive/aive/shared/src/desktopTest/kotlin/com/hereliesaz/geministrator/HudSemanticsTest.kt:33:52 'fun runComposeUiTest(effectContext: CoroutineContext = ..., runTestContext: CoroutineContext = ..., testTimeout: Duration = ..., block: suspend ComposeUiTest.() -> Unit): Unit' is deprecated. Use `androidx.compose.ui.test.v2.runComposeUiTest` instead. The v2 APIs use `StandardTestDispatcher` by default to better simulate production behavior where coroutines are queued rather than executed immediately.
+2026-12-22T08:58:35.9081270Z w: file:///Users/runner/work/aive/aive/shared/src/desktopTest/kotlin/com/hereliesaz/geministrator/HudSemanticsTest.kt:42:73 'fun runComposeUiTest(effectContext: CoroutineContext = ..., runTestContext: CoroutineContext = ..., testTimeout: Duration = ..., block: suspend ComposeUiTest.() -> Unit): Unit' is deprecated. Use `androidx.compose.ui.test.v2.runComposeUiTest` instead. The v2 APIs use `StandardTestDispatcher` by default to better simulate production behavior where coroutines are queued rather than executed immediately.
+2026-12-22T08:58:35.9084490Z w: file:///Users/runner/work/aive/aive/shared/src/desktopTest/kotlin/com/hereliesaz/geministrator/HudSemanticsTest.kt:56:55 'fun runComposeUiTest(effectContext: CoroutineContext = ..., runTestContext: CoroutineContext = ..., testTimeout: Duration = ..., block: suspend ComposeUiTest.() -> Unit): Unit' is deprecated. Use `androidx.compose.ui.test.v2.runComposeUiTest` instead. The v2 APIs use `StandardTestDispatcher` by default to better simulate production behavior where coroutines are queued rather than executed immediately.
+2026-12-22T08:58:35.9087860Z w: file:///Users/runner/work/aive/aive/shared/src/desktopTest/kotlin/com/hereliesaz/geministrator/HudSemanticsTest.kt:62:41 'fun runComposeUiTest(effectContext: CoroutineContext = ..., runTestContext: CoroutineContext = ..., testTimeout: Duration = ..., block: suspend ComposeUiTest.() -> Unit): Unit' is deprecated. Use `androidx.compose.ui.test.v2.runComposeUiTest` instead. The v2 APIs use `StandardTestDispatcher` by default to better simulate production behavior where coroutines are queued rather than executed immediately.
+2026-12-22T08:58:35.9090420Z w: file:///Users/runner/work/aive/aive/shared/src/desktopTest/kotlin/com/hereliesaz/geministrator/memory/ActionHabitCaptureTest.kt:120:38 Cast is redundant.
+2026-12-22T08:58:35.9091770Z w: file:///Users/runner/work/aive/aive/shared/src/desktopTest/kotlin/com/hereliesaz/geministrator/memory/IncrementalAssociationTest.kt:38:81 Expression is unused.
+2026-12-22T08:58:35.9093080Z w: file:///Users/runner/work/aive/aive/shared/src/desktopTest/kotlin/com/hereliesaz/geministrator/memory/MemoryDatasetGenerator.kt:322:85 Expression is unused.
+2026-12-22T08:58:35.9094900Z w: file:///Users/runner/work/aive/aive/shared/src/desktopTest/kotlin/com/hereliesaz/geministrator/memory/MemoryDatasetGeneratorTest.kt:70:83 Unnecessary non-null assertion (!!) on a non-null receiver of type 'Int'.
+2026-12-22T08:58:35.9096690Z w: file:///Users/runner/work/aive/aive/shared/src/desktopTest/kotlin/com/hereliesaz/geministrator/memory/MemoryLayerSettingsTest.kt:87:75 Expression is unused.
+2026-12-22T08:58:35.9098230Z w: file:///Users/runner/work/aive/aive/shared/src/desktopTest/kotlin/com/hereliesaz/geministrator/memory/MemoryLineageBanksTest.kt:162:38 Unnecessary non-null assertion (!!) on a non-null receiver of type 'MemoryHitProvenance'.
+2026-12-22T08:58:39.2431620Z 
+2026-12-22T08:58:39.2534450Z > Task :shared:compileDesktopTestJava NO-SOURCE
+2026-12-22T08:58:39.2592980Z > Task :shared:desktopTestClasses
+2026-12-22T08:59:09.2454560Z > Task :shared:desktopTest
+2026-12-22T09:01:41.3262410Z 
+2026-12-22T09:01:41.4147670Z MemoryBankIsolationTest[desktop] > anIdleBankIsNotReopenedByLaterDrainsAndPublishes[desktop] FAILED
+2026-12-22T09:01:41.4152870Z     java.lang.AssertionError at MemoryBankIsolationTest.kt:58
+2026-12-22T09:16:14.5951880Z ##[error]The action 'Test desktop on this operating system' has timed out after 30 minutes.
+2026-12-22T09:16:14.6709270Z Post job cleanup.
+2026-12-22T09:16:15.7001360Z In post-action step
+2026-12-22T09:16:15.7127930Z Enhanced Caching: This build is using the proprietary 'gradle-actions-caching' provider for optimized caching support. See https://github.com/gradle/actions/blob/main/DISTRIBUTION.md for terms of use and opt-out instructions.
+2026-12-22T09:16:15.7131940Z ##[group]Stopping Gradle daemons
+2026-12-22T09:16:15.7132640Z Stopping Gradle daemons for /Users/runner/.gradle/wrapper/dists/gradle-9.9.4-bin/cz5288b31tb0e8cpplasp7z5l/gradle-9.9.4
+2026-12-22T09:16:15.7133620Z [command]/Users/runner/.gradle/wrapper/dists/gradle-9.9.4-bin/cz5288b31tb0e8cpplasp7z5l/gradle-9.9.4/bin/gradle --stop
+2026-12-22T09:16:17.0781020Z Stopping Daemon(s)
+2026-12-22T09:16:17.2989100Z 1 Daemon stopped
+2026-12-22T09:16:17.3292370Z ##[endgroup]
+2026-12-22T09:16:17.3395020Z ##[group]Performing cache cleanup
+2026-12-22T09:16:19.2812940Z Removed 17 files excluded from the cache (e.g. locks)
+2026-12-22T09:16:19.2814530Z Removing Gradle User Home content that was not used during the build
+2026-12-22T09:16:19.7708120Z Removed 227 inactive cross-version entries
+2026-12-22T09:16:19.9813170Z Removed 2 inactive version-scoped entries
+2026-12-22T09:16:19.9824970Z ##[endgroup]
+2026-12-22T09:17:48.0458700Z ##[endgroup]
+2026-12-22T09:17:48.0687810Z ##[endgroup]
+2026-12-22T09:17:48.4192970Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-22T09:17:48.4196960Z [command]/opt/homebrew/bin/git config --global --add safe.directory /Users/runner/work/aive/aive
+2026-12-22T09:17:48.4329970Z Removing SSH command configuration
+2026-12-22T09:17:48.4335390Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-22T09:17:48.4417440Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-22T09:17:48.5690130Z Removing HTTP extra header
+2026-12-22T09:17:48.5698330Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-22T09:17:48.5769260Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-22T09:17:48.6587780Z Removing includeIf entries pointing to credentials config files
+2026-12-22T09:17:48.6592030Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-22T09:17:48.6645040Z includeif.gitdir:/Users/runner/work/aive/aive/.git.path
+2026-12-22T09:17:48.6645630Z includeif.gitdir:/Users/runner/work/aive/aive/.git/worktrees/*.path
+2026-12-22T09:17:48.6646130Z includeif.gitdir:/github/workspace/.git.path
+2026-12-22T09:17:48.6646650Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-22T09:17:48.6651230Z [command]/opt/homebrew/bin/git config --local --get-all includeif.gitdir:/Users/runner/work/aive/aive/.git.path
+2026-12-22T09:17:48.6701360Z /Users/runner/work/_temp/git-credentials-1442dfa0-d909-4c4c-92d6-db8cadc7ff0c.config
+2026-12-22T09:17:48.6708830Z [command]/opt/homebrew/bin/git config --local --unset includeif.gitdir:/Users/runner/work/aive/aive/.git.path \/Users\/runner\/work\/_temp\/git\-credentials\-1442dfa0\-d909\-4c4c\-92d6\-db8cadc7ff0c\.config
+2026-12-22T09:17:48.6778860Z [command]/opt/homebrew/bin/git config --local --get-all includeif.gitdir:/Users/runner/work/aive/aive/.git/worktrees/*.path
+2026-12-22T09:17:48.6830460Z /Users/runner/work/_temp/git-credentials-1442dfa0-d909-4c4c-92d6-db8cadc7ff0c.config
+2026-12-22T09:17:48.6837650Z [command]/opt/homebrew/bin/git config --local --unset includeif.gitdir:/Users/runner/work/aive/aive/.git/worktrees/*.path \/Users\/runner\/work\/_temp\/git\-credentials\-1442dfa0\-d909\-4c4c\-92d6\-db8cadc7ff0c\.config
+2026-12-22T09:17:48.6913010Z [command]/opt/homebrew/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+2026-12-22T09:17:48.6992110Z /github/runner_temp/git-credentials-1442dfa0-d909-4c4c-92d6-db8cadc7ff0c.config
+2026-12-22T09:17:48.7619990Z [command]/opt/homebrew/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-1442dfa0\-d909\-4c4c\-92d6\-db8cadc7ff0c\.config
+2026-12-22T09:17:48.7848070Z [command]/opt/homebrew/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-22T09:17:48.7849050Z /github/runner_temp/git-credentials-1442dfa0-d909-4c4c-92d6-db8cadc7ff0c.config
+2026-12-22T09:17:48.7850910Z [command]/opt/homebrew/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-1442dfa0\-d909\-4c4c\-92d6\-db8cadc7ff0c\.config
+2026-12-22T09:17:48.7863400Z [command]/opt/homebrew/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-22T09:17:48.8585100Z Removing credentials config '/Users/runner/work/_temp/git-credentials-1442dfa0-d909-4c4c-92d6-db8cadc7ff0c.config'
+2026-12-22T09:17:48.8696250Z Cleaning up orphan processes

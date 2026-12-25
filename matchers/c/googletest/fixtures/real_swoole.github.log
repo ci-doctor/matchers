@@ -1,0 +1,115 @@
+﻿2026-12-24T00:34:35.1930418Z Current runner version: '2.338.2'
+2026-12-24T00:34:35.1946321Z ##[group]Runner Image Provisioner
+2026-12-24T00:34:35.1946823Z Hosted Compute Agent
+2026-12-24T00:34:35.1947209Z Version: 20261207.648
+2026-12-24T00:34:35.1947601Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+2026-12-24T00:34:35.1948028Z Build Date: 2026-12-07T12:11:09Z
+2026-12-24T00:34:35.1948453Z Worker ID: {1e0642cd-1ba0-4e3b-8438-a026a0971821}
+2026-12-24T00:34:35.1948852Z Region: westus2
+2026-12-24T00:34:35.1949192Z Cloud: Azure
+2026-12-24T00:34:35.1949508Z ##[endgroup]
+2026-12-24T00:34:35.1950272Z ##[group]Operating System
+2026-12-24T00:34:35.1950660Z Ubuntu
+2026-12-24T00:34:48.3392926Z ##[group]Run actions/checkout@v7
+2026-12-24T00:34:48.3396765Z ##[endgroup]
+2026-12-24T00:34:50.0152557Z ##[group]Run shivammathur/setup-php@v2
+2026-12-24T00:34:50.0154446Z ##[endgroup]
+2026-12-24T00:34:51.6421816Z ##[group]Run sudo apt update -y && sudo apt install -y googletest libgtest-dev libnghttp2-dev libboost-stacktrace-dev libbrotli-dev redis-server nodejs npm nghttp2-client
+2026-12-24T00:34:51.6458518Z ##[endgroup]
+2026-12-24T00:35:29.1531877Z ##[group]Run jobs=$(nproc)
+2026-12-24T00:35:29.1568974Z ##[endgroup]
+2026-12-24T00:35:40.7950912Z ##[group]Run phpize && ./configure --enable-sockets --enable-mysqlnd --enable-iouring
+2026-12-24T00:35:40.7987814Z ##[endgroup]
+2026-12-24T00:35:47.9148924Z ##[group]Run cmake . -D CODE_COVERAGE=ON -D enable_thread=1 -D verbose=1 -D async_io=1 || exit 1
+2026-12-24T00:35:47.9149311Z [36;1mcmake . -D CODE_COVERAGE=ON -D enable_thread=1 -D verbose=1 -D async_io=1 || exit 1[0m
+2026-12-24T00:35:47.9149668Z [36;1mcmake --build . --parallel "$SWOOLE_BUILD_JOBS" --target core-tests --verbose || exit 1[0m
+2026-12-24T00:35:47.9186301Z shell: /usr/bin/bash -e {0}
+2026-12-24T00:35:47.9186464Z env:
+2026-12-24T00:35:47.9186592Z   COMPOSER_PROCESS_TIMEOUT: 0
+2026-12-24T00:35:47.9186746Z   COMPOSER_NO_INTERACTION: 1
+2026-12-24T00:35:47.9186887Z   COMPOSER_NO_AUDIT: 1
+2026-12-24T00:35:47.9187021Z   SWOOLE_BUILD_JOBS: 4
+2026-12-24T00:35:47.9187150Z   SWOOLE_TEST_JOBS: 4
+2026-12-24T00:35:47.9187285Z   CMAKE_BUILD_PARALLEL_LEVEL: 4
+2026-12-24T00:35:47.9187435Z   PHP_COMPILER_JOBS: 4
+2026-12-24T00:35:47.9187564Z   CARGO_BUILD_JOBS: 4
+2026-12-24T00:35:47.9187692Z   MAKEFLAGS: -j4
+2026-12-24T00:35:47.9187815Z   MFLAGS: -j4
+2026-12-24T00:35:47.9187978Z ##[endgroup]
+2026-12-24T00:37:14.5177958Z ##[group]Run ./run-core-tests.sh
+2026-12-24T00:37:14.5178149Z [36;1m./run-core-tests.sh[0m
+2026-12-24T00:37:14.5211223Z shell: /usr/bin/bash -e {0}
+2026-12-24T00:37:14.5211370Z env:
+2026-12-24T00:37:14.5211489Z   COMPOSER_PROCESS_TIMEOUT: 0
+2026-12-24T00:37:14.5211642Z   COMPOSER_NO_INTERACTION: 1
+2026-12-24T00:37:14.5211777Z   COMPOSER_NO_AUDIT: 1
+2026-12-24T00:37:14.5211898Z   SWOOLE_BUILD_JOBS: 4
+2026-12-24T00:37:14.5212019Z   SWOOLE_TEST_JOBS: 4
+2026-12-24T00:37:14.5212148Z   CMAKE_BUILD_PARALLEL_LEVEL: 4
+2026-12-24T00:37:14.5212284Z   PHP_COMPILER_JOBS: 4
+2026-12-24T00:37:14.5212407Z   CARGO_BUILD_JOBS: 4
+2026-12-24T00:37:14.5212527Z   MAKEFLAGS: -j4
+2026-12-24T00:37:14.5212641Z   MFLAGS: -j4
+2026-12-24T00:37:14.5212756Z ##[endgroup]
+2026-12-24T00:41:09.7369109Z [       OK ] server.reactor_thread_pipe_writable (429 ms)
+2026-12-24T00:41:09.7369290Z [ RUN      ] server.heartbeat_check_1
+2026-12-24T00:41:09.7369445Z [       OK ] server.heartbeat_check_1 (2003 ms)
+2026-12-24T00:41:09.7369606Z [ RUN      ] server.heartbeat_check_2
+2026-12-24T00:41:09.7375376Z [       OK ] server.heartbeat_check_2 (3107 ms)
+2026-12-24T00:41:09.7375553Z [ RUN      ] server.heartbeat_check_3
+2026-12-24T00:41:09.7375706Z [       OK ] server.heartbeat_check_3 (2002 ms)
+2026-12-24T00:41:09.7375864Z [ RUN      ] server.heartbeat_check_4
+2026-12-24T00:41:09.7376165Z [       OK ] server.heartbeat_check_4 (3104 ms)
+2026-12-24T00:41:09.7376329Z [ RUN      ] server.close_1
+2026-12-24T00:41:09.7376465Z [       OK ] server.close_1 (160 ms)
+2026-12-24T00:41:09.7376613Z [ RUN      ] server.close_2
+2026-12-24T00:41:09.7376747Z [       OK ] server.close_2 (51 ms)
+2026-12-24T00:41:09.7376887Z [ RUN      ] server.close_3
+2026-12-24T00:41:09.7377107Z /home/runner/work/swoole-src/swoole-src/core-tests/src/server/server.cpp:4728: Failure
+2026-12-24T00:41:09.7377355Z Value of: flags["server_on_close"]
+2026-12-24T00:41:09.7377495Z   Actual: false
+2026-12-24T00:41:09.7377612Z Expected: true
+2026-12-24T00:41:09.7377686Z 
+2026-12-24T00:41:09.7377739Z [  FAILED  ] server.close_3 (53 ms)
+2026-12-24T00:41:09.7377881Z [ RUN      ] server.close_4
+2026-12-24T00:41:09.7378018Z [       OK ] server.close_4 (162 ms)
+2026-12-24T00:41:09.7378160Z [ RUN      ] server.close_5
+2026-12-24T00:41:09.7378292Z [       OK ] server.close_5 (160 ms)
+2026-12-24T00:41:09.7378432Z [ RUN      ] server.close_6
+2026-12-24T00:41:09.7378565Z [       OK ] server.close_6 (51 ms)
+2026-12-24T00:41:09.7378703Z [ RUN      ] server.close_7
+2026-12-24T00:41:09.7378836Z [       OK ] server.close_7 (53 ms)
+2026-12-24T00:41:09.7379088Z [ RUN      ] server.close_8
+2026-12-24T00:41:09.7379221Z [       OK ] server.close_8 (164 ms)
+2026-12-24T00:41:09.7379365Z [ RUN      ] server.eof_check
+2026-12-24T00:41:09.7379500Z [       OK ] server.eof_check (1 ms)
+2026-12-24T00:41:09.7445808Z [ RUN      ] server.restart_worker_process
+2026-12-24T00:41:09.7445956Z onWorkerStart: id=2
+2026-12-24T00:41:09.7446225Z [       OK ] server.restart_worker_process (54 ms)
+2026-12-24T00:41:09.7446405Z [----------] 151 tests from server (81091 ms total)
+2026-12-24T00:41:09.7446515Z 
+2026-12-24T00:41:09.7446582Z [----------] Global test environment tear-down
+2026-12-24T00:41:09.7446763Z [==========] 151 tests from 1 test suite ran. (81091 ms total)
+2026-12-24T00:41:09.7446936Z [  PASSED  ] 150 tests.
+2026-12-24T00:41:09.7447069Z [  FAILED  ] 1 test, listed below:
+2026-12-24T00:41:09.7447213Z [  FAILED  ] server.close_3
+2026-12-24T00:41:09.7447301Z 
+2026-12-24T00:41:09.7447349Z  1 FAILED TEST
+2026-12-24T00:41:09.7454818Z ##[error]Process completed with exit code 255.
+2026-12-24T00:41:09.7529528Z Post job cleanup.
+2026-12-24T00:41:09.8094377Z [command]/usr/bin/git version
+2026-12-24T00:41:09.8125693Z git version 2.56.1
+2026-12-24T00:41:09.8148551Z Temporarily overriding HOME='/home/runner/work/_temp/045c365a-a8d4-4fc1-91f1-721a82c04a73' before making global git config changes
+2026-12-24T00:41:09.8149081Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-24T00:41:09.8151258Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/swoole-src/swoole-src
+2026-12-24T00:41:09.8177677Z Removing SSH command configuration
+2026-12-24T00:41:09.8181010Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-24T00:41:09.8206677Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-24T00:41:09.8420121Z Removing HTTP extra header
+2026-12-24T00:41:09.8424117Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-24T00:41:09.8452241Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-24T00:41:10.3680842Z 1b8be6b8f9325aed9dc27c6bd62dcfbfc6986027c9829ffbe97f76db8ec18883
+2026-12-24T00:41:10.3705293Z Remove container network: github_network_6ef7a9d91d1f4def861fe6d7b239e239
+2026-12-24T00:41:10.3708197Z ##[command]/usr/bin/docker network rm github_network_6ef7a9d91d1f4def861fe6d7b239e239
+2026-12-24T00:41:10.4177990Z github_network_6ef7a9d91d1f4def861fe6d7b239e239
+2026-12-24T00:41:10.4238146Z Cleaning up orphan processes

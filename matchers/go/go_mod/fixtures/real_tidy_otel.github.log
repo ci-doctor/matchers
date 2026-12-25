@@ -1,0 +1,126 @@
+﻿2026-12-23T22:47:35.2351746Z Current runner version: '2.338.2'
+2026-12-23T22:47:35.2401989Z ##[group]Runner Image Provisioner
+2026-12-23T22:47:35.2402954Z Hosted Compute Agent
+2026-12-23T22:47:35.2403697Z Version: 20261207.648
+2026-12-23T22:47:35.2404376Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+2026-12-23T22:47:35.2405123Z Build Date: 2026-12-07T12:11:09Z
+2026-12-23T22:47:35.2406007Z Worker ID: {373a364c-ea91-47e9-a5d6-28b39590dc99}
+2026-12-23T22:47:35.2406750Z Region: westcentralus
+2026-12-23T22:47:35.2407402Z Cloud: Azure
+2026-12-23T22:47:35.2408331Z ##[endgroup]
+2026-12-23T22:47:35.2410425Z ##[group]Operating System
+2026-12-23T22:47:35.2411325Z Ubuntu
+2026-12-23T22:47:40.4301746Z ##[group]Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+2026-12-23T22:47:40.4312135Z ##[endgroup]
+2026-12-23T22:47:42.3682122Z ##[group]Run open-telemetry/opentelemetry-collector-contrib/.github/actions/setup-go-tools@a4013f25751ed0e27a6b2e4ee11cc8e4a3214f7d
+2026-12-23T22:47:42.3687178Z ##[endgroup]
+2026-12-23T22:47:42.3819987Z ##[group]Run chmod +x ./.github/workflows/scripts/free-disk-space.sh
+2026-12-23T22:47:42.3859344Z ##[endgroup]
+2026-12-23T22:47:42.5154718Z ##[group]Run actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5
+2026-12-23T22:47:42.5162101Z ##[endgroup]
+2026-12-23T22:47:44.1861799Z ##[group]Run echo "GOPROXY=https://proxy.golang.org|https://proxy.golang.org/|https://proxy.golang.org:443,direct" >> "$GITHUB_ENV"
+2026-12-23T22:47:44.1895309Z ##[endgroup]
+2026-12-23T22:47:44.1982564Z ##[group]Run echo "gomodcache=$(go env GOMODCACHE)" >> "$GITHUB_OUTPUT"
+2026-12-23T22:47:44.2012577Z ##[endgroup]
+2026-12-23T22:47:44.2755042Z ##[group]Run actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+2026-12-23T22:47:44.2762152Z ##[endgroup]
+2026-12-23T22:48:33.5261736Z ##[group]Run actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+2026-12-23T22:48:33.5262091Z with:
+2026-12-23T22:48:33.5262286Z   path: /home/runner/.cache/go-build
+2026-12-23T22:48:33.5262729Z   key: gocache-Linux-ARM64-6ad213ab588e248f15979a8070c45603c993b2f4d0dd66d7c7276fd5fe1ae250
+2026-12-23T22:48:33.5263618Z   restore-keys: gocache-Linux-ARM64-
+
+2026-12-23T22:48:33.5263876Z   enableCrossOsArchive: false
+2026-12-23T22:48:33.5264127Z   fail-on-cache-miss: false
+2026-12-23T22:48:33.5264346Z   lookup-only: false
+2026-12-23T22:48:33.5264550Z   save-always: false
+2026-12-23T22:48:33.5264732Z env:
+2026-12-23T22:48:33.5264947Z   TEST_RESULTS: testbed/tests/results/junit/results.xml
+2026-12-23T22:48:33.5265246Z   SEGMENT_DOWNLOAD_TIMEOUT_MINS: 2
+2026-12-23T22:48:33.5266568Z   MATRIX_GROUP: exporter/natsexporter exporter/azuremonitorexporter exporter/awsemfexporter exporter/pulsarexporter pkg/ottl/contexts/xprofile pkg/stanza exporter/dorisexporter receiver/elasticsearchreceiver receiver/dnscheckreceiver processor/metricstransformprocessor pkg/translator/prometheusremotewrite exporter/azuredataexplorerexporter
+2026-12-23T22:48:33.5268584Z   BASELINE_SPACE: 107999
+2026-12-23T22:48:33.5268809Z   GOTOOLCHAIN: local
+2026-12-23T22:48:33.5269255Z   GOPROXY: https://proxy.golang.org|https://proxy.golang.org/|https://proxy.golang.org:443,direct
+2026-12-23T22:48:33.5269709Z ##[endgroup]
+2026-12-23T22:48:34.3465946Z ##[group]Run make -j2 gotest GROUP="$MATRIX_GROUP"
+2026-12-23T22:48:34.3466390Z [36;1mmake -j2 gotest GROUP="$MATRIX_GROUP"[0m
+2026-12-23T22:48:34.3605428Z shell: /usr/bin/bash -e {0}
+2026-12-23T22:48:34.3605702Z env:
+2026-12-23T22:48:34.3605947Z   TEST_RESULTS: testbed/tests/results/junit/results.xml
+2026-12-23T22:48:34.3606309Z   SEGMENT_DOWNLOAD_TIMEOUT_MINS: 2
+2026-12-23T22:48:34.3607913Z   MATRIX_GROUP: exporter/natsexporter exporter/azuremonitorexporter exporter/awsemfexporter exporter/pulsarexporter pkg/ottl/contexts/xprofile pkg/stanza exporter/dorisexporter receiver/elasticsearchreceiver receiver/dnscheckreceiver processor/metricstransformprocessor pkg/translator/prometheusremotewrite exporter/azuredataexplorerexporter
+2026-12-23T22:48:34.3609290Z   BASELINE_SPACE: 107999
+2026-12-23T22:48:34.3609515Z   GOTOOLCHAIN: local
+2026-12-23T22:48:34.3609967Z   GOPROXY: https://proxy.golang.org|https://proxy.golang.org/|https://proxy.golang.org:443,direct
+2026-12-23T22:48:34.3610599Z ##[endgroup]
+2026-12-23T22:48:47.7977430Z make exporter/natsexporter exporter/azuremonitorexporter exporter/awsemfexporter exporter/pulsarexporter pkg/ottl/contexts/xprofile pkg/stanza exporter/dorisexporter receiver/elasticsearchreceiver receiver/dnscheckreceiver processor/metricstransformprocessor pkg/translator/prometheusremotewrite exporter/azuredataexplorerexporter TARGET="test" GOTESTSUM="/home/runner/.cache/go-build/52/520fdfe21ec7a58ad56720deea1ecb42c17c7504bb1daebf69185ec6b2bd8c74-d/gotestsum"
+2026-12-23T22:48:47.8018071Z make[1]: Entering directory '/home/runner/work/opentelemetry-collector-contrib/opentelemetry-collector-contrib'
+2026-12-23T22:48:49.7218765Z Running target 'test' in module 'exporter/natsexporter' as part of group 'exporter/natsexporter exporter/azuremonitorexporter exporter/awsemfexporter exporter/pulsarexporter pkg/ottl/contexts/xprofile pkg/stanza exporter/dorisexporter receiver/elasticsearchreceiver receiver/dnscheckreceiver processor/metricstransformprocessor pkg/translator/prometheusremotewrite exporter/azuredataexplorerexporter'
+2026-12-23T22:48:49.7222367Z Running target 'test' in module 'exporter/azuremonitorexporter' as part of group 'exporter/natsexporter exporter/azuremonitorexporter exporter/awsemfexporter exporter/pulsarexporter pkg/ottl/contexts/xprofile pkg/stanza exporter/dorisexporter receiver/elasticsearchreceiver receiver/dnscheckreceiver processor/metricstransformprocessor pkg/translator/prometheusremotewrite exporter/azuredataexplorerexporter'
+2026-12-23T22:48:49.7224044Z make --no-print-directory -C exporter/natsexporter test
+2026-12-23T22:48:49.7224464Z make --no-print-directory -C exporter/azuremonitorexporter test
+2026-12-23T22:48:49.7624505Z /home/runner/.cache/go-build/52/520fdfe21ec7a58ad56720deea1ecb42c17c7504bb1daebf69185ec6b2bd8c74-d/gotestsum --rerun-fails=1 --packages="./..." -- -race -timeout 900s -parallel 4 --tags=""
+2026-12-23T22:48:49.7625958Z /home/runner/.cache/go-build/52/520fdfe21ec7a58ad56720deea1ecb42c17c7504bb1daebf69185ec6b2bd8c74-d/gotestsum --rerun-fails=1 --packages="./..." -- -race -timeout 900s -parallel 4 --tags=""
+2026-12-23T22:48:50.2892457Z go: updates to go.mod needed; to update it:
+2026-12-23T22:48:50.2893051Z 	go mod tidy
+2026-12-23T22:48:50.2893395Z go: updates to go.mod needed; to update it:
+2026-12-23T22:48:50.2893791Z 	go mod tidy
+2026-12-23T22:48:50.2918840Z [31mERROR [0mrerun aborted because previous run had errors
+2026-12-23T22:48:50.2919212Z [35m
+2026-12-23T22:48:50.2922747Z [31mERROR [0mrerun aborted because previous run had errors
+2026-12-23T22:48:50.2923158Z make[2]: *** [../../Makefile.Common:143: test] Error 3
+2026-12-23T22:48:50.2923492Z make[2]: *** [../../Makefile.Common:143: test] Error 3
+2026-12-23T22:48:50.2923842Z make[1]: *** [Makefile:309: exporter/natsexporter] Error 2
+2026-12-23T22:48:50.2924172Z make[1]: *** Waiting for unfinished jobs....
+2026-12-23T22:48:50.2924480Z === Errors[0m
+2026-12-23T22:48:50.2924750Z go: updates to go.mod needed; to update it:
+2026-12-23T22:48:50.2925009Z 	go mod tidy
+2026-12-23T22:48:50.2925713Z 
+2026-12-23T22:48:50.2925843Z DONE 0 tests, 1 error in 0.523s
+2026-12-23T22:48:50.2926121Z [35m
+2026-12-23T22:48:50.2926327Z === Errors[0m
+2026-12-23T22:48:50.2926541Z go: updates to go.mod needed; to update it:
+2026-12-23T22:48:50.2926798Z 	go mod tidy
+2026-12-23T22:48:50.2926903Z 
+2026-12-23T22:48:50.2926993Z DONE 0 tests, 1 error in 0.523s
+2026-12-23T22:48:50.2928597Z make[1]: *** [Makefile:309: exporter/azuremonitorexporter] Error 2
+2026-12-23T22:48:50.2929226Z make[1]: Leaving directory '/home/runner/work/opentelemetry-collector-contrib/opentelemetry-collector-contrib'
+2026-12-23T22:48:50.2931062Z make: *** [Makefile:218: gotest] Error 2
+2026-12-23T22:48:50.2950889Z ##[error]Process completed with exit code 2.
+2026-12-23T22:48:50.3030429Z ##[group]Run if [[ "${TESTS_WITH_JUNIT_OUTCOME}" == "failure" || "${TESTS_OUTCOME}" == "failure" ]]; then
+2026-12-23T22:48:50.3031133Z [36;1mif [[ "${TESTS_WITH_JUNIT_OUTCOME}" == "failure" || "${TESTS_OUTCOME}" == "failure" ]]; then[0m
+2026-12-23T22:48:50.3031580Z [36;1m  echo "Tests failed. Failing workflow."[0m
+2026-12-23T22:48:50.3031851Z [36;1m  exit 1[0m
+2026-12-23T22:48:50.3032027Z [36;1melse[0m
+2026-12-23T22:48:50.3032268Z [36;1m  echo "Tests passed or were skipped. Continuing."[0m
+2026-12-23T22:48:50.3032560Z [36;1mfi[0m
+2026-12-23T22:48:50.3061047Z shell: /usr/bin/bash -e {0}
+2026-12-23T22:48:50.3061297Z env:
+2026-12-23T22:48:50.3061680Z   TEST_RESULTS: testbed/tests/results/junit/results.xml
+2026-12-23T22:48:50.3061990Z   SEGMENT_DOWNLOAD_TIMEOUT_MINS: 2
+2026-12-23T22:48:50.3063378Z   MATRIX_GROUP: exporter/natsexporter exporter/azuremonitorexporter exporter/awsemfexporter exporter/pulsarexporter pkg/ottl/contexts/xprofile pkg/stanza exporter/dorisexporter receiver/elasticsearchreceiver receiver/dnscheckreceiver processor/metricstransformprocessor pkg/translator/prometheusremotewrite exporter/azuredataexplorerexporter
+2026-12-23T22:48:50.3065008Z   BASELINE_SPACE: 107999
+2026-12-23T22:48:50.3065221Z   GOTOOLCHAIN: local
+2026-12-23T22:48:50.3065632Z   GOPROXY: https://proxy.golang.org|https://proxy.golang.org/|https://proxy.golang.org:443,direct
+2026-12-23T22:48:50.3066085Z   TESTS_OUTCOME: failure
+2026-12-23T22:48:50.3066301Z   TESTS_WITH_JUNIT_OUTCOME: skipped
+2026-12-23T22:48:50.3066533Z ##[endgroup]
+2026-12-23T22:48:50.3117634Z Tests failed. Failing workflow.
+2026-12-23T22:48:50.3121032Z ##[error]Process completed with exit code 1.
+2026-12-23T22:48:50.3242589Z Post job cleanup.
+2026-12-23T22:48:50.3248093Z ##[start-action display=Restore Go build cache (per OS/arch);id=__fc74462c-7a3b-4b58-90c5-ab2c495598c7.gocache]
+2026-12-23T22:48:50.3250798Z ##[end-action id=__fc74462c-7a3b-4b58-90c5-ab2c495598c7.gocache;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-12-23T22:48:50.3254123Z ##[start-action display=Restore Go module cache (shared across OS/arch);id=__fc74462c-7a3b-4b58-90c5-ab2c495598c7.gomodcache]
+2026-12-23T22:48:50.3256914Z ##[end-action id=__fc74462c-7a3b-4b58-90c5-ab2c495598c7.gomodcache;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-12-23T22:48:50.3259218Z ##[start-action display=Setup Go;id=__fc74462c-7a3b-4b58-90c5-ab2c495598c7.__actions_setup-go]
+2026-12-23T22:48:50.3261260Z ##[end-action id=__fc74462c-7a3b-4b58-90c5-ab2c495598c7.__actions_setup-go;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-12-23T22:48:50.3546160Z Post job cleanup.
+2026-12-23T22:48:50.4294295Z [command]/usr/bin/git version
+2026-12-23T22:48:50.4333177Z git version 2.56.1
+2026-12-23T22:48:50.4368165Z Temporarily overriding HOME='/home/runner/work/_temp/c60e4bd5-ee01-485c-9294-87418d96793c' before making global git config changes
+2026-12-23T22:48:50.4369082Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-23T22:48:50.4775581Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-23T22:48:50.5053774Z Removing includeIf entries pointing to credentials config files
+2026-12-23T22:48:50.5060573Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-23T22:48:50.5097953Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-23T22:48:50.5539544Z Cleaning up orphan processes

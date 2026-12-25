@@ -1,0 +1,18 @@
+… [146 lines elided] …
+error: failed to run custom build command for `os-proxy-resolver v0.1.0 (/Users/runner/work/os-proxy-resolver/os-proxy-resolver)`
+Caused by:
+  process didn't exit successfully: `/Users/runner/work/os-proxy-resolver/os-proxy-resolver/target/debug/build/os-proxy-resolver/865d19b2f0097a18/out/build_script_build` (exit status: 101)
+  --- stdout
+  cargo:rerun-if-changed=build.rs
+  cargo:rerun-if-env-changed=OS_PROXY_RESOLVER_PAC_GUEST_WASM
+  cargo:rerun-if-changed=pac-wasm-guest/pac_guest.wasm
+  cargo:rerun-if-env-changed=OS_PROXY_RESOLVER_WASM2C
+  cargo:rerun-if-env-changed=OS_PROXY_RESOLVER_PAC_GUEST_C_DIR
+  cargo:rerun-if-changed=pac-wasm-guest/wasm-rt
+  cargo:rerun-if-changed=src/pac/engine_wasm2c/shim.c
+  cargo:rerun-if-changed=pac-wasm-guest/pac_guest.wasm
+  --- stderr
+  thread 'main' (225765) panicked at build.rs:296:9:
+  `wasm2c` is WABT "1.0.42", but this crate pins WABT 1.0.41 (the vendored wasm-rt runtime in pac-wasm-guest/wasm-rt/ must match the generated C). Install WABT 1.0.41 (https://github.com/WebAssembly/wabt/releases) and put `wasm2c` on PATH or point OS_PROXY_RESOLVER_WASM2C at the binary. Builds that cannot run wasm2c at all (e.g. inside a `cross` container) can instead consume pregenerated C via OS_PROXY_RESOLVER_PAC_GUEST_C_DIR; see pac-wasm-guest/README.md.
+  note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+… [35 lines elided] …

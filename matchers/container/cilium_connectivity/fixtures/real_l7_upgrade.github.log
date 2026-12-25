@@ -1,0 +1,828 @@
+2026-12-24T02:33:16.8261547Z Current runner version: '2.338.2'
+2026-12-24T02:33:16.8282220Z ##[group]Runner Image Provisioner
+2026-12-24T02:33:16.8282978Z Hosted Compute Agent
+2026-12-24T02:33:16.8283752Z Version: 20261111.635
+2026-12-24T02:33:16.8284370Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-24T02:33:16.8285056Z Build Date: 2026-11-11T01:49:01Z
+2026-12-24T02:33:16.8285640Z Worker ID: {df098246-a6a3-47d4-a65b-0a66dd6cdb28}
+2026-12-24T02:33:16.8286220Z Region: westus3
+2026-12-24T02:33:16.8286745Z Cloud: Azure
+2026-12-24T02:33:16.8287210Z ##[endgroup]
+2026-12-24T02:33:16.8288465Z ##[group]Operating System
+2026-12-24T02:33:16.8288988Z Ubuntu
+2026-12-24T02:33:16.8289413Z 24.04.5
+2026-12-24T02:33:16.8289907Z LTS
+2026-12-24T02:33:16.8290347Z ##[endgroup]
+2026-12-24T02:33:16.8290860Z ##[group]Runner Image
+2026-12-24T02:33:16.8291384Z Image: ubuntu-24.04
+2026-12-24T02:33:16.8291863Z Version: 20261129.29.1
+2026-12-24T02:33:16.8292923Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+2026-12-24T02:33:16.8294429Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+2026-12-24T02:33:16.8295223Z ##[endgroup]
+2026-12-24T02:33:16.8296447Z ##[group]GITHUB_TOKEN Permissions
+2026-12-24T02:33:16.8298051Z Actions: read
+2026-12-24T02:33:16.8298555Z Contents: read
+2026-12-24T02:33:16.8299157Z Metadata: read
+2026-12-24T02:33:16.8300619Z ##[endgroup]
+2026-12-24T02:33:28.8038289Z ##[endgroup]
+2026-12-24T02:33:28.8038576Z Complete job name: E2E Upgrade with L7 Tests / Setup & Test (ipsec-5, minor, 6.6)
+2026-12-24T02:33:28.8631381Z ##[group]Run echo "Current matrix configuration:"
+2026-12-24T02:33:28.8676838Z ##[endgroup]
+2026-12-24T02:33:28.8923296Z ##[group]Run cilium/workflow-telemetry-action@b1a318f80a08acede58027afe1455d037379966f
+2026-12-24T02:33:28.8926846Z ##[endgroup]
+2026-12-24T02:33:31.3214984Z ##[group]Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+2026-12-24T02:33:31.3220563Z ##[endgroup]
+2026-12-24T02:33:31.4906329Z ##[endgroup]
+2026-12-24T02:33:32.4897812Z ##[endgroup]
+2026-12-24T02:33:33.1084274Z ##[endgroup]
+2026-12-24T02:33:33.1133236Z ##[endgroup]
+2026-12-24T02:33:33.2199172Z ##[endgroup]
+2026-12-24T02:33:37.5052392Z ##[endgroup]
+2026-12-24T02:33:37.5142428Z ##[endgroup]
+2026-12-24T02:33:39.0909985Z ##[endgroup]
+2026-12-24T02:33:39.2081634Z ##[endgroup]
+2026-12-24T02:33:39.2276667Z ##[group]Run ./.github/actions/disk-cleanup
+2026-12-24T02:33:39.2278291Z ##[endgroup]
+2026-12-24T02:33:39.2371944Z ##[group]Run echo "# Overview"
+2026-12-24T02:33:39.2413856Z ##[endgroup]
+2026-12-24T02:33:39.3371290Z ##[group]Run if [ -z "${MIN_FREE_GB}" ]; then
+2026-12-24T02:33:39.3413070Z ##[endgroup]
+2026-12-24T02:33:39.3503972Z ##[group]Run echo "Removing unnecessary files to free up disk space..."
+2026-12-24T02:33:39.3545993Z ##[endgroup]
+2026-12-24T02:35:25.8814105Z ##[group]Run echo "# Overview"
+2026-12-24T02:35:25.8852854Z ##[endgroup]
+2026-12-24T02:35:25.9134337Z ##[group]Run ./.github/actions/set-env-variables
+2026-12-24T02:35:25.9135206Z ##[endgroup]
+2026-12-24T02:35:25.9151346Z ##[group]Run REGISTRY="quay.io"
+2026-12-24T02:35:25.9203387Z ##[endgroup]
+2026-12-24T02:35:25.9408726Z ##[group]Run ./.github/actions/cli-test-config
+2026-12-24T02:35:25.9417584Z ##[endgroup]
+2026-12-24T02:35:25.9440083Z ##[group]Run CONNECTIVITY_TEST_DEFAULTS=("--collect-sysdump-on-failure" \
+2026-12-24T02:35:25.9495931Z ##[endgroup]
+2026-12-24T02:35:25.9604517Z ##[group]Run if [ "workflow_dispatch" = "workflow_dispatch" ]; then
+2026-12-24T02:35:25.9666562Z ##[endgroup]
+2026-12-24T02:35:25.9860316Z ##[group]Run ./.github/actions/resolve-kernel-version
+2026-12-24T02:35:25.9867904Z ##[endgroup]
+2026-12-24T02:35:25.9885039Z ##[group]Run KERNEL_MAP=$(yq -o=json .github/actions/e2e/kernel-versions.yml)
+2026-12-24T02:35:25.9948115Z ##[endgroup]
+2026-12-24T02:35:26.0534509Z ##[group]Run ./.github/actions/cilium-config
+2026-12-24T02:35:26.0544470Z ##[endgroup]
+2026-12-24T02:35:26.0601783Z ##[group]Run ./.github/actions/set-env-variables
+2026-12-24T02:35:26.0609170Z ##[endgroup]
+2026-12-24T02:35:26.0625498Z ##[group]Run REGISTRY="quay.io"
+2026-12-24T02:35:26.0682874Z ##[endgroup]
+2026-12-24T02:35:26.0796354Z ##[group]Run DEFAULTS="--wait \
+2026-12-24T02:35:26.0902950Z ##[endgroup]
+2026-12-24T02:35:26.1133802Z ##[group]Run ./.github/actions/cilium-config
+2026-12-24T02:35:26.1143799Z ##[endgroup]
+2026-12-24T02:35:26.1200543Z ##[group]Run ./.github/actions/set-env-variables
+2026-12-24T02:35:26.1207955Z ##[endgroup]
+2026-12-24T02:35:26.1224098Z ##[group]Run REGISTRY="quay.io"
+2026-12-24T02:35:26.1282679Z ##[endgroup]
+2026-12-24T02:35:26.1409558Z ##[group]Run DEFAULTS="--wait \
+2026-12-24T02:35:26.1496632Z ##[endgroup]
+2026-12-24T02:35:26.1591960Z ##[group]Run IP_FAM="dual"
+2026-12-24T02:35:26.1636132Z ##[endgroup]
+2026-12-24T02:35:26.7484775Z ##[group]Run ./.github/actions/lvh-kind
+2026-12-24T02:35:26.7496110Z ##[endgroup]
+2026-12-24T02:35:26.7516852Z ##[group]Run if [[ "$ARCH" != "amd64" ]]; then
+2026-12-24T02:35:26.7577349Z ##[endgroup]
+2026-12-24T02:35:27.5144861Z ##[group]Run ./.github/actions/prepare-lvh-images
+2026-12-24T02:35:27.5154226Z ##[endgroup]
+2026-12-24T02:35:27.5185727Z ##[group]Run set -euo pipefail
+2026-12-24T02:35:27.5250936Z ##[endgroup]
+2026-12-24T02:35:51.2385025Z ##[group]Run mkdir "${RUNNER_TEMP}/lvh-host"
+2026-12-24T02:35:51.2431996Z ##[endgroup]
+2026-12-24T02:35:52.0347027Z ##[group]Run cilium/little-vm-helper@fc2d453af4bd06dabf69db583d5dcf1df7918928
+2026-12-24T02:35:52.0359091Z ##[endgroup]
+2026-12-24T02:35:52.0387022Z ##[group]Run # Try the official Ubuntu mirrors first, keeping Azure as a last resort.
+2026-12-24T02:35:52.0432121Z ##[endgroup]
+2026-12-24T02:35:52.0607993Z ##[group]Run # apt pays a stalled mirror's timeout on every file, so drop the mirrors that cannot serve InRelease.
+2026-12-24T02:35:52.0656759Z ##[endgroup]
+2026-12-24T02:35:54.2150232Z ##[group]Run if command -v lvh 2>&1 >/dev/null; then
+2026-12-24T02:35:54.2204342Z ##[endgroup]
+2026-12-24T02:35:54.2362195Z ##[group]Run success=0
+2026-12-24T02:35:54.2408724Z ##[endgroup]
+2026-12-24T02:36:01.5594674Z ##[group]Run actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+2026-12-24T02:36:01.5603758Z ##[endgroup]
+2026-12-24T02:36:01.8722314Z ##[group]Run n=0
+2026-12-24T02:36:01.8770497Z ##[endgroup]
+2026-12-24T02:45:02.7486208Z ##[group]Run # Disable auto update of man-db for every package
+2026-12-24T02:45:02.7533382Z ##[endgroup]
+2026-12-24T02:45:26.4899705Z ##[group]Run echo "image-name=$(echo kind | sed 's/\-ci//g')_$(echo 6.6-20261209.112315 | sed 's/^\(.*\)\-[0-9.]*\(\-[^-]*\)*\(@sha256:.*\)*$/\1/g')" >> $GITHUB_OUTPUT
+2026-12-24T02:45:26.4945047Z ##[endgroup]
+2026-12-24T02:45:26.5066857Z ##[group]Run # chmod dirs so that the cache hits can decompress the artifacts
+2026-12-24T02:45:26.5111586Z ##[endgroup]
+2026-12-24T02:45:26.5496988Z ##[group]Run actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+2026-12-24T02:45:26.5511690Z ##[endgroup]
+2026-12-24T02:45:26.8877672Z ##[group]Run n=1
+2026-12-24T02:45:26.8940337Z ##[endgroup]
+2026-12-24T02:45:57.5906225Z ##[group]Run echo lvh_kernel_path=$(find /tmp/kernels/amd64//boot/ -name "vmlinuz-*" -type f | head -1) >> "$GITHUB_OUTPUT"
+2026-12-24T02:45:57.5949558Z ##[endgroup]
+2026-12-24T02:45:57.6046664Z ##[group]Run extraArgs=()
+2026-12-24T02:45:57.6098197Z ##[endgroup]
+2026-12-24T02:45:57.6794892Z ##[group]Run n=0
+2026-12-24T02:45:57.6841068Z ##[endgroup]
+2026-12-24T02:46:18.1887949Z ##[group]Run ssh -p 2222 -o "StrictHostKeyChecking=no" root@localhost << EOF
+2026-12-24T02:46:18.1934157Z ##[endgroup]
+2026-12-24T02:46:18.3472552Z ##[group]Run set -euo pipefail
+2026-12-24T02:46:18.3551539Z ##[endgroup]
+2026-12-24T02:46:38.4101958Z ##[group]Run ./.github/actions/kind-external-network
+2026-12-24T02:46:38.4109616Z ##[endgroup]
+2026-12-24T02:46:38.4127355Z ##[group]Run bash ./.github/actions/kind-external-network/action.sh true
+2026-12-24T02:46:38.4170586Z ##[endgroup]
+2026-12-24T02:46:38.7997789Z ##[group]Run cilium/little-vm-helper@fc2d453af4bd06dabf69db583d5dcf1df7918928
+2026-12-24T02:46:38.8012659Z ##[endgroup]
+2026-12-24T02:46:38.8105737Z ##[group]Run # chmod dirs so that the cache hits can decompress the artifacts
+2026-12-24T02:46:38.8150418Z ##[endgroup]
+2026-12-24T02:46:38.8520402Z ##[group]Run echo lvh_kernel_path=$(find /kernels/amd64//boot/ -name "vmlinuz-*" -type f | head -1) >> "$GITHUB_OUTPUT"
+2026-12-24T02:46:38.8564548Z ##[endgroup]
+2026-12-24T02:46:38.8671773Z ##[group]Run ssh -p 2222 -o "StrictHostKeyChecking=no" root@localhost << EOF
+2026-12-24T02:46:38.8721337Z ##[endgroup]
+2026-12-24T02:47:24.8270695Z ##[group]Run mkdir ~/.kube
+2026-12-24T02:47:24.8383119Z ##[endgroup]
+2026-12-24T02:47:25.0151376Z ##[group]Run ./.github/actions/kind-external-targets
+2026-12-24T02:47:25.0161002Z ##[endgroup]
+2026-12-24T02:47:25.0179908Z ##[group]Run if [[ -n "${HOST_DIR}" ]]; then
+2026-12-24T02:47:25.0227579Z ##[endgroup]
+2026-12-24T02:47:27.5845997Z ##[group]Run EXTRA_CLI_FLAGS=(
+2026-12-24T02:47:27.5903992Z ##[endgroup]
+2026-12-24T02:47:27.6196027Z ##[group]Run cilium/little-vm-helper@fc2d453af4bd06dabf69db583d5dcf1df7918928
+2026-12-24T02:47:27.6221691Z ##[endgroup]
+2026-12-24T02:47:27.6296101Z ##[group]Run # chmod dirs so that the cache hits can decompress the artifacts
+2026-12-24T02:47:27.6347327Z ##[endgroup]
+2026-12-24T02:47:27.6809795Z ##[group]Run echo lvh_kernel_path=$(find /kernels/amd64//boot/ -name "vmlinuz-*" -type f | head -1) >> "$GITHUB_OUTPUT"
+2026-12-24T02:47:27.6855898Z ##[endgroup]
+2026-12-24T02:47:27.6978816Z ##[group]Run ssh -p 2222 -o "StrictHostKeyChecking=no" root@localhost << EOF
+2026-12-24T02:47:27.7058995Z ##[endgroup]
+2026-12-24T02:47:28.5796188Z ##[group]Run cilium/cilium-cli@bd89393ca24cda36d426e5f64c85e8d8630ad630
+2026-12-24T02:47:28.5812509Z ##[endgroup]
+2026-12-24T02:47:28.5840829Z ##[group]Run if [[ -n "v0.20.3" ]]; then
+2026-12-24T02:47:28.5892461Z ##[endgroup]
+2026-12-24T02:47:28.5993238Z ##[group]Run case "Linux" in
+2026-12-24T02:47:28.6043788Z ##[endgroup]
+2026-12-24T02:47:28.6148306Z ##[group]Run curl -sSL --fail --retry 5 --retry-all-errors --retry-delay 3 --remote-name-all \
+2026-12-24T02:47:28.6201243Z ##[endgroup]
+2026-12-24T02:47:30.2834048Z ##[group]Run /usr/local/bin/cilium version --client
+2026-12-24T02:47:30.2877657Z ##[endgroup]
+2026-12-24T02:47:30.3939103Z ##[group]Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+2026-12-24T02:47:30.3953874Z ##[endgroup]
+2026-12-24T02:47:30.5442797Z ##[endgroup]
+2026-12-24T02:47:30.5495611Z ##[endgroup]
+2026-12-24T02:47:30.5651240Z ##[endgroup]
+2026-12-24T02:47:30.5691915Z ##[endgroup]
+2026-12-24T02:47:30.6684517Z ##[endgroup]
+2026-12-24T02:47:31.4609782Z ##[endgroup]
+2026-12-24T02:47:31.4610940Z ##[endgroup]
+2026-12-24T02:47:31.4657305Z ##[endgroup]
+2026-12-24T02:47:32.2695515Z ##[endgroup]
+2026-12-24T02:47:32.4231292Z ##[endgroup]
+2026-12-24T02:47:32.4359398Z ##[group]Run for d in untrusted/cilium-newest/install/kubernetes/cilium untrusted/cilium-newest/examples/kubernetes-local-redirect; do
+2026-12-24T02:47:32.4407666Z ##[endgroup]
+2026-12-24T02:47:32.4597996Z ##[group]Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+2026-12-24T02:47:32.4610611Z ##[endgroup]
+2026-12-24T02:47:32.5531811Z ##[endgroup]
+2026-12-24T02:47:32.9583100Z ##[endgroup]
+2026-12-24T02:47:32.9714303Z ##[endgroup]
+2026-12-24T02:47:32.9766941Z ##[endgroup]
+2026-12-24T02:47:33.0947136Z ##[endgroup]
+2026-12-24T02:47:34.3008959Z ##[endgroup]
+2026-12-24T02:47:34.3049316Z ##[endgroup]
+2026-12-24T02:47:34.3095640Z ##[endgroup]
+2026-12-24T02:47:34.9390223Z ##[endgroup]
+2026-12-24T02:47:35.0947621Z ##[endgroup]
+2026-12-24T02:47:35.1072946Z ##[group]Run kubectl patch node kind-worker3 --type=json -p='[{"op":"add","path":"/metadata/labels/cilium.io~1no-schedule","value":"true"}]'
+2026-12-24T02:47:35.1159228Z ##[endgroup]
+2026-12-24T02:48:43.2695737Z ##[group]Run CILIUM_INTERNAL_IPS=$(kubectl get ciliumnode -o jsonpath='{.items[*].spec.addresses[?(@.type=="CiliumInternalIP")].ip}')
+2026-12-24T02:48:43.2764384Z ##[endgroup]
+2026-12-24T02:48:44.3320801Z ##[group]Run ./.github/actions/bpftrace/start
+2026-12-24T02:48:44.3329811Z ##[endgroup]
+2026-12-24T02:48:44.3538470Z ##[group]Run cilium/little-vm-helper@fc2d453af4bd06dabf69db583d5dcf1df7918928
+2026-12-24T02:48:44.3552223Z ##[endgroup]
+2026-12-24T02:48:44.3664491Z ##[group]Run # chmod dirs so that the cache hits can decompress the artifacts
+2026-12-24T02:48:44.3716588Z ##[endgroup]
+2026-12-24T02:48:44.4124594Z ##[group]Run echo lvh_kernel_path=$(find /kernels/amd64//boot/ -name "vmlinuz-*" -type f | head -1) >> "$GITHUB_OUTPUT"
+2026-12-24T02:48:44.4171189Z ##[endgroup]
+2026-12-24T02:48:44.4293220Z ##[group]Run ssh -p 2222 -o "StrictHostKeyChecking=no" root@localhost << EOF
+2026-12-24T02:48:44.4351019Z ##[endgroup]
+2026-12-24T02:48:45.1328917Z ##[group]Run cilium/little-vm-helper@fc2d453af4bd06dabf69db583d5dcf1df7918928
+2026-12-24T02:48:45.1344187Z ##[endgroup]
+2026-12-24T02:48:45.1420187Z ##[group]Run # chmod dirs so that the cache hits can decompress the artifacts
+2026-12-24T02:48:45.1467439Z ##[endgroup]
+2026-12-24T02:48:45.1896056Z ##[group]Run echo lvh_kernel_path=$(find /kernels/amd64//boot/ -name "vmlinuz-*" -type f | head -1) >> "$GITHUB_OUTPUT"
+2026-12-24T02:48:45.1944911Z ##[endgroup]
+2026-12-24T02:48:45.2057565Z ##[group]Run ssh -p 2222 -o "StrictHostKeyChecking=no" root@localhost << EOF
+2026-12-24T02:48:45.2108979Z ##[endgroup]
+2026-12-24T02:48:45.3803172Z ##[group]Run ./.github/actions/conn-disrupt-test-setup
+2026-12-24T02:48:45.3814297Z ##[endgroup]
+2026-12-24T02:48:45.3830855Z ##[group]Run if [[ "false" == "true" ]]; then
+2026-12-24T02:48:45.3831802Z [36;1m[0m
+2026-12-24T02:48:45.3832051Z [36;1m# Create pods which establish long lived connections. It will be used by[0m
+2026-12-24T02:48:45.3832480Z [36;1m# subsequent connectivity tests with --include-conn-disrupt-test to catch any[0m
+2026-12-24T02:48:45.3832822Z [36;1m# interruption in such flows.[0m
+2026-12-24T02:48:45.3833138Z [36;1m/usr/local/bin/cilium connectivity test --include-conn-disrupt-test \[0m
+2026-12-24T02:48:45.3833670Z [36;1m  --include-conn-disrupt-test-ns-traffic \[0m
+2026-12-24T02:48:45.3833966Z [36;1m  --include-conn-disrupt-test-egw \[0m
+2026-12-24T02:48:45.3834209Z [36;1m  --include-unsafe-tests \[0m
+2026-12-24T02:48:45.3834428Z [36;1m  --conn-disrupt-test-setup \[0m
+2026-12-24T02:48:45.3834669Z [36;1m  --conn-disrupt-dispatch-interval 0ms \[0m
+2026-12-24T02:48:45.3834930Z [36;1m  --conn-disrupt-client-timeout 15s \[0m
+2026-12-24T02:48:45.3835267Z [36;1m  --conn-disrupt-test-restarts-path "./cilium-conn-disrupt-restarts" \[0m
+2026-12-24T02:48:45.3835999Z [36;1m  --conn-disrupt-test-xfrm-errors-path "./cilium-conn-disrupt-xfrm-errors" \[0m
+2026-12-24T02:48:45.3836579Z [36;1m  --expected-xfrm-errors "+inbound_no_state" \[0m
+2026-12-24T02:48:45.3836824Z [36;1m  ${EXTRA_ARG}[0m
+2026-12-24T02:48:45.3880842Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-24T02:48:45.3881342Z env:
+2026-12-24T02:48:45.3881513Z   test_concurrency: 5
+2026-12-24T02:48:45.3881732Z   job_name: Setup & Test (ipsec-5, minor, 6.6)
+2026-12-24T02:48:45.3881970Z   REGISTRY: quay.io
+2026-12-24T02:48:45.3882146Z   REGISTRY_DEV: quay.io
+2026-12-24T02:48:45.3882332Z   BACKUP_REGISTRY: docker.io
+2026-12-24T02:48:45.3882528Z   ORGANIZATION: cilium
+2026-12-24T02:48:45.3882703Z   ORGANIZATION_DEV: cilium
+2026-12-24T02:48:45.3882907Z   CHARTS_ORGANIZATION_DEV: cilium-charts-dev
+2026-12-24T02:48:45.3891979Z ##[endgroup]
+2026-12-24T02:49:32.3700636Z ⌛ [kind-kind] Waiting for Service cilium-test-1/l7-lb-non-l7 to become ready...
+2026-12-24T02:49:32.4727175Z 🔭 Enabling Hubble telescope...
+2026-12-24T02:49:32.4848750Z ⚠️  Unable to contact Hubble Relay, disabling Hubble telescope and flow validation: rpc error: code = Unavailable desc = connection error: desc = "transport: Error while dialing: dial tcp [::1]:4245: connect: connection refused"
+2026-12-24T02:49:32.4849546Z ℹ️  Expose Relay locally with:
+2026-12-24T02:49:32.4849762Z    cilium hubble enable
+2026-12-24T02:49:32.4850169Z    cilium hubble port-forward&
+2026-12-24T02:49:32.4850471Z ℹ️  Cilium version: 1.18.18
+2026-12-24T02:49:32.4880877Z 🏃[cilium-test-1] Running 2 tests ...
+2026-12-24T02:49:32.4881297Z [=] [cilium-test-1] Test [no-interrupted-connections] [1/2]
+2026-12-24T02:49:32.4970282Z ℹ️  Skipping conn-disrupt-test for L7 traffic
+2026-12-24T02:49:32.4971342Z ℹ️  Skipping conn-disrupt-test for Egress Gateway
+2026-12-24T02:49:32.5262896Z 
+2026-12-24T02:49:32.5265500Z [=] [cilium-test-1] Test [no-ipsec-xfrm-errors] [2/2]
+2026-12-24T02:49:33.2915663Z 
+2026-12-24T02:49:33.2916544Z 
+2026-12-24T02:49:33.2917724Z ✅ [cilium-test-1] All 2 tests (0 actions) successful, 0 tests skipped, 0 scenarios skipped.
+2026-12-24T02:49:33.3020432Z ##[end-action id=__self_4.__run;outcome=success;conclusion=success;duration_ms=47920]
+2026-12-24T02:49:33.3077102Z ##[group]Run cilium upgrade \
+2026-12-24T02:49:33.3077502Z [36;1mcilium upgrade \[0m
+2026-12-24T02:49:33.3077898Z [36;1m  --helm-set=disableEnvoyVersionCheck=true \[0m
+2026-12-24T02:49:33.3092661Z [36;1m  --wait     --wait-duration=360s     --chart-directory=./untrusted/cilium-newest/install/kubernetes/cilium     --helm-set=debug.enabled=true     --helm-set=debug.verbose=envoy     --helm-set=debug.metricsSamplingInterval=30s     --helm-set=hubble.eventBufferCapacity=65535     --helm-set=cluster.name=default     --helm-set=authentication.mutual.spire.enabled=false     --nodes-without-cilium     --helm-set-string=kubeProxyReplacement=true     --helm-set=l2NeighDiscovery.enabled=true     --set='bpfClockProbe=false,cni.uninstall=false'     --set-string=extraEnv[0].name=CILIUM_FEATURE_METRICS_WITH_DEFAULTS     --set-string=extraEnv[0].value=true     --set-string=extraEnv[1].name=CILIUM_INVALID_METRIC_VALUE_DETECTOR     --set-string=extraEnv[1].value=true     --set-string=extraEnv[2].name=CILIUM_SLOG_DUP_ATTR_DETECTOR     --set-string=extraEnv[2].value=true     --set-string=operator.extraEnv[0].name=CILIUM_FEATURE_METRICS_WITH_DEFAULTS     --set-string=operator.extraEnv[0].value=true     --set-string=operator.extraEnv[1].name=CILIUM_INVALID_METRIC_VALUE_DETECTOR     --set-string=operator.extraEnv[1].value=true     --set-string=operator.extraEnv[2].name=CILIUM_SLOG_DUP_ATTR_DETECTOR     --set-string=operator.extraEnv[2].value=true     --set-string=clustermesh.apiserver.extraEnv[0].name=CILIUM_FEATURE_METRICS_WITH_DEFAULTS     --set-string=clustermesh.apiserver.extraEnv[0].value=true     --set-string=clustermesh.apiserver.extraEnv[1].name=CILIUM_INVALID_METRIC_VALUE_DETECTOR     --set-string=clustermesh.apiserver.extraEnv[1].value=true     --set-string=clustermesh.apiserver.extraEnv[2].name=CILIUM_SLOG_DUP_ATTR_DETECTOR     --set-string=clustermesh.apiserver.extraEnv[2].value=true     --set-string=hubble.relay.extraEnv[0].name=CILIUM_FEATURE_METRICS_WITH_DEFAULTS     --set-string=hubble.relay.extraEnv[0].value=true     --set-string=hubble.relay.extraEnv[1].name=CILIUM_INVALID_METRIC_VALUE_DETECTOR     --set-string=hubble.relay.extraEnv[1].value=true     --set-string=hubble.relay.extraEnv[2].name=CILIUM_SLOG_DUP_ATTR_DETECTOR     --set-string=hubble.relay.extraEnv[2].value=true --helm-set=image.repository=quay.io/cilium/cilium-ci     --helm-set=image.useDigest=false     --helm-set=image.tag=4d14479917d5c4cb00c92386aacfb5322f620ffc     --helm-set=operator.image.repository=quay.io/cilium/operator     --helm-set=operator.image.suffix=-ci     --helm-set=operator.image.tag=4d14479917d5c4cb00c92386aacfb5322f620ffc     --helm-set=operator.image.useDigest=false     --helm-set=hubble.relay.image.repository=quay.io/cilium/hubble-relay-ci     --helm-set=hubble.relay.image.tag=4d14479917d5c4cb00c92386aacfb5322f620ffc     --helm-set=hubble.relay.image.useDigest=false --helm-set-string=routingMode=native --helm-set-string=autoDirectNodeRoutes=true --helm-set-string=ipv4NativeRoutingCIDR=10.244.0.0/16 --helm-set-string=ipv6NativeRoutingCIDR=fd00:10:244::/56 --helm-set=devices='{eth0,eth1}'    --helm-set=ipv6.enabled=true --helm-set=bpf.masquerade=true  --helm-set=encryption.enabled=true --helm-set=encryption.type=ipsec        --helm-set=imagePullSecrets[0].name=cilium-registry \[0m
+2026-12-24T02:49:33.3107895Z [36;1m       --set extraConfig.boot-id-file=/var/run/cilium/boot_id   --set envoy.idleTimeoutDurationSeconds=3[0m
+2026-12-24T02:49:33.3108592Z [36;1m[0m
+2026-12-24T02:49:33.3108972Z [36;1mcilium status --wait --interactive=false --wait-duration=10m[0m
+2026-12-24T02:49:33.3109500Z [36;1mkubectl get pods --all-namespaces -o wide[0m
+2026-12-24T02:49:33.3973961Z ##[endgroup]
+2026-12-24T02:51:03.8650452Z ##[group]Run ./.github/actions/bpftrace/check
+2026-12-24T02:51:03.8691530Z ##[endgroup]
+2026-12-24T02:51:03.8976139Z ##[group]Run cilium/little-vm-helper@fc2d453af4bd06dabf69db583d5dcf1df7918928
+2026-12-24T02:51:03.8997150Z ##[endgroup]
+2026-12-24T02:51:03.9107000Z ##[group]Run # chmod dirs so that the cache hits can decompress the artifacts
+2026-12-24T02:51:03.9201111Z ##[endgroup]
+2026-12-24T02:51:03.9975249Z ##[group]Run echo lvh_kernel_path=$(find /kernels/amd64//boot/ -name "vmlinuz-*" -type f | head -1) >> "$GITHUB_OUTPUT"
+2026-12-24T02:51:04.0035100Z ##[endgroup]
+2026-12-24T02:51:04.0201936Z ##[group]Run ssh -p 2222 -o "StrictHostKeyChecking=no" root@localhost << EOF
+2026-12-24T02:51:04.0270761Z ##[endgroup]
+2026-12-24T02:51:05.6649000Z ##[group]Run ./.github/actions/conn-disrupt-test-check
+2026-12-24T02:51:05.6671889Z ##[endgroup]
+2026-12-24T02:51:05.6696092Z ##[group]Run if [[ -n "" ]]; then
+2026-12-24T02:51:05.6701341Z [36;1m  EXTRA_ARG="--include-conn-disrupt-test --include-conn-disrupt-test-egw"[0m
+2026-12-24T02:51:05.6701859Z [36;1m  if [[ "" != "true" ]]; then[0m
+2026-12-24T02:51:05.6702304Z [36;1m    EXTRA_ARG="${EXTRA_ARG} --include-conn-disrupt-test-ns-traffic"[0m
+2026-12-24T02:51:05.6702725Z [36;1m  fi[0m
+2026-12-24T02:51:05.6702884Z [36;1mfi[0m
+2026-12-24T02:51:05.6703117Z [36;1m[0m
+2026-12-24T02:51:05.6703372Z [36;1mif [[ "false" == "true" ]]; then[0m
+2026-12-24T02:51:05.6704132Z [36;1m  EXTRA_ARG="${EXTRA_ARG} --include-conn-disrupt-test-l7-traffic"[0m
+2026-12-24T02:51:05.6704644Z [36;1mfi[0m
+2026-12-24T02:51:05.6705059Z [36;1m[0m
+2026-12-24T02:51:05.6705441Z [36;1m/usr/local/bin/cilium connectivity test --include-unsafe-tests \[0m
+2026-12-24T02:51:05.6706157Z [36;1m  --conn-disrupt-test-restarts-path "./cilium-conn-disrupt-restarts" \[0m
+2026-12-24T02:51:05.6706942Z [36;1m  --conn-disrupt-test-xfrm-errors-path "./cilium-conn-disrupt-xfrm-errors" \[0m
+2026-12-24T02:51:05.6707526Z [36;1m  --flush-ct \[0m
+2026-12-24T02:51:05.6708018Z [36;1m  --sysdump-hubble-flows-count=1000000 --sysdump-hubble-flows-timeout=5m \[0m
+2026-12-24T02:51:05.6709022Z [36;1m  --sysdump-output-filename "cilium-sysdump-conn-disrupt-test-cilium-upgrade-ipsec-5-minor-precheck-<ts>" \[0m
+2026-12-24T02:51:05.6710137Z [36;1m  --junit-file "cilium-junits/conn-disrupt-test-cilium-upgrade-ipsec-5-minor-precheck.xml" \[0m
+2026-12-24T02:51:05.6713840Z [36;1m  --collect-sysdump-on-failure --log-code-owners --code-owners=CODEOWNERS,TESTOWNERS --exclude-code-owners=@cilium/github-sec --external-target=bing.com. --external-cidr=8.0.0.0/8 --external-ip=8.8.4.4 --external-other-ip=8.8.8.8 --external-target-ipv6-capable=false --hubble=true --flow-validation=disabled '--external-target=fake.external.service.cilium.' '--external-other-target=fake.external.service.other.cilium.' '--external-cidr=172.20.1.0/24' '--external-cidrv6=fc00:c111::ffff:0/112' '--external-ip=172.20.1.100' '--external-ipv6=fc00:c111::ffff:ec' '--external-other-ip=172.20.1.101' '--external-other-ipv6=fc00:c111::ffff:ee' '--external-target-ca-namespace=external-target-secrets' '--external-target-ca-name=custom-ca' '--external-target-ipv6-capable' '--secondary-network-iface=eth1' \[0m
+2026-12-24T02:51:05.6717800Z [36;1m  --junit-property github_job_step="Run conn disrupt tests (cilium-upgrade-ipsec-5-minor-precheck)" \[0m
+2026-12-24T02:51:05.6718528Z [36;1m  --test "$TEST_ARG" \[0m
+2026-12-24T02:51:05.6718861Z [36;1m  --test-concurrency=1 \[0m
+2026-12-24T02:51:05.6719278Z [36;1m  --expected-xfrm-errors "+inbound_no_state" \[0m
+2026-12-24T02:51:05.6719719Z [36;1m  ${EXTRA_ARG}[0m
+2026-12-24T02:51:05.6765576Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-24T02:51:05.6766035Z env:
+2026-12-24T02:51:05.6775994Z ##[endgroup]
+2026-12-24T02:51:12.7744434Z ✨ [kind-kind] Adding custom-ca external target CA to client root CAs...
+2026-12-24T02:51:13.0100879Z 🔭 Enabling Hubble telescope...
+2026-12-24T02:51:13.0161423Z ⚠️  Unable to contact Hubble Relay, disabling Hubble telescope and flow validation: rpc error: code = Unavailable desc = connection error: desc = "transport: Error while dialing: dial tcp [::1]:4245: connect: connection refused"
+2026-12-24T02:51:13.0163895Z ℹ️  Expose Relay locally with:
+2026-12-24T02:51:13.0164664Z    cilium hubble enable
+2026-12-24T02:51:13.0165766Z    cilium hubble port-forward&
+2026-12-24T02:51:13.0169100Z ℹ️  Cilium version: 1.19.12
+2026-12-24T02:51:13.0898022Z 🏃[cilium-test-1] Running 140 tests ...
+2026-12-24T02:51:13.9639733Z [=] [cilium-test-1] Test [no-interrupted-connections] [1/140]
+2026-12-24T02:51:13.9709478Z ℹ️  Skipping conn-disrupt-test for L7 traffic
+2026-12-24T02:51:13.9727589Z ℹ️  Skipping conn-disrupt-test for Egress Gateway
+2026-12-24T02:51:13.9729616Z 
+2026-12-24T02:51:15.7803061Z [=] [cilium-test-1] Test [no-ipsec-xfrm-errors] [2/140]
+2026-12-24T02:51:16.3303298Z 
+2026-12-24T02:51:16.3306273Z [=] [cilium-test-1] Skipping test [no-policies] [3/140] (skipped by user)
+2026-12-24T02:51:16.3308312Z [=] [cilium-test-1] Skipping test [hubble-workload] [4/140] (test requires Hubble flow collection)
+2026-12-24T02:51:16.3309521Z [=] [cilium-test-1] Skipping test [no-policies-from-outside] [5/140] (skipped by user)
+2026-12-24T02:51:16.3310243Z [=] [cilium-test-1] Skipping test [no-policies-extra] [6/140] (skipped by user)
+2026-12-24T02:51:16.3310924Z [=] [cilium-test-1] Skipping test [allow-all-except-world] [7/140] (skipped by user)
+2026-12-24T02:51:16.3311573Z [=] [cilium-test-1] Skipping test [client-ingress] [8/140] (skipped by user)
+2026-12-24T02:51:16.3312285Z [=] [cilium-test-1] Skipping test [client-ingress-knp] [9/140] (skipped by user)
+2026-12-24T02:51:16.3312976Z [=] [cilium-test-1] Skipping test [allow-all-with-metrics-check] [10/140] (skipped by user)
+2026-12-24T02:51:16.3313775Z [=] [cilium-test-1] Skipping test [all-ingress-deny] [11/140] (skipped by user)
+2026-12-24T02:51:16.3314476Z [=] [cilium-test-1] Skipping test [all-ingress-deny-from-outside] [12/140] (skipped by user)
+2026-12-24T02:51:16.3315399Z [=] [cilium-test-1] Skipping test [all-ingress-deny-knp] [13/140] (skipped by user)
+2026-12-24T02:51:16.3421392Z [=] [cilium-test-1] Skipping test [ipsec-key-derivation-validation] [128/140] (skipped by user)
+2026-12-24T02:51:16.3422313Z [=] [cilium-test-1] Skipping test [ztunnel-pod-to-pod-encryption] [129/140] (Feature enable-ztunnel is disabled)
+2026-12-24T02:51:16.3423475Z [=] [cilium-test-1] Skipping test [host-firewall-ingress] [130/140] (Feature host-firewall is disabled)
+2026-12-24T02:51:16.3424516Z [=] [cilium-test-1] Skipping test [host-firewall-egress] [131/140] (Feature host-firewall is disabled)
+2026-12-24T02:51:16.3425460Z [=] [cilium-test-1] Skipping test [host-firewall-egress-to-fqdns] [132/140] (Feature host-firewall is disabled)
+2026-12-24T02:51:16.3426437Z [=] [cilium-test-1] Skipping test [client-egress-l7-tls-deny-without-headers] [133/140] (skipped by user)
+2026-12-24T02:51:16.3427262Z [=] [cilium-test-1] Skipping test [client-egress-l7-tls-headers] [134/140] (skipped by user)
+2026-12-24T02:51:16.3428103Z [=] [cilium-test-1] Skipping test [client-egress-l7-extra-tls-headers] [135/140] (skipped by user)
+2026-12-24T02:51:16.3428960Z [=] [cilium-test-1] Skipping test [client-egress-l7-tls-headers-port-range] [136/140] (skipped by user)
+2026-12-24T02:51:16.3430023Z [=] [cilium-test-1] Skipping test [egress-to-specific-namespace-ccnp] [137/140] (skipped by user)
+2026-12-24T02:51:16.3430863Z [=] [cilium-test-1] Skipping test [ingress-from-specific-namespace-ccnp] [138/140] (skipped by user)
+2026-12-24T02:51:16.3431728Z [=] [cilium-test-1] Skipping test [no-unexpected-packet-drops] [139/140] (skipped by user)
+2026-12-24T02:51:16.3432465Z [=] [cilium-test-1] Skipping test [check-log-errors] [140/140] (skipped by user)
+2026-12-24T02:51:16.4854595Z 
+2026-12-24T02:51:16.4860136Z ✅ [cilium-test-1] All 2 tests (0 actions) successful, 138 tests skipped, 0 scenarios skipped.
+2026-12-24T02:51:16.6699555Z ##[end-action id=__self_6.__run;outcome=success;conclusion=success;duration_ms=11002]
+2026-12-24T02:51:16.6739438Z Prepare all required actions
+2026-12-24T02:51:16.6739941Z Getting action download info
+2026-12-24T02:51:16.9095540Z Getting action download info
+2026-12-24T02:51:17.1689474Z Getting action download info
+2026-12-24T02:51:17.4197176Z ##[group]Run ./.github/actions/bpftrace/start
+2026-12-24T02:51:17.4197421Z with:
+2026-12-24T02:51:17.4197665Z   script: ./.github/actions/bpftrace/scripts/check-encryption-leaks.bt
+2026-12-24T02:51:17.4198109Z   args: 10.244.0.167 fd00:10:244::743b 10.244.2.54 fd00:10:244:2::35e8 10.244.1.105 fd00:10:244:1::f12d "true" "ipsec"
+2026-12-24T02:51:17.4198468Z   output-path: .
+2026-12-24T02:51:17.4206624Z ##[endgroup]
+2026-12-24T02:51:17.4395998Z ##[group]Run cilium/little-vm-helper@fc2d453af4bd06dabf69db583d5dcf1df7918928
+2026-12-24T02:51:17.4413019Z ##[endgroup]
+2026-12-24T02:51:17.4510047Z ##[group]Run # chmod dirs so that the cache hits can decompress the artifacts
+2026-12-24T02:51:17.4556256Z ##[endgroup]
+2026-12-24T02:51:17.4967665Z ##[group]Run echo lvh_kernel_path=$(find /kernels/amd64//boot/ -name "vmlinuz-*" -type f | head -1) >> "$GITHUB_OUTPUT"
+2026-12-24T02:51:17.5013203Z ##[endgroup]
+2026-12-24T02:51:17.5134764Z ##[group]Run ssh -p 2222 -o "StrictHostKeyChecking=no" root@localhost << EOF
+2026-12-24T02:51:17.5182859Z ##[endgroup]
+2026-12-24T02:51:17.6979207Z ##[group]Run cilium/little-vm-helper@fc2d453af4bd06dabf69db583d5dcf1df7918928
+2026-12-24T02:51:17.6997162Z ##[endgroup]
+2026-12-24T02:51:17.7090843Z ##[group]Run # chmod dirs so that the cache hits can decompress the artifacts
+2026-12-24T02:51:17.7140942Z ##[endgroup]
+2026-12-24T02:51:17.7581437Z ##[group]Run echo lvh_kernel_path=$(find /kernels/amd64//boot/ -name "vmlinuz-*" -type f | head -1) >> "$GITHUB_OUTPUT"
+2026-12-24T02:51:17.7632131Z ##[endgroup]
+2026-12-24T02:51:17.7784977Z ##[group]Run ssh -p 2222 -o "StrictHostKeyChecking=no" root@localhost << EOF
+2026-12-24T02:51:17.7836719Z ##[endgroup]
+2026-12-24T02:51:17.9503203Z ##[group]Run ./.github/actions/conn-disrupt-test-check
+2026-12-24T02:51:17.9519726Z ##[endgroup]
+2026-12-24T02:51:17.9539322Z ##[group]Run if [[ -n "((dns)|(fqdn)|(l7)|(client-egress-tls-sni)),no-unexpected-packet-drops,check-log-errors" ]]; then
+2026-12-24T02:51:17.9544255Z [36;1m  EXTRA_ARG="--include-conn-disrupt-test --include-conn-disrupt-test-egw"[0m
+2026-12-24T02:51:17.9544826Z [36;1m  if [[ "false" != "true" ]]; then[0m
+2026-12-24T02:51:17.9545302Z [36;1m    EXTRA_ARG="${EXTRA_ARG} --include-conn-disrupt-test-ns-traffic"[0m
+2026-12-24T02:51:17.9545645Z [36;1m  fi[0m
+2026-12-24T02:51:17.9545913Z [36;1mfi[0m
+2026-12-24T02:51:17.9546158Z [36;1m[0m
+2026-12-24T02:51:17.9546398Z [36;1mif [[ "false" == "true" ]]; then[0m
+2026-12-24T02:51:17.9546873Z [36;1m  EXTRA_ARG="${EXTRA_ARG} --include-conn-disrupt-test-l7-traffic"[0m
+2026-12-24T02:51:17.9547337Z [36;1mfi[0m
+2026-12-24T02:51:17.9547557Z [36;1m[0m
+2026-12-24T02:51:17.9547887Z [36;1m/usr/local/bin/cilium connectivity test --include-unsafe-tests \[0m
+2026-12-24T02:51:17.9548309Z [36;1m  --conn-disrupt-test-restarts-path "./cilium-conn-disrupt-restarts" \[0m
+2026-12-24T02:51:17.9548762Z [36;1m  --conn-disrupt-test-xfrm-errors-path "./cilium-conn-disrupt-xfrm-errors" \[0m
+2026-12-24T02:51:17.9549109Z [36;1m  --flush-ct \[0m
+2026-12-24T02:51:17.9549411Z [36;1m  --sysdump-hubble-flows-count=1000000 --sysdump-hubble-flows-timeout=5m \[0m
+2026-12-24T02:51:17.9550221Z [36;1m  --sysdump-output-filename "cilium-sysdump-conn-disrupt-test-cilium-upgrade-ipsec-5-minor-concurrent-<ts>" \[0m
+2026-12-24T02:51:17.9550917Z [36;1m  --junit-file "cilium-junits/conn-disrupt-test-cilium-upgrade-ipsec-5-minor-concurrent.xml" \[0m
+2026-12-24T02:51:17.9553307Z [36;1m  --collect-sysdump-on-failure --log-code-owners --code-owners=CODEOWNERS,TESTOWNERS --exclude-code-owners=@cilium/github-sec --external-target=bing.com. --external-cidr=8.0.0.0/8 --external-ip=8.8.4.4 --external-other-ip=8.8.8.8 --external-target-ipv6-capable=false --hubble=true --flow-validation=disabled '--external-target=fake.external.service.cilium.' '--external-other-target=fake.external.service.other.cilium.' '--external-cidr=172.20.1.0/24' '--external-cidrv6=fc00:c111::ffff:0/112' '--external-ip=172.20.1.100' '--external-ipv6=fc00:c111::ffff:ec' '--external-other-ip=172.20.1.101' '--external-other-ipv6=fc00:c111::ffff:ee' '--external-target-ca-namespace=external-target-secrets' '--external-target-ca-name=custom-ca' '--external-target-ipv6-capable' '--secondary-network-iface=eth1' \[0m
+2026-12-24T02:51:17.9556173Z [36;1m  --junit-property github_job_step="Run conn disrupt tests (cilium-upgrade-ipsec-5-minor-concurrent)" \[0m
+2026-12-24T02:51:17.9556869Z [36;1m  --test "$TEST_ARG" \[0m
+2026-12-24T02:51:17.9557204Z [36;1m  --test-concurrency=5 \[0m
+2026-12-24T02:51:17.9557771Z [36;1m  --expected-xfrm-errors "+inbound_no_state" \[0m
+2026-12-24T02:51:17.9558114Z [36;1m  ${EXTRA_ARG}[0m
+2026-12-24T02:51:17.9598024Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-24T02:51:17.9598302Z env:
+2026-12-24T02:51:17.9607332Z ##[endgroup]
+2026-12-24T02:55:11.8864715Z [=] [cilium-test-1] Test [client-egress-l7-tls-deny-without-headers] [4/11]
+2026-12-24T02:55:15.2142625Z ...
+2026-12-24T02:55:18.0812860Z [=] [cilium-test-1] Test [client-egress-l7-tls-headers] [5/11]
+2026-12-24T02:55:21.4531237Z ...
+2026-12-24T02:55:22.3226008Z [=] [cilium-test-1] Test [client-egress-l7-extra-tls-headers] [6/11]
+2026-12-24T02:55:26.1992772Z ......
+2026-12-24T02:55:29.0494981Z [=] [cilium-test-1] Test [client-egress-l7-tls-headers-port-range] [7/11]
+2026-12-24T02:55:32.4092116Z ...
+2026-12-24T02:55:33.2037322Z [=] [cilium-test-1] Skipping test [egress-to-specific-namespace-ccnp] [8/11] (skipped by user)
+2026-12-24T02:55:33.2047323Z [=] [cilium-test-1] Skipping test [ingress-from-specific-namespace-ccnp] [9/11] (skipped by user)
+2026-12-24T02:55:33.2048052Z [=] [cilium-test-1] Test [no-unexpected-packet-drops] [10/11]
+2026-12-24T02:55:34.0458431Z ...
+2026-12-24T02:55:34.0476744Z [=] [cilium-test-1] Test [check-log-errors] [11/11]
+2026-12-24T02:55:38.3492483Z .........................
+2026-12-24T02:55:38.4911618Z 
+2026-12-24T02:55:38.4914855Z ✅ [cilium-test-1] All 6 tests (43 actions) successful, 5 tests skipped, 0 scenarios skipped.
+2026-12-24T02:55:38.5041049Z ##[end-action id=__self_8.__run;outcome=success;conclusion=success;duration_ms=260551]
+2026-12-24T02:55:38.5084956Z Prepare all required actions
+2026-12-24T02:55:38.5139620Z ##[group]Run ./.github/actions/conn-disrupt-test-check
+2026-12-24T02:55:38.5139895Z with:
+2026-12-24T02:55:38.5140103Z   job-name: cilium-upgrade-ipsec-5-minor-postcheck
+2026-12-24T02:55:38.5140373Z   tests: no-unexpected-packet-drops
+2026-12-24T02:55:38.5143185Z   extra-connectivity-test-flags: --collect-sysdump-on-failure --log-code-owners --code-owners=CODEOWNERS,TESTOWNERS --exclude-code-owners=@cilium/github-sec --external-target=bing.com. --external-cidr=8.0.0.0/8 --external-ip=8.8.4.4 --external-other-ip=8.8.8.8 --external-target-ipv6-capable=false --hubble=true --flow-validation=disabled '--external-target=fake.external.service.cilium.' '--external-other-target=fake.external.service.other.cilium.' '--external-cidr=172.20.1.0/24' '--external-cidrv6=fc00:c111::ffff:0/112' '--external-ip=172.20.1.100' '--external-ipv6=fc00:c111::ffff:ec' '--external-other-ip=172.20.1.101' '--external-other-ipv6=fc00:c111::ffff:ee' '--external-target-ca-namespace=external-target-secrets' '--external-target-ca-name=custom-ca' '--external-target-ipv6-capable' '--secondary-network-iface=eth1'
+2026-12-24T02:55:38.5146849Z   cilium-cli: /usr/local/bin/cilium
+2026-12-24T02:55:38.5147196Z   full-test: false
+2026-12-24T02:55:38.5155801Z ##[endgroup]
+2026-12-24T02:55:38.5173376Z ##[group]Run if [[ -n "no-unexpected-packet-drops" ]]; then
+2026-12-24T02:55:38.5177320Z [36;1m  EXTRA_ARG="--include-conn-disrupt-test --include-conn-disrupt-test-egw"[0m
+2026-12-24T02:55:38.5177661Z [36;1m  if [[ "false" != "true" ]]; then[0m
+2026-12-24T02:55:38.5177962Z [36;1m    EXTRA_ARG="${EXTRA_ARG} --include-conn-disrupt-test-ns-traffic"[0m
+2026-12-24T02:55:38.5178258Z [36;1m  fi[0m
+2026-12-24T02:55:38.5178417Z [36;1mfi[0m
+2026-12-24T02:55:38.5178571Z [36;1m[0m
+2026-12-24T02:55:38.5178734Z [36;1mif [[ "false" == "true" ]]; then[0m
+2026-12-24T02:55:38.5179034Z [36;1m  EXTRA_ARG="${EXTRA_ARG} --include-conn-disrupt-test-l7-traffic"[0m
+2026-12-24T02:55:38.5179333Z [36;1mfi[0m
+2026-12-24T02:55:38.5179487Z [36;1m[0m
+2026-12-24T02:55:38.5179728Z [36;1m/usr/local/bin/cilium connectivity test --include-unsafe-tests \[0m
+2026-12-24T02:55:38.5180141Z [36;1m  --conn-disrupt-test-restarts-path "./cilium-conn-disrupt-restarts" \[0m
+2026-12-24T02:55:38.5180588Z [36;1m  --conn-disrupt-test-xfrm-errors-path "./cilium-conn-disrupt-xfrm-errors" \[0m
+2026-12-24T02:55:38.5180936Z [36;1m  --flush-ct \[0m
+2026-12-24T02:55:38.5181232Z [36;1m  --sysdump-hubble-flows-count=1000000 --sysdump-hubble-flows-timeout=5m \[0m
+2026-12-24T02:55:38.5181813Z [36;1m  --sysdump-output-filename "cilium-sysdump-conn-disrupt-test-cilium-upgrade-ipsec-5-minor-postcheck-<ts>" \[0m
+2026-12-24T02:55:38.5182459Z [36;1m  --junit-file "cilium-junits/conn-disrupt-test-cilium-upgrade-ipsec-5-minor-postcheck.xml" \[0m
+2026-12-24T02:55:38.5185067Z [36;1m  --collect-sysdump-on-failure --log-code-owners --code-owners=CODEOWNERS,TESTOWNERS --exclude-code-owners=@cilium/github-sec --external-target=bing.com. --external-cidr=8.0.0.0/8 --external-ip=8.8.4.4 --external-other-ip=8.8.8.8 --external-target-ipv6-capable=false --hubble=true --flow-validation=disabled '--external-target=fake.external.service.cilium.' '--external-other-target=fake.external.service.other.cilium.' '--external-cidr=172.20.1.0/24' '--external-cidrv6=fc00:c111::ffff:0/112' '--external-ip=172.20.1.100' '--external-ipv6=fc00:c111::ffff:ec' '--external-other-ip=172.20.1.101' '--external-other-ipv6=fc00:c111::ffff:ee' '--external-target-ca-namespace=external-target-secrets' '--external-target-ca-name=custom-ca' '--external-target-ipv6-capable' '--secondary-network-iface=eth1' \[0m
+2026-12-24T02:55:38.5187669Z [36;1m  --junit-property github_job_step="Run conn disrupt tests (cilium-upgrade-ipsec-5-minor-postcheck)" \[0m
+2026-12-24T02:55:38.5188086Z [36;1m  --test "$TEST_ARG" \[0m
+2026-12-24T02:55:38.5188303Z [36;1m  --test-concurrency=1 \[0m
+2026-12-24T02:55:38.5188556Z [36;1m  --expected-xfrm-errors "+inbound_no_state" \[0m
+2026-12-24T02:55:38.5188970Z [36;1m  ${EXTRA_ARG}[0m
+2026-12-24T02:55:38.5226627Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-24T02:55:38.5227075Z env:
+2026-12-24T02:55:38.5246472Z ##[endgroup]
+2026-12-24T02:55:45.1961082Z [=] [cilium-test-1] Skipping test [ztunnel-pod-to-pod-encryption] [127/138] (Feature enable-ztunnel is disabled)
+2026-12-24T02:55:45.1962003Z [=] [cilium-test-1] Skipping test [host-firewall-ingress] [128/138] (Feature host-firewall is disabled)
+2026-12-24T02:55:45.1962783Z [=] [cilium-test-1] Skipping test [host-firewall-egress] [129/138] (Feature host-firewall is disabled)
+2026-12-24T02:55:45.1963842Z [=] [cilium-test-1] Skipping test [host-firewall-egress-to-fqdns] [130/138] (Feature host-firewall is disabled)
+2026-12-24T02:55:45.1964724Z [=] [cilium-test-1] Skipping test [client-egress-l7-tls-deny-without-headers] [131/138] (skipped by user)
+2026-12-24T02:55:45.1965687Z [=] [cilium-test-1] Skipping test [client-egress-l7-tls-headers] [132/138] (skipped by user)
+2026-12-24T02:55:45.1966404Z [=] [cilium-test-1] Skipping test [client-egress-l7-extra-tls-headers] [133/138] (skipped by user)
+2026-12-24T02:55:45.1967169Z [=] [cilium-test-1] Skipping test [client-egress-l7-tls-headers-port-range] [134/138] (skipped by user)
+2026-12-24T02:55:45.1967965Z [=] [cilium-test-1] Skipping test [egress-to-specific-namespace-ccnp] [135/138] (skipped by user)
+2026-12-24T02:55:45.1968742Z [=] [cilium-test-1] Skipping test [ingress-from-specific-namespace-ccnp] [136/138] (skipped by user)
+2026-12-24T02:55:45.1969418Z [=] [cilium-test-1] Test [no-unexpected-packet-drops] [137/138]
+2026-12-24T02:55:45.9832161Z ...
+2026-12-24T02:55:45.9833409Z [=] [cilium-test-1] Skipping test [check-log-errors] [138/138] (skipped by user)
+2026-12-24T02:55:46.1679064Z 
+2026-12-24T02:55:46.1682018Z ✅ [cilium-test-1] All 1 tests (3 actions) successful, 137 tests skipped, 0 scenarios skipped.
+2026-12-24T02:55:46.1853427Z ##[end-action id=__self_9.__run;outcome=success;conclusion=success;duration_ms=7669]
+2026-12-24T02:55:46.1904650Z Prepare all required actions
+2026-12-24T02:55:46.1907335Z Getting action download info
+2026-12-24T02:55:46.5319022Z Getting action download info
+2026-12-24T02:55:46.7709170Z ##[group]Run ./.github/actions/bpftrace/check
+2026-12-24T02:55:46.7709414Z with:
+2026-12-24T02:55:46.7709583Z   output-path: .
+2026-12-24T02:55:46.7709752Z env:
+2026-12-24T02:55:46.7709908Z   test_concurrency: 5
+2026-12-24T02:55:46.7710107Z   job_name: Setup & Test (ipsec-5, minor, 6.6)
+2026-12-24T02:55:46.7718450Z ##[endgroup]
+2026-12-24T02:55:46.7910483Z ##[group]Run cilium/little-vm-helper@fc2d453af4bd06dabf69db583d5dcf1df7918928
+2026-12-24T02:55:46.7925793Z ##[endgroup]
+2026-12-24T02:55:46.8000930Z ##[group]Run # chmod dirs so that the cache hits can decompress the artifacts
+2026-12-24T02:55:46.8050251Z ##[endgroup]
+2026-12-24T02:55:46.8542170Z ##[group]Run echo lvh_kernel_path=$(find /kernels/amd64//boot/ -name "vmlinuz-*" -type f | head -1) >> "$GITHUB_OUTPUT"
+2026-12-24T02:55:46.8589636Z ##[endgroup]
+2026-12-24T02:55:46.8712052Z ##[group]Run ssh -p 2222 -o "StrictHostKeyChecking=no" root@localhost << EOF
+2026-12-24T02:55:46.8766004Z ##[endgroup]
+2026-12-24T02:55:48.1770289Z ##[group]Run ./.github/actions/feature-status
+2026-12-24T02:55:48.1780223Z ##[endgroup]
+2026-12-24T02:55:48.1798364Z ##[group]Run /usr/local/bin/cilium features status -o markdown --output-file="feature-status.md"
+2026-12-24T02:55:48.1846033Z ##[endgroup]
+2026-12-24T02:55:49.5893148Z ##[group]Run echo ""                                        >> "$GITHUB_STEP_SUMMARY"
+2026-12-24T02:55:49.5942944Z ##[endgroup]
+2026-12-24T02:55:49.6128231Z ##[group]Run ./.github/actions/conn-disrupt-test-setup
+2026-12-24T02:55:49.6137324Z ##[endgroup]
+2026-12-24T02:55:49.6153015Z ##[group]Run if [[ "true" == "true" ]]; then
+2026-12-24T02:55:49.6154212Z [36;1m[0m
+2026-12-24T02:55:49.6154467Z [36;1m# Create pods which establish long lived connections. It will be used by[0m
+2026-12-24T02:55:49.6155233Z [36;1m# subsequent connectivity tests with --include-conn-disrupt-test to catch any[0m
+2026-12-24T02:55:49.6155828Z [36;1m# interruption in such flows.[0m
+2026-12-24T02:55:49.6156403Z [36;1m/usr/local/bin/cilium connectivity test --include-conn-disrupt-test \[0m
+2026-12-24T02:55:49.6156925Z [36;1m  --include-conn-disrupt-test-ns-traffic \[0m
+2026-12-24T02:55:49.6157212Z [36;1m  --include-conn-disrupt-test-egw \[0m
+2026-12-24T02:55:49.6157455Z [36;1m  --include-unsafe-tests \[0m
+2026-12-24T02:55:49.6157683Z [36;1m  --conn-disrupt-test-setup \[0m
+2026-12-24T02:55:49.6157938Z [36;1m  --conn-disrupt-dispatch-interval 0ms \[0m
+2026-12-24T02:55:49.6158210Z [36;1m  --conn-disrupt-client-timeout 15s \[0m
+2026-12-24T02:55:49.6158564Z [36;1m  --conn-disrupt-test-restarts-path "./cilium-conn-disrupt-restarts" \[0m
+2026-12-24T02:55:49.6159021Z [36;1m  --conn-disrupt-test-xfrm-errors-path "./cilium-conn-disrupt-xfrm-errors" \[0m
+2026-12-24T02:55:49.6159398Z [36;1m  --expected-xfrm-errors "+inbound_no_state" \[0m
+2026-12-24T02:55:49.6159658Z [36;1m  ${EXTRA_ARG}[0m
+2026-12-24T02:55:49.6197460Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-24T02:55:49.6197948Z env:
+2026-12-24T02:55:49.6198116Z   test_concurrency: 5
+2026-12-24T02:55:49.6198323Z   job_name: Setup & Test (ipsec-5, minor, 6.6)
+2026-12-24T02:55:49.6198564Z   REGISTRY: quay.io
+2026-12-24T02:55:49.6198747Z   REGISTRY_DEV: quay.io
+2026-12-24T02:55:49.6198935Z   BACKUP_REGISTRY: docker.io
+2026-12-24T02:55:49.6199135Z   ORGANIZATION: cilium
+2026-12-24T02:55:49.6199311Z   ORGANIZATION_DEV: cilium
+2026-12-24T02:55:49.6199518Z   CHARTS_ORGANIZATION_DEV: cilium-charts-dev
+2026-12-24T02:55:49.6207135Z ##[endgroup]
+2026-12-24T02:56:11.8745451Z ⌛ [kind-kind] Waiting for Service cilium-test-1/l7-lb-non-l7 to become ready...
+2026-12-24T02:56:12.1145350Z ⌛ [kind-kind] Waiting for Service cilium-test-1/l7-lb-non-l7 to become ready...
+2026-12-24T02:56:12.3050412Z 🔭 Enabling Hubble telescope...
+2026-12-24T02:56:12.3291809Z ⚠️  Unable to contact Hubble Relay, disabling Hubble telescope and flow validation: rpc error: code = Unavailable desc = connection error: desc = "transport: Error while dialing: dial tcp [::1]:4245: connect: connection refused"
+2026-12-24T02:56:12.3297895Z ℹ️  Expose Relay locally with:
+2026-12-24T02:56:12.3299139Z    cilium hubble enable
+2026-12-24T02:56:12.3300138Z    cilium hubble port-forward&
+2026-12-24T02:56:12.3302839Z ℹ️  Cilium version: 1.19.12
+2026-12-24T02:56:12.3359585Z 🏃[cilium-test-1] Running 2 tests ...
+2026-12-24T02:56:12.3382326Z [=] [cilium-test-1] Test [no-interrupted-connections] [1/2]
+2026-12-24T02:56:12.3609447Z ℹ️  Skipping conn-disrupt-test for Egress Gateway
+2026-12-24T02:56:12.3614686Z 
+2026-12-24T02:56:12.3636570Z [=] [cilium-test-1] Test [no-ipsec-xfrm-errors] [2/2]
+2026-12-24T02:56:14.5635070Z 
+2026-12-24T02:56:14.5697222Z 
+2026-12-24T02:56:14.5725547Z ✅ [cilium-test-1] All 2 tests (0 actions) successful, 0 tests skipped, 0 scenarios skipped.
+2026-12-24T02:56:14.5786271Z ##[end-action id=__self_12.__run;outcome=success;conclusion=success;duration_ms=24964]
+2026-12-24T02:56:14.5862820Z ##[group]Run kubectl -n kube-system rollout restart daemonset cilium
+2026-12-24T02:56:14.5863393Z [36;1mkubectl -n kube-system rollout restart daemonset cilium[0m
+2026-12-24T02:56:14.5874875Z [36;1mkubectl -n kube-system rollout status daemonset cilium[0m
+2026-12-24T02:56:14.5875304Z [36;1m[0m
+2026-12-24T02:56:14.5875662Z [36;1mcilium status --wait --interactive=false --wait-duration=10m[0m
+2026-12-24T02:56:14.5876201Z [36;1mkubectl get pods --all-namespaces -o wide[0m
+2026-12-24T02:56:14.5876757Z [36;1mkubectl -n kube-system exec daemonset/cilium -c cilium-agent -- cilium-dbg status[0m
+2026-12-24T02:56:14.5950527Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-24T02:56:14.5978479Z ##[endgroup]
+2026-12-24T02:57:38.6456142Z ##[group]Run ./.github/actions/conn-disrupt-test-check
+2026-12-24T02:57:38.6509418Z ##[endgroup]
+2026-12-24T02:57:38.6536625Z ##[group]Run if [[ -n "" ]]; then
+2026-12-24T02:57:38.6541945Z [36;1m  EXTRA_ARG="--include-conn-disrupt-test --include-conn-disrupt-test-egw"[0m
+2026-12-24T02:57:38.6542507Z [36;1m  if [[ "" != "true" ]]; then[0m
+2026-12-24T02:57:38.6542989Z [36;1m    EXTRA_ARG="${EXTRA_ARG} --include-conn-disrupt-test-ns-traffic"[0m
+2026-12-24T02:57:38.6543472Z [36;1m  fi[0m
+2026-12-24T02:57:38.6574416Z [36;1mfi[0m
+2026-12-24T02:57:38.6574686Z [36;1m[0m
+2026-12-24T02:57:38.6574934Z [36;1mif [[ "true" == "true" ]]; then[0m
+2026-12-24T02:57:38.6575472Z [36;1m  EXTRA_ARG="${EXTRA_ARG} --include-conn-disrupt-test-l7-traffic"[0m
+2026-12-24T02:57:38.6576051Z [36;1mfi[0m
+2026-12-24T02:57:38.6576286Z [36;1m[0m
+2026-12-24T02:57:38.6576694Z [36;1m/usr/local/bin/cilium connectivity test --include-unsafe-tests \[0m
+2026-12-24T02:57:38.6577410Z [36;1m  --conn-disrupt-test-restarts-path "./cilium-conn-disrupt-restarts" \[0m
+2026-12-24T02:57:38.6578206Z [36;1m  --conn-disrupt-test-xfrm-errors-path "./cilium-conn-disrupt-xfrm-errors" \[0m
+2026-12-24T02:57:38.6578811Z [36;1m  --flush-ct \[0m
+2026-12-24T02:57:38.6579294Z [36;1m  --sysdump-hubble-flows-count=1000000 --sysdump-hubble-flows-timeout=5m \[0m
+2026-12-24T02:57:38.6580311Z [36;1m  --sysdump-output-filename "cilium-sysdump-conn-disrupt-test-cilium-restart-ipsec-5-minor-precheck-<ts>" \[0m
+2026-12-24T02:57:38.6581462Z [36;1m  --junit-file "cilium-junits/conn-disrupt-test-cilium-restart-ipsec-5-minor-precheck.xml" \[0m
+2026-12-24T02:57:38.6585865Z [36;1m  --collect-sysdump-on-failure --log-code-owners --code-owners=CODEOWNERS,TESTOWNERS --exclude-code-owners=@cilium/github-sec --external-target=bing.com. --external-cidr=8.0.0.0/8 --external-ip=8.8.4.4 --external-other-ip=8.8.8.8 --external-target-ipv6-capable=false --hubble=true --flow-validation=disabled '--external-target=fake.external.service.cilium.' '--external-other-target=fake.external.service.other.cilium.' '--external-cidr=172.20.1.0/24' '--external-cidrv6=fc00:c111::ffff:0/112' '--external-ip=172.20.1.100' '--external-ipv6=fc00:c111::ffff:ec' '--external-other-ip=172.20.1.101' '--external-other-ipv6=fc00:c111::ffff:ee' '--external-target-ca-namespace=external-target-secrets' '--external-target-ca-name=custom-ca' '--external-target-ipv6-capable' '--secondary-network-iface=eth1' \[0m
+2026-12-24T02:57:38.6590221Z [36;1m  --junit-property github_job_step="Run conn disrupt tests (cilium-restart-ipsec-5-minor-precheck)" \[0m
+2026-12-24T02:57:38.6590951Z [36;1m  --test "$TEST_ARG" \[0m
+2026-12-24T02:57:38.6591289Z [36;1m  --test-concurrency=1 \[0m
+2026-12-24T02:57:38.6592453Z [36;1m  --expected-xfrm-errors "+inbound_no_state" \[0m
+2026-12-24T02:57:38.6592872Z [36;1m  ${EXTRA_ARG}[0m
+2026-12-24T02:57:38.6665693Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-24T02:57:38.6666134Z env:
+2026-12-24T02:57:38.6719042Z ##[endgroup]
+2026-12-24T02:57:50.0251609Z ⌛ [kind-kind] Waiting for Service cilium-test-1/l7-lb-non-l7 to become ready...
+2026-12-24T02:57:50.2201653Z ✨ [kind-kind] Adding custom-ca external target CA to client root CAs...
+2026-12-24T02:57:50.6102754Z 🔭 Enabling Hubble telescope...
+2026-12-24T02:57:50.6217565Z ⚠️  Unable to contact Hubble Relay, disabling Hubble telescope and flow validation: rpc error: code = Unavailable desc = connection error: desc = "transport: Error while dialing: dial tcp [::1]:4245: connect: connection refused"
+2026-12-24T02:57:50.6243807Z ℹ️  Expose Relay locally with:
+2026-12-24T02:57:50.6277505Z    cilium hubble enable
+2026-12-24T02:57:50.6308070Z    cilium hubble port-forward&
+2026-12-24T02:57:50.6338458Z ℹ️  Cilium version: 1.19.12
+2026-12-24T02:57:50.6996085Z 🏃[cilium-test-1] Running 140 tests ...
+2026-12-24T02:57:52.1236629Z [=] [cilium-test-1] Test [no-interrupted-connections] [1/140]
+2026-12-24T02:57:52.1448240Z ℹ️  Skipping conn-disrupt-test for Egress Gateway
+2026-12-24T02:57:52.1484199Z 
+2026-12-24T02:57:55.1932873Z [=] [cilium-test-1] Test [no-ipsec-xfrm-errors] [2/140]
+2026-12-24T02:57:56.1363930Z 
+2026-12-24T02:57:56.1364912Z [=] [cilium-test-1] Skipping test [no-policies] [3/140] (skipped by user)
+2026-12-24T02:57:56.1366537Z [=] [cilium-test-1] Skipping test [hubble-workload] [4/140] (test requires Hubble flow collection)
+2026-12-24T02:57:56.1367859Z [=] [cilium-test-1] Skipping test [no-policies-from-outside] [5/140] (skipped by user)
+2026-12-24T02:57:56.1368572Z [=] [cilium-test-1] Skipping test [no-policies-extra] [6/140] (skipped by user)
+2026-12-24T02:57:56.1369246Z [=] [cilium-test-1] Skipping test [allow-all-except-world] [7/140] (skipped by user)
+2026-12-24T02:57:56.1369904Z [=] [cilium-test-1] Skipping test [client-ingress] [8/140] (skipped by user)
+2026-12-24T02:57:56.1370545Z [=] [cilium-test-1] Skipping test [client-ingress-knp] [9/140] (skipped by user)
+2026-12-24T02:57:56.1371250Z [=] [cilium-test-1] Skipping test [allow-all-with-metrics-check] [10/140] (skipped by user)
+2026-12-24T02:57:56.1371916Z [=] [cilium-test-1] Skipping test [all-ingress-deny] [11/140] (skipped by user)
+2026-12-24T02:57:56.1372560Z [=] [cilium-test-1] Skipping test [all-ingress-deny-from-outside] [12/140] (skipped by user)
+2026-12-24T02:57:56.1373224Z [=] [cilium-test-1] Skipping test [all-ingress-deny-knp] [13/140] (skipped by user)
+2026-12-24T02:57:56.1689665Z [=] [cilium-test-1] Skipping test [ipsec-key-derivation-validation] [128/140] (skipped by user)
+2026-12-24T02:57:56.1690818Z [=] [cilium-test-1] Skipping test [ztunnel-pod-to-pod-encryption] [129/140] (Feature enable-ztunnel is disabled)
+2026-12-24T02:57:56.1691797Z [=] [cilium-test-1] Skipping test [host-firewall-ingress] [130/140] (Feature host-firewall is disabled)
+2026-12-24T02:57:56.1692717Z [=] [cilium-test-1] Skipping test [host-firewall-egress] [131/140] (Feature host-firewall is disabled)
+2026-12-24T02:57:56.1712738Z [=] [cilium-test-1] Skipping test [host-firewall-egress-to-fqdns] [132/140] (Feature host-firewall is disabled)
+2026-12-24T02:57:56.1713960Z [=] [cilium-test-1] Skipping test [client-egress-l7-tls-deny-without-headers] [133/140] (skipped by user)
+2026-12-24T02:57:56.1714860Z [=] [cilium-test-1] Skipping test [client-egress-l7-tls-headers] [134/140] (skipped by user)
+2026-12-24T02:57:56.1715700Z [=] [cilium-test-1] Skipping test [client-egress-l7-extra-tls-headers] [135/140] (skipped by user)
+2026-12-24T02:57:56.1716614Z [=] [cilium-test-1] Skipping test [client-egress-l7-tls-headers-port-range] [136/140] (skipped by user)
+2026-12-24T02:57:56.1717520Z [=] [cilium-test-1] Skipping test [egress-to-specific-namespace-ccnp] [137/140] (skipped by user)
+2026-12-24T02:57:56.1718390Z [=] [cilium-test-1] Skipping test [ingress-from-specific-namespace-ccnp] [138/140] (skipped by user)
+2026-12-24T02:57:56.1719210Z [=] [cilium-test-1] Skipping test [no-unexpected-packet-drops] [139/140] (skipped by user)
+2026-12-24T02:57:56.1719922Z [=] [cilium-test-1] Skipping test [check-log-errors] [140/140] (skipped by user)
+2026-12-24T02:57:56.3093766Z 
+2026-12-24T02:57:56.3097105Z ✅ [cilium-test-1] All 2 tests (0 actions) successful, 138 tests skipped, 0 scenarios skipped.
+2026-12-24T02:57:56.3198913Z ##[end-action id=__self_13.__run;outcome=success;conclusion=success;duration_ms=17668]
+2026-12-24T02:57:56.3255384Z Prepare all required actions
+2026-12-24T02:57:56.3303913Z ##[group]Run ./.github/actions/feature-status
+2026-12-24T02:57:56.3304160Z with:
+2026-12-24T02:57:56.3304371Z   title: Summary of all features tested before downgrade
+2026-12-24T02:57:56.3304749Z   json-filename: Setup & Test (ipsec-5, minor, 6.6) - before downgrade
+2026-12-24T02:57:56.3305207Z   cilium-cli: /usr/local/bin/cilium
+2026-12-24T02:57:56.3305493Z env:
+2026-12-24T02:57:56.3305700Z   test_concurrency: 5
+2026-12-24T02:57:56.3306036Z   job_name: Setup & Test (ipsec-5, minor, 6.6)
+2026-12-24T02:57:56.3317459Z ##[endgroup]
+2026-12-24T02:57:56.3341390Z ##[group]Run /usr/local/bin/cilium features status -o markdown --output-file="feature-status.md"
+2026-12-24T02:57:56.3405834Z ##[endgroup]
+2026-12-24T02:57:58.4535255Z ##[group]Run echo ""                                        >> "$GITHUB_STEP_SUMMARY"
+2026-12-24T02:57:58.4585990Z ##[endgroup]
+2026-12-24T02:57:58.4757455Z ##[group]Run ./.github/actions/conn-disrupt-test-setup
+2026-12-24T02:57:58.4767767Z ##[endgroup]
+2026-12-24T02:57:58.4784330Z ##[group]Run if [[ "false" == "true" ]]; then
+2026-12-24T02:57:58.4785382Z [36;1m[0m
+2026-12-24T02:57:58.4785816Z [36;1m# Create pods which establish long lived connections. It will be used by[0m
+2026-12-24T02:57:58.4786478Z [36;1m# subsequent connectivity tests with --include-conn-disrupt-test to catch any[0m
+2026-12-24T02:57:58.4786840Z [36;1m# interruption in such flows.[0m
+2026-12-24T02:57:58.4787164Z [36;1m/usr/local/bin/cilium connectivity test --include-conn-disrupt-test \[0m
+2026-12-24T02:57:58.4799753Z [36;1m  --include-conn-disrupt-test-ns-traffic \[0m
+2026-12-24T02:57:58.4800063Z [36;1m  --include-conn-disrupt-test-egw \[0m
+2026-12-24T02:57:58.4800453Z [36;1m  --include-unsafe-tests \[0m
+2026-12-24T02:57:58.4800846Z [36;1m  --conn-disrupt-test-setup \[0m
+2026-12-24T02:57:58.4801101Z [36;1m  --conn-disrupt-dispatch-interval 0ms \[0m
+2026-12-24T02:57:58.4801364Z [36;1m  --conn-disrupt-client-timeout 15s \[0m
+2026-12-24T02:57:58.4801707Z [36;1m  --conn-disrupt-test-restarts-path "./cilium-conn-disrupt-restarts" \[0m
+2026-12-24T02:57:58.4802178Z [36;1m  --conn-disrupt-test-xfrm-errors-path "./cilium-conn-disrupt-xfrm-errors" \[0m
+2026-12-24T02:57:58.4802557Z [36;1m  --expected-xfrm-errors "+inbound_no_state" \[0m
+2026-12-24T02:57:58.4802801Z [36;1m  ${EXTRA_ARG}[0m
+2026-12-24T02:57:58.4842469Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-24T02:57:58.4842927Z env:
+2026-12-24T02:57:58.4843090Z   test_concurrency: 5
+2026-12-24T02:57:58.4843299Z   job_name: Setup & Test (ipsec-5, minor, 6.6)
+2026-12-24T02:57:58.4843674Z   REGISTRY: quay.io
+2026-12-24T02:57:58.4843845Z   REGISTRY_DEV: quay.io
+2026-12-24T02:57:58.4844029Z   BACKUP_REGISTRY: docker.io
+2026-12-24T02:57:58.4844228Z   ORGANIZATION: cilium
+2026-12-24T02:57:58.4844407Z   ORGANIZATION_DEV: cilium
+2026-12-24T02:57:58.4844611Z   CHARTS_ORGANIZATION_DEV: cilium-charts-dev
+2026-12-24T02:57:58.4850332Z ##[endgroup]
+2026-12-24T02:58:14.9321688Z ⌛ [kind-kind] Waiting for Service cilium-test-1/l7-lb-non-l7 to become ready...
+2026-12-24T02:58:15.0525525Z 🔭 Enabling Hubble telescope...
+2026-12-24T02:58:15.0722483Z ⚠️  Unable to contact Hubble Relay, disabling Hubble telescope and flow validation: rpc error: code = Unavailable desc = connection error: desc = "transport: Error while dialing: dial tcp [::1]:4245: connect: connection refused"
+2026-12-24T02:58:15.0734380Z ℹ️  Expose Relay locally with:
+2026-12-24T02:58:15.0734703Z    cilium hubble enable
+2026-12-24T02:58:15.0735015Z    cilium hubble port-forward&
+2026-12-24T02:58:15.0735421Z ℹ️  Cilium version: 1.19.12
+2026-12-24T02:58:15.0735778Z 🏃[cilium-test-1] Running 2 tests ...
+2026-12-24T02:58:15.0736220Z [=] [cilium-test-1] Test [no-interrupted-connections] [1/2]
+2026-12-24T02:58:15.0853076Z ℹ️  Skipping conn-disrupt-test for L7 traffic
+2026-12-24T02:58:15.0869603Z ℹ️  Skipping conn-disrupt-test for Egress Gateway
+2026-12-24T02:58:15.0872355Z 
+2026-12-24T02:58:15.0872938Z [=] [cilium-test-1] Test [no-ipsec-xfrm-errors] [2/2]
+2026-12-24T02:58:16.0644436Z 
+2026-12-24T02:58:16.0644667Z 
+2026-12-24T02:58:16.0645904Z ✅ [cilium-test-1] All 2 tests (0 actions) successful, 0 tests skipped, 0 scenarios skipped.
+2026-12-24T02:58:16.0742647Z ##[end-action id=__self_15.__run;outcome=success;conclusion=success;duration_ms=17597]
+2026-12-24T02:58:16.0798924Z Prepare all required actions
+2026-12-24T02:58:16.0799510Z Getting action download info
+2026-12-24T02:58:16.3056419Z Getting action download info
+2026-12-24T02:58:16.5529106Z Getting action download info
+2026-12-24T02:58:16.8168451Z ##[group]Run ./.github/actions/bpftrace/start
+2026-12-24T02:58:16.8168789Z with:
+2026-12-24T02:58:16.8169159Z   script: ./.github/actions/bpftrace/scripts/check-encryption-leaks.bt
+2026-12-24T02:58:16.8169844Z   args: 10.244.0.167 fd00:10:244::743b 10.244.2.54 fd00:10:244:2::35e8 10.244.1.105 fd00:10:244:1::f12d "false" "ipsec"
+2026-12-24T02:58:16.8182639Z ##[endgroup]
+2026-12-24T02:58:16.8469405Z ##[group]Run cilium/little-vm-helper@fc2d453af4bd06dabf69db583d5dcf1df7918928
+2026-12-24T02:58:16.8491270Z ##[endgroup]
+2026-12-24T02:58:16.8617459Z ##[group]Run # chmod dirs so that the cache hits can decompress the artifacts
+2026-12-24T02:58:16.8681750Z ##[endgroup]
+2026-12-24T02:58:16.9254161Z ##[group]Run echo lvh_kernel_path=$(find /kernels/amd64//boot/ -name "vmlinuz-*" -type f | head -1) >> "$GITHUB_OUTPUT"
+2026-12-24T02:58:16.9318394Z ##[endgroup]
+2026-12-24T02:58:16.9461852Z ##[group]Run ssh -p 2222 -o "StrictHostKeyChecking=no" root@localhost << EOF
+2026-12-24T02:58:16.9520828Z ##[endgroup]
+2026-12-24T02:58:17.1812461Z ##[group]Run cilium/little-vm-helper@fc2d453af4bd06dabf69db583d5dcf1df7918928
+2026-12-24T02:58:17.1832471Z ##[endgroup]
+2026-12-24T02:58:17.1936731Z ##[group]Run # chmod dirs so that the cache hits can decompress the artifacts
+2026-12-24T02:58:17.2000666Z ##[endgroup]
+2026-12-24T02:58:17.2563029Z ##[group]Run echo lvh_kernel_path=$(find /kernels/amd64//boot/ -name "vmlinuz-*" -type f | head -1) >> "$GITHUB_OUTPUT"
+2026-12-24T02:58:17.2627266Z ##[endgroup]
+2026-12-24T02:58:17.2816807Z ##[group]Run ssh -p 2222 -o "StrictHostKeyChecking=no" root@localhost << EOF
+2026-12-24T02:58:17.2885173Z ##[endgroup]
+2026-12-24T02:58:17.4886461Z ##[group]Run RELEASE_IMAGE_ARGS=()
+2026-12-24T02:58:17.5033837Z ##[endgroup]
+2026-12-24T02:59:07.9795628Z ##[group]Run ./.github/actions/bpftrace/check
+2026-12-24T02:59:07.9808602Z ##[endgroup]
+2026-12-24T02:59:08.0098779Z ##[group]Run cilium/little-vm-helper@fc2d453af4bd06dabf69db583d5dcf1df7918928
+2026-12-24T02:59:08.0143339Z ##[endgroup]
+2026-12-24T02:59:08.0280910Z ##[group]Run # chmod dirs so that the cache hits can decompress the artifacts
+2026-12-24T02:59:08.0345194Z ##[endgroup]
+2026-12-24T02:59:08.0934573Z ##[group]Run echo lvh_kernel_path=$(find /kernels/amd64//boot/ -name "vmlinuz-*" -type f | head -1) >> "$GITHUB_OUTPUT"
+2026-12-24T02:59:08.1013811Z ##[endgroup]
+2026-12-24T02:59:08.1158028Z ##[group]Run ssh -p 2222 -o "StrictHostKeyChecking=no" root@localhost << EOF
+2026-12-24T02:59:08.1224338Z ##[endgroup]
+2026-12-24T02:59:08.1351702Z Pseudo-terminal will not be allocated because stdin is not a terminal.
+2026-12-24T02:59:09.4357293Z Error: bpftrace output is not empty
+2026-12-24T02:59:09.4390786Z [02:58:54:009077] [0xffff888220a88e00]  ↳ 10.244.1.36:50922 -> 10.244.2.84:8000 (proto: 6, len: 52, ifindex: 8, netns: f0000000, srcPod: 1 (internal: 0), dstPod: 1 (internal: 0), proxy: 0 (masqueraded: 0))
+2026-12-24T02:59:09.4392869Z [02:58:54:009077] [0xffff888220a88e00]   ↳ TCP (TCPFlags: ...A...F, Seq: 2429095191, Ack: 1897114033)
+2026-12-24T02:59:09.4393396Z 
+2026-12-24T02:59:09.4393401Z 
+2026-12-24T02:59:09.4393405Z 
+2026-12-24T02:59:09.4393410Z 
+2026-12-24T02:59:09.4393428Z 
+2026-12-24T02:59:09.4393433Z 
+2026-12-24T02:59:09.4434853Z ##[error]Process completed with exit code 1.
+2026-12-24T02:59:09.4443944Z ##[end-action id=__self_17.__cilium_little-vm-helper.__run_12;outcome=failure;conclusion=failure;duration_ms=1330]
+2026-12-24T02:59:09.4456010Z ##[end-action id=__self_17.__cilium_little-vm-helper;outcome=failure;conclusion=failure;duration_ms=1464]
+2026-12-24T02:59:09.4640651Z Prepare all required actions
+2026-12-24T02:59:09.4641214Z Getting action download info
+2026-12-24T02:59:09.6626230Z Download action repository 'actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9' (SHA:cf430e030ddbb5b0abf93d22962f4752f3646cd9)
+2026-12-24T02:59:09.7997989Z Download action repository 'aanm/junit2md@332ebf0fddd34e91b03a832cfafaa826306558f9' (SHA:332ebf0fddd34e91b03a832cfafaa826306558f9)
+2026-12-24T02:59:10.2229873Z ##[group]Run ./.github/actions/post-logic
+2026-12-24T02:59:10.2230224Z with:
+2026-12-24T02:59:10.2230500Z   artifacts_suffix: ipsec-5-minor-1
+2026-12-24T02:59:10.2230848Z   job_status: failure
+2026-12-24T02:59:10.2231139Z   capture_features_tested: false
+2026-12-24T02:59:10.2231476Z   capture_sysdump: true
+2026-12-24T02:59:10.2231773Z   always_capture_sysdump: false
+2026-12-24T02:59:10.2232130Z   junits-directory: cilium-junits
+2026-12-24T02:59:10.2244401Z ##[endgroup]
+2026-12-24T02:59:12.0798257Z ##[endgroup]
+2026-12-24T02:59:12.0898673Z ##[group]Run echo "=== Retrieve cluster state ==="
+2026-12-24T02:59:12.1001213Z ##[endgroup]
+2026-12-24T02:59:55.0870366Z 🔍 Collecting Helm metadata from the Cilium release
+2026-12-24T02:59:55.4341181Z 🔍 Collecting Helm metadata from the Tetragon release
+2026-12-24T02:59:55.4535047Z 🔍 Collecting Helm values from the Cilium release
+2026-12-24T02:59:55.6255160Z 🔍 Collecting Helm values from the Tetragon release
+2026-12-24T03:00:18.3722363Z ⚠️ The following tasks failed, the sysdump may be incomplete:
+2026-12-24T03:00:18.3723818Z ⚠️ [12] Collecting Kubernetes nodes memory/cpu usage: failed to collect Kubernetes nodes memory/cpu usage: the server could not find the requested resource
+2026-12-24T03:00:18.3725529Z ⚠️ [14] Collecting Kubernetes pods memory/cpu usage: failed to collect Kubernetes pods memory/cpu usage: the server could not find the requested resource
+2026-12-24T03:00:18.3727317Z ⚠️ [18] Collecting Cilium Egress Gateway policies: failed to collect Cilium Egress Gateway policies: the server could not find the requested resource (get ciliumegressgatewaypolicies.cilium.io)
+2026-12-24T03:00:18.3729290Z ⚠️ [19] Collecting Cilium local redirect policies: failed to collect Cilium local redirect policies: the server could not find the requested resource (get ciliumlocalredirectpolicies.cilium.io)
+2026-12-24T03:00:18.3731151Z ⚠️ [21] Collecting Cilium endpoint slices: failed to collect Cilium endpoint slices: the server could not find the requested resource (get ciliumendpointslices.cilium.io)
+2026-12-24T03:00:18.3732842Z ⚠️ [35] Collecting the Hubble Relay configuration: failed to collect the Hubble Relay configuration: configmaps "hubble-relay-config" not found
+2026-12-24T03:00:18.3734288Z ⚠️ [40] Collecting the Hubble cert-manager certificates: failed to collect certificates (v1): the server could not find the requested resource
+2026-12-24T03:00:18.3738186Z ⚠️ cilium-operator-6586fff8b7-njdxh-cilium-operator-troubleshoot-clustermesh-<ts>.txt: failed to collect troubleshoot-clustermesh information from kube-system/cilium-operator-6586fff8b7-njdxh (cilium-operator): command failed (pod=kube-system/cilium-operator-6586fff8b7-njdxh, container=cilium-operator): command terminated with exit code 1: time=2026-12-24T02:59:44.910641788Z level=debug msg="Skipped reading configuration file" error="Config File \"cilium-operators\" Not Found in \"[/]\""
+2026-12-24T03:00:18.3741414Z ⚠️ Could not connect to the Cilium's API and retrieve the local cluster name
+2026-12-24T03:00:18.3741872Z 
+2026-12-24T03:00:18.3742629Z ⚠️ [48] Collecting the Cluster Mesh cert-manager certificates: failed to collect certificates (v1): the server could not find the requested resource
+2026-12-24T03:00:18.3744576Z ⚠️ hubble-flows-cilium-7stmm: failed to collect hubble flows for "cilium-7stmm" in namespace "kube-system": command failed (pod=kube-system/cilium-7stmm, container=cilium-agent): context deadline exceeded
+2026-12-24T03:00:18.3746738Z ⚠️ hubble-flows-cilium-g9s52: failed to collect hubble flows for "cilium-g9s52" in namespace "kube-system": command failed (pod=kube-system/cilium-g9s52, container=cilium-agent): context deadline exceeded
+2026-12-24T03:00:18.3748750Z ⚠️ hubble-flows-cilium-wbzn6: failed to collect hubble flows for "cilium-wbzn6" in namespace "kube-system": command failed (pod=kube-system/cilium-wbzn6, container=cilium-agent): context deadline exceeded
+2026-12-24T03:00:18.3750474Z ⚠️ [76] Collecting Tetragon PodInfo custom resources: failed to collect podinfo (v1alpha1): the server could not find the requested resource
+2026-12-24T03:00:18.3751884Z ⚠️ [77] Collecting Tetragon tracing policies: failed to collect tracingpolicies (v1alpha1): the server could not find the requested resource
+2026-12-24T03:00:18.3753399Z ⚠️ [78] Collecting Tetragon namespaced tracing policies: failed to collect tracingpoliciesnamespaced (v1alpha1): the server could not find the requested resource
+2026-12-24T03:00:18.3755270Z ⚠️ [80] Collecting Helm metadata from the Tetragon release: failed to get the helm metadata from the release: unable to retrieve helm meta from release tetragon: release: not found
+2026-12-24T03:00:18.3756952Z ⚠️ [82] Collecting Helm values from the Tetragon release: failed to get the helm values from the release: unable to retrieve helm value from release tetragon: release: not found
+2026-12-24T03:00:18.3757904Z ⚠️ Please note that depending on your Cilium version and installation options, this may be expected
+2026-12-24T03:00:18.4340345Z 🗳 Compiling sysdump
+2026-12-24T03:00:19.0215812Z ✅ The sysdump has been saved to cilium-sysdump-ipsec-5-minor-1.zip
+2026-12-24T03:00:19.1748947Z ##[end-action id=__self_24.__run;outcome=success;conclusion=success;duration_ms=67089]
+2026-12-24T03:00:19.1751453Z ##[start-action display=Upload artifacts;id=__self_24.upload_sysdumps]
+2026-12-24T03:00:19.1799928Z ##[group]Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+2026-12-24T03:00:19.1800636Z with:
+2026-12-24T03:00:19.1819553Z ##[endgroup]
+2026-12-24T03:00:21.6899875Z ##[group]Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+2026-12-24T03:00:21.6911045Z ##[endgroup]
+2026-12-24T03:00:23.0846178Z ##[group]Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+2026-12-24T03:00:23.0880284Z ##[endgroup]
+2026-12-24T03:00:24.5671766Z ##[group]Run aanm/junit2md@332ebf0fddd34e91b03a832cfafaa826306558f9
+2026-12-24T03:00:24.5685935Z ##[endgroup]
+2026-12-24T03:00:26.2986987Z Post job cleanup.
+2026-12-24T03:00:26.3048627Z Post job cleanup.
+2026-12-24T03:00:26.3418217Z Post job cleanup.
+2026-12-24T03:00:26.3515769Z Post job cleanup.
+2026-12-24T03:00:26.3811210Z Post job cleanup.
+2026-12-24T03:00:26.4098994Z Post job cleanup.
+2026-12-24T03:00:26.4164921Z Post job cleanup.
+2026-12-24T03:00:26.4482974Z Post job cleanup.
+2026-12-24T03:00:26.4556230Z Post job cleanup.
+2026-12-24T03:00:26.4841728Z Post job cleanup.
+2026-12-24T03:00:26.5150169Z Post job cleanup.
+2026-12-24T03:00:26.5214285Z Post job cleanup.
+2026-12-24T03:00:26.5519515Z Post job cleanup.
+2026-12-24T03:00:26.5596293Z Post job cleanup.
+2026-12-24T03:00:26.5892590Z Post job cleanup.
+2026-12-24T03:00:26.6235709Z Post job cleanup.
+2026-12-24T03:00:26.6431446Z Post job cleanup.
+2026-12-24T03:00:26.9801932Z Post job cleanup.
+2026-12-24T03:00:27.3038122Z Post job cleanup.
+2026-12-24T03:00:27.3340199Z Post job cleanup.
+2026-12-24T03:00:27.3608877Z Post job cleanup.
+2026-12-24T03:00:27.3887542Z Post job cleanup.
+2026-12-24T03:00:27.4175588Z Post job cleanup.
+2026-12-24T03:00:27.4349102Z Post job cleanup.
+2026-12-24T03:00:27.4520990Z Post job cleanup.
+2026-12-24T03:00:27.4601448Z Post job cleanup.
+2026-12-24T03:00:27.8063184Z Removing includeIf entries pointing to credentials config files
+2026-12-24T03:00:27.8080997Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-24T03:00:27.8149310Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-24T03:00:27.8707563Z Post job cleanup.
+2026-12-24T03:00:27.9912169Z [Workflow Telemetry] Finishing ...
+2026-12-24T03:00:27.9944906Z (node:7015) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-24T03:00:27.9946393Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-24T03:00:30.0779973Z [Workflow Telemetry] Finishing step tracer ...
+2026-12-24T03:00:30.0810940Z [Workflow Telemetry] Finished step tracer
+2026-12-24T03:00:30.0815155Z [Workflow Telemetry] Reporting step tracer result ...
+2026-12-24T03:00:30.0815695Z [Workflow Telemetry] Reported step tracer result
+2026-12-24T03:00:30.0816170Z [Workflow Telemetry] Reporting all content ...
+2026-12-24T03:00:30.0818114Z [Workflow Telemetry] Reporting all content completed
+2026-12-24T03:00:30.0818582Z [Workflow Telemetry] Finish completed
+2026-12-24T03:00:30.1048371Z Cleaning up orphan processes

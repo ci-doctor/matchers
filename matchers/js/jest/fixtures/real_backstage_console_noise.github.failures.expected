@@ -1,0 +1,32 @@
+… [24 lines elided] …
+FAIL @backstage/plugin-events-backend plugins/events-backend/src/service/hub/DatabaseEventBusStore.test.ts (22.472 s)
+  ● DatabaseEventBusStore, "POSTGRES_14" › should clean up a large number of events
+    expect(received).toBeLessThan(expected)
+    Expected: < 2000
+    Received:   2016
+      310 |       // Local testing shows this takes about 80ms, but CI containers can
+      311 |       // be significantly slower under load.
+    > 312 |       expect(Date.now() - start).toBeLessThan(2000);
+          |                                  ^
+      313 |
+      314 |       await expect(db('event_bus_events').count()).resolves.toEqual([
+      315 |         { count: '5' },
+      at Object.toBeLessThan (service/hub/DatabaseEventBusStore.test.ts:312:34)
+PASS @backstage/plugin-proxy-backend plugins/proxy-backend/src/service/router.test.ts
+… [59 lines elided] …
+FAIL plugins/events-backend/src/service/hub/DatabaseEventBusStore.test.ts (22.472 s)
+  ● DatabaseEventBusStore, "POSTGRES_14" › should clean up a large number of events
+    expect(received).toBeLessThan(expected)
+    Expected: < 2000
+    Received:   2016
+      310 |       // Local testing shows this takes about 80ms, but CI containers can
+      311 |       // be significantly slower under load.
+    > 312 |       expect(Date.now() - start).toBeLessThan(2000);
+          |                                  ^
+      313 |
+      314 |       await expect(db('event_bus_events').count()).resolves.toEqual([
+      315 |         { count: '5' },
+      at Object.toBeLessThan (service/hub/DatabaseEventBusStore.test.ts:312:34)
+Test Suites: 1 failed, 8 skipped, 472 passed, 473 of 481 total
+Tests:       1 failed, 74 skipped, 7081 passed, 7156 total
+… [3 lines elided] …

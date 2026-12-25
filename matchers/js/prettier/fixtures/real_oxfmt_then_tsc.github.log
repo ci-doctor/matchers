@@ -1,0 +1,146 @@
+﻿2026-12-23T13:59:56.0303174Z Current runner version: '2.338.2'
+2026-12-23T13:59:56.0331637Z ##[group]Runner Image Provisioner
+2026-12-23T13:59:56.0332687Z Hosted Compute Agent
+2026-12-23T13:59:56.0333627Z Version: 20261207.648
+2026-12-23T13:59:56.0334440Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+2026-12-23T13:59:56.0335332Z Build Date: 2026-12-07T12:11:09Z
+2026-12-23T13:59:56.0336118Z Worker ID: {ae594853-a58d-41a6-b6e9-f0d1653fb370}
+2026-12-23T13:59:56.0337025Z Region: eastus2
+2026-12-23T13:59:56.0337673Z Cloud: Azure
+2026-12-23T13:59:56.0338350Z ##[endgroup]
+2026-12-23T13:59:56.0340043Z ##[group]Operating System
+2026-12-23T13:59:56.0340776Z Ubuntu
+2026-12-23T13:59:56.0341557Z 26.04.1
+2026-12-23T13:59:56.0342231Z LTS
+2026-12-23T13:59:56.0343035Z ##[endgroup]
+2026-12-23T13:59:56.0343869Z ##[group]Runner Image
+2026-12-23T13:59:56.0344585Z Image: ubuntu-26.04
+2026-12-23T13:59:56.0345326Z Version: 20261214.36.1
+2026-12-23T13:59:56.0346912Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261214.36/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-23T13:59:56.0348922Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261214.36
+2026-12-23T13:59:56.0350140Z ##[endgroup]
+2026-12-23T13:59:56.0354455Z ##[group]GITHUB_TOKEN Permissions
+2026-12-23T13:59:56.0357115Z Actions: write
+2026-12-23T13:59:56.0357948Z ArtifactMetadata: write
+2026-12-23T13:59:56.0358701Z Attestations: write
+2026-12-23T13:59:56.0359362Z Checks: write
+2026-12-23T13:59:56.0360108Z CodeQuality: write
+2026-12-23T13:59:56.0360821Z Contents: write
+2026-12-23T13:59:56.0361536Z CopilotRequests: write
+2026-12-23T13:59:56.0362272Z Deployments: write
+2026-12-23T13:59:56.0363211Z Discussions: write
+2026-12-23T13:59:56.0363911Z Drives: write
+2026-12-23T13:59:56.0364526Z Issues: write
+2026-12-23T13:59:56.0365248Z Metadata: read
+2026-12-23T13:59:56.0365923Z Models: read
+2026-12-23T13:59:56.0366533Z Packages: write
+2026-12-23T13:59:56.0367288Z Pages: write
+2026-12-23T13:59:56.0367994Z PullRequests: write
+2026-12-23T13:59:56.0368831Z RepositoryProjects: write
+2026-12-23T13:59:56.0369607Z SecurityEvents: write
+2026-12-23T13:59:56.0370332Z Statuses: write
+2026-12-23T13:59:56.0371106Z VulnerabilityAlerts: read
+2026-12-23T13:59:56.0371862Z ##[endgroup]
+2026-12-23T13:59:56.0374363Z Secret source: Actions
+2026-12-23T13:59:56.0375505Z Cache mode: write
+2026-12-23T13:59:56.7294319Z ##[group]Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+2026-12-23T14:00:00.0665418Z ##[group]Run ./.github/actions/setup-javascript
+2026-12-23T14:00:00.0812200Z ##[group]Run actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+2026-12-23T14:00:00.8450554Z ##[group]Run npm i -g corepack
+2026-12-23T14:00:03.5080478Z ##[group]Run echo "dir=$(yarn config get cacheFolder)" >> $GITHUB_OUTPUT
+2026-12-23T14:00:04.4845095Z ##[group]Run actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+2026-12-23T14:00:07.6442060Z ##[group]Run yarn install --immutable
+2026-12-23T14:00:24.8039102Z ##[group]Run actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+2026-12-23T14:00:24.9902194Z ##[group]Run yarn workspaces foreach --all --parallel run lint:js --max-warnings 0 --cache-strategy content
+2026-12-23T14:00:25.0004049Z ##[group]Run yarn typecheck
+2026-12-23T14:00:25.0096277Z ##[group]Run yarn lint:css --custom-formatter @csstools/stylelint-formatter-github
+2026-12-23T14:00:25.0227180Z ##[group]Run yarn format:check
+2026-12-23T14:00:25.0227606Z [36;1myarn format:check[0m
+2026-12-23T14:00:25.0271407Z shell: /usr/bin/bash -e {0}
+2026-12-23T14:00:25.0271749Z ##[endgroup]
+2026-12-23T14:00:25.0377726Z Waiting for background step(s) to complete: JS Linting, Typecheck, Stylelint, Check formatting
+2026-12-23T14:00:25.7934200Z Checking formatting...
+2026-12-23T14:00:25.7952031Z 
+2026-12-23T14:00:25.9915040Z All matched files use the correct format.
+2026-12-23T14:00:25.9938067Z Finished in 206ms on 1007 files using 4 threads.
+2026-12-23T14:00:36.6840103Z ##[error]app/javascript/mastodon/components/account_header/fields.tsx(161,37): error TS2769: No overload matches this call.
+2026-12-23T14:00:36.6851458Z   The last overload gave the following error.
+2026-12-23T14:00:36.6853601Z     Argument of type 'Readonly<{ readonly id: "account.link_verified_on"; readonly defaultMessage: "Ownership of this link was checked on {date}"; }> & Omit<TypedMessageDescriptor<{}>, "defaultMessage" | "id">' is not assignable to parameter of type 'MessageDescriptor & UntypedMessageContract & NoInfer<UntypedMessageDescriptor>'.
+2026-12-23T14:00:36.6856682Z       Type 'Readonly<{ readonly id: "account.link_verified_on"; readonly defaultMessage: "Ownership of this link was checked on {date}"; }> & Omit<TypedMessageDescriptor<{}>, "defaultMessage" | "id">' is not assignable to type 'UntypedMessageContract'.
+2026-12-23T14:00:36.6858107Z         Types of property '[messageValues]' are incompatible.
+2026-12-23T14:00:36.6883729Z           Type '{}' is not assignable to type 'undefined'.
+2026-12-23T14:00:36.6885513Z ##[error]app/javascript/mastodon/components/account_header/menu.tsx(274,30): error TS2769: No overload matches this call.
+2026-12-23T14:00:36.6887144Z   The last overload gave the following error.
+2026-12-23T14:00:36.6888982Z     Argument of type 'Readonly<{ readonly id: "account.menu.open_original_page"; readonly defaultMessage: "View on {domain}"; }> & Omit<TypedMessageDescriptor<{}>, "defaultMessage" | "id">' is not assignable to parameter of type 'MessageDescriptor & UntypedMessageContract & NoInfer<UntypedMessageDescriptor>'.
+2026-12-23T14:00:36.6891538Z       Type 'Readonly<{ readonly id: "account.menu.open_original_page"; readonly defaultMessage: "View on {domain}"; }> & Omit<TypedMessageDescriptor<{}>, "defaultMessage" | "id">' is not assignable to type 'UntypedMessageContract'.
+2026-12-23T14:00:36.6894121Z         Types of property '[messageValues]' are incompatible.
+2026-12-23T14:00:36.6894836Z           Type '{}' is not assignable to type 'undefined'.
+2026-12-23T14:00:36.6896134Z ##[error]app/javascript/mastodon/components/account_header/menu.tsx(446,17): error TS2769: No overload matches this call.
+2026-12-23T14:00:36.6897648Z   The last overload gave the following error.
+2026-12-23T14:00:36.6899535Z     Argument of type 'Readonly<{ readonly id: "confirmations.remove_from_followers.message"; readonly defaultMessage: "{name} will stop following you. Are you sure you want to proceed?"; }> & Omit<...>' is not assignable to parameter of type 'MessageDescriptor & UntypedMessageContract & NoInfer<UntypedMessageDescriptor>'.
+2026-12-23T14:00:36.6902150Z       Type 'Readonly<{ readonly id: "confirmations.remove_from_followers.message"; readonly defaultMessage: "{name} will stop following you. Are you sure you want to proceed?"; }> & Omit<...>' is not assignable to type 'UntypedMessageContract'.
+2026-12-23T14:00:36.6903739Z         Types of property '[messageValues]' are incompatible.
+2026-12-23T14:00:36.6904376Z           Type '{}' is not assignable to type 'undefined'.
+2026-12-23T14:00:36.6905650Z ##[error]app/javascript/mastodon/components/account_header/menu.tsx(495,9): error TS2769: No overload matches this call.
+2026-12-23T14:00:36.6907080Z   The last overload gave the following error.
+2026-12-23T14:00:36.6908924Z     Argument of type '(Readonly<{ readonly id: "account.menu.block_domain"; readonly defaultMessage: "Block {domain}"; }> & Omit<TypedMessageDescriptor<{}>, "defaultMessage" | "id">) | (Readonly<...> & Omit<...>)' is not assignable to parameter of type 'MessageDescriptor & UntypedMessageContract & NoInfer<UntypedMessageDescriptor>'.
+2026-12-23T14:00:36.6912192Z       Type 'Readonly<{ readonly id: "account.menu.block_domain"; readonly defaultMessage: "Block {domain}"; }> & Omit<TypedMessageDescriptor<{}>, "defaultMessage" | "id">' is not assignable to type 'MessageDescriptor & UntypedMessageContract & NoInfer<UntypedMessageDescriptor>'.
+2026-12-23T14:00:36.6914834Z         Type 'Readonly<{ readonly id: "account.menu.block_domain"; readonly defaultMessage: "Block {domain}"; }> & Omit<TypedMessageDescriptor<{}>, "defaultMessage" | "id">' is not assignable to type 'UntypedMessageContract'.
+2026-12-23T14:00:36.6916167Z           Types of property '[messageValues]' are incompatible.
+2026-12-23T14:00:36.6916796Z             Type '{}' is not assignable to type 'undefined'.
+2026-12-23T14:00:36.6918056Z ##[error]app/javascript/mastodon/components/account_header/menu.tsx(524,34): error TS2769: No overload matches this call.
+2026-12-23T14:00:36.6919744Z   The last overload gave the following error.
+2026-12-23T14:00:36.6921589Z     Argument of type 'Readonly<{ readonly id: "status.admin_account"; readonly defaultMessage: "Open moderation interface for @{name}"; }> & Omit<TypedMessageDescriptor<{}>, "defaultMessage" | "id">' is not assignable to parameter of type 'MessageDescriptor & UntypedMessageContract & NoInfer<UntypedMessageDescriptor>'.
+2026-12-23T14:00:36.6924615Z       Type 'Readonly<{ readonly id: "status.admin_account"; readonly defaultMessage: "Open moderation interface for @{name}"; }> & Omit<TypedMessageDescriptor<{}>, "defaultMessage" | "id">' is not assignable to type 'UntypedMessageContract'.
+2026-12-23T14:00:36.6925994Z         Types of property '[messageValues]' are incompatible.
+2026-12-23T14:00:36.6926605Z           Type '{}' is not assignable to type 'undefined'.
+2026-12-23T14:00:36.7562563Z             Type '{}' is not assignable to type 'undefined'.
+2026-12-23T14:00:36.7563723Z ##[error]app/javascript/mastodon/utils/time.ts(239,7): error TS2769: No overload matches this call.
+2026-12-23T14:00:36.7564996Z   The last overload gave the following error.
+2026-12-23T14:00:36.7566753Z     Argument of type '(Readonly<{ readonly id: "relative_time.minutes"; readonly defaultMessage: "{number}m"; }> & Omit<TypedMessageDescriptor<{}>, "defaultMessage" | "id">) | (Readonly<...> & Omit<...>)' is not assignable to parameter of type 'MessageDescriptor & UntypedMessageContract & NoInfer<UntypedMessageDescriptor>'.
+2026-12-23T14:00:36.7569384Z       Type 'Readonly<{ readonly id: "relative_time.minutes"; readonly defaultMessage: "{number}m"; }> & Omit<TypedMessageDescriptor<{}>, "defaultMessage" | "id">' is not assignable to type 'MessageDescriptor & UntypedMessageContract & NoInfer<UntypedMessageDescriptor>'.
+2026-12-23T14:00:36.7571433Z         Type 'Readonly<{ readonly id: "relative_time.minutes"; readonly defaultMessage: "{number}m"; }> & Omit<TypedMessageDescriptor<{}>, "defaultMessage" | "id">' is not assignable to type 'UntypedMessageContract'.
+2026-12-23T14:00:36.7572597Z           Types of property '[messageValues]' are incompatible.
+2026-12-23T14:00:36.7573512Z             Type '{}' is not assignable to type 'undefined'.
+2026-12-23T14:00:36.7574771Z ##[error]app/javascript/mastodon/utils/time.ts(246,7): error TS2769: No overload matches this call.
+2026-12-23T14:00:36.7576029Z   The last overload gave the following error.
+2026-12-23T14:00:36.7577793Z     Argument of type '(Readonly<{ readonly id: "relative_time.seconds"; readonly defaultMessage: "{number}s"; }> & Omit<TypedMessageDescriptor<{}>, "defaultMessage" | "id">) | (Readonly<...> & Omit<...>)' is not assignable to parameter of type 'MessageDescriptor & UntypedMessageContract & NoInfer<UntypedMessageDescriptor>'.
+2026-12-23T14:00:36.7580396Z       Type 'Readonly<{ readonly id: "relative_time.seconds"; readonly defaultMessage: "{number}s"; }> & Omit<TypedMessageDescriptor<{}>, "defaultMessage" | "id">' is not assignable to type 'MessageDescriptor & UntypedMessageContract & NoInfer<UntypedMessageDescriptor>'.
+2026-12-23T14:00:36.7585718Z         Type 'Readonly<{ readonly id: "relative_time.seconds"; readonly defaultMessage: "{number}s"; }> & Omit<TypedMessageDescriptor<{}>, "defaultMessage" | "id">' is not assignable to type 'UntypedMessageContract'.
+2026-12-23T14:00:36.7586941Z           Types of property '[messageValues]' are incompatible.
+2026-12-23T14:00:36.7587491Z             Type '{}' is not assignable to type 'undefined'.
+2026-12-23T14:00:36.9135098Z ##[error]Process completed with exit code 1.
+2026-12-23T14:01:30.1284275Z 
+2026-12-23T14:01:30.1286433Z /home/runner/work/mastodon/mastodon/app/javascript/mastodon/features/notifications_v2/components/notification_favourite.tsx
+2026-12-23T14:01:30.1289516Z ##[error]  46:11  error  Unsafe return of a value of type `any`  @typescript-eslint/no-unsafe-return
+2026-12-23T14:01:30.1291429Z ##[error]  72:11  error  Unsafe return of a value of type `any`  @typescript-eslint/no-unsafe-return
+2026-12-23T14:01:30.1292375Z 
+2026-12-23T14:01:30.1293164Z ✖ 2 problems (2 errors, 0 warnings)
+2026-12-23T14:01:30.1293416Z 
+2026-12-23T14:01:30.1313631Z The command failed in workspace [38;5;166m@mastodon/[39m[38;5;173mmastodon[39m[38;5;111m@[39m[38;5;111mworkspace:.[39m with exit code 1
+2026-12-23T14:01:30.1314419Z Failed with errors in 1m 5s
+2026-12-23T14:01:30.1456927Z ##[error]Process completed with exit code 1.
+2026-12-23T14:01:30.1481056Z Finished waiting for background step(s).
+2026-12-23T14:01:30.1481389Z   JS Linting: Failed
+2026-12-23T14:01:30.1481586Z   Typecheck: Failed
+2026-12-23T14:01:30.1481769Z   Stylelint: Succeeded
+2026-12-23T14:01:30.1481959Z   Check formatting: Succeeded
+2026-12-23T14:01:30.1563744Z Post job cleanup.
+2026-12-23T14:01:30.1567187Z ##[start-action display=Run actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9;id=__30c352c9-825e-41a0-a66b-06d31c114c92.yarn-cache]
+2026-12-23T14:01:30.1569004Z ##[end-action id=__30c352c9-825e-41a0-a66b-06d31c114c92.yarn-cache;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-12-23T14:01:30.1570477Z ##[start-action display=Set up Node.js;id=__30c352c9-825e-41a0-a66b-06d31c114c92.__actions_setup-node]
+2026-12-23T14:01:30.1571963Z ##[end-action id=__30c352c9-825e-41a0-a66b-06d31c114c92.__actions_setup-node;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-12-23T14:01:30.1638932Z Post job cleanup.
+2026-12-23T14:01:30.2322086Z [command]/usr/bin/git version
+2026-12-23T14:01:30.2355081Z git version 2.56.1
+2026-12-23T14:01:30.2381813Z Temporarily overriding HOME='/home/runner/work/_temp/9784ef8a-00ef-4aec-bab4-0b4d1e7a1a67' before making global git config changes
+2026-12-23T14:01:30.2383080Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-23T14:01:30.2385716Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/mastodon/mastodon
+2026-12-23T14:01:30.2413482Z Removing SSH command configuration
+2026-12-23T14:01:30.2418497Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-23T14:01:30.2483200Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-23T14:01:30.2730423Z Removing HTTP extra header
+2026-12-23T14:01:30.2735037Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-23T14:01:30.2766583Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-23T14:01:30.3010442Z Removing includeIf entries pointing to credentials config files
+2026-12-23T14:01:30.3016197Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:

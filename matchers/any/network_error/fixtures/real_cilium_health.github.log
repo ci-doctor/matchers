@@ -1,0 +1,460 @@
+2026-12-24T02:33:24.8508763Z Current runner version: '2.338.2'
+2026-12-24T02:33:24.8532389Z ##[group]Runner Image Provisioner
+2026-12-24T02:33:24.8533331Z Hosted Compute Agent
+2026-12-24T02:33:24.8533855Z Version: 20261111.635
+2026-12-24T02:33:24.8534458Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-24T02:33:24.8535125Z Build Date: 2026-11-11T01:49:01Z
+2026-12-24T02:33:24.8535720Z Worker ID: {5042feb9-0f9b-4826-8277-0086b7cbf4b3}
+2026-12-24T02:33:24.8536410Z Region: westus
+2026-12-24T02:33:24.8536891Z Cloud: Azure
+2026-12-24T02:33:24.8537370Z ##[endgroup]
+2026-12-24T02:33:24.8538681Z ##[group]Operating System
+2026-12-24T02:33:24.8539250Z Ubuntu
+2026-12-24T02:33:24.8539788Z 24.04.5
+2026-12-24T02:33:24.8540244Z LTS
+2026-12-24T02:33:24.8540704Z ##[endgroup]
+2026-12-24T02:33:24.8541208Z ##[group]Runner Image
+2026-12-24T02:33:24.8542135Z Image: ubuntu-24.04
+2026-12-24T02:33:24.8542761Z Version: 20261129.29.1
+2026-12-24T02:33:24.8543904Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+2026-12-24T02:33:24.8545274Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+2026-12-24T02:33:24.8546183Z ##[endgroup]
+2026-12-24T02:33:24.8547504Z ##[group]GITHUB_TOKEN Permissions
+2026-12-24T02:33:24.8549405Z Actions: read
+2026-12-24T02:33:24.8549994Z Contents: read
+2026-12-24T02:33:24.8550504Z Metadata: read
+2026-12-24T02:33:24.8552393Z ##[endgroup]
+2026-12-24T02:33:30.8694190Z ##[endgroup]
+2026-12-24T02:33:30.8694530Z Complete job name: E2E Upgrade with L3-L4 Tests / Setup & Test (wireguard-4, patch, 5.15)
+2026-12-24T02:33:30.9398856Z ##[group]Run echo "Current matrix configuration:"
+2026-12-24T02:33:30.9433599Z ##[endgroup]
+2026-12-24T02:33:30.9735455Z ##[group]Run cilium/workflow-telemetry-action@b1a318f80a08acede58027afe1455d037379966f
+2026-12-24T02:33:30.9740007Z ##[endgroup]
+2026-12-24T02:33:31.1890619Z ##[group]Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+2026-12-24T02:33:31.1897619Z ##[endgroup]
+2026-12-24T02:33:31.2955910Z ##[endgroup]
+2026-12-24T02:33:31.5756634Z ##[endgroup]
+2026-12-24T02:33:31.5947381Z ##[endgroup]
+2026-12-24T02:33:31.5992463Z ##[endgroup]
+2026-12-24T02:33:31.7048334Z ##[endgroup]
+2026-12-24T02:33:38.8065104Z ##[endgroup]
+2026-12-24T02:33:38.8123098Z ##[endgroup]
+2026-12-24T02:33:40.1833718Z ##[endgroup]
+2026-12-24T02:33:40.2975051Z ##[endgroup]
+2026-12-24T02:33:40.3217857Z ##[group]Run ./.github/actions/disk-cleanup
+2026-12-24T02:33:40.3219037Z ##[endgroup]
+2026-12-24T02:33:40.3307205Z ##[group]Run echo "# Overview"
+2026-12-24T02:33:40.3336962Z ##[endgroup]
+2026-12-24T02:33:40.3626005Z ##[group]Run if [ -z "${MIN_FREE_GB}" ]; then
+2026-12-24T02:33:40.3656826Z ##[endgroup]
+2026-12-24T02:33:40.3748542Z ##[group]Run echo "Removing unnecessary files to free up disk space..."
+2026-12-24T02:33:40.3785526Z ##[endgroup]
+2026-12-24T02:35:12.5871712Z ##[group]Run echo "# Overview"
+2026-12-24T02:35:12.5899721Z ##[endgroup]
+2026-12-24T02:35:12.6177340Z ##[group]Run ./.github/actions/set-env-variables
+2026-12-24T02:35:12.6178381Z ##[endgroup]
+2026-12-24T02:35:12.6196699Z ##[group]Run REGISTRY="quay.io"
+2026-12-24T02:35:12.6239792Z ##[endgroup]
+2026-12-24T02:35:12.6507557Z ##[group]Run ./.github/actions/cli-test-config
+2026-12-24T02:35:12.6518290Z ##[endgroup]
+2026-12-24T02:35:12.6542249Z ##[group]Run CONNECTIVITY_TEST_DEFAULTS=("--collect-sysdump-on-failure" \
+2026-12-24T02:35:12.6589531Z ##[endgroup]
+2026-12-24T02:35:12.6686797Z ##[group]Run if [ "workflow_dispatch" = "workflow_dispatch" ]; then
+2026-12-24T02:35:12.6741236Z ##[endgroup]
+2026-12-24T02:35:12.6973004Z ##[group]Run ./.github/actions/resolve-kernel-version
+2026-12-24T02:35:12.6981999Z ##[endgroup]
+2026-12-24T02:35:12.6999582Z ##[group]Run KERNEL_MAP=$(yq -o=json .github/actions/e2e/kernel-versions.yml)
+2026-12-24T02:35:12.7049212Z ##[endgroup]
+2026-12-24T02:35:13.5384677Z ##[group]Run ./.github/actions/cilium-config
+2026-12-24T02:35:13.5408394Z ##[endgroup]
+2026-12-24T02:35:13.5494480Z ##[group]Run ./.github/actions/set-env-variables
+2026-12-24T02:35:13.5503280Z ##[endgroup]
+2026-12-24T02:35:13.5518618Z ##[group]Run REGISTRY="quay.io"
+2026-12-24T02:35:13.5568897Z ##[endgroup]
+2026-12-24T02:35:13.5688125Z ##[group]Run DEFAULTS="--wait \
+2026-12-24T02:35:13.5772752Z ##[endgroup]
+2026-12-24T02:35:13.6047013Z ##[group]Run ./.github/actions/cilium-config
+2026-12-24T02:35:13.6060349Z ##[endgroup]
+2026-12-24T02:35:13.6130385Z ##[group]Run ./.github/actions/set-env-variables
+2026-12-24T02:35:13.6139897Z ##[endgroup]
+2026-12-24T02:35:13.6158671Z ##[group]Run REGISTRY="quay.io"
+2026-12-24T02:35:13.6208752Z ##[endgroup]
+2026-12-24T02:35:13.6329643Z ##[group]Run DEFAULTS="--wait \
+2026-12-24T02:35:13.6424062Z ##[endgroup]
+2026-12-24T02:35:13.6504183Z ##[group]Run IP_FAM="dual"
+2026-12-24T02:35:13.6537733Z ##[endgroup]
+2026-12-24T02:35:14.3470132Z ##[group]Run ./.github/actions/lvh-kind
+2026-12-24T02:35:14.3482777Z ##[endgroup]
+2026-12-24T02:35:14.3503728Z ##[group]Run if [[ "$ARCH" != "amd64" ]]; then
+2026-12-24T02:35:14.3537508Z ##[endgroup]
+2026-12-24T02:35:15.1695859Z ##[group]Run ./.github/actions/prepare-lvh-images
+2026-12-24T02:35:15.1709531Z ##[endgroup]
+2026-12-24T02:35:15.1799819Z ##[group]Run set -euo pipefail
+2026-12-24T02:35:15.1926038Z ##[endgroup]
+2026-12-24T02:35:31.0951278Z ##[group]Run mkdir "${RUNNER_TEMP}/lvh-host"
+2026-12-24T02:35:31.0984841Z ##[endgroup]
+2026-12-24T02:35:31.6622830Z ##[group]Run cilium/little-vm-helper@fc2d453af4bd06dabf69db583d5dcf1df7918928
+2026-12-24T02:35:31.6636915Z ##[endgroup]
+2026-12-24T02:35:31.6665844Z ##[group]Run # Try the official Ubuntu mirrors first, keeping Azure as a last resort.
+2026-12-24T02:35:31.6700291Z ##[endgroup]
+2026-12-24T02:35:31.6852146Z ##[group]Run # apt pays a stalled mirror's timeout on every file, so drop the mirrors that cannot serve InRelease.
+2026-12-24T02:35:31.6890699Z ##[endgroup]
+2026-12-24T02:35:34.8518079Z ##[group]Run if command -v lvh 2>&1 >/dev/null; then
+2026-12-24T02:35:34.8597350Z ##[endgroup]
+2026-12-24T02:35:34.8707436Z ##[group]Run success=0
+2026-12-24T02:35:34.8743479Z ##[endgroup]
+2026-12-24T02:35:39.4545476Z ##[group]Run actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+2026-12-24T02:35:39.4556430Z ##[endgroup]
+2026-12-24T02:35:39.8296060Z ##[group]Run n=0
+2026-12-24T02:35:39.8337035Z ##[endgroup]
+2026-12-24T02:36:08.0380551Z ##[group]Run # Disable auto update of man-db for every package
+2026-12-24T02:36:08.0418881Z ##[endgroup]
+2026-12-24T02:36:22.7478948Z ##[group]Run echo "image-name=$(echo kind | sed 's/\-ci//g')_$(echo 5.15-20261209.112315 | sed 's/^\(.*\)\-[0-9.]*\(\-[^-]*\)*\(@sha256:.*\)*$/\1/g')" >> $GITHUB_OUTPUT
+2026-12-24T02:36:22.7512991Z ##[endgroup]
+2026-12-24T02:36:22.7614253Z ##[group]Run # chmod dirs so that the cache hits can decompress the artifacts
+2026-12-24T02:36:22.7647866Z ##[endgroup]
+2026-12-24T02:36:22.7976081Z ##[group]Run actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+2026-12-24T02:36:22.7986610Z ##[endgroup]
+2026-12-24T02:36:23.1672458Z ##[group]Run n=1
+2026-12-24T02:36:23.1708694Z ##[endgroup]
+2026-12-24T02:36:40.2611400Z ##[group]Run echo lvh_kernel_path=$(find /tmp/kernels/amd64//boot/ -name "vmlinuz-*" -type f | head -1) >> "$GITHUB_OUTPUT"
+2026-12-24T02:36:40.2644400Z ##[endgroup]
+2026-12-24T02:36:40.2726861Z ##[group]Run extraArgs=()
+2026-12-24T02:36:40.2768765Z ##[endgroup]
+2026-12-24T02:36:40.3499813Z ##[group]Run n=0
+2026-12-24T02:36:40.3556476Z ##[endgroup]
+2026-12-24T02:37:01.8372116Z ##[group]Run ssh -p 2222 -o "StrictHostKeyChecking=no" root@localhost << EOF
+2026-12-24T02:37:01.8408743Z ##[endgroup]
+2026-12-24T02:37:02.0005777Z ##[group]Run set -euo pipefail
+2026-12-24T02:37:02.0053089Z ##[endgroup]
+2026-12-24T02:37:18.3413916Z ##[group]Run ./.github/actions/kind-external-network
+2026-12-24T02:37:18.3423412Z ##[endgroup]
+2026-12-24T02:37:18.3441784Z ##[group]Run bash ./.github/actions/kind-external-network/action.sh true
+2026-12-24T02:37:18.3475006Z ##[endgroup]
+2026-12-24T02:37:18.7410886Z ##[group]Run cilium/little-vm-helper@fc2d453af4bd06dabf69db583d5dcf1df7918928
+2026-12-24T02:37:18.7444637Z ##[endgroup]
+2026-12-24T02:37:18.7574596Z ##[group]Run # chmod dirs so that the cache hits can decompress the artifacts
+2026-12-24T02:37:18.7618179Z ##[endgroup]
+2026-12-24T02:37:18.7992145Z ##[group]Run echo lvh_kernel_path=$(find /kernels/amd64//boot/ -name "vmlinuz-*" -type f | head -1) >> "$GITHUB_OUTPUT"
+2026-12-24T02:37:18.8027492Z ##[endgroup]
+2026-12-24T02:37:18.8143724Z ##[group]Run ssh -p 2222 -o "StrictHostKeyChecking=no" root@localhost << EOF
+2026-12-24T02:37:18.8184097Z ##[endgroup]
+2026-12-24T02:37:54.1682839Z ##[group]Run mkdir ~/.kube
+2026-12-24T02:37:54.1774897Z ##[endgroup]
+2026-12-24T02:37:54.3730838Z ##[group]Run ./.github/actions/kind-external-targets
+2026-12-24T02:37:54.3743168Z ##[endgroup]
+2026-12-24T02:37:54.3824019Z ##[group]Run if [[ -n "${HOST_DIR}" ]]; then
+2026-12-24T02:37:54.3861311Z ##[endgroup]
+2026-12-24T02:37:58.9816286Z ##[group]Run EXTRA_CLI_FLAGS=(
+2026-12-24T02:37:58.9863540Z ##[endgroup]
+2026-12-24T02:37:59.0160229Z ##[group]Run cilium/little-vm-helper@fc2d453af4bd06dabf69db583d5dcf1df7918928
+2026-12-24T02:37:59.0173894Z ##[endgroup]
+2026-12-24T02:37:59.0254478Z ##[group]Run # chmod dirs so that the cache hits can decompress the artifacts
+2026-12-24T02:37:59.0289283Z ##[endgroup]
+2026-12-24T02:37:59.0796311Z ##[group]Run echo lvh_kernel_path=$(find /kernels/amd64//boot/ -name "vmlinuz-*" -type f | head -1) >> "$GITHUB_OUTPUT"
+2026-12-24T02:37:59.0831112Z ##[endgroup]
+2026-12-24T02:37:59.0950653Z ##[group]Run ssh -p 2222 -o "StrictHostKeyChecking=no" root@localhost << EOF
+2026-12-24T02:37:59.0990313Z ##[endgroup]
+2026-12-24T02:37:59.8636305Z ##[group]Run cilium/cilium-cli@bd89393ca24cda36d426e5f64c85e8d8630ad630
+2026-12-24T02:37:59.8649484Z ##[endgroup]
+2026-12-24T02:37:59.8676859Z ##[group]Run if [[ -n "v0.20.3" ]]; then
+2026-12-24T02:37:59.8715083Z ##[endgroup]
+2026-12-24T02:37:59.8816807Z ##[group]Run case "Linux" in
+2026-12-24T02:37:59.8866787Z ##[endgroup]
+2026-12-24T02:37:59.8942363Z ##[group]Run curl -sSL --fail --retry 5 --retry-all-errors --retry-delay 3 --remote-name-all \
+2026-12-24T02:37:59.8977617Z ##[endgroup]
+2026-12-24T02:38:01.4339665Z ##[group]Run /usr/local/bin/cilium version --client
+2026-12-24T02:38:01.4379929Z ##[endgroup]
+2026-12-24T02:38:01.5681192Z ##[group]Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+2026-12-24T02:38:01.5697905Z ##[endgroup]
+2026-12-24T02:38:01.6740153Z ##[endgroup]
+2026-12-24T02:38:01.6796541Z ##[endgroup]
+2026-12-24T02:38:01.6915496Z ##[endgroup]
+2026-12-24T02:38:01.6953963Z ##[endgroup]
+2026-12-24T02:38:01.7880891Z ##[endgroup]
+2026-12-24T02:38:02.2840387Z ##[endgroup]
+2026-12-24T02:38:02.2841592Z ##[endgroup]
+2026-12-24T02:38:02.2886945Z ##[endgroup]
+2026-12-24T02:38:02.8168180Z ##[endgroup]
+2026-12-24T02:38:02.9448825Z ##[endgroup]
+2026-12-24T02:38:02.9538609Z ##[group]Run for d in untrusted/cilium-newest/install/kubernetes/cilium untrusted/cilium-newest/examples/kubernetes-local-redirect; do
+2026-12-24T02:38:02.9576384Z ##[endgroup]
+2026-12-24T02:38:02.9776669Z ##[group]Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+2026-12-24T02:38:02.9792880Z ##[endgroup]
+2026-12-24T02:38:03.0973308Z ##[endgroup]
+2026-12-24T02:38:03.4199450Z ##[endgroup]
+2026-12-24T02:38:03.4348836Z ##[endgroup]
+2026-12-24T02:38:03.4392397Z ##[endgroup]
+2026-12-24T02:38:03.5433725Z ##[endgroup]
+2026-12-24T02:38:04.0505252Z ##[endgroup]
+2026-12-24T02:38:04.0579247Z ##[endgroup]
+2026-12-24T02:38:04.0630284Z ##[endgroup]
+2026-12-24T02:38:04.5645703Z ##[endgroup]
+2026-12-24T02:38:04.7030833Z ##[endgroup]
+2026-12-24T02:38:04.7220000Z ##[group]Run kubectl patch node kind-worker3 --type=json -p='[{"op":"add","path":"/metadata/labels/cilium.io~1no-schedule","value":"true"}]'
+2026-12-24T02:38:04.7365154Z ##[endgroup]
+2026-12-24T02:39:50.6018905Z ##[group]Run CILIUM_INTERNAL_IPS=$(kubectl get ciliumnode -o jsonpath='{.items[*].spec.addresses[?(@.type=="CiliumInternalIP")].ip}')
+2026-12-24T02:39:50.6087213Z ##[endgroup]
+2026-12-24T02:39:51.6888220Z ##[group]Run ./.github/actions/bpftrace/start
+2026-12-24T02:39:51.6899935Z ##[endgroup]
+2026-12-24T02:39:51.7188719Z ##[group]Run cilium/little-vm-helper@fc2d453af4bd06dabf69db583d5dcf1df7918928
+2026-12-24T02:39:51.7208620Z ##[endgroup]
+2026-12-24T02:39:51.7303307Z ##[group]Run # chmod dirs so that the cache hits can decompress the artifacts
+2026-12-24T02:39:51.7348419Z ##[endgroup]
+2026-12-24T02:39:51.7827066Z ##[group]Run echo lvh_kernel_path=$(find /kernels/amd64//boot/ -name "vmlinuz-*" -type f | head -1) >> "$GITHUB_OUTPUT"
+2026-12-24T02:39:51.7882302Z ##[endgroup]
+2026-12-24T02:39:51.8031974Z ##[group]Run ssh -p 2222 -o "StrictHostKeyChecking=no" root@localhost << EOF
+2026-12-24T02:39:51.8075919Z ##[endgroup]
+2026-12-24T02:39:52.3774475Z ##[group]Run cilium/little-vm-helper@fc2d453af4bd06dabf69db583d5dcf1df7918928
+2026-12-24T02:39:52.3801766Z ##[endgroup]
+2026-12-24T02:39:52.3911735Z ##[group]Run # chmod dirs so that the cache hits can decompress the artifacts
+2026-12-24T02:39:52.3958784Z ##[endgroup]
+2026-12-24T02:39:52.4423205Z ##[group]Run echo lvh_kernel_path=$(find /kernels/amd64//boot/ -name "vmlinuz-*" -type f | head -1) >> "$GITHUB_OUTPUT"
+2026-12-24T02:39:52.4474543Z ##[endgroup]
+2026-12-24T02:39:52.4612805Z ##[group]Run ssh -p 2222 -o "StrictHostKeyChecking=no" root@localhost << EOF
+2026-12-24T02:39:52.4687849Z ##[endgroup]
+2026-12-24T02:39:52.6582011Z ##[group]Run ./.github/actions/conn-disrupt-test-setup
+2026-12-24T02:39:52.6595395Z ##[endgroup]
+2026-12-24T02:39:52.6619972Z ##[group]Run if [[ "false" == "true" ]]; then
+2026-12-24T02:39:52.6666391Z ##[endgroup]
+2026-12-24T02:40:30.3542368Z ##[group]Run cilium upgrade \
+2026-12-24T02:40:30.3697873Z ##[endgroup]
+2026-12-24T02:42:28.4003689Z ##[group]Run ./.github/actions/bpftrace/check
+2026-12-24T02:42:28.4018654Z ##[endgroup]
+2026-12-24T02:42:28.4364631Z ##[group]Run cilium/little-vm-helper@fc2d453af4bd06dabf69db583d5dcf1df7918928
+2026-12-24T02:42:28.4388040Z ##[endgroup]
+2026-12-24T02:42:28.4497993Z ##[group]Run # chmod dirs so that the cache hits can decompress the artifacts
+2026-12-24T02:42:28.4552946Z ##[endgroup]
+2026-12-24T02:42:28.5178235Z ##[group]Run echo lvh_kernel_path=$(find /kernels/amd64//boot/ -name "vmlinuz-*" -type f | head -1) >> "$GITHUB_OUTPUT"
+2026-12-24T02:42:28.5244569Z ##[endgroup]
+2026-12-24T02:42:28.5417140Z ##[group]Run ssh -p 2222 -o "StrictHostKeyChecking=no" root@localhost << EOF
+2026-12-24T02:42:28.5469039Z ##[endgroup]
+2026-12-24T02:42:29.9006247Z ##[group]Run ./.github/actions/conn-disrupt-test-check
+2026-12-24T02:42:29.9032540Z ##[endgroup]
+2026-12-24T02:42:29.9060399Z ##[group]Run if [[ -n "" ]]; then
+2026-12-24T02:42:29.9140738Z ##[endgroup]
+2026-12-24T02:42:41.1729219Z ##[group]Run ./.github/actions/bpftrace/start
+2026-12-24T02:42:41.1740948Z ##[endgroup]
+2026-12-24T02:42:41.1997575Z ##[group]Run cilium/little-vm-helper@fc2d453af4bd06dabf69db583d5dcf1df7918928
+2026-12-24T02:42:41.2017439Z ##[endgroup]
+2026-12-24T02:42:41.2114701Z ##[group]Run # chmod dirs so that the cache hits can decompress the artifacts
+2026-12-24T02:42:41.2160570Z ##[endgroup]
+2026-12-24T02:42:41.2677662Z ##[group]Run echo lvh_kernel_path=$(find /kernels/amd64//boot/ -name "vmlinuz-*" -type f | head -1) >> "$GITHUB_OUTPUT"
+2026-12-24T02:42:41.2716526Z ##[endgroup]
+2026-12-24T02:42:41.2834851Z ##[group]Run ssh -p 2222 -o "StrictHostKeyChecking=no" root@localhost << EOF
+2026-12-24T02:42:41.2887355Z ##[endgroup]
+2026-12-24T02:42:41.5026380Z ##[group]Run cilium/little-vm-helper@fc2d453af4bd06dabf69db583d5dcf1df7918928
+2026-12-24T02:42:41.5045866Z ##[endgroup]
+2026-12-24T02:42:41.5140608Z ##[group]Run # chmod dirs so that the cache hits can decompress the artifacts
+2026-12-24T02:42:41.5183944Z ##[endgroup]
+2026-12-24T02:42:41.5617812Z ##[group]Run echo lvh_kernel_path=$(find /kernels/amd64//boot/ -name "vmlinuz-*" -type f | head -1) >> "$GITHUB_OUTPUT"
+2026-12-24T02:42:41.5655886Z ##[endgroup]
+2026-12-24T02:42:41.5767056Z ##[group]Run ssh -p 2222 -o "StrictHostKeyChecking=no" root@localhost << EOF
+2026-12-24T02:42:41.5809317Z ##[endgroup]
+2026-12-24T02:42:41.7644211Z ##[group]Run ./.github/actions/conn-disrupt-test-check
+2026-12-24T02:42:41.7665607Z ##[endgroup]
+2026-12-24T02:42:41.7685495Z ##[group]Run if [[ -n "!((dns)|(fqdn)|(l7)|(client-egress-tls-sni))" ]]; then
+2026-12-24T02:42:41.7744692Z ##[endgroup]
+2026-12-24T02:50:03.5477122Z ##[group]Run ./.github/actions/conn-disrupt-test-check
+2026-12-24T02:50:03.5499634Z ##[endgroup]
+2026-12-24T02:50:03.5518147Z ##[group]Run if [[ -n "no-unexpected-packet-drops" ]]; then
+2026-12-24T02:50:03.5581706Z ##[endgroup]
+2026-12-24T02:50:11.9747501Z ##[group]Run ./.github/actions/bpftrace/check
+2026-12-24T02:50:11.9760322Z ##[endgroup]
+2026-12-24T02:50:12.0026390Z ##[group]Run cilium/little-vm-helper@fc2d453af4bd06dabf69db583d5dcf1df7918928
+2026-12-24T02:50:12.0044699Z ##[endgroup]
+2026-12-24T02:50:12.0144982Z ##[group]Run # chmod dirs so that the cache hits can decompress the artifacts
+2026-12-24T02:50:12.0184907Z ##[endgroup]
+2026-12-24T02:50:12.0639814Z ##[group]Run echo lvh_kernel_path=$(find /kernels/amd64//boot/ -name "vmlinuz-*" -type f | head -1) >> "$GITHUB_OUTPUT"
+2026-12-24T02:50:12.0678115Z ##[endgroup]
+2026-12-24T02:50:12.0788367Z ##[group]Run ssh -p 2222 -o "StrictHostKeyChecking=no" root@localhost << EOF
+2026-12-24T02:50:12.0833998Z ##[endgroup]
+2026-12-24T02:50:13.3485031Z ##[group]Run ./.github/actions/feature-status
+2026-12-24T02:50:13.3501033Z ##[endgroup]
+2026-12-24T02:50:13.3526282Z ##[group]Run /usr/local/bin/cilium features status -o markdown --output-file="feature-status.md"
+2026-12-24T02:50:13.3575707Z ##[endgroup]
+2026-12-24T02:50:14.9321663Z ##[group]Run echo ""                                        >> "$GITHUB_STEP_SUMMARY"
+2026-12-24T02:50:14.9365734Z ##[endgroup]
+2026-12-24T02:50:14.9586028Z ##[group]Run ./.github/actions/conn-disrupt-test-setup
+2026-12-24T02:50:14.9598298Z ##[endgroup]
+2026-12-24T02:50:14.9618814Z ##[group]Run if [[ "false" == "true" ]]; then
+2026-12-24T02:50:14.9679771Z ##[endgroup]
+2026-12-24T02:50:31.3833894Z ##[group]Run kubectl -n kube-system rollout restart daemonset cilium
+2026-12-24T02:50:31.3885551Z ##[endgroup]
+2026-12-24T02:52:01.6939839Z ##[group]Run ./.github/actions/conn-disrupt-test-check
+2026-12-24T02:52:01.6965550Z ##[endgroup]
+2026-12-24T02:52:01.6991678Z ##[group]Run if [[ -n "" ]]; then
+2026-12-24T02:52:01.7073125Z ##[endgroup]
+2026-12-24T02:52:12.5182387Z ##[group]Run ./.github/actions/feature-status
+2026-12-24T02:52:12.5199103Z ##[endgroup]
+2026-12-24T02:52:12.5228615Z ##[group]Run /usr/local/bin/cilium features status -o markdown --output-file="feature-status.md"
+2026-12-24T02:52:12.5271609Z ##[endgroup]
+2026-12-24T02:52:14.0397108Z ##[group]Run echo ""                                        >> "$GITHUB_STEP_SUMMARY"
+2026-12-24T02:52:14.0447147Z ##[endgroup]
+2026-12-24T02:52:14.0673292Z ##[group]Run ./.github/actions/conn-disrupt-test-setup
+2026-12-24T02:52:14.0686823Z ##[endgroup]
+2026-12-24T02:52:14.0707120Z ##[group]Run if [[ "false" == "true" ]]; then
+2026-12-24T02:52:14.0762376Z ##[endgroup]
+2026-12-24T02:52:31.5269502Z ##[group]Run ./.github/actions/bpftrace/start
+2026-12-24T02:52:31.5286419Z ##[endgroup]
+2026-12-24T02:52:31.5620154Z ##[group]Run cilium/little-vm-helper@fc2d453af4bd06dabf69db583d5dcf1df7918928
+2026-12-24T02:52:31.5646448Z ##[endgroup]
+2026-12-24T02:52:31.5805672Z ##[group]Run # chmod dirs so that the cache hits can decompress the artifacts
+2026-12-24T02:52:31.5858875Z ##[endgroup]
+2026-12-24T02:52:31.6362119Z ##[group]Run echo lvh_kernel_path=$(find /kernels/amd64//boot/ -name "vmlinuz-*" -type f | head -1) >> "$GITHUB_OUTPUT"
+2026-12-24T02:52:31.6414020Z ##[endgroup]
+2026-12-24T02:52:31.6608333Z ##[group]Run ssh -p 2222 -o "StrictHostKeyChecking=no" root@localhost << EOF
+2026-12-24T02:52:31.6670726Z ##[endgroup]
+2026-12-24T02:52:31.9090784Z ##[group]Run cilium/little-vm-helper@fc2d453af4bd06dabf69db583d5dcf1df7918928
+2026-12-24T02:52:31.9113298Z ##[endgroup]
+2026-12-24T02:52:31.9276935Z ##[group]Run # chmod dirs so that the cache hits can decompress the artifacts
+2026-12-24T02:52:31.9327623Z ##[endgroup]
+2026-12-24T02:52:32.0040577Z ##[group]Run echo lvh_kernel_path=$(find /kernels/amd64//boot/ -name "vmlinuz-*" -type f | head -1) >> "$GITHUB_OUTPUT"
+2026-12-24T02:52:32.0135897Z ##[endgroup]
+2026-12-24T02:52:32.0337930Z ##[group]Run ssh -p 2222 -o "StrictHostKeyChecking=no" root@localhost << EOF
+2026-12-24T02:52:32.0396456Z ##[endgroup]
+2026-12-24T02:52:32.2696893Z ##[group]Run RELEASE_IMAGE_ARGS=()
+2026-12-24T02:52:32.2784759Z ##[endgroup]
+2026-12-24T02:54:04.2078395Z ##[group]Run ./.github/actions/bpftrace/check
+2026-12-24T02:54:04.2108669Z ##[endgroup]
+2026-12-24T02:54:04.2454680Z ##[group]Run cilium/little-vm-helper@fc2d453af4bd06dabf69db583d5dcf1df7918928
+2026-12-24T02:54:04.2484834Z ##[endgroup]
+2026-12-24T02:54:04.2605084Z ##[group]Run # chmod dirs so that the cache hits can decompress the artifacts
+2026-12-24T02:54:04.2658882Z ##[endgroup]
+2026-12-24T02:54:04.3145650Z ##[group]Run echo lvh_kernel_path=$(find /kernels/amd64//boot/ -name "vmlinuz-*" -type f | head -1) >> "$GITHUB_OUTPUT"
+2026-12-24T02:54:04.3198181Z ##[endgroup]
+2026-12-24T02:54:04.3367748Z ##[group]Run ssh -p 2222 -o "StrictHostKeyChecking=no" root@localhost << EOF
+2026-12-24T02:54:04.3430015Z ##[endgroup]
+2026-12-24T02:54:05.6772295Z ##[group]Run ./.github/actions/conn-disrupt-test-check
+2026-12-24T02:54:05.6794023Z ##[endgroup]
+2026-12-24T02:54:05.6816903Z ##[group]Run if [[ -n "" ]]; then
+2026-12-24T02:54:05.6892361Z ##[endgroup]
+2026-12-24T02:54:16.9578825Z ##[group]Run ./.github/actions/bpftrace/start
+2026-12-24T02:54:16.9593703Z ##[endgroup]
+2026-12-24T02:54:16.9862692Z ##[group]Run cilium/little-vm-helper@fc2d453af4bd06dabf69db583d5dcf1df7918928
+2026-12-24T02:54:16.9884261Z ##[endgroup]
+2026-12-24T02:54:17.0004870Z ##[group]Run # chmod dirs so that the cache hits can decompress the artifacts
+2026-12-24T02:54:17.0042352Z ##[endgroup]
+2026-12-24T02:54:17.0452483Z ##[group]Run echo lvh_kernel_path=$(find /kernels/amd64//boot/ -name "vmlinuz-*" -type f | head -1) >> "$GITHUB_OUTPUT"
+2026-12-24T02:54:17.0499552Z ##[endgroup]
+2026-12-24T02:54:17.0618685Z ##[group]Run ssh -p 2222 -o "StrictHostKeyChecking=no" root@localhost << EOF
+2026-12-24T02:54:17.0662283Z ##[endgroup]
+2026-12-24T02:54:17.2625747Z ##[group]Run cilium/little-vm-helper@fc2d453af4bd06dabf69db583d5dcf1df7918928
+2026-12-24T02:54:17.2645789Z ##[endgroup]
+2026-12-24T02:54:17.2743004Z ##[group]Run # chmod dirs so that the cache hits can decompress the artifacts
+2026-12-24T02:54:17.2782489Z ##[endgroup]
+2026-12-24T02:54:17.3258003Z ##[group]Run echo lvh_kernel_path=$(find /kernels/amd64//boot/ -name "vmlinuz-*" -type f | head -1) >> "$GITHUB_OUTPUT"
+2026-12-24T02:54:17.3298545Z ##[endgroup]
+2026-12-24T02:54:17.3418959Z ##[group]Run ssh -p 2222 -o "StrictHostKeyChecking=no" root@localhost << EOF
+2026-12-24T02:54:17.3475239Z ##[endgroup]
+2026-12-24T02:54:17.5438121Z ##[group]Run ./.github/actions/conn-disrupt-test-check
+2026-12-24T02:54:17.5460182Z ##[endgroup]
+2026-12-24T02:54:17.5484959Z ##[group]Run if [[ -n "!((dns)|(fqdn)|(l7)|(client-egress-tls-sni))" ]]; then
+2026-12-24T02:54:17.5548170Z ##[endgroup]
+2026-12-24T02:58:02.1604784Z [=] [cilium-test-1] Test [client-egress-to-cidrgroup-deny] [10/24]
+2026-12-24T02:58:11.3531733Z ............
+2026-12-24T02:58:13.4342604Z ⚠️  cilium-health validation failed: "cilium-agent 'kube-system/cilium-h646v': connectivity to path 'kind-worker2.health-endpoint.secondary-addresses[*].icmp.status' is unhealthy: 'Connection timed out'", retrying...
+2026-12-24T02:58:13.5634548Z I1224 02:58:13.560487    6617 warnings.go:107] "Warning: cilium.io/v2alpha1 CiliumCIDRGroup is deprecated; use cilium.io/v2 CiliumCIDRGroup"
+2026-12-24T02:58:14.5142812Z ⚠️  cilium-health validation failed: "cilium-agent 'kube-system/cilium-h646v': connectivity to path 'kind-worker2.health-endpoint.secondary-addresses[*].icmp.status' is unhealthy: 'Connection timed out'", retrying...
+2026-12-24T02:58:15.5849329Z ⚠️  cilium-health validation failed: "cilium-agent 'kube-system/cilium-h646v': connectivity to path 'kind-worker2.health-endpoint.secondary-addresses[*].icmp.status' is unhealthy: 'Connection timed out'", retrying...
+2026-12-24T02:58:16.2534892Z [=] [cilium-test-2] Test [client-with-service-account-egress-to-echo] [6/24]
+2026-12-24T02:58:16.2535814Z ............
+2026-12-24T02:58:16.2543226Z [=] [cilium-test-2] Test [client-with-service-account-egress-to-echo-port-range] [7/24]
+2026-12-24T02:58:16.2545613Z ............
+2026-12-24T02:58:16.6612475Z ⚠️  cilium-health validation failed: "cilium-agent 'kube-system/cilium-h646v': connectivity to path 'kind-worker2.health-endpoint.secondary-addresses[*].icmp.status' is unhealthy: 'Connection timed out'", retrying...
+2026-12-24T02:58:17.2003445Z [=] [cilium-test-1] Skipping test [clustermesh-endpointslice-sync] [11/24] (skipped by condition)
+2026-12-24T02:58:17.2032497Z [=] [cilium-test-1] Test [north-south-loadbalancing] [12/24]
+2026-12-24T02:58:17.7839804Z ....................⚠️  cilium-health validation failed: "cilium-agent 'kube-system/cilium-h646v': connectivity to path 'kind-worker2.health-endpoint.secondary-addresses[*].icmp.status' is unhealthy: 'Connection timed out'", retrying...
+2026-12-24T02:58:18.3533736Z ....
+2026-12-24T02:58:18.3538253Z [=] [cilium-test-2] Test [from-cidr-host-netns] [8/24]
+2026-12-24T02:58:18.8795827Z ⚠️  cilium-health validation failed: "cilium-agent 'kube-system/cilium-h646v': connectivity to path 'kind-worker2.health-endpoint.secondary-addresses[*].icmp.status' is unhealthy: 'Connection timed out'", retrying...
+2026-12-24T02:58:19.9434783Z ⚠️  cilium-health validation failed: "cilium-agent 'kube-system/cilium-h646v': connectivity to path 'kind-worker2.health-endpoint.secondary-addresses[*].icmp.status' is unhealthy: 'Connection timed out'", retrying...
+2026-12-24T02:58:21.0643123Z ⚠️  cilium-health validation failed: "cilium-agent 'kube-system/cilium-h646v': connectivity to path 'kind-worker2.health-endpoint.secondary-addresses[*].icmp.status' is unhealthy: 'Connection timed out'", retrying...
+2026-12-24T02:58:22.1295160Z ⚠️  cilium-health validation failed: "cilium-agent 'kube-system/cilium-h646v': connectivity to path 'kind-worker2.health-endpoint.secondary-addresses[*].icmp.status' is unhealthy: 'Connection timed out'", retrying...
+2026-12-24T02:58:23.2024849Z ⚠️  cilium-health validation failed: "cilium-agent 'kube-system/cilium-h646v': connectivity to path 'kind-worker2.health-endpoint.secondary-addresses[*].icmp.status' is unhealthy: 'Connection timed out'", retrying...
+2026-12-24T02:58:23.5587712Z ....
+2026-12-24T02:58:24.2751888Z ⚠️  cilium-health validation failed: "cilium-agent 'kube-system/cilium-h646v': connectivity to path 'kind-worker2.health-endpoint.secondary-addresses[*].icmp.status' is unhealthy: 'Connection timed out'", retrying...
+2026-12-24T02:58:25.3453217Z ⚠️  cilium-health validation failed: "cilium-agent 'kube-system/cilium-h646v': connectivity to path 'kind-worker2.health-endpoint.secondary-addresses[*].icmp.status' is unhealthy: 'Connection timed out'", retrying...
+2026-12-24T02:58:26.4742998Z ⚠️  cilium-health validation failed: "cilium-agent 'kube-system/cilium-h646v': connectivity to path 'kind-worker2.health-endpoint.secondary-addresses[*].icmp.status' is unhealthy: 'Connection timed out'", retrying...
+2026-12-24T02:58:27.5465924Z ⚠️  cilium-health validation failed: "cilium-agent 'kube-system/cilium-h646v': connectivity to path 'kind-worker2.health-endpoint.secondary-addresses[*].icmp.status' is unhealthy: 'Connection timed out'", retrying...
+2026-12-24T02:58:28.6219828Z ⚠️  cilium-health validation failed: "cilium-agent 'kube-system/cilium-h646v': connectivity to path 'kind-worker2.health-endpoint.secondary-addresses[*].icmp.status' is unhealthy: 'Connection timed out'", retrying...
+2026-12-24T02:58:29.7414022Z ⚠️  cilium-health validation failed: "cilium-agent 'kube-system/cilium-h646v': connectivity to path 'kind-worker2.health-endpoint.secondary-addresses[*].icmp.status' is unhealthy: 'Connection timed out'", retrying...
+2026-12-24T02:58:30.8317491Z ⚠️  cilium-health validation failed: "cilium-agent 'kube-system/cilium-h646v': connectivity to path 'kind-worker2.health-endpoint.secondary-addresses[*].icmp.status' is unhealthy: 'Connection timed out'", retrying...
+2026-12-24T02:58:31.9038708Z ⚠️  cilium-health validation failed: "cilium-agent 'kube-system/cilium-h646v': connectivity to path 'kind-worker2.health-endpoint.secondary-addresses[*].icmp.status' is unhealthy: 'Connection timed out'", retrying...
+2026-12-24T02:58:32.9838182Z ⚠️  cilium-health validation failed: "cilium-agent 'kube-system/cilium-h646v': connectivity to path 'kind-worker2.health-endpoint.secondary-addresses[*].icmp.status' is unhealthy: 'Connection timed out'", retrying...
+2026-12-24T02:58:34.0500541Z ⚠️  cilium-health validation failed: "cilium-agent 'kube-system/cilium-h646v': connectivity to path 'kind-worker2.health-endpoint.secondary-addresses[*].icmp.status' is unhealthy: 'Connection timed out'", retrying...
+2026-12-24T02:58:34.7694244Z [=] [cilium-test-1] Skipping test [egress-gateway-multigateway] [13/24] (Feature enable-egress-gateway is disabled)
+2026-12-24T02:58:34.7695657Z [=] [cilium-test-1] Skipping test [east-west-loadbalancing-with-l7-ingress-policy] [14/24] (requires Cilium version >=1.21.0 but running 1.19.12)
+2026-12-24T02:58:34.7746375Z ............
+2026-12-24T02:58:34.7746825Z [=] [cilium-test-4] Test [to-entities-world-port-range] [7/22]
+2026-12-24T02:58:35.2414145Z ...⚠️  cilium-health validation failed: "cilium-agent 'kube-system/cilium-h646v': connectivity to path 'kind-worker2.health-endpoint.secondary-addresses[*].icmp.status' is unhealthy: 'Connection timed out'", retrying...
+2026-12-24T02:58:36.4001798Z ..⚠️  cilium-health validation failed: "cilium-agent 'kube-system/cilium-h646v': connectivity to path 'kind-worker2.health-endpoint.secondary-addresses[*].icmp.status' is unhealthy: 'Connection timed out'", retrying...
+2026-12-24T02:58:37.4763276Z ⚠️  cilium-health validation failed: "cilium-agent 'kube-system/cilium-h646v': connectivity to path 'kind-worker2.health-endpoint.secondary-addresses[*].icmp.status' is unhealthy: 'Connection timed out'", retrying...
+2026-12-24T02:58:38.6974002Z .⚠️  cilium-health validation failed: "cilium-agent 'kube-system/cilium-h646v': connectivity to path 'kind-worker2.health-endpoint.secondary-addresses[*].icmp.status' is unhealthy: 'Connection timed out'", retrying...
+2026-12-24T02:58:39.7723450Z ⚠️  cilium-health validation failed: "cilium-agent 'kube-system/cilium-h646v': connectivity to path 'kind-worker2.health-endpoint.secondary-addresses[*].icmp.status' is unhealthy: 'Connection timed out'", retrying...
+2026-12-24T02:58:40.8718822Z ..⚠️  cilium-health validation failed: "cilium-agent 'kube-system/cilium-h646v': connectivity to path 'kind-worker2.health-endpoint.secondary-addresses[*].icmp.status' is unhealthy: 'Connection timed out'", retrying...
+2026-12-24T02:58:41.9351369Z ⚠️  cilium-health validation failed: "cilium-agent 'kube-system/cilium-h646v': connectivity to path 'kind-worker2.health-endpoint.secondary-addresses[*].icmp.status' is unhealthy: 'Connection timed out'", retrying...
+2026-12-24T02:58:42.9958846Z .⚠️  cilium-health validation failed: "cilium-agent 'kube-system/cilium-h646v': connectivity to path 'kind-worker2.health-endpoint.secondary-addresses[*].icmp.status' is unhealthy: 'Connection timed out'", retrying...
+2026-12-24T02:58:44.0666539Z ⚠️  cilium-health validation failed: "cilium-agent 'kube-system/cilium-h646v': connectivity to path 'kind-worker2.health-endpoint.secondary-addresses[*].icmp.status' is unhealthy: 'Connection timed out'", retrying...
+2026-12-24T02:58:45.1388838Z ..⚠️  cilium-health validation failed: "cilium-agent 'kube-system/cilium-h646v': connectivity to path 'kind-worker2.health-endpoint.secondary-addresses[*].icmp.status' is unhealthy: 'Connection timed out'", retrying...
+2026-12-24T02:58:46.2123506Z ⚠️  cilium-health validation failed: "cilium-agent 'kube-system/cilium-h646v': connectivity to path 'kind-worker2.health-endpoint.secondary-addresses[*].icmp.status' is unhealthy: 'Connection timed out'", retrying...
+2026-12-24T02:58:57.6276817Z .......
+2026-12-24T02:59:08.5173486Z [=] [cilium-test-5] Test [health] [12/27]
+2026-12-24T03:02:39.7123032Z ##[error]Process completed with exit code 1.
+2026-12-24T03:02:40.6233189Z ##[group]Run ./.github/actions/post-logic
+2026-12-24T03:02:40.6245705Z ##[endgroup]
+2026-12-24T03:02:46.0505379Z ##[endgroup]
+2026-12-24T03:02:46.0552202Z ##[group]Run echo "=== Retrieve cluster state ==="
+2026-12-24T03:02:46.0603519Z ##[endgroup]
+2026-12-24T03:03:53.4879114Z ##[group]Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+2026-12-24T03:03:53.4890328Z ##[endgroup]
+2026-12-24T03:03:57.4139051Z ##[group]Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+2026-12-24T03:03:57.4155745Z ##[endgroup]
+2026-12-24T03:03:58.9893907Z ##[group]Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+2026-12-24T03:03:58.9907481Z ##[endgroup]
+2026-12-24T03:04:00.5026386Z ##[group]Run aanm/junit2md@332ebf0fddd34e91b03a832cfafaa826306558f9
+2026-12-24T03:04:00.5043176Z ##[endgroup]
+2026-12-24T03:04:00.8867709Z Post job cleanup.
+2026-12-24T03:04:00.8948244Z Post job cleanup.
+2026-12-24T03:04:00.9204754Z Post job cleanup.
+2026-12-24T03:04:00.9506750Z Post job cleanup.
+2026-12-24T03:04:00.9584091Z Post job cleanup.
+2026-12-24T03:04:00.9903420Z Post job cleanup.
+2026-12-24T03:04:00.9985366Z Post job cleanup.
+2026-12-24T03:04:01.0324484Z Post job cleanup.
+2026-12-24T03:04:01.0604893Z Post job cleanup.
+2026-12-24T03:04:01.0652537Z Post job cleanup.
+2026-12-24T03:04:01.0899597Z Post job cleanup.
+2026-12-24T03:04:01.0968700Z Post job cleanup.
+2026-12-24T03:04:01.1230772Z Post job cleanup.
+2026-12-24T03:04:01.1475115Z Post job cleanup.
+2026-12-24T03:04:01.1534597Z Post job cleanup.
+2026-12-24T03:04:01.1771919Z Post job cleanup.
+2026-12-24T03:04:01.1843604Z Post job cleanup.
+2026-12-24T03:04:01.2131331Z Post job cleanup.
+2026-12-24T03:04:01.2408152Z Post job cleanup.
+2026-12-24T03:04:01.2503719Z Post job cleanup.
+2026-12-24T03:04:01.5144267Z Post job cleanup.
+2026-12-24T03:04:01.7785777Z Post job cleanup.
+2026-12-24T03:04:01.8075834Z Post job cleanup.
+2026-12-24T03:04:01.8356508Z Post job cleanup.
+2026-12-24T03:04:01.8626115Z Post job cleanup.
+2026-12-24T03:04:01.8868131Z Post job cleanup.
+2026-12-24T03:04:01.9048870Z Post job cleanup.
+2026-12-24T03:04:01.9195106Z Post job cleanup.
+2026-12-24T03:04:01.9276669Z Post job cleanup.
+2026-12-24T03:04:02.1263510Z Removing includeIf entries pointing to credentials config files
+2026-12-24T03:04:02.1270480Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-24T03:04:02.1308470Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-24T03:04:02.1725115Z Post job cleanup.
+2026-12-24T03:04:02.2978666Z [Workflow Telemetry] Finishing ...
+2026-12-24T03:04:02.2987875Z (node:7286) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-24T03:04:02.2989107Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-24T03:04:05.1415830Z [Workflow Telemetry] Finishing step tracer ...
+2026-12-24T03:04:05.1416419Z [Workflow Telemetry] Finished step tracer
+2026-12-24T03:04:05.1416995Z [Workflow Telemetry] Reporting step tracer result ...
+2026-12-24T03:04:05.1419377Z [Workflow Telemetry] Reported step tracer result
+2026-12-24T03:04:05.1421214Z [Workflow Telemetry] Reporting all content ...
+2026-12-24T03:04:05.1441837Z [Workflow Telemetry] Reporting all content completed
+2026-12-24T03:04:05.1442790Z [Workflow Telemetry] Finish completed
+2026-12-24T03:04:05.1630808Z Cleaning up orphan processes

@@ -1,0 +1,96 @@
+﻿2026-12-24T02:35:01.3415632Z Current runner version: '2.338.0'
+2026-12-24T02:35:01.3420867Z Runner name: 'Incredibuild-run-159117037224'
+2026-12-24T02:35:01.3421601Z Runner group name: 'Default'
+2026-12-24T02:35:01.3422577Z Machine name: 'rf4di45uv44c4'
+2026-12-24T02:35:01.3424873Z ##[group]GITHUB_TOKEN Permissions
+2026-12-24T02:35:01.3426638Z Contents: read
+2026-12-24T02:35:01.3427548Z Metadata: read
+2026-12-24T02:35:01.3428076Z ##[endgroup]
+2026-12-24T02:35:01.3429771Z Secret source: Actions
+2026-12-24T02:35:01.3430695Z Cache mode: write
+2026-12-24T02:35:01.3431414Z Prepare workflow directory
+2026-12-24T02:35:01.3782529Z Prepare all required actions
+2026-12-24T02:35:02.9531437Z ##[group]Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+2026-12-24T02:35:02.9549785Z ##[endgroup]
+2026-12-24T02:35:04.7972984Z ##[group]Run rustup target add x86_64-unknown-linux-gnu
+2026-12-24T02:35:04.8393871Z ##[endgroup]
+2026-12-24T02:35:12.4610120Z ##[group]Run Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0
+2026-12-24T02:35:12.4613694Z ##[endgroup]
+2026-12-24T02:35:27.0392388Z ##[group]Run cargo --config "/actions-runner/_work/nushell/nushell/.cargo/ci.toml"  build --workspace --all-targets  --profile ci
+2026-12-24T02:35:27.0393091Z [36;1mcargo --config "/actions-runner/_work/nushell/nushell/.cargo/ci.toml"  build --workspace --all-targets  --profile ci[0m
+2026-12-24T02:35:27.0460282Z shell: /usr/bin/bash -e {0}
+2026-12-24T02:35:27.0460479Z env:
+2026-12-24T02:35:27.0460598Z   NU_BUILD_PR: 
+2026-12-24T02:35:27.0460722Z   NU_LOG_LEVEL: DEBUG
+2026-12-24T02:35:27.0460872Z   NU_TEST_SKIP_DEPS_BUILD: true
+2026-12-24T02:35:27.0461024Z   NUSHELL_CARGO_PROFILE: ci
+2026-12-24T02:35:27.0461176Z   build-target: x86_64-unknown-linux-gnu
+2026-12-24T02:35:27.0461377Z   working-directory: /actions-runner/_work/nushell/nushell
+2026-12-24T02:35:27.0461604Z   cargo-options: --workspace --all-targets
+2026-12-24T02:35:27.0461764Z   profile: ci
+2026-12-24T02:35:27.0461965Z   CACHE_ON_FAILURE: false
+2026-12-24T02:35:27.0462099Z   CARGO_INCREMENTAL: 0
+2026-12-24T02:35:27.0462266Z ##[endgroup]
+2026-12-24T02:36:23.5549339Z ##[group]Run cargo --config "/actions-runner/_work/nushell/nushell/.cargo/ci.toml" test --workspace --all-targets --profile ci
+2026-12-24T02:36:23.5549866Z [36;1mcargo --config "/actions-runner/_work/nushell/nushell/.cargo/ci.toml" test --workspace --all-targets --profile ci[0m
+2026-12-24T02:36:23.5617157Z shell: /usr/bin/bash -e {0}
+2026-12-24T02:36:23.5617385Z env:
+2026-12-24T02:36:23.5617558Z   NU_BUILD_PR: 
+2026-12-24T02:36:23.5617748Z   NU_LOG_LEVEL: DEBUG
+2026-12-24T02:36:23.5617955Z   NU_TEST_SKIP_DEPS_BUILD: true
+2026-12-24T02:36:23.5618183Z   NUSHELL_CARGO_PROFILE: ci
+2026-12-24T02:36:23.5618403Z   build-target: x86_64-unknown-linux-gnu
+2026-12-24T02:36:23.5618697Z   working-directory: /actions-runner/_work/nushell/nushell
+2026-12-24T02:36:23.5619007Z   cargo-options: --workspace --all-targets
+2026-12-24T02:36:23.5619424Z   profile: ci
+2026-12-24T02:36:23.5619881Z   CACHE_ON_FAILURE: false
+2026-12-24T02:36:23.5620478Z   CARGO_INCREMENTAL: 0
+2026-12-24T02:36:23.5620763Z ##[endgroup]
+2026-12-24T02:37:22.1965648Z test commands::try_::try_wont_generate_extra_output ... ok
+2026-12-24T02:37:22.1965804Z 
+2026-12-24T02:37:22.1965963Z group deps[echo_env_mixed, relay], running 2 tests
+2026-12-24T02:37:22.2063105Z out
+2026-12-24T02:37:22.2063284Z out
+2026-12-24T02:37:22.2068666Z test commands::redirection::stderr_pipe_into_external_leaves_stdout_alone::case_1_external ... ok
+2026-12-24T02:37:22.2069098Z test commands::redirection::stderr_pipe_into_external_leaves_stdout_alone::case_2_run_external ... ok
+2026-12-24T02:37:22.2069320Z 
+2026-12-24T02:37:22.2069406Z group deps[echo_env_stderr_fail], running 2 tests
+2026-12-24T02:37:22.2205773Z test commands::redirection::redirection_stderr_with_failed_program ... ok
+2026-12-24T02:37:22.2206164Z test commands::try_::failing_external_stderr_follows_stderr_redirection ... ok
+2026-12-24T02:37:22.2211273Z 
+2026-12-24T02:37:22.2211560Z failures:
+2026-12-24T02:37:22.2211684Z 
+2026-12-24T02:37:22.2211941Z ---- deps[nu] - commands::run_external::interrupt_ends_waiting_for_a_pipe_left_open::case_3_lines stdout ----
+2026-12-24T02:37:22.2212241Z 
+2026-12-24T02:37:22.2212439Z thread 'kitest-worker-17' (763) panicked at crates/nu-command/tests/commands/run_external.rs:775:5:
+2026-12-24T02:37:22.2212770Z "" does not contain "Operation interrupted"
+2026-12-24T02:37:22.2213041Z note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+2026-12-24T02:37:22.2214030Z 
+2026-12-24T02:37:22.2214040Z 
+2026-12-24T02:37:22.2214345Z failures:
+2026-12-24T02:37:22.2214686Z     deps[nu]: commands::run_external::interrupt_ends_waiting_for_a_pipe_left_open::case_3_lines
+2026-12-24T02:37:22.2214904Z 
+2026-12-24T02:37:22.2215088Z test result: FAILED. 6642 passed; 1 failed; 36 ignored; 0 filtered out; across 49 groups, finished in 38.74s
+2026-12-24T02:37:22.2215320Z 
+2026-12-24T02:37:22.2495503Z error: test failed, to rerun pass `-p nu-command --test tests`
+2026-12-24T02:37:22.2495810Z 
+2026-12-24T02:37:22.2495890Z Caused by:
+2026-12-24T02:37:22.2496626Z   process didn't exit successfully: `/actions-runner/_work/nushell/nushell/target/ci/deps/tests-1833740064f5c57f` (exit status: 1)
+2026-12-24T02:37:22.2677136Z ##[error]Process completed with exit code 1.
+2026-12-24T02:37:22.2808769Z Post job cleanup.
+2026-12-24T02:37:22.3523243Z [command]/usr/bin/git version
+2026-12-24T02:37:22.3565046Z git version 2.55.0
+2026-12-24T02:37:22.3586913Z Temporarily overriding HOME='/actions-runner/_work/_temp/0991ab0d-1f8c-4d8c-845c-99e8756e4314' before making global git config changes
+2026-12-24T02:37:22.3587553Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-24T02:37:22.3591442Z [command]/usr/bin/git config --global --add safe.directory /actions-runner/_work/nushell/nushell
+2026-12-24T02:37:22.3624362Z Removing SSH command configuration
+2026-12-24T02:37:22.3630553Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-24T02:37:22.3662866Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-24T02:37:22.3883162Z Removing HTTP extra header
+2026-12-24T02:37:22.3884776Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-24T02:37:22.3919292Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-24T02:37:22.4406563Z /github/runner_temp/git-credentials-988d0bff-d54e-4d9e-aa03-d16e5f2733cc.config
+2026-12-24T02:37:22.4415191Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-988d0bff\-d54e\-4d9e\-aa03\-d16e5f2733cc\.config
+2026-12-24T02:37:22.4451170Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-24T02:37:22.4636947Z Removing credentials config '/actions-runner/_work/_temp/git-credentials-988d0bff-d54e-4d9e-aa03-d16e5f2733cc.config'
+2026-12-24T02:37:22.4807332Z Cleaning up orphan processes

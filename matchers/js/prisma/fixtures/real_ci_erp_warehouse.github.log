@@ -1,0 +1,196 @@
+﻿2026-10-06T06:49:44.0389235Z Current runner version: '2.337.0'
+2026-10-06T06:49:44.0609688Z ##[group]Runner Image Provisioner
+2026-10-06T06:49:44.0611108Z Hosted Compute Agent
+2026-10-06T06:49:44.0612182Z Version: 20260901.588
+2026-10-06T06:49:44.0613807Z Commit: f88ec8081b781fac6c440065ac7ff9e710ce3d0b
+2026-10-06T06:49:44.0615134Z Build Date: 2026-09-01T19:56:44Z
+2026-10-06T06:49:44.0616481Z Worker ID: {cc3528e6-64a6-4be4-abda-812514a1d8f1}
+2026-10-06T06:49:44.0617696Z Azure Region: eastus
+2026-10-06T06:50:10.5701244Z   token: ***
+2026-10-06T06:50:10.5701467Z   ssh-strict: true
+2026-10-06T06:50:10.5701682Z   ssh-user: git
+2026-10-06T06:50:10.5701901Z   persist-credentials: true
+2026-10-06T06:50:10.5702137Z   clean: true
+2026-10-06T06:50:10.5702358Z   sparse-checkout-cone-mode: true
+2026-10-06T06:50:10.5702612Z   fetch-depth: 1
+2026-10-06T06:50:10.5702815Z   fetch-tags: false
+2026-10-06T06:50:10.5703030Z   show-progress: true
+2026-10-06T06:50:10.5703457Z   lfs: false
+2026-10-06T06:50:10.5703657Z   submodules: false
+2026-10-06T06:50:10.5703875Z   set-safe-directory: true
+2026-10-06T06:50:10.5704132Z   allow-unsafe-pr-checkout: false
+2026-10-06T06:50:10.5704638Z env:
+2026-10-06T06:50:10.5705118Z   DATABASE_URL: ***localhost:5432/erp_warehouse_cov
+2026-10-06T06:50:10.5705477Z   JWT_SECRET: cov-test-secret-not-for-production
+2026-10-06T06:50:10.5705807Z ##[endgroup]
+2026-10-06T06:50:10.6951423Z Syncing repository: fathonialimukti/erp-warehouse
+2026-10-06T06:50:10.6957369Z ##[group]Getting Git version info
+2026-10-06T06:50:10.6958115Z Working directory is '/home/runner/work/erp-warehouse/erp-warehouse'
+2026-10-06T06:50:10.6959087Z [command]/usr/bin/git version
+2026-10-06T06:50:10.7078637Z git version 2.55.0
+2026-10-06T06:50:10.7131555Z ##[endgroup]
+2026-10-06T06:50:10.7145948Z Temporarily overriding HOME='/home/runner/work/_temp/4e625528-5241-4b78-8415-26847fe372e9' before making global git config changes
+2026-10-06T06:50:10.7150755Z Adding repository directory to the temporary git global config as a safe directory
+2026-10-06T06:50:10.7194966Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/erp-warehouse/erp-warehouse
+2026-10-06T06:50:10.7277688Z Deleting the contents of '/home/runner/work/erp-warehouse/erp-warehouse'
+2026-10-06T06:50:10.7279224Z ##[group]Initializing the repository
+2026-10-06T06:50:10.7280122Z [command]/usr/bin/git init /home/runner/work/erp-warehouse/erp-warehouse
+2026-10-06T06:50:10.7464810Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-10-06T06:50:10.7541352Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-10-06T06:50:10.7563834Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-10-06T06:50:10.7564596Z hint: call:
+2026-10-06T06:50:10.7564941Z hint:
+2026-10-06T06:50:10.7565423Z hint: 	git config --global init.defaultBranch <name>
+2026-10-06T06:50:10.7565991Z hint:
+2026-10-06T06:50:10.7566513Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-10-06T06:50:10.7567401Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-10-06T06:50:10.7568133Z hint:
+2026-10-06T06:50:10.7568609Z hint: 	git branch -m <name>
+2026-10-06T06:50:10.7569046Z hint:
+2026-10-06T06:50:10.7569722Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-10-06T06:50:10.7570821Z Initialized empty Git repository in /home/runner/work/erp-warehouse/erp-warehouse/.git/
+2026-10-06T06:50:10.7573025Z [command]/usr/bin/git remote add origin https://github.com/fathonialimukti/erp-warehouse
+2026-10-06T06:50:10.7575127Z ##[endgroup]
+2026-10-06T06:50:10.7575885Z ##[group]Disabling automatic garbage collection
+2026-10-06T06:50:10.7576575Z [command]/usr/bin/git config --local gc.auto 0
+2026-10-06T06:50:10.7578011Z ##[endgroup]
+2026-10-06T06:50:10.7578681Z ##[group]Setting up auth
+2026-10-06T06:50:10.7579429Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-10-06T06:50:10.7589775Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-10-06T06:50:10.8348928Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-10-06T06:50:10.8353869Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-10-06T06:50:10.8510713Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-10-06T06:50:10.8552337Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-10-06T06:50:10.8821122Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-10-06T06:50:10.8867598Z ##[endgroup]
+2026-10-06T06:50:10.8869015Z ##[group]Fetching the repository
+2026-10-06T06:50:10.8879640Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +fbfaff84254b97bef68989724ca4ff55566a911a:refs/remotes/pull/29/merge
+2026-10-06T06:50:11.4420920Z From https://github.com/fathonialimukti/erp-warehouse
+2026-10-06T06:50:11.4424461Z  * [new ref]         fbfaff84254b97bef68989724ca4ff55566a911a -> pull/29/merge
+2026-10-06T06:50:11.4427681Z ##[endgroup]
+2026-10-06T06:50:11.4428596Z ##[group]Determining the checkout info
+2026-10-06T06:50:11.4430348Z ##[endgroup]
+2026-10-06T06:50:11.4431046Z [command]/usr/bin/git sparse-checkout disable
+2026-10-06T06:50:11.4484612Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-10-06T06:50:11.4525113Z ##[group]Checking out the ref
+2026-10-06T06:50:11.4526163Z [command]/usr/bin/git checkout --progress --force refs/remotes/pull/29/merge
+2026-10-06T06:50:11.5545275Z Note: switching to 'refs/remotes/pull/29/merge'.
+2026-10-06T06:50:11.5549025Z 
+2026-10-06T06:50:11.5554209Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-10-06T06:50:11.5555360Z changes and commit them, and you can discard any commits you make in this
+2026-10-06T06:50:11.5558644Z state without impacting any branches by switching back to a branch.
+2026-10-06T06:50:11.5559165Z 
+2026-10-06T06:50:11.5559790Z If you want to create a new branch to retain commits you create, you may
+2026-10-06T06:50:11.5560524Z do so (now or later) by using -c with the switch command. Example:
+2026-10-06T06:50:11.5560967Z 
+2026-10-06T06:50:11.5561154Z   git switch -c <new-branch-name>
+2026-10-06T06:50:11.5561448Z 
+2026-10-06T06:50:11.5561619Z Or undo this operation with:
+2026-10-06T06:50:11.5561876Z 
+2026-10-06T06:50:11.5562026Z   git switch -
+2026-10-06T06:50:11.5562251Z 
+2026-10-06T06:50:11.5562635Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-10-06T06:50:11.5563531Z 
+2026-10-06T06:50:11.5564158Z HEAD is now at fbfaff8 Merge fc78e2199da37ecc08cf7d55c4be47cdc8a6c4f6 into fc8d70a189cfc320121918d87c2dcceafa1f98ab
+2026-10-06T06:50:11.5575815Z ##[endgroup]
+2026-10-06T06:50:11.5627285Z [command]/usr/bin/git log -1 --format=%H
+2026-10-06T06:50:11.5657666Z fbfaff84254b97bef68989724ca4ff55566a911a
+2026-10-06T06:50:11.5919035Z ##[group]Run oven-sh/setup-bun@v2
+2026-10-06T06:50:11.5919357Z with:
+2026-10-06T06:50:11.5919568Z   bun-version: latest
+2026-10-06T06:50:11.5919808Z   no-cache: false
+2026-10-06T06:50:11.5922334Z   token: ***
+2026-10-06T06:50:11.5922537Z env:
+2026-10-06T06:50:11.5922961Z   DATABASE_URL: ***localhost:5432/erp_warehouse_cov
+2026-10-06T06:50:11.5923523Z   JWT_SECRET: cov-test-secret-not-for-production
+2026-10-06T06:50:11.5923836Z ##[endgroup]
+2026-10-06T06:50:12.1038244Z Downloading a new version of Bun: https://github.com/oven-sh/bun/releases/download/bun-v1.4.2/bun-linux-x64.zip
+2026-10-06T06:50:12.4200469Z [command]/usr/bin/unzip -o -q /home/runner/work/_temp/a425ca50-79d4-4a89-b284-45f2e70e71e1.zip
+2026-10-06T06:50:13.0255931Z [command]/home/runner/.bun/bin/bun --revision
+2026-10-06T06:50:13.0317646Z 1.4.2+744846f84
+2026-10-06T06:50:13.0492045Z ##[group]Run bun install --frozen-lockfile
+2026-10-06T06:50:13.0492514Z [36;1mbun install --frozen-lockfile[0m
+2026-10-06T06:50:13.0712690Z shell: /usr/bin/bash -e {0}
+2026-10-06T06:50:13.0713086Z env:
+2026-10-06T06:50:13.0714038Z   DATABASE_URL: ***localhost:5432/erp_warehouse_cov
+2026-10-06T06:50:13.0714568Z   JWT_SECRET: cov-test-secret-not-for-production
+2026-10-06T06:50:13.0715021Z ##[endgroup]
+2026-10-06T06:50:13.0864301Z bun install v1.4.2 (744846f84)
+2026-10-06T06:50:23.9169532Z 
+2026-10-06T06:50:23.9170256Z $ husky
+2026-10-06T06:50:23.9713631Z 
+2026-10-06T06:50:23.9714404Z + @commitlint/cli@20.5.3
+2026-10-06T06:50:23.9715140Z + @commitlint/config-conventional@20.5.3
+2026-10-06T06:50:23.9715714Z + @trpc/server@11.18.0
+2026-10-06T06:50:23.9716214Z + husky@9.1.7
+2026-10-06T06:50:23.9716624Z + lint-staged@16.4.0
+2026-10-06T06:50:23.9717075Z + prettier@3.9.4
+2026-10-06T06:50:23.9717490Z + turbo@2.10.8
+2026-10-06T06:50:23.9718071Z + typescript@6.0.3
+2026-10-06T06:50:23.9723901Z 
+2026-10-06T06:50:23.9733851Z 1127 packages installed [10.89s]
+2026-10-06T06:50:23.9845489Z ##[group]Run bunx prisma migrate deploy
+2026-10-06T06:50:23.9878239Z [36;1mbunx prisma migrate deploy[0m
+2026-10-06T06:50:23.9964671Z shell: /usr/bin/bash -e {0}
+2026-10-06T06:50:23.9965093Z env:
+2026-10-06T06:50:23.9965844Z   DATABASE_URL: ***localhost:5432/erp_warehouse_cov
+2026-10-06T06:50:23.9966473Z   JWT_SECRET: cov-test-secret-not-for-production
+2026-10-06T06:50:23.9966996Z ##[endgroup]
+2026-10-06T06:50:25.4784805Z Loaded Prisma config from prisma.config.ts.
+2026-10-06T06:50:25.4803762Z 
+2026-10-06T06:50:25.6707585Z Prisma schema loaded from src/prisma/schema.prisma.
+2026-10-06T06:50:25.6874978Z Datasource "db": PostgreSQL database "erp_warehouse_cov", schema "public" at "localhost:5432"
+2026-10-06T06:50:25.7740035Z 
+2026-10-06T06:50:25.7740977Z 6 migrations found in prisma/migrations
+2026-10-06T06:50:25.7741801Z 
+2026-10-06T06:50:25.8704289Z Applying migration `00000000000000_init`
+2026-10-06T06:50:25.8831301Z Error: P3018
+2026-10-06T06:50:25.8845322Z 
+2026-10-06T06:50:25.8848386Z A migration failed to apply. New migrations cannot be applied before the error is recovered from. Read more about how to resolve migration issues in a production database: https://pris.ly/d/migrate-resolve
+2026-10-06T06:50:25.8849975Z 
+2026-10-06T06:50:25.8850299Z Migration name: 00000000000000_init
+2026-10-06T06:50:25.8851360Z 
+2026-10-06T06:50:25.8851749Z Database error code: 0A000
+2026-10-06T06:50:25.8852155Z 
+2026-10-06T06:50:25.8852388Z Database error:
+2026-10-06T06:50:25.8853057Z ERROR: extension "vector" is not available
+2026-10-06T06:50:25.8854491Z DETAIL: Could not open extension control file "/usr/share/postgresql/16/extension/vector.control": No such file or directory.
+2026-10-06T06:50:25.8855848Z HINT: The extension must first be installed on the system where PostgreSQL is running.
+2026-10-06T06:50:25.8856541Z 
+2026-10-06T06:50:25.8859812Z DbError { severity: "ERROR", parsed_severity: Some(Error), code: SqlState(E0A000), message: "extension \"vector\" is not available", detail: Some("Could not open extension control file \"/usr/share/postgresql/16/extension/vector.control\": No such file or directory."), hint: Some("The extension must first be installed on the system where PostgreSQL is running."), position: None, where_: None, schema: None, table: None, column: None, datatype: None, constraint: None, file: Some("extension.c"), line: Some(673), routine: Some("parse_extension_control_file") }
+2026-10-06T06:50:25.8863021Z 
+2026-10-06T06:50:25.8863410Z 
+2026-10-06T06:50:25.9016815Z ##[error]Process completed with exit code 1.
+2026-10-06T06:50:25.9095619Z ##[group]Run actions/upload-artifact@v4
+2026-10-06T06:50:25.9095930Z with:
+2026-10-06T06:50:25.9096134Z   name: server-coverage
+2026-10-06T06:50:25.9096376Z   path: apps/server/coverage/
+2026-10-06T06:50:25.9096631Z   retention-days: 7
+2026-10-06T06:50:25.9096851Z   if-no-files-found: warn
+2026-10-06T06:50:25.9097085Z   compression-level: 6
+2026-10-06T06:50:25.9097308Z   overwrite: false
+2026-10-06T06:50:25.9097526Z   include-hidden-files: false
+2026-10-06T06:50:25.9097777Z env:
+2026-10-06T06:50:25.9098279Z   DATABASE_URL: ***localhost:5432/erp_warehouse_cov
+2026-10-06T06:50:25.9098641Z   JWT_SECRET: cov-test-secret-not-for-production
+2026-10-06T06:50:25.9098946Z ##[endgroup]
+2026-10-06T06:50:26.0892014Z (node:2612) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-10-06T06:50:26.0894112Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-10-06T06:50:26.0951638Z ##[warning]No files were found with the provided path: apps/server/coverage/. No artifacts will be uploaded.
+2026-10-06T06:50:26.1151321Z ##[group]Run if [ -f apps/server/coverage/coverage-summary.json ]; then
+2026-10-06T06:50:26.1152197Z [36;1mif [ -f apps/server/coverage/coverage-summary.json ]; then[0m
+2026-10-06T06:50:26.1152898Z [36;1m  echo "## Server Coverage" >> $GITHUB_STEP_SUMMARY[0m
+2026-10-06T06:50:26.1154109Z [36;1m  cat apps/server/coverage/coverage-summary.json | jq -r '[0m
+2026-10-06T06:50:26.1154780Z [36;1m    "| Metric | % Covered |\n|---|---|\n" +[0m
+2026-10-06T06:50:26.1155325Z [36;1m    (.total.lines.pct | "lines | \(.)%") +[0m
+2026-10-06T06:50:26.1155907Z [36;1m    (.total.functions.pct | "functions | \(.)%") +[0m
+2026-10-06T06:50:26.1156530Z [36;1m    (.total.statements.pct | "statements | \(.)%") +[0m
+2026-10-06T06:50:26.1157159Z [36;1m    (.total.branches.pct | "branches | \(.)%")[0m
+2026-10-06T06:50:26.1157685Z [36;1m  ' >> $GITHUB_STEP_SUMMARY[0m
+2026-10-06T06:50:26.1158104Z [36;1mfi[0m
+2026-10-06T06:50:28.9960049Z 48d0fb4a1f30ab6f8e23e981905ff4d57befee01e84e17db0ea93f2dd6b10ae0
+2026-10-06T06:50:28.9990539Z Remove container network: github_network_1b0abcb79b0f450eab519d2821b17729
+2026-10-06T06:50:28.9996073Z ##[command]/usr/bin/docker network rm github_network_1b0abcb79b0f450eab519d2821b17729
+2026-10-06T06:50:29.0740413Z github_network_1b0abcb79b0f450eab519d2821b17729
+2026-10-06T06:50:29.0812553Z Cleaning up orphan processes
+2026-10-06T06:50:29.1305588Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

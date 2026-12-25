@@ -1,0 +1,318 @@
+﻿2026-12-24T07:24:20.9914476Z Current runner version: '2.338.2'
+2026-12-24T07:24:20.9940585Z ##[group]Runner Image Provisioner
+2026-12-24T07:24:20.9941517Z Hosted Compute Agent
+2026-12-24T07:24:20.9942203Z Version: 20261111.635
+2026-12-24T07:24:20.9942860Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-24T07:24:20.9943632Z Build Date: 2026-11-11T01:49:01Z
+2026-12-24T07:24:20.9944331Z Worker ID: {e68926c4-3658-4f97-842f-088fd4a30dcd}
+2026-12-24T07:24:20.9945185Z Region: centralus
+2026-12-24T07:24:20.9945972Z Cloud: Azure
+2026-12-24T07:24:20.9946659Z ##[endgroup]
+2026-12-24T07:24:20.9948214Z ##[group]Operating System
+2026-12-24T07:24:20.9948903Z Ubuntu
+2026-12-24T07:24:20.9949418Z 24.04.5
+2026-12-24T07:24:20.9949918Z LTS
+2026-12-24T07:24:20.9950446Z ##[endgroup]
+2026-12-24T07:24:20.9950997Z ##[group]Runner Image
+2026-12-24T07:24:20.9951584Z Image: ubuntu-24.04
+2026-12-24T07:24:20.9952139Z Version: 20261129.29.1
+2026-12-24T07:24:20.9953379Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+2026-12-24T07:24:20.9954874Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+2026-12-24T07:24:20.9956013Z ##[endgroup]
+2026-12-24T07:24:20.9957228Z ##[group]GITHUB_TOKEN Permissions
+2026-12-24T07:24:20.9959331Z Contents: read
+2026-12-24T07:24:20.9959929Z Metadata: read
+2026-12-24T07:24:20.9960466Z ##[endgroup]
+2026-12-24T07:24:21.6208904Z ##[group] Inputs
+2026-12-24T07:24:21.6211667Z ##[endgroup]
+2026-12-24T07:24:21.7001948Z ##[group]Run actions/checkout@v6
+2026-12-24T07:24:21.7019794Z ##[endgroup]
+2026-12-24T07:24:21.9464508Z ##[group]Getting Git version info
+2026-12-24T07:24:21.9548299Z ##[endgroup]
+2026-12-24T07:24:21.9614107Z ##[group]Determining repository object format
+2026-12-24T07:24:21.9617315Z ##[endgroup]
+2026-12-24T07:24:21.9619068Z ##[group]Initializing the repository
+2026-12-24T07:24:21.9784334Z ##[endgroup]
+2026-12-24T07:24:21.9785287Z ##[group]Disabling automatic garbage collection
+2026-12-24T07:24:21.9817819Z ##[endgroup]
+2026-12-24T07:24:21.9819023Z ##[group]Setting up auth
+2026-12-24T07:24:22.0856257Z ##[endgroup]
+2026-12-24T07:24:22.0857507Z ##[group]Fetching the repository
+2026-12-24T07:24:26.8177002Z ##[endgroup]
+2026-12-24T07:24:26.8178444Z ##[group]Determining the checkout info
+2026-12-24T07:24:26.8181153Z ##[endgroup]
+2026-12-24T07:24:26.8284041Z ##[group]Checking out the ref
+2026-12-24T07:24:27.5093854Z ##[endgroup]
+2026-12-24T07:24:27.5419397Z ##[group]Run # Install dependencies and select files to check
+2026-12-24T07:24:27.5464773Z   PR: 70028
+2026-12-24T07:24:27.5465168Z ##[endgroup]
+2026-12-24T07:24:28.8096313Z Defaulting to user installation because normal site-packages is not writeable
+2026-12-24T07:24:29.6429782Z Collecting codespell
+2026-12-24T07:24:29.7230827Z   Downloading codespell-2.4.3-py3-none-any.whl.metadata (16 kB)
+2026-12-24T07:24:29.7485249Z Downloading codespell-2.4.3-py3-none-any.whl (340 kB)
+2026-12-24T07:24:29.7955681Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 340.7/340.7 kB 7.7 MB/s eta 0:00:00
+2026-12-24T07:24:30.0442481Z Installing collected packages: codespell
+2026-12-24T07:24:30.0724964Z Successfully installed codespell-2.4.3
+2026-12-24T07:24:31.4381627Z ##[group]Run # Run PHP-CS-Fixer
+2026-12-24T07:24:31.4382167Z [36;1m# Run PHP-CS-Fixer[0m
+2026-12-24T07:24:31.4382550Z [36;1mcp -a a b && cd b[0m
+2026-12-24T07:24:31.4383060Z [36;1m~/.composer/vendor/bin/php-cs-fixer fix --using-cache no --show-progress none[0m
+2026-12-24T07:24:31.4383552Z [36;1mcd ..[0m
+2026-12-24T07:24:31.4383834Z [36;1m[0m
+2026-12-24T07:24:31.4384235Z [36;1mif ! diff -qr --no-dereference a/ b/ >/dev/null; then[0m
+2026-12-24T07:24:31.4384909Z [36;1m  echo "::error::PHP-CS-Fixer found style issues. Please apply the patch below."[0m
+2026-12-24T07:24:31.4385483Z [36;1m  echo -e "\n \n git apply - <<'EOF_PATCH'"[0m
+2026-12-24T07:24:31.4386088Z [36;1m  diff -pru2 --no-dereference --color=always a/ b/ || true[0m
+2026-12-24T07:24:31.4386581Z [36;1m  echo -e "EOF_PATCH\n \n"[0m
+2026-12-24T07:24:31.4387027Z [36;1m  echo "Or run this single line to apply the same patch:"[0m
+2026-12-24T07:24:31.4387785Z [36;1m  echo -e "\n \n echo $(diff -pru2 --no-dereference a/ b/ | gzip -9 | base64 -w0) | base64 --decode | gunzip | git apply -v\n \n"[0m
+2026-12-24T07:24:31.4388457Z [36;1m  echo "Then commit the changes and push to your PR branch."[0m
+2026-12-24T07:24:31.4388858Z [36;1m  exit 1[0m
+2026-12-24T07:24:31.4389270Z [36;1mfi[0m
+2026-12-24T07:24:31.4420229Z shell: /usr/bin/bash -e {0}
+2026-12-24T07:24:31.4420688Z env:
+2026-12-24T07:24:31.4423511Z   GH_TOKEN: ***
+2026-12-24T07:24:31.4423852Z ##[endgroup]
+2026-12-24T07:24:31.6063682Z Unable to determine minimum PHP version supported by your project from composer.json: Failed to read file "composer.json".
+2026-12-24T07:24:31.6065160Z If you need help while solving warnings, ask at https://github.com/PHP-CS-Fixer/PHP-CS-Fixer/discussions/, we will help you!
+2026-12-24T07:24:31.6066443Z 
+2026-12-24T07:24:31.6188447Z PHP CS Fixer 3.95.33 Adalbertus by Fabien Potencier, Dariusz Ruminski and contributors.
+2026-12-24T07:24:31.6189272Z PHP runtime: 8.3.6
+2026-12-24T07:24:31.6192322Z Loaded config default from "/home/runner/work/symfony/symfony/b/.php-cs-fixer.dist.php".
+2026-12-24T07:24:31.6193205Z Running analysis on 3 cores with 10 files per process.
+2026-12-24T07:24:32.4205193Z 
+2026-12-24T07:24:32.4206127Z Fixed 0 of 3 files in 0.779 seconds, 22.00 MB memory used
+2026-12-24T07:24:32.5041367Z ##[group]Run # Run Twig-CS-Fixer
+2026-12-24T07:24:32.5041821Z [36;1m# Run Twig-CS-Fixer[0m
+2026-12-24T07:24:32.5042196Z [36;1mrm -rf b && cp -a a b && cd b[0m
+2026-12-24T07:24:32.5042636Z [36;1m~/.composer/vendor/bin/twig-cs-fixer fix --no-cache[0m
+2026-12-24T07:24:32.5043021Z [36;1mcd ..[0m
+2026-12-24T07:24:32.5043341Z [36;1m[0m
+2026-12-24T07:24:32.5043735Z [36;1mif ! diff -qr --no-dereference a/ b/ >/dev/null; then[0m
+2026-12-24T07:24:32.5044310Z [36;1m  echo "::error::Twig-CS-Fixer found style issues. Please apply the patch below."[0m
+2026-12-24T07:24:32.5044847Z [36;1m  echo -e "\n \n git apply - <<'EOF_PATCH'"[0m
+2026-12-24T07:24:32.5045288Z [36;1m  diff -pru2 --no-dereference --color=always a/ b/ || true[0m
+2026-12-24T07:24:32.5045966Z [36;1m  echo -e "EOF_PATCH\n \n"[0m
+2026-12-24T07:24:32.5046427Z [36;1m  echo "Or run this single line to apply the same patch:"[0m
+2026-12-24T07:24:32.5047239Z [36;1m  echo -e "\n \n echo $(diff -pru2 --no-dereference a/ b/ | gzip -9 | base64 -w0) | base64 --decode | gunzip | git apply -v\n \n"[0m
+2026-12-24T07:24:32.5047890Z [36;1m  echo "Then commit the changes and push to your PR branch."[0m
+2026-12-24T07:24:32.5048358Z [36;1m  exit 1[0m
+2026-12-24T07:24:32.5048651Z [36;1mfi[0m
+2026-12-24T07:24:32.5077875Z shell: /usr/bin/bash -e {0}
+2026-12-24T07:24:32.5078256Z env:
+2026-12-24T07:24:32.5081321Z   GH_TOKEN: ***
+2026-12-24T07:24:32.5081636Z ##[endgroup]
+2026-12-24T07:24:32.5761640Z 
+2026-12-24T07:24:32.5790701Z  [OK] Files linted: 0, notices: 0, warnings: 0, errors: 0                       
+2026-12-24T07:24:32.5791060Z 
+2026-12-24T07:24:32.5913610Z ##[group]Run # Run codespell
+2026-12-24T07:24:32.5914038Z [36;1m# Run codespell[0m
+2026-12-24T07:24:32.5914388Z [36;1mrm -rf b && cp -a a b && cd b[0m
+2026-12-24T07:24:32.5915072Z [36;1mcodespell -L invokable --check-filenames -w --skip='composer.lock,pnpm-lock.yaml,*.xlf,*/Symfony/Component/Intl/Resources/data/*' || true[0m
+2026-12-24T07:24:32.5915676Z [36;1mcd ..[0m
+2026-12-24T07:24:32.5916251Z [36;1m[0m
+2026-12-24T07:24:32.5916598Z [36;1mif ! diff -qr --no-dereference a/ b/ >/dev/null; then[0m
+2026-12-24T07:24:32.5917137Z [36;1m  echo "::error::PHP-CS-Fixer found typos. Please apply the patch below."[0m
+2026-12-24T07:24:32.5917639Z [36;1m  echo -e "\n \n git apply - <<'EOF_PATCH'"[0m
+2026-12-24T07:24:32.5918061Z [36;1m  diff -pru2 --no-dereference --color=always a/ b/ || true[0m
+2026-12-24T07:24:32.5918535Z [36;1m  echo -e "EOF_PATCH\n \n"[0m
+2026-12-24T07:24:32.5918929Z [36;1m  echo "Or run this single line to apply the same patch:"[0m
+2026-12-24T07:24:32.5919704Z [36;1m  echo -e "\n \n echo $(diff -pru2 --no-dereference a/ b/ | gzip -9 | base64 -w0) | base64 --decode | gunzip | git apply -v\n \n"[0m
+2026-12-24T07:24:32.5920342Z [36;1m  echo "Then commit the changes and push to your PR branch."[0m
+2026-12-24T07:24:32.5920789Z [36;1m  exit 1[0m
+2026-12-24T07:24:32.5921069Z [36;1mfi[0m
+2026-12-24T07:24:32.5948086Z shell: /usr/bin/bash -e {0}
+2026-12-24T07:24:32.5948442Z env:
+2026-12-24T07:24:32.5951214Z   GH_TOKEN: ***
+2026-12-24T07:24:32.5951557Z ##[endgroup]
+2026-12-24T07:24:32.7073742Z ./src/Symfony/Component/DependencyInjection/Tests/Compiler/AutowirePassTest.php:553: couldn ==> could, couldn't
+2026-12-24T07:24:32.7190022Z ##[group]Run # If a PR contains readonly classes, fail the job
+2026-12-24T07:24:32.7190551Z [36;1m# If a PR contains readonly classes, fail the job[0m
+2026-12-24T07:24:32.7190950Z [36;1mrm -rf b && cp -a a b && cd b[0m
+2026-12-24T07:24:32.7191565Z [36;1msed -i 's/^\(abstract \|final \)\?readonly class/\1class/' -- $(grep '^\(abstract \|final \)\?readonly class' src/ -rl) || true[0m
+2026-12-24T07:24:32.7192138Z [36;1mcd ..[0m
+2026-12-24T07:24:32.7192426Z [36;1m[0m
+2026-12-24T07:24:32.7192760Z [36;1mif ! diff -qr --no-dereference a/ b/ >/dev/null; then[0m
+2026-12-24T07:24:32.7193256Z [36;1m  echo "::error::Readonly classes should be replaced by readonly properties."[0m
+2026-12-24T07:24:32.7193795Z [36;1m  echo -e "\n \n git apply - <<'EOF_PATCH'"[0m
+2026-12-24T07:24:32.7194227Z [36;1m  diff -pru2 --no-dereference --color=always a/ b/ || true[0m
+2026-12-24T07:24:32.7194639Z [36;1m  echo -e "EOF_PATCH\n \n"[0m
+2026-12-24T07:24:32.7195132Z [36;1m  echo "Or run this single line to apply the same patch:"[0m
+2026-12-24T07:24:32.7196142Z [36;1m  echo -e "\n \n echo $(diff -pru2 --no-dereference a/ b/ | gzip -9 | base64 -w0) | base64 --decode | gunzip | git apply -v\n \n"[0m
+2026-12-24T07:24:32.7196892Z [36;1m  echo "Move the readonly keyword to properties then commit the changes and push to your PR branch."[0m
+2026-12-24T07:24:32.7197374Z [36;1m  exit 1[0m
+2026-12-24T07:24:32.7197686Z [36;1mfi[0m
+2026-12-24T07:24:32.7223684Z shell: /usr/bin/bash -e {0}
+2026-12-24T07:24:32.7224032Z env:
+2026-12-24T07:24:32.7227363Z   GH_TOKEN: ***
+2026-12-24T07:24:32.7227726Z ##[endgroup]
+2026-12-24T07:24:32.7326202Z sed: no input files
+2026-12-24T07:24:32.7382506Z ##[group]Run # If a PR contains merge commits, fail the job
+2026-12-24T07:24:32.7383035Z [36;1m# If a PR contains merge commits, fail the job[0m
+2026-12-24T07:24:32.7383521Z [36;1mgh api -H "Accept: application/vnd.github.v3+json" \[0m
+2026-12-24T07:24:32.7384049Z [36;1m  "/repos/$REPO/pulls/$PR/commits" \[0m
+2026-12-24T07:24:32.7384506Z [36;1m  | jq -r '.[].parents | length > 1' | grep true > /dev/null && {[0m
+2026-12-24T07:24:32.7385037Z [36;1m    echo "::error::Merge commits are not allowed in pull requests."[0m
+2026-12-24T07:24:32.7385660Z [36;1m    echo "Please rebase your branch."[0m
+2026-12-24T07:24:32.7386275Z [36;1m    exit 1[0m
+2026-12-24T07:24:32.7386610Z [36;1m  } || true[0m
+2026-12-24T07:24:32.7412058Z shell: /usr/bin/bash -e {0}
+2026-12-24T07:24:32.7412466Z env:
+2026-12-24T07:24:32.7416511Z ##[endgroup]
+2026-12-24T07:24:33.2387795Z ##[group]Run # Commits must be linked to a GitHub account
+2026-12-24T07:24:33.2420152Z shell: /usr/bin/bash -e {0}
+2026-12-24T07:24:33.2420544Z env:
+2026-12-24T07:24:33.2423325Z   GH_TOKEN: ***
+2026-12-24T07:24:33.2423675Z   REPO: symfony/symfony
+2026-12-24T07:24:33.2424096Z   PR: 70028
+2026-12-24T07:24:33.2424411Z ##[endgroup]
+2026-12-24T07:24:33.7095501Z ##[group]Run # Test method names should not have a return type
+2026-12-24T07:24:33.7096303Z [36;1m# Test method names should not have a return type[0m
+2026-12-24T07:24:33.7096738Z [36;1mrm -rf b && cp -a a b && cd b[0m
+2026-12-24T07:24:33.7097167Z [36;1mfind -wholename '**/Tests/**.php' -or -wholename '**/tests/**.php' \[0m
+2026-12-24T07:24:33.7097652Z [36;1m  | while read -r FILE; do[0m
+2026-12-24T07:24:33.7098093Z [36;1m    sed -i -E 's/^(    public function test.*): void$/\1/' "$FILE"[0m
+2026-12-24T07:24:33.7098519Z [36;1m  done[0m
+2026-12-24T07:24:33.7098820Z [36;1mcd ..[0m
+2026-12-24T07:24:33.7099078Z [36;1m[0m
+2026-12-24T07:24:33.7099454Z [36;1mif ! diff -qr --no-dereference a/ b/ >/dev/null; then[0m
+2026-12-24T07:24:33.7100024Z [36;1m  echo "::error::Test case methods should not have a return type. Please apply the patch below."[0m
+2026-12-24T07:24:33.7100562Z [36;1m  echo -e "\n \n git apply - <<'EOF_PATCH'"[0m
+2026-12-24T07:24:33.7101135Z [36;1m  diff -pru2 --no-dereference --color=always a/ b/ || true[0m
+2026-12-24T07:24:33.7101547Z [36;1m  echo -e "EOF_PATCH\n \n"[0m
+2026-12-24T07:24:33.7101978Z [36;1m  echo "Or run this single line to apply the same patch:"[0m
+2026-12-24T07:24:33.7102587Z [36;1m  echo -e "\n \n echo $(diff -pru2 --no-dereference a/ b/ | gzip -9 | base64 -w0) | base64 --decode | gunzip | git apply -v\n \n"[0m
+2026-12-24T07:24:33.7103257Z [36;1m  echo "Then commit the changes and push to your PR branch."[0m
+2026-12-24T07:24:33.7103676Z [36;1m  exit 1[0m
+2026-12-24T07:24:33.7103959Z [36;1mfi[0m
+2026-12-24T07:24:33.7131445Z shell: /usr/bin/bash -e {0}
+2026-12-24T07:24:33.7131926Z env:
+2026-12-24T07:24:33.7134618Z   GH_TOKEN: ***
+2026-12-24T07:24:33.7134936Z ##[endgroup]
+2026-12-24T07:24:33.7292111Z ##[group]Run # @deprecated annotations should mention Symfony
+2026-12-24T07:24:33.7292647Z [36;1m# @deprecated annotations should mention Symfony[0m
+2026-12-24T07:24:33.7293120Z [36;1mrm -rf b && cp -a a b && cd b[0m
+2026-12-24T07:24:33.7293533Z [36;1mfind -name '*.php' -o -name '*.js' -o -name '*.ts' \[0m
+2026-12-24T07:24:33.7293927Z [36;1m  | while read -r FILE; do[0m
+2026-12-24T07:24:33.7294413Z [36;1m    sed -i -E 's/(@deprecated since )([0-9])/\1Symfony \2/' "$FILE"[0m
+2026-12-24T07:24:33.7294829Z [36;1m  done[0m
+2026-12-24T07:24:33.7295123Z [36;1mcd ..[0m
+2026-12-24T07:24:33.7295415Z [36;1m[0m
+2026-12-24T07:24:33.7295973Z [36;1mif ! diff -qr --no-dereference a/ b/ >/dev/null; then[0m
+2026-12-24T07:24:33.7296804Z [36;1m  echo "::error::@deprecated annotations should mention Symfony. Please apply the patch below."[0m
+2026-12-24T07:24:33.7297360Z [36;1m  echo -e "\n \n git apply - <<'EOF_PATCH'"[0m
+2026-12-24T07:24:33.7297928Z [36;1m  diff -pru2 --no-dereference --color=always a/ b/ || true[0m
+2026-12-24T07:24:33.7298358Z [36;1m  echo -e "EOF_PATCH\n \n"[0m
+2026-12-24T07:24:33.7298800Z [36;1m  echo "Or run this single line to apply the same patch:"[0m
+2026-12-24T07:24:33.7299466Z [36;1m  echo -e "\n \n echo $(diff -pru2 --no-dereference a/ b/ | gzip -9 | base64 -w0) | base64 --decode | gunzip | git apply -v\n \n"[0m
+2026-12-24T07:24:33.7300134Z [36;1m  echo "Then commit the changes and push to your PR branch."[0m
+2026-12-24T07:24:33.7300553Z [36;1m  exit 1[0m
+2026-12-24T07:24:33.7300833Z [36;1mfi[0m
+2026-12-24T07:24:33.7326687Z shell: /usr/bin/bash -e {0}
+2026-12-24T07:24:33.7327047Z env:
+2026-12-24T07:24:33.7329871Z   GH_TOKEN: ***
+2026-12-24T07:24:33.7330196Z ##[endgroup]
+2026-12-24T07:24:33.7522563Z ##[group]Run # Check if the PR title and body follow the Symfony contribution guidelines
+2026-12-24T07:24:33.7523271Z [36;1m# Check if the PR title and body follow the Symfony contribution guidelines[0m
+2026-12-24T07:24:33.7523876Z [36;1mif [[ "true" == "true" ]]; then[0m
+2026-12-24T07:24:33.7524266Z [36;1m  if [[ ! "$PR_BODY" =~ \|\ License[\ ]+\|\ MIT ]]; then[0m
+2026-12-24T07:24:33.7524769Z [36;1m    echo "::error::You must add the standard contribution header in the PR description"[0m
+2026-12-24T07:24:33.7525469Z [36;1m    echo "See https://symfony.com/doc/current/contributing/code/patches.html#make-a-pull-request"[0m
+2026-12-24T07:24:33.7526299Z [36;1m    exit 1[0m
+2026-12-24T07:24:33.7526615Z [36;1m  fi[0m
+2026-12-24T07:24:33.7526890Z [36;1mfi[0m
+2026-12-24T07:24:33.7527147Z [36;1m[0m
+2026-12-24T07:24:33.7527669Z [36;1mif [[ "$PR_TITLE" =~ (feat|fix|docs|style|refactor|perf|test|chore|revert|build|ci|types?|wip)[:()] ]]; then[0m
+2026-12-24T07:24:33.7528478Z [36;1m  echo "::error::Don't use conventional commits in PR titles."[0m
+2026-12-24T07:24:33.7565495Z ##[endgroup]
+2026-12-24T07:24:33.7649446Z ##[group]Run # Check YAML files for syntax errors
+2026-12-24T07:24:33.7681697Z ##[endgroup]
+2026-12-24T07:24:33.7808148Z ##[group]Run # Check JSON files for syntax errors
+2026-12-24T07:24:33.7838830Z ##[endgroup]
+2026-12-24T07:24:33.7970938Z ##[group]Run # Placeholders should be enclosed in double-quotes and messages should end with a dot
+2026-12-24T07:24:33.7985491Z [36;1m          return $match[0];[0m
+2026-12-24T07:24:33.7986170Z [36;1m        }[0m
+2026-12-24T07:24:33.7986481Z [36;1m[0m
+2026-12-24T07:24:33.7987122Z [36;1m        return sprintf('throw new %s(%s%s%s%s%s', $match[1], $match[2], $match[3], $match[4], \in_array($match[4][\strlen($match[4]) - 1], ['.', '!', '?', ' ']) ? '' : '.', $match[5]);[0m
+2026-12-24T07:24:33.7987788Z [36;1m      }, $new);[0m
+2026-12-24T07:24:33.7988120Z [36;1m    }[0m
+2026-12-24T07:24:33.7988437Z [36;1m[0m
+2026-12-24T07:24:33.7988711Z [36;1m    if ($new !== $old) {[0m
+2026-12-24T07:24:33.7989143Z [36;1m      file_put_contents($argv[1], $new);[0m
+2026-12-24T07:24:33.7989504Z [36;1m    }[0m
+2026-12-24T07:24:33.7989810Z [36;1mEOPHP[0m
+2026-12-24T07:24:33.7990125Z [36;1m  )" "$FILE"[0m
+2026-12-24T07:24:33.7990412Z [36;1m  done[0m
+2026-12-24T07:24:33.7990737Z [36;1mcd ..[0m
+2026-12-24T07:24:33.7991018Z [36;1m[0m
+2026-12-24T07:24:33.7991375Z [36;1mif ! diff -qr --no-dereference a/ b/ >/dev/null; then[0m
+2026-12-24T07:24:33.7992017Z [36;1m  echo "::error::Some exception messages might need a tweak. Please consider the patch below."[0m
+2026-12-24T07:24:33.7992601Z [36;1m  echo -e "\n \n git apply - <<'EOF_PATCH'"[0m
+2026-12-24T07:24:33.7993102Z [36;1m  diff -pru2 --no-dereference --color=always a/ b/ || true[0m
+2026-12-24T07:24:33.7993672Z [36;1m  echo -e "EOF_PATCH\n \n"[0m
+2026-12-24T07:24:33.7994103Z [36;1m  echo "Or run this single line to apply the same patch:"[0m
+2026-12-24T07:24:33.7994789Z [36;1m  echo -e "\n \n echo $(diff -pru2 --no-dereference a/ b/ | gzip -9 | base64 -w0) | base64 --decode | gunzip | git apply -v\n \n"[0m
+2026-12-24T07:24:33.7995436Z [36;1m  echo "Then commit the changes and push to your PR branch."[0m
+2026-12-24T07:24:33.7996151Z [36;1m  exit 1[0m
+2026-12-24T07:24:33.7996478Z [36;1mfi[0m
+2026-12-24T07:24:33.8019361Z shell: /usr/bin/bash -e {0}
+2026-12-24T07:24:33.8019719Z env:
+2026-12-24T07:24:33.8022400Z   GH_TOKEN: ***
+2026-12-24T07:24:33.8022687Z ##[endgroup]
+2026-12-24T07:24:33.9613922Z ##[error]Some exception messages might need a tweak. Please consider the patch below.
+2026-12-24T07:24:33.9622745Z 
+2026-12-24T07:24:33.9623203Z  
+2026-12-24T07:24:33.9623789Z  git apply - <<'EOF_PATCH'
+2026-12-24T07:24:33.9625278Z diff -pru2 --no-dereference '--color=always' a/src/Symfony/Component/DependencyInjection/Compiler/AutowirePass.php b/src/Symfony/Component/DependencyInjection/Compiler/AutowirePass.php
+2026-12-24T07:24:33.9627429Z [1m--- a/src/Symfony/Component/DependencyInjection/Compiler/AutowirePass.php	2026-12-24 07:24:26.973486833 +0000[0m
+2026-12-24T07:24:33.9628420Z [1m+++ b/src/Symfony/Component/DependencyInjection/Compiler/AutowirePass.php	2026-12-24 07:24:33.842549886 +0000[0m
+2026-12-24T07:24:33.9629129Z [36m@@ -421,5 +421,5 @@[0m class AutowirePass extends AbstractRecur
+2026-12-24T07:24:33.9629780Z                      $type = $type ? \sprintf('is type-hinted "%s"', preg_replace('/(^|[(|&])\\\\|^\?\\\\?/', '\1', $type)) : 'has no type-hint';
+2026-12-24T07:24:33.9630362Z  
+2026-12-24T07:24:33.9636604Z [31m-                    throw new AutowiringFailedException($this->currentId, \sprintf('Cannot autowire service "%s": argument "$%s" of method "%s()" %s, you should configure its value explicitly.', $this->currentId, $parameter->name, $class !== $this->currentId ? $class.'::'.$method : $method, $type));[0m
+2026-12-24T07:24:33.9639541Z [32m+                    throw new AutowiringFailedException($this->currentId, \sprintf('Cannot autowire service "%s": argument "$%s" of method "%s()" "%s", you should configure its value explicitly.', $this->currentId, $parameter->name, $class !== $this->currentId ? $class.'::'.$method : $method, $type));[0m
+2026-12-24T07:24:33.9640804Z                  }
+2026-12-24T07:24:33.9641075Z  
+2026-12-24T07:24:33.9641399Z EOF_PATCH
+2026-12-24T07:24:33.9641764Z  
+2026-12-24T07:24:33.9641989Z 
+2026-12-24T07:24:33.9642283Z Or run this single line to apply the same patch:
+2026-12-24T07:24:33.9642714Z 
+2026-12-24T07:24:33.9642913Z  
+2026-12-24T07:24:33.9647779Z  echo H4sIAAAAAAACA81SUW/aMBB+Xn7FDdElKDiBkFKaitKp26S+TdvjWCc3uRBPwbZspzQS++87INuq0UceepJ99vny3XdfrhBlCUybJgHGpGIFGixpyRyBx9bk8dd2XSrZxrdqrZVE6eIPqFEWlNLeyZ+YO6Hk/lXUaOL3jVMbYfAztzbSlYaHU6B4jLHT8HmTjJIpGycsSWF0kSVplkyjy4tJOpvOJhMIR2ReGIan4X1cbTKJZmlynl7OZtOu2s0NsDQZD88hPDgK5DUhwHM4wCdHhSn4YJ3hufuCeWM8eMn6rtUI884vYGm1EdKVgS8s7GKsoisW0DuzPX8I2uDqh0Fd8xwDPw7ut9+C7bvvgyXZ9n652PlFTIn+ckz7HnYwgAz8iluQ6h+mf+WBx17i5CqjNiBx86crIVefOKlWfHzKUe90DPquEpZdU180ge6uGD5jfsulVA54JwlYNI+CpnTXQgbcrJo1fQO9Pt1BlbBGV6l9h8GgB2d2CK1qwFaqqQvIlSzFqiEY4Sw88rpB0lfXIheubqN9j/9T6WtuOKGiYdeSDhQ5/KW38/lROol+eI38LPOjfscmg+70V8QrL3x9au2yXq1eR1r9opH7Dea8trvIBAAA | base64 --decode | gunzip | git apply -v
+2026-12-24T07:24:33.9651406Z  
+2026-12-24T07:24:33.9651579Z 
+2026-12-24T07:24:33.9651823Z Then commit the changes and push to your PR branch.
+2026-12-24T07:24:33.9654270Z ##[error]Process completed with exit code 1.
+2026-12-24T07:24:33.9709042Z ##[group]Run # Check for executable files without a shebang or that are not recognized as executables
+2026-12-24T07:24:33.9709854Z [36;1m# Check for executable files without a shebang or that are not recognized as executables[0m
+2026-12-24T07:24:33.9710389Z [36;1mcd a[0m
+2026-12-24T07:24:33.9710766Z [36;1mfind -type f -perm /u+x,g+x,o+x | while read -r FILE_PATH; do[0m
+2026-12-24T07:24:33.9711296Z [36;1m  if head -n 1 "$FILE_PATH" 2>/dev/null | grep -q '^#!'; then[0m
+2026-12-24T07:24:33.9711706Z [36;1m    continue[0m
+2026-12-24T07:24:33.9712027Z [36;1m  fi[0m
+2026-12-24T07:24:33.9712456Z [36;1m  if file -b "$FILE_PATH" 2>/dev/null | grep -qi 'elf'; then[0m
+2026-12-24T07:24:33.9712841Z [36;1m    continue[0m
+2026-12-24T07:24:33.9713154Z [36;1m  fi[0m
+2026-12-24T07:24:33.9713483Z [36;1m  echo "$FILE_PATH" >> ../PROBLEM_FILES[0m
+2026-12-24T07:24:33.9713842Z [36;1mdone[0m
+2026-12-24T07:24:33.9714149Z [36;1mcd ..[0m
+2026-12-24T07:24:33.9747966Z ##[endgroup]
+2026-12-24T07:24:33.9844900Z ##[group]Run exit 0
+2026-12-24T07:24:33.9871958Z ##[endgroup]
+2026-12-24T07:24:34.0030855Z Post job cleanup.
+2026-12-24T07:24:34.1596406Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/symfony/symfony/o/.git.path
+2026-12-24T07:24:34.1616674Z /home/runner/work/_temp/git-credentials-3704f4d7-75e1-44e1-b6b2-0df3db2fe97a.config
+2026-12-24T07:24:34.1626800Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/symfony/symfony/o/.git.path /home/runner/work/_temp/git-credentials-3704f4d7-75e1-44e1-b6b2-0df3db2fe97a.config
+2026-12-24T07:24:34.1662059Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/symfony/symfony/o/.git/worktrees/*.path
+2026-12-24T07:24:34.1681618Z /home/runner/work/_temp/git-credentials-3704f4d7-75e1-44e1-b6b2-0df3db2fe97a.config
+2026-12-24T07:24:34.1692061Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/symfony/symfony/o/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-3704f4d7-75e1-44e1-b6b2-0df3db2fe97a.config
+2026-12-24T07:24:34.1725115Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/o/.git.path
+2026-12-24T07:24:34.1744218Z /github/runner_temp/git-credentials-3704f4d7-75e1-44e1-b6b2-0df3db2fe97a.config
+2026-12-24T07:24:34.1752636Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/o/.git.path /github/runner_temp/git-credentials-3704f4d7-75e1-44e1-b6b2-0df3db2fe97a.config
+2026-12-24T07:24:34.1786804Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/o/.git/worktrees/*.path
+2026-12-24T07:24:34.1805346Z /github/runner_temp/git-credentials-3704f4d7-75e1-44e1-b6b2-0df3db2fe97a.config
+2026-12-24T07:24:34.1814232Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/o/.git/worktrees/*.path /github/runner_temp/git-credentials-3704f4d7-75e1-44e1-b6b2-0df3db2fe97a.config
+2026-12-24T07:24:34.1857269Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-24T07:24:34.2084212Z Removing credentials config '/home/runner/work/_temp/git-credentials-3704f4d7-75e1-44e1-b6b2-0df3db2fe97a.config'
+2026-12-24T07:24:34.2230970Z Cleaning up orphan processes

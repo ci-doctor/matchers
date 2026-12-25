@@ -1,8 +1,20 @@
 schema: 1
 id: oxlint
 description: >-
-  oxlint's x plugin(rule): message diagnostics, with the file excerpt under each. The rule in
-  brackets says which check fired; warnings alone never fire.
+  oxlint's x plugin(rule): message diagnostics, with the file excerpt under each (the rule in
+  brackets says which check fired), or file:line:col: message on GitHub. Warnings never fire.
 tags: [js, lint]
-match: {regex: '^\s*× [a-z][\w-]*\([\w/-]+\): '}
-window: {after: 5}
+variants:
+  graphical:
+    match: {regex: '^\s*[×x] [a-z][\w-]*\([\w/-]+\): '}
+    window: {after: 5}
+  github:
+    # On GitHub Actions oxlint prints annotations instead: file:line:col and no rule name.
+    match:
+      all:
+        - regex: '^##\[error\]\S+:\d+:\d+: '
+        - followed_by: {regex: '^Found \d+ warnings? and [1-9]\d* errors?\.$', within: 500}
+    window:
+      until: {regex: '^Found \d+ warnings? and [1-9]\d* errors?\.$'}
+      max_lines: 500
+      condense: {regex: '^##\[error\]|^Found '}

@@ -1,0 +1,195 @@
+… [28 lines elided] …
+=================================== FAILURES ===================================
+____________________________ test_rate_limit_invoke ____________________________
+[gw1] linux -- Python 3.11.18 /home/runner/work/langchain/langchain/libs/core/.venv/bin/python
+    def test_rate_limit_invoke() -> None:
+        """Add rate limiter."""
+        model = GenericFakeChatModel(
+            messages=iter(["hello", "world"]),
+            rate_limiter=InMemoryRateLimiter(
+                requests_per_second=20,
+                check_every_n_seconds=0.1,
+                max_bucket_size=10,
+                # At 20 requests per second we see a refresh every 0.05 seconds
+            ),
+        )
+        tic = time.time()
+        model.invoke("foo")
+        toc = time.time()
+        # Should be larger than check every n seconds since the token bucket starts
+        # with 0 tokens.
+>       assert 0.10 < toc - tic < 0.15
+E       assert 0.1 < (1798094847.2061965 - 1798094847.155593)
+tests/unit_tests/language_models/chat_models/test_rate_limiting.py:35: AssertionError
+___________________________ test_rate_limit_ainvoke ____________________________
+[gw1] linux -- Python 3.11.18 /home/runner/work/langchain/langchain/libs/core/.venv/bin/python
+    async def test_rate_limit_ainvoke() -> None:
+        """Add rate limiter."""
+        model = GenericFakeChatModel(
+            messages=iter(["hello", "world", "!"]),
+            rate_limiter=InMemoryRateLimiter(
+                requests_per_second=20,
+                check_every_n_seconds=0.1,
+                max_bucket_size=10,
+                # At 20 requests per second we see a refresh every 0.05 seconds
+            ),
+        )
+        tic = time.time()
+        await model.ainvoke("foo")
+        toc = time.time()
+        # Should be larger than check every n seconds since the token bucket starts
+        # with 0 tokens.
+>       assert 0.1 < toc - tic < 0.2
+E       assert 0.1 < (1798094847.3507328 - 1798094847.299676)
+tests/unit_tests/language_models/chat_models/test_rate_limiting.py:61: AssertionError
+____________________________ test_rate_limit_stream ____________________________
+[gw1] linux -- Python 3.11.18 /home/runner/work/langchain/langchain/libs/core/.venv/bin/python
+    def test_rate_limit_stream() -> None:
+        """Test rate limit by stream."""
+        model = GenericFakeChatModel(
+            messages=iter(["hello world", "hello world", "hello world"]),
+            rate_limiter=InMemoryRateLimiter(
+                requests_per_second=20,
+                check_every_n_seconds=0.1,
+                max_bucket_size=10,
+                # At 20 requests per second we see a refresh every 0.05 seconds
+            ),
+        )
+        # Check astream
+        tic = time.time()
+        response = list(model.stream("foo"))
+        assert [msg.content for msg in response] == ["hello", " ", "world"]
+        toc = time.time()
+        # Should be larger than check every n seconds since the token bucket starts
+>       assert 0.1 < toc - tic < 0.2
+E       assert 0.1 < (1798094847.6250684 - 1798094847.5742917)
+tests/unit_tests/language_models/chat_models/test_rate_limiting.py:130: AssertionError
+___________________________ test_rate_limit_astream ____________________________
+[gw1] linux -- Python 3.11.18 /home/runner/work/langchain/langchain/libs/core/.venv/bin/python
+    async def test_rate_limit_astream() -> None:
+        """Test rate limiting astream."""
+        model = GenericFakeChatModel(
+            messages=iter(["hello world", "hello world", "hello world"]),
+            rate_limiter=InMemoryRateLimiter(
+                requests_per_second=20,
+                check_every_n_seconds=0.1,
+                max_bucket_size=10,
+                # At 20 requests per second we see a refresh every 0.05 seconds
+            ),
+        )
+        # Check astream
+        tic = time.time()
+        response = [msg async for msg in model.astream("foo")]
+        assert [msg.content for msg in response] == ["hello", " ", "world"]
+        toc = time.time()
+        # Should be larger than check every n seconds since the token bucket starts
+>       assert 0.1 < toc - tic < 0.2
+E       assert 0.1 < (1798094847.6843262 - 1798094847.6328442)
+tests/unit_tests/language_models/chat_models/test_rate_limiting.py:165: AssertionError
+_________________________ test_rate_limit_skips_cache __________________________
+[gw1] linux -- Python 3.11.18 /home/runner/work/langchain/langchain/libs/core/.venv/bin/python
+    def test_rate_limit_skips_cache() -> None:
+        """Test that rate limiting does not rate limit cache look ups."""
+        cache = InMemoryCache()
+        model = GenericFakeChatModel(
+            messages=iter(["hello", "world", "!"]),
+            rate_limiter=InMemoryRateLimiter(
+                requests_per_second=20,
+                check_every_n_seconds=0.1,
+                max_bucket_size=1,
+                # At 20 requests per second we see a refresh every 0.05 seconds
+            ),
+            cache=cache,
+        )
+        tic = time.time()
+        model.invoke("foo")
+        toc = time.time()
+        # Should be larger than check every n seconds since the token bucket starts
+        # with 0 tokens.
+>       assert 0.1 < toc - tic < 0.2
+E       assert 0.1 < (1798094847.7419066 - 1798094847.6912246)
+tests/unit_tests/language_models/chat_models/test_rate_limiting.py:202: AssertionError
+____________________ test_rate_limit_skips_cache_async[v0] _____________________
+[gw1] linux -- Python 3.11.18 /home/runner/work/langchain/langchain/libs/core/.venv/bin/python
+output_version = 'v0'
+    @pytest.mark.parametrize("output_version", ["v0", "v1"])
+    async def test_rate_limit_skips_cache_async(output_version: str) -> None:
+        """Test that rate limiting does not rate limit cache look ups."""
+        cache = InMemoryCache()
+        model = GenericFakeChatModel(
+            messages=iter(["hello", "world", "!"]),
+            rate_limiter=InMemoryRateLimiter(
+                requests_per_second=20, check_every_n_seconds=0.1, max_bucket_size=1
+            ),
+            cache=cache,
+            output_version=output_version,
+        )
+        tic = time.time()
+        await model.ainvoke("foo")
+        toc = time.time()
+        # Should be larger than check every n seconds since the token bucket starts
+        # with 0 tokens.
+>       assert 0.1 < toc - tic < 0.2
+E       assert 0.1 < (1798094847.8053305 - 1798094847.753924)
+tests/unit_tests/language_models/chat_models/test_rate_limiting.py:265: AssertionError
+____________________ test_rate_limit_skips_cache_async[v1] _____________________
+[gw1] linux -- Python 3.11.18 /home/runner/work/langchain/langchain/libs/core/.venv/bin/python
+output_version = 'v1'
+    @pytest.mark.parametrize("output_version", ["v0", "v1"])
+    async def test_rate_limit_skips_cache_async(output_version: str) -> None:
+        """Test that rate limiting does not rate limit cache look ups."""
+        cache = InMemoryCache()
+        model = GenericFakeChatModel(
+            messages=iter(["hello", "world", "!"]),
+            rate_limiter=InMemoryRateLimiter(
+                requests_per_second=20, check_every_n_seconds=0.1, max_bucket_size=1
+            ),
+            cache=cache,
+            output_version=output_version,
+        )
+        tic = time.time()
+        await model.ainvoke("foo")
+        toc = time.time()
+        # Should be larger than check every n seconds since the token bucket starts
+        # with 0 tokens.
+>       assert 0.1 < toc - tic < 0.2
+E       assert 0.1 < (1798094847.8682573 - 1798094847.8167179)
+tests/unit_tests/language_models/chat_models/test_rate_limiting.py:265: AssertionError
+=============================== warnings summary ===============================
+tests/unit_tests/chat_history/test_chat_history.py::test_in_memory_history_initialization
+  /home/runner/work/langchain/langchain/libs/core/tests/unit_tests/chat_history/test_chat_history.py:25: LangChainDeprecationWarning: The class `InMemoryChatMessageHistory` was deprecated in LangChain 1.6.4 and will be removed in 2.0.0 See the short-term memory documentation for recommended alternatives: https://docs.langchain.com/oss/python/langchain/short-term-memory
+    history = InMemoryChatMessageHistory(messages=messages)
+tests/unit_tests/document_loaders/test_langsmith.py::test_init_with_client_and_client_kwargs_raises
+tests/unit_tests/document_loaders/test_langsmith.py::test_lazy_load
+tests/unit_tests/document_loaders/test_langsmith.py::test_lazy_load_with_missing_content_key_raises
+tests/unit_tests/document_loaders/test_langsmith.py::test_get_content_from_inputs_resolves_path[inputs0-content_key0-expected0]
+tests/unit_tests/runnables/test_tracing_interops.py::test_tree_is_constructed[lc]
+tests/unit_tests/runnables/test_tracing_interops.py::test_traceable_parent_run_map_no_runttree_accumulation
+  /home/runner/work/langchain/langchain/libs/core/.venv/lib/python3.11/site-packages/pytest_socket/__init__.py:115: UserWarning: A test tried to use socket.getaddrinfo.
+    raise SocketBlockedError("A test tried to use socket.getaddrinfo.")
+tests/unit_tests/load/test_serializable.py::test_runnable_pick_roundtrips
+  /home/runner/work/langchain/langchain/libs/core/tests/unit_tests/load/test_serializable.py:1269: LangChainPendingDeprecationWarning: The default value of `allowed_objects` will change in a future version. Pass an explicit list of allowed classes (or 'messages' for untrusted input that contains only chat messages) to suppress this warning.
+    revived = load(dumpd(original))
+tests/unit_tests/load/test_serializable.py::test_chain_using_pick_roundtrips
+  /home/runner/work/langchain/langchain/libs/core/tests/unit_tests/load/test_serializable.py:1279: LangChainPendingDeprecationWarning: The default value of `allowed_objects` will change in a future version. Pass an explicit list of allowed classes (or 'messages' for untrusted input that contains only chat messages) to suppress this warning.
+    revived = load(dumpd(chain))
+tests/unit_tests/runnables/test_history.py::test_interfaces
+  /home/runner/work/langchain/langchain/libs/core/tests/unit_tests/runnables/test_history.py:39: LangChainDeprecationWarning: The class `InMemoryChatMessageHistory` was deprecated in LangChain 1.6.4 and will be removed in 2.0.0 See the short-term memory documentation for recommended alternatives: https://docs.langchain.com/oss/python/langchain/short-term-memory
+    history = InMemoryChatMessageHistory()
+tests/unit_tests/runnables/test_tracing_interops.py::test_tree_is_constructed[lc]
+  /home/runner/work/langchain/langchain/libs/core/.venv/lib/python3.11/site-packages/langsmith/client.py:737: LangSmithMissingAPIKeyWarning: API key must be provided when using hosted LangSmith API
+    warnings.warn(
+tests/unit_tests/runnables/test_runnable.py::test_retrying
+  /home/runner/work/langchain/langchain/libs/core/langchain_core/runnables/retry.py:148: DeprecationWarning: The 'initial' parameter is deprecated, use 'multiplier' instead
+    kwargs["wait"] = wait_exponential_jitter(
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+--------------------------- snapshot report summary ----------------------------
+65 snapshots passed.
+============================= slowest 5 durations ==============================
+2.69s call     tests/unit_tests/test_imports.py::test_importable_all_via_subprocess
+0.91s call     tests/unit_tests/runnables/test_runnable.py::test_retrying
+0.69s call     tests/unit_tests/runnables/test_runnable.py::test_map_astream
+0.60s call     tests/unit_tests/tracers/test_memory_stream.py::test_queue_for_streaming_via_sync_call
+0.55s call     tests/unit_tests/runnables/test_runnable.py::test_map_stream
+=========================== short test summary info ============================
+… [9 lines elided] …

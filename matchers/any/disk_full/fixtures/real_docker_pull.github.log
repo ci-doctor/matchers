@@ -1,0 +1,257 @@
+2026-11-04T06:41:45.1296450Z Current runner version: '2.338.2'
+2026-11-04T06:41:45.1314691Z ##[group]Runner Image Provisioner
+2026-11-04T06:41:45.1315350Z Hosted Compute Agent
+2026-11-04T06:41:45.1315760Z Version: 20261015.610
+2026-11-04T06:41:45.1316240Z Commit: 267fdb4e8bbec4ab5ea31367f3a00d5c480c7656
+2026-11-04T06:41:45.1316820Z Build Date: 2026-10-14T17:06:54Z
+2026-11-04T06:41:45.1317320Z Worker ID: {9d10eb8e-a78f-453f-b0bf-6f945eebbf44}
+2026-11-04T06:41:45.1317836Z Region: us-west-2
+2026-11-04T06:41:45.1318272Z Cloud: AWS
+2026-11-04T06:41:45.1318674Z ##[endgroup]
+2026-11-04T06:41:45.1319586Z ##[group]Operating System
+2026-11-04T06:41:45.1320021Z Ubuntu
+2026-11-04T06:41:45.1320419Z 24.04.5
+2026-11-04T06:41:45.1320786Z LTS
+2026-11-04T06:41:45.1321163Z ##[endgroup]
+2026-11-04T06:41:45.1321845Z ##[group]Runner Image
+2026-11-04T06:41:45.1322262Z Image: ubuntu-24.04
+2026-11-04T06:41:45.1322738Z Version: 20261018.96.1
+2026-11-04T06:41:45.1323633Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261018.96/images/ubuntu/Ubuntu2404-Readme.md
+2026-11-04T06:41:45.1324746Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261018.96
+2026-11-04T06:41:45.1325401Z ##[endgroup]
+2026-11-04T06:41:45.1327524Z ##[group]GITHUB_TOKEN Permissions
+2026-11-04T06:41:45.1329357Z Actions: read
+2026-11-04T06:41:45.1329818Z ArtifactMetadata: read
+2026-11-04T06:41:45.1330237Z Attestations: read
+2026-11-04T06:41:45.1330647Z Checks: read
+2026-11-04T06:41:45.1331044Z CodeQuality: read
+2026-11-04T06:41:45.1331753Z Contents: read
+2026-11-04T06:41:45.1332148Z Deployments: read
+2026-11-04T06:41:45.1332530Z Discussions: read
+2026-11-04T06:41:45.1332939Z Drives: read
+2026-11-04T06:41:45.1333306Z Issues: read
+2026-11-04T06:41:45.1333657Z Metadata: read
+2026-11-04T06:41:45.1334121Z Models: read
+2026-11-04T06:41:45.1334488Z Packages: read
+2026-11-04T06:41:45.1334868Z Pages: read
+2026-11-04T06:41:45.1335292Z PullRequests: read
+2026-11-04T06:41:45.1335682Z RepositoryProjects: read
+2026-11-04T06:41:45.1336147Z SecurityEvents: read
+2026-11-04T06:41:45.1336546Z Statuses: read
+2026-11-04T06:41:45.1336940Z VulnerabilityAlerts: read
+2026-11-04T06:41:45.1337386Z ##[endgroup]
+2026-11-04T06:41:45.1339058Z Secret source: None
+2026-11-04T06:41:45.1339716Z Cache mode: write
+2026-11-04T06:41:45.1340194Z Prepare workflow directory
+2026-11-04T06:41:45.1730257Z Prepare all required actions
+2026-11-04T06:41:45.1767451Z Getting action download info
+2026-11-04T06:41:45.5258467Z Download action repository 'actions/checkout@v7.0.1' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+2026-11-04T06:41:47.2977152Z Complete job name: Build extra components with Intel toolchain
+2026-11-04T06:41:47.3404078Z ##[group]Checking docker version
+2026-11-04T06:41:47.3414608Z ##[command]/usr/bin/docker version --format '{{.Server.APIVersion}}'
+2026-11-04T06:41:48.5170726Z '1.48'
+2026-11-04T06:41:48.5184240Z Docker daemon API version: '1.48'
+2026-11-04T06:41:48.5184918Z ##[command]/usr/bin/docker version --format '{{.Client.APIVersion}}'
+2026-11-04T06:41:48.5318596Z '1.48'
+2026-11-04T06:41:48.5328574Z Docker client API version: '1.48'
+2026-11-04T06:41:48.5333460Z ##[endgroup]
+2026-11-04T06:41:48.5335153Z ##[group]Clean up resources from previous jobs
+2026-11-04T06:41:48.5339369Z ##[command]/usr/bin/docker ps --all --quiet --no-trunc --filter "label=c0b86f"
+2026-11-04T06:41:48.5466605Z ##[command]/usr/bin/docker network prune --force --filter "label=c0b86f"
+2026-11-04T06:41:48.5582933Z ##[endgroup]
+2026-11-04T06:41:48.5583317Z ##[group]Create local container network
+2026-11-04T06:41:48.5590183Z ##[command]/usr/bin/docker network create --label c0b86f github_network_cbdeea07c3c54e97a316c6fa32c9fe23
+2026-11-04T06:41:48.5981986Z 1b7ea03d0496d31f974c343eb1833e08c6dc816f0dd2fb95781a7548bc255a2d
+2026-11-04T06:41:48.5994061Z ##[endgroup]
+2026-11-04T06:41:48.6014868Z ##[group]Starting job container
+2026-11-04T06:41:48.6033259Z ##[command]/usr/bin/docker --config /home/runner/work/_temp/.docker_4e444fb7-1190-4a9e-a344-50903169e293 login ghcr.io -u Zanthoxylum --password-stdin
+2026-11-04T06:41:49.0648800Z ##[command]/usr/bin/docker --config /home/runner/work/_temp/.docker_4e444fb7-1190-4a9e-a344-50903169e293 pull ghcr.io/deepmodeling/abacus-intel
+2026-11-04T06:41:49.0742245Z Using default tag: latest
+2026-11-04T06:41:49.6629271Z latest: Pulling from deepmodeling/abacus-intel
+2026-11-04T06:41:49.8076171Z 660ffc76f83b: Pulling fs layer
+2026-11-04T06:41:49.8077639Z bdc43dd1b603: Pulling fs layer
+2026-11-04T06:41:49.8078004Z 9167fc2c66c9: Pulling fs layer
+2026-11-04T06:41:49.8078379Z bb4fcd84ce95: Pulling fs layer
+2026-11-04T06:41:49.8078776Z 4a5c744bbf44: Pulling fs layer
+2026-11-04T06:41:49.8079127Z f3f3e03d58c1: Pulling fs layer
+2026-11-04T06:41:49.8079483Z 00f595efbdde: Pulling fs layer
+2026-11-04T06:41:49.8079735Z fa271e89b3ec: Pulling fs layer
+2026-11-04T06:41:49.8080014Z dcb46e0cdf8c: Pulling fs layer
+2026-11-04T06:41:49.8080279Z 90ac5e30a46c: Pulling fs layer
+2026-11-04T06:41:49.8080517Z 8a86caf95ddf: Pulling fs layer
+2026-11-04T06:41:49.8080767Z 627afe687a2e: Pulling fs layer
+2026-11-04T06:41:49.8081071Z f712a6c679e5: Pulling fs layer
+2026-11-04T06:41:49.8081486Z 280a1c0336a1: Pulling fs layer
+2026-11-04T06:41:49.8081782Z f3f3e03d58c1: Waiting
+2026-11-04T06:41:49.8082007Z 00f595efbdde: Waiting
+2026-11-04T06:41:49.8082222Z fa271e89b3ec: Waiting
+2026-11-04T06:41:49.8082449Z dcb46e0cdf8c: Waiting
+2026-11-04T06:41:49.8082686Z 90ac5e30a46c: Waiting
+2026-11-04T06:41:49.8082915Z 8a86caf95ddf: Waiting
+2026-11-04T06:41:49.8083128Z 627afe687a2e: Waiting
+2026-11-04T06:41:49.8083325Z f712a6c679e5: Waiting
+2026-11-04T06:41:49.8083562Z 280a1c0336a1: Waiting
+2026-11-04T06:41:49.8083795Z bb4fcd84ce95: Waiting
+2026-11-04T06:41:49.8084021Z 4a5c744bbf44: Waiting
+2026-11-04T06:41:50.0465092Z bdc43dd1b603: Download complete
+2026-11-04T06:41:50.2792101Z bb4fcd84ce95: Download complete
+2026-11-04T06:41:50.7718388Z f3f3e03d58c1: Verifying Checksum
+2026-11-04T06:41:50.7718966Z f3f3e03d58c1: Download complete
+2026-11-04T06:41:50.7749949Z 660ffc76f83b: Verifying Checksum
+2026-11-04T06:41:50.7750774Z 660ffc76f83b: Download complete
+2026-11-04T06:41:51.0012894Z 00f595efbdde: Verifying Checksum
+2026-11-04T06:41:51.0017598Z 00f595efbdde: Download complete
+2026-11-04T06:41:51.0053431Z fa271e89b3ec: Verifying Checksum
+2026-11-04T06:41:51.0055047Z fa271e89b3ec: Download complete
+2026-11-04T06:41:51.2032455Z 9167fc2c66c9: Verifying Checksum
+2026-11-04T06:41:51.2033194Z 9167fc2c66c9: Download complete
+2026-11-04T06:41:51.4374179Z 660ffc76f83b: Pull complete
+2026-11-04T06:41:51.4450845Z bdc43dd1b603: Pull complete
+2026-11-04T06:41:51.5255988Z 8a86caf95ddf: Verifying Checksum
+2026-11-04T06:41:51.5257078Z 8a86caf95ddf: Download complete
+2026-11-04T06:41:52.3703732Z 9167fc2c66c9: Pull complete
+2026-11-04T06:41:52.3759208Z bb4fcd84ce95: Pull complete
+2026-11-04T06:41:52.3846585Z 4a5c744bbf44: Pull complete
+2026-11-04T06:41:52.3918060Z f3f3e03d58c1: Pull complete
+2026-11-04T06:41:52.3988179Z 00f595efbdde: Pull complete
+2026-11-04T06:41:52.4097621Z fa271e89b3ec: Pull complete
+2026-11-04T06:41:53.1663934Z 90ac5e30a46c: Verifying Checksum
+2026-11-04T06:41:53.1664715Z 90ac5e30a46c: Download complete
+2026-11-04T06:41:53.3984160Z f712a6c679e5: Download complete
+2026-11-04T06:41:53.9894070Z 280a1c0336a1: Verifying Checksum
+2026-11-04T06:41:53.9894473Z 280a1c0336a1: Download complete
+2026-11-04T06:41:56.5484020Z 627afe687a2e: Verifying Checksum
+2026-11-04T06:41:56.5484424Z 627afe687a2e: Download complete
+2026-11-04T06:43:50.9399249Z dcb46e0cdf8c: Download complete
+2026-11-04T06:44:27.3313289Z ##[warning]You are running out of disk space. The runner will stop working when the machine runs out of disk space. Free space left: 0 MB
+2026-11-04T06:44:30.1000625Z failed to register layer: write /opt/intel/oneapi/mkl/2025.2/lib/libmkl_sycl_blas.so.5: no space left on device
+2026-11-04T06:44:30.1028307Z ##[warning]Docker pull failed with exit code 1, back off 3.119 seconds before retry.
+2026-11-04T06:44:33.2219737Z ##[command]/usr/bin/docker --config /home/runner/work/_temp/.docker_4e444fb7-1190-4a9e-a344-50903169e293 pull ghcr.io/deepmodeling/abacus-intel
+2026-11-04T06:44:33.2320062Z Using default tag: latest
+2026-11-04T06:44:33.8479623Z latest: Pulling from deepmodeling/abacus-intel
+2026-11-04T06:44:33.9904365Z 660ffc76f83b: Pulling fs layer
+2026-11-04T06:44:33.9905449Z bdc43dd1b603: Pulling fs layer
+2026-11-04T06:44:33.9905815Z 9167fc2c66c9: Pulling fs layer
+2026-11-04T06:44:33.9906179Z bb4fcd84ce95: Pulling fs layer
+2026-11-04T06:44:33.9906459Z 4a5c744bbf44: Pulling fs layer
+2026-11-04T06:44:33.9906800Z f3f3e03d58c1: Pulling fs layer
+2026-11-04T06:44:33.9907066Z 00f595efbdde: Pulling fs layer
+2026-11-04T06:44:33.9907295Z fa271e89b3ec: Pulling fs layer
+2026-11-04T06:44:33.9907530Z dcb46e0cdf8c: Pulling fs layer
+2026-11-04T06:44:33.9907790Z 90ac5e30a46c: Pulling fs layer
+2026-11-04T06:44:33.9908020Z 8a86caf95ddf: Pulling fs layer
+2026-11-04T06:44:33.9908303Z 627afe687a2e: Pulling fs layer
+2026-11-04T06:44:33.9908530Z f712a6c679e5: Pulling fs layer
+2026-11-04T06:44:33.9908745Z 280a1c0336a1: Pulling fs layer
+2026-11-04T06:44:33.9909015Z bb4fcd84ce95: Waiting
+2026-11-04T06:44:33.9909271Z 4a5c744bbf44: Waiting
+2026-11-04T06:44:33.9909487Z f3f3e03d58c1: Waiting
+2026-11-04T06:44:33.9909692Z 8a86caf95ddf: Waiting
+2026-11-04T06:44:33.9909887Z 627afe687a2e: Waiting
+2026-11-04T06:44:33.9910133Z f712a6c679e5: Waiting
+2026-11-04T06:44:33.9910334Z 00f595efbdde: Waiting
+2026-11-04T06:44:33.9910542Z fa271e89b3ec: Waiting
+2026-11-04T06:44:33.9910755Z dcb46e0cdf8c: Waiting
+2026-11-04T06:44:33.9910961Z 90ac5e30a46c: Waiting
+2026-11-04T06:44:34.1550158Z bdc43dd1b603: Verifying Checksum
+2026-11-04T06:44:34.2455425Z bdc43dd1b603: Download complete
+2026-11-04T06:44:34.2456106Z 660ffc76f83b: Verifying Checksum
+2026-11-04T06:44:34.2812934Z 9167fc2c66c9: Verifying Checksum
+2026-11-04T06:44:34.2813416Z 9167fc2c66c9: Download complete
+2026-11-04T06:44:34.3168579Z bb4fcd84ce95: Verifying Checksum
+2026-11-04T06:44:34.3169174Z bb4fcd84ce95: Download complete
+2026-11-04T06:44:34.4105992Z 4a5c744bbf44: Download complete
+2026-11-04T06:44:34.4308482Z f3f3e03d58c1: Download complete
+2026-11-04T06:44:34.4750405Z 00f595efbdde: Verifying Checksum
+2026-11-04T06:44:34.4751053Z 00f595efbdde: Download complete
+2026-11-04T06:44:34.5668491Z fa271e89b3ec: Verifying Checksum
+2026-11-04T06:44:34.5669078Z fa271e89b3ec: Download complete
+2026-11-04T06:44:34.7759616Z 8a86caf95ddf: Verifying Checksum
+2026-11-04T06:44:34.7760626Z 8a86caf95ddf: Download complete
+2026-11-04T06:44:34.8472713Z 90ac5e30a46c: Verifying Checksum
+2026-11-04T06:44:34.8474057Z 90ac5e30a46c: Download complete
+2026-11-04T06:44:34.9251175Z 660ffc76f83b: Pull complete
+2026-11-04T06:44:34.9315494Z bdc43dd1b603: Pull complete
+2026-11-04T06:44:35.0017928Z f712a6c679e5: Download complete
+2026-11-04T06:44:35.2445164Z 280a1c0336a1: Verifying Checksum
+2026-11-04T06:44:35.2446326Z 280a1c0336a1: Download complete
+2026-11-04T06:44:35.4610837Z 627afe687a2e: Verifying Checksum
+2026-11-04T06:44:35.4611932Z 627afe687a2e: Download complete
+2026-11-04T06:44:36.0082153Z 9167fc2c66c9: Pull complete
+2026-11-04T06:44:36.0125109Z bb4fcd84ce95: Pull complete
+2026-11-04T06:44:36.0165933Z 4a5c744bbf44: Pull complete
+2026-11-04T06:44:36.0225904Z f3f3e03d58c1: Pull complete
+2026-11-04T06:44:36.0265554Z 00f595efbdde: Pull complete
+2026-11-04T06:44:36.0311196Z fa271e89b3ec: Pull complete
+2026-11-04T06:45:09.6296189Z dcb46e0cdf8c: Download complete
+2026-11-04T06:45:47.9063323Z failed to register layer: write /opt/intel/oneapi/mkl/2025.2/lib/libmkl_sycl_blas.so.5: no space left on device
+2026-11-04T06:45:47.9071198Z ##[warning]Docker pull failed with exit code 1, back off 6.076 seconds before retry.
+2026-11-04T06:45:53.9842011Z ##[command]/usr/bin/docker --config /home/runner/work/_temp/.docker_4e444fb7-1190-4a9e-a344-50903169e293 pull ghcr.io/deepmodeling/abacus-intel
+2026-11-04T06:45:53.9948630Z Using default tag: latest
+2026-11-04T06:45:54.5877456Z latest: Pulling from deepmodeling/abacus-intel
+2026-11-04T06:45:54.7248206Z 660ffc76f83b: Pulling fs layer
+2026-11-04T06:45:54.7248576Z bdc43dd1b603: Pulling fs layer
+2026-11-04T06:45:54.7249207Z 9167fc2c66c9: Pulling fs layer
+2026-11-04T06:45:54.7249811Z bb4fcd84ce95: Pulling fs layer
+2026-11-04T06:45:54.7250122Z 4a5c744bbf44: Pulling fs layer
+2026-11-04T06:45:54.7250452Z f3f3e03d58c1: Pulling fs layer
+2026-11-04T06:45:54.7250696Z 00f595efbdde: Pulling fs layer
+2026-11-04T06:45:54.7251022Z fa271e89b3ec: Pulling fs layer
+2026-11-04T06:45:54.7251425Z dcb46e0cdf8c: Pulling fs layer
+2026-11-04T06:45:54.7251727Z 90ac5e30a46c: Pulling fs layer
+2026-11-04T06:45:54.7251978Z 8a86caf95ddf: Pulling fs layer
+2026-11-04T06:45:54.7252213Z 627afe687a2e: Pulling fs layer
+2026-11-04T06:45:54.7252436Z f712a6c679e5: Pulling fs layer
+2026-11-04T06:45:54.7252690Z 280a1c0336a1: Pulling fs layer
+2026-11-04T06:45:54.7252962Z 00f595efbdde: Waiting
+2026-11-04T06:45:54.7253194Z fa271e89b3ec: Waiting
+2026-11-04T06:45:54.7253426Z dcb46e0cdf8c: Waiting
+2026-11-04T06:45:54.7253625Z 90ac5e30a46c: Waiting
+2026-11-04T06:45:54.7254022Z 8a86caf95ddf: Waiting
+2026-11-04T06:45:54.7254257Z 627afe687a2e: Waiting
+2026-11-04T06:45:54.7254465Z f712a6c679e5: Waiting
+2026-11-04T06:45:54.7254682Z 280a1c0336a1: Waiting
+2026-11-04T06:45:54.7254887Z bb4fcd84ce95: Waiting
+2026-11-04T06:45:54.7255106Z 4a5c744bbf44: Waiting
+2026-11-04T06:45:54.7255330Z f3f3e03d58c1: Waiting
+2026-11-04T06:45:54.9707516Z bdc43dd1b603: Verifying Checksum
+2026-11-04T06:45:54.9708405Z bdc43dd1b603: Download complete
+2026-11-04T06:45:55.2061943Z bb4fcd84ce95: Verifying Checksum
+2026-11-04T06:45:55.2062449Z bb4fcd84ce95: Download complete
+2026-11-04T06:45:55.4339883Z 4a5c744bbf44: Download complete
+2026-11-04T06:45:55.6660753Z f3f3e03d58c1: Verifying Checksum
+2026-11-04T06:45:55.6661797Z f3f3e03d58c1: Download complete
+2026-11-04T06:45:55.8995872Z 00f595efbdde: Verifying Checksum
+2026-11-04T06:45:55.8997041Z 00f595efbdde: Download complete
+2026-11-04T06:45:56.1258371Z 660ffc76f83b: Verifying Checksum
+2026-11-04T06:45:56.1263385Z 660ffc76f83b: Download complete
+2026-11-04T06:45:56.1393500Z fa271e89b3ec: Verifying Checksum
+2026-11-04T06:45:56.2407502Z fa271e89b3ec: Download complete
+2026-11-04T06:45:56.2408271Z 9167fc2c66c9: Verifying Checksum
+2026-11-04T06:45:56.2408809Z 9167fc2c66c9: Download complete
+2026-11-04T06:45:56.5720076Z 8a86caf95ddf: Verifying Checksum
+2026-11-04T06:45:56.5720544Z 8a86caf95ddf: Download complete
+2026-11-04T06:45:56.7320314Z 660ffc76f83b: Pull complete
+2026-11-04T06:45:56.7377642Z bdc43dd1b603: Pull complete
+2026-11-04T06:45:57.6465690Z 9167fc2c66c9: Pull complete
+2026-11-04T06:45:57.6502140Z bb4fcd84ce95: Pull complete
+2026-11-04T06:45:57.6554656Z 4a5c744bbf44: Pull complete
+2026-11-04T06:45:57.6592025Z f3f3e03d58c1: Pull complete
+2026-11-04T06:45:57.6627015Z 00f595efbdde: Pull complete
+2026-11-04T06:45:57.6659939Z fa271e89b3ec: Pull complete
+2026-11-04T06:45:58.2203927Z 90ac5e30a46c: Verifying Checksum
+2026-11-04T06:45:58.2204775Z 90ac5e30a46c: Download complete
+2026-11-04T06:45:58.4645070Z f712a6c679e5: Verifying Checksum
+2026-11-04T06:45:58.4645846Z f712a6c679e5: Download complete
+2026-11-04T06:45:58.9926939Z 280a1c0336a1: Verifying Checksum
+2026-11-04T06:45:58.9927557Z 280a1c0336a1: Download complete
+2026-11-04T06:46:01.9224731Z 627afe687a2e: Verifying Checksum
+2026-11-04T06:46:01.9225539Z 627afe687a2e: Download complete
+2026-11-04T06:47:54.1636069Z dcb46e0cdf8c: Verifying Checksum
+2026-11-04T06:47:54.1637123Z dcb46e0cdf8c: Download complete
+2026-11-04T06:48:31.3726912Z failed to register layer: write /opt/intel/oneapi/mkl/2025.2/lib/libmkl_sycl_blas.so.5: no space left on device
+2026-11-04T06:48:31.3852667Z ##[error]Docker pull failed with exit code 1
+2026-11-04T06:48:31.3959252Z Remove container network: github_network_cbdeea07c3c54e97a316c6fa32c9fe23
+2026-11-04T06:48:31.3964100Z ##[command]/usr/bin/docker network rm github_network_cbdeea07c3c54e97a316c6fa32c9fe23
+2026-11-04T06:48:31.5064239Z github_network_cbdeea07c3c54e97a316c6fa32c9fe23
+2026-11-04T06:48:31.5139733Z Cleaning up orphan processes

@@ -7,17 +7,22 @@ outputs:
     description: >-
       Cargo's resolver refusing - no version matching a requirement, a crate name that does not
       exist, or two crates linking the same native library.
-    match: {regex: '^error: (failed to select a version for|no matching package named)'}
-    window: {after: 6}
+    match: {regex: '^(error:|\s+) *(failed to select a version for|no matching package named)'}
+    window:
+      while: {regex: '^\s|^$|^(versions that|all possible|the package|package |[Oo]nly one|failed to select|required by|location searched|perhaps|candidate|if you are|note:|help:)'}
+      max_lines: 40
   lock:
     description: >-
       Cargo refusing a stale Cargo.lock under --locked. Running cargo update (or cargo build
       without --locked) and committing Cargo.lock fixes it.
-    match: {regex: '^error: the lock file \S+ needs to be updated but --locked was passed'}
+    match: {regex: '^error: (the lock file .+ needs to be updated but|cannot update the lock file .+ because) --(locked|frozen) was passed'}
     window: {after: 1}
   build_script:
     description: >-
       A crate's build script failing (failed to run custom build command) - usually a missing
       system library, pkg-config, protoc or C compiler, named in its stderr.
     match: {regex: '^error: failed to run custom build command for '}
-    window: {after: 12}
+    window:
+      while: {not: {regex: '^(error|warning|##\[)'}}
+      max_lines: 120
+      condense: {regex: '^\s*--- stderr|^Caused by|process didn|[Ee]rror|panicked at|[Nn]ot found|[Cc]ould not|No such file'}

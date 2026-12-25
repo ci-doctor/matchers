@@ -1,0 +1,330 @@
+2026-12-24T05:53:25.5563074Z Current runner version: '2.338.2'
+2026-12-24T05:53:25.5572312Z Runner name: 'linux-x86-intel-emr4148-1gpu-02'
+2026-12-24T05:53:25.5573746Z Runner group name: 'intel-partner-runners'
+2026-12-24T05:53:25.5575185Z Machine name: 'emr4148'
+2026-12-24T05:53:25.5579613Z ##[group]GITHUB_TOKEN Permissions
+2026-12-24T05:53:25.5583137Z Contents: read
+2026-12-24T05:53:25.5584071Z Metadata: read
+2026-12-24T05:53:25.5584967Z ##[endgroup]
+2026-12-24T05:53:25.5588550Z Secret source: Actions
+2026-12-24T05:53:25.5589981Z Cache mode: write
+2026-12-24T05:53:25.5591068Z Prepare workflow directory
+2026-12-24T05:53:25.6471551Z Prepare all required actions
+2026-12-24T05:53:25.6583764Z Getting action download info
+2026-12-24T05:53:26.1420466Z Download action repository 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+2026-12-24T05:53:26.6021955Z Complete job name: XLA Linux X86 GPU ONEAPI POSTSUBMIT
+2026-12-24T05:53:26.9118893Z ##[group]Checking docker version
+2026-12-24T05:53:26.9139887Z ##[command]/usr/bin/docker version --format '{{.Server.APIVersion}}'
+2026-12-24T05:53:26.9753256Z '1.47'
+2026-12-24T05:53:26.9802845Z Docker daemon API version: '1.47'
+2026-12-24T05:53:26.9804838Z ##[command]/usr/bin/docker version --format '{{.Client.APIVersion}}'
+2026-12-24T05:53:27.0336204Z '1.47'
+2026-12-24T05:53:27.0381639Z Docker client API version: '1.47'
+2026-12-24T05:53:27.0394129Z ##[endgroup]
+2026-12-24T05:53:27.0398255Z ##[group]Clean up resources from previous jobs
+2026-12-24T05:53:27.0406593Z ##[command]/usr/bin/docker ps --all --quiet --no-trunc --filter "label=09e506"
+2026-12-24T05:53:27.1241345Z ##[endgroup]
+2026-12-24T05:53:27.3634691Z ##[endgroup]
+2026-12-24T05:53:28.4747814Z PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/google-cloud-sdk/bin/:/usr/local/cuda/bin/
+2026-12-24T05:53:28.4793405Z ##[endgroup]
+2026-12-24T05:53:28.4815856Z ##[group]Waiting for all services to be ready
+2026-12-24T05:53:28.4821170Z ##[endgroup]
+2026-12-24T05:53:28.5561734Z ##[group]Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+2026-12-24T05:53:28.5565047Z with:
+2026-12-24T05:53:28.5566730Z   path: openxla/xla
+2026-12-24T05:53:28.5568703Z   persist-credentials: false
+2026-12-24T05:53:28.5570677Z   repository: openxla/xla
+2026-12-24T05:53:28.5586722Z   token: ***
+2026-12-24T05:53:28.5588495Z   ssh-strict: true
+2026-12-24T05:53:28.5590227Z   ssh-user: git
+2026-12-24T05:53:28.5591844Z   clean: true
+2026-12-24T05:53:28.5593566Z   sparse-checkout-cone-mode: true
+2026-12-24T05:53:28.5595566Z   fetch-depth: 1
+2026-12-24T05:53:28.5597192Z   fetch-tags: false
+2026-12-24T05:53:28.5599033Z   show-progress: true
+2026-12-24T05:53:28.5600734Z   lfs: false
+2026-12-24T05:53:28.5602330Z   submodules: false
+2026-12-24T05:53:28.5605633Z   set-safe-directory: true
+2026-12-24T05:53:28.5607563Z   allow-unsafe-pr-checkout: false
+2026-12-24T05:53:28.5609978Z ##[endgroup]
+2026-12-24T05:53:28.5748320Z ##[command]/usr/bin/docker exec  6b3c0681326580f46f70f372b29417b61e7e7ef9492d30451c9e6f56e8232ffa sh -c "cat /etc/*release | grep ^ID"
+2026-12-24T05:53:29.0143179Z Syncing repository: openxla/xla
+2026-12-24T05:53:29.0148143Z ##[group]Getting Git version info
+2026-12-24T05:53:29.0150380Z Working directory is '/__w/xla/xla/openxla/xla'
+2026-12-24T05:53:29.0153919Z [command]/usr/bin/git version
+2026-12-24T05:53:29.0155822Z git version 2.34.1
+2026-12-24T05:53:29.0176894Z ##[endgroup]
+2026-12-24T05:53:29.0196011Z Temporarily overriding HOME='/__w/_temp/2b381da3-9f54-47f6-bf86-2d2bb637d442' before making global git config changes
+2026-12-24T05:53:29.0200790Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-24T05:53:29.0204732Z [command]/usr/bin/git config --global --add safe.directory /__w/xla/xla/openxla/xla
+2026-12-24T05:53:29.0257510Z [command]/usr/bin/git config --local --get remote.origin.url
+2026-12-24T05:53:29.0303624Z https://github.com/openxla/xla
+2026-12-24T05:53:29.0325657Z ##[group]Removing previously created refs, to avoid conflicts
+2026-12-24T05:53:29.0333512Z [command]/usr/bin/git rev-parse --symbolic-full-name --verify --quiet HEAD
+2026-12-24T05:53:29.0372325Z refs/heads/main
+2026-12-24T05:53:29.0381444Z [command]/usr/bin/git checkout --detach
+2026-12-24T05:53:29.0948472Z HEAD is now at 65aac959 Integrate LLVM at llvm/llvm-project@68037a5bb333
+2026-12-24T05:53:29.1052445Z [command]/usr/bin/git branch --delete --force main
+2026-12-24T05:53:29.1145124Z Deleted branch main (was 65aac959).
+2026-12-24T05:53:29.1216623Z ##[endgroup]
+2026-12-24T05:53:29.1218816Z [command]/usr/bin/git submodule status
+2026-12-24T05:53:29.1808775Z ##[group]Cleaning the repository
+2026-12-24T05:53:29.1813840Z [command]/usr/bin/git clean -ffdx
+2026-12-24T05:53:29.2147096Z [command]/usr/bin/git reset --hard HEAD
+2026-12-24T05:53:29.3053868Z HEAD is now at 65aac959 Integrate LLVM at llvm/llvm-project@68037a5bb333
+2026-12-24T05:53:29.3077227Z ##[endgroup]
+2026-12-24T05:53:29.3080637Z ##[group]Disabling automatic garbage collection
+2026-12-24T05:53:29.3089899Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-24T05:53:29.3164910Z ##[endgroup]
+2026-12-24T05:53:29.3169478Z ##[group]Setting up auth
+2026-12-24T05:53:29.3172071Z Removing SSH command configuration
+2026-12-24T05:53:29.3175888Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-24T05:53:29.3230660Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-24T05:53:29.3814691Z Removing HTTP extra header
+2026-12-24T05:53:29.3826835Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-24T05:53:29.3914782Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-24T05:53:29.4602445Z Removing includeIf entries pointing to credentials config files
+2026-12-24T05:53:29.4610841Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-24T05:53:29.4692346Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-24T05:53:29.5312961Z [command]/usr/bin/git config --file /__w/_temp/git-credentials-596bb8d2-b9dd-4109-a3b7-383de536494b.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-24T05:53:29.5391291Z [command]/usr/bin/git config --local includeIf.gitdir:/__w/xla/xla/openxla/xla/.git.path /__w/_temp/git-credentials-596bb8d2-b9dd-4109-a3b7-383de536494b.config
+2026-12-24T05:53:29.5441570Z [command]/usr/bin/git config --local includeIf.gitdir:/__w/xla/xla/openxla/xla/.git/worktrees/*.path /__w/_temp/git-credentials-596bb8d2-b9dd-4109-a3b7-383de536494b.config
+2026-12-24T05:53:29.5493008Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/openxla/xla/.git.path /github/runner_temp/git-credentials-596bb8d2-b9dd-4109-a3b7-383de536494b.config
+2026-12-24T05:53:29.5537200Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/openxla/xla/.git/worktrees/*.path /github/runner_temp/git-credentials-596bb8d2-b9dd-4109-a3b7-383de536494b.config
+2026-12-24T05:53:29.5590181Z ##[endgroup]
+2026-12-24T05:53:29.5593990Z ##[group]Fetching the repository
+2026-12-24T05:53:29.5603053Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +d9b80bf9ac4c16b7212bead54c8a8c126bd9a955:refs/remotes/origin/main
+2026-12-24T05:53:30.5300278Z From https://github.com/openxla/xla
+2026-12-24T05:53:30.5305704Z  + 65aac959...d9b80bf9 d9b80bf9ac4c16b7212bead54c8a8c126bd9a955 -> origin/main  (forced update)
+2026-12-24T05:53:30.5375256Z [command]/usr/bin/git branch --list --remote origin/main
+2026-12-24T05:53:30.5425652Z   origin/main
+2026-12-24T05:53:30.5435017Z [command]/usr/bin/git rev-parse refs/remotes/origin/main
+2026-12-24T05:53:30.5471458Z d9b80bf9ac4c16b7212bead54c8a8c126bd9a955
+2026-12-24T05:53:30.5483835Z ##[endgroup]
+2026-12-24T05:53:30.5486898Z ##[group]Determining the checkout info
+2026-12-24T05:53:30.5489524Z ##[endgroup]
+2026-12-24T05:53:30.5491158Z [command]/usr/bin/git sparse-checkout disable
+2026-12-24T05:53:30.5705863Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-24T05:53:30.5803363Z ##[group]Checking out the ref
+2026-12-24T05:53:30.5805878Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+2026-12-24T05:53:30.6399660Z Warning: you are leaving 1 commit behind, not connected to
+2026-12-24T05:53:30.6401786Z any of your branches:
+2026-12-24T05:53:30.6403311Z 
+2026-12-24T05:53:30.6404909Z   65aac959 Integrate LLVM at llvm/llvm-project@68037a5bb333
+2026-12-24T05:53:30.6406414Z 
+2026-12-24T05:53:30.6410122Z If you want to keep it by creating a new branch, this may be a good time
+2026-12-24T05:53:30.6412568Z to do so with:
+2026-12-24T05:53:30.6414822Z 
+2026-12-24T05:53:30.6415867Z  git branch <new-branch-name> 65aac959
+2026-12-24T05:53:30.6418001Z 
+2026-12-24T05:53:30.6421452Z Switched to a new branch 'main'
+2026-12-24T05:53:30.6424061Z Branch 'main' set up to track remote branch 'main' from 'origin'.
+2026-12-24T05:53:30.6444020Z ##[endgroup]
+2026-12-24T05:53:30.6570290Z [command]/usr/bin/git log -1 --format=%H
+2026-12-24T05:53:30.6670095Z d9b80bf9ac4c16b7212bead54c8a8c126bd9a955
+2026-12-24T05:53:30.6698857Z ##[group]Removing auth
+2026-12-24T05:53:30.6700735Z Removing SSH command configuration
+2026-12-24T05:53:30.6708148Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-24T05:53:30.6789491Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-24T05:53:30.7403462Z Removing HTTP extra header
+2026-12-24T05:53:30.7409834Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-24T05:53:30.7473239Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-24T05:53:30.8155306Z Removing includeIf entries pointing to credentials config files
+2026-12-24T05:53:30.8158691Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-24T05:53:30.8214542Z includeif.gitdir:/__w/xla/xla/openxla/xla/.git.path
+2026-12-24T05:53:30.8217968Z includeif.gitdir:/__w/xla/xla/openxla/xla/.git/worktrees/*.path
+2026-12-24T05:53:30.8220651Z includeif.gitdir:/github/workspace/openxla/xla/.git.path
+2026-12-24T05:53:30.8222793Z includeif.gitdir:/github/workspace/openxla/xla/.git/worktrees/*.path
+2026-12-24T05:53:30.8227950Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/__w/xla/xla/openxla/xla/.git.path
+2026-12-24T05:53:30.8279296Z /__w/_temp/git-credentials-596bb8d2-b9dd-4109-a3b7-383de536494b.config
+2026-12-24T05:53:30.8310427Z [command]/usr/bin/git config --local --unset includeif.gitdir:/__w/xla/xla/openxla/xla/.git.path \/__w\/_temp\/git\-credentials\-596bb8d2\-b9dd\-4109\-a3b7\-383de536494b\.config
+2026-12-24T05:53:30.8386435Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/__w/xla/xla/openxla/xla/.git/worktrees/*.path
+2026-12-24T05:53:30.8449912Z /__w/_temp/git-credentials-596bb8d2-b9dd-4109-a3b7-383de536494b.config
+2026-12-24T05:53:30.8457977Z [command]/usr/bin/git config --local --unset includeif.gitdir:/__w/xla/xla/openxla/xla/.git/worktrees/*.path \/__w\/_temp\/git\-credentials\-596bb8d2\-b9dd\-4109\-a3b7\-383de536494b\.config
+2026-12-24T05:53:30.8543994Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/openxla/xla/.git.path
+2026-12-24T05:53:30.8592172Z /github/runner_temp/git-credentials-596bb8d2-b9dd-4109-a3b7-383de536494b.config
+2026-12-24T05:53:30.8610509Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/openxla/xla/.git.path \/github\/runner_temp\/git\-credentials\-596bb8d2\-b9dd\-4109\-a3b7\-383de536494b\.config
+2026-12-24T05:53:30.8681848Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/openxla/xla/.git/worktrees/*.path
+2026-12-24T05:53:30.8737144Z /github/runner_temp/git-credentials-596bb8d2-b9dd-4109-a3b7-383de536494b.config
+2026-12-24T05:53:30.8750798Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/openxla/xla/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-596bb8d2\-b9dd\-4109\-a3b7\-383de536494b\.config
+2026-12-24T05:53:30.8820636Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-24T05:53:30.9523808Z Removing credentials config '/__w/_temp/git-credentials-596bb8d2-b9dd-4109-a3b7-383de536494b.config'
+2026-12-24T05:53:30.9533695Z ##[endgroup]
+2026-12-24T05:53:30.9987463Z ##[group]Run bash build_tools/sycl/ci_docker_test.sh
+2026-12-24T05:53:30.9989052Z [36;1mbash build_tools/sycl/ci_docker_test.sh[0m
+2026-12-24T05:53:30.9996132Z shell: bash --noprofile --norc -e -o pipefail {0}
+2026-12-24T05:53:30.9997358Z ##[endgroup]
+2026-12-24T05:53:31.3686715Z deb [arch=amd64 signed-by=/usr/share/keyrings/intel-graphics.gpg] https://repositories.intel.com/gpu/ubuntu jammy unified
+2026-12-24T05:53:31.5116668Z Get:2 https://repositories.intel.com/gpu/ubuntu jammy InRelease [15.4 kB]
+2026-12-24T05:53:31.5583841Z Get:1 https://apt.llvm.org/jammy llvm-toolchain-jammy-18 InRelease [6833 B]
+2026-12-24T05:53:31.6138084Z Get:3 http://security.ubuntu.com/ubuntu jammy-security InRelease [129 kB]
+2026-12-24T05:53:31.6504015Z Get:4 https://repositories.intel.com/gpu/ubuntu jammy/unified amd64 Packages [241 kB]
+2026-12-24T05:53:31.7581711Z Get:5 https://apt.llvm.org/jammy llvm-toolchain-jammy-18/main Sources [2046 B]
+2026-12-24T05:53:31.7708207Z Get:6 https://apt.llvm.org/jammy llvm-toolchain-jammy-18/main amd64 Packages [12.6 kB]
+2026-12-24T05:53:31.9515476Z Get:7 http://archive.ubuntu.com/ubuntu jammy InRelease [270 kB]
+2026-12-24T05:53:32.0266940Z Get:8 http://ppa.launchpad.net/deadsnakes/ppa/ubuntu jammy InRelease [18.1 kB]
+2026-12-24T05:53:32.1260208Z Get:9 http://security.ubuntu.com/ubuntu jammy-security/universe amd64 Packages [1382 kB]
+2026-12-24T05:53:32.2901022Z Get:10 http://ppa.launchpad.net/deadsnakes/ppa/ubuntu jammy/main Sources [6378 B]
+2026-12-24T05:53:32.4491670Z Get:11 http://ppa.launchpad.net/deadsnakes/ppa/ubuntu jammy/main amd64 Packages [50.6 kB]
+2026-12-24T05:53:32.5004886Z Get:12 http://security.ubuntu.com/ubuntu jammy-security/restricted amd64 Packages [8342 kB]
+2026-12-24T05:53:32.9125352Z Get:13 http://security.ubuntu.com/ubuntu jammy-security/multiverse amd64 Packages [110 kB]
+2026-12-24T05:53:32.9136040Z Get:14 http://security.ubuntu.com/ubuntu jammy-security/main amd64 Packages [4689 kB]
+2026-12-24T05:53:35.3731455Z Get:15 http://archive.ubuntu.com/ubuntu jammy-updates InRelease [128 kB]
+2026-12-24T05:53:35.7117471Z Get:16 http://archive.ubuntu.com/ubuntu jammy-backports InRelease [127 kB]
+2026-12-24T05:53:35.8442035Z Get:17 http://archive.ubuntu.com/ubuntu jammy/main amd64 Packages [1792 kB]
+2026-12-24T05:53:36.2014076Z Get:18 http://archive.ubuntu.com/ubuntu jammy/multiverse amd64 Packages [266 kB]
+2026-12-24T05:53:36.2924295Z Get:19 http://archive.ubuntu.com/ubuntu jammy/restricted amd64 Packages [164 kB]
+2026-12-24T05:53:36.3769418Z Get:20 http://archive.ubuntu.com/ubuntu jammy/universe amd64 Packages [17.5 MB]
+2026-12-24T05:53:37.3104310Z Get:21 http://archive.ubuntu.com/ubuntu jammy-updates/multiverse amd64 Packages [104 kB]
+2026-12-24T05:53:37.3934716Z Get:22 http://archive.ubuntu.com/ubuntu jammy-updates/restricted amd64 Packages [8697 kB]
+2026-12-24T05:53:37.9471218Z Get:23 http://archive.ubuntu.com/ubuntu jammy-updates/universe amd64 Packages [1679 kB]
+2026-12-24T05:53:38.1149448Z Get:24 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 Packages [5035 kB]
+2026-12-24T05:53:38.4669701Z Get:25 http://archive.ubuntu.com/ubuntu jammy-backports/main amd64 Packages [113 kB]
+2026-12-24T05:53:38.5497041Z Get:26 http://archive.ubuntu.com/ubuntu jammy-backports/universe amd64 Packages [39.1 kB]
+2026-12-24T05:53:38.8780400Z Fetched 50.9 MB in 7s (6842 kB/s)
+2026-12-24T05:53:40.4460530Z Reading package lists...
+2026-12-24T05:53:42.2560957Z Reading package lists...
+2026-12-24T05:53:42.5486354Z Building dependency tree...
+2026-12-24T05:53:42.5488275Z Reading state information...
+2026-12-24T05:53:42.8541243Z The following additional packages will be installed:
+2026-12-24T05:53:42.8544388Z   libigc2 libigdfcl2 libigdgmm12 libigsc0 libmetee4 libnl-3-200
+2026-12-24T05:53:42.8556107Z   libnl-route-3-200 libz3-4 libze-intel-gpu1 ocl-icd-libopencl1
+2026-12-24T05:53:42.8568322Z Suggested packages:
+2026-12-24T05:53:42.8570041Z   libmfx-tools intel-media-va-driver-non-free libmfxgen1
+2026-12-24T05:53:42.8571708Z Recommended packages:
+2026-12-24T05:53:42.8575359Z   intel-igc-cm intel-metrics-discovery intel-metrics-library
+2026-12-24T05:53:42.9859991Z The following NEW packages will be installed:
+2026-12-24T05:53:42.9862115Z   intel-ocloc intel-opencl-icd libigc2 libigdfcl2 libigdgmm12 libigsc0
+2026-12-24T05:53:42.9864505Z   libmetee4 libnl-3-200 libnl-route-3-200 libz3-4 libze-dev libze-intel-gpu1
+2026-12-24T05:53:42.9869743Z   libze1 ocl-icd-libopencl1 xpu-smi
+2026-12-24T05:53:43.0776877Z 0 upgraded, 15 newly installed, 0 to remove and 16 not upgraded.
+2026-12-24T05:53:43.0779712Z Need to get 91.9 MB of archives.
+2026-12-24T05:53:43.0781466Z After this operation, 324 MB of additional disk space will be used.
+2026-12-24T05:53:43.0785646Z Get:1 https://repositories.intel.com/gpu/ubuntu jammy/unified amd64 intel-ocloc amd64 25.18.33578.15-1146~22.04 [500 kB]
+2026-12-24T05:53:43.1293581Z Get:2 https://repositories.intel.com/gpu/ubuntu jammy/unified amd64 libigdgmm12 amd64 22.7.2-1135~22.04 [181 kB]
+2026-12-24T05:53:43.1354164Z Get:3 https://repositories.intel.com/gpu/ubuntu jammy/unified amd64 libigc2 amd64 2.11.12-1146~22.04 [24.4 MB]
+2026-12-24T05:53:43.1888923Z Get:4 http://archive.ubuntu.com/ubuntu jammy/universe amd64 ocl-icd-libopencl1 amd64 2.2.14-3 [39.1 kB]
+2026-12-24T05:53:43.3939123Z Get:5 http://archive.ubuntu.com/ubuntu jammy/universe amd64 libz3-4 amd64 4.8.12-1 [5766 kB]
+2026-12-24T05:53:43.5786225Z Get:6 https://repositories.intel.com/gpu/ubuntu jammy/unified amd64 libigdfcl2 amd64 2.11.12-1146~22.04 [37.0 MB]
+2026-12-24T05:53:44.0140022Z Get:7 https://repositories.intel.com/gpu/ubuntu jammy/unified amd64 intel-opencl-icd amd64 25.18.33578.15-1146~22.04 [2214 kB]
+2026-12-24T05:53:44.0368971Z Get:8 https://repositories.intel.com/gpu/ubuntu jammy/unified amd64 libmetee4 amd64 5.0.0-123~u22.04 [136 kB]
+2026-12-24T05:53:44.0387113Z Get:9 https://repositories.intel.com/gpu/ubuntu jammy/unified amd64 libigsc0 amd64 0.9.5-123~u22.04 [72.4 kB]
+2026-12-24T05:53:44.0390409Z Get:10 https://repositories.intel.com/gpu/ubuntu jammy/unified amd64 libze1 amd64 1.21.9.0-1136~22.04 [505 kB]
+2026-12-24T05:53:44.0441829Z Get:11 https://repositories.intel.com/gpu/ubuntu jammy/unified amd64 libze-dev amd64 1.21.9.0-1136~22.04 [130 kB]
+2026-12-24T05:53:44.0457055Z Get:12 https://repositories.intel.com/gpu/ubuntu jammy/unified amd64 libze-intel-gpu1 amd64 25.18.33578.15-1146~22.04 [2716 kB]
+2026-12-24T05:53:44.0736334Z Get:13 https://repositories.intel.com/gpu/ubuntu jammy/unified amd64 xpu-smi amd64 1.2.42-79~22.04 [17.9 MB]
+2026-12-24T05:53:44.1620699Z Get:14 http://archive.ubuntu.com/ubuntu jammy/main amd64 libnl-3-200 amd64 3.5.0-0.1 [59.1 kB]
+2026-12-24T05:53:44.1623944Z Get:15 http://archive.ubuntu.com/ubuntu jammy/main amd64 libnl-route-3-200 amd64 3.5.0-0.1 [180 kB]
+2026-12-24T05:53:44.4776340Z debconf: delaying package configuration, since apt-utils is not installed
+2026-12-24T05:53:44.5218536Z Fetched 91.9 MB in 1s (72.0 MB/s)
+2026-12-24T05:53:44.5663011Z Selecting previously unselected package intel-ocloc.
+2026-12-24T05:53:44.5739234Z (Reading database ... 
+2026-12-24T05:53:44.5741251Z (Reading database ... 5%
+2026-12-24T05:53:44.5742491Z (Reading database ... 10%
+2026-12-24T05:53:44.5743778Z (Reading database ... 15%
+2026-12-24T05:53:44.5744927Z (Reading database ... 20%
+2026-12-24T05:53:44.5746303Z (Reading database ... 25%
+2026-12-24T05:53:44.5747465Z (Reading database ... 30%
+2026-12-24T05:53:44.5748756Z (Reading database ... 35%
+2026-12-24T05:53:44.5749918Z (Reading database ... 40%
+2026-12-24T05:53:44.5751049Z (Reading database ... 45%
+2026-12-24T05:53:44.5752124Z (Reading database ... 50%
+2026-12-24T05:53:44.5753456Z (Reading database ... 55%
+2026-12-24T05:53:44.5762574Z (Reading database ... 60%
+2026-12-24T05:53:44.5839627Z (Reading database ... 65%
+2026-12-24T05:53:44.5848980Z (Reading database ... 70%
+2026-12-24T05:53:44.5858563Z (Reading database ... 75%
+2026-12-24T05:53:44.5864268Z (Reading database ... 80%
+2026-12-24T05:53:44.5893692Z (Reading database ... 85%
+2026-12-24T05:53:44.5913824Z (Reading database ... 90%
+2026-12-24T05:53:44.5950785Z (Reading database ... 95%
+2026-12-24T05:53:44.5952009Z (Reading database ... 100%
+2026-12-24T05:53:44.5953704Z (Reading database ... 42551 files and directories currently installed.)
+2026-12-24T05:53:44.5971474Z Preparing to unpack .../00-intel-ocloc_25.18.33578.15-1146~22.04_amd64.deb ...
+2026-12-24T05:53:44.6049970Z Unpacking intel-ocloc (25.18.33578.15-1146~22.04) ...
+2026-12-24T05:53:44.6598147Z Selecting previously unselected package libigdgmm12:amd64.
+2026-12-24T05:53:44.6633845Z Preparing to unpack .../01-libigdgmm12_22.7.2-1135~22.04_amd64.deb ...
+2026-12-24T05:53:44.6671915Z Unpacking libigdgmm12:amd64 (22.7.2-1135~22.04) ...
+2026-12-24T05:53:44.7152036Z Selecting previously unselected package ocl-icd-libopencl1:amd64.
+2026-12-24T05:53:44.7187986Z Preparing to unpack .../02-ocl-icd-libopencl1_2.2.14-3_amd64.deb ...
+2026-12-24T05:53:44.7223421Z Unpacking ocl-icd-libopencl1:amd64 (2.2.14-3) ...
+2026-12-24T05:53:44.7655029Z Selecting previously unselected package libigc2.
+2026-12-24T05:53:44.7695417Z Preparing to unpack .../03-libigc2_2.11.12-1146~22.04_amd64.deb ...
+2026-12-24T05:53:44.7734707Z Unpacking libigc2 (2.11.12-1146~22.04) ...
+2026-12-24T05:53:45.2475391Z Selecting previously unselected package libz3-4:amd64.
+2026-12-24T05:53:45.2513301Z Preparing to unpack .../04-libz3-4_4.8.12-1_amd64.deb ...
+2026-12-24T05:53:45.2541759Z Unpacking libz3-4:amd64 (4.8.12-1) ...
+2026-12-24T05:53:45.3814168Z Selecting previously unselected package libigdfcl2.
+2026-12-24T05:53:45.3834830Z Preparing to unpack .../05-libigdfcl2_2.11.12-1146~22.04_amd64.deb ...
+2026-12-24T05:53:45.3852982Z Unpacking libigdfcl2 (2.11.12-1146~22.04) ...
+2026-12-24T05:53:46.0028329Z Selecting previously unselected package intel-opencl-icd.
+2026-12-24T05:53:46.0079448Z Preparing to unpack .../06-intel-opencl-icd_25.18.33578.15-1146~22.04_amd64.deb ...
+2026-12-24T05:53:46.0123180Z Unpacking intel-opencl-icd (25.18.33578.15-1146~22.04) ...
+2026-12-24T05:53:46.1638502Z Selecting previously unselected package libmetee4.
+2026-12-24T05:53:46.1672652Z Preparing to unpack .../07-libmetee4_5.0.0-123~u22.04_amd64.deb ...
+2026-12-24T05:53:46.1706588Z Unpacking libmetee4 (5.0.0-123~u22.04) ...
+2026-12-24T05:53:46.2187883Z Selecting previously unselected package libigsc0.
+2026-12-24T05:53:46.2221368Z Preparing to unpack .../08-libigsc0_0.9.5-123~u22.04_amd64.deb ...
+2026-12-24T05:53:46.2262202Z Unpacking libigsc0 (0.9.5-123~u22.04) ...
+2026-12-24T05:53:46.2771158Z Selecting previously unselected package libnl-3-200:amd64.
+2026-12-24T05:53:46.2830447Z Preparing to unpack .../09-libnl-3-200_3.5.0-0.1_amd64.deb ...
+2026-12-24T05:53:46.2854158Z Unpacking libnl-3-200:amd64 (3.5.0-0.1) ...
+2026-12-24T05:53:46.3243917Z Selecting previously unselected package libnl-route-3-200:amd64.
+2026-12-24T05:53:46.3305046Z Preparing to unpack .../10-libnl-route-3-200_3.5.0-0.1_amd64.deb ...
+2026-12-24T05:53:46.3321278Z Unpacking libnl-route-3-200:amd64 (3.5.0-0.1) ...
+2026-12-24T05:53:46.3777354Z Selecting previously unselected package libze1.
+2026-12-24T05:53:46.3854798Z Preparing to unpack .../11-libze1_1.21.9.0-1136~22.04_amd64.deb ...
+2026-12-24T05:53:46.3894931Z Unpacking libze1 (1.21.9.0-1136~22.04) ...
+2026-12-24T05:53:46.4432533Z Selecting previously unselected package libze-dev.
+2026-12-24T05:53:46.4509719Z Preparing to unpack .../12-libze-dev_1.21.9.0-1136~22.04_amd64.deb ...
+2026-12-24T05:53:46.4548470Z Unpacking libze-dev (1.21.9.0-1136~22.04) ...
+2026-12-24T05:53:46.5075532Z Selecting previously unselected package libze-intel-gpu1.
+2026-12-24T05:53:46.5154520Z Preparing to unpack .../13-libze-intel-gpu1_25.18.33578.15-1146~22.04_amd64.deb ...
+2026-12-24T05:53:46.5198967Z Unpacking libze-intel-gpu1 (25.18.33578.15-1146~22.04) ...
+2026-12-24T05:53:46.7174511Z Selecting previously unselected package xpu-smi.
+2026-12-24T05:53:46.7239256Z Preparing to unpack .../14-xpu-smi_1.2.42-79~22.04_amd64.deb ...
+2026-12-24T05:53:46.7275894Z Unpacking xpu-smi (1.2.42-79~22.04) ...
+2026-12-24T05:53:46.8843117Z Setting up libmetee4 (5.0.0-123~u22.04) ...
+2026-12-24T05:53:46.8950256Z Setting up libigdgmm12:amd64 (22.7.2-1135~22.04) ...
+2026-12-24T05:53:46.9023422Z Setting up libigc2 (2.11.12-1146~22.04) ...
+2026-12-24T05:53:46.9103044Z Setting up libze1 (1.21.9.0-1136~22.04) ...
+2026-12-24T05:53:46.9174650Z Setting up libz3-4:amd64 (4.8.12-1) ...
+2026-12-24T05:53:46.9249111Z Setting up ocl-icd-libopencl1:amd64 (2.2.14-3) ...
+2026-12-24T05:53:46.9325295Z Setting up libnl-3-200:amd64 (3.5.0-0.1) ...
+2026-12-24T05:53:46.9443104Z Setting up libze-dev (1.21.9.0-1136~22.04) ...
+2026-12-24T05:53:46.9513881Z Setting up intel-ocloc (25.18.33578.15-1146~22.04) ...
+2026-12-24T05:53:46.9674725Z update-alternatives: using /usr/bin/ocloc-25.18.1 to provide /usr/bin/ocloc (ocloc) in auto mode
+2026-12-24T05:53:46.9755124Z Setting up libigdfcl2 (2.11.12-1146~22.04) ...
+2026-12-24T05:53:46.9849173Z Setting up libigsc0 (0.9.5-123~u22.04) ...
+2026-12-24T05:53:46.9921025Z Setting up intel-opencl-icd (25.18.33578.15-1146~22.04) ...
+2026-12-24T05:53:47.0025430Z Setting up libnl-route-3-200:amd64 (3.5.0-0.1) ...
+2026-12-24T05:53:47.0104049Z Setting up libze-intel-gpu1 (25.18.33578.15-1146~22.04) ...
+2026-12-24T05:53:47.0185224Z Setting up xpu-smi (1.2.42-79~22.04) ...
+2026-12-24T05:53:47.0240389Z Processing triggers for libc-bin (2.35-0ubuntu3.19) ...
+2026-12-24T05:53:47.1804003Z Detected Ubuntu 22.04: excluding tests that need higher version.
+2026-12-24T05:53:47.1816477Z TEST_TARGETS=  //xla/stream_executor/...   //xla/backends/gpu/codegen/emitters/tests/...   //xla/codegen/emitters/tests/...   -//xla/codegen/emitters/tests:concatenate/epilogue_side_param.hlo.test   -//xla/codegen/emitters/tests:concatenate/prologue_epilogue.hlo.test    -//xla/backends/gpu/codegen/emitters/tests:concatenate/multiple_roots_shared_hero.hlo.test     -//xla/backends/gpu/codegen/emitters/tests:scatter/add_bf16_paired.hlo.test     -//xla/backends/gpu/codegen/emitters/tests:scatter/add_bf16_paired_sorted.hlo.test     -//xla/backends/gpu/codegen/emitters/tests:transpose/multiple_roots_mixed_rank.hlo.test     -//xla/backends/gpu/codegen/emitters/tests:transpose/multiple_roots_one_shmem_transpose.hlo.test     -//xla/backends/gpu/codegen/emitters/tests:transpose/packed_transpose_bf16.hlo.test     -//xla/backends/gpu/codegen/emitters/tests:transpose/packed_transpose_two_heroes.hlo.test     -//xla/codegen/emitters/tests:loop/broadcast_constant.hlo.test
+2026-12-24T05:53:47.1976621Z FATAL: mkdir('/github/home/.cache/bazel/_bazel_root'): (error: 13): Permission denied
+2026-12-24T05:53:47.2154982Z ##[error]Process completed with exit code 36.
+2026-12-24T05:53:47.2400528Z Post job cleanup.
+2026-12-24T05:53:47.2416625Z ##[command]/usr/bin/docker exec  6b3c0681326580f46f70f372b29417b61e7e7ef9492d30451c9e6f56e8232ffa sh -c "cat /etc/*release | grep ^ID"
+2026-12-24T05:53:47.6411702Z [command]/usr/bin/git version
+2026-12-24T05:53:47.6499510Z git version 2.34.1
+2026-12-24T05:53:47.6552381Z Temporarily overriding HOME='/__w/_temp/66983ca3-758e-48b8-987f-149e41e181d3' before making global git config changes
+2026-12-24T05:53:47.6553768Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-24T05:53:47.6567542Z [command]/usr/bin/git config --global --add safe.directory /__w/xla/xla/openxla/xla
+2026-12-24T05:53:47.6629888Z Removing SSH command configuration
+2026-12-24T05:53:47.6636887Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-24T05:53:47.6686542Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-24T05:53:47.7341486Z Removing HTTP extra header
+2026-12-24T05:53:47.7354105Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-24T05:53:47.7408326Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-24T05:53:47.8071374Z Removing includeIf entries pointing to credentials config files
+2026-12-24T05:53:47.8078246Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-24T05:53:47.8151905Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-24T05:53:47.9075564Z Stop and remove container: f919ed28640b477fb76bc756ab5237f5_usdockerpkgdevmlossartifactspublishedmlpubliccontainermlbuildlatest_470877
+2026-12-24T05:53:47.9083805Z ##[command]/usr/bin/docker rm --force 6b3c0681326580f46f70f372b29417b61e7e7ef9492d30451c9e6f56e8232ffa
+2026-12-24T05:53:48.8466597Z 6b3c0681326580f46f70f372b29417b61e7e7ef9492d30451c9e6f56e8232ffa
+2026-12-24T05:53:48.8559188Z Remove container network: github_network_8b483286dafc463b897732d8b3747691
+2026-12-24T05:53:48.8567038Z ##[command]/usr/bin/docker network rm github_network_8b483286dafc463b897732d8b3747691
+2026-12-24T05:53:49.2668530Z github_network_8b483286dafc463b897732d8b3747691
+2026-12-24T05:53:49.2857760Z Cleaning up orphan processes

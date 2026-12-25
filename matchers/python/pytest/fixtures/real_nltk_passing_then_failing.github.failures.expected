@@ -1,0 +1,502 @@
+… [99 lines elided] …
+=================================== FAILURES ===================================
+_ TestCeilings.test_a_long_namespace_over_one_repeated_name_is_allowed[defusedxml] _
+[gw1] darwin -- Python 3.15.2 /Library/Frameworks/Python.framework/Versions/3.15/bin/python
+self = <nltk.test.unit.test_attack_xmlsec_expanded.TestCeilings object at 0x1706df4d0>
+backend = <module 'nltk.xmlsec' from '/Users/runner/work/nltk/nltk/nltk/xmlsec.py'>
+    def test_a_long_namespace_over_one_repeated_name_is_allowed(self, backend):
+        doc = f'<r xmlns="{"u" * 2000}">' + "<a/>" * 20000 + "</r>"
+>       root = backend.fromstring(doc)
+               ^^^^^^^^^^^^^^^^^^^^^^^
+nltk/test/unit/test_attack_xmlsec_expanded.py:471: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+nltk/xmlsec.py:433: in fromstring
+    _screen(text)
+nltk/xmlsec.py:368: in _screen
+    parser.Parse(chunk, False)
+/Users/user/build_macos_installer-v3.15.2/installer/variant/binaries/build_source/Modules/pyexpat.c:518: in StartElement
+    ???
+nltk/xmlsec.py:288: in _start
+    _refuse(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+what = 'the attributes and expanded names its tree would hold'
+limit = '16 bytes per input byte'
+    def _refuse(what, limit):
+>       raise StructureForbidden(
+            f"XML document refused: {what} exceeds {limit} (CWE-400). Building the "
+            "tree would cost far more than the bytes that describe it; raise the "
+            "matching nltk.xmlsec.MAX_* ceiling if this document is trusted."
+        )
+E       nltk.xmlsec.StructureForbidden: XML document refused: the attributes and expanded names its tree would hold exceeds 16 bytes per input byte (CWE-400). Building the tree would cost far more than the bytes that describe it; raise the matching nltk.xmlsec.MAX_* ceiling if this document is trusted.
+nltk/xmlsec.py:180: StructureForbidden
+_ TestCeilings.test_a_long_namespace_over_one_repeated_name_is_allowed[fallback] _
+[gw1] darwin -- Python 3.15.2 /Library/Frameworks/Python.framework/Versions/3.15/bin/python
+self = <nltk.test.unit.test_attack_xmlsec_expanded.TestCeilings object at 0x1706df200>
+backend = <module 'nltk.xmlsec' from '/Users/runner/work/nltk/nltk/nltk/xmlsec.py'>
+    def test_a_long_namespace_over_one_repeated_name_is_allowed(self, backend):
+        doc = f'<r xmlns="{"u" * 2000}">' + "<a/>" * 20000 + "</r>"
+>       root = backend.fromstring(doc)
+               ^^^^^^^^^^^^^^^^^^^^^^^
+nltk/test/unit/test_attack_xmlsec_expanded.py:471: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+nltk/xmlsec.py:433: in fromstring
+    _screen(text)
+nltk/xmlsec.py:368: in _screen
+    parser.Parse(chunk, False)
+/Users/user/build_macos_installer-v3.15.2/installer/variant/binaries/build_source/Modules/pyexpat.c:518: in StartElement
+    ???
+nltk/xmlsec.py:288: in _start
+    _refuse(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+what = 'the attributes and expanded names its tree would hold'
+limit = '16 bytes per input byte'
+    def _refuse(what, limit):
+>       raise StructureForbidden(
+            f"XML document refused: {what} exceeds {limit} (CWE-400). Building the "
+            "tree would cost far more than the bytes that describe it; raise the "
+            "matching nltk.xmlsec.MAX_* ceiling if this document is trusted."
+        )
+E       nltk.xmlsec.StructureForbidden: XML document refused: the attributes and expanded names its tree would hold exceeds 16 bytes per input byte (CWE-400). Building the tree would cost far more than the bytes that describe it; raise the matching nltk.xmlsec.MAX_* ceiling if this document is trusted.
+nltk/xmlsec.py:180: StructureForbidden
+=============================== warnings summary ===============================
+nltk/test/unit/test_tokenize.py:31  (×3)
+  /Users/runner/work/nltk/nltk/nltk/test/unit/test_tokenize.py:31: DeprecationWarning: 
+  The StanfordTokenizer will be deprecated in version 3.2.5.
+  Please use nltk.parse.corenlp.CoreNLPTokenizer instead.'
+    seg = StanfordSegmenter()
+nltk/test/unit/test_attack_gzip_names_expanded.py: 16 warnings
+  /Library/Frameworks/Python.framework/Versions/3.15/lib/python3.15/site-packages/_pytest/unraisableexception.py:63: PytestUnraisableExceptionWarning: Exception ignored while calling deallocator <function GzipFile.__del__ at 0x10e081c70>: None
+  Traceback (most recent call last):
+    File "/Library/Frameworks/Python.framework/Versions/3.15/lib/python3.15/gzip.py", line 469, in __del__
+      if self.mode == WRITE and not self.closed:
+         ^^^^^^^^^
+  AttributeError: 'BufferedGzipFile' object has no attribute 'mode'
+    warnings.warn(pytest.PytestUnraisableExceptionWarning(msg))
+nltk/langnames.py::nltk.langnames.lang2q
+  /Users/runner/work/nltk/nltk/nltk/langnames.py:252: UserWarning: Could not find language in 'NonexistentLanguage'
+    code = langcode(name, strict=strict)
+nltk/langnames.py::nltk.langnames.langcode
+  <doctest nltk.langnames.langcode[3]>:1: UserWarning: Could not find language in 'NotALanguage'
+nltk/langnames.py::nltk.langnames.langname
+nltk/test/unit/test_langnames.py::TestLangName::test_unknown_code_strict
+  /Users/runner/work/nltk/nltk/nltk/corpus/reader/bcp47.py:187: UserWarning: <Invalid extension: zzz>
+    warn(sanitize_terminal(ext))
+nltk/langnames.py::nltk.langnames.langname
+nltk/test/unit/test_langnames.py::TestLangName::test_unknown_code_strict
+  /Users/runner/work/nltk/nltk/nltk/corpus/reader/bcp47.py:218: UserWarning: Tag 'zzz' was not recognized
+    warn(f"Tag {tag!r} was not recognized")
+nltk/langnames.py::nltk.langnames.langname
+  <doctest nltk.langnames.langname[3]>:1: UserWarning: Could not find language name for tag 'zzz'
+nltk/metrics/distance.py::nltk.metrics.distance.jaro_winkler_similarity
+  /Users/runner/work/nltk/nltk/nltk/metrics/distance.py:530: UserWarning: The product  `max_l * p` might not fall between [0,1].Jaro-Winkler similarity might not be between 0 and 1.
+    warnings.warn(
+nltk/parse/transitionparser.py: 2 warnings
+nltk/test/unit/test_attack_allowlist_callers_expanded.py: 1 warning
+nltk/test/unit/test_attack_parse_expanded.py: 2 warnings
+nltk/test/unit/test_pickle_load_warnings.py: 1 warning
+nltk/test/unit/test_pickle_allowlist_security.py: 3 warnings
+nltk/test/unit/test_pathsec_routing.py: 1 warning
+  /Library/Frameworks/Python.framework/Versions/3.15/lib/python3.15/site-packages/sklearn/svm/_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+    warnings.warn(
+nltk/test/unit/test_attack_depgraph_cycle.py::test_contains_cycle_detects_a_cycle_in_a_parsed_graph
+nltk/test/unit/test_dependencygraph_security.py::TestDependencyGraphLoadSandbox::test_load_enforces_pathsec_sandbox
+nltk/test/unit/test_dependencygraph_security.py::TestDependencyGraphLoadSandbox::test_load_unchanged_when_sandbox_disabled
+nltk/test/unit/test_pathsec_routing.py::test_transition_parser_stages_its_scratch_file_inside_a_data_root
+  /Users/runner/work/nltk/nltk/nltk/parse/dependencygraph.py:452: UserWarning: The graph doesn't contain a node that depends on the root element.
+    warnings.warn(
+nltk/test/unit/test_agreement_pathsec.py::test_agreement_main_file_read_refuses_outside
+  <frozen runpy>:129: RuntimeWarning: 'nltk.metrics.agreement' found in sys.modules after import of package 'nltk.metrics', but prior to execution of 'nltk.metrics.agreement'; this may result in unpredictable behaviour
+nltk/test/unit/test_attack_path_sandbox_expanded.py::TestEnforceTeeth::test_outside_unicode_file_refused_under_enforce_reached_when_off
+  /Users/runner/work/nltk/nltk/nltk/test/unit/test_attack_path_sandbox_expanded.py:539: RuntimeWarning: Security Violation [NLTK tool]: Unauthorized path /Users/runner/.nltk_sandbox_outside_g6g0twvu/naïve_secret.bin
+    assert validate_tool_path(outside_file) == outside_file
+nltk/test/unit/test_attack_punkt_model_available_expanded.py::test_a_world_writable_root_is_judged_alike
+  /Users/runner/work/nltk/nltk/nltk/tokenize/punkt.py:1821: RuntimeWarning: NLTK will not read data from '/Users/runner/.nltk_sandbox_root_h8tcheg6': it is writable by, or owned by, another account, so a planted or rewritten file would be loaded as trusted data. Make it private to its owner (chmod go-w).
+    lang_dir = find(f"tokenizers/punkt_tab/{lang}/")
+nltk/test/unit/test_attack_punkt_model_available_expanded.py::test_a_world_writable_root_is_judged_alike
+  /Users/runner/work/nltk/nltk/nltk/data.py:1532: RuntimeWarning: NLTK will not read data from '/Users/runner/.nltk_sandbox_root_h8tcheg6': it is writable by, or owned by, another account, so a planted or rewritten file would be loaded as trusted data. Make it private to its owner (chmod go-w).
+    return find(modified_name, paths)
+nltk/test/unit/test_attack_chat80_sql_query_expanded.py::test_name_shapes_that_escape_are_refused_by_find[/etc/passwd]
+  /Users/runner/work/nltk/nltk/nltk/sem/chat80.py:726: UserWarning: Make sure the database file /etc/passwd is installed and uncompressed.
+    warnings.warn(
+nltk/test/unit/test_attack_chat80_sql_query_expanded.py::test_name_shapes_that_escape_are_refused_by_find[/etc/hosts]
+  /Users/runner/work/nltk/nltk/nltk/sem/chat80.py:726: UserWarning: Make sure the database file /etc/hosts is installed and uncompressed.
+    warnings.warn(
+nltk/test/unit/test_attack_chat80_sql_query_expanded.py::test_name_shapes_that_escape_are_refused_by_find[../../../../../../../../etc/passwd]
+  /Users/runner/work/nltk/nltk/nltk/sem/chat80.py:726: UserWarning: Make sure the database file ../../../../../../../../etc/passwd is installed and uncompressed.
+    warnings.warn(
+nltk/test/unit/test_attack_chat80_sql_query_expanded.py::test_name_shapes_that_escape_are_refused_by_find[att/../../../../../../etc/passwd]
+  /Users/runner/work/nltk/nltk/nltk/sem/chat80.py:726: UserWarning: Make sure the database file att/../../../../../../etc/passwd is installed and uncompressed.
+    warnings.warn(
+nltk/test/unit/test_attack_chat80_sql_query_expanded.py::test_name_shapes_that_escape_are_refused_by_find[att/..]
+  /Users/runner/work/nltk/nltk/nltk/sem/chat80.py:726: UserWarning: Make sure the database file att/.. is installed and uncompressed.
+    warnings.warn(
+nltk/test/unit/test_attack_chat80_sql_query_expanded.py::test_name_shapes_that_escape_are_refused_by_find[..\\..\\..\\etc\\passwd]
+  /Users/runner/work/nltk/nltk/nltk/sem/chat80.py:726: UserWarning: Make sure the database file ..\..\..\etc\passwd is installed and uncompressed.
+    warnings.warn(
+nltk/test/unit/test_attack_chat80_sql_query_expanded.py::test_name_shapes_that_escape_are_refused_by_find[att\\..\\..\\secret.db]
+  /Users/runner/work/nltk/nltk/nltk/sem/chat80.py:726: UserWarning: Make sure the database file att\..\..\secret.db is installed and uncompressed.
+    warnings.warn(
+nltk/test/unit/test_attack_chat80_sql_query_expanded.py::test_name_shapes_that_escape_are_refused_by_find[file:///etc/passwd]
+  /Users/runner/work/nltk/nltk/nltk/sem/chat80.py:726: UserWarning: Make sure the database file file:///etc/passwd is installed and uncompressed.
+    warnings.warn(
+nltk/test/unit/test_attack_chat80_sql_query_expanded.py::test_name_shapes_that_escape_are_refused_by_find[file:/etc/passwd]
+  /Users/runner/work/nltk/nltk/nltk/sem/chat80.py:726: UserWarning: Make sure the database file file:/etc/passwd is installed and uncompressed.
+    warnings.warn(
+nltk/test/unit/test_attack_chat80_sql_query_expanded.py::test_name_shapes_that_escape_are_refused_by_find[http://evil.example/x.db]
+  /Users/runner/work/nltk/nltk/nltk/sem/chat80.py:726: UserWarning: Make sure the database file http://evil.example/x.db is installed and uncompressed.
+    warnings.warn(
+nltk/test/unit/test_attack_chat80_sql_query_expanded.py::test_name_shapes_that_escape_are_refused_by_find[nltk:/etc/passwd]
+  /Users/runner/work/nltk/nltk/nltk/sem/chat80.py:726: UserWarning: Make sure the database file nltk:/etc/passwd is installed and uncompressed.
+    warnings.warn(
+nltk/test/unit/test_attack_chat80_sql_query_expanded.py::test_name_shapes_that_escape_are_refused_by_find[//server/share/x.db]
+  /Users/runner/work/nltk/nltk/nltk/sem/chat80.py:726: UserWarning: Make sure the database file //server/share/x.db is installed and uncompressed.
+    warnings.warn(
+nltk/test/unit/test_attack_chat80_sql_query_expanded.py::test_name_shapes_that_escape_are_refused_by_find[\\\\server\\share\\x.db]
+  /Users/runner/work/nltk/nltk/nltk/sem/chat80.py:726: UserWarning: Make sure the database file \\server\share\x.db is installed and uncompressed.
+    warnings.warn(
+nltk/test/unit/test_attack_chat80_sql_query_expanded.py::test_name_shapes_that_escape_are_refused_by_find[att/good.db|evil]
+  /Users/runner/work/nltk/nltk/nltk/sem/chat80.py:726: UserWarning: Make sure the database file att/good.db|evil is installed and uncompressed.
+    warnings.warn(
+nltk/test/unit/test_attack_chat80_sql_query_expanded.py::test_name_shapes_that_escape_are_refused_by_find[C:/Windows/win.ini]
+  /Users/runner/work/nltk/nltk/nltk/sem/chat80.py:726: UserWarning: Make sure the database file C:/Windows/win.ini is installed and uncompressed.
+    warnings.warn(
+nltk/test/unit/test_attack_chat80_sql_query_expanded.py::test_absolute_path_into_the_secret_store_is_refused
+  /Users/runner/work/nltk/nltk/nltk/sem/chat80.py:726: UserWarning: Make sure the database file /Users/runner/.nltk_sandbox_outside_avm8mva4/secret.db is installed and uncompressed.
+    warnings.warn(
+nltk/test/unit/test_attack_chat80_sql_query_expanded.py::test_absolute_path_into_the_secret_store_is_refused
+  /Users/runner/work/nltk/nltk/nltk/sem/chat80.py:726: UserWarning: Make sure the database file /Users/runner/.nltk_sandbox_root_4yt8q0gf/att/good.db is installed and uncompressed.
+    warnings.warn(
+nltk/test/unit/test_attack_chat80_sql_query_expanded.py::test_nul_control_and_tilde_names_open_nothing[att/good.db\x00evil]
+  /Users/runner/work/nltk/nltk/nltk/sem/chat80.py:726: UserWarning: Make sure the database file att/good.db\x00evil is installed and uncompressed.
+    warnings.warn(
+nltk/test/unit/test_attack_chat80_sql_query_expanded.py::test_nul_control_and_tilde_names_open_nothing[att/good.db\n]
+  /Users/runner/work/nltk/nltk/nltk/sem/chat80.py:726: UserWarning: Make sure the database file att/good.db
+   is installed and uncompressed.
+    warnings.warn(
+nltk/test/unit/test_attack_chat80_sql_query_expanded.py::test_nul_control_and_tilde_names_open_nothing[att/goo\rd.db]
+  /Users/runner/work/nltk/nltk/nltk/sem/chat80.py:726: UserWarning: Make sure the database file att/goo\x0dd.db is installed and uncompressed.
+    warnings.warn(
+nltk/test/unit/test_attack_chat80_sql_query_expanded.py::test_nul_control_and_tilde_names_open_nothing[\tatt/good.db]
+  /Users/runner/work/nltk/nltk/nltk/sem/chat80.py:726: UserWarning: Make sure the database file 	att/good.db is installed and uncompressed.
+    warnings.warn(
+nltk/test/unit/test_attack_chat80_sql_query_expanded.py::test_nul_control_and_tilde_names_open_nothing[att/good.db\x0b]
+  /Users/runner/work/nltk/nltk/nltk/sem/chat80.py:726: UserWarning: Make sure the database file att/good.db\x0b is installed and uncompressed.
+    warnings.warn(
+nltk/test/unit/test_attack_chat80_sql_query_expanded.py::test_directory_at_store_name_is_refused
+  /Users/runner/work/nltk/nltk/nltk/sem/chat80.py:726: UserWarning: Make sure the database file att is installed and uncompressed.
+    warnings.warn(
+nltk/test/unit/test_attack_chat80_sql_query_expanded.py::test_lying_str_subclass_is_judged_on_its_real_characters[../../../../../../../../etc/passwd]
+nltk/test/unit/test_attack_chat80_sql_query_expanded.py::test_lying_str_subclass_is_judged_on_its_real_characters[/etc/passwd]
+nltk/test/unit/test_attack_chat80_sql_query_expanded.py::test_file_functions_are_unavailable_or_denied[SELECT load_extension('/nonexistent/evil.so')]
+nltk/test/unit/test_attack_chat80_sql_query_expanded.py::test_file_functions_are_unavailable_or_denied[SELECT readfile('/etc/passwd')]
+nltk/test/unit/test_attack_chat80_sql_query_expanded.py::test_file_functions_are_unavailable_or_denied[SELECT writefile('%s', 'x')]
+nltk/test/unit/test_attack_chat80_sql_query_expanded.py::test_file_functions_are_unavailable_or_denied[SELECT fsdir('/')]
+  /Users/runner/work/nltk/nltk/nltk/sem/chat80.py:726: UserWarning: Make sure the database file att/good.db is installed and uncompressed.
+    warnings.warn(
+nltk/test/unit/test_attack_dos_expanded.py: 1 warning
+nltk/test/unit/test_recursion_dos_hardening.py: 7 warnings
+nltk/test/unit/test_redos.py: 5 warnings
+nltk/test/unit/test_tgrep.py: 199 warnings
+nltk/test/unit/test_tgrep_node_literal_refusal.py: 2 warnings
+nltk/test/unit/test_redos_compile_dos.py: 1 warning
+nltk/tgrep.py: 5 warnings
+  /Users/runner/work/nltk/nltk/nltk/tgrep.py:881: PyparsingDeprecationWarning: 'quoteChar' argument is deprecated, use 'quote_char'
+    tgrep_qstring = pyparsing.QuotedString(
+nltk/test/unit/test_attack_dos_expanded.py: 1 warning
+nltk/test/unit/test_recursion_dos_hardening.py: 7 warnings
+nltk/test/unit/test_redos.py: 5 warnings
+nltk/test/unit/test_tgrep.py: 199 warnings
+nltk/test/unit/test_tgrep_node_literal_refusal.py: 2 warnings
+nltk/test/unit/test_redos_compile_dos.py: 1 warning
+nltk/tgrep.py: 5 warnings
+  /Users/runner/work/nltk/nltk/nltk/tgrep.py:881: PyparsingDeprecationWarning: 'escChar' argument is deprecated, use 'esc_char'
+    tgrep_qstring = pyparsing.QuotedString(
+nltk/test/unit/test_attack_dos_expanded.py: 1 warning
+nltk/test/unit/test_recursion_dos_hardening.py: 7 warnings
+nltk/test/unit/test_redos.py: 5 warnings
+nltk/test/unit/test_tgrep.py: 199 warnings
+nltk/test/unit/test_tgrep_node_literal_refusal.py: 2 warnings
+nltk/test/unit/test_redos_compile_dos.py: 1 warning
+nltk/tgrep.py: 5 warnings
+  /Users/runner/work/nltk/nltk/nltk/tgrep.py:881: PyparsingDeprecationWarning: 'unquoteResults' argument is deprecated, use 'unquote_results'
+    tgrep_qstring = pyparsing.QuotedString(
+nltk/test/unit/test_attack_dos_expanded.py: 1 warning
+nltk/test/unit/test_recursion_dos_hardening.py: 7 warnings
+nltk/test/unit/test_redos.py: 5 warnings
+nltk/test/unit/test_tgrep.py: 199 warnings
+nltk/test/unit/test_tgrep_node_literal_refusal.py: 2 warnings
+nltk/test/unit/test_redos_compile_dos.py: 1 warning
+nltk/tgrep.py: 5 warnings
+  /Users/runner/work/nltk/nltk/nltk/tgrep.py:884: PyparsingDeprecationWarning: 'quoteChar' argument is deprecated, use 'quote_char'
+    tgrep_node_regex = pyparsing.QuotedString(
+nltk/test/unit/test_attack_dos_expanded.py: 1 warning
+nltk/test/unit/test_recursion_dos_hardening.py: 7 warnings
+nltk/test/unit/test_redos.py: 5 warnings
+nltk/test/unit/test_tgrep.py: 199 warnings
+nltk/test/unit/test_tgrep_node_literal_refusal.py: 2 warnings
+nltk/test/unit/test_redos_compile_dos.py: 1 warning
+nltk/tgrep.py: 5 warnings
+  /Users/runner/work/nltk/nltk/nltk/tgrep.py:884: PyparsingDeprecationWarning: 'escChar' argument is deprecated, use 'esc_char'
+    tgrep_node_regex = pyparsing.QuotedString(
+nltk/test/unit/test_attack_dos_expanded.py: 1 warning
+nltk/test/unit/test_recursion_dos_hardening.py: 7 warnings
+nltk/test/unit/test_redos.py: 5 warnings
+nltk/test/unit/test_tgrep.py: 199 warnings
+nltk/test/unit/test_tgrep_node_literal_refusal.py: 2 warnings
+nltk/test/unit/test_redos_compile_dos.py: 1 warning
+nltk/tgrep.py: 5 warnings
+  /Users/runner/work/nltk/nltk/nltk/tgrep.py:884: PyparsingDeprecationWarning: 'unquoteResults' argument is deprecated, use 'unquote_results'
+    tgrep_node_regex = pyparsing.QuotedString(
+nltk/test/unit/test_attack_dos_expanded.py: 1 warning
+nltk/test/unit/test_recursion_dos_hardening.py: 7 warnings
+nltk/test/unit/test_redos.py: 5 warnings
+nltk/test/unit/test_tgrep.py: 199 warnings
+nltk/test/unit/test_tgrep_node_literal_refusal.py: 2 warnings
+nltk/test/unit/test_redos_compile_dos.py: 1 warning
+nltk/tgrep.py: 5 warnings
+  /Users/runner/work/nltk/nltk/nltk/tgrep.py:899: PyparsingDeprecationWarning: 'delimitedList' deprecated - use 'DelimitedList'
+    pyparsing.delimitedList(pyparsing.Word(pyparsing.nums), delim=",")
+nltk/test/unit/test_attack_dos_expanded.py: 1 warning
+nltk/test/unit/test_recursion_dos_hardening.py: 7 warnings
+nltk/test/unit/test_redos.py: 5 warnings
+nltk/test/unit/test_tgrep.py: 199 warnings
+nltk/test/unit/test_tgrep_node_literal_refusal.py: 2 warnings
+nltk/test/unit/test_redos_compile_dos.py: 1 warning
+nltk/tgrep.py: 5 warnings
+  /Users/runner/work/nltk/nltk/nltk/tgrep.py:910: PyparsingDeprecationWarning: 'setWhitespaceChars' deprecated - use 'set_whitespace_chars'
+    macro_name.setWhitespaceChars("")
+nltk/test/unit/test_attack_dos_expanded.py: 1 warning
+nltk/test/unit/test_recursion_dos_hardening.py: 7 warnings
+nltk/test/unit/test_redos.py: 5 warnings
+nltk/test/unit/test_tgrep.py: 199 warnings
+nltk/test/unit/test_tgrep_node_literal_refusal.py: 2 warnings
+nltk/test/unit/test_redos_compile_dos.py: 1 warning
+nltk/tgrep.py: 5 warnings
+  /Users/runner/work/nltk/nltk/nltk/tgrep.py:925: PyparsingDeprecationWarning: 'setWhitespaceChars' deprecated - use 'set_whitespace_chars'
+    + pyparsing.Literal("=").setWhitespaceChars("")
+nltk/test/unit/test_attack_dos_expanded.py: 1 warning
+nltk/test/unit/test_recursion_dos_hardening.py: 7 warnings
+nltk/test/unit/test_redos.py: 5 warnings
+nltk/test/unit/test_tgrep.py: 199 warnings
+nltk/test/unit/test_tgrep_node_literal_refusal.py: 2 warnings
+nltk/test/unit/test_redos_compile_dos.py: 1 warning
+nltk/tgrep.py: 5 warnings
+  /Users/runner/work/nltk/nltk/nltk/tgrep.py:926: PyparsingDeprecationWarning: 'setWhitespaceChars' deprecated - use 'set_whitespace_chars'
+    + tgrep_node_label.copy().setWhitespaceChars("")
+nltk/test/unit/test_attack_dos_expanded.py: 1 warning
+nltk/test/unit/test_recursion_dos_hardening.py: 7 warnings
+nltk/test/unit/test_redos.py: 5 warnings
+nltk/test/unit/test_tgrep.py: 110 warnings
+nltk/test/unit/test_tgrep_node_literal_refusal.py: 2 warnings
+nltk/test/unit/test_redos_compile_dos.py: 1 warning
+nltk/tgrep.py: 5 warnings
+  /Users/runner/work/nltk/nltk/nltk/tgrep.py:956: PyparsingDeprecationWarning: 'setParseAction' deprecated - use 'set_parse_action'
+    tgrep_node_label_use.setParseAction(_tgrep_node_label_use_action)
+nltk/test/unit/test_attack_dos_expanded.py: 1 warning
+nltk/test/unit/test_recursion_dos_hardening.py: 7 warnings
+nltk/test/unit/test_redos.py: 5 warnings
+nltk/test/unit/test_tgrep.py: 110 warnings
+nltk/test/unit/test_tgrep_node_literal_refusal.py: 2 warnings
+nltk/test/unit/test_redos_compile_dos.py: 1 warning
+nltk/tgrep.py: 5 warnings
+  /Users/runner/work/nltk/nltk/nltk/tgrep.py:957: PyparsingDeprecationWarning: 'setParseAction' deprecated - use 'set_parse_action'
+    tgrep_node_label_use_pred.setParseAction(_tgrep_node_label_pred_use_action)
+nltk/test/unit/test_attack_dos_expanded.py: 1 warning
+nltk/test/unit/test_recursion_dos_hardening.py: 7 warnings
+nltk/test/unit/test_redos.py: 5 warnings
+nltk/test/unit/test_tgrep.py: 110 warnings
+nltk/test/unit/test_tgrep_node_literal_refusal.py: 2 warnings
+nltk/test/unit/test_redos_compile_dos.py: 1 warning
+nltk/tgrep.py: 5 warnings
+  /Users/runner/work/nltk/nltk/nltk/tgrep.py:958: PyparsingDeprecationWarning: 'setParseAction' deprecated - use 'set_parse_action'
+    macro_use.setParseAction(_tgrep_macro_use_action)
+nltk/test/unit/test_attack_dos_expanded.py: 1 warning
+nltk/test/unit/test_recursion_dos_hardening.py: 7 warnings
+nltk/test/unit/test_redos.py: 5 warnings
+nltk/test/unit/test_tgrep.py: 110 warnings
+nltk/test/unit/test_tgrep_node_literal_refusal.py: 2 warnings
+nltk/test/unit/test_redos_compile_dos.py: 1 warning
+nltk/tgrep.py: 5 warnings
+  /Users/runner/work/nltk/nltk/nltk/tgrep.py:959: PyparsingDeprecationWarning: 'setParseAction' deprecated - use 'set_parse_action'
+    tgrep_node.setParseAction(_tgrep_node_action)
+nltk/test/unit/test_attack_dos_expanded.py: 1 warning
+nltk/test/unit/test_recursion_dos_hardening.py: 7 warnings
+nltk/test/unit/test_redos.py: 5 warnings
+nltk/test/unit/test_tgrep.py: 110 warnings
+nltk/test/unit/test_tgrep_node_literal_refusal.py: 2 warnings
+nltk/test/unit/test_redos_compile_dos.py: 1 warning
+nltk/tgrep.py: 5 warnings
+  /Users/runner/work/nltk/nltk/nltk/tgrep.py:960: PyparsingDeprecationWarning: 'setParseAction' deprecated - use 'set_parse_action'
+    tgrep_node_expr2.setParseAction(_tgrep_bind_node_label_action)
+nltk/test/unit/test_attack_dos_expanded.py: 1 warning
+nltk/test/unit/test_recursion_dos_hardening.py: 7 warnings
+nltk/test/unit/test_redos.py: 5 warnings
+nltk/test/unit/test_tgrep.py: 110 warnings
+nltk/test/unit/test_tgrep_node_literal_refusal.py: 2 warnings
+nltk/test/unit/test_redos_compile_dos.py: 1 warning
+nltk/tgrep.py: 5 warnings
+  /Users/runner/work/nltk/nltk/nltk/tgrep.py:961: PyparsingDeprecationWarning: 'setParseAction' deprecated - use 'set_parse_action'
+    tgrep_parens.setParseAction(_tgrep_parens_action)
+nltk/test/unit/test_attack_dos_expanded.py: 1 warning
+nltk/test/unit/test_recursion_dos_hardening.py: 7 warnings
+nltk/test/unit/test_redos.py: 5 warnings
+nltk/test/unit/test_tgrep.py: 110 warnings
+nltk/test/unit/test_tgrep_node_literal_refusal.py: 2 warnings
+nltk/test/unit/test_redos_compile_dos.py: 1 warning
+nltk/tgrep.py: 5 warnings
+  /Users/runner/work/nltk/nltk/nltk/tgrep.py:962: PyparsingDeprecationWarning: 'setParseAction' deprecated - use 'set_parse_action'
+    tgrep_nltk_tree_pos.setParseAction(_tgrep_nltk_tree_pos_action)
+nltk/test/unit/test_attack_dos_expanded.py: 1 warning
+nltk/test/unit/test_recursion_dos_hardening.py: 7 warnings
+nltk/test/unit/test_redos.py: 5 warnings
+nltk/test/unit/test_tgrep.py: 110 warnings
+nltk/test/unit/test_tgrep_node_literal_refusal.py: 2 warnings
+nltk/test/unit/test_redos_compile_dos.py: 1 warning
+nltk/tgrep.py: 5 warnings
+  /Users/runner/work/nltk/nltk/nltk/tgrep.py:963: PyparsingDeprecationWarning: 'setParseAction' deprecated - use 'set_parse_action'
+    tgrep_relation.setParseAction(_tgrep_relation_action)
+nltk/test/unit/test_attack_dos_expanded.py: 1 warning
+nltk/test/unit/test_recursion_dos_hardening.py: 7 warnings
+nltk/test/unit/test_redos.py: 5 warnings
+nltk/test/unit/test_tgrep.py: 110 warnings
+nltk/test/unit/test_tgrep_node_literal_refusal.py: 2 warnings
+nltk/test/unit/test_redos_compile_dos.py: 1 warning
+nltk/tgrep.py: 5 warnings
+  /Users/runner/work/nltk/nltk/nltk/tgrep.py:964: PyparsingDeprecationWarning: 'setParseAction' deprecated - use 'set_parse_action'
+    tgrep_rel_conjunction.setParseAction(_tgrep_conjunction_action)
+nltk/test/unit/test_attack_dos_expanded.py: 1 warning
+nltk/test/unit/test_recursion_dos_hardening.py: 7 warnings
+nltk/test/unit/test_redos.py: 5 warnings
+nltk/test/unit/test_tgrep.py: 110 warnings
+nltk/test/unit/test_tgrep_node_literal_refusal.py: 2 warnings
+nltk/test/unit/test_redos_compile_dos.py: 1 warning
+nltk/tgrep.py: 5 warnings
+  /Users/runner/work/nltk/nltk/nltk/tgrep.py:965: PyparsingDeprecationWarning: 'setParseAction' deprecated - use 'set_parse_action'
+    tgrep_relations.setParseAction(_tgrep_rel_disjunction_action)
+nltk/test/unit/test_attack_dos_expanded.py: 1 warning
+nltk/test/unit/test_recursion_dos_hardening.py: 7 warnings
+nltk/test/unit/test_redos.py: 5 warnings
+nltk/test/unit/test_tgrep.py: 110 warnings
+nltk/test/unit/test_tgrep_node_literal_refusal.py: 2 warnings
+nltk/test/unit/test_redos_compile_dos.py: 1 warning
+nltk/tgrep.py: 5 warnings
+  /Users/runner/work/nltk/nltk/nltk/tgrep.py:966: PyparsingDeprecationWarning: 'setParseAction' deprecated - use 'set_parse_action'
+    macro_defn.setParseAction(_macro_defn_action)
+nltk/test/unit/test_attack_dos_expanded.py: 1 warning
+nltk/test/unit/test_recursion_dos_hardening.py: 7 warnings
+nltk/test/unit/test_redos.py: 5 warnings
+nltk/test/unit/test_tgrep.py: 110 warnings
+nltk/test/unit/test_tgrep_node_literal_refusal.py: 2 warnings
+nltk/test/unit/test_redos_compile_dos.py: 1 warning
+nltk/tgrep.py: 5 warnings
+  /Users/runner/work/nltk/nltk/nltk/tgrep.py:970: PyparsingDeprecationWarning: 'setParseAction' deprecated - use 'set_parse_action'
+    tgrep_expr.setParseAction(_tgrep_conjunction_action)
+nltk/test/unit/test_attack_dos_expanded.py: 1 warning
+nltk/test/unit/test_recursion_dos_hardening.py: 7 warnings
+nltk/test/unit/test_redos.py: 5 warnings
+nltk/test/unit/test_tgrep.py: 110 warnings
+nltk/test/unit/test_tgrep_node_literal_refusal.py: 2 warnings
+nltk/test/unit/test_redos_compile_dos.py: 1 warning
+nltk/tgrep.py: 5 warnings
+  /Users/runner/work/nltk/nltk/nltk/tgrep.py:971: PyparsingDeprecationWarning: 'setParseAction' deprecated - use 'set_parse_action'
+    tgrep_expr_labeled.setParseAction(_tgrep_segmented_pattern_action)
+nltk/test/unit/test_attack_dos_expanded.py: 1 warning
+nltk/test/unit/test_recursion_dos_hardening.py: 7 warnings
+nltk/test/unit/test_redos.py: 5 warnings
+nltk/test/unit/test_tgrep.py: 110 warnings
+nltk/test/unit/test_tgrep_node_literal_refusal.py: 2 warnings
+nltk/test/unit/test_redos_compile_dos.py: 1 warning
+nltk/tgrep.py: 5 warnings
+  /Users/runner/work/nltk/nltk/nltk/tgrep.py:972: PyparsingDeprecationWarning: 'setParseAction' deprecated - use 'set_parse_action'
+    tgrep_expr2.setParseAction(
+nltk/test/unit/test_attack_dos_expanded.py: 1 warning
+nltk/test/unit/test_recursion_dos_hardening.py: 7 warnings
+nltk/test/unit/test_redos.py: 5 warnings
+nltk/test/unit/test_tgrep.py: 110 warnings
+nltk/test/unit/test_tgrep_node_literal_refusal.py: 2 warnings
+nltk/test/unit/test_redos_compile_dos.py: 1 warning
+nltk/tgrep.py: 5 warnings
+  /Users/runner/work/nltk/nltk/nltk/tgrep.py:975: PyparsingDeprecationWarning: 'setParseAction' deprecated - use 'set_parse_action'
+    tgrep_exprs.setParseAction(_tgrep_exprs_action)
+nltk/test/unit/test_attack_dos_expanded.py: 1 warning
+nltk/test/unit/test_recursion_dos_hardening.py: 3 warnings
+nltk/test/unit/test_redos.py: 5 warnings
+nltk/test/unit/test_tgrep.py: 110 warnings
+nltk/test/unit/test_tgrep_node_literal_refusal.py: 2 warnings
+nltk/test/unit/test_redos_compile_dos.py: 1 warning
+nltk/tgrep.py: 5 warnings
+  /Users/runner/work/nltk/nltk/nltk/tgrep.py:1021: PyparsingDeprecationWarning: 'parseString' deprecated - use 'parse_string'
+    return list(parser.parseString(tgrep_string, parseAll=True))[0]
+nltk/test/unit/test_attack_dos_expanded.py: 1 warning
+nltk/test/unit/test_recursion_dos_hardening.py: 3 warnings
+nltk/test/unit/test_redos.py: 5 warnings
+nltk/test/unit/test_tgrep.py: 110 warnings
+nltk/test/unit/test_tgrep_node_literal_refusal.py: 2 warnings
+nltk/test/unit/test_redos_compile_dos.py: 1 warning
+nltk/tgrep.py: 5 warnings
+  /Library/Frameworks/Python.framework/Versions/3.15/lib/python3.15/site-packages/pyparsing/util.py:466: PyparsingDeprecationWarning: 'parseAll' argument is deprecated, use 'parse_all'
+    return fn(self, *args, **kwargs)
+nltk/test/unit/test_dos_bounds_calibrated.py::TestWordNetDepthCalibrated::test_real_corpus_deepest_synset
+  /Users/runner/work/nltk/nltk/nltk/corpus/reader/wordnet.py:1267: UserWarning: The multilingual functions are not available with this Wordnet version
+    warnings.warn(
+nltk/test/unit/test_attack_downloader_trust_expanded.py::TestTheInstallerSide::test_no_install_into_a_directory_others_can_write[511-download-dir]
+  /Users/runner/work/nltk/nltk/nltk/test/unit/test_attack_downloader_trust_expanded.py:1418: UserWarning: NLTK will not authorize the non-private download directory '/Users/runner/.nltk_sandbox_root_wc3vgzz8/dl': it (or an ancestor) is world- or group-writable, so another local user could plant files there. Choose a private location such as ~/nltk_data.
+    for m in d.incr_download(pid, str(dl), **kw)
+nltk/test/unit/test_attack_downloader_trust_expanded.py::TestTheInstallerSide::test_no_install_into_a_directory_others_can_write[511-download-dir]
+  /Users/runner/work/nltk/nltk/nltk/downloader.py:980: UserWarning: NLTK will not authorize the non-private download directory '/Users/runner/.nltk_sandbox_root_wc3vgzz8/dl': it (or an ancestor) is world- or group-writable, so another local user could plant files there. Choose a private location such as ~/nltk_data.
+    for msg in self.incr_download(info_or_id, download_dir, force, (), extract):
+nltk/test/unit/test_attack_downloader_trust_expanded.py::TestTheInstallerSide::test_no_install_into_a_directory_others_can_write[511-download-dir]
+  /Users/runner/work/nltk/nltk/nltk/downloader.py:1554: UserWarning: NLTK will not authorize the non-private download directory '/Users/runner/.nltk_sandbox_root_wc3vgzz8/dl': it (or an ancestor) is world- or group-writable, so another local user could plant files there. Choose a private location such as ~/nltk_data.
+    for msg in self.incr_download(
+nltk/test/unit/test_attack_downloader_trust_expanded.py::TestTheInstallerSide::test_no_install_into_a_directory_others_can_write[509-download-dir]
+  /Users/runner/work/nltk/nltk/nltk/test/unit/test_attack_downloader_trust_expanded.py:1418: UserWarning: NLTK will not authorize the non-private download directory '/Users/runner/.nltk_sandbox_root_35g723ir/dl': it (or an ancestor) is world- or group-writable, so another local user could plant files there. Choose a private location such as ~/nltk_data.
+    for m in d.incr_download(pid, str(dl), **kw)
+nltk/test/unit/test_attack_downloader_trust_expanded.py::TestTheInstallerSide::test_no_install_into_a_directory_others_can_write[509-download-dir]
+  /Users/runner/work/nltk/nltk/nltk/downloader.py:980: UserWarning: NLTK will not authorize the non-private download directory '/Users/runner/.nltk_sandbox_root_35g723ir/dl': it (or an ancestor) is world- or group-writable, so another local user could plant files there. Choose a private location such as ~/nltk_data.
+    for msg in self.incr_download(info_or_id, download_dir, force, (), extract):
+nltk/test/unit/test_attack_downloader_trust_expanded.py::TestTheInstallerSide::test_no_install_into_a_directory_others_can_write[509-download-dir]
+  /Users/runner/work/nltk/nltk/nltk/downloader.py:1554: UserWarning: NLTK will not authorize the non-private download directory '/Users/runner/.nltk_sandbox_root_35g723ir/dl': it (or an ancestor) is world- or group-writable, so another local user could plant files there. Choose a private location such as ~/nltk_data.
+    for msg in self.incr_download(
+nltk/test/unit/test_attack_downloader_trust_expanded.py::TestTheInstallerSide::test_no_install_into_a_directory_others_can_write[1023-download-dir]
+  /Users/runner/work/nltk/nltk/nltk/test/unit/test_attack_downloader_trust_expanded.py:1418: UserWarning: NLTK will not authorize the non-private download directory '/Users/runner/.nltk_sandbox_root_ggpiuowu/dl': it (or an ancestor) is world- or group-writable, so another local user could plant files there. Choose a private location such as ~/nltk_data.
+    for m in d.incr_download(pid, str(dl), **kw)
+nltk/test/unit/test_attack_downloader_trust_expanded.py::TestTheInstallerSide::test_no_install_into_a_directory_others_can_write[1023-download-dir]
+  /Users/runner/work/nltk/nltk/nltk/downloader.py:980: UserWarning: NLTK will not authorize the non-private download directory '/Users/runner/.nltk_sandbox_root_ggpiuowu/dl': it (or an ancestor) is world- or group-writable, so another local user could plant files there. Choose a private location such as ~/nltk_data.
+    for msg in self.incr_download(info_or_id, download_dir, force, (), extract):
+nltk/test/unit/test_attack_downloader_trust_expanded.py::TestTheInstallerSide::test_no_install_into_a_directory_others_can_write[1023-download-dir]
+  /Users/runner/work/nltk/nltk/nltk/downloader.py:1554: UserWarning: NLTK will not authorize the non-private download directory '/Users/runner/.nltk_sandbox_root_ggpiuowu/dl': it (or an ancestor) is world- or group-writable, so another local user could plant files there. Choose a private location such as ~/nltk_data.
+    for msg in self.incr_download(
+nltk/test/unit/test_java_wrapper_text_output.py: 1 warning
+nltk/test/unit/test_attack_tool_model_files_expanded.py: 39 warnings
+  /Users/runner/work/nltk/nltk/nltk/tag/stanford.py:216: DeprecationWarning: 
+  The StanfordTokenizer will be deprecated in version 3.2.6.
+  Please use nltk.parse.corenlp.CoreNLPParser instead.
+    super().__init__(*args, **kwargs)
+nltk/test/unit/test_java_wrapper_text_output.py::test_stanford_tokenizer_handles_str_output
+  /Users/runner/work/nltk/nltk/nltk/test/unit/test_java_wrapper_text_output.py:33: DeprecationWarning: 
+  The StanfordTokenizer will be deprecated in version 3.2.5.
+  Please use nltk.parse.corenlp.CoreNLPParser instead.'
+    tok = st.StanfordTokenizer(path_to_jar=str(jar))
+nltk/test/unit/test_java_wrapper_text_output.py::test_stanford_parser_handles_str_output
+  /Users/runner/work/nltk/nltk/nltk/test/unit/test_java_wrapper_text_output.py:48: DeprecationWarning: The StanfordParser will be deprecated
+  Please use nltk.parse.corenlp.CoreNLPParser instead.
+    parser = sp.StanfordParser(path_to_jar=str(jar), path_to_models_jar=str(models))
+nltk/test/unit/test_attack_tool_model_files_expanded.py: 100 warnings
+  /Users/runner/work/nltk/nltk/nltk/test/unit/test_attack_tool_model_files_expanded.py:875: DeprecationWarning: 
+  The StanfordTokenizer will be deprecated in version 3.2.5.
+  Please use nltk.parse.corenlp.CoreNLPTokenizer instead.'
+    tool = s.mod.StanfordSegmenter(
+nltk/test/unit/test_model_artifact_pathsec.py::TestNegativeControls::test_enforce_off_lets_the_read_escape
+  /Users/runner/work/nltk/nltk/nltk/tag/perceptron.py:275: RuntimeWarning: Security Violation [AveragedPerceptron.load]: Unauthorized path /Users/runner/.nltk_sandbox_outside_vi9xqn32/weights.json
+    validate_tool_path(path, context="AveragedPerceptron.load")
+nltk/test/unit/test_model_artifact_pathsec.py::TestNegativeControls::test_enforce_off_lets_the_read_escape
+  /Users/runner/work/nltk/nltk/nltk/tag/perceptron.py:276: RuntimeWarning: Security Violation [AveragedPerceptron.load]: Unauthorized path /Users/runner/.nltk_sandbox_outside_vi9xqn32/weights.json
+    with pathsec_open(path, context="AveragedPerceptron.load") as fin:
+nltk/test/unit/test_stanford_java_wrappers.py::test_java_call_options_do_not_mutate_global_java_options
+nltk/test/unit/test_stanford_java_wrappers.py::test_java_classpath_with_relative_path_and_escape_hatch
+  /Users/runner/work/nltk/nltk/nltk/internals.py:345: UserWarning: Arbitrary JAR execution is permitted via NLTK_ALLOW_UNSAFE_JARS/CLASSPATH=1
+    warnings.warn(
+nltk/test/unit/test_stanford_parser.py::TestStanfordParserSecurity::test_parse_sents_rejects_newlines_in_tokens
+  /Users/runner/work/nltk/nltk/nltk/test/unit/test_stanford_parser.py:27: DeprecationWarning: The StanfordParser will be deprecated
+  Please use nltk.parse.corenlp.CoreNLPParser instead.
+… [204 lines elided] …

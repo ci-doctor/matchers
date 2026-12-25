@@ -2,35 +2,35 @@ schema: 1
 matchers:
   agp:
     path: matchers/android/agp/matcher.yaml
-    sha256: cb861681fd91b8b6f0f0ebee20a2f70d8ef7f9d769f47dd67e5492cfd6f96404
+    sha256: a20741c04da5d91df448be9800a4619c8548b1ccf72e180c96d8d3365ccdd0b0
     description: An Android Gradle Plugin error - a manifest merger conflict with its suggestion, a dependency that needs a newer compileSdk, or no Android SDK found.
     schema: 1
     tags: [android, build]
     ecosystem: android
   angular_cli:
     path: matchers/js/angular_cli/matcher.yaml
-    sha256: 8135e73f43f9367dd929bd7705bc7ad87a7635015fe34ab33c298ad556b71490
+    sha256: c2ba2ead3f59ec76673b8c2c74b6340929cd000f3c8603069ffb1c62b8c92887
     description: An Angular compiler error - an NG code (NG8001 unknown element, NG8002 unknown binding, NG9 template type error) with the template file and line it points at.
     schema: 1
     tags: [js, build]
     ecosystem: js
   apt:
     path: matchers/any/apt/matcher.yaml
-    sha256: 3b924f69de88c9e14ca074e3823e682a4b91a4eb9892eb99857b8c64eda2cb1b
+    sha256: 3c901bca70b03c6193763927232476aa331eee0ac0023c729d0d9be145526895
     description: apt failing - a package it cannot locate or install, a missing repository, or a mirror caught mid-sync (Hash Sum mismatch, unexpected size), where a retry may pass.
     schema: 1
     tags: [any, deps]
     ecosystem: any
   aws_cli:
     path: matchers/iac/aws_cli/matcher.yaml
-    sha256: b71a5d4b6b375cef7c08758ba15ae60f984962735146a804824d1ee55e4e18a0
+    sha256: 27020aaeebe9f0135dfb9d4b47286d20b957a93c1a2b2979967b36b3ae42f02e
     description: An AWS CLI call refused - An error occurred (AccessDenied) when calling the X operation, with AWS's reason after the colon - or no credentials at all. Permissions or credentials, not code.
     schema: 1
     tags: [iac, deploy]
     ecosystem: iac
   bazel:
     path: matchers/any/bazel/matcher.yaml
-    sha256: baffd71c161fd10cccf2595134aaf8e1b494b301dea2ca54a5f76c7318b7d971
+    sha256: 9428d3a5c5584c82f7f2a6cfee9a190577d34763c9d93ba91cc5ae27b15d13b7
     description: Bazel reporting the action or test target that failed. The compiler or test output it relays is the cause.
     schema: 1
     tags: [any, build]
@@ -38,8 +38,8 @@ matchers:
     outputs: [build, test]
   biome:
     path: matchers/js/biome/matcher.yaml
-    sha256: 41eadc99c2d9d75d5e441956bc2663fb171555534c2a01b79d149199735958c2
-    description: Biome's file:line:col lint/group/rule, format or parse diagnostics with an error marker and the excerpt - from biome check, lint, format or ci. Warnings alone never fire.
+    sha256: a4c90448d6ff82ba2f67f44927b3f3c4ddb82a063c05efe7e533d8089e47abae
+    description: Biome's file:line:col lint/group/rule, format or parse diagnostics with an error marker and the excerpt, or errors in biome.json - from biome check, lint, format or ci. Warnings alone never fire.
     schema: 1
     tags: [js, lint, format]
     ecosystem: js
@@ -52,7 +52,7 @@ matchers:
     ecosystem: python
   bun:
     path: matchers/js/bun/matcher.yaml
-    sha256: 957cbf821670afa9fa261f3f532cfd91dbc017a7d112704eba4c0b829b125f5f
+    sha256: 21e8d49abb0939e5141c529597b65697bce59facf2cbf5ed21a9492bdfaf1808
     description: Bun, the JavaScript runtime and toolkit - failing tests, install refusals, and scripts that exited non-zero.
     schema: 1
     tags: [js, test, deps]
@@ -60,14 +60,14 @@ matchers:
     outputs: [test, install, run]
   bundler:
     path: matchers/ruby/bundler/matcher.yaml
-    sha256: 8bd866ea2d69f06b6b5e996fbd9b0b58180f46e024a7d4fbd425bcd1cc492953
-    description: Bundler failing to resolve - a missing gem, or a version conflict it prints the tree for.
+    sha256: 93d5e8f283b17e6affc3924c4393ae602a55b93eb9a44da697f9f8b71fa05134
+    description: Bundler failing to resolve (a missing gem, or a version conflict it prints the tree for) or to install a gem, usually a native extension whose compile error is above the last line.
     schema: 1
     tags: [ruby, deps]
     ecosystem: ruby
   busted:
     path: matchers/lua/busted/matcher.yaml
-    sha256: 3ec51f2340f28d441594b5ce2d38b88ea42f527261550039dd68cee1ad2c8734
+    sha256: 6d6e3049a73d9f727e173c33036c9b328f1ac2bec4d6d5ba539b13cf2d451f87
     description: 'Lua test runners in the busted style (busted, Neovim''s functional and unit test harness): the final FAILED / ERROR list, each with its assertion and traceback, and the failed-test count.'
     schema: 1
     tags: [lua, test]
@@ -75,7 +75,7 @@ matchers:
     outputs: [failure, count]
   cargo:
     path: matchers/rust/cargo/matcher.yaml
-    sha256: 81fb42e7198db1e16db39572be62174bb2afb04edc4f684e6b436b4abf5f48fc
+    sha256: 90e4cea0f70869a95ff553440145f48e4a7caa4348f0bc65538d12be1268818b
     description: Cargo, Rust's package manager - dependencies it cannot resolve, a stale Cargo.lock, and build scripts that fail.
     schema: 1
     tags: [rust, deps]
@@ -83,7 +83,7 @@ matchers:
     outputs: [resolve, lock, build_script]
   cilium_connectivity:
     path: matchers/container/cilium_connectivity/matcher.yaml
-    sha256: b450f472d235a3830da4149e2837311bd0e5795f6625258af9f7efcc3d951ae2
+    sha256: 854942420284869538c60d17e957662c8a860d7d45a3b1b7966a55c53ce9bdd3
     description: '`cilium connectivity test` (cilium-cli) - its Test Report with the failed tests and actions, including the check-log-errors check that fails on unexpected agent log lines.'
     schema: 1
     tags: [container, kubernetes, test]
@@ -91,8 +91,8 @@ matchers:
     outputs: [report, action]
   clippy:
     path: matchers/rust/clippy/matcher.yaml
-    sha256: ae96179351059d8a8e986973ebec3bde8c9e9bf4ef5f46bb9fc7c38ecddcbbbd
-    description: 'A Clippy lint denied as an error - error: message, the excerpt, and the clippy:: lint that fired (by -D warnings or a deny attribute). The code compiles; the lint is the failure.'
+    sha256: 6cfd9ab9a5c4e7725715a4ab86454f59a6e3cb694b9c3cafc4501fb4c1f80986
+    description: 'A Clippy lint denied as an error - error: message, the excerpt, and the clippy:: lint that fired (by -D warnings, a deny attribute or Cargo''s build.warnings). The code compiles; the lint is the failure.'
     schema: 1
     tags: [rust, lint]
     ecosystem: rust
@@ -105,14 +105,14 @@ matchers:
     ecosystem: c
   command_not_found:
     path: matchers/any/command_not_found/matcher.yaml
-    sha256: 6e4e54e84cbd9162d3d6ca72e9a4b807f669c5623ec6c5aa3593743062bc8529
+    sha256: fa93bc3b7657f6616c0ba534aea39abf993f380236dbb6b97250f63e0ceed9c2
     description: The shell reporting a command it cannot find (exit code 127) - a tool missing from the image or not on PATH, or a script whose shebang names a missing interpreter.
     schema: 1
     tags: [any, infra]
     ecosystem: any
   composer:
     path: matchers/php/composer/matcher.yaml
-    sha256: 3eba57e429c98efadad0e0ce4adab1c6fc82815cb66555ed1f28e920e8018b04
+    sha256: fa36d468ecf4423e6c6a28dd474fe9f5671f90a5276c422c39e22624dcc0cd0e
     description: Composer refusing to install - requirements it cannot resolve, or a lock file that does not fit this platform - with the Problem list it prints underneath.
     schema: 1
     tags: [php, deps]
@@ -126,21 +126,21 @@ matchers:
     ecosystem: python
   csc:
     path: matchers/dotnet/csc/matcher.yaml
-    sha256: 508d2ea0e384f90618c1f18af1bb5899ad96dd233b59730b8e53f5b565963afd
+    sha256: 0e15137d0cde291f7ac2694fda4df62bbd35b59e955721bf4837ca24c950b4eb
     description: A C# compile error from Roslyn (`error CS1061`) or an analyzer rule built as an error (`error CA1822`, `IDE0005`), with the file and line it points at. The code is wrong.
     schema: 1
     tags: [dotnet, build]
     ecosystem: dotnet
   cypress:
     path: matchers/js/cypress/matcher.yaml
-    sha256: 4c673405afd27c43668ff4a40e4447ac75b9df583440497d35fc852ce8f343a1
-    description: A `CypressError` or a retry timeout, with the command log leading up to it.
+    sha256: 863acffc23868a2d231a08cd5637fd23e26645cde1ec86f6f11f9527c2c1ebc5
+    description: Cypress end-to-end tests - the `N failing` block naming each spec's failed tests with their errors, a `CypressError`, or a retry timeout.
     schema: 1
     tags: [js, e2e]
     ecosystem: js
   dbt:
     path: matchers/python/dbt/matcher.yaml
-    sha256: b3d34d6cac9db069c746e1c02c8be2f8c05bd1cb5a5dfa37f016ed3737adc1ff
+    sha256: 67a93eca712fb55fc4eb1c13bbc5e438ff50275f01dc9b3de42ca97e58a27e0a
     description: dbt, the SQL transformation tool - models that do not compile, and SQL the warehouse rejected.
     schema: 1
     tags: [python, build]
@@ -148,21 +148,21 @@ matchers:
     outputs: [compile, run]
   disk_full:
     path: matchers/any/disk_full/matcher.yaml
-    sha256: f49c1eb0cd6ba1309a51a4f6fb7667dead8de4c95df7e7e9a1452c05cefd1010
-    description: The runner out of disk - No space left on device / ENOSPC. The step that hit it is a victim, not the cause; free space or a bigger runner fixes it. Not the inotify watcher limit.
+    sha256: 061c25a7462c86fda51dc40d1ea66d83a1d5646e5f8037c36d06e9032e31ff0e
+    description: The runner out of disk - No space left on device / ENOSPC. The step that hit it is a victim, not the cause; free space or a bigger runner fixes it. Not the inotify watcher limit or a full /dev/shm.
     schema: 1
     tags: [any, infra]
     ecosystem: any
   docker_build:
     path: matchers/container/docker_build/matcher.yaml
-    sha256: e5aa7404ff234ad169ef44b65260729bccf719055c9eeff7b1532cb0d6a2e910
-    description: 'BuildKit giving up - `failed to solve` / `executor failed running` - around the Dockerfile step that failed. A wrapper: the `RUN` step''s own output is the cause.'
+    sha256: 0a634a7ea5224ae8fa825b6a14940b70f0130a55fd3dce4ddbb61a8b58a7975b
+    description: 'docker build giving up - `failed to solve`, `executor failed running`, or the classic builder''s `returned a non-zero code` - around the Dockerfile step that failed. A wrapper: the `RUN` step''s own output is the cause.'
     schema: 1
     tags: [container, build]
     ecosystem: container
   dotnet_runtime:
     path: matchers/dotnet/dotnet_runtime/matcher.yaml
-    sha256: 396cdf3f2950a105f6e65a80f0c11803a351675ae5c6ee5566d0ff99d779c56d
+    sha256: 29f1f5212bcf03d3d8e4e4ba37503c41cee42b2f983ad72de7ca7938ec3c4e29
     description: 'An unhandled .NET exception - Unhandled exception. System.X: message, the inner exceptions (--->) and the at frames under it. The innermost exception is usually the root cause.'
     schema: 1
     tags: [dotnet, runtime]
@@ -176,21 +176,21 @@ matchers:
     ecosystem: js
   eslint:
     path: matchers/js/eslint/matcher.yaml
-    sha256: 8db7a5906b8def8cb18e74633ec3c3e08dd3916ea81802c75d5bd407df846546
+    sha256: b36aa7fb2ca7f800dfd66cb449cf3e5b635ea01c61c0f732995590c53692e63c
     description: ESLint's `line:col error rule-name` entries under each file it reports. Warnings alone never fire.
     schema: 1
     tags: [js, lint]
     ecosystem: js
   flake8:
     path: matchers/python/flake8/matcher.yaml
-    sha256: 226af6bb0c9154e75f93fbd930bd8e28d38798e6af9d2ec6f7bb1c42f8a6a9cd
+    sha256: 3b2806f2d912f0ca9ad2f63e5a742fa68d3f1c10302c242e3fa654d1c3fb88a3
     description: 'A flake8 violation - `file.py:12:5: F401 ...`, a pyflakes (F), pycodestyle (E/W) or plugin code with the file:line it fired on. The code breaks a lint rule.'
     schema: 1
     tags: [python, lint]
     ecosystem: python
   gcc_clang:
     path: matchers/c/gcc_clang/matcher.yaml
-    sha256: 555015c56c3c9a94fdbe6261c2dac4474c041d73f0fa36ed9acffe09cc8e3ea5
+    sha256: 6d3c47c3019897252632d74a6656b4d8bdbb741322c33122977bfca4e15285f6
     description: 'A C or C++ compile error from GCC or Clang - file.c:12:5: error: or fatal error: header.h: No such file, with the source excerpt. A missing header is usually a missing -dev package.'
     schema: 1
     tags: [c, build]
@@ -204,28 +204,28 @@ matchers:
     ecosystem: any
   git:
     path: matchers/any/git/matcher.yaml
-    sha256: 5ce22dbe00476f197985815c029ee3bfa2a4adfb4de7778f4f81e422b4ff5478
+    sha256: c9e9c245ca8bb8edbf827aa9b8dc98bd5310dac66cb2585aba3f2f69a96b255e
     description: 'git''s fatal: - credentials refused, a missing repository, ref or submodule, or a shallow-clone limit. The message after fatal: names the cause.'
     schema: 1
     tags: [any, infra]
     ecosystem: any
   go_build:
     path: matchers/go/go_build/matcher.yaml
-    sha256: c3ccf31dc4d08f13accbee3a29a97787e362b1f390b0125e961b16c1690e4a15
+    sha256: 563fb0ae03c8312a3220c973b6721c8cd84c6358ff2b7da7ba50d0ded30dbf30
     description: 'A Go compile or vet error - file.go:12:3: undefined: name, under the # package header it belongs to. The code is wrong at that line.'
     schema: 1
     tags: [go, build]
     ecosystem: go
   go_mod:
     path: matchers/go/go_mod/matcher.yaml
-    sha256: 15d28363f652977a5a18e0f9f78e5f27516581c36b3800417088c9a6f59ffdcf
-    description: The go command refusing on modules - go.mod needs tidying, a go.sum entry is missing or does not match (checksum mismatch), a version does not exist, or go.mod needs a newer Go.
+    sha256: af81e405fe84db34d2a3a6e913171a95f1d473b9dcfa26b2f1a1db0ce4cb3211
+    description: The go command refusing on modules - go.mod needs tidying, a go.sum entry is missing or does not match (checksum mismatch), a package or version does not exist, or go.mod needs a newer Go.
     schema: 1
     tags: [go, deps]
     ecosystem: go
   go_panic:
     path: matchers/go/go_panic/matcher.yaml
-    sha256: 0c58ea2c55db83a36841ca01a5d59ef3fb01b6ab56f18c87204efcd38d3ea536
+    sha256: dd39b77a4316acd7ba1c1d40db91c43d2863f28e0a0efa1dd8dfe1c9794f0ff9
     description: A Go `panic:` or runtime `fatal error:` with the goroutine dump beneath it.
     schema: 1
     tags: [go, runtime]
@@ -239,28 +239,28 @@ matchers:
     ecosystem: go
   go_test:
     path: matchers/go/go_test/matcher.yaml
-    sha256: 1378ab85ba3f97dd8dbed74c201a7df14a07ebd8b3c791b54db710fc0641268f
-    description: '`go test`''s per-test `--- FAIL` marker, plus the assertion output printed under it.'
+    sha256: 406125fb7f1559f68526766a8d357559b48127125337e4d4b93d33bfe46a2111
+    description: '`go test`''s per-test `--- FAIL` marker (gotestsum: `=== FAIL`) with its assertion output, printed under it, or above it with -v.'
     schema: 1
     tags: [go, test]
     ecosystem: go
   golangci_lint:
     path: matchers/go/golangci_lint/matcher.yaml
-    sha256: 975cb5d260d514999a601a2ad117f131171786c1333bf598b885d516e8a5454d
+    sha256: b0f3cb61fc56de92ba8c1aacf841d4a071f3320f4a07f7ce8bdb225791ddb0c5
     description: 'golangci-lint''s file.go:12:3: message (linter) entries - the linter in brackets says which check fired, and the source line and caret follow.'
     schema: 1
     tags: [go, lint]
     ecosystem: go
   googletest:
     path: matchers/c/googletest/matcher.yaml
-    sha256: cd84cf340013a22b89186042523e5250592a769350344ed7bc812d54cf2d516f
+    sha256: 2e0d6cab4bf50befdd8f539258ea5c68003789fc2ff70eea7799a1b279f70474
     description: 'A GoogleTest failure - [ FAILED ] Suite.Test (N ms), with the expectation that failed printed above it (file:line: Failure and the values compared).'
     schema: 1
     tags: [c, test]
     ecosystem: c
   gradle:
     path: matchers/jvm/gradle/matcher.yaml
-    sha256: 4d47b9f64be7dec36cbf76fc480932f9b09368cceca2891a0df67d42f1a6db2a
+    sha256: ac9c6985e00909d55ddc95ad2e793587305fb1a85565e44a4f7bf8579dc978af
     description: Gradle - the task that failed, and the failing tests it ran.
     schema: 1
     tags: [jvm, build, test]
@@ -268,7 +268,7 @@ matchers:
     outputs: [task, test]
   helm:
     path: matchers/container/helm/matcher.yaml
-    sha256: 4b71f99666341b09e31b37caa0c8c812087f14ad981b492fdabd663046218513
+    sha256: f02d274320f3aa0fc9eeb83184fb7a201259d1a64957974e4d67f2552b98dbcb
     description: Helm, the Kubernetes package manager - releases that fail to install, upgrade or roll back, and charts that do not render.
     schema: 1
     tags: [container, deploy]
@@ -276,28 +276,28 @@ matchers:
     outputs: [release, template]
   istanbul:
     path: matchers/js/istanbul/matcher.yaml
-    sha256: 3c0293edd83a11dbb347acfc9d9024978c42c2300a8e3d4d705afe0093fdd90f
+    sha256: 0d1384aa69c46a92d079f4a80ee223acb5a70c3a6610d63befc9dcbf48f64892
     description: 'Coverage below the configured threshold - ERROR: Coverage for lines (79%) does not meet global threshold (80%). Printed by nyc, c8 and Vitest. No test failed; coverage did.'
     schema: 1
     tags: [js, coverage]
     ecosystem: js
   jacoco:
     path: matchers/jvm/jacoco/matcher.yaml
-    sha256: 4573870ebd6712390059275519e158e80cd02de0ef5759b95f715077eca31109
+    sha256: 9e9f0e3c93c28e2cc390b2cf72f858dc766e243eb579a7bde05f92109fabc35b
     description: 'JaCoCo''s coverage check failing - Rule violated for bundle x: lines covered ratio is 0.7, but expected minimum is 0.8 - under Gradle or Maven. No test failed; coverage did.'
     schema: 1
     tags: [jvm, coverage]
     ecosystem: jvm
   javac:
     path: matchers/jvm/javac/matcher.yaml
-    sha256: 621407deb0264a3147a13660ec39dcb5be11539239c90a6f954f942c6ee2d8cc
+    sha256: e97036011c8077a0cfee7d346094627384a7a3677223c11d0f9e687cc73c4446
     description: 'A Java compile error from javac, standalone or under Gradle - File.java:12: error: with the source line, caret and symbol detail under it. The code does not compile.'
     schema: 1
     tags: [jvm, build]
     ecosystem: jvm
   jest:
     path: matchers/js/jest/matcher.yaml
-    sha256: c6fa3c37652e7c8ee3806694af400959a61d3d814769324a29b4e1dba65de560
+    sha256: a801d17c3469ceb932a3ebaea7cb967d386fb314b48fe543d8d1e9589d1418d4
     description: Jest - failing tests, and coverage thresholds that fail a run whose tests all passed.
     schema: 1
     tags: [js, test]
@@ -305,42 +305,42 @@ matchers:
     outputs: [failures, coverage]
   jvm_exception:
     path: matchers/jvm/jvm_exception/matcher.yaml
-    sha256: 7f78420ee4655c4d97a4f71a444fea1b37779bd2f84000e42cf8b489277f6634
+    sha256: 2992c8dd15b4aff7c45604bd1fc9d8af0ff6b62f77ebaca11d291d89514edc86
     description: 'An uncaught JVM exception - Exception in thread and its stack, through every Caused by: in the chain. The last Caused by: is usually the root cause.'
     schema: 1
     tags: [jvm, runtime]
     ecosystem: jvm
   kotlinc:
     path: matchers/jvm/kotlinc/matcher.yaml
-    sha256: 797a9488085f605471d9b74af6dfd0709b6b0f16430b59f31fb58b1f7b5d8342
+    sha256: d766f183e52bf832e7a3f3a597235be1ddece83b6a4ec9c4d3e84faf3c6d18e5
     description: 'A Kotlin compile error - e: file.kt:12:5 and the message, from the K2 compiler or K1''s (line, col) form. Covers Gradle Kotlin DSL scripts too. The code does not compile.'
     schema: 1
     tags: [jvm, build]
     ecosystem: jvm
   ld:
     path: matchers/c/ld/matcher.yaml
-    sha256: 4a4d6b4bf5a5a027cad368bb651a139128232c52323de3b8bb2586a7b1886b38
-    description: GNU ld failing to link - an undefined reference (a library or object left out, or a symbol declared but never defined) or a library it cannot find (`cannot find -lssl`).
+    sha256: 0ca791814097dc06955cca56ceb9682c7c960186f8f89c3cddb246f1d0b0053f
+    description: GNU ld failing to link - an undefined reference (a library or object left out, or a symbol declared but never defined), one defined twice, or a library it cannot find (`cannot find -lssl`).
     schema: 1
     tags: [c, build]
     ecosystem: c
   lld:
     path: matchers/c/lld/matcher.yaml
-    sha256: 757b674547072ec32ecf31c99df7bbe760d68f3c73dc7fe9d7b79a3a32d71bd8
+    sha256: 4236135ca13f58cfcb754fa029600d9389782a91a419e3bbb5420ee8fdcc8187
     description: 'LLVM''s lld refusing to link - ld.lld / rust-lld: error: undefined symbol or duplicate symbol, with the >>> referenced by / defined at lines naming the objects involved.'
     schema: 1
     tags: [c, build]
     ecosystem: c
   make:
     path: matchers/any/make/matcher.yaml
-    sha256: 05933b0e6df9fd72309deec3bfa506fb7ca460f9cc7618843c1d9ea70bf4b5b5
-    description: '`make: ***` - make reporting that a recipe it ran failed. The recipe''s own output above it is the cause.'
+    sha256: 1090aa1c24baa7e6e192f6a9a9ac924b9ed9468d6317b73a601b4748b1e45918
+    description: '`make: ***` (or BSD make''s `*** [target] Error code 1`) - make reporting that a recipe it ran failed. The recipe''s own output above it is the cause.'
     schema: 1
     tags: [any, build]
     ecosystem: any
   maven:
     path: matchers/jvm/maven/matcher.yaml
-    sha256: 8c765850a2639c000e2f0a1028bb1acfa63af61ea7c460e92d4fe92a58dcd030
+    sha256: fdd0bbeb2618b2ba6ff3b1a3c2ba89bbdd8d023b9f09f9333c88706dc8f5b0bd
     description: Apache Maven - the goal that failed, the compiler errors behind it, and failing Surefire tests.
     schema: 1
     tags: [jvm, build, test]
@@ -348,14 +348,14 @@ matchers:
     outputs: [goal, compiler, surefire]
   minitest:
     path: matchers/ruby/minitest/matcher.yaml
-    sha256: 116919bfeca765c8669be50372aa84665cc9aa9e72cde373da20ee302fb26bf3
-    description: Minitest's numbered `1) Failure:` entries and the assertion beneath each one.
+    sha256: d4da87ec045b8b8379e29043ccf4ad3ba3fd5bfb4ad896ce32c1975a59d6ed47
+    description: 'Minitest''s failures, numbered `1) Failure:` or as Rails prints them - Failure: then Class#test_name [file:line] - with the assertion beneath each one.'
     schema: 1
     tags: [ruby, test]
     ecosystem: ruby
   mocha:
     path: matchers/js/mocha/matcher.yaml
-    sha256: 6a084f9ecb8cd22afc6ecfbaa984fa55893244c5dfa4c63d50e6785bb2659f11
+    sha256: 41f7b55f89effb15a0a7d83619b3974ba186f278be18430b03cf115d7f53b636
     description: Mocha's N failing block - numbered entries, each naming the suite and test (or hook) with the assertion or error under it.
     schema: 1
     tags: [js, test]
@@ -369,7 +369,7 @@ matchers:
     ecosystem: dotnet
   msvc:
     path: matchers/c/msvc/matcher.yaml
-    sha256: 455c94f51774fe299267d4e0c32c1ff3cac56f132fbfd653e03fc44528109723
+    sha256: d5aa6705166267bfc1a913ba5febd8c4bbfa44cc5130681b70b787f291cc0af1
     description: 'An MSVC compile error - file.cpp(12,5): error C2065: message, from cl.exe directly or under MSBuild. fatal error C1083 is a missing header, usually a missing package or include path.'
     schema: 1
     tags: [c, build]
@@ -390,21 +390,21 @@ matchers:
     ecosystem: python
   network_error:
     path: matchers/any/network_error/matcher.yaml
-    sha256: 7ecba79656d604da39bce46226a7a2f734b7699c17eb0d47d8415ddd3897af98
+    sha256: 3273ae764ab66f1e40ae5e830c9fa06ed5ab481c0333f3a3b5c0301f6464c239
     description: A transient network failure - a host that did not resolve, a connection reset or timed out. Nothing in the code changed; a retry may pass.
     schema: 1
     tags: [any, infra]
     ecosystem: any
   nextest:
     path: matchers/rust/nextest/matcher.yaml
-    sha256: 070b2946431b2d3bd782c91e15b6c93cd9e8e8ddeba778874885f1020a6b4851
+    sha256: 554750a5a2525ccff9971ba4b056ad1072036f075e60fcfe4d458c3927ed746d
     description: cargo-nextest's FAIL, TIMEOUT or SIGSEGV [time] crate test lines, with the captured output under each (up to the panic message). The Summary repeats them.
     schema: 1
     tags: [rust, test]
     ecosystem: rust
   nextjs:
     path: matchers/js/nextjs/matcher.yaml
-    sha256: ea360dfebb0b3bc581fc21c68a908e58322f3256af6c9a93861c881d1fcd3a35
+    sha256: facc17ca069ef6705e095036abefd62bcfb644ea241f4adb67efd25b546e94ee
     description: Next.js - next build failing to compile the app, or failing to prerender a page.
     schema: 1
     tags: [js, build]
@@ -412,14 +412,14 @@ matchers:
     outputs: [build, prerender]
   ninja:
     path: matchers/c/ninja/matcher.yaml
-    sha256: 1c704d1c57145578c9aab55d512074e7c1de27c281dc45b72cce729c0fc4ce1e
-    description: 'Ninja''s FAILED: target line, ahead of build stopped: subcommand failed. A wrapper - the compiler or linker output under the FAILED: line is the cause.'
+    sha256: 66a6183e7737e3f3f3303c658c90f71ee5027e140ff5e64b8ca0a987a3aaf38d
+    description: 'Ninja''s FAILED: target line, ahead of build stopped. A wrapper - the compiler or linker output under the FAILED: line is the cause. Or ninja: error: itself, a missing input with no rule.'
     schema: 1
     tags: [c, build]
     ecosystem: c
   node:
     path: matchers/js/node/matcher.yaml
-    sha256: cf052104e3ae34955bd647c2df8a753eee67d48192e96bab9706315f8ebad9b1
+    sha256: f4f77a5a7119b59842480692547e1f774202bb13423e05b355aa611df7107c02
     description: Node.js itself - uncaught errors, the process running out of heap, and failures from its built-in test runner.
     schema: 1
     tags: [js, runtime]
@@ -434,7 +434,7 @@ matchers:
     ecosystem: js
   npm:
     path: matchers/js/npm/matcher.yaml
-    sha256: ed893fa1a860cc2d3d27e8c54adc93655247ebe516bbeaa3a836ddff8f0e25e4
+    sha256: d82ee2ca1f2f7b238433f625b0e104dad8b21265e0f701746cc456077631fae7
     description: npm, the Node.js package manager - install failures, and package.json scripts that exited non-zero.
     schema: 1
     tags: [js, node, deps]
@@ -449,35 +449,35 @@ matchers:
     ecosystem: dotnet
   nx:
     path: matchers/js/nx/matcher.yaml
-    sha256: 35d18ac92ea0ed62e76405d9641c08fabdb4560b25905a9a1c29f4e16b9fe71e
+    sha256: d74e68220a386484fc303783e5a6ca57c4ec84a7280344dfe3eb9fa05b8bbb52
     description: Nx reporting that a target failed, with the failed project:target list. A wrapper - the failed project's output above it is the cause.
     schema: 1
     tags: [js, build]
     ecosystem: js
   oom:
     path: matchers/any/oom/matcher.yaml
-    sha256: cd36b64ee67aa923a4534af670b67fb1a1710b02e72383e0793f4088352bf069
+    sha256: 0a5f146af2ab1bd6cf93f313b1b830547c80033e227f44b4ad534a503769d330
     description: The job or a process in it killed for memory - exit code 137, the shell's `Killed`, the kernel OOM killer, `OOMKilled`. Nothing else in the log explains a SIGKILL.
     schema: 1
     tags: [any, infra]
     ecosystem: any
   oxlint:
     path: matchers/js/oxlint/matcher.yaml
-    sha256: 12bc1fe4385b9a9491c2a0faeb21bca12e3f712d0624cbcea1d8c7fdcb0b57a0
-    description: 'oxlint''s x plugin(rule): message diagnostics, with the file excerpt under each. The rule in brackets says which check fired; warnings alone never fire.'
+    sha256: e39aa6900518b338909b96372555815ec1e041197a4e7605ba1f02ea08ae7d7d
+    description: 'oxlint''s x plugin(rule): message diagnostics, with the file excerpt under each (the rule in brackets says which check fired), or file:line:col: message on GitHub. Warnings never fire.'
     schema: 1
     tags: [js, lint]
     ecosystem: js
   php_fatal:
     path: matchers/php/php_fatal/matcher.yaml
-    sha256: f33f571bcbd51bac516de59180884fbe8a8028a032c0c53c5a0dda156deb0a26
+    sha256: 53cad7eb19c5378ef6ab8ffc51a9f92262fd8b0dcd9afce72f77e8470b77bd21
     description: A PHP fatal or parse error and the stack trace after it.
     schema: 1
     tags: [php, runtime]
     ecosystem: php
   phpstan:
     path: matchers/php/phpstan/matcher.yaml
-    sha256: 2875f5dd0c7bce7633535b713d91e6fbaab26e70fdc57d29478de49526d9af9e
+    sha256: defd6b4bda62193acdb02fc67b13fdda8991dabf6d47d43ca6e1a7b7405cc897
     description: PHPStan's error table - each file's Line / message rows - and its [ERROR] Found N errors footer. The message and the identifier under it say what PHPStan proved wrong.
     schema: 1
     tags: [php, lint]
@@ -492,14 +492,14 @@ matchers:
     outputs: [diff, summary]
   phpunit:
     path: matchers/php/phpunit/matcher.yaml
-    sha256: 6fa1e2a069b341edde07ac5217c4381f8644e6f8652622e087b9e080969aee90
+    sha256: b5dde9ec7293a015fd8ffbc8c03fd73d7644c91e14ea912a146d1a23e557a589
     description: PHPUnit's `There were N failures` block through to its `FAILURES`/`ERRORS`/`OK` footer.
     schema: 1
     tags: [php, test]
     ecosystem: php
   pip:
     path: matchers/python/pip/matcher.yaml
-    sha256: 1543a19d04cbf40fe8435e0ad1d4c579bfa7c12a0c2099dfd4ed3c611a5ecc27
+    sha256: 8ed18c437696985fb46539de87aa92f4227da8de08cd665b3ff174a583c47f02
     description: pip, the Python package installer - requirements it cannot resolve, and packages it could not build from source.
     schema: 1
     tags: [python, deps]
@@ -507,7 +507,7 @@ matchers:
     outputs: [resolve, build]
   playwright:
     path: matchers/js/playwright/matcher.yaml
-    sha256: 6808edbe0b18ee30eae04211462e855c8ab6a57003a46fced8c656c240b93245
+    sha256: b392a495ab1e6e459bca2bebbea542af7cea1733fa4942731960e3122d153461
     description: Playwright end-to-end tests - failing tests, and browsers the job never installed.
     schema: 1
     tags: [js, e2e]
@@ -515,7 +515,7 @@ matchers:
     outputs: [test, install]
   pnpm:
     path: matchers/js/pnpm/matcher.yaml
-    sha256: cd96018e9d4e965397b9222c89ce9eee9356b982b61244df8e53e7abacfaf466
+    sha256: 4cbb6419810d81b8430bc22a79a7ed179c5d9a4a05fc1b07234d55f2b3b7d679
     description: pnpm, the Node.js package manager - install refusals, and scripts that exited non-zero.
     schema: 1
     tags: [js, node, deps]
@@ -523,7 +523,7 @@ matchers:
     outputs: [install, run]
   poetry:
     path: matchers/python/poetry/matcher.yaml
-    sha256: 1b1bedbb87449f695d024296cff91c499aa962bb7004af9efda9aa8a48c7b78f
+    sha256: 5f559ce35455f991783769a50508e45e6f5b057d7f5305a91aba35a04a71ef96
     description: Poetry, the Python dependency manager - requirements it cannot resolve, and a stale lock file.
     schema: 1
     tags: [python, deps]
@@ -531,42 +531,42 @@ matchers:
     outputs: [resolve, lock]
   pre_commit:
     path: matchers/any/pre_commit/matcher.yaml
-    sha256: c75f33c24aa895faff23b7a616ccda3ce49b90b185854266e5aca7bfee41c5ea
+    sha256: be8bd50882d708fcbe4159e8a3495f9d8f7191e12d2e4e64a30a38c5cbabd15d
     description: pre-commit's hook-name....Failed line, with the hook id, its exit code or the files it changed. A wrapper - the hook's own output under it is the cause.
     schema: 1
     tags: [any, lint]
     ecosystem: any
   prettier:
     path: matchers/js/prettier/matcher.yaml
-    sha256: 3b7666fccda15ffea6761488a6b94ea38931a1e522b20eb74613a41da4bd43a2
-    description: prettier --check listing the files it would reformat. Formatting only - running prettier --write fixes it; no code is wrong.
+    sha256: 088027345480608e7d1a51ccd3e4a05def71c19fe99259dbcb42a947ba9d10bd
+    description: prettier --check listing the files it would reformat ([warn], fixed by prettier --write; no code is wrong) or could not parse ([error], a syntax error in that file).
     schema: 1
     tags: [js, lint, format]
     ecosystem: js
   prisma:
     path: matchers/js/prisma/matcher.yaml
-    sha256: 0d994cdd538e39453e4056ecc3cd460aa6dbbb1d94a1059612edf2e84f7124ff
+    sha256: 6c78a068599659c9d23b6c06a8c150d0ade4a3a6836f8d5e65664f6704727710
     description: Prisma Migrate refusing - P3009 (a failed migration blocks new ones), P3018 (a migration failed to apply, with the database error) or schema drift. Not P1001, the database unreachable.
     schema: 1
     tags: [js, deps]
     ecosystem: js
   pylint:
     path: matchers/python/pylint/matcher.yaml
-    sha256: 4624985e3366cb0807ae67054ca7df8c8e5d35849d576b0ce7cf70017e1ffbf0
+    sha256: ff4e3c83a8c3328cc8de9fc3929ef05cd025fe50872155c5f13a93e5e9172d64
     description: 'A pylint message - `file.py:12:4: W0612: Unused variable ''x'' (unused-variable)` under its `***** Module` header. The symbol in brackets names the check.'
     schema: 1
     tags: [python, lint]
     ecosystem: python
   pyright:
     path: matchers/python/pyright/matcher.yaml
-    sha256: 00c8a57817322864d75a2d461430b691eafaadd8b3098636f9c7d20daa17b607
+    sha256: d098a719383b1fe3a0c2c1ce9e4d267d79a1896fa477bf40aa592ce244d650fc
     description: 'A Pyright type error - file.py:12:5 - error: message (reportRule), from pyright or basedpyright. The rule in brackets says which check fired; warnings alone never fire.'
     schema: 1
     tags: [python, lint]
     ecosystem: python
   pytest:
     path: matchers/python/pytest/matcher.yaml
-    sha256: 9fee365bdfd50b5831a68db017a38cccee8a636c5e25a2307e1424eb679f6337
+    sha256: cb993684ab54e6fbfa2c39919b750b3b96e4cc2f4ff540361215b7b59b9c744c
     description: pytest - failing tests, modules that could not be collected, crashed xdist workers, and a coverage bar the run did not reach.
     schema: 1
     tags: [python, test]
@@ -574,63 +574,63 @@ matchers:
     outputs: [failures, errors, summary, coverage, workers]
   python_traceback:
     path: matchers/python/python_traceback/matcher.yaml
-    sha256: f25da395cb2f4307e02da6040e5c330fe644db79e40b982b02c28d1b5750e309
+    sha256: 5146938063106b64a6a3b978a7fdd892218a62ec39da526cbf9e0528b9251792
     description: An uncaught Python exception. The exception type and message are on the traceback's last line; the frames above show where it was raised.
     schema: 1
     tags: [python, runtime]
     ecosystem: python
   python_unittest:
     path: matchers/python/python_unittest/matcher.yaml
-    sha256: c108e5d3d9723f113ad4df6cffe9f5b3f656525ac450a90414d8133470452c67
+    sha256: 918b3410ed68523460d2a4f95f82d432ae7747fd72718cf5fdc5d8b38417d351
     description: 'unittest''s FAIL: / ERROR: blocks, from Python''s runner or Django''s test runner, through to FAILED (failures=N). ERROR means the test raised, or its module did not import.'
     schema: 1
     tags: [python, test]
     ecosystem: python
   r8:
     path: matchers/android/r8/matcher.yaml
-    sha256: f7ab10b7852994058ac512e9d95633f6d87fd928aa590aaf617a19168aa8a499
+    sha256: 14aa830b72ac0cb672b4bc0f7a9c62a1de31f36d3ae569acee8dde990bf78f3c
     description: R8 or D8 failing a release build - missing classes R8 needs keep rules for, a dex over the 65536-method limit, or R8 compilation failing on a class it names.
     schema: 1
     tags: [android, build]
     ecosystem: android
   registry_error:
     path: matchers/container/registry_error/matcher.yaml
-    sha256: 7e293323af45b9924cf81362c82e09d1416f3a063266e1e70180b847ed2452b6
+    sha256: a9061c58aae65bede11c7213fab5a419ea9752040c77daa2d105a5f98efcdbb9
     description: A container registry refusing a pull or push - denied, unauthorized, toomanyrequests (the pull rate limit), manifest unknown. Credentials, permissions or a missing tag, not the build.
     schema: 1
     tags: [container, infra]
     ecosystem: container
   rollup:
     path: matchers/js/rollup/matcher.yaml
-    sha256: 3d0b4a8458bb4edf49cdb486aea7de4330575d11f8ec869dcc0b7525f6c878df
+    sha256: efc7d5a4637697354c861bc2970693a62c451252bf4525cac29150232dfe9e73
     description: A standalone Rollup build failing - [!] RollupError, from Rollup or a plugin it names, with the file it was processing. Under Vite, vite.build catches it instead.
     schema: 1
     tags: [js, build]
     ecosystem: js
   rspec:
     path: matchers/ruby/rspec/matcher.yaml
-    sha256: b991e1a28120fab94564d5a9f7839f481700de1068d94c1a5350c4756b7ff8c4
-    description: RSpec's `Failures:` block through to the `N examples, N failures` tally.
+    sha256: a7c6c310c71a4ef38ff788cd3a4eb6a21925f8711517e412ee7fe3d088a921f9
+    description: RSpec's `Failures:` block through to the `N examples, N failures` tally, or an error outside any example (a spec file that failed to load, a suite hook that raised), when few or no examples ran.
     schema: 1
     tags: [ruby, test]
     ecosystem: ruby
   rubocop:
     path: matchers/ruby/rubocop/matcher.yaml
-    sha256: 5f5bcbb87f99a8440225947477eaa30a8b98449af8f910b210df58e848a8e27e
+    sha256: 59ffe39e5f2078c4458192911c581953770d762e1065e10e1a0e3c5794d6748a
     description: 'RuboCop''s file.rb:12:5: C: Cop/Name: message offenses, with the excerpt under each. The cop says which rule fired; E and F are syntax errors, not style.'
     schema: 1
     tags: [ruby, lint]
     ecosystem: ruby
   ruby_exception:
     path: matchers/ruby/ruby_exception/matcher.yaml
-    sha256: 07da45c8df00c9e3eb532a9ef7cfa181dd08c75144ab3ed40cb6cb378fbe11b8
-    description: An unhandled Ruby exception - a backtrace frame naming the error class.
+    sha256: 2665020dd6f9643a9bd841c47d5eaef139b01b01f75bf4f6fde9d1bf2d4509f8
+    description: An unhandled Ruby exception - a backtrace frame naming the error class, or `rake aborted!` with the class and message under it.
     schema: 1
     tags: [ruby, runtime]
     ecosystem: ruby
   ruff:
     path: matchers/python/ruff/matcher.yaml
-    sha256: 7278e1487caf5e574fdc0da1a9b038e38acef230ee4fe4da74520a1aeb1f05d0
+    sha256: 7d909306e4ed5c5ba58637c5ed985ec6191ab5615dd6f90d0a53fbb6b2a5fdc7
     description: Ruff, the Python linter and formatter - lint violations from ruff check, and files ruff format would change.
     schema: 1
     tags: [python, lint, format]
@@ -638,14 +638,14 @@ matchers:
     outputs: [check, format]
   rust_compile:
     path: matchers/rust/rust_compile/matcher.yaml
-    sha256: 5b6cff60d76cc3f959b0f1e73ddade5ecc2c602d2bab723378d1e4ea00807592
+    sha256: 8c83c00b79ab0bcdee62c4cc99dbdb2ce6acbfd826efbcf4960c8e3dd9ce6938
     description: rustc refusing to compile (`error[E0308]`). The first error is usually the cause; later ones often follow from it.
     schema: 1
     tags: [rust, build]
     ecosystem: rust
   rust_panic:
     path: matchers/rust/rust_panic/matcher.yaml
-    sha256: 34304a59109afa4a4238eb07eb4f0622c9f2e2f174cd2ac0fa78dd32db503f81
+    sha256: b6a7f8b055d4f8a22767ac7b6412c27448f977b942e03d43a31bc0cf51e96f67
     description: A Rust panic, with the message and the frames that follow it.
     schema: 1
     tags: [rust, runtime]
@@ -659,7 +659,7 @@ matchers:
     ecosystem: rust
   sbt:
     path: matchers/jvm/sbt/matcher.yaml
-    sha256: 20b31fa38e9dad7b643412147d341b5b7247a09dadbc2ee1586d73e1c8ea152d
+    sha256: 9c61871033c5500872dcfbca187494c8295fbf15345e1597083131ab56ca28ca
     description: sbt, the Scala build tool - code that does not compile, and failing tests.
     schema: 1
     tags: [jvm, build, test]
@@ -667,22 +667,22 @@ matchers:
     outputs: [compile, test]
   sphinx:
     path: matchers/python/sphinx/matcher.yaml
-    sha256: 1ba43713ea109cc21ebd390fa8fcea66de793241cb6b2f2fdfe983eb195e4c86
-    description: A Sphinx docs build failing on warnings under -W / --fail-on-warning - the WARNING lines name the file and line; a broken cross-reference or a missing toctree entry.
+    sha256: 1fc8f49923d0bd6d6fccfe590907dad6105e2825b245444901478ed5eb589485
+    description: A Sphinx docs build failing - warnings under -W / --fail-on-warning, a broken linkcheck URL, or an exception. The lines name the file and line; a broken cross-reference or a missing toctree entry.
     schema: 1
     tags: [python, build, docs]
     ecosystem: python
   spring_boot:
     path: matchers/jvm/spring_boot/matcher.yaml
-    sha256: 2a772d656ec65075fafabb5c33fdbc5b60ce5a46117514b23f82e66e4f42c4b2
+    sha256: b1665ce554af71d36219fbb037ade65400114b765fd7312a160f48a481597095
     description: Spring Boot's APPLICATION FAILED TO START report - its Description says what is wrong (a missing bean, a port in use, no datasource) and its Action says how to fix it.
     schema: 1
     tags: [jvm, runtime]
     ecosystem: jvm
   terraform:
     path: matchers/iac/terraform/matcher.yaml
-    sha256: 0301ef04047f520dc03e6c5b8b427f3616e7140f93435e019508f03e6bfe4643
-    description: Terraform's (or OpenTofu's) boxed `Error:` and the `on main.tf line 12` it points at - a provider refusing a change, or invalid configuration.
+    sha256: 73dc7ceeec47ecf6612bcd70aea7c94b2724f23cd6c1bd1099ad68cb6246295c
+    description: Terraform's (or OpenTofu's) `Error:` (boxed, or plain with -no-color under setup-terraform) and the `on main.tf line 12` it points at - a provider refusing a change, or invalid configuration.
     schema: 1
     tags: [iac]
     ecosystem: iac
@@ -695,8 +695,8 @@ matchers:
     ecosystem: python
   tsc:
     path: matchers/js/tsc/matcher.yaml
-    sha256: eb41384adec654d19faef908acf6a1898f59e3370d427c5a16a6157905e89491
-    description: A TypeScript compile error (`error TS2345:`) with the source excerpt around it.
+    sha256: 87af7a6e606f276d46d4865618b750f3b060f508b177c3e0700096d4696587f3
+    description: A TypeScript compile error (`error TS2345:`, or `TS2345 [ERROR]:` from deno check) with the source excerpt around it.
     schema: 1
     tags: [js, build]
     ecosystem: js
@@ -709,14 +709,14 @@ matchers:
     ecosystem: js
   ty:
     path: matchers/python/ty/matcher.yaml
-    sha256: b3cb74e9168b1b34cde38cb40cdd9416c97056b04a3097882b25e055983c550c
+    sha256: 0ab2b003b0cba626e4c3684659ec91edb34ac91db5714709a4f336f045666cca
     description: 'A ty type error - error[rule-name]: message, with the --> file.py:line:col excerpt under it. Astral''s type checker; it shares ruff''s renderer but names rules in kebab-case.'
     schema: 1
     tags: [python, lint]
     ecosystem: python
   uv:
     path: matchers/python/uv/matcher.yaml
-    sha256: 9d3aca992a7fd544adfbcde4979662ecbad1b6252e6dd4041cd7bac5e9efbfc8
+    sha256: 9c70afd959cc711507be2ebcbe4877bfe9618f9f90fa822903ad2a3908986163
     description: uv, the Python package and project manager - requirements it cannot resolve, a lockfile that is out of date, and packages it could not build.
     schema: 1
     tags: [python, deps]
@@ -724,7 +724,7 @@ matchers:
     outputs: [resolve, lock, build]
   vite:
     path: matchers/js/vite/matcher.yaml
-    sha256: 710e8163098691d4a3b3f8bc8df2a45ed93dfc60f9e059751b7b880dab8aaff0
+    sha256: 07380f50fe167f1bea9271e6d842d84007c3369b452b62befb9600588a4f7ecd
     description: Vite, the JavaScript build tool and dev server - production builds that fail.
     schema: 1
     tags: [js, build]
@@ -732,15 +732,15 @@ matchers:
     outputs: [build]
   vitest:
     path: matchers/js/vitest/matcher.yaml
-    sha256: f46af750179424c4759e727e4f9f9b41f82bc40c65b7f7513cb8f250b0a4105e
+    sha256: 36fd8b3867a7b13f7810df611a94680977fc32dee8d4f9d922e20cfa0fb16ee3
     description: A Vitest failure - the FAIL file > suite > test header names the test, and the diff below it shows expected against received (a workspace project prints FAIL project file:line > ...). A test file that failed to load prints FAIL file [ file ].
     schema: 1
     tags: [js, test]
     ecosystem: js
   vstest:
     path: matchers/dotnet/vstest/matcher.yaml
-    sha256: c5e7d02edf3ef45dee5c528123c75a97eff549fa7175d92c2c1017b979b12a0a
-    description: A failing .NET test under `dotnet test` (VSTest, for xUnit, NUnit and MSTest alike) - `Failed <test> [N ms]`, its error message and stack trace, through to the run's total.
+    sha256: 9f3ab1bf5a57c48e74473e8905a70e981308cb16d0b6939c1a88824ec749e6b4
+    description: A failing .NET test under `dotnet test` (VSTest or Microsoft.Testing.Platform) - `Failed <test> [N ms]` or `failed <test> (Nms)`, its error message and stack trace, through to the run's total.
     schema: 1
     tags: [dotnet, test]
     ecosystem: dotnet
@@ -753,7 +753,7 @@ matchers:
     ecosystem: js
   yarn:
     path: matchers/js/yarn/matcher.yaml
-    sha256: 3e304051acee651095a1355c4b76a33e174a1892ec221236a2c77eb2ad31d368
+    sha256: 232c1add7f5a8b3470cdcedb9312690826f43c407b335d29f80a0d7880754601
     description: Yarn, the Node.js package manager - install refusals, and Yarn Classic scripts that exited non-zero.
     schema: 1
     tags: [js, node, deps]

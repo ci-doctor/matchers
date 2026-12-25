@@ -1,0 +1,134 @@
+﻿2026-12-23T16:00:29.3754942Z Current runner version: '2.338.2'
+2026-12-23T16:00:29.3776514Z ##[group]Runner Image Provisioner
+2026-12-23T16:00:29.3777222Z Hosted Compute Agent
+2026-12-23T16:00:29.3777716Z Version: 20261207.648
+2026-12-23T16:00:29.3778340Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+2026-12-23T16:00:29.3778930Z Build Date: 2026-12-07T12:11:09Z
+2026-12-23T16:00:29.3779516Z Worker ID: {9064aecd-c66c-45f7-afa1-545177dc6886}
+2026-12-23T16:00:29.3780089Z Region: westus2
+2026-12-23T16:00:29.3780564Z Cloud: Azure
+2026-12-23T16:00:29.3781069Z ##[endgroup]
+2026-12-23T16:00:29.3782095Z ##[group]Operating System
+2026-12-23T16:00:29.3782643Z Ubuntu
+2026-12-23T16:00:29.3783361Z 26.04.1
+2026-12-23T16:00:29.3783866Z LTS
+2026-12-23T16:00:29.3784339Z ##[endgroup]
+2026-12-23T16:00:29.3784835Z ##[group]Runner Image
+2026-12-23T16:00:29.3785357Z Image: ubuntu-26.04
+2026-12-23T16:00:29.3785836Z Version: 20261214.36.1
+2026-12-23T16:00:29.3786947Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261214.36/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-23T16:00:29.3788229Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261214.36
+2026-12-23T16:00:29.3789009Z ##[endgroup]
+2026-12-23T16:00:29.3790026Z ##[group]GITHUB_TOKEN Permissions
+2026-12-23T16:00:29.3792102Z Contents: write
+2026-12-23T16:00:29.3792623Z Metadata: read
+2026-12-23T16:00:29.3793314Z PullRequests: write
+2026-12-23T16:00:29.3793836Z ##[endgroup]
+2026-12-23T16:00:29.3795925Z Secret source: Actions
+2026-12-23T16:00:29.3796760Z Cache mode: write
+2026-12-23T16:00:29.3797462Z Prepare workflow directory
+2026-12-23T16:00:29.4062194Z Prepare all required actions
+2026-12-23T16:00:30.4852214Z ##[group]Run actions/checkout@93cb6efe18208431cddfb8368fd83d5badbf9bfd
+2026-12-23T16:00:30.4862115Z ##[endgroup]
+2026-12-23T16:00:30.6083429Z ##[endgroup]
+2026-12-23T16:00:30.6475395Z ##[endgroup]
+2026-12-23T16:00:30.6508806Z ##[endgroup]
+2026-12-23T16:00:30.9266194Z ##[endgroup]
+2026-12-23T16:00:34.6407507Z ##[endgroup]
+2026-12-23T16:00:34.6409730Z ##[endgroup]
+2026-12-23T16:00:35.1145507Z ##[endgroup]
+2026-12-23T16:00:35.1984977Z ##[group]Run actions/setup-dotnet@c2fa09f4bde5ebb9d1777cf28262a3eb3db3ced7
+2026-12-23T16:00:35.1985984Z ##[endgroup]
+2026-12-23T16:00:42.7744295Z ##[group]Run ./.github/actions/cache-dependencies
+2026-12-23T16:00:42.7745880Z ##[endgroup]
+2026-12-23T16:00:42.8370205Z ##[group]Run $sdk = dotnet --version
+2026-12-23T16:00:42.8420699Z ##[endgroup]
+2026-12-23T16:00:55.6157011Z ##[group]Run actions/cache@caa296126883cff596d87d8935842f9db880ef25
+2026-12-23T16:00:55.6159710Z ##[endgroup]
+2026-12-23T16:01:00.2932106Z [command]/usr/bin/tar -xf /home/runner/work/_temp/41a404d8-84f8-44ef-a083-7e3492f9e7c6/cache.tzst -P -C /home/runner/work/orleans/orleans --use-compress-program unzstd
+2026-12-23T16:01:01.7670651Z Cache restored successfully
+2026-12-23T16:01:01.7891553Z Cache restored from key: nuget-v1-Linux-X64-11.0.101-genapi-bdf7b613def17e9cd3f9d3734a005fa81c2df38728fd60ac46da24db5f9abf7c
+2026-12-23T16:01:01.8071221Z ##[end-action id=__self.__actions_cache;outcome=success;conclusion=success;duration_ms=6990]
+2026-12-23T16:01:01.8073673Z ##[start-action display=Locate npm store;id=__self.npm]
+2026-12-23T16:01:01.8078832Z ##[end-action id=__self.npm;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-12-23T16:01:01.8080716Z ##[start-action display=Cache npm downloads;id=__self.__actions_cache_2]
+2026-12-23T16:01:01.8084233Z ##[end-action id=__self.__actions_cache_2;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-12-23T16:01:01.8138365Z ##[group]Run dotnet msbuild .github/scripts/generate-api.proj -restore -maxCpuCount:2 \
+2026-12-23T16:01:01.8138962Z [36;1mdotnet msbuild .github/scripts/generate-api.proj -restore -maxCpuCount:2 \[0m
+2026-12-23T16:01:01.8139415Z [36;1m  -p:Configuration=Release -p:GenerateOrleansApiSource=true \[0m
+2026-12-23T16:01:01.8139793Z [36;1m  -p:RestoreConfigFile="$PWD/.github/NuGet.GenAPI.Config"[0m
+2026-12-23T16:01:01.8174020Z shell: /usr/bin/bash -e {0}
+2026-12-23T16:01:01.8174245Z env:
+2026-12-23T16:01:01.8174437Z   DOTNET_ROOT: /usr/share/dotnet
+2026-12-23T16:01:01.8174660Z   CI: false
+2026-12-23T16:01:01.8174833Z ##[endgroup]
+2026-12-23T16:01:03.4490508Z   Determining projects to restore...
+2026-12-23T16:01:12.4565982Z   Restored /home/runner/work/orleans/orleans/src/Orleans.Serialization.MessagePack/Orleans.Serialization.MessagePack.csproj (in 696 ms).
+2026-12-23T16:01:12.4567785Z   Restored /home/runner/work/orleans/orleans/src/Redis/Orleans.GrainDirectory.Redis/Orleans.GrainDirectory.Redis.csproj (in 696 ms).
+2026-12-23T16:01:12.4716795Z   Restored /home/runner/work/orleans/orleans/src/Redis/Orleans.Persistence.Redis/Orleans.Persistence.Redis.csproj (in 696 ms).
+2026-12-23T16:01:12.4718832Z   Restored /home/runner/work/orleans/orleans/src/Redis/Orleans.Reminders.Redis/Orleans.Reminders.Redis.csproj (in 696 ms).
+2026-12-23T16:01:12.5714770Z   Restored /home/runner/work/orleans/orleans/src/Orleans.Transactions/Orleans.Transactions.csproj (in 21 ms).
+2026-12-23T16:01:12.8078890Z   Restored /home/runner/work/orleans/orleans/src/Redis/Orleans.Durable.Redis/Orleans.Durable.Redis.csproj (in 19 ms).
+2026-12-23T16:01:12.8116042Z   Restored /home/runner/work/orleans/orleans/src/Orleans.Transactions.TestKit.xUnit/Orleans.Transactions.TestKit.xUnit.csproj (in 137 ms).
+2026-12-23T16:01:12.8128118Z   Restored /home/runner/work/orleans/orleans/src/Redis/Orleans.Clustering.Redis/Orleans.Clustering.Redis.csproj (in 51 ms).
+2026-12-23T16:01:13.0508642Z   Restored /home/runner/work/orleans/orleans/src/Orleans.Transactions.TestKit.Base/Orleans.Transactions.TestKit.Base.csproj (in 53 ms).
+2026-12-23T16:01:13.0884956Z   Restored /home/runner/work/orleans/orleans/src/Orleans.Streaming.NATS/Orleans.Streaming.NATS.csproj (in 50 ms).
+2026-12-23T16:01:13.0886636Z   Restored /home/runner/work/orleans/orleans/src/Orleans.TestingHost/Orleans.TestingHost.csproj (in 44 ms).
+2026-12-23T16:01:13.0887942Z   Restored /home/runner/work/orleans/orleans/src/Orleans.Streaming/Orleans.Streaming.csproj (in 34 ms).
+2026-12-23T16:01:13.1294855Z   Restored /home/runner/work/orleans/orleans/src/Orleans.Server/Orleans.Server.csproj (in 43 ms).
+2026-12-23T16:01:13.1296352Z   Restored /home/runner/work/orleans/orleans/src/Orleans.Serialization.TestKit/Orleans.Serialization.TestKit.csproj (in 26 ms).
+2026-12-23T16:01:13.2416121Z   Restored /home/runner/work/orleans/orleans/src/Orleans.Serialization.SystemTextJson/Orleans.Serialization.SystemTextJson.csproj (in 16 ms).
+2026-12-23T16:01:13.2434406Z   Restored /home/runner/work/orleans/orleans/src/Orleans.Serialization/Orleans.Serialization.csproj (in 29 ms).
+2026-12-23T16:01:13.4238623Z   Restored /home/runner/work/orleans/orleans/src/Orleans.Serialization.FSharp/Orleans.Serialization.FSharp.csproj (in 22 ms).
+2026-12-23T16:01:13.4262333Z   Restored /home/runner/work/orleans/orleans/src/Orleans.Serialization.NewtonsoftJson/Orleans.Serialization.NewtonsoftJson.csproj (in 13 ms).
+2026-12-23T16:01:13.5438662Z   Restored /home/runner/work/orleans/orleans/src/Orleans.Sdk/Orleans.Sdk.csproj (in 20 ms).
+2026-12-23T16:01:13.5474359Z   Restored /home/runner/work/orleans/orleans/src/Orleans.Serialization.Abstractions/Orleans.Serialization.Abstractions.csproj (in 25 ms).
+2026-12-23T16:01:13.5828105Z   Restored /home/runner/work/orleans/orleans/src/Orleans.Runtime/Orleans.Runtime.csproj (in 20 ms).
+2026-12-23T16:01:13.5853967Z   Restored /home/runner/work/orleans/orleans/src/Orleans.Reminders/Orleans.Reminders.csproj (in 22 ms).
+2026-12-23T16:01:13.6245936Z /home/runner/work/orleans/orleans/src/Orleans.Hosting.Kubernetes/Orleans.Hosting.Kubernetes.csproj : error NU1903: Warning As Error: Package 'YamlDotNet' 18.0.0 has a known high severity vulnerability, https://github.com/advisories/GHSA-r5w3-c3gf-w53h [/home/runner/work/orleans/orleans/.github/scripts/generate-api.proj]
+2026-12-23T16:01:13.6264115Z   Restored /home/runner/work/orleans/orleans/src/Orleans.Persistence.TestKit/Orleans.Persistence.TestKit.csproj (in 39 ms).
+2026-12-23T16:01:13.6303819Z   Restored /home/runner/work/orleans/orleans/src/Orleans.Reminders.TestKit/Orleans.Reminders.TestKit.csproj (in 45 ms).
+2026-12-23T16:01:13.6318672Z   Restored /home/runner/work/orleans/orleans/src/Orleans.Persistence.Memory/Orleans.Persistence.Memory.csproj (in 32 ms).
+2026-12-23T16:01:13.6640799Z   Restored /home/runner/work/orleans/orleans/src/Orleans.Durable/Orleans.Durable.csproj (in 15 ms).
+2026-12-23T16:01:13.6651981Z   Failed to restore /home/runner/work/orleans/orleans/src/Orleans.Hosting.Kubernetes/Orleans.Hosting.Kubernetes.csproj (in 36 ms).
+2026-12-23T16:01:13.6663919Z   Restored /home/runner/work/orleans/orleans/src/Orleans.EventSourcing/Orleans.EventSourcing.csproj (in 19 ms).
+2026-12-23T16:01:13.6697104Z   Restored /home/runner/work/orleans/orleans/src/Orleans.Durable.Abstractions/Orleans.Durable.Abstractions.csproj (in 4 ms).
+2026-12-23T16:01:13.6704283Z   Restored /home/runner/work/orleans/orleans/src/Orleans.Durable.Http/Orleans.Durable.Http.csproj (in 17 ms).
+2026-12-23T16:01:13.7037947Z   Restored /home/runner/work/orleans/orleans/src/Orleans.CodeGenerator/Orleans.CodeGenerator.csproj (in 8 ms).
+2026-12-23T16:01:13.7043439Z   Restored /home/runner/work/orleans/orleans/src/Orleans.Core.Abstractions/Orleans.Core.Abstractions.csproj (in 15 ms).
+2026-12-23T16:01:13.7044936Z   Restored /home/runner/work/orleans/orleans/src/Orleans.Durable.Analyzers/Orleans.Durable.Analyzers.csproj (in 30 ms).
+2026-12-23T16:01:13.7046201Z   Restored /home/runner/work/orleans/orleans/src/Orleans.Core/Orleans.Core.csproj (in 21 ms).
+2026-12-23T16:01:13.7060972Z   Restored /home/runner/work/orleans/orleans/src/Serializers/Orleans.Serialization.Protobuf/Orleans.Serialization.Protobuf.csproj (in 17 ms).
+2026-12-23T16:01:13.7062711Z   Restored /home/runner/work/orleans/orleans/src/Orleans.Clustering.ZooKeeper/Orleans.Clustering.ZooKeeper.csproj (in 25 ms).
+2026-12-23T16:01:13.7436870Z   Restored /home/runner/work/orleans/orleans/src/Azure/Orleans.Persistence.Cosmos/Orleans.Persistence.Cosmos.csproj (in 34 ms).
+2026-12-23T16:01:13.7438505Z   Restored /home/runner/work/orleans/orleans/src/Azure/Orleans.Persistence.AzureStorage/Orleans.Persistence.AzureStorage.csproj (in 38 ms).
+2026-12-23T16:01:13.7440176Z   Restored /home/runner/work/orleans/orleans/src/Azure/Orleans.GrainDirectory.AzureStorage/Orleans.GrainDirectory.AzureStorage.csproj (in 24 ms).
+2026-12-23T16:01:14.0768591Z   Restored /home/runner/work/orleans/orleans/src/Google/Orleans.Clustering.Firestore/Orleans.Clustering.Firestore.csproj (in 15 ms).
+2026-12-23T16:01:14.0769898Z   Restored /home/runner/work/orleans/orleans/src/Dashboard/Orleans.Dashboard/Orleans.Dashboard.csproj (in 25 ms).
+2026-12-23T16:01:14.1321260Z   Restored /home/runner/work/orleans/orleans/src/Cassandra/Orleans.Clustering.Cassandra/Orleans.Clustering.Cassandra.csproj (in 28 ms).
+2026-12-23T16:01:14.1322159Z   Restored /home/runner/work/orleans/orleans/src/Azure/Orleans.Transactions.AzureStorage/Orleans.Transactions.AzureStorage.csproj (in 23 ms).
+2026-12-23T16:01:14.1322956Z   Restored /home/runner/work/orleans/orleans/src/Azure/Orleans.Streaming.AzureStorage/Orleans.Streaming.AzureStorage.csproj (in 23 ms).
+2026-12-23T16:01:14.1395000Z   Restored /home/runner/work/orleans/orleans/src/Azure/Orleans.Streaming.EventHubs/Orleans.Streaming.EventHubs.csproj (in 39 ms).
+2026-12-23T16:01:14.1800024Z   Restored /home/runner/work/orleans/orleans/src/Azure/Orleans.Reminders.Cosmos/Orleans.Reminders.Cosmos.csproj (in 25 ms).
+2026-12-23T16:01:14.1801170Z   Restored /home/runner/work/orleans/orleans/src/Azure/Orleans.Reminders.AzureStorage/Orleans.Reminders.AzureStorage.csproj (in 20 ms).
+2026-12-23T16:01:14.7700947Z ##[error]Process completed with exit code 1.
+2026-12-23T16:01:14.7798819Z Post job cleanup.
+2026-12-23T16:01:14.7801917Z ##[start-action display=Cache NuGet packages;id=__e1d9f2c3-5489-4335-aafa-4b404211c640.__actions_cache]
+2026-12-23T16:01:14.7803972Z ##[end-action id=__e1d9f2c3-5489-4335-aafa-4b404211c640.__actions_cache;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-12-23T16:01:14.7857010Z Post job cleanup.
+2026-12-23T16:01:14.8547420Z [command]/usr/bin/git version
+2026-12-23T16:01:14.8582852Z git version 2.56.1
+2026-12-23T16:01:14.8612117Z Temporarily overriding HOME='/home/runner/work/_temp/669bf2a2-216d-458d-b82b-d6eddabe8b48' before making global git config changes
+2026-12-23T16:01:14.8613396Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-23T16:01:14.8616795Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/orleans/orleans
+2026-12-23T16:01:14.8649788Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-23T16:01:14.8685759Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-23T16:01:14.8937993Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-23T16:01:14.8960477Z http.https://github.com/.extraheader
+2026-12-23T16:01:14.8969632Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-23T16:01:14.9000150Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-23T16:01:14.9248207Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-23T16:01:14.9275583Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-23T16:01:14.9655198Z Cleaning up orphan processes
+2026-12-23T16:01:14.9935149Z Terminate orphan process: pid (3165) (MSBuild)
+2026-12-23T16:01:14.9963483Z Terminate orphan process: pid (3190) (MSBuild)

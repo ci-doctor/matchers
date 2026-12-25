@@ -1,0 +1,333 @@
+﻿2026-12-24T02:55:52.4933777Z Current runner version: '2.338.2'
+2026-12-24T02:55:52.4955013Z ##[group]Runner Image Provisioner
+2026-12-24T02:55:52.4955825Z Hosted Compute Agent
+2026-12-24T02:55:52.4956345Z Version: 20261207.648
+2026-12-24T02:55:52.4956847Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+2026-12-24T02:55:52.4957496Z Build Date: 2026-12-07T12:11:09Z
+2026-12-24T02:55:52.4958056Z Worker ID: {6f8d98b0-f953-4420-8496-4aae891a2412}
+2026-12-24T02:55:52.4958728Z Region: westcentralus
+2026-12-24T02:55:52.4959236Z Cloud: Azure
+2026-12-24T02:55:52.4959669Z ##[endgroup]
+2026-12-24T02:55:52.4960809Z ##[group]Operating System
+2026-12-24T02:55:52.4961310Z Ubuntu
+2026-12-24T02:55:52.4961784Z 26.04.1
+2026-12-24T02:55:52.4962251Z LTS
+2026-12-24T02:55:52.4962696Z ##[endgroup]
+2026-12-24T02:55:52.4963200Z ##[group]Runner Image
+2026-12-24T02:55:52.4963711Z Image: ubuntu-26.04
+2026-12-24T02:55:52.4964330Z Version: 20261214.36.1
+2026-12-24T02:55:52.4965397Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261214.36/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-24T02:55:52.4966645Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261214.36
+2026-12-24T02:55:52.4967424Z ##[endgroup]
+2026-12-24T02:55:52.4968412Z ##[group]GITHUB_TOKEN Permissions
+2026-12-24T02:55:52.4969936Z Contents: read
+2026-12-24T02:55:52.4970502Z Metadata: read
+2026-12-24T02:55:52.4970963Z ##[endgroup]
+2026-12-24T02:55:54.7956232Z ##[group]Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+2026-12-24T02:55:54.7975937Z ##[endgroup]
+2026-12-24T02:55:54.8839428Z ##[group]Getting Git version info
+2026-12-24T02:55:54.8847722Z ##[endgroup]
+2026-12-24T02:55:54.8908851Z ##[group]Determining repository object format
+2026-12-24T02:55:54.8910585Z ##[endgroup]
+2026-12-24T02:55:54.8911795Z ##[group]Initializing the repository
+2026-12-24T02:55:54.9053628Z ##[endgroup]
+2026-12-24T02:55:54.9055480Z ##[group]Disabling automatic garbage collection
+2026-12-24T02:55:54.9087238Z ##[endgroup]
+2026-12-24T02:55:54.9088654Z ##[group]Setting up auth
+2026-12-24T02:55:55.0196323Z ##[endgroup]
+2026-12-24T02:55:55.0197543Z ##[group]Fetching the repository
+2026-12-24T02:56:02.2201843Z ##[endgroup]
+2026-12-24T02:56:02.2202311Z ##[group]Determining the checkout info
+2026-12-24T02:56:02.2202795Z ##[endgroup]
+2026-12-24T02:56:02.2287231Z ##[group]Checking out the ref
+2026-12-24T02:56:12.6493418Z ##[endgroup]
+2026-12-24T02:56:12.6804319Z ##[group]Run actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+2026-12-24T02:56:12.6807841Z ##[endgroup]
+2026-12-24T02:56:13.4452400Z ##[group]Environment details
+2026-12-24T02:56:13.6933292Z ##[endgroup]
+2026-12-24T02:56:24.7963510Z ##[group]Run node tooling/retry.js yarn --frozen-lockfile
+2026-12-24T02:56:24.8003485Z ##[endgroup]
+2026-12-24T02:56:44.2971041Z ##[group]Run yarn link --frozen-lockfile || true
+2026-12-24T02:56:44.3004728Z ##[endgroup]
+2026-12-24T02:56:44.4619468Z ##[group]Run yarn link webpack --frozen-lockfile
+2026-12-24T02:56:44.4654707Z ##[endgroup]
+2026-12-24T02:56:44.6311976Z ##[group]Run echo "id=$(node -p "require('playwright-core/package.json').version")" >> "$GITHUB_OUTPUT"
+2026-12-24T02:56:44.6346203Z ##[endgroup]
+2026-12-24T02:56:44.6748634Z ##[group]Run actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+2026-12-24T02:56:44.6750397Z ##[endgroup]
+2026-12-24T02:56:48.0329809Z ##[group]Run node tooling/retry.js yarn setup:browsers chrome
+2026-12-24T02:56:48.0363784Z ##[endgroup]
+2026-12-24T02:56:48.6302425Z ##[group]Run actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+2026-12-24T02:56:48.6305820Z ##[endgroup]
+2026-12-24T02:56:51.9751333Z ##[group]Run yarn test:node --ci --cacheDirectory .jest-cache
+2026-12-24T02:56:51.9803225Z ##[endgroup]
+2026-12-24T02:57:04.5480307Z ##[group]Run yarn cover:unit --maxWorkers=100% --ci --cacheDirectory .jest-cache
+2026-12-24T02:57:04.5514588Z ##[endgroup]
+2026-12-24T02:59:49.5545717Z PASS part 8/8 test/unitCases/html/invariants.unittest.js (20.378 s, 413 MB heap size)
+2026-12-24T03:00:26.9565741Z PASS part 7/8 test/unitCases/html/invariants.unittest.js (35.032 s, 507 MB heap size)
+2026-12-24T03:00:40.3775650Z PASS part 4/8 test/unitCases/css/invariants.unittest.js (112.466 s, 396 MB heap size)
+2026-12-24T03:00:54.4835580Z PASS part 2/8 test/unitCases/css/invariants.unittest.js (94.955 s, 406 MB heap size)
+2026-12-24T03:01:02.4165573Z PASS part 3/8 test/unitCases/css/invariants.unittest.js (105.515 s, 392 MB heap size)
+2026-12-24T03:01:07.1175715Z PASS part 6/8 test/unitCases/html/invariants.unittest.js (37.175 s, 160 MB heap size)
+2026-12-24T03:01:28.9025712Z PASS part 4/8 test/unitCases/html/invariants.unittest.js (32.152 s, 499 MB heap size)
+2026-12-24T03:01:38.4645885Z PASS part 8/8 test/unitCases/markdown/invariants.unittest.js (8.524 s, 114 MB heap size)
+2026-12-24T03:01:46.2725595Z PASS part 7/8 test/unitCases/markdown/invariants.unittest.js (7.262 s, 173 MB heap size)
+2026-12-24T03:01:47.3170921Z PASS part 5/8 test/unitCases/html/invariants.unittest.js (61.747 s, 605 MB heap size)
+2026-12-24T03:01:50.9496996Z PASS part 6/8 test/unitCases/markdown/invariants.unittest.js (211 MB heap size)
+2026-12-24T03:01:55.1415833Z PASS part 4/8 test/unitCases/markdown/invariants.unittest.js (239 MB heap size)
+2026-12-24T03:01:55.4135656Z PASS part 5/8 test/unitCases/markdown/invariants.unittest.js (6.48 s, 81 MB heap size)
+2026-12-24T03:02:00.4075589Z PASS part 3/8 test/unitCases/html/invariants.unittest.js (55.633 s, 486 MB heap size)
+2026-12-24T03:02:01.8805585Z PASS part 2/8 test/unitCases/markdown/invariants.unittest.js (6.088 s, 131 MB heap size)
+2026-12-24T03:02:04.9405694Z PASS part 3/8 test/unitCases/markdown/invariants.unittest.js (9.157 s, 306 MB heap size)
+2026-12-24T03:02:19.6295525Z PASS part 6/8 test/unitCases/xml/invariants.unittest.js (12.846 s, 418 MB heap size)
+2026-12-24T03:02:22.3687756Z PASS part 8/8 test/unitCases/xml/invariants.unittest.js (16.793 s, 246 MB heap size)
+2026-12-24T03:02:39.5035639Z PASS part 4/8 test/unitCases/xml/invariants.unittest.js (14.607 s, 301 MB heap size)
+2026-12-24T03:02:40.1725508Z PASS part 5/8 test/unitCases/xml/invariants.unittest.js (15.134 s, 610 MB heap size)
+2026-12-24T03:02:42.0553860Z PASS part 7/8 test/unitCases/xml/invariants.unittest.js (38.118 s, 240 MB heap size)
+2026-12-24T03:02:46.7753232Z PASS part 2/8 test/unitCases/html/invariants.unittest.js (94.112 s, 269 MB heap size)
+2026-12-24T03:02:57.2782795Z PASS part 2/8 test/unitCases/xml/invariants.unittest.js (14.387 s, 130 MB heap size)
+2026-12-24T03:03:03.5004941Z PASS part 3/8 test/unitCases/xml/invariants.unittest.js (21.724 s, 391 MB heap size)
+2026-12-24T03:04:59.6945877Z PASS part 7/8 test/unitCases/javascript/invariants.unittest.js (127.678 s, 518 MB heap size)
+2026-12-24T03:05:01.0535846Z PASS part 5/8 test/unitCases/javascript/invariants.unittest.js (113.68 s, 623 MB heap size)
+2026-12-24T03:05:08.0085879Z PASS part 8/8 test/unitCases/javascript/invariants.unittest.js (141.489 s, 535 MB heap size)
+2026-12-24T03:06:26.7325896Z PASS part 6/8 test/unitCases/javascript/invariants.unittest.js (205.8 s, 350 MB heap size)
+2026-12-24T03:06:51.5886274Z PASS part 3/8 test/unitCases/javascript/invariants.unittest.js (104.852 s, 323 MB heap size)
+2026-12-24T03:07:00.6742577Z PASS part 2/8 test/unitCases/javascript/invariants.unittest.js (106.325 s, 276 MB heap size)
+2026-12-24T03:07:04.8787117Z FAIL part 4/8 test/unitCases/javascript/invariants.unittest.js (119.084 s, 326 MB heap size)
+2026-12-24T03:07:04.8836209Z   ● JavaScript syntax — invariants › javascript-printer-keeps-a-parenthesized-string-opening-an-arrow-body-out-of-the-directives › prints {"mode":"print"}
+2026-12-24T03:07:04.8904622Z 
+2026-12-24T03:07:04.8937322Z     /home/runner/work/webpack/webpack/test/fixtures/javascript/javascript-printer-keeps-a-parenthesized-string-opening-an-arrow-body-out-of-the-directives/snapshot.md
+2026-12-24T03:07:04.8994498Z 
+2026-12-24T03:07:04.9025169Z     "prints {"mode":"print"}: code" differs from its snapshot:
+2026-12-24T03:07:04.9074905Z     - Expected
+2026-12-24T03:07:04.9114728Z     + Received
+2026-12-24T03:07:04.9114909Z 
+2026-12-24T03:07:04.9115299Z     - (()=>{;"use strict";return this})();(async()=>{;"use strict";x=1})();(()=>{"use strict";x=1})();
+2026-12-24T03:07:04.9116101Z     + throws: SourceProcessor.process(): unknown mode "print"; expected "minify", "beautify", "copy"
+2026-12-24T03:07:04.9116549Z 
+2026-12-24T03:07:04.9116976Z     [0m [90m 2273 |[39m 	}
+2026-12-24T03:07:04.9118288Z      [90m 2274 |[39m 	[36mif[39m (failures[33m.[39mlength [33m>[39m [35m0[39m) {
+2026-12-24T03:07:04.9119416Z     [31m[1m>[22m[39m[90m 2275 |[39m 		[36mthrow[39m [36mnew[39m [33mError[39m([32m`${snapshot.file}\n\n${failures.join("\n\n")}`[39m)[33m;[39m
+2026-12-24T03:07:04.9120181Z      [90m      |[39m 		      [31m[1m^[22m[39m
+2026-12-24T03:07:04.9120580Z      [90m 2276 |[39m 	}
+2026-12-24T03:07:04.9120950Z      [90m 2277 |[39m }[33m;[39m
+2026-12-24T03:07:04.9121353Z      [90m 2278 |[39m[0m
+2026-12-24T03:07:04.9121559Z 
+2026-12-24T03:07:04.9121811Z       at snapshotEntries (test/helpers/fixture.js:2275:9)
+2026-12-24T03:07:04.9122288Z       at test/helpers/javascriptInvariants.js:523:8
+2026-12-24T03:07:04.9122571Z 
+2026-12-24T03:07:04.9122760Z  › 1 snapshot failed.
+2026-12-24T03:07:46.6363830Z /home/runner/work/webpack/webpack/tooling/compare-js-tools.js:1560
+2026-12-24T03:07:46.6398007Z 	else answer.said = WHOLE_SWEEPS[relation](corpus, add);
+2026-12-24T03:07:46.6435058Z 	                                         ^
+2026-12-24T03:07:46.6461242Z 
+2026-12-24T03:07:46.6495061Z TypeError: WHOLE_SWEEPS[relation] is not a function
+2026-12-24T03:07:46.6517613Z     at runSweepJob (/home/runner/work/webpack/webpack/tooling/compare-js-tools.js:1560:43)
+2026-12-24T03:07:46.6563143Z     at process.<anonymous> (/home/runner/work/webpack/webpack/tooling/compare-js-tools.js:1664:18)
+2026-12-24T03:07:46.6594944Z     at process.emit (node:events:514:20)
+2026-12-24T03:07:46.6619082Z     at emit (node:internal/child_process:1005:14)
+2026-12-24T03:07:46.6656113Z     at process.processTicksAndRejections (node:internal/process/task_queues:91:21)
+2026-12-24T03:07:46.6684473Z 
+2026-12-24T03:07:46.6714695Z Node.js v26.15.0
+2026-12-24T03:07:46.7405648Z /home/runner/work/webpack/webpack/tooling/compare-js-tools.js:1560
+2026-12-24T03:07:46.7435071Z 	else answer.said = WHOLE_SWEEPS[relation](corpus, add);
+2026-12-24T03:07:46.7464913Z 	                                         ^
+2026-12-24T03:07:46.7467380Z 
+2026-12-24T03:07:46.7495799Z TypeError: WHOLE_SWEEPS[relation] is not a function
+2026-12-24T03:07:46.7525644Z     at runSweepJob (/home/runner/work/webpack/webpack/tooling/compare-js-tools.js:1560:43)
+2026-12-24T03:07:46.7554985Z     at process.<anonymous> (/home/runner/work/webpack/webpack/tooling/compare-js-tools.js:1664:18)
+2026-12-24T03:07:46.7555730Z     at process.emit (node:events:514:20)
+2026-12-24T03:07:46.7584763Z     at emit (node:internal/child_process:1005:14)
+2026-12-24T03:07:46.7614912Z     at process.processTicksAndRejections (node:internal/process/task_queues:91:21)
+2026-12-24T03:07:46.7644343Z 
+2026-12-24T03:07:46.7644646Z Node.js v26.15.0
+2026-12-24T03:07:53.5878243Z PASS part 1/8 test/unitCases/tooling/compare-js.unittest.js (45.725 s, 409 MB heap size)
+2026-12-24T03:08:04.0125621Z PASS part 1/8 test/unitCases/WatchDetection.unittest.js (59.389 s, 328 MB heap size)
+2026-12-24T03:08:33.5525458Z PASS part 1/8 test/unitCases/markdown/parser.unittest.js (38.39 s, 443 MB heap size)
+2026-12-24T03:08:58.2825470Z FAIL part 1/8 test/unitCases/css/invariants.unittest.js (123.454 s, 410 MB heap size)
+2026-12-24T03:08:58.2855048Z   ● CSS syntax — invariants › does work in proportion to each fixture's size
+2026-12-24T03:08:58.2884283Z 
+2026-12-24T03:08:58.3035348Z     expect(received).toEqual(expected) // deep equality
+2026-12-24T03:08:58.3124323Z 
+2026-12-24T03:08:58.3235216Z     - Expected  - 1
+2026-12-24T03:08:58.3235677Z     + Received  + 8
+2026-12-24T03:08:58.3235874Z 
+2026-12-24T03:08:58.3236007Z     - Array []
+2026-12-24T03:08:58.3236297Z     + Array [
+2026-12-24T03:08:58.3237782Z     +   "css-syntax-minify-lowering-nesting-reads-a-block-s-order-once-for-every-rule-nested-in-it: scaling [default] a block is entered 3.3× as often for twice the input
+2026-12-24T03:08:58.3239075Z     +     lib/util/SourceProcessor.js lookup, line 3210: 1847 at 64, 6024 at 128",
+2026-12-24T03:08:58.3240572Z     +   "css-syntax-minify-lowering-nesting-reads-a-block-s-order-once-for-every-rule-nested-in-it: scaling [default] a block is entered 3.2× as often for twice the input
+2026-12-24T03:08:58.3242828Z     +     lib/util/SourceProcessor.js get, line 3210: 1826 at 64, 5918 at 128",
+2026-12-24T03:08:58.3244685Z     +   "css-syntax-minify-lowering-nesting-reads-a-block-s-order-once-for-every-rule-nested-in-it: scaling [default] a block is entered 3.0× as often for twice the input
+2026-12-24T03:08:58.3246023Z     +     lib/css/syntax-core.js name, line 20642: 9358 at 64, 28476 at 128",
+2026-12-24T03:08:58.3246616Z     + ]
+2026-12-24T03:08:58.3246812Z 
+2026-12-24T03:08:58.3247135Z     [0m [90m 577 |[39m 			}[33m,[39m all)[33m;[39m
+2026-12-24T03:08:58.3247992Z      [90m 578 |[39m 			[90m// A runtime without V8's inspector has nothing to count with.[39m
+2026-12-24T03:08:58.3249134Z     [31m[1m>[22m[39m[90m 579 |[39m 			[36mif[39m (left [33m!==[39m [36mnull[39m) expect(left)[33m.[39mtoEqual([])[33m;[39m
+2026-12-24T03:08:58.3250028Z      [90m     |[39m 			                                [31m[1m^[22m[39m
+2026-12-24T03:08:58.3250601Z      [90m 580 |[39m 		})[33m;[39m
+2026-12-24T03:08:58.3251026Z      [90m 581 |[39m 	}
+2026-12-24T03:08:58.3251461Z      [90m 582 |[39m })[33m;[39m[0m
+2026-12-24T03:08:58.3251701Z 
+2026-12-24T03:08:58.3252068Z       at Object.<anonymous> (test/unitCases/css/invariants.unittest.js:579:36)
+2026-12-24T03:09:02.5224690Z 
+2026-12-24T03:09:02.5225597Z PASS part 1/8 test/unitCases/SyntaxCopy.unittest.js (56.655 s, 429 MB heap size)
+2026-12-24T03:09:10.3054913Z PASS part 1/8 test/unitCases/html/invariants.unittest.js (34.469 s, 499 MB heap size)
+2026-12-24T03:09:12.4795694Z PASS part 1/8 test/unitCases/javascript/invariants.unittest.js (160.328 s, 559 MB heap size)
+2026-12-24T03:09:30.6645622Z PASS part 1/8 test/unitCases/PersistentCaching.unittest.js (23.99 s, 580 MB heap size)
+2026-12-24T03:09:33.5025644Z PASS part 1/8 test/unitCases/SyntaxKeptTree.unittest.js (15.225 s, 208 MB heap size)
+2026-12-24T03:09:35.0545695Z PASS part 1/8 test/unitCases/javascript/walk-syntax-tree.unittest.js (35.223 s, 432 MB heap size)
+2026-12-24T03:09:35.5826312Z PASS part 1/8 test/unitCases/WorkerPool.unittest.js (19.031 s, 277 MB heap size)
+2026-12-24T03:09:50.7205844Z PASS part 1/8 test/unitCases/xml/invariants.unittest.js (14.284 s, 264 MB heap size)
+2026-12-24T03:09:51.0255611Z PASS part 1/8 test/unitCases/javascript/tokenizer.unittest.js (18.581 s, 46 MB heap size)
+2026-12-24T03:09:51.2555492Z PASS part 1/8 test/unitCases/javascript/scope.unittest.js (14.689 s, 455 MB heap size)
+2026-12-24T03:09:53.8208008Z PASS part 1/8 test/unitCases/SideEffectsDeepChain.unittest.js (14.756 s, 488 MB heap size)
+2026-12-24T03:10:01.5580907Z PASS part 1/8 test/unitCases/markdown/invariants.unittest.js (6.561 s, 92 MB heap size)
+2026-12-24T03:10:01.8625657Z PASS part 1/8 test/unitCases/BinaryMiddleware.unittest.js (9.843 s, 333 MB heap size)
+2026-12-24T03:10:04.2855606Z PASS part 1/8 test/unitCases/WatchSuspend.unittest.js (9.414 s, 585 MB heap size)
+2026-12-24T03:10:04.9056959Z PASS part 1/8 test/unitCases/MultiCompiler.unittest.js (10.885 s, 195 MB heap size)
+2026-12-24T03:10:07.6426460Z (node:57211) [DEP_WEBPACK_COMPILATION_NORMAL_MODULE_LOADER_HOOK] DeprecationWarning: Compilation.hooks.normalModuleLoader was moved to NormalModule.getCompilationHooks(compilation).loader
+2026-12-24T03:10:07.6445682Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-24T03:10:09.4688260Z PASS part 1/8 test/unitCases/javascript/acorn-corpus.unittest.js (7.123 s, 349 MB heap size)
+2026-12-24T03:10:11.9155652Z PASS part 1/8 test/unitCases/ProfilingPluginCompilation.unittest.js (162 MB heap size)
+2026-12-24T03:10:13.1574833Z PASS part 1/8 test/unitCases/Watch.unittest.js (8.878 s, 241 MB heap size)
+2026-12-24T03:10:14.0749298Z PASS part 1/8 test/unitCases/javascript/printer.unittest.js (6.616 s, 294 MB heap size)
+2026-12-24T03:10:17.0795292Z held 3 trees to ref's (1 it rejects) …
+2026-12-24T03:10:17.0847547Z held 1 trees to ref's (0 it rejects) …
+2026-12-24T03:10:18.5755797Z PASS part 1/8 test/unitCases/tooling/compare-agreement.unittest.js (202 MB heap size)
+2026-12-24T03:10:21.7409018Z PASS part 1/8 test/unitCases/tooling/compare-harness.unittest.js (7.611 s, 546 MB heap size)
+2026-12-24T03:10:22.2046033Z PASS part 1/8 test/unitCases/javascript/parser.unittest.js (5.652 s, 335 MB heap size)
+2026-12-24T03:10:22.6435713Z PASS part 1/8 test/unitCases/Compiler.unittest.js (5.84 s, 333 MB heap size)
+2026-12-24T03:10:24.5595485Z PASS part 1/8 test/unitCases/DotenvPlugin.unittest.js (5.066 s, 210 MB heap size)
+2026-12-24T03:10:29.3585363Z PASS part 1/8 test/unitCases/css/behavior.unittest.js (361 MB heap size)
+2026-12-24T03:10:29.6667969Z PASS part 1/8 test/unitCases/tooling/compare-stages.unittest.js (6.985 s, 19 MB heap size)
+2026-12-24T03:10:31.6135446Z PASS part 1/8 test/unitCases/html/printer.unittest.js (483 MB heap size)
+2026-12-24T03:12:11.4227829Z PASS part 1/8 test/unitCases/compileBooleanMatcher.unittest.js (386 MB heap size)
+2026-12-24T03:12:11.4965522Z PASS part 1/8 test/unitCases/LazyBucketSortedSet.unittest.js (66 MB heap size)
+2026-12-24T03:12:11.5620457Z PASS part 1/8 test/unitCases/DependenciesBlock.unittest.js (235 MB heap size)
+2026-12-24T03:12:11.7605455Z PASS part 1/8 test/unitCases/propertyAccess.unittest.js (71 MB heap size)
+2026-12-24T03:12:11.9665517Z PASS part 1/8 test/unitCases/comparators.unittest.js (231 MB heap size)
+2026-12-24T03:12:12.0165576Z PASS part 1/8 test/unitCases/deterministicGrouping.unittest.js (239 MB heap size)
+2026-12-24T03:12:12.0765525Z PASS part 1/8 test/unitCases/ArrayHelpers.unittest.js (75 MB heap size)
+2026-12-24T03:12:12.2375834Z PASS part 1/8 test/unitCases/testRegExp.unittest.js (389 MB heap size)
+2026-12-24T03:12:12.4605851Z PASS part 1/8 test/unitCases/smartGrouping.unittest.js (234 MB heap size)
+2026-12-24T03:12:12.5276845Z PASS part 1/8 test/unitCases/RequestShortener.unittest.js (81 MB heap size)
+2026-12-24T03:12:12.5636420Z PASS part 1/8 test/unitCases/cleverMerge.unittest.js (244 MB heap size)
+2026-12-24T03:12:12.8955571Z PASS part 1/8 test/unitCases/tooling/compare-numbering.unittest.js (84 MB heap size)
+2026-12-24T03:12:12.9025321Z PASS part 1/8 test/unitCases/createConsoleLogger.unittest.js (394 MB heap size)
+2026-12-24T03:12:13.0270229Z PASS part 1/8 test/unitCases/compareSourceOrder.unittest.js (240 MB heap size)
+2026-12-24T03:12:13.2255613Z PASS part 1/8 test/unitCases/Template.unittest.js (249 MB heap size)
+2026-12-24T03:12:13.3845497Z PASS part 1/8 test/unitCases/ProvideSharedDependency.unittest.js (88 MB heap size)
+2026-12-24T03:12:13.4225390Z PASS part 1/8 test/unitCases/processAsyncTree.unittest.js (398 MB heap size)
+2026-12-24T03:12:13.5205596Z PASS part 1/8 test/unitCases/BatchedHash.unittest.js (243 MB heap size)
+2026-12-24T03:12:13.6867717Z PASS part 1/8 test/unitCases/DependencyTemplates.unittest.js (92 MB heap size)
+2026-12-24T03:12:13.8345718Z PASS part 1/8 test/unitCases/publicPathPlaceholder.unittest.js (253 MB heap size)
+2026-12-24T03:12:14.0315615Z PASS part 1/8 test/unitCases/tooling/latin1-source.unittest.js (403 MB heap size)
+2026-12-24T03:12:14.0835758Z PASS part 1/8 test/unitCases/propertyName.unittest.js (248 MB heap size)
+2026-12-24T03:12:14.1123704Z PASS part 1/8 test/unitCases/CodeSizeReport.unittest.js (96 MB heap size)
+2026-12-24T03:12:14.3145739Z PASS part 1/8 test/unitCases/ArrayQueue.unittest.js (257 MB heap size)
+2026-12-24T03:12:14.5827542Z PASS part 1/8 test/unitCases/SetHelpers.unittest.js (252 MB heap size)
+2026-12-24T03:12:14.5865146Z PASS part 1/8 test/unitCases/Queue.unittest.js (100 MB heap size)
+2026-12-24T03:12:14.6131328Z PASS part 1/8 test/unitCases/extractComments.unittest.js (407 MB heap size)
+2026-12-24T03:12:14.7445636Z PASS part 1/8 test/unitCases/formatSize.unittest.js (261 MB heap size)
+2026-12-24T03:12:15.1312559Z 
+2026-12-24T03:12:15.1313170Z Summary of all failing tests
+2026-12-24T03:12:15.1318094Z FAIL test/unitCases/javascript/invariants.unittest.js (119.084 s, 326 MB heap size)
+2026-12-24T03:12:15.1325847Z   ● JavaScript syntax — invariants › javascript-printer-keeps-a-parenthesized-string-opening-an-arrow-body-out-of-the-directives › prints {"mode":"print"}
+2026-12-24T03:12:15.1326873Z 
+2026-12-24T03:12:15.1332360Z     /home/runner/work/webpack/webpack/test/fixtures/javascript/javascript-printer-keeps-a-parenthesized-string-opening-an-arrow-body-out-of-the-directives/snapshot.md
+2026-12-24T03:12:15.1333331Z 
+2026-12-24T03:12:15.1333617Z     "prints {"mode":"print"}: code" differs from its snapshot:
+2026-12-24T03:12:15.1334541Z     - Expected
+2026-12-24T03:12:15.1336986Z     + Received
+2026-12-24T03:12:15.1337161Z 
+2026-12-24T03:12:15.1337558Z     - (()=>{;"use strict";return this})();(async()=>{;"use strict";x=1})();(()=>{"use strict";x=1})();
+2026-12-24T03:12:15.1340504Z     + throws: SourceProcessor.process(): unknown mode "print"; expected "minify", "beautify", "copy"
+2026-12-24T03:12:15.1340945Z 
+2026-12-24T03:12:15.1344491Z     [0m [90m 2273 |[39m 	}
+2026-12-24T03:12:15.1345460Z      [90m 2274 |[39m 	[36mif[39m (failures[33m.[39mlength [33m>[39m [35m0[39m) {
+2026-12-24T03:12:15.1362761Z     [31m[1m>[22m[39m[90m 2275 |[39m 		[36mthrow[39m [36mnew[39m [33mError[39m([32m`${snapshot.file}\n\n${failures.join("\n\n")}`[39m)[33m;[39m
+2026-12-24T03:12:15.1363628Z      [90m      |[39m 		      [31m[1m^[22m[39m
+2026-12-24T03:12:15.1364004Z      [90m 2276 |[39m 	}
+2026-12-24T03:12:15.1364444Z      [90m 2277 |[39m }[33m;[39m
+2026-12-24T03:12:15.1364819Z      [90m 2278 |[39m[0m
+2026-12-24T03:12:15.1365032Z 
+2026-12-24T03:12:15.1365272Z       at snapshotEntries (test/helpers/fixture.js:2275:9)
+2026-12-24T03:12:15.1365774Z       at test/helpers/javascriptInvariants.js:523:8
+2026-12-24T03:12:15.1366057Z 
+2026-12-24T03:12:15.1366446Z FAIL test/unitCases/css/invariants.unittest.js (123.454 s, 410 MB heap size)
+2026-12-24T03:12:15.1367249Z   ● CSS syntax — invariants › does work in proportion to each fixture's size
+2026-12-24T03:12:15.1367628Z 
+2026-12-24T03:12:15.1367860Z     expect(received).toEqual(expected) // deep equality
+2026-12-24T03:12:15.1368146Z 
+2026-12-24T03:12:15.1368276Z     - Expected  - 1
+2026-12-24T03:12:15.1368568Z     + Received  + 8
+2026-12-24T03:12:15.1368730Z 
+2026-12-24T03:12:15.1368845Z     - Array []
+2026-12-24T03:12:15.1369102Z     + Array [
+2026-12-24T03:12:15.1370290Z     +   "css-syntax-minify-lowering-nesting-reads-a-block-s-order-once-for-every-rule-nested-in-it: scaling [default] a block is entered 3.3× as often for twice the input
+2026-12-24T03:12:15.1371468Z     +     lib/util/SourceProcessor.js lookup, line 3210: 1847 at 64, 6024 at 128",
+2026-12-24T03:12:15.1372952Z     +   "css-syntax-minify-lowering-nesting-reads-a-block-s-order-once-for-every-rule-nested-in-it: scaling [default] a block is entered 3.2× as often for twice the input
+2026-12-24T03:12:15.1373665Z     +     lib/util/SourceProcessor.js get, line 3210: 1826 at 64, 5918 at 128",
+2026-12-24T03:12:15.1374770Z     +   "css-syntax-minify-lowering-nesting-reads-a-block-s-order-once-for-every-rule-nested-in-it: scaling [default] a block is entered 3.0× as often for twice the input
+2026-12-24T03:12:15.1375864Z     +     lib/css/syntax-core.js name, line 20642: 9358 at 64, 28476 at 128",
+2026-12-24T03:12:15.1376164Z     + ]
+2026-12-24T03:12:15.1376268Z 
+2026-12-24T03:12:15.1376457Z     [0m [90m 577 |[39m 			}[33m,[39m all)[33m;[39m
+2026-12-24T03:12:15.1377157Z      [90m 578 |[39m 			[90m// A runtime without V8's inspector has nothing to count with.[39m
+2026-12-24T03:12:15.1377912Z     [31m[1m>[22m[39m[90m 579 |[39m 			[36mif[39m (left [33m!==[39m [36mnull[39m) expect(left)[33m.[39mtoEqual([])[33m;[39m
+2026-12-24T03:12:15.1378440Z      [90m     |[39m 			                                [31m[1m^[22m[39m
+2026-12-24T03:12:15.1378766Z      [90m 580 |[39m 		})[33m;[39m
+2026-12-24T03:12:15.1379023Z      [90m 581 |[39m 	}
+2026-12-24T03:12:15.1379272Z      [90m 582 |[39m })[33m;[39m[0m
+2026-12-24T03:12:15.1379430Z 
+2026-12-24T03:12:15.1379643Z       at Object.<anonymous> (test/unitCases/css/invariants.unittest.js:579:36)
+2026-12-24T03:12:15.1379883Z 
+2026-12-24T03:12:15.1379900Z 
+2026-12-24T03:12:15.1379991Z Snapshot Summary
+2026-12-24T03:12:15.1380494Z  › 1 snapshot failed from 1 test suite. Inspect your code changes or run `yarn run cover:base -u` to update them.
+2026-12-24T03:12:15.1380810Z 
+2026-12-24T03:12:15.1380961Z Test Suites: 2 failed, 275 passed, 277 total
+2026-12-24T03:12:15.1381280Z Tests:       2 failed, 380303 passed, 380305 total
+2026-12-24T03:12:15.1381600Z Snapshots:   1 failed, 187032 passed, 187033 total
+2026-12-24T03:12:15.1382020Z Time:        891.674 s
+2026-12-24T03:12:15.1382278Z Ran all test suites in 8 projects.
+2026-12-24T03:12:15.3483034Z error Command failed with exit code 1.
+2026-12-24T03:12:15.3483792Z info Visit https://yarnpkg.com/en/docs/cli/run for documentation about this command.
+2026-12-24T03:12:15.3659868Z error Command failed with exit code 1.
+2026-12-24T03:12:15.3660663Z info Visit https://yarnpkg.com/en/docs/cli/run for documentation about this command.
+2026-12-24T03:12:15.3911056Z ##[error]Process completed with exit code 1.
+2026-12-24T03:12:15.4023572Z Post job cleanup.
+2026-12-24T03:12:15.4761371Z [command]/usr/bin/git version
+2026-12-24T03:12:15.4798560Z git version 2.56.1
+2026-12-24T03:12:15.4825586Z Temporarily overriding HOME='/home/runner/work/_temp/2187c2b8-454c-4f84-9ae2-2eaea17942db' before making global git config changes
+2026-12-24T03:12:15.4826658Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-24T03:12:15.4828777Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/webpack/webpack
+2026-12-24T03:12:15.4857756Z Removing SSH command configuration
+2026-12-24T03:12:15.4862291Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-24T03:12:15.4894771Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-24T03:12:15.5390697Z Removing HTTP extra header
+2026-12-24T03:12:15.5395505Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-24T03:12:15.5429122Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-24T03:12:15.5922067Z Removing includeIf entries pointing to credentials config files
+2026-12-24T03:12:15.5928637Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-24T03:12:15.5957952Z includeif.gitdir:/home/runner/work/webpack/webpack/.git.path
+2026-12-24T03:12:15.5958978Z includeif.gitdir:/home/runner/work/webpack/webpack/.git/worktrees/*.path
+2026-12-24T03:12:15.5959632Z includeif.gitdir:/github/workspace/.git.path
+2026-12-24T03:12:15.5960190Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-24T03:12:15.5966058Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/webpack/webpack/.git.path
+2026-12-24T03:12:15.5987721Z /home/runner/work/_temp/git-credentials-5db3ddef-a8c6-4137-a9db-86eff85b6cf8.config
+2026-12-24T03:12:15.5997048Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/webpack/webpack/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-5db3ddef\-a8c6\-4137\-a9db\-86eff85b6cf8\.config
+2026-12-24T03:12:15.6038148Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/webpack/webpack/.git/worktrees/*.path
+2026-12-24T03:12:15.6065241Z /home/runner/work/_temp/git-credentials-5db3ddef-a8c6-4137-a9db-86eff85b6cf8.config
+2026-12-24T03:12:15.6073236Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/webpack/webpack/.git/worktrees/*.path \/home\/runner\/work\/_temp\/git\-credentials\-5db3ddef\-a8c6\-4137\-a9db\-86eff85b6cf8\.config
+2026-12-24T03:12:15.6109144Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+2026-12-24T03:12:15.6132756Z /github/runner_temp/git-credentials-5db3ddef-a8c6-4137-a9db-86eff85b6cf8.config
+2026-12-24T03:12:15.6141340Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-5db3ddef\-a8c6\-4137\-a9db\-86eff85b6cf8\.config
+2026-12-24T03:12:15.6178561Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-24T03:12:15.6203467Z /github/runner_temp/git-credentials-5db3ddef-a8c6-4137-a9db-86eff85b6cf8.config
+2026-12-24T03:12:15.6211252Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-5db3ddef\-a8c6\-4137\-a9db\-86eff85b6cf8\.config
+2026-12-24T03:12:15.6247116Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-24T03:12:15.6762882Z Removing credentials config '/home/runner/work/_temp/git-credentials-5db3ddef-a8c6-4137-a9db-86eff85b6cf8.config'
+2026-12-24T03:12:15.6914804Z Cleaning up orphan processes

@@ -1,0 +1,26 @@
+… [39 lines elided] …
+[ERROR] Tests run: 13, Failures: 0, Errors: 1, Skipped: 0, Time elapsed: 3.014 s <<< FAILURE! -- in org.apache.dubbo.remoting.transport.netty4.NettyHttp3ServerTest
+[ERROR] org.apache.dubbo.remoting.transport.netty4.NettyHttp3ServerTest.productionQuicCodecBindsRealUdpWhenNativeIsAvailable -- Time elapsed: 0.497 s <<< ERROR!
+org.apache.dubbo.remoting.RemotingException: Failed to bind NettyHttp3Server on /0.0.0.0:0, cause: Failed to create self signed certificate, Please import bcpkix jar
+	at org.apache.dubbo.remoting.transport.AbstractServer.<init>(AbstractServer.java:75)
+	at org.apache.dubbo.remoting.transport.netty4.NettyHttp3Server.<init>(NettyHttp3Server.java:80)
+	at org.apache.dubbo.remoting.transport.netty4.NettyHttp3ServerTest.productionQuicCodecBindsRealUdpWhenNativeIsAvailable(NettyHttp3ServerTest.java:301)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)  (×2)
+Caused by: java.lang.IllegalStateException: Failed to create self signed certificate, Please import bcpkix jar
+	at org.apache.dubbo.remoting.http3.Http3SslContexts.buildSelfSignedServerSslContext(Http3SslContexts.java:95)
+	at org.apache.dubbo.remoting.http3.Http3SslContexts.buildServerSslContext(Http3SslContexts.java:53)
+	at org.apache.dubbo.remoting.transport.netty4.NettyHttp3Server.doOpen(NettyHttp3Server.java:120)
+	at org.apache.dubbo.remoting.transport.AbstractServer.<init>(AbstractServer.java:65)
+	... 5 more
+Caused by: java.security.cert.CertificateException: No provider succeeded to generate a self-signed certificate. See debug log for the root cause.
+	at io.netty.handler.ssl.util.SelfSignedCertificate$Builder.generateSunMiscSecurity(SelfSignedCertificate.java:574)
+	at io.netty.handler.ssl.util.SelfSignedCertificate.<init>(SelfSignedCertificate.java:228)
+	at io.netty.handler.ssl.util.SelfSignedCertificate.<init>(SelfSignedCertificate.java:92)
+	at org.apache.dubbo.remoting.http3.Http3SslContexts.buildSelfSignedServerSslContext(Http3SslContexts.java:93)
+	... 8 more
+Caused by: java.lang.UnsupportedOperationException: OpenJdkSelfSignedCertGenerator not supported on the used JDK version
+	at io.netty.handler.ssl.util.OpenJdkSelfSignedCertGenerator.generate(OpenJdkSelfSignedCertGenerator.java:284)
+	at io.netty.handler.ssl.util.SelfSignedCertificate$Builder.generateSunMiscSecurity(SelfSignedCertificate.java:569)
+	... 11 more
+… [44 lines elided] …

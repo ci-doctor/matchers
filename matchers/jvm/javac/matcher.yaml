@@ -4,5 +4,10 @@ description: >-
   A Java compile error from javac, standalone or under Gradle - File.java:12: error: with the
   source line, caret and symbol detail under it. The code does not compile.
 tags: [jvm, build]
-match: {regex: '^\S+\.java:\d+: error: |^error: warnings found and -Werror specified$'}
+variants:
+  error:
+    match: {regex: '^\S+\.java:\d+: error: '}
+  werror:
+    match: {regex: '(^|\s)error: warnings found and -Werror specified$'}
+    window: {before: 6, after: 1}
 window: {after: 4}

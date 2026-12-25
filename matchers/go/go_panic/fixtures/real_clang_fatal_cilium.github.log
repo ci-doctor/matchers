@@ -1,0 +1,127 @@
+﻿2026-12-23T15:48:40.4399034Z Current runner version: '2.338.2'
+2026-12-23T15:48:40.4433315Z ##[group]Runner Image Provisioner
+2026-12-23T15:48:40.4434771Z Hosted Compute Agent
+2026-12-23T15:48:40.4435967Z Version: 20261207.648
+2026-12-23T15:48:40.4437216Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+2026-12-23T15:48:40.4438472Z Build Date: 2026-12-07T12:11:09Z
+2026-12-23T15:48:40.4439747Z Worker ID: {847e03b0-a5dd-4468-ba9a-ef2a848118d3}
+2026-12-23T15:48:40.4441033Z Region: eastus
+2026-12-23T15:48:40.4442046Z Cloud: Azure
+2026-12-23T15:48:40.4442992Z ##[endgroup]
+2026-12-23T15:48:40.4445343Z ##[group]Operating System
+2026-12-23T15:48:40.4446757Z Ubuntu
+2026-12-23T15:48:41.4205089Z ##[group]Run cilium/workflow-telemetry-action@b1a318f80a08acede58027afe1455d037379966f
+2026-12-23T15:48:41.4218575Z ##[endgroup]
+2026-12-23T15:48:41.5305497Z ##[group]Run echo "GOTMPDIR=${RUNNER_TEMP}" >> "${GITHUB_ENV}"
+2026-12-23T15:48:41.5349172Z ##[endgroup]
+2026-12-23T15:48:41.5643254Z ##[group]Run actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5
+2026-12-23T15:48:41.5658364Z ##[endgroup]
+2026-12-23T15:48:42.5216967Z ##[group]Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+2026-12-23T15:48:42.5227665Z ##[endgroup]
+2026-12-23T15:48:50.1010762Z ##[group]Run ./.github/actions/disk-cleanup
+2026-12-23T15:48:50.1011922Z ##[endgroup]
+2026-12-23T15:48:50.1096241Z ##[group]Run # ubuntu-26.04 mounts /tmp as a tmpfs sized to half the RAM.
+2026-12-23T15:48:50.1137664Z ##[endgroup]
+2026-12-23T15:48:50.1231870Z ##[group]Run echo "# Overview"
+2026-12-23T15:48:50.1269793Z ##[endgroup]
+2026-12-23T15:48:50.1788580Z ##[group]Run if [ -z "${MIN_FREE_GB}" ]; then
+2026-12-23T15:48:50.1833277Z ##[endgroup]
+2026-12-23T15:48:50.1937910Z ##[group]Run echo "Removing unnecessary files to free up disk space..."
+2026-12-23T15:48:50.1987142Z ##[endgroup]
+2026-12-23T15:50:03.9167815Z ##[group]Run echo "# Overview"
+2026-12-23T15:50:03.9204743Z ##[endgroup]
+2026-12-23T15:50:03.9518824Z ##[group]Run # The trailing slash makes the second entry a retry of proxy.golang.org with its own error cache.
+2026-12-23T15:50:03.9519806Z [36;1m# The trailing slash makes the second entry a retry of proxy.golang.org with its own error cache.[0m
+2026-12-23T15:50:03.9520615Z [36;1mecho "GOPROXY=https://proxy.golang.org|https://proxy.golang.org/|direct" >> "$GITHUB_ENV"[0m
+2026-12-23T15:50:03.9556718Z shell: /usr/bin/bash -e {0}
+2026-12-23T15:50:03.9556967Z env:
+2026-12-23T15:50:03.9557168Z   GOTMPDIR: /home/runner/work/_temp
+2026-12-23T15:50:03.9557438Z   GOTOOLCHAIN: local
+2026-12-23T15:50:03.9557650Z   TMPDIR: /var/tmp
+2026-12-23T15:50:03.9557847Z ##[endgroup]
+2026-12-23T15:50:03.9643267Z ##[group]Run contrib/scripts/builder.sh make --quiet -C bpf all -j "$(nproc)"
+2026-12-23T15:50:03.9643941Z [36;1mcontrib/scripts/builder.sh make --quiet -C bpf all -j "$(nproc)"[0m
+2026-12-23T15:50:03.9673964Z shell: /usr/bin/bash -e {0}
+2026-12-23T15:50:03.9674214Z env:
+2026-12-23T15:50:03.9674413Z   GOTMPDIR: /home/runner/work/_temp
+2026-12-23T15:50:03.9674675Z   GOTOOLCHAIN: local
+2026-12-23T15:50:03.9674890Z   TMPDIR: /var/tmp
+2026-12-23T15:50:03.9675213Z   GOPROXY: https://proxy.golang.org|https://proxy.golang.org/|direct
+2026-12-23T15:50:03.9675585Z ##[endgroup]
+2026-12-23T15:50:25.5074774Z ./lib/nat.h:448:1: error: expected expression
+2026-12-23T15:50:25.5076205Z   448 | >>>>>>> 9d5eee05db (bpf: don't double-account host connections tracked by SNAT and HostFW)
+2026-12-23T15:50:25.5077304Z       | ^
+2026-12-23T15:50:25.5078003Z ./lib/nat.h:448:3: error: expected expression
+2026-12-23T15:50:25.5079219Z   448 | >>>>>>> 9d5eee05db (bpf: don't double-account host connections tracked by SNAT and HostFW)
+2026-12-23T15:50:25.5080319Z       |   ^
+2026-12-23T15:50:25.5081004Z ./lib/nat.h:448:5: error: expected expression
+2026-12-23T15:50:25.5082259Z   448 | >>>>>>> 9d5eee05db (bpf: don't double-account host connections tracked by SNAT and HostFW)
+2026-12-23T15:50:25.5083348Z       |     ^
+2026-12-23T15:50:25.5084052Z ./lib/nat.h:448:7: error: expected expression
+2026-12-23T15:50:25.5085280Z   448 | >>>>>>> 9d5eee05db (bpf: don't double-account host connections tracked by SNAT and HostFW)
+2026-12-23T15:50:25.5086573Z       |       ^
+2026-12-23T15:50:25.5087393Z fatal error: too many errors emitted, stopping now [-ferror-limit=]
+2026-12-23T15:50:25.5508430Z In file included from bpf_host.c:44:
+2026-12-23T15:50:25.5510370Z ./lib/nat.h:381:10: error: use of undeclared identifier 'CT_STATS_SKIP'
+2026-12-23T15:50:25.5512003Z   381 |                 return CT_STATS_SKIP;
+2026-12-23T15:50:25.5513500Z       |                        ^~~~~~~~~~~~~
+2026-12-23T15:50:25.5524493Z ./lib/nat.h:384:9: error: use of undeclared identifier 'CT_STATS_LOCAL'
+2026-12-23T15:50:25.5528605Z   384 |         return CT_STATS_LOCAL;
+2026-12-23T15:50:25.5532026Z       |                ^~~~~~~~~~~~~~
+2026-12-23T15:50:25.5537657Z ./lib/nat.h:407:1: error: version control conflict marker in file
+2026-12-23T15:50:25.5543491Z   407 | <<<<<<< HEAD
+2026-12-23T15:50:25.5552277Z       | ^
+2026-12-23T15:50:25.5558151Z ./lib/nat.h:419:1: error: version control conflict marker in file
+2026-12-23T15:50:25.5563192Z   419 | <<<<<<< HEAD
+2026-12-23T15:50:25.5702843Z       |                     ^~~
+2026-12-23T15:50:25.5703842Z ./lib/nat.h:430:29: error: missing terminating ' character [-Werror,-Winvalid-pp-token]
+2026-12-23T15:50:25.5705672Z   448 | >>>>>>> 9d5eee05db (bpf: don't double-account host connections tracked by SNAT and HostFW)
+2026-12-23T15:50:25.5707077Z       |   ^
+2026-12-23T15:50:25.5707768Z ./lib/nat.h:448:5: error: expected expression
+2026-12-23T15:50:25.5709226Z   430 | >>>>>>> 9d5eee05db (bpf: don't double-account host connections tracked by SNAT and HostFW)
+2026-12-23T15:50:25.5710434Z       |                             ^
+2026-12-23T15:50:25.5711351Z 448 | >>>>./lib/nat.h:438:1: error: version control conflict marker in file
+2026-12-23T15:50:25.5712270Z   438 | <<<<<<< HEAD
+2026-12-23T15:50:25.5712897Z       | ^
+2026-12-23T15:50:25.5713874Z >>./lib/nat.h> 9d5eee05db (bpf: don't double-account host connections tracked by SNAT and HostFW)
+2026-12-23T15:50:25.5715009Z       |     ^
+2026-12-23T15:50:25.5716025Z fatal error: too many errors emitted, stopping now [-ferror-limit=]
+2026-12-23T15:50:25.5717152Z :448:1: error: expected expression
+2026-12-23T15:50:25.5718361Z   448 | >>>>>>> 9d5eee05db (bpf: don't double-account host connections tracked by SNAT and HostFW)
+2026-12-23T15:50:25.5719417Z       | ^
+2026-12-23T15:50:25.5720106Z ./lib/nat.h:448:3: error: expected expression
+2026-12-23T15:50:25.5721306Z   448 | >>>>>>> 9d5eee05db (bpf: don't double-account host connections tracked by SNAT and HostFW)
+2026-12-23T15:50:25.5722382Z       |   ^
+2026-12-23T15:50:25.5723067Z ./lib/nat.h:448:5: error: expected expression
+2026-12-23T15:50:25.5724305Z   448 | >>>>>>> 9d5eee05db (bpf: don't double-account host connections tracked by SNAT and HostFW)
+2026-12-23T15:50:25.5725403Z       |     ^
+2026-12-23T15:50:25.5726291Z ./lib/nat.h:448:7: error: expected expression
+2026-12-23T15:50:25.5727573Z   448 | >>>>>>> 9d5eee05db (bpf: don't double-account host connections tracked by SNAT and HostFW)
+2026-12-23T15:50:25.5728673Z       |       ^
+2026-12-23T15:50:25.5729473Z fatal error: too many errors emitted, stopping now [-ferror-limit=]
+2026-12-23T15:50:25.6051776Z 20 errors generated.
+2026-12-23T15:50:25.6074839Z make: *** [Makefile:50: bpf_overlay.o] Error 1
+2026-12-23T15:50:25.6774989Z 20 errors generated.
+2026-12-23T15:50:25.6796952Z make: *** [Makefile:50: bpf_lxc.o] Error 1
+2026-12-23T15:50:25.7094003Z 20 errors generated.
+2026-12-23T15:50:25.7115499Z make: *** [Makefile:50: bpf_host.o] Error 1
+2026-12-23T15:50:25.7154621Z + docker rm -f 0d47fa5e2ee198fb4150c8dd469d25eae57215a92965a7e488c9248afdcea379
+2026-12-23T15:50:25.8204766Z 0d47fa5e2ee198fb4150c8dd469d25eae57215a92965a7e488c9248afdcea379
+2026-12-23T15:50:25.8240160Z ##[error]Process completed with exit code 2.
+2026-12-23T15:50:25.8377824Z Post job cleanup.
+2026-12-23T15:50:25.9258243Z [command]/usr/bin/git version
+2026-12-23T15:50:25.9297410Z git version 2.56.1
+2026-12-23T15:50:25.9332746Z Temporarily overriding HOME='/home/runner/work/_temp/dd09208b-cb50-41bc-b469-36ab0517efde' before making global git config changes
+2026-12-23T15:50:25.9333675Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-23T15:50:25.9338346Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/cilium/cilium
+2026-12-23T15:50:25.9370611Z Removing SSH command configuration
+2026-12-23T15:50:25.9376663Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-23T15:50:25.9411790Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-23T15:50:25.9724697Z Removing HTTP extra header
+2026-12-23T15:50:25.9730005Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-23T15:50:25.9764571Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-23T15:50:26.6086311Z [Workflow Telemetry] Reported step tracer result
+2026-12-23T15:50:26.6093738Z [Workflow Telemetry] Reporting all content ...
+2026-12-23T15:50:26.6107248Z [Workflow Telemetry] Reporting all content completed
+2026-12-23T15:50:26.6108092Z [Workflow Telemetry] Finish completed
+2026-12-23T15:50:26.6466444Z Cleaning up orphan processes

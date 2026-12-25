@@ -1,0 +1,158 @@
+﻿2026-12-22T21:27:34.9831937Z Current runner version: '2.339.1'
+2026-12-22T21:27:34.9836246Z RunsOn runner release: 'v2.339.1-runs-on.1'
+2026-12-22T21:27:34.9839377Z Runner name: 'runs-on--i-09e71d9c885a1cdd7--aPAedanPVh'
+2026-12-22T21:27:34.9840144Z Runner group name: 'Default'
+2026-12-22T21:27:34.9840966Z Machine name: 'ip-192-0-2-1'
+2026-12-22T21:27:34.9860171Z ##[group]🏃 Runner details (m7a.8xlarge, spot, v2.11.0)
+2026-12-22T21:27:34.9861263Z ┌───────────────────┬───────────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
+2026-12-22T21:27:34.9862372Z │       INFO        │                                                       VALUE                                                       │
+2026-12-22T21:27:34.9863332Z ├───────────────────┼───────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
+2026-12-22T21:27:34.9864935Z │ Labels            │ [runs-on=51174216047,family=m8a+m7a+c8a,cpu=32,image=ubuntu24-full-x64,extras=s3-cache,disk=large,tag=datafusion] │
+2026-12-22T21:27:34.9866217Z │ Extras            │ [s3-cache]                                                                                                        │
+2026-12-22T21:27:34.9867287Z │ PrivateIp         │ 192.0.2.1                                                                                                       │
+2026-12-22T21:27:38.1717650Z ##[group]Run '/runs-on/pre.sh'
+2026-12-22T21:27:38.1746744Z ##[endgroup]
+2026-12-22T21:27:52.5321703Z ##[group]Run runs-on/action@4a3bfc79f21a9b97e972e2ba75a2b0b1e9688670
+2026-12-22T21:27:52.5334960Z ##[endgroup]
+2026-12-22T21:27:53.1158831Z ##[group]Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+2026-12-22T21:27:53.1173531Z ##[endgroup]
+2026-12-22T21:28:01.5612990Z ##[group]Run ./.github/actions/setup-builder
+2026-12-22T21:28:01.5623429Z ##[endgroup]
+2026-12-22T21:28:01.5691061Z ##[group]Run RETRY=("ci/scripts/retry" timeout 120)
+2026-12-22T21:28:01.5702376Z ##[endgroup]
+2026-12-22T21:28:04.6035283Z ##[group]Run RETRY=("ci/scripts/retry" timeout 120)
+2026-12-22T21:28:04.6047441Z ##[endgroup]
+2026-12-22T21:28:19.2177282Z ##[group]Run ./.github/actions/setup-rust-runtime
+2026-12-22T21:28:19.2187511Z ##[endgroup]
+2026-12-22T21:28:19.2202934Z ##[group]Run echo "RUST_BACKTRACE=1" >> $GITHUB_ENV
+2026-12-22T21:28:19.2218154Z ##[endgroup]
+2026-12-22T21:28:19.2737115Z ##[group]Run git config --global --add safe.directory "$GITHUB_WORKSPACE"
+2026-12-22T21:28:19.2749067Z ##[endgroup]
+2026-12-22T21:28:19.3268529Z ##[group]Run echo "Disk space before cleanup:"
+2026-12-22T21:28:19.3283107Z ##[endgroup]
+2026-12-22T21:28:23.2725725Z ##[group]Run rustup component add llvm-tools-preview
+2026-12-22T21:28:23.2738771Z ##[endgroup]
+2026-12-22T21:28:26.3960225Z ##[group]Run taiki-e/install-action@8ec25d6ca4de8cb6c8261af8377a9b9bab4fa112
+2026-12-22T21:28:26.3972239Z ##[endgroup]
+2026-12-22T21:28:26.3994135Z ##[group]Run bail() {
+2026-12-22T21:28:26.4016484Z ##[endgroup]
+2026-12-22T21:28:28.7659757Z ##[group]Run Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0
+2026-12-22T21:28:28.7660072Z with:
+2026-12-22T21:28:28.7660237Z   save-if: false
+2026-12-22T21:28:28.7660410Z   shared-key: amd-ci
+2026-12-22T21:28:28.7660586Z   prefix-key: v0-rust
+2026-12-22T21:28:28.7660769Z   add-job-id-key: true
+2026-12-22T21:28:28.7660967Z   add-rust-environment-hash-key: true
+2026-12-22T21:28:28.7661193Z   cache-targets: true
+2026-12-22T21:28:28.7661373Z   cache-all-crates: false
+2026-12-22T21:28:28.7661569Z   cache-workspace-crates: false
+2026-12-22T21:28:28.7661777Z   cache-provider: github
+2026-12-22T21:28:28.7662124Z   cache-bin: true
+2026-12-22T21:28:28.7662301Z   lookup-only: false
+2026-12-22T21:28:28.7662469Z   cmd-format: {0}
+2026-12-22T21:28:28.7662628Z env:
+2026-12-22T21:28:28.7662941Z   ASF_RUNNER_2_CPU: runs-on=51174216047,family=m8a+m7a+c8a,cpu=2,image=ubuntu24-full-x64,tag=datafusion
+2026-12-22T21:28:28.7663613Z   ASF_RUNNER_4_CPU: runs-on=51174216047,family=m8a,cpu=4,image=ubuntu24-full-x64,tag=datafusion
+2026-12-22T21:28:28.7664161Z   ASF_RUNNER_16_CPU: runs-on=51174216047,family=m8a+m7a+c8a,cpu=16,image=ubuntu24-full-x64,extras=s3-cache,disk=large,tag=datafusion
+2026-12-22T21:28:28.7664773Z   ASF_RUNNER_32_CPU: runs-on=51174216047,family=m8a+m7a+c8a,cpu=32,image=ubuntu24-full-x64,extras=s3-cache,disk=large,tag=datafusion
+2026-12-22T21:28:28.7665197Z   RUN_UNLESS_FORK_PR_TO_MAIN: true
+2026-12-22T21:28:28.7665439Z   RUN_UNLESS_POST_MERGE_PUSH: true
+2026-12-22T21:28:28.7665686Z   RUN_UNLESS_FORK_PR_TO_MAIN_OR_POST_MERGE_PUSH: true
+2026-12-22T21:28:28.7666016Z   RUNNER_TOOL_CACHE: /opt/hostedtoolcache
+2026-12-22T21:28:28.7666246Z   RUNS_ON_HOME: /runs-on
+2026-12-22T21:28:28.7666440Z   RUNS_ON_VERSION: v2.11.0
+2026-12-22T21:28:28.7666635Z   RUNS_ON_AGENT_BINARY: /runs-on/agent
+2026-12-22T21:28:28.7666860Z   RUNS_ON_AGENT_ARCH: x64
+2026-12-22T21:28:28.7667051Z   RUNS_ON_AGENT_USER: runner
+2026-12-22T21:28:28.7667254Z   RUNS_ON_AMI_ID: ami-0a9196cd255ef74db
+2026-12-22T21:28:28.7667478Z   RUNS_ON_AWS_REGION: us-east-2
+2026-12-22T21:28:28.7667678Z   RUNS_ON_AWS_AZ: us-east-2c
+2026-12-22T21:28:28.7667894Z   RUNS_ON_ENV_CUSTOM_FILE: /runs-on/env.custom
+2026-12-22T21:28:28.7668136Z   RUNS_ON_INSTANCE_ID: i-09e71d9c885a1cdd7
+2026-12-22T21:28:28.7668358Z   RUNS_ON_INSTANCE_LIFECYCLE: spot
+2026-12-22T21:28:28.7668567Z   RUNS_ON_INSTANCE_TYPE: m7a.8xlarge
+2026-12-22T21:28:28.7668780Z   RUNS_ON_STACK_NAME: runs-on-infra
+2026-12-22T21:28:28.7669053Z   RUNS_ON_S3_BUCKET_CACHE: runs-on-infra-s3bucketcache-eegeur1yyubp
+2026-12-22T21:28:28.7669368Z   ACTIONS_RUNNER_HOOK_JOB_STARTED: /runs-on/pre.sh
+2026-12-22T21:28:28.7669644Z   ACTIONS_RUNNER_HOOK_JOB_COMPLETED: /runs-on/post.sh
+2026-12-22T21:28:28.7669918Z   GITHUB_SERVER_URL: https://github.com/
+2026-12-22T21:28:28.7670153Z   GITHUB_API_URL: https://api.github.com/
+2026-12-22T21:28:28.7673436Z ##[endgroup]
+2026-12-22T21:28:44.9655135Z ##[group]Run cargo xtask ci step test workspace --coverage
+2026-12-22T21:28:44.9655490Z [36;1mcargo xtask ci step test workspace --coverage[0m
+2026-12-22T21:28:44.9655844Z shell: sh -e {0}
+2026-12-22T21:28:44.9656016Z env:
+2026-12-22T21:28:44.9656340Z   ASF_RUNNER_2_CPU: runs-on=51174216047,family=m8a+m7a+c8a,cpu=2,image=ubuntu24-full-x64,tag=datafusion
+2026-12-22T21:28:44.9656822Z   ASF_RUNNER_4_CPU: runs-on=51174216047,family=m8a,cpu=4,image=ubuntu24-full-x64,tag=datafusion
+2026-12-22T21:28:44.9657389Z   ASF_RUNNER_16_CPU: runs-on=51174216047,family=m8a+m7a+c8a,cpu=16,image=ubuntu24-full-x64,extras=s3-cache,disk=large,tag=datafusion
+2026-12-22T21:28:44.9658026Z   ASF_RUNNER_32_CPU: runs-on=51174216047,family=m8a+m7a+c8a,cpu=32,image=ubuntu24-full-x64,extras=s3-cache,disk=large,tag=datafusion
+2026-12-22T21:28:44.9658451Z   RUN_UNLESS_FORK_PR_TO_MAIN: true
+2026-12-22T21:28:44.9658671Z   RUN_UNLESS_POST_MERGE_PUSH: true
+2026-12-22T21:28:44.9658934Z   RUN_UNLESS_FORK_PR_TO_MAIN_OR_POST_MERGE_PUSH: true
+2026-12-22T21:28:44.9659196Z   RUNNER_TOOL_CACHE: /opt/hostedtoolcache
+2026-12-22T21:28:44.9659416Z   RUNS_ON_HOME: /runs-on
+2026-12-22T21:28:44.9659605Z   RUNS_ON_VERSION: v2.11.0
+2026-12-22T21:28:44.9659809Z   RUNS_ON_AGENT_BINARY: /runs-on/agent
+2026-12-22T21:28:44.9660022Z   RUNS_ON_AGENT_ARCH: x64
+2026-12-22T21:28:44.9660211Z   RUNS_ON_AGENT_USER: runner
+2026-12-22T21:28:44.9660413Z   RUNS_ON_AMI_ID: ami-0a9196cd255ef74db
+2026-12-22T21:28:44.9660831Z   RUNS_ON_AWS_REGION: us-east-2
+2026-12-22T21:28:44.9661029Z   RUNS_ON_AWS_AZ: us-east-2c
+2026-12-22T21:28:44.9661246Z   RUNS_ON_ENV_CUSTOM_FILE: /runs-on/env.custom
+2026-12-22T21:28:44.9661489Z   RUNS_ON_INSTANCE_ID: i-09e71d9c885a1cdd7
+2026-12-22T21:28:44.9661714Z   RUNS_ON_INSTANCE_LIFECYCLE: spot
+2026-12-22T21:28:44.9661921Z   RUNS_ON_INSTANCE_TYPE: m7a.8xlarge
+2026-12-22T21:28:44.9662139Z   RUNS_ON_STACK_NAME: runs-on-infra
+2026-12-22T21:28:44.9662417Z   RUNS_ON_S3_BUCKET_CACHE: runs-on-infra-s3bucketcache-eegeur1yyubp
+2026-12-22T21:28:44.9662732Z   ACTIONS_RUNNER_HOOK_JOB_STARTED: /runs-on/pre.sh
+2026-12-22T21:28:44.9663007Z   ACTIONS_RUNNER_HOOK_JOB_COMPLETED: /runs-on/post.sh
+2026-12-22T21:28:44.9663395Z   GITHUB_SERVER_URL: https://github.com/
+2026-12-22T21:28:44.9663629Z   GITHUB_API_URL: https://api.github.com/
+2026-12-22T21:28:44.9663855Z   GITHUB_HOST: github.com
+2026-12-22T21:28:44.9664097Z   RUNS_ON_RUNNER_NAME: runs-on--i-09e71d9c885a1cdd7--aPAedanPVh
+2026-12-22T21:28:44.9664392Z   RUNS_ON_INSTANCE_LAUNCHED_AT: 2026-12-22T21:27:16Z
+2026-12-22T21:28:44.9664658Z   ACTIONS_CACHE_URL: http://192.0.2.1:6871/
+2026-12-22T21:28:44.9664894Z   ACTIONS_CACHE_SERVICE_V2: true
+2026-12-22T21:28:44.9665124Z   ACTIONS_RESULTS_URL: http://192.0.2.1:6871/
+2026-12-22T21:28:44.9665371Z   RUNS_ON_ACTION_COST_TRACKING_CLAIMED: true
+2026-12-22T21:28:44.9665595Z   RUST_BACKTRACE: 1
+2026-12-22T21:28:44.9665785Z   RUSTFLAGS: -C debuginfo=line-tables-only
+2026-12-22T21:28:44.9666062Z   CARGO_INCREMENTAL: 0
+2026-12-22T21:28:44.9666264Z   CARGO_HTTP_MULTIPLEXING: false
+2026-12-22T21:28:44.9667120Z ##[endgroup]
+2026-12-22T21:32:23.1548994Z query error
+2026-12-22T21:32:23.1549172Z SELECT to_date('2020-09-08 12/00/00+00:00', '%q')
+2026-12-22T21:32:23.1549391Z ----
+2026-12-22T21:32:23.1549752Z DataFusion error: Execution error: Error parsing timestamp from '2020-09-08 12/00/00+00:00' using format '%q': trailing input
+2026-12-22T21:32:23.1550169Z but got error:
+2026-12-22T21:32:23.1550435Z 	DataFusion error: Arrow error: Parser error: Error parsing '213111111' as Date32
+2026-12-22T21:32:23.1550755Z [SQL] SELECT to_date('213111111');
+2026-12-22T21:32:23.1550970Z at test_files/datetime/dates.slt:151
+2026-12-22T21:32:23.1551115Z 
+2026-12-22T21:32:23.1551118Z 
+2026-12-22T21:32:23.1551125Z 
+2026-12-22T21:32:23.1599503Z Error: Execution("1 failures\n\nbacktrace:    0: sqllogictests::run_tests::{closure#0}\n   1: <tokio::runtime::park::CachedParkThread>::block_on::<sqllogictests::run_tests::{closure#0}>::{closure#0}\n   2: <tokio::runtime::park::CachedParkThread>::block_on::<sqllogictests::run_tests::{closure#0}>\n   3: <tokio::runtime::context::blocking::BlockingRegionGuard>::block_on::<sqllogictests::run_tests::{closure#0}>\n   4: <tokio::runtime::scheduler::multi_thread::MultiThread>::block_on::<sqllogictests::run_tests::{closure#0}>::{closure#0}\n   5: tokio::runtime::context::runtime::enter_runtime::<<tokio::runtime::scheduler::multi_thread::MultiThread>::block_on<sqllogictests::run_tests::{closure#0}>::{closure#0}, core::result::Result<(), datafusion_common::error::DataFusionError>>\n   6: <tokio::runtime::scheduler::multi_thread::MultiThread>::block_on::<sqllogictests::run_tests::{closure#0}>\n   7: <tokio::runtime::runtime::Runtime>::block_on_inner::<sqllogictests::run_tests::{closure#0}>\n   8: <tokio::runtime::runtime::Runtime>::block_on::<sqllogictests::run_tests::{closure#0}>\n   9: sqllogictests::main\n  10: <fn() -> core::result::Result<(), datafusion_common::error::DataFusionError> as core::ops::function::FnOnce<()>>::call_once\n  11: std::sys::backtrace::__rust_begin_short_backtrace::<fn() -> core::result::Result<(), datafusion_common::error::DataFusionError>, core::result::Result<(), datafusion_common::error::DataFusionError>>\n  12: std::rt::lang_start::<core::result::Result<(), datafusion_common::error::DataFusionError>>::{closure#0}\n  13: std::rt::lang_start_internal\n  14: std::rt::lang_start::<core::result::Result<(), datafusion_common::error::DataFusionError>>\n  15: main\n  16: <unknown>\n  17: __libc_start_main\n  18: _start\n")
+2026-12-22T21:32:23.2707261Z error: test failed, to rerun pass `-p datafusion-sqllogictest --test sqllogictests`
+2026-12-22T21:32:23.2707579Z 
+2026-12-22T21:32:23.2707657Z Caused by:
+2026-12-22T21:32:23.2708122Z   process didn't exit successfully: `/__w/datafusion/datafusion/target/llvm-cov-target/ci/deps/sqllogictests-fdd63eaf0dc89c56` (exit status: 1)
+2026-12-22T21:32:23.2858867Z error: process didn't exit successfully: `/usr/local/rustup/toolchains/1.99.1-x86_64-unknown-linux-gnu/bin/cargo test --profile ci --manifest-path /__w/datafusion/datafusion/Cargo.toml --target-dir /__w/datafusion/datafusion/target/llvm-cov-target --exclude datafusion-examples --exclude ffi_example_table_provider --exclude datafusion-cli --workspace --lib --tests --bins --features serde,avro,json,backtrace,integration-tests,parquet_encryption,substrait` (exit status: 1)
+2026-12-22T21:32:23.2860322Z error: CI test step failed: exit status: 1
+2026-12-22T21:32:23.2916817Z ##[error]Process completed with exit code 1.
+2026-12-22T21:32:23.2962107Z Waiting for background step(s) to complete: __parallel_0_0, __parallel_0_1
+2026-12-22T21:32:23.2973990Z Finished waiting for background step(s).
+2026-12-22T21:32:23.3038840Z Post job cleanup.
+2026-12-22T21:32:23.3085882Z Post job cleanup.
+2026-12-22T21:32:23.3091573Z ##[command]/usr/bin/docker exec  531e96ce524397b9cb42aba1a9e5f0adbca8aa1616cce72b81d23be71521a486 sh -c "cat /etc/*release | grep ^ID"
+2026-12-22T21:32:23.4687404Z [command]/usr/bin/git version
+2026-12-22T21:32:23.4729473Z git version 2.47.3
+2026-12-22T21:32:23.4752364Z Copying '/github/home/user' to '/__w/_temp/dd6bdb37-ea59-4af7-851c-a99ee1f227c6/.gitconfig'
+2026-12-22T21:32:23.4760657Z Temporarily overriding HOME='/__w/_temp/dd6bdb37-ea59-4af7-851c-a99ee1f227c6' before making global git config changes
+2026-12-22T21:32:23.4761221Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-22T21:32:23.4773031Z [command]/usr/bin/git config --global --add safe.directory /__w/datafusion/datafusion
+2026-12-22T21:32:23.4807392Z Removing SSH command configuration
+2026-12-22T21:32:25.5084596Z ##[group]Run '/runs-on/post.sh'
+2026-12-22T21:32:25.5107648Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-22T21:32:25.5107934Z ##[endgroup]
+2026-12-22T21:32:25.5155266Z Thanks for using RunsOn!
+2026-12-22T21:32:25.5233990Z Cleaning up orphan processes

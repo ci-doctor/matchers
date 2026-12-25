@@ -7,5 +7,6 @@ tags: [any, infra]
 match:
   all:
     - regex: '^(Error: )?fatal: '
-    - not: {regex: '^fatal: \['}
+    - not: {regex: '^fatal: (\[|no audit was performed)'}
+    - not: {preceded_by: {regex: '^INFO: From BazelWorkspaceStatusAction', within: 1}}
 window: {before: 2, after: 3}

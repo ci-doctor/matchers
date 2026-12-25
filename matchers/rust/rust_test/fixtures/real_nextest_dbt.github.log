@@ -1,0 +1,138 @@
+﻿2026-12-10T21:48:25.2671515Z Current runner version: '2.338.0'
+2026-12-10T21:48:25.2783807Z Runner name: 'depot-nfg6xp2h3g'
+2026-12-10T21:48:25.2785543Z Runner group name: 'default'
+2026-12-10T21:48:25.2786503Z Machine name: 'depot-machine'
+2026-12-10T21:48:25.2789161Z ##[group]GITHUB_TOKEN Permissions
+2026-12-10T21:48:25.2791323Z Contents: read
+2026-12-10T21:48:25.2792092Z Metadata: read
+2026-12-10T21:48:25.2792743Z ##[endgroup]
+2026-12-10T21:48:25.2793475Z Secret source: Actions
+2026-12-10T21:48:25.2794738Z Cache mode: write
+2026-12-10T21:48:25.2797500Z Prepare workflow directory
+2026-12-10T21:48:25.3105424Z Prepare all required actions
+2026-12-10T21:48:26.6096600Z ##[group]Run actions/checkout@08eba0b27e820071cde6df949e0beb9ba4906955
+2026-12-10T21:48:26.6119124Z ##[endgroup]
+2026-12-10T21:48:34.7029897Z ##[group]Run ./.github/actions/setup-rust-linux
+2026-12-10T21:48:34.7033052Z ##[endgroup]
+2026-12-10T21:48:34.7190720Z ##[group]Run dtolnay/rust-toolchain@29eef336d9b2848a0b548edc03f92a220660cdb8
+2026-12-10T21:48:34.7193579Z ##[endgroup]
+2026-12-10T21:48:34.7244283Z ##[group]Run : parse toolchain version
+2026-12-10T21:48:34.7269619Z ##[endgroup]
+2026-12-10T21:48:34.7390796Z ##[group]Run : construct rustup command line
+2026-12-10T21:48:34.7405482Z ##[endgroup]
+2026-12-10T21:48:34.7477000Z ##[group]Run : set $CARGO_HOME
+2026-12-10T21:48:34.7488965Z ##[endgroup]
+2026-12-10T21:48:34.7556511Z ##[group]Run : install rustup if needed
+2026-12-10T21:48:34.7569989Z ##[endgroup]
+2026-12-10T21:48:34.7634195Z ##[group]Run rustup toolchain install stable --profile minimal --no-self-update
+2026-12-10T21:48:34.7646367Z ##[endgroup]
+2026-12-10T21:48:47.0757516Z ##[group]Run rustup default stable
+2026-12-10T21:48:47.0770845Z ##[endgroup]
+2026-12-10T21:48:47.1126055Z ##[group]Run : create cachekey
+2026-12-10T21:48:47.1140486Z ##[endgroup]
+2026-12-10T21:48:47.1400063Z ##[group]Run : disable incremental compilation
+2026-12-10T21:48:47.1414010Z ##[endgroup]
+2026-12-10T21:48:47.1469198Z ##[group]Run : enable colors in Cargo output
+2026-12-10T21:48:47.1482353Z ##[endgroup]
+2026-12-10T21:48:47.1540164Z ##[group]Run : enable Cargo sparse registry
+2026-12-10T21:48:47.1557685Z ##[endgroup]
+2026-12-10T21:48:47.1782362Z ##[group]Run : work around spurious network errors in curl 8.0
+2026-12-10T21:48:47.1796554Z ##[endgroup]
+2026-12-10T21:48:47.1933071Z ##[group]Run rustc +stable --version --verbose
+2026-12-10T21:48:47.1945204Z ##[endgroup]
+2026-12-10T21:48:47.2123299Z ##[group]Run Swatinem/rust-cache@c19371144df3bb44fab255c43d04cbc2ab54d1c4
+2026-12-10T21:48:47.2131068Z ##[endgroup]
+2026-12-10T21:49:29.2213520Z ##[group]Run mozilla-actions/sccache-action@7d986dd989559c6ecdb630a3fd2557667be217ad
+2026-12-10T21:49:29.2220125Z ##[endgroup]
+2026-12-10T21:49:30.0463665Z ##[group]Run if command -v protoc &> /dev/null; then
+2026-12-10T21:49:30.0520213Z ##[endgroup]
+2026-12-10T21:49:30.3506899Z ##[group]Run cargo install cargo-nextest --locked
+2026-12-10T21:49:30.3507394Z [36;1mcargo install cargo-nextest --locked[0m
+2026-12-10T21:49:30.3517538Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-10T21:49:30.3517942Z env:
+2026-12-10T21:49:30.3518166Z   CARGO_INCREMENTAL: 0
+2026-12-10T21:49:30.3518389Z   CARGO_TERM_COLOR: always
+2026-12-10T21:49:30.3518598Z   RUST_BACKTRACE: 0
+2026-12-10T21:49:30.3518815Z   RUSTC_WRAPPER: sccache
+2026-12-10T21:49:30.3519036Z   RUST_MIN_STACK: 8388608
+2026-12-10T21:49:30.3519267Z   CARGO_HOME: /home/runner/.cargo
+2026-12-10T21:49:30.3519515Z   CACHE_ON_FAILURE: false
+2026-12-10T21:49:30.3519825Z   SCCACHE_PATH: /opt/hostedtoolcache/sccache/0.12.0/x64/sccache
+2026-12-10T21:49:30.3520146Z   ACTIONS_CACHE_SERVICE_V2: on
+2026-12-10T21:49:30.3520411Z   ACTIONS_RESULTS_URL: http://192.0.2.1:978/
+2026-12-10T21:49:30.3553285Z   ACTIONS_RUNTIME_TOKEN: ***
+2026-12-10T21:49:30.3553641Z ##[endgroup]
+2026-12-10T21:49:30.6805495Z ##[group]Run cargo nextest run --workspace
+2026-12-10T21:49:30.6806017Z [36;1mcargo nextest run --workspace[0m
+2026-12-10T21:49:30.6816973Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-10T21:49:30.6817364Z env:
+2026-12-10T21:49:30.6817578Z   CARGO_INCREMENTAL: 0
+2026-12-10T21:49:30.6817797Z   CARGO_TERM_COLOR: always
+2026-12-10T21:49:30.6818020Z   RUST_BACKTRACE: 0
+2026-12-10T21:49:30.6818236Z   RUSTC_WRAPPER: sccache
+2026-12-10T21:49:30.6818530Z   RUST_MIN_STACK: 8388608
+2026-12-10T21:49:30.6818773Z   CARGO_HOME: /home/runner/.cargo
+2026-12-10T21:49:30.6819025Z   CACHE_ON_FAILURE: false
+2026-12-10T21:49:30.6819298Z   SCCACHE_PATH: /opt/hostedtoolcache/sccache/0.12.0/x64/sccache
+2026-12-10T21:49:30.6819602Z   ACTIONS_CACHE_SERVICE_V2: on
+2026-12-10T21:49:30.6819874Z   ACTIONS_RESULTS_URL: http://192.0.2.1:978/
+2026-12-10T21:49:30.6852983Z   ACTIONS_RUNTIME_TOKEN: ***
+2026-12-10T21:49:30.6853273Z ##[endgroup]
+2026-12-10T21:51:33.7236416Z [32;1m        PASS[0m [   0.004s] (2377/9058) [35;1mdbt-auth[0m [36mdatabricks::tests[0m[36m::[0m[34;1mtest_missing_schema_is_yaml_error[0m
+2026-12-10T21:51:33.7257518Z [32;1m        PASS[0m [   0.004s] (2378/9058) [35;1mdbt-auth[0m [36mdatabricks::tests[0m[36m::[0m[34;1mtest_oauth_external_browser_with_empty_token_placeholder_routes_to_browser[0m
+2026-12-10T21:51:33.7272263Z [32;1m        PASS[0m [   0.004s] (2379/9058) [35;1mdbt-auth[0m [36mdatabricks::tests[0m[36m::[0m[34;1mtest_oauth_fields_do_not_enable_oauth_without_auth_type[0m
+2026-12-10T21:51:33.7295025Z [32;1m        PASS[0m [   0.004s] (2380/9058) [35;1mdbt-auth[0m [36mdatabricks::tests[0m[36m::[0m[34;1mtest_oauth_m2m_with_empty_token_placeholder_routes_to_m2m[0m
+2026-12-10T21:51:33.7308973Z [32;1m        PASS[0m [   0.004s] (2381/9058) [35;1mdbt-auth[0m [36mdatabricks::tests[0m[36m::[0m[34;1mtest_oauth_with_preminted_token_and_only_client_id_routes_to_pat[0m
+2026-12-10T21:51:33.7333789Z [32;1m        PASS[0m [   0.004s] (2382/9058) [35;1mdbt-auth[0m [36mdatabricks::tests[0m[36m::[0m[34;1mtest_parse_auth_file_oidc_token_filepath_non_string_is_yaml_error[0m
+2026-12-10T21:51:33.7339030Z [31;1m        FAIL[0m [   0.328s] (2383/9058) [35;1mdbt-artifact-download[0m [36mtests[0m[36m::[0m[34;1mretries_s3_download_up_to_three_attempts[0m
+2026-12-10T21:51:33.7339947Z [31;1m [0m [31;1mstdout[0m [31;1m───[0m
+2026-12-10T21:51:33.7340192Z 
+2026-12-10T21:51:33.7340324Z     running 1 test
+2026-12-10T21:51:33.7340741Z     test tests::retries_s3_download_up_to_three_attempts ... FAILED
+2026-12-10T21:51:33.7340992Z 
+2026-12-10T21:51:33.7341113Z     failures:
+2026-12-10T21:51:33.7341249Z 
+2026-12-10T21:51:33.7341351Z     failures:
+2026-12-10T21:51:33.7341583Z         tests::retries_s3_download_up_to_three_attempts
+2026-12-10T21:51:33.7341804Z 
+2026-12-10T21:51:33.7342048Z     test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 19 filtered out; finished in 0.32s
+2026-12-10T21:51:33.7342424Z     [0m
+2026-12-10T21:51:33.7342667Z [31;1m [0m [31;1mstderr[0m [31;1m───[0m
+2026-12-10T21:51:33.7342853Z 
+2026-12-10T21:51:33.7343307Z     [0m[31;1mthread 'tests::retries_s3_download_up_to_three_attempts' (41317) panicked at crates/dbt-artifact-download/src/lib.rs:1552:13:[0m
+2026-12-10T21:51:33.7344099Z     [31;1massertion `left == right` failed[0m
+2026-12-10T21:51:33.7344400Z       left: Err(DownloadError("request"))
+2026-12-10T21:51:33.7344684Z      right: Err(DownloadError("checksum_mismatch"))
+2026-12-10T21:51:33.7345116Z     note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace[0m
+2026-12-10T21:51:33.7345400Z 
+2026-12-10T21:51:42.4929561Z [32;1m        PASS[0m [   9.827s] (2408/9058) [35;1mdbt-adbc::dbt_adbc_tests[0m [36mdriver::tests[0m[36m::[0m[34;1mduckdb_null_handling[0m
+2026-12-10T21:51:42.7776931Z [32;1m        PASS[0m [  10.121s] (2409/9058) [35;1mdbt-adbc::dbt_adbc_tests[0m [36mdriver::tests[0m[36m::[0m[34;1mduckdb_data_types_string[0m
+2026-12-10T21:51:42.9352890Z [32;1m        PASS[0m [   9.705s] (2410/9058) [35;1mdbt-adbc::dbt_adbc_tests[0m [36mdriver::tests[0m[36m::[0m[34;1mstatement_execute_duckdb[0m
+2026-12-10T21:51:43.0531308Z [32;1m        PASS[0m [  10.586s] (2411/9058) [35;1mdbt-adbc::dbt_adbc_tests[0m [36mdriver::tests[0m[36m::[0m[34;1mduckdb_data_types_integer[0m
+2026-12-10T21:51:43.1954571Z [32;1m        PASS[0m [  10.533s] (2412/9058) [35;1mdbt-adbc::dbt_adbc_tests[0m [36mdriver::tests[0m[36m::[0m[34;1mduckdb_file_persistence[0m
+2026-12-10T21:51:43.3134008Z [32;1m        PASS[0m [  10.654s] (2413/9058) [35;1mdbt-adbc::dbt_adbc_tests[0m [36mdriver::tests[0m[36m::[0m[34;1mduckdb_file_lock_released_after_drop[0m
+2026-12-10T21:51:47.9213187Z [32;1m        PASS[0m [  15.704s] (2414/9058) [35;1mdbt-adapter-engine[0m [36mdatabricks::query_tags::tests[0m[36m::[0m[34;1mview_matches_legacy_deserialization[0m
+2026-12-10T21:51:47.9217643Z ────────────
+2026-12-10T21:51:47.9218277Z [31;1m     Summary[0m [  16.336s] [1m2414[0m/[1m9058[0m tests run: [1m2413[0m [32;1mpassed[0m, [1m1[0m [31;1mfailed[0m, [1m74[0m [33;1mskipped[0m
+2026-12-10T21:51:47.9219274Z [31;1m        FAIL[0m [   0.328s] (2383/9058) [35;1mdbt-artifact-download[0m [36mtests[0m[36m::[0m[34;1mretries_s3_download_up_to_three_attempts[0m
+2026-12-10T21:51:47.9220095Z [33;1mwarning[0m: [1m6644[0m/[1m9058[0m tests were not run due to [33;1mtest failure[0m (run with [1m--no-fail-fast[0m to run all tests, or run with [1m--max-fail[0m)
+2026-12-10T21:51:47.9302615Z [31;1merror[0m: test run failed
+2026-12-10T21:51:47.9336550Z ##[error]Process completed with exit code 100.
+2026-12-10T21:51:47.9409205Z ##[group]Run sccache --show-stats || true
+2026-12-10T21:51:47.9409734Z [36;1msccache --show-stats || true[0m
+2026-12-10T21:51:47.9420982Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-10T21:51:47.9421361Z env:
+2026-12-10T21:51:47.9421572Z   CARGO_INCREMENTAL: 0
+2026-12-10T21:51:47.9421816Z   CARGO_TERM_COLOR: always
+2026-12-10T21:51:47.9422042Z   RUST_BACKTRACE: 0
+2026-12-10T21:51:47.9422257Z   RUSTC_WRAPPER: sccache
+2026-12-10T21:51:47.9422487Z   RUST_MIN_STACK: 8388608
+2026-12-10T21:51:47.9422710Z   CARGO_HOME: /home/runner/.cargo
+2026-12-10T21:51:47.9422962Z   CACHE_ON_FAILURE: false
+2026-12-10T21:51:47.9423239Z   SCCACHE_PATH: /opt/hostedtoolcache/sccache/0.12.0/x64/sccache
+2026-12-10T21:51:47.9457358Z ##[endgroup]
+2026-12-10T21:51:48.1670907Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-10T21:51:48.1718652Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-10T21:51:48.1987488Z Cleaning up orphan processes
+2026-12-10T21:51:48.4417424Z Terminate orphan process: pid (3580) (sccache)
+2026-12-10T21:51:48.4497212Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@08eba0b27e820071cde6df949e0beb9ba4906955, mozilla-actions/sccache-action@7d986dd989559c6ecdb630a3fd2557667be217ad. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

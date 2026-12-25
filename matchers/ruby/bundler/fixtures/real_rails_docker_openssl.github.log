@@ -1,0 +1,264 @@
+﻿2026-12-18T18:50:34.6419693Z Current runner version: '2.338.2'
+2026-12-18T18:50:34.6436001Z ##[group]Runner Image Provisioner
+2026-12-18T18:50:34.6436672Z Hosted Compute Agent
+2026-12-18T18:50:34.6437119Z Version: 20261207.648
+2026-12-18T18:50:34.6437557Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+2026-12-18T18:50:34.6438116Z Build Date: 2026-12-07T12:11:09Z
+2026-12-18T18:50:34.6438595Z Worker ID: {cc5c4306-9571-4e24-8d71-e616bd73a780}
+2026-12-18T18:50:34.6439097Z Region: us-west-2
+2026-12-18T18:50:34.6439497Z Cloud: AWS
+2026-12-18T18:50:34.6439925Z ##[endgroup]
+2026-12-18T18:50:34.6440791Z ##[group]Operating System
+2026-12-18T18:50:34.6441242Z Ubuntu
+2026-12-18T18:50:34.6441602Z 26.04.1
+2026-12-18T18:50:34.6441990Z LTS
+2026-12-18T18:50:34.6442387Z ##[endgroup]
+2026-12-18T18:50:34.6443089Z ##[group]Runner Image
+2026-12-18T18:50:34.6443524Z Image: ubuntu-26.04
+2026-12-18T18:50:34.6443923Z Version: 20261214.36.1
+2026-12-18T18:50:34.6444841Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261214.36/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-18T18:50:34.6445940Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261214.36
+2026-12-18T18:50:34.6446617Z ##[endgroup]
+2026-12-18T18:50:34.6447422Z ##[group]GITHUB_TOKEN Permissions
+2026-12-18T18:50:34.6448917Z Contents: read
+2026-12-18T18:50:34.6449313Z Metadata: read
+2026-12-18T18:50:34.6449751Z ##[endgroup]
+2026-12-18T18:50:34.6451208Z Secret source: None
+2026-12-18T18:50:34.6451863Z Cache mode: write
+2026-12-18T18:50:34.6452355Z Prepare workflow directory
+2026-12-18T18:50:34.6708892Z Prepare all required actions
+2026-12-18T18:50:34.6744256Z Getting action download info
+2026-12-18T18:50:35.1204444Z Download action repository 'actions/checkout@v6' (SHA:d23441a48e516b6c34aea4fa41551a30e30af803)
+2026-12-18T18:50:36.3768927Z Download action repository 'ruby/setup-ruby@v1' (SHA:d04e0ade5751d863a3a446549819cebffb0a6973)
+2026-12-18T18:50:36.6437741Z Download action repository 'zzak/action-discord@4cd181470664aa174b7252e5afb2ecf896001817' (SHA:4cd181470664aa174b7252e5afb2ecf896001817)
+2026-12-18T18:50:36.9227243Z Getting action download info
+2026-12-18T18:50:37.1651633Z Download action repository 'actions/checkout@v3' (SHA:a37ce9120846195fa4ece8f58b268e6043cb2f26)
+2026-12-18T18:50:37.2318922Z Complete job name: rails-new-docker
+2026-12-18T18:50:37.2878963Z ##[group]Run actions/checkout@v6
+2026-12-18T18:50:37.2879372Z with:
+2026-12-18T18:50:37.2879671Z   repository: rails/rails
+2026-12-18T18:50:37.2881415Z   token: ***
+2026-12-18T18:50:37.2881638Z   ssh-strict: true
+2026-12-18T18:50:37.2881887Z   ssh-user: git
+2026-12-18T18:50:37.2882119Z   persist-credentials: true
+2026-12-18T18:50:37.2882378Z   clean: true
+2026-12-18T18:50:37.2882870Z   sparse-checkout-cone-mode: true
+2026-12-18T18:50:40.1925542Z ##[group]Run rm -f Gemfile.lock
+2026-12-18T18:50:40.5912423Z ##[group]Run ruby/setup-ruby@v1
+2026-12-18T18:50:51.1453092Z ##[group]Run bundle exec railties/exe/rails new $APP_PATH --dev
+2026-12-18T18:51:27.6374185Z ##[group]Run podman build -t $APP_NAME \
+2026-12-18T18:51:27.6374559Z [36;1mpodman build -t $APP_NAME \[0m
+2026-12-18T18:51:27.6374856Z [36;1m-v $(pwd):$(pwd) \[0m
+2026-12-18T18:51:27.6375123Z [36;1m-f ./$APP_PATH/Dockerfile \[0m
+2026-12-18T18:51:27.6375405Z [36;1m./$APP_PATH[0m
+2026-12-18T18:51:27.6404315Z shell: /usr/bin/bash -e {0}
+2026-12-18T18:51:27.6404635Z env:
+2026-12-18T18:51:27.6404898Z   APP_NAME: devrails
+2026-12-18T18:51:27.6405122Z   APP_PATH: dev/devrails
+2026-12-18T18:51:27.6405408Z   BUNDLE_WITHOUT: db:job:cable:storage
+2026-12-18T18:51:27.6405670Z ##[endgroup]
+2026-12-18T18:51:29.6003873Z [1/3] STEP 1/4: FROM docker.io/library/ruby:4.0.10-slim AS base
+2026-12-18T18:51:29.6112947Z Trying to pull docker.io/library/ruby:4.0.10-slim...
+2026-12-18T18:51:30.4305053Z Getting image source signatures
+2026-12-18T18:51:30.4305896Z Copying blob sha256:8ac351197c04b8b04b36cdc698e429bdea06c4a64e281db3c1304e22252f7c4a
+2026-12-18T18:51:30.4306591Z Copying blob sha256:c134fc800b031c50a55d87faff082f3ff5afd0eb80ce1d594d6b2dfecd40ee63
+2026-12-18T18:51:30.4307095Z Copying blob sha256:035b6d40b29ffb5998042fdc743a79162a1ddf8c8f3d892e9c8040ba06d39ee4
+2026-12-18T18:51:30.4312185Z Copying blob sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861
+2026-12-18T18:51:30.4319139Z Copying blob sha256:4a56fa27e89618a34a52d62ff583c3a11409bb652e9f7451b0841371ead650d8
+2026-12-18T18:51:31.7428723Z Copying config sha256:8246f2b1f850aed5bc4390367b93568f1bd2b933ce796705f7ea2e7e853dbe9a
+2026-12-18T18:51:31.7436914Z Writing manifest to image destination
+2026-12-18T18:51:31.7581339Z [1/3] STEP 2/4: WORKDIR /rails
+2026-12-18T18:51:31.7763693Z --> 9c1bc8c57bc5
+2026-12-18T18:51:31.7780818Z [1/3] STEP 3/4: RUN apt-get update -qq &&     apt-get install --no-install-recommends -y curl libjemalloc2 libvips sqlite3 &&     ln -s /usr/lib/$(uname -m)-linux-gnu/libjemalloc.so.2 /usr/local/lib/libjemalloc.so &&     rm -rf /var/lib/apt/lists /var/cache/apt/archives
+2026-12-18T18:51:33.5524651Z Reading package lists...
+2026-12-18T18:51:33.6380099Z Building dependency tree...
+2026-12-18T18:51:33.6380669Z Reading state information...
+2026-12-18T18:51:33.7657380Z The following additional packages will be installed:
+2026-12-18T18:51:33.7658330Z   adduser dirmngr fontconfig fontconfig-config fonts-dejavu-core
+2026-12-18T18:51:33.7658796Z   fonts-dejavu-mono gnupg gnupg-l10n gpg gpg-agent gpgconf gpgsm
+2026-12-18T18:51:33.7659244Z   imagemagick-7-common libaec0 libarchive13t64 libassuan9 libatomic1
+2026-12-18T18:51:33.7659684Z   libbrotli1 libcairo-gobject2 libcairo2 libcfitsio10t64 libcgif0 libcom-err2
+2026-12-18T18:51:33.7660234Z   libcurl3t64-gnutls libcurl4t64 libdatrie1 libdav1d7 libde265-0 libdeflate0
+2026-12-18T18:51:33.7660869Z   libexif12 libexpat1 libfftw3-double3 libfontconfig1 libfreetype6 libfribidi0
+2026-12-18T18:51:33.7661432Z   libgcrypt20 libgdk-pixbuf-2.0-0 libgdk-pixbuf2.0-common libglib2.0-0t64
+2026-12-18T18:51:33.7661868Z   libgnutls30t64 libgomp1 libgpg-error0 libgpgme11t64 libgpgmepp6t64
+2026-12-18T18:51:33.7662337Z   libgraphite2-3 libgssapi-krb5-2 libharfbuzz0b libhdf5-310
+2026-12-18T18:51:33.7663022Z   libheif-plugin-dav1d libheif-plugin-libde265 libheif1 libhwy1t64 libidn2-0
+2026-12-18T18:51:33.7663571Z   libimagequant0 libimath-3-1-29t64 libjbig0 libjpeg62-turbo libjxl0.11
+2026-12-18T18:51:33.7664055Z   libk5crypto3 libkeyutils1 libkrb5-3 libkrb5support0 libksba8 liblcms2-2
+2026-12-18T18:52:06.1280735Z Installing net-sftp 4.2.1
+2026-12-18T18:52:06.1388270Z Installing ostruct 0.6.3
+2026-12-18T18:52:06.1418756Z Installing sshkit 1.25.1
+2026-12-18T18:52:06.1455647Z Installing kamal 2.13.0
+2026-12-18T18:52:06.1677563Z Installing language_server-protocol 3.17.0.6
+2026-12-18T18:52:06.1749711Z Installing lint_roller 1.1.0
+2026-12-18T18:52:06.1834783Z Installing parallel 2.3.0
+2026-12-18T18:52:06.1927069Z Installing parser 3.3.14.0
+2026-12-18T18:52:06.2297782Z Installing propshaft 1.3.2
+2026-12-18T18:52:06.2357491Z Installing rainbow 3.1.1
+2026-12-18T18:52:06.2413261Z Installing rubocop-ast 1.54.0
+2026-12-18T18:52:06.2721462Z Installing ruby-progressbar 1.13.0
+2026-12-18T18:52:06.2766362Z Installing unicode-emoji 4.3.0
+2026-12-18T18:52:06.2836168Z Installing unicode-display_width 3.3.0
+2026-12-18T18:52:06.2853637Z Installing rubocop-performance 1.27.0
+2026-12-18T18:52:06.2965221Z Installing rubocop-rails 2.38.0
+2026-12-18T18:52:06.3013248Z Installing rubocop 1.93.0
+2026-12-18T18:52:06.3100434Z Installing rubocop-rails-omakase 1.1.0
+2026-12-18T18:52:06.3118336Z Installing websocket 1.2.11
+2026-12-18T18:52:06.3272832Z Installing rubyzip 3.7.1
+2026-12-18T18:52:06.3348089Z Installing solid_cable 4.1.0
+2026-12-18T18:52:06.3439924Z Installing solid_cache 1.0.10
+2026-12-18T18:52:06.3452304Z Installing solid_queue 1.7.2
+2026-12-18T18:52:06.3701091Z Installing sqlite3 2.10.2 (x86_64-linux-gnu)
+2026-12-18T18:52:06.3766337Z Installing stimulus-rails 1.3.4
+2026-12-18T18:52:06.4256861Z Installing selenium-webdriver 4.55.0
+2026-12-18T18:52:06.5021545Z Installing turbo-rails 2.0.23
+2026-12-18T18:52:06.5396118Z Installing thruster 0.1.29 (x86_64-linux)
+2026-12-18T18:52:06.5563241Z Installing websocket-driver 0.9.2 with native extensions
+2026-12-18T18:52:08.9626694Z Installing debug 1.12.0 with native extensions
+2026-12-18T18:52:09.2398903Z Gem::Ext::BuildError: ERROR: Failed to build gem native extension.
+2026-12-18T18:52:09.2399257Z 
+2026-12-18T18:52:09.2399348Z current directory:
+2026-12-18T18:52:09.2399636Z /usr/local/bundle/ruby/4.0.0/gems/openssl-4.1.0/ext/openssl
+2026-12-18T18:52:09.2399968Z /usr/local/bin/ruby extconf.rb
+2026-12-18T18:52:09.2400265Z checking for rb_call_super_kw(0, NULL, 0) in ruby.h... yes
+2026-12-18T18:52:09.2400553Z checking for rb_io_descriptor() in ruby/io.h... yes
+2026-12-18T18:52:09.2400917Z checking for rb_io_maybe_wait(0, Qnil, Qnil, Qnil) in ruby/io.h... yes
+2026-12-18T18:52:09.2401265Z checking for rb_io_timeout() in ruby/io.h... yes
+2026-12-18T18:52:09.2401513Z checking for rb_io_closed_p(Qnil) in ruby/io.h... yes
+2026-12-18T18:52:09.2401799Z checking for t_open() in -lnsl... no
+2026-12-18T18:52:09.2402229Z checking for socket() in -lsocket... no
+2026-12-18T18:52:09.2402701Z checking for pkg-config for openssl... not found
+2026-12-18T18:52:09.2402945Z checking for openssl/ssl.h... no
+2026-12-18T18:52:09.2403265Z *** extconf.rb failed ***
+2026-12-18T18:52:09.2403522Z Could not create Makefile due to some reason, probably lack of necessary
+2026-12-18T18:52:09.2403882Z libraries and/or headers.  Check the mkmf.log file for more details.  You may
+2026-12-18T18:52:09.2404209Z need configuration options.
+2026-12-18T18:52:09.2404323Z 
+2026-12-18T18:52:09.2404406Z Provided configuration options:
+2026-12-18T18:52:09.2404622Z 	--with-opt-dir
+2026-12-18T18:52:09.2404825Z 	--without-opt-dir
+2026-12-18T18:52:09.2405004Z 	--with-opt-include=${opt-dir}/include
+2026-12-18T18:52:09.2405211Z 	--without-opt-include
+2026-12-18T18:52:09.2405392Z 	--with-opt-lib=${opt-dir}/lib
+2026-12-18T18:52:09.2405613Z 	--without-opt-lib
+2026-12-18T18:52:09.2405781Z 	--with-make-prog
+2026-12-18T18:52:09.2405942Z 	--without-make-prog
+2026-12-18T18:52:09.2406112Z 	--srcdir=.
+2026-12-18T18:52:09.2406285Z 	--curdir
+2026-12-18T18:52:09.2406456Z 	--ruby=/usr/local/bin/$(RUBY_BASE_NAME)
+2026-12-18T18:52:09.2406658Z 	--with-openssl-dir
+2026-12-18T18:52:09.2406830Z 	--without-openssl-dir
+2026-12-18T18:52:09.2407061Z 	--with-openssl-include=${openssl-dir}/include
+2026-12-18T18:52:09.2407300Z 	--without-openssl-include
+2026-12-18T18:52:09.2407495Z 	--with-openssl-lib=${openssl-dir}/lib
+2026-12-18T18:52:09.2407708Z 	--without-openssl-lib
+2026-12-18T18:52:09.2407900Z 	--with-nsl-dir
+2026-12-18T18:52:09.2408058Z 	--without-nsl-dir
+2026-12-18T18:52:09.2408238Z 	--with-nsl-include=${nsl-dir}/include
+2026-12-18T18:52:09.2408435Z 	--without-nsl-include
+2026-12-18T18:52:09.2408641Z 	--with-nsl-lib=${nsl-dir}/lib
+2026-12-18T18:52:09.2408821Z 	--without-nsl-lib
+2026-12-18T18:52:09.2408980Z 	--with-nsllib
+2026-12-18T18:52:09.2409127Z 	--without-nsllib
+2026-12-18T18:52:09.2409314Z 	--with-socket-dir
+2026-12-18T18:52:09.2409481Z 	--without-socket-dir
+2026-12-18T18:52:09.2409676Z 	--with-socket-include=${socket-dir}/include
+2026-12-18T18:52:09.2409903Z 	--without-socket-include
+2026-12-18T18:52:09.2410130Z 	--with-socket-lib=${socket-dir}/lib
+2026-12-18T18:52:09.2410334Z 	--without-socket-lib
+2026-12-18T18:52:09.2410502Z 	--with-socketlib
+2026-12-18T18:52:09.2410668Z 	--without-socketlib
+2026-12-18T18:52:09.2410873Z 	--with-openssl-config
+2026-12-18T18:52:09.2411051Z 	--without-openssl-config
+2026-12-18T18:52:09.2411221Z 	--with-pkg-config
+2026-12-18T18:52:09.2411391Z 	--without-pkg-config
+2026-12-18T18:52:09.2411684Z extconf.rb:113:in '<main>': OpenSSL library could not be found. You might want
+2026-12-18T18:52:09.2412044Z to use --with-openssl-dir=<dir> option to specify the prefix where OpenSSL is
+2026-12-18T18:52:09.2412355Z installed. (RuntimeError)
+2026-12-18T18:52:09.2412472Z 
+2026-12-18T18:52:09.2412768Z To see why this extension failed to compile, please check the mkmf.log which can
+2026-12-18T18:52:09.2413055Z be found here:
+2026-12-18T18:52:09.2413147Z 
+2026-12-18T18:52:09.2413325Z /usr/local/bundle/ruby/4.0.0/extensions/x86_64-linux/4.0.0/openssl-4.1.0/mkmf.log
+2026-12-18T18:52:09.2413600Z 
+2026-12-18T18:52:09.2413679Z extconf failed, exit code 1
+2026-12-18T18:52:09.2413793Z 
+2026-12-18T18:52:09.2413879Z Gem files will remain installed in
+2026-12-18T18:52:09.2414167Z /usr/local/bundle/ruby/4.0.0/gems/openssl-4.1.0 for inspection.
+2026-12-18T18:52:09.2414416Z Results logged to
+2026-12-18T18:52:09.2414681Z /usr/local/bundle/ruby/4.0.0/extensions/x86_64-linux/4.0.0/openssl-4.1.0/gem_make.out
+2026-12-18T18:52:09.2414942Z 
+2026-12-18T18:52:09.2415060Z /usr/local/lib/ruby/4.0.0/rubygems/ext/builder.rb:147:in
+2026-12-18T18:52:09.2415310Z 'Gem::Ext::Builder.run'
+2026-12-18T18:52:09.2415534Z /usr/local/lib/ruby/4.0.0/rubygems/ext/ext_conf_builder.rb:30:in
+2026-12-18T18:52:09.2415847Z 'Gem::Ext::ExtConfBuilder.build'
+2026-12-18T18:52:09.2416072Z /usr/local/lib/ruby/4.0.0/rubygems/ext/builder.rb:241:in
+2026-12-18T18:52:09.2416318Z 'Gem::Ext::Builder#build_extension'
+2026-12-18T18:52:09.2416675Z /usr/local/lib/ruby/4.0.0/rubygems/ext/builder.rb:273:in 'block in
+2026-12-18T18:52:09.2416943Z Gem::Ext::Builder#build_extensions'
+2026-12-18T18:52:09.2417296Z   /usr/local/lib/ruby/4.0.0/rubygems/ext/builder.rb:272:in 'Array#each'
+2026-12-18T18:52:09.2417626Z /usr/local/lib/ruby/4.0.0/rubygems/ext/builder.rb:272:in
+2026-12-18T18:52:09.2417882Z 'Gem::Ext::Builder#build_extensions'
+2026-12-18T18:52:09.2418134Z /usr/local/lib/ruby/4.0.0/rubygems/installer.rb:822:in
+2026-12-18T18:52:09.2418367Z 'Gem::Installer#build_extensions'
+2026-12-18T18:52:09.2418625Z /usr/local/lib/ruby/4.0.0/bundler/rubygems_gem_installer.rb:125:in
+2026-12-18T18:52:09.2418932Z 'Bundler::RubyGemsGemInstaller#build_extensions'
+2026-12-18T18:52:09.2419216Z /usr/local/lib/ruby/4.0.0/bundler/rubygems_gem_installer.rb:35:in
+2026-12-18T18:52:09.2419522Z 'Bundler::RubyGemsGemInstaller#install'
+2026-12-18T18:52:09.2419788Z /usr/local/lib/ruby/4.0.0/bundler/source/rubygems.rb:223:in 'block in
+2026-12-18T18:52:09.2420056Z Bundler::Source::Rubygems#install'
+2026-12-18T18:52:09.2420331Z   /usr/local/lib/ruby/4.0.0/rubygems.rb:1053:in 'Gem.time'
+2026-12-18T18:52:09.2420604Z /usr/local/lib/ruby/4.0.0/bundler/source/rubygems.rb:222:in
+2026-12-18T18:52:09.2420862Z 'Bundler::Source::Rubygems#install'
+2026-12-18T18:52:09.2421141Z /usr/local/lib/ruby/4.0.0/bundler/installer/gem_installer.rb:68:in
+2026-12-18T18:52:09.2421402Z 'Bundler::GemInstaller#install'
+2026-12-18T18:52:09.2421655Z /usr/local/lib/ruby/4.0.0/bundler/installer/gem_installer.rb:17:in
+2026-12-18T18:52:09.2421940Z 'Bundler::GemInstaller#install_from_spec'
+2026-12-18T18:52:09.2422210Z /usr/local/lib/ruby/4.0.0/bundler/installer/parallel_installer.rb:209:in
+2026-12-18T18:52:09.2422920Z 'Bundler::ParallelInstaller#do_install'
+2026-12-18T18:52:09.2423228Z /usr/local/lib/ruby/4.0.0/bundler/installer/parallel_installer.rb:179:in
+2026-12-18T18:52:09.2423540Z 'block in Bundler::ParallelInstaller#worker_pool'
+2026-12-18T18:52:09.2423845Z   /usr/local/lib/ruby/4.0.0/bundler/worker.rb:70:in 'Bundler::Worker#apply_func'
+2026-12-18T18:52:09.2424225Z /usr/local/lib/ruby/4.0.0/bundler/worker.rb:65:in 'block in
+2026-12-18T18:52:09.2424471Z Bundler::Worker#process_queue'
+2026-12-18T18:52:09.2424742Z   /usr/local/lib/ruby/4.0.0/bundler/worker.rb:56:in 'Kernel#loop'
+2026-12-18T18:52:09.2425017Z /usr/local/lib/ruby/4.0.0/bundler/worker.rb:56:in
+2026-12-18T18:52:09.2425246Z 'Bundler::Worker#process_queue'
+2026-12-18T18:52:09.2425529Z /usr/local/lib/ruby/4.0.0/bundler/worker.rb:98:in 'block (2 levels) in
+2026-12-18T18:52:09.2425792Z Bundler::Worker#create_threads'
+2026-12-18T18:52:09.2425907Z 
+2026-12-18T18:52:09.2426059Z An error occurred while installing openssl (4.1.0), and Bundler cannot continue.
+2026-12-18T18:52:09.2426319Z 
+2026-12-18T18:52:09.2426389Z In Gemfile:
+2026-12-18T18:52:09.2426563Z   kamal was resolved to 2.13.0, which depends on
+2026-12-18T18:52:09.2426802Z     sshkit was resolved to 1.25.1, which depends on
+2026-12-18T18:52:09.2427081Z       net-scp was resolved to 4.2.2, which depends on
+2026-12-18T18:52:09.2427338Z         net-ssh was resolved to 8.3.0, which depends on
+2026-12-18T18:52:09.2427549Z           openssl
+2026-12-18T18:52:09.5153175Z Error: building at STEP "RUN bundle install &&     rm -rf ~/.bundle/ "${BUNDLE_PATH}"/ruby/*/cache "${BUNDLE_PATH}"/ruby/*/bundler/gems/*/.git": while running runtime: exit status 5
+2026-12-18T18:52:09.5330109Z ##[error]Process completed with exit code 5.
+2026-12-18T18:52:09.5425305Z Post job cleanup.
+2026-12-18T18:52:09.6046027Z [command]/usr/bin/git version
+2026-12-18T18:52:09.6072911Z git version 2.56.1
+2026-12-18T18:52:09.6098659Z Temporarily overriding HOME='/home/runner/work/_temp/fac1d8aa-b8eb-4384-9813-c7adfa471d67' before making global git config changes
+2026-12-18T18:52:09.6099811Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-18T18:52:09.6102722Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/rails/rails
+2026-12-18T18:52:09.6125311Z Removing SSH command configuration
+2026-12-18T18:52:09.6129577Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-18T18:52:09.6153794Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-18T18:52:09.6344701Z Removing HTTP extra header
+2026-12-18T18:52:09.6347879Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-18T18:52:09.6369883Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-18T18:52:09.6545151Z Removing includeIf entries pointing to credentials config files
+2026-12-18T18:52:09.6549270Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-18T18:52:09.6566377Z includeif.gitdir:/home/runner/work/rails/rails/.git.path
+2026-12-18T18:52:09.6566881Z includeif.gitdir:/home/runner/work/rails/rails/.git/worktrees/*.path
+2026-12-18T18:52:09.6567309Z includeif.gitdir:/github/workspace/.git.path
+2026-12-18T18:52:09.6567671Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-18T18:52:09.6572011Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/rails/rails/.git.path
+2026-12-18T18:52:09.6588511Z /home/runner/work/_temp/git-credentials-f73a499f-8765-43b7-82dc-e61afb79ce76.config
+2026-12-18T18:52:09.6595151Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/rails/rails/.git.path /home/runner/work/_temp/git-credentials-f73a499f-8765-43b7-82dc-e61afb79ce76.config
+2026-12-18T18:52:09.6617763Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/rails/rails/.git/worktrees/*.path
+2026-12-18T18:52:09.6632847Z /home/runner/work/_temp/git-credentials-f73a499f-8765-43b7-82dc-e61afb79ce76.config
+2026-12-18T18:52:09.6638797Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/rails/rails/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-f73a499f-8765-43b7-82dc-e61afb79ce76.config

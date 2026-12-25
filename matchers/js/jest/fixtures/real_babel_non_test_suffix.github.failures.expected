@@ -1,0 +1,116 @@
+… [30 lines elided] …
+FAIL packages/babel-plugin-transform-explicit-resource-management/test/index.js
+babel-plugin-transform-explicit-resource-management/integration > commonjs transform
+    Error: Expected D:\a\babel\babel\packages\babel-plugin-transform-explicit-resource-management\test\fixtures\integration\commonjs-transform\output.js to match transform output.
+    To autogenerate a passing version of this file, delete  the file and re-run the tests.
+    Diff:
+    - Expected
+    + Received
+    @@ -43,13 +43,14 @@
+        var _usingCtx = babelHelpers.usingCtx();
+        (0, _somewhere.doSomething)();
+        var {
+          b
+        } = {};
+    +   exports.b = b;
+        var c = 2;
+        var A = class A {};
+    -   var B = class B {};
+    +   var B = exports.B = class B {};
+        var x = _usingCtx.u(null);
+      } catch (_) {
+        _usingCtx.e = _;
+      } finally {
+        _usingCtx.d();
+        at validateFile (file:///D:/a/babel/babel/packages/babel-helper-transform-fixture-test-runner/lib/index.js:278:11)
+        at run (file:///D:/a/babel/babel/packages/babel-helper-transform-fixture-test-runner/lib/index.js:229:9)
+        at async file:///D:/a/babel/babel/node_modules/.store/tinypool-npm-2.2.0-5fe352a585/package/dist/entry/worker.js:48:17
+babel-plugin-transform-explicit-resource-management/transform top level > hoisting mutate outer class binding
+    Error: Expected D:\a\babel\babel\packages\babel-plugin-transform-explicit-resource-management\test\fixtures\transform-top-level\hoisting-mutate-outer-class-binding\output.js to match transform output.
+    To autogenerate a passing version of this file, delete  the file and re-run the tests.
+    Diff:
+    - Expected
+    + Received
+    @@ -4,17 +4,17 @@
+        value: true
+      });
+      exports.B = exports.A = void 0;
+      try {
+        var _usingCtx = babelHelpers.usingCtx();
+    -   var A = class A {
+    +   var A = exports.A = class A {
+          static get self() {
+            return A;
+          }
+        };
+        var x = _usingCtx.u(null);
+    -   var B = class B {
+    +   var B = exports.B = class B {
+          static get self() {
+            return B;
+          }
+        };
+        exports.A = A = exports.B = B = null;
+        at validateFile (file:///D:/a/babel/babel/packages/babel-helper-transform-fixture-test-runner/lib/index.js:278:11)
+        at run (file:///D:/a/babel/babel/packages/babel-helper-transform-fixture-test-runner/lib/index.js:229:9)
+        at async file:///D:/a/babel/babel/node_modules/.store/tinypool-npm-2.2.0-5fe352a585/package/dist/entry/worker.js:48:17
+PASS packages/babel-plugin-transform-computed-properties/test/index.js
+… [48 lines elided] …
+FAIL packages/babel-plugin-transform-explicit-resource-management/test/index.js
+babel-plugin-transform-explicit-resource-management/integration > commonjs transform
+    Error: Expected D:\a\babel\babel\packages\babel-plugin-transform-explicit-resource-management\test\fixtures\integration\commonjs-transform\output.js to match transform output.
+    To autogenerate a passing version of this file, delete  the file and re-run the tests.
+    Diff:
+    - Expected
+    + Received
+    @@ -43,13 +43,14 @@
+        var _usingCtx = babelHelpers.usingCtx();
+        (0, _somewhere.doSomething)();
+        var {
+          b
+        } = {};
+    +   exports.b = b;
+        var c = 2;
+        var A = class A {};
+    -   var B = class B {};
+    +   var B = exports.B = class B {};
+        var x = _usingCtx.u(null);
+      } catch (_) {
+        _usingCtx.e = _;
+      } finally {
+        _usingCtx.d();
+        at validateFile (file:///D:/a/babel/babel/packages/babel-helper-transform-fixture-test-runner/lib/index.js:278:11)
+        at run (file:///D:/a/babel/babel/packages/babel-helper-transform-fixture-test-runner/lib/index.js:229:9)
+        at async file:///D:/a/babel/babel/node_modules/.store/tinypool-npm-2.2.0-5fe352a585/package/dist/entry/worker.js:48:17
+babel-plugin-transform-explicit-resource-management/transform top level > hoisting mutate outer class binding
+    Error: Expected D:\a\babel\babel\packages\babel-plugin-transform-explicit-resource-management\test\fixtures\transform-top-level\hoisting-mutate-outer-class-binding\output.js to match transform output.
+    To autogenerate a passing version of this file, delete  the file and re-run the tests.
+    Diff:
+    - Expected
+    + Received
+    @@ -4,17 +4,17 @@
+        value: true
+      });
+      exports.B = exports.A = void 0;
+      try {
+        var _usingCtx = babelHelpers.usingCtx();
+    -   var A = class A {
+    +   var A = exports.A = class A {
+          static get self() {
+            return A;
+          }
+        };
+        var x = _usingCtx.u(null);
+    -   var B = class B {
+    +   var B = exports.B = class B {
+          static get self() {
+            return B;
+          }
+        };
+        exports.A = A = exports.B = B = null;
+        at validateFile (file:///D:/a/babel/babel/packages/babel-helper-transform-fixture-test-runner/lib/index.js:278:11)
+        at run (file:///D:/a/babel/babel/packages/babel-helper-transform-fixture-test-runner/lib/index.js:229:9)
+        at async file:///D:/a/babel/babel/node_modules/.store/tinypool-npm-2.2.0-5fe352a585/package/dist/entry/worker.js:48:17
+Test Suites: 1 failed, 313 passed, 314 total
+Tests:       2 failed, 28 skipped, 62761 passed, 62791 total
+… [3 lines elided] …

@@ -1,0 +1,81 @@
+﻿2026-12-24T06:55:48.5072329Z Current runner version: '2.338.2'
+2026-12-24T06:55:48.5095529Z ##[group]Runner Image Provisioner
+2026-12-24T06:55:48.5096312Z Hosted Compute Agent
+2026-12-24T06:55:48.5096908Z Version: 20261207.648
+2026-12-24T06:55:48.5097539Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+2026-12-24T06:55:48.5098201Z Build Date: 2026-12-07T12:11:09Z
+2026-12-24T06:55:48.5098825Z Worker ID: {ad46645c-a329-46de-a96b-8db7dfa8f0d8}
+2026-12-24T06:55:48.5099466Z Region: westus
+2026-12-24T06:55:48.5099996Z Cloud: Azure
+2026-12-24T06:55:48.5100497Z ##[endgroup]
+2026-12-24T06:55:48.5102015Z ##[group]Operating System
+2026-12-24T06:55:48.5102603Z Ubuntu
+2026-12-24T06:55:52.7155801Z ##[group]Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+2026-12-24T06:55:52.7164875Z ##[endgroup]
+2026-12-24T06:55:54.6797086Z ##[group]Run git config --global maintenance.auto false
+2026-12-24T06:55:54.6823287Z ##[endgroup]
+2026-12-24T06:55:54.7020611Z ##[group]Run open-telemetry/opentelemetry-collector-contrib/.github/actions/setup-go-tools@125e56a8081ba7f5b7b596164271b90591ee4bc6
+2026-12-24T06:55:54.7023111Z ##[endgroup]
+2026-12-24T06:55:54.7106574Z ##[group]Run chmod +x ./.github/workflows/scripts/free-disk-space.sh
+2026-12-24T06:55:54.7130405Z ##[endgroup]
+2026-12-24T06:57:08.5845250Z ##[group]Run actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5
+2026-12-24T06:57:08.5849790Z ##[endgroup]
+2026-12-24T06:57:10.2334622Z ##[group]Run echo "GOPROXY=https://proxy.golang.org|https://proxy.golang.org/|https://proxy.golang.org:443,direct" >> "$GITHUB_ENV"
+2026-12-24T06:57:10.2361470Z ##[endgroup]
+2026-12-24T06:57:10.2428270Z ##[group]Run echo "gomodcache=$(go env GOMODCACHE)" >> "$GITHUB_OUTPUT"
+2026-12-24T06:57:10.2450541Z ##[endgroup]
+2026-12-24T06:57:10.3200991Z ##[group]Run actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+2026-12-24T06:57:10.3205776Z ##[endgroup]
+2026-12-24T06:57:57.4146987Z ##[group]Run actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+2026-12-24T06:57:57.4151649Z ##[endgroup]
+2026-12-24T06:57:59.2328165Z ##[group]Run make genotelcontribcol
+2026-12-24T06:57:59.2328513Z [36;1mmake genotelcontribcol[0m
+2026-12-24T06:57:59.2371244Z shell: /usr/bin/bash -e {0}
+2026-12-24T06:57:59.2371550Z env:
+2026-12-24T06:57:59.2372012Z   TEST_RESULTS: testbed/tests/results/junit/results.xml
+2026-12-24T06:57:59.2372427Z   SEGMENT_DOWNLOAD_TIMEOUT_MINS: 2
+2026-12-24T06:57:59.2372705Z   BASELINE_SPACE: 99425
+2026-12-24T06:57:59.2372954Z   GOTOOLCHAIN: local
+2026-12-24T06:57:59.2373477Z   GOPROXY: https://proxy.golang.org|https://proxy.golang.org/|https://proxy.golang.org:443,direct
+2026-12-24T06:57:59.2374017Z ##[endgroup]
+2026-12-24T06:58:28.5704364Z ##[group]Run ./.github/workflows/scripts/run-checks-shard.sh "go-mod-hygiene"
+2026-12-24T06:58:28.5704910Z [36;1m./.github/workflows/scripts/run-checks-shard.sh "go-mod-hygiene"[0m
+2026-12-24T06:58:28.5726029Z shell: /usr/bin/bash -e {0}
+2026-12-24T06:58:28.5726290Z env:
+2026-12-24T06:58:28.5726548Z   TEST_RESULTS: testbed/tests/results/junit/results.xml
+2026-12-24T06:58:28.5726876Z   SEGMENT_DOWNLOAD_TIMEOUT_MINS: 2
+2026-12-24T06:58:28.5727139Z   BASELINE_SPACE: 99425
+2026-12-24T06:58:28.5727356Z   GOTOOLCHAIN: local
+2026-12-24T06:58:28.5727786Z   GOPROXY: https://proxy.golang.org|https://proxy.golang.org/|https://proxy.golang.org:443,direct
+2026-12-24T06:58:28.5728249Z ##[endgroup]
+2026-12-24T06:58:33.9089283Z diff --git a/internal/tidylist/tidylist.txt b/internal/tidylist/tidylist.txt
+2026-12-24T06:58:33.9089782Z index 545134ef..e3f8ef89 100644
+2026-12-24T06:58:33.9090089Z --- a/internal/tidylist/tidylist.txt
+2026-12-24T06:58:33.9090633Z +++ b/internal/tidylist/tidylist.txt
+2026-12-24T06:58:33.9090979Z @@ -271,6 +271,7 @@ receiver/azureeventhubreceiver
+2026-12-24T06:58:33.9091308Z  receiver/azurefunctionsreceiver
+2026-12-24T06:58:33.9091674Z  receiver/azuremonitorreceiver
+2026-12-24T06:58:33.9092249Z  receiver/carbonreceiver
+2026-12-24T06:58:33.9092673Z +receiver/cassandrareceiver
+2026-12-24T06:58:33.9092986Z  receiver/chronyreceiver
+2026-12-24T06:58:33.9093273Z  receiver/ciscoosreceiver
+2026-12-24T06:58:33.9093583Z  receiver/cloudflarereceiver
+2026-12-24T06:58:33.9094197Z Tidylist is out of date, please run "make tidylist" and commit the changes in this PR.
+2026-12-24T06:58:33.9108785Z ##[error]Process completed with exit code 1.
+2026-12-24T06:58:33.9230957Z Post job cleanup.
+2026-12-24T06:58:33.9235518Z ##[start-action display=Restore Go build cache (per OS/arch);id=__67c4aa16-dbeb-4f63-8595-29418d31287c.gocache]
+2026-12-24T06:58:33.9237603Z ##[end-action id=__67c4aa16-dbeb-4f63-8595-29418d31287c.gocache;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-12-24T06:58:33.9239474Z ##[start-action display=Restore Go module cache (shared across OS/arch);id=__67c4aa16-dbeb-4f63-8595-29418d31287c.gomodcache]
+2026-12-24T06:58:33.9241359Z ##[end-action id=__67c4aa16-dbeb-4f63-8595-29418d31287c.gomodcache;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-12-24T06:58:33.9243449Z ##[start-action display=Setup Go;id=__67c4aa16-dbeb-4f63-8595-29418d31287c.__actions_setup-go]
+2026-12-24T06:58:33.9245249Z ##[end-action id=__67c4aa16-dbeb-4f63-8595-29418d31287c.__actions_setup-go;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-12-24T06:58:33.9304385Z Post job cleanup.
+2026-12-24T06:58:34.0100299Z [command]/usr/bin/git version
+2026-12-24T06:58:34.0137225Z git version 2.56.1
+2026-12-24T06:58:34.0164763Z Copying '/home/runner/.gitconfig' to '/home/runner/work/_temp/1b796ea7-dff9-4b37-91ac-ddbc6bffa38a/.gitconfig'
+2026-12-24T06:58:34.0172666Z Temporarily overriding HOME='/home/runner/work/_temp/1b796ea7-dff9-4b37-91ac-ddbc6bffa38a' before making global git config changes
+2026-12-24T06:58:34.0506786Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-24T06:58:34.0728604Z Removing includeIf entries pointing to credentials config files
+2026-12-24T06:58:34.0735242Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-24T06:58:34.0761248Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-24T06:58:34.1119660Z Cleaning up orphan processes

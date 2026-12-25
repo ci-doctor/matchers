@@ -1,0 +1,157 @@
+2026-12-24T03:04:37.7575333Z Current runner version: '2.338.2'
+2026-12-24T03:04:37.7591367Z ##[group]Runner Image Provisioner
+2026-12-24T03:04:37.7592012Z Hosted Compute Agent
+2026-12-24T03:04:37.7592514Z Version: 20261111.635
+2026-12-24T03:04:37.7592964Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-24T03:04:37.7593530Z Build Date: 2026-11-11T01:49:01Z
+2026-12-24T03:04:37.7594027Z Worker ID: {ba7c90e7-9709-4318-b1f8-8b6248d8f058}
+2026-12-24T03:04:37.7594550Z Region: us-east-1
+2026-12-24T03:04:37.7594951Z Cloud: AWS
+2026-12-24T03:04:37.7595319Z ##[endgroup]
+2026-12-24T03:04:37.7596373Z ##[group]Operating System
+2026-12-24T03:04:37.7596940Z Ubuntu
+2026-12-24T03:04:37.7597306Z 24.04.5
+2026-12-24T03:04:37.7597699Z LTS
+2026-12-24T03:04:37.7598063Z ##[endgroup]
+2026-12-24T03:04:37.7598488Z ##[group]Runner Image
+2026-12-24T03:04:37.7598924Z Image: ubuntu-24.04
+2026-12-24T03:04:37.7599346Z Version: 20261129.29.1
+2026-12-24T03:04:37.7600258Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+2026-12-24T03:04:37.7601594Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+2026-12-24T03:04:37.7602297Z ##[endgroup]
+2026-12-24T03:04:37.7603078Z ##[group]GITHUB_TOKEN Permissions
+2026-12-24T03:04:37.7604962Z Contents: read
+2026-12-24T03:04:37.7605371Z Metadata: read
+2026-12-24T03:04:37.7605786Z ##[endgroup]
+2026-12-24T03:04:37.7607302Z Secret source: None
+2026-12-24T03:04:37.7607974Z Cache mode: write
+2026-12-24T03:04:37.7608541Z Prepare workflow directory
+2026-12-24T03:04:37.8012574Z Prepare all required actions
+2026-12-24T03:04:37.8064508Z Getting action download info
+2026-12-24T03:04:38.0715010Z Download action repository 'actions/checkout@v7' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+2026-12-24T03:04:39.7402698Z Uses: php/php-src/.github/workflows/test-suite.yml@refs/pull/26493/merge (31b9e65dbec5c23f36a115ab3b84b0ec652369da)
+2026-12-24T03:04:39.7407224Z ##[group] Inputs
+2026-12-24T03:04:39.7408436Z   all_variations: false
+2026-12-24T03:04:39.7420222Z   branch: {
+  "name": "Suite",
+  "ref": "refs/pull/26493/merge",
+  "version": [
+    8,
+    4
+  ],
+  "jobs": {
+    "ALPINE": true,
+    "BENCHMARKING": true,
+    "LINUX_X64": {
+      "matrix": {
+        "include": [
+          {
+            "name": "",
+            "asan": false,
+            "debug": false,
+            "repeat": false,
+            "variation": false,
+            "zts": false
+          },
+          {
+            "name": "_ASAN",
+            "asan": true,
+            "debug": true,
+            "repeat": false,
+            "variation": false,
+            "zts": true
+          }
+        ]
+      },
+      "config": {
+        "variation_enable_zend_max_execution_timers": true,
+        "variation_apache_prefork": false
+      }
+    },
+    "LINUX_X32": {
+      "matrix": {
+        "debug": [
+          true
+        ],
+        "zts": [
+          true
+        ]
+      }
+    },
+    "MACOS": {
+      "matrix": {
+        "include": [
+          {
+            "arch": "ARM64",
+            "debug": true,
+            "zts": false
+          }
+        ]
+      },
+      "config": {
+        "version": "26"
+      }
+    },
+    "WINDOWS": {
+      "matrix": {
+        "include": [
+          {
+            "asan": false,
+            "opcache": true,
+            "x64": true,
+            "zts": true
+          }
+        ]
+      },
+      "config": {
+        "vs_crt_version": "vs17",
+        "runs_on": "windows-2022"
+      }
+    },
+    "FREEBSD": {
+      "matrix": {
+        "zts": [
+          false
+        ]
+      }
+    }
+  },
+  "config": {
+    "default_run_test_jobs": "-j2",
+    "ubuntu_version": "22.04",
+    "sanitizer_runner_suffix": "",
+    "integrated_opcache": false
+  }
+}
+2026-12-24T03:04:39.7434511Z ##[endgroup]
+2026-12-24T03:04:39.7435617Z Complete job name: Suite / LINUX_X32_DEBUG_ZTS
+2026-12-24T03:04:39.7923866Z ##[group]Checking docker version
+2026-12-24T03:04:39.7933940Z ##[command]/usr/bin/docker version --format '{{.Server.APIVersion}}'
+2026-12-24T03:04:41.7540768Z '1.48'
+2026-12-24T03:04:41.7549261Z Docker daemon API version: '1.48'
+2026-12-24T03:04:41.7550005Z ##[command]/usr/bin/docker version --format '{{.Client.APIVersion}}'
+2026-12-24T03:04:41.7674937Z '1.48'
+2026-12-24T03:04:41.7682826Z Docker client API version: '1.48'
+2026-12-24T03:04:41.7686394Z ##[endgroup]
+2026-12-24T03:04:41.7687853Z ##[group]Clean up resources from previous jobs
+2026-12-24T03:04:41.7691057Z ##[command]/usr/bin/docker ps --all --quiet --no-trunc --filter "label=d25165"
+2026-12-24T03:04:41.7810268Z ##[command]/usr/bin/docker network prune --force --filter "label=d25165"
+2026-12-24T03:04:41.7906583Z ##[endgroup]
+2026-12-24T03:04:41.7906943Z ##[group]Create local container network
+2026-12-24T03:04:41.7913509Z ##[command]/usr/bin/docker network create --label d25165 github_network_3f82fa122a524a38a7c83ccea35d9642
+2026-12-24T03:04:41.8232391Z 936cb5168bc2007ab680979b0f86af1a74f07c4a279e5d51e6efc7517fd2e07a
+2026-12-24T03:04:41.8243158Z ##[endgroup]
+2026-12-24T03:04:41.8260515Z ##[group]Starting job container
+2026-12-24T03:04:41.8275693Z ##[command]/usr/bin/docker pull ubuntu:22.04
+2026-12-24T03:04:41.8799003Z Error response from daemon: Head "https://registry-1.docker.io/v2/library/ubuntu/manifests/22.04": denied: <!DOCTYPE html><html lang="en-US"><head><title>Just a moment...</title><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=Edge"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="content-security-policy" content="default-src &#39;none&#39;; script-src &#39;nonce-yrSq8AOxTLYXAK2tzS7XEx&#39; &#39;unsafe-eval&#39; https://challenges.cloudflare.com; script-src-attr &#39;none&#39;; style-src &#39;unsafe-inline&#39;; img-src &#39;self&#39; https://challenges.cloudflare.com; connect-src &#39;self&#39; https://challenges.cloudflare.com; frame-src &#39;self&#39; https://challenges.cloudflare.com blob:; child-src &#39;self&#39; https://challenges.cloudflare.com blob:; worker-src blob:; form-action http: https:; base-uri &#39;self&#39;"><style>*{box-sizing:border-box;margin:0;padding:0}html{line-height:1.15;-webkit-text-size-adjust:100%;color:#313131;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans",sans-serif,"Apple Color Emoji","Segoe UI Emoji","Segoe UI Symbol","Noto Color Emoji"}body{display:flex;flex-direction:column;height:100vh;min-height:100vh}.main-content{margin:8rem auto;padding-left:1.5rem;max-width:60rem}@media (width <= 720px){.main-content{margin-top:4rem}}#challenge-error-text{background-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMiIgaGVpZ2h0PSIzMiIgZmlsbD0ibm9uZSI+PHBhdGggZmlsbD0iI0IyMEYwMyIgZD0iTTE2IDNhMTMgMTMgMCAxIDAgMTMgMTNBMTMuMDE1IDEzLjAxNSAwIDAgMCAxNiAzbTAgMjRhMTEgMTEgMCAxIDEgMTEtMTEgMTEuMDEgMTEuMDEgMCAwIDEtMTEgMTEiLz48cGF0aCBmaWxsPSIjQjIwRjAzIiBkPSJNMTcuMDM4IDE4LjYxNUgxNC44N0wxNC41NjMgOS41aDIuNzgzem0tMS4wODQgMS40MjdxLjY2IDAgMS4wNTcuMzg4LjQwNy4zODkuNDA3Ljk5NCAwIC41OTYtLjQwNy45ODQtLjM5Ny4zOS0xLjA1Ny4zODktLjY1IDAtMS4wNTYtLjM4OS0uMzk4LS4zODktLjM5OC0uOTg0IDAtLjU5Ny4zOTgtLjk4NS40MDYtLjM5NyAxLjA1Ni0uMzk3Ii8+PC9zdmc+");background-repeat:no-repeat;background-size:contain;padding-left:34px}</style><meta http-equiv="refresh" content="360"></head><body><div class="main-wrapper" role="main"><div class="main-content"><noscript><div class="h2"><span id="challenge-error-text">Enable JavaScript and cookies to continue</span></div></noscript></div></div><script nonce="yrSq8AOxTLYXAK2tzS7XEx">(function(){window._cf_chl_opt = {cFPWv: 'g',cH: 'CvU6bjgCbLuxL0QHVhswLWOEWoKA7Swvk00ikHH25x0Y2PDJs_JRVYM7akRMJCb4prYVYBcqWyNw99mXWAnFsQ6-lHqeYGLBBWnsRcqCK9DI42Ei-QsaI2kMVhDHZAzW9g',cITimeS: '1798081481',cN: 'yrSq8AOxTLYXAK2tzS7XEx',cRay: 'a6ec614db8dd33b8',cTplC:0,cTplO:0,cTplV:5,cType: 'managed',cUPMDTk:"/token?account=githubactions\u0026scope=repository%3Alibrary%2Fubuntu%3Apull\u0026service=registry.docker.io\u0026__cf_chl_tk=CsQDYD6gb7VxpyxrrmMQOkBVUL2OvVdv6cko7nydR5a3e5L2wSd4mbkdV2dslFZ5Y9AeXFmvYUuCG3YG-4U_BwC_eKy_BmE2sMvn9RATJFIau2qKZ4GAwTkF3IxZ7MDw-bPnVBsPBB0GbYTr4oeyyLFPcrQq720RhPaQRMy5N9YpAejFEIM5OTTeQWEv7lQWew8Gz_AZRb4gqHGVXJCwq9lS9P61yv3buvWkHZPUZ-lVM8_xUCvR0VUKNqkr21ju6yqGw6F5JCcKU1mhXOikF5tv",cvId: '3',cZone: 'auth.docker.io',fa:"/token?account=githubactions\u0026scope=repository%3Alibrary%2Fubuntu%3Apull\u0026service=registry.docker.io\u0026__cf_chl_f_tk=CsQDYD6gb7VxpyxrrmMQOkBVUL2OvVdv6cko7nydR5a3e5L2wSd4mbkdV2dslFZ5Y9AeXFmvYUuCG3YG-4U_BwC_eKy_BmE2sMvn9RATJFIau2qKZ4GAwTkF3IxZ7MDw-bPnVBsPBB0GbYTr4oeyyLFPcrQq720RhPaQRMy5N9YpAejFEIM5OTTeQWEv7lQWew8Gz_AZRb4gqHGVXJCwq9lS9P61yv3buvWkHZPUZ-lVM8_xUCvR0VUKNqkr21ju6yqGw6F5JCcKU1mhXOikF5tv",md: 'Csk1tCVdjW5avnaumPZ8GN0_7blWXo8zml3mtQzCUfuMDD90Zqt4CDjZRRVjTGL6wQyQAG7tf14bzZXTsM_4uSeoBJ1YiZrNJ45QhSsqRvpH9LMABYHS1KVkJsuvfnzt5-icbQssKABspFQQUPdjrRkStuoksNYBZXUajKlJ0k-JlvqpAYxU8q09N8emY85RqFERNC3J6HQojLSj3DyEBr_x4luR2CrLemHcnc1VWht6G5Rnobv_IWNmV9XenAQ6JqaqXSXdgQFEFUkOKh-qe_USpT6i47pjjsmXNjqhczKRsXbJfim-JN-iUJuEQkIGdh1csY1SH2Se4DSjCHze-e2ZwJSgtnR6Kz1KAKHCFURYc-s8OeMkWYvuSu6UWHq7b0H3sxX9-yxfesjaYzM2AhHujGXPLaXKXiY-7J0k_58O46b31zFPiIlL6tJjR0zgGHEdo03sKtByO_NOJpQuX3l1sSNSDFR84JnASekYFL7jooIF0OAoCaukrkEYaMyg9U2CB9mdKxqoOK-9p5YvgX4GvWTGcQ_XSsc2PpYtW4BfpdLg0XHjGXzyCqdVfxxS5p9Hq1EWc2FfzR1X70LGRAcskyc6GPCBCWcweWXReBkeVBOE__2HNPKp-eW4OUj7xiT589A4yrHNxY4OEqXwNPSIko-mhlp4DUyyAqQuH_4oLDHsrgu1sjSiR5et9oL5LDDe1yjvPSPloOM85MXsuLuo3IN527uKwv10x14fWNal1H-QcgAhFgM-LSTYn1UJvwHypqjbOw0WZLJw3duoMhEMkwIkpfDVDcZxdyEMbqSwzTW64c0pM57za5XODJyLxNErWaU741g8xu4',mdrd: 'CgJxbnbYmMod7-9aFGZn3ikwB6Yo3WiC0qLBInpSpxJytdKS74A6pO97l4c8C7dwKEdjHjsdVY4UylMbpExR413-MOOtg0yFdP12DKDZa52C0dYS3NQoqokWilfOMYV85npQykhEbB5j5sUoJEIlUR5vmtO3HoQOqrEKQ2-Dv2soTpWTbDuw1QkppH77FWp9_oW4i9qT8jf5O1ajRJyMO8f7GV4I_VUDXQDyMSy6FNzwoMMvxNu3lDSU7otbhttLCl0bmImV8bJWZmMKS_oQNlAeYKX37UwUArjX7SGiWJ__xgxxbrC_zlCW5S8_Iu5EfRxEdo0YFiyKymn4IW7scPJU5DEqsp5PI-oXdFpj6GxIYPyBibWPjGPxjS2ZMpJpQTVbaesF1KVlkbawhiTj6JdQDIOejEJfbArRqyNGe_hso9bCfC7Ysccp_YfA4pkiknUxmiy695Hcc88gH5lUVDtYBybAnjcs0y6qRLdkE70CVcJOesW6Yjk2sGwBae0lVP_C7yI2RhkAXMD-sKx-zAohhzUMvGBmc3WkHjV_zV1PFPCOtSCkbtLJ24hUiFs',};var a = document.createElement('script');a.nonce = 'yrSq8AOxTLYXAK2tzS7XEx';a.src = '/cdn-cgi/challenge-platform/h/g/orchestrate/chl_page/v1?ray=a6ec614db8dd33b8';window._cf_chl_opt.cOgUHash = location.hash === '' && location.href.indexOf('#') !== -1 ? '#' : location.hash;window._cf_chl_opt.cOgUQuery = location.search === '' && location.href.slice(0, location.href.length - window._cf_chl_opt.cOgUHash.length).indexOf('?') !== -1 ? '?' : location.search;if (window.history && window.history.replaceState) {var ogU = location.pathname + window._cf_chl_opt.cOgUQuery + window._cf_chl_opt.cOgUHash;history.replaceState(null, null,"/token?account=githubactions\u0026scope=repository%3Alibrary%2Fubuntu%3Apull\u0026service=registry.docker.io\u0026__cf_chl_rt_tk=CsQDYD6gb7VxpyxrrmMQOkBVUL2OvVdv6cko7nydR5a3e5L2wSd4mbkdV2dslFZ5Y9AeXFmvYUuCG3YG-4U_BwC_eKy_BmE2sMvn9RATJFIau2qKZ4GAwTkF3IxZ7MDw-bPnVBsPBB0GbYTr4oeyyLFPcrQq720RhPaQRMy5N9YpAejFEIM5OTTeQWEv7lQWew8Gz_AZRb4gqHGVXJCwq9lS9P61yv3buvWkHZPUZ-lVM8_xUCvR0VUKNqkr21ju6yqGw6F5JCcKU1mhXOikF5tv"+ window._cf_chl_opt.cOgUHash);a.onload = function() {history.replaceState(null, null, ogU);}}document.getElementsByTagName('head')[0].appendChild(a);}());</script></body></html>
+2026-12-24T03:04:41.8830330Z ##[warning]Docker pull failed with exit code 1, back off 5.635 seconds before retry.
+2026-12-24T03:04:47.5186425Z ##[command]/usr/bin/docker pull ubuntu:22.04
+2026-12-24T03:04:47.5559105Z Error response from daemon: Head "https://registry-1.docker.io/v2/library/ubuntu/manifests/22.04": denied: <!DOCTYPE html><html lang="en-US"><head><title>Just a moment...</title><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=Edge"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="content-security-policy" content="default-src &#39;none&#39;; script-src &#39;nonce-RWV4zLc5bxxRyHN55QWWEJ&#39; &#39;unsafe-eval&#39; https://challenges.cloudflare.com; script-src-attr &#39;none&#39;; style-src &#39;unsafe-inline&#39;; img-src &#39;self&#39; https://challenges.cloudflare.com; connect-src &#39;self&#39; https://challenges.cloudflare.com; frame-src &#39;self&#39; https://challenges.cloudflare.com blob:; child-src &#39;self&#39; https://challenges.cloudflare.com blob:; worker-src blob:; form-action http: https:; base-uri &#39;self&#39;"><style>*{box-sizing:border-box;margin:0;padding:0}html{line-height:1.15;-webkit-text-size-adjust:100%;color:#313131;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans",sans-serif,"Apple Color Emoji","Segoe UI Emoji","Segoe UI Symbol","Noto Color Emoji"}body{display:flex;flex-direction:column;height:100vh;min-height:100vh}.main-content{margin:8rem auto;padding-left:1.5rem;max-width:60rem}@media (width <= 720px){.main-content{margin-top:4rem}}#challenge-error-text{background-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMiIgaGVpZ2h0PSIzMiIgZmlsbD0ibm9uZSI+PHBhdGggZmlsbD0iI0IyMEYwMyIgZD0iTTE2IDNhMTMgMTMgMCAxIDAgMTMgMTNBMTMuMDE1IDEzLjAxNSAwIDAgMCAxNiAzbTAgMjRhMTEgMTEgMCAxIDEgMTEtMTEgMTEuMDEgMTEuMDEgMCAwIDEtMTEgMTEiLz48cGF0aCBmaWxsPSIjQjIwRjAzIiBkPSJNMTcuMDM4IDE4LjYxNUgxNC44N0wxNC41NjMgOS41aDIuNzgzem0tMS4wODQgMS40MjdxLjY2IDAgMS4wNTcuMzg4LjQwNy4zODkuNDA3Ljk5NCAwIC41OTYtLjQwNy45ODQtLjM5Ny4zOS0xLjA1Ny4zODktLjY1IDAtMS4wNTYtLjM4OS0uMzk4LS4zODktLjM5OC0uOTg0IDAtLjU5Ny4zOTgtLjk4NS40MDYtLjM5NyAxLjA1Ni0uMzk3Ii8+PC9zdmc+");background-repeat:no-repeat;background-size:contain;padding-left:34px}</style><meta http-equiv="refresh" content="360"></head><body><div class="main-wrapper" role="main"><div class="main-content"><noscript><div class="h2"><span id="challenge-error-text">Enable JavaScript and cookies to continue</span></div></noscript></div></div><script nonce="RWV4zLc5bxxRyHN55QWWEJ">(function(){window._cf_chl_opt = {cFPWv: 'g',cH: 'Cn90ViAEl1LK9K63O4i1Ll992UvO626oD8CZK-heDNMN7PIAk0Diclm92DcTGJyP8v-XdEkGianFZMhs1mplrzJtAe6lFRkl0UvC0xtdf0qoeNg3WnfOU8a7xWoyEXUGpw',cITimeS: '1798081487',cN: 'RWV4zLc5bxxRyHN55QWWEJ',cRay: 'a6ec61712f0fcbe6',cTplC:0,cTplO:0,cTplV:5,cType: 'managed',cUPMDTk:"/token?account=githubactions\u0026scope=repository%3Alibrary%2Fubuntu%3Apull\u0026service=registry.docker.io\u0026__cf_chl_tk=CnjEXZxYlXw5LxzAjTFCqY8YSTwVrBRdaGH3NmyN3C2vl-uXU1AGWxtbYt4joQkPCsJmZJuELJ5QZs9fEmiuUN3RrXp5PSvj66rBbhOl5AiAwKqQ_7jFDZJn5iH8jrIAnHKyK-W4U_otWvvLB7ByI245x-tOpitUUpWpeMordgGZbchPXs7K4Yg8bUvGzm9QQb8mc406KP_D0ftyVXoIe3PRx6SUWbr0tusnUTyCsH1GHd7rRRJJKeXVNPrq3_fePc4EM-4gbvh7pV0xd1qKauAY",cvId: '3',cZone: 'auth.docker.io',fa:"/token?account=githubactions\u0026scope=repository%3Alibrary%2Fubuntu%3Apull\u0026service=registry.docker.io\u0026__cf_chl_f_tk=CnjEXZxYlXw5LxzAjTFCqY8YSTwVrBRdaGH3NmyN3C2vl-uXU1AGWxtbYt4joQkPCsJmZJuELJ5QZs9fEmiuUN3RrXp5PSvj66rBbhOl5AiAwKqQ_7jFDZJn5iH8jrIAnHKyK-W4U_otWvvLB7ByI245x-tOpitUUpWpeMordgGZbchPXs7K4Yg8bUvGzm9QQb8mc406KP_D0ftyVXoIe3PRx6SUWbr0tusnUTyCsH1GHd7rRRJJKeXVNPrq3_fePc4EM-4gbvh7pV0xd1qKauAY",md: 'Cj0BPCcbNtaIqRjmLHdRLhdY5_mT8OFnXF4no-Pd6vAXzuIrXW4v8Kg_mpWOzJeL4-FbZGLRAcJLNFMo4VLTqsV3gc50u5TtShu50H_1nsXUe17_FMvuUOMCcLyndXarv_MXZibdoM1WVIPRPhpxi3h7cXFGv21vYfOC7I0-hJwyHwGrhhu6EEbktSiQ4wFzgTdoVFn-u5n5ezTAGSz5QS4WAJFX24RN0_Rf8FsDDORa6hZ4tLKOSFwTkY94asvs8H6bBgI8eLSRZzFl5XQmYa7P80SRcU64hCYY7Gi6iLhAroO7rbBof2LJC3CjK9rRFAXMjV-IICL15mfh5W--WMpMSxd0rwhhCJlTiMIKWNwZ3gB6rQeye1MmNp4mf64iwezWvKnYZkVfr2m2hriWPaQcU0adfEUpf9lAjH1jnHmGiKGZYwIDUZykr2Eu8YsPiAYb9x6MZfVvpfVRrzaar-La7xppkeu3XQhI_-swLgcpEelpLRddvmNQXTn8jjrdkO5gNmUTjQ2wG7RzWCo1Pk9D8oXttME0YqWUVmMF4oUgRi85orszslyMFDpF1N2qa6yfUirwHQZeZ-zto1ooZy09xMg_35gCLPlT9q4yNOiotAcTRIdPl7_y8EAZucB4mUqvfbzPdpaqkQzr4xwdNl6HR-DrjU9rNQs_HZ2EIbl-gV34WmOWYDW6ly5Chbmc2EPC9TLdVwqXa232rZBjM4MtYyAjL85HJQ_FbyrFXKv260PRZt1sFckFKSASuVJFz6bR9q-Hg89Snxq0r-o4arpCyuaVUQ9DaAO0IpQNKqpWRKwa2f7cpzZy8-rRsoabS44NbKBqt5GSq_4',mdrd: 'CtjLx5JMoWv1Jhy63vt1KhvTtyyRQd8CdtgzU2XF_2wovgSqZ9jfDrRB5MVRolV6caUBtGKFiXWIAXeKE5CiQuYLQSUqeoIVlKgC-nPQ9NenKcXoAabrVAUnCGHZracMkvGXj-9-odHDYTqWhPKbHextIHsDvxSe4f7Fr6xfS4K-jfhb3vgbcOKzJBnt8mUoEE_K8stz8TGy0PFdcelNAe1mlGGNDZBrkjq9ED9T7TJ4FfZv2XLn0KeAnL3_9F34E2q80l2JY3f4kplHen-PuG1kJD_hphnORi2A3hKrYd0oDizwViIodMeI3Nq6x9frb-mbNfjJOKZlWzOlll-Qgg1H-eOttmXo2YKZQ1cXMziPD-Mwu_DEwBu2tu8e-bzu4J5hckdWZF_57Xxk7yTMe2dGhyhaYbMvyESOf0cd6OwQx4gIMuaiAy7DSq3b3qd30KvQs4EkFDKdf8PiceEj380dvbPvAvIH_wlahZj6-3gGCJli7R_9toj9EQg8bDDbpWHB64vyEXgwBGH44BxcFRAQZ4g8zLm5p-i-oZSGREDEW4U21uu7nDKyk8HezHTR',};var a = document.createElement('script');a.nonce = 'RWV4zLc5bxxRyHN55QWWEJ';a.src = '/cdn-cgi/challenge-platform/h/g/orchestrate/chl_page/v1?ray=a6ec61712f0fcbe6';window._cf_chl_opt.cOgUHash = location.hash === '' && location.href.indexOf('#') !== -1 ? '#' : location.hash;window._cf_chl_opt.cOgUQuery = location.search === '' && location.href.slice(0, location.href.length - window._cf_chl_opt.cOgUHash.length).indexOf('?') !== -1 ? '?' : location.search;if (window.history && window.history.replaceState) {var ogU = location.pathname + window._cf_chl_opt.cOgUQuery + window._cf_chl_opt.cOgUHash;history.replaceState(null, null,"/token?account=githubactions\u0026scope=repository%3Alibrary%2Fubuntu%3Apull\u0026service=registry.docker.io\u0026__cf_chl_rt_tk=CnjEXZxYlXw5LxzAjTFCqY8YSTwVrBRdaGH3NmyN3C2vl-uXU1AGWxtbYt4joQkPCsJmZJuELJ5QZs9fEmiuUN3RrXp5PSvj66rBbhOl5AiAwKqQ_7jFDZJn5iH8jrIAnHKyK-W4U_otWvvLB7ByI245x-tOpitUUpWpeMordgGZbchPXs7K4Yg8bUvGzm9QQb8mc406KP_D0ftyVXoIe3PRx6SUWbr0tusnUTyCsH1GHd7rRRJJKeXVNPrq3_fePc4EM-4gbvh7pV0xd1qKauAY"+ window._cf_chl_opt.cOgUHash);a.onload = function() {history.replaceState(null, null, ogU);}}document.getElementsByTagName('head')[0].appendChild(a);}());</script></body></html>
+2026-12-24T03:04:47.5579864Z ##[warning]Docker pull failed with exit code 1, back off 6.396 seconds before retry.
+2026-12-24T03:04:53.9539804Z ##[command]/usr/bin/docker pull ubuntu:22.04
+2026-12-24T03:04:53.9905848Z Error response from daemon: Head "https://registry-1.docker.io/v2/library/ubuntu/manifests/22.04": denied: <!DOCTYPE html><html lang="en-US"><head><title>Just a moment...</title><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=Edge"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="content-security-policy" content="default-src &#39;none&#39;; script-src &#39;nonce-H71Q6DcFnwmD5Xh1iDd4AW&#39; &#39;unsafe-eval&#39; https://challenges.cloudflare.com; script-src-attr &#39;none&#39;; style-src &#39;unsafe-inline&#39;; img-src &#39;self&#39; https://challenges.cloudflare.com; connect-src &#39;self&#39; https://challenges.cloudflare.com; frame-src &#39;self&#39; https://challenges.cloudflare.com blob:; child-src &#39;self&#39; https://challenges.cloudflare.com blob:; worker-src blob:; form-action http: https:; base-uri &#39;self&#39;"><style>*{box-sizing:border-box;margin:0;padding:0}html{line-height:1.15;-webkit-text-size-adjust:100%;color:#313131;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans",sans-serif,"Apple Color Emoji","Segoe UI Emoji","Segoe UI Symbol","Noto Color Emoji"}body{display:flex;flex-direction:column;height:100vh;min-height:100vh}.main-content{margin:8rem auto;padding-left:1.5rem;max-width:60rem}@media (width <= 720px){.main-content{margin-top:4rem}}#challenge-error-text{background-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMiIgaGVpZ2h0PSIzMiIgZmlsbD0ibm9uZSI+PHBhdGggZmlsbD0iI0IyMEYwMyIgZD0iTTE2IDNhMTMgMTMgMCAxIDAgMTMgMTNBMTMuMDE1IDEzLjAxNSAwIDAgMCAxNiAzbTAgMjRhMTEgMTEgMCAxIDEgMTEtMTEgMTEuMDEgMTEuMDEgMCAwIDEtMTEgMTEiLz48cGF0aCBmaWxsPSIjQjIwRjAzIiBkPSJNMTcuMDM4IDE4LjYxNUgxNC44N0wxNC41NjMgOS41aDIuNzgzem0tMS4wODQgMS40MjdxLjY2IDAgMS4wNTcuMzg4LjQwNy4zODkuNDA3Ljk5NCAwIC41OTYtLjQwNy45ODQtLjM5Ny4zOS0xLjA1Ny4zODktLjY1IDAtMS4wNTYtLjM4OS0uMzk4LS4zODktLjM5OC0uOTg0IDAtLjU5Ny4zOTgtLjk4NS40MDYtLjM5NyAxLjA1Ni0uMzk3Ii8+PC9zdmc+");background-repeat:no-repeat;background-size:contain;padding-left:34px}</style><meta http-equiv="refresh" content="360"></head><body><div class="main-wrapper" role="main"><div class="main-content"><noscript><div class="h2"><span id="challenge-error-text">Enable JavaScript and cookies to continue</span></div></noscript></div></div><script nonce="H71Q6DcFnwmD5Xh1iDd4AW">(function(){window._cf_chl_opt = {cFPWv: 'g',cH: 'CpQa738iUkx0p6CiQB4jj-2QSxbkxIZDctYt8YzJbiphvg0bGHC9xj1vZpLySM880GnAZQTTobHTh_xqtsjEET9ADHamAGqqklPmnUgHlSMe_zJBGZ_EgAjrzZ2lFkZJQQ',cITimeS: '1798081493',cN: 'H71Q6DcFnwmD5Xh1iDd4AW',cRay: 'a6ec61996d35a5b8',cTplC:0,cTplO:0,cTplV:5,cType: 'managed',cUPMDTk:"/token?account=githubactions\u0026scope=repository%3Alibrary%2Fubuntu%3Apull\u0026service=registry.docker.io\u0026__cf_chl_tk=Ctmu2mCT_GLJbogEQ5rhz-8R5rinKI0cyrQNeKYVOnHMEXL7KGNSg2zZjKeB9EWOkhxpvogxQDvE8IEiOuooHROE5dvP2y8QiTmBbYUdhNKWV4GlPyAJy9hTV4tGkMs7mICpa1YOj95hQVeZF2UFnmhTacG_JsKmUt4oobaXHsdvuca7-N6hjY9dRoCa9WsgD1oTvf1GHkyYz_tqoCpuN0DfRQZsirM5mHZQhT92-tdTfAPrjPpp9rdzUHESQ-q3c1-c5kOw-LCBsbTgdtOAxdki",cvId: '3',cZone: 'auth.docker.io',fa:"/token?account=githubactions\u0026scope=repository%3Alibrary%2Fubuntu%3Apull\u0026service=registry.docker.io\u0026__cf_chl_f_tk=Ctmu2mCT_GLJbogEQ5rhz-8R5rinKI0cyrQNeKYVOnHMEXL7KGNSg2zZjKeB9EWOkhxpvogxQDvE8IEiOuooHROE5dvP2y8QiTmBbYUdhNKWV4GlPyAJy9hTV4tGkMs7mICpa1YOj95hQVeZF2UFnmhTacG_JsKmUt4oobaXHsdvuca7-N6hjY9dRoCa9WsgD1oTvf1GHkyYz_tqoCpuN0DfRQZsirM5mHZQhT92-tdTfAPrjPpp9rdzUHESQ-q3c1-c5kOw-LCBsbTgdtOAxdki",md: 'CkO3QHS-U-gK7QNu3iBYWM-kWrihTdTOD5lEWe4cRA-NBytBt9X8GGsanEiyA_f96ZK3UR4br-eiwJMbVKl-Yc9PcD_7gb-E55CsiYb6w8wkwr1PYp_t0Q2SQDHX-l_Mzucv-hsHtCBcM-_pzzG7bYrGTBc5raGJrrFQNuW7kCgK-9sjCgcawRWv3syO7iq3lmP3qCWRW7xQRSCknHdrMzkXSabX0LzE6yzVbFK9G99qwr8oXNDP4LK1AodrOJrZbN4eJz8IhBgT3nFkaA39gkA2onOYxIlTZ7vvfilbVv9VDgeUlVQxXYFnJxN-I3V1kH0n0B1KsekUrw-WF7JgfTXk03R-YfvL2sDBuDZV3pN-QIhSRDPuNgSNHEQyT-A-On271NwyZB0chQPHoxvwjU9CcV5HAxwZF1hSdgSSoTxp3OUhajfBVjJUluoEWSR5HuSWxy7whgBNUu_U8g_6RjZX0LqoDf0CbUfJ26Qyhf-Wqhd9RTj_yVNlXndkntE4OARKSMkWLhpKDZ74E379F309s4ITKmo6Y8ewQ42GuzPakHSacUh12PDKUhsE6EVKg4Tf8mbjmcIws48yOKl6kGZNiisXll3NzjUgQZmGoKHAys3zE-5kbhSbjU8eygfz8J0z5pG_UpU_KI-Ksso9_OmrTznwu66QkBWIq04Ucp5dm6tK1AejrKFlWibzY1Qos4csWQx5QPIcSK_PI8iST_4pbvur1Am5sSO-83_WUHFr8mIPiQ-xdLo-y5tuNCfbkgcuFipQxwUZqGEVS-cB9TIP0mnjSCTQEZehypR81uLWOR3pnG9thSo2_uD_PZR-JDKCvOk0oQLIfYc',mdrd: 'ChmaRjzkWR79LNU6QbN3RvG4xHYJqQdFu4xiY-4CBZ7osrmfBFFAmvgmb03LN-fPpTvWdlJ3mu43bgcCLnsv8HWKssAqVysul3WqMoMV2QYrf29iONQbYZoyf_SX4wWsXil4RmnOQDuof2yTSg5EvYbPERStMJQbztuHHVuHICs1wosicr7T_m8vbuo0tESw9aMQKkRo7i4umXhlDg_-UAhrzjb0hac23u7Bvgj7DqYYNTqmFQ2ksYh9iLis4Y7JQi3y9-kW78LWbCMYIHflzEkqeYzPC-aLLeCkqsPCa6iKzVjSPwnqhSwA7TkKpvIecqiAxB7e4O5fThisflu9BarWf0PYH06YcXgTZyawr-57NAQj2di-YakyLuRkSy36oIoEl1M9VpvHQWBdRkwPJ9yLDHZLJcSaXXUtfhTlO2muW-vkcjAtTaJJa4f4qqSKFtpTEHY9WySFcSwRatKOk0YMz7khnbPXpOZeKzq8bB6_jxAUyraZexTrrxh7JN6YdSsY_4412zo9jjPWf4UiT_trU133xqYzaEVUEcGTzNfbFbaUD7Au6EmEyyYDWnKj',};var a = document.createElement('script');a.nonce = 'H71Q6DcFnwmD5Xh1iDd4AW';a.src = '/cdn-cgi/challenge-platform/h/g/orchestrate/chl_page/v1?ray=a6ec61996d35a5b8';window._cf_chl_opt.cOgUHash = location.hash === '' && location.href.indexOf('#') !== -1 ? '#' : location.hash;window._cf_chl_opt.cOgUQuery = location.search === '' && location.href.slice(0, location.href.length - window._cf_chl_opt.cOgUHash.length).indexOf('?') !== -1 ? '?' : location.search;if (window.history && window.history.replaceState) {var ogU = location.pathname + window._cf_chl_opt.cOgUQuery + window._cf_chl_opt.cOgUHash;history.replaceState(null, null,"/token?account=githubactions\u0026scope=repository%3Alibrary%2Fubuntu%3Apull\u0026service=registry.docker.io\u0026__cf_chl_rt_tk=Ctmu2mCT_GLJbogEQ5rhz-8R5rinKI0cyrQNeKYVOnHMEXL7KGNSg2zZjKeB9EWOkhxpvogxQDvE8IEiOuooHROE5dvP2y8QiTmBbYUdhNKWV4GlPyAJy9hTV4tGkMs7mICpa1YOj95hQVeZF2UFnmhTacG_JsKmUt4oobaXHsdvuca7-N6hjY9dRoCa9WsgD1oTvf1GHkyYz_tqoCpuN0DfRQZsirM5mHZQhT92-tdTfAPrjPpp9rdzUHESQ-q3c1-c5kOw-LCBsbTgdtOAxdki"+ window._cf_chl_opt.cOgUHash);a.onload = function() {history.replaceState(null, null, ogU);}}document.getElementsByTagName('head')[0].appendChild(a);}());</script></body></html>
+2026-12-24T03:04:53.9989847Z ##[error]Docker pull failed with exit code 1
+2026-12-24T03:04:54.0099214Z Remove container network: github_network_3f82fa122a524a38a7c83ccea35d9642
+2026-12-24T03:04:54.0102762Z ##[command]/usr/bin/docker network rm github_network_3f82fa122a524a38a7c83ccea35d9642
+2026-12-24T03:04:54.1040088Z github_network_3f82fa122a524a38a7c83ccea35d9642
+2026-12-24T03:04:54.1100944Z Cleaning up orphan processes
