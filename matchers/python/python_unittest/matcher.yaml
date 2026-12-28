@@ -4,7 +4,10 @@ description: >-
   unittest's FAIL: / ERROR: blocks, from Python's runner or Django's test runner, through to
   FAILED (failures=N). ERROR means the test raised, or its module did not import.
 tags: [python, test]
-match: {regex: '^(FAIL|ERROR): \S+ \(.+\)$'}
+match:
+  all:
+    - regex: '^(FAIL|ERROR): \S+ \(.+\)'
+    - preceded_by: {regex: '^={70}$', within: 1}  # Bazel's `FAIL: //pkg:test (Exit 1)` has no rule above it
 window:
   until: {regex: '^FAILED \((failures|errors)='}
   max_lines: 300

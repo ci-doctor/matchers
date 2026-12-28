@@ -1,0 +1,132 @@
+﻿2026-12-23T23:13:12.9090587Z Current runner version: '2.338.2'
+2026-12-23T23:13:12.9113178Z ##[group]Runner Image Provisioner
+2026-12-23T23:13:12.9113911Z Hosted Compute Agent
+2026-12-23T23:13:12.9114437Z Version: 20261207.648
+2026-12-23T23:13:12.9114948Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+2026-12-23T23:13:12.9115574Z Build Date: 2026-12-07T12:11:09Z
+2026-12-23T23:13:12.9116163Z Worker ID: {c70ff6b8-c536-426b-8d58-a9a06ac7a9ad}
+2026-12-23T23:13:12.9116786Z Region: eastus2
+2026-12-23T23:13:12.9117242Z Cloud: Azure
+2026-12-23T23:13:12.9117721Z ##[endgroup]
+2026-12-23T23:13:12.9119219Z ##[group]Operating System
+2026-12-23T23:13:12.9119748Z Ubuntu
+2026-12-23T23:13:13.8783324Z ##[group]Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+2026-12-23T23:13:13.8798474Z ##[endgroup]
+2026-12-23T23:13:15.1650327Z ##[group]Run cross-platform-actions/action@30cde56b87a128507bebea9531205087890ee360
+2026-12-23T23:13:15.1658232Z ##[endgroup]
+2026-12-23T23:13:48.2844930Z ##[group]Run if [ "${MATRIX_OS}" = 'dragonflybsd' ]; then
+2026-12-23T23:13:48.2859771Z ##[endgroup]
+2026-12-23T23:14:14.4563226Z ##[group]Run if [ "${MATRIX_BUILD}" = 'cmake' ]; then
+2026-12-23T23:14:14.4571798Z ##[endgroup]
+2026-12-23T23:14:32.7613445Z ##[group]Run cat bld/config.log bld/CMakeFiles/CMakeConfigureLog.yaml 2>/dev/null || true
+2026-12-23T23:14:32.7617736Z ##[endgroup]
+2026-12-23T23:14:33.3563869Z ##[group]Run echo '::group::raw'; cat bld/lib/curl_config.h || true; echo '::endgroup::'; grep -F '#define' bld/lib/curl_config.h | sort || true
+2026-12-23T23:14:33.3566343Z ##[endgroup]
+2026-12-23T23:14:33.8956501Z ##[group]Run for f in libcurl.pc curl-config; do
+2026-12-23T23:14:33.8959459Z ##[endgroup]
+2026-12-23T23:14:34.4534514Z ##[group]Run if [ "${MATRIX_BUILD}" = 'cmake' ]; then
+2026-12-23T23:14:34.4539501Z ##[endgroup]
+2026-12-23T23:14:39.9744531Z ##[group]Run find . -type f \( -name curl -o -name '*.so.*' -o -name '*.a' \) -print0 | sort -z | xargs -0 file --
+2026-12-23T23:14:39.9749716Z ##[endgroup]
+2026-12-23T23:14:40.6068816Z ##[group]Run if [ "${MATRIX_BUILD}" = 'cmake' ]; then
+2026-12-23T23:14:40.6074068Z ##[endgroup]
+2026-12-23T23:14:41.4307353Z ##[group]Run if [ "${MATRIX_BUILD}" = 'cmake' ]; then
+2026-12-23T23:14:41.4312399Z ##[endgroup]
+2026-12-23T23:14:59.8109746Z ##[group]Run TFLAGS="-j8 ${TFLAGS}"
+2026-12-23T23:14:59.8110027Z [36;1mTFLAGS="-j8 ${TFLAGS}"[0m
+2026-12-23T23:14:59.8110258Z [36;1mif [ "${MATRIX_BUILD}" = 'cmake' ]; then[0m
+2026-12-23T23:14:59.8110561Z [36;1m  cmake --build bld --verbose --target test-ci[0m
+2026-12-23T23:14:59.8110813Z [36;1melse[0m
+2026-12-23T23:14:59.8110991Z [36;1m  make -C bld V=1 test-ci[0m
+2026-12-23T23:14:59.8111191Z [36;1mfi[0m
+2026-12-23T23:14:59.8112629Z shell: /tmp/cpa-shell-dbbz6u/cpa.sh {0}
+2026-12-23T23:14:59.8112853Z env:
+2026-12-23T23:14:59.8113014Z   CURL_CI: github
+2026-12-23T23:14:59.8113184Z   CURL_TEST_MIN: 1800
+2026-12-23T23:14:59.8113364Z   DO_NOT_TRACK: 1
+2026-12-23T23:14:59.8113533Z   CC: clang
+2026-12-23T23:14:59.8113692Z   MAKEFLAGS: -j 3
+2026-12-23T23:14:59.8113858Z   MATRIX_ARCH: x86_64
+2026-12-23T23:14:59.8114029Z   MATRIX_BUILD: cmake
+2026-12-23T23:14:59.8114239Z   MATRIX_INSTALL: cmake ninja openldap-client-- libidn2
+2026-12-23T23:14:59.8114487Z   MATRIX_OPTIONS: 
+2026-12-23T23:14:59.8114703Z   MATRIX_OS: openbsd
+2026-12-23T23:14:59.8114874Z   MATRIX_VERSION: 8.0
+2026-12-23T23:14:59.8115043Z   TFLAGS: !2707
+2026-12-23T23:14:59.8115211Z ##[endgroup]
+2026-12-23T23:16:44.2247549Z ##[group]Run Time Stats
+2026-12-23T23:16:44.2247728Z 
+2026-12-23T23:16:44.2247883Z Test suite total running time breakdown per task...
+2026-12-23T23:16:44.2248160Z 
+2026-12-23T23:16:44.2248379Z Spent 0210.246 seconds starting and verifying test harness servers.
+2026-12-23T23:16:44.2248861Z Spent 0087.220 seconds reading definitions and doing test preparations.
+2026-12-23T23:16:44.2249305Z Spent 0394.872 seconds actually running test tools.
+2026-12-23T23:16:44.2249719Z Spent 0064.498 seconds awaiting server logs lock removal.
+2026-12-23T23:16:44.2250122Z Spent 0022.219 seconds verifying test results.
+2026-12-23T23:16:44.2250438Z Spent 0779.055 seconds doing all of the above.
+2026-12-23T23:16:44.2250674Z 
+2026-12-23T23:16:44.2250855Z Test server starting and verification time per test (top 25)...
+2026-12-23T23:16:44.2251234Z 
+2026-12-23T23:16:44.2251322Z -time-  test
+2026-12-23T23:16:44.2251546Z ------  ----
+2026-12-23T23:16:44.2251777Z 03.825  0602
+2026-12-23T23:16:44.2252125Z 03.283  0601
+2026-12-23T23:16:44.2252324Z 02.777  0582
+2026-12-23T23:16:44.2252522Z 02.524  0600
+2026-12-23T23:16:44.2252768Z 02.360  0604
+2026-12-23T23:16:44.2252976Z 02.278  0583
+2026-12-23T23:16:44.2253167Z 02.172  0603
+2026-12-23T23:16:44.2253363Z 01.102  0694
+2026-12-23T23:16:44.2253553Z 01.083  0080
+2026-12-23T23:16:44.2253743Z 01.071  1230
+2026-12-23T23:16:44.2253943Z 01.061  0503
+2026-12-23T23:16:44.2254142Z 01.058  0782
+2026-12-23T23:16:44.2254349Z 01.056  1744
+2026-12-23T23:16:44.2254548Z 01.052  0795
+2026-12-23T23:16:44.2254741Z 01.051  2055
+2026-12-23T23:16:44.2254935Z 01.049  3555
+2026-12-23T23:16:44.2255142Z 01.048  1467
+2026-12-23T23:16:44.2255337Z 01.039  0564
+2026-12-23T23:16:44.2255526Z 01.036  3028
+2026-12-23T23:16:44.2255719Z 01.033  0905
+2026-12-23T23:16:44.2255921Z 01.033  1468
+2026-12-23T23:16:44.2256123Z 01.032  0083
+2026-12-23T23:16:44.2256325Z 01.032  0802
+2026-12-23T23:16:44.2256531Z 01.031  1742
+2026-12-23T23:16:44.2256729Z 01.028  0700
+2026-12-23T23:16:44.2256854Z 
+2026-12-23T23:16:44.2293729Z ##[endgroup]
+2026-12-23T23:16:44.2314997Z PASSED-IGNORED 1510: 'HTTP GET connection cache limit (CURLOPT_MAXCONNECTS)' HTTP, verbose logs, flaky, libtest
+2026-12-23T23:16:44.2316091Z PASSED-IGNORED 1592: 'HTTP request, remove handle while resolving, do not block' HTTP, multi, resolve, speedcheck, flaky, timing-dependent, libtest
+2026-12-23T23:16:44.2316966Z PASSED-IGNORED 2600: 'connection filter connect/destroy unit tests' unittest, cfilter, timing-dependent
+2026-12-23T23:16:44.2317559Z IGNORED: passed tests: 573 587 766 1086 1113 1162 1163 1208 1510 1592 2600
+2026-12-23T23:16:44.2318076Z ##[endgroup]
+2026-12-23T23:16:44.2318324Z TESTDONE: 2061 tests out of 2062 reported OK: 99%
+2026-12-23T23:16:44.2318555Z 
+2026-12-23T23:16:44.2318766Z FAIL 1173: 'Man page syntax checks' source analysis, documentation, --manual
+2026-12-23T23:16:44.2319055Z 
+2026-12-23T23:16:44.2319171Z TESTFAIL: These test cases failed: 1173
+2026-12-23T23:16:44.2319361Z 
+2026-12-23T23:16:44.2319495Z TESTDONE: minimum number of tests was met: 1800
+2026-12-23T23:16:44.2541286Z FAILED: tests/CMakeFiles/test-ci /home/runner/work/curl/curl/bld/tests/CMakeFiles/test-ci 
+2026-12-23T23:16:44.2543696Z cd /home/runner/work/curl/curl/bld/tests && /usr/bin/perl /home/runner/work/curl/curl/tests/runtests.pl -a -p "~flaky" "~timing-dependent" -r --retry=5 -j20 --buildinfo "\$TFLAGS"
+2026-12-23T23:16:44.2544639Z ninja: build stopped: subcommand failed.
+2026-12-23T23:16:44.2568131Z 
+2026-12-23T23:16:44.2646655Z ##[error]Process completed with exit code 1.
+2026-12-23T23:16:44.2742465Z Post job cleanup.
+2026-12-23T23:16:44.3069658Z [2J[01;01H[=3h[2J[01;01H[2J[01;01H[=3h[2J[01;01H[2J[01;01H[=3h[2J[01;01HBdsDxe: loading Boot0001 "UEFI QEMU QEMU HARDDISK " from PciRoot(0x0)/Pci(0x2,0x0)/Scsi(0x0,0x0)
+2026-12-23T23:16:44.3070655Z BdsDxe: starting Boot0001 "UEFI QEMU QEMU HARDDISK " from PciRoot(0x0)/Pci(0x2,0x0)/Scsi(0x0,0x0)
+2026-12-23T23:16:44.3071379Z [2J[01;01H[2J[01;01Hprobing: pc0 com0 mem[640K 7M 16K 2016M 2M 8M 6M 4096M]
+2026-12-23T23:16:44.3071708Z 
+2026-12-23T23:16:44.3071803Z disk: hd0 hd1*
+2026-12-23T23:16:44.3072469Z 
+2026-12-23T23:16:44.3072583Z >> OpenBSD/amd64 BOOTX64 3.71
+2026-12-23T23:16:44.3072778Z 
+2026-12-23T23:16:44.3073050Z |/-\|/-\|/-\switching console to com0
+2026-12-23T23:16:44.3073309Z 
+2026-12-23T23:16:44.3073529Z [2J[01;01H[=3h[2J[01;01H>> OpenBSD/amd64 BOOTX64 3.71
+2026-12-23T23:16:44.4304287Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-23T23:16:44.4538467Z Removing includeIf entries pointing to credentials config files
+2026-12-23T23:16:44.4543681Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-23T23:16:44.4605107Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-23T23:16:44.5006582Z Cleaning up orphan processes

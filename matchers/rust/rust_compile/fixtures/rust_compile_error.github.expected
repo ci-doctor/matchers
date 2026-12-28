@@ -8,7 +8,11 @@ error[E0308]: mismatched types
     |               expected due to this
     |
     = note: expected struct `Decimal`
-… [5 lines elided] …
+                 found enum `Option<Decimal>`
+help: consider using `Option::expect` to unwrap the `Option<Decimal>` value
+    |
+88  |     let rate: Decimal = fx_rate(&currency).expect("REASON");
+    |                                           +++++++++++++++++
 error[E0599]: no method named `to_minor_units` found for struct `Money` in the current scope
    --> src/posting.rs:141:24
     |

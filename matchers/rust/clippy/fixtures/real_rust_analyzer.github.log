@@ -1,0 +1,101 @@
+﻿2026-12-21T21:33:09.4400710Z Current runner version: '2.338.2'
+2026-12-21T21:33:09.4426716Z ##[group]Runner Image Provisioner
+2026-12-21T21:33:09.4427642Z Hosted Compute Agent
+2026-12-21T21:33:09.4428254Z Version: 20261207.648
+2026-12-21T21:33:09.4428975Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+2026-12-21T21:33:09.4429788Z Build Date: 2026-12-07T12:11:09Z
+2026-12-21T21:33:09.4430534Z Worker ID: {ae2ebdd5-a297-4ea9-a298-d2cd0f678065}
+2026-12-21T21:33:09.4431277Z Region: westus
+2026-12-21T21:33:09.4431816Z Cloud: Azure
+2026-12-21T21:33:09.4432405Z ##[endgroup]
+2026-12-21T21:33:09.4433964Z ##[group]Operating System
+2026-12-21T21:33:09.4434695Z Ubuntu
+2026-12-21T21:33:10.5941950Z ##[group]Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+2026-12-21T21:33:10.5976463Z ##[endgroup]
+2026-12-21T21:33:13.1041019Z ##[group]Run rustup update --no-self-update stable
+2026-12-21T21:33:13.1089139Z ##[endgroup]
+2026-12-21T21:33:16.8976249Z ##[group]Run echo "::add-matcher::.github/rust.json"
+2026-12-21T21:33:16.8976719Z [36;1mecho "::add-matcher::.github/rust.json"[0m
+2026-12-21T21:33:16.9013126Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-21T21:33:16.9013482Z env:
+2026-12-21T21:33:16.9013690Z   CARGO_INCREMENTAL: 0
+2026-12-21T21:33:16.9013913Z   CARGO_NET_RETRY: 10
+2026-12-21T21:33:16.9014123Z   CI: 1
+2026-12-21T21:33:16.9014311Z   RUST_BACKTRACE: short
+2026-12-21T21:33:16.9014540Z   RUSTUP_MAX_RETRIES: 10
+2026-12-21T21:33:16.9014889Z   RUSTFLAGS: -D warnings -W unreachable-pub --cfg no_salsa_async_drops
+2026-12-21T21:33:16.9015267Z ##[endgroup]
+2026-12-21T21:33:16.9136511Z ##[group]Run cargo clippy --all-targets -- -D clippy::disallowed_macros -D clippy::dbg_macro -D clippy::todo -D clippy::print_stdout -D clippy::print_stderr
+2026-12-21T21:33:16.9137632Z [36;1mcargo clippy --all-targets -- -D clippy::disallowed_macros -D clippy::dbg_macro -D clippy::todo -D clippy::print_stdout -D clippy::print_stderr[0m
+2026-12-21T21:33:16.9176279Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-21T21:33:16.9176658Z env:
+2026-12-21T21:33:16.9176871Z   CARGO_INCREMENTAL: 0
+2026-12-21T21:33:16.9177132Z   CARGO_NET_RETRY: 10
+2026-12-21T21:33:16.9177361Z   CI: 1
+2026-12-21T21:33:16.9177557Z   RUST_BACKTRACE: short
+2026-12-21T21:33:16.9177801Z   RUSTUP_MAX_RETRIES: 10
+2026-12-21T21:33:16.9178143Z   RUSTFLAGS: -D warnings -W unreachable-pub --cfg no_salsa_async_drops
+2026-12-21T21:33:16.9178525Z ##[endgroup]
+2026-12-21T21:34:10.4724524Z     Checking ungrammar v1.16.1 (/home/runner/work/rust-analyzer/rust-analyzer/lib/ungrammar)
+2026-12-21T21:34:10.5107763Z     Checking arbitrary v1.4.2
+2026-12-21T21:34:10.5347486Z     Checking ide-db v0.0.0 (/home/runner/work/rust-analyzer/rust-analyzer/crates/ide-db)
+2026-12-21T21:34:10.5956855Z     Checking lsp-server v0.10.0 (/home/runner/work/rust-analyzer/rust-analyzer/lib/lsp-server)
+2026-12-21T21:34:10.9776736Z     Checking ungrammar2json v1.0.0 (/home/runner/work/rust-analyzer/rust-analyzer/lib/ungrammar/ungrammar2json)
+2026-12-21T21:34:11.3637935Z     Checking xtask v0.1.0 (/home/runner/work/rust-analyzer/rust-analyzer/xtask)
+2026-12-21T21:34:12.7188198Z     Checking ide-completion v0.0.0 (/home/runner/work/rust-analyzer/rust-analyzer/crates/ide-completion)
+2026-12-21T21:34:12.7946687Z     Checking ide-assists v0.0.0 (/home/runner/work/rust-analyzer/rust-analyzer/crates/ide-assists)
+2026-12-21T21:34:13.2356857Z     Checking ide-diagnostics v0.0.0 (/home/runner/work/rust-analyzer/rust-analyzer/crates/ide-diagnostics)
+2026-12-21T21:34:13.7406787Z     Checking ide-ssr v0.0.0 (/home/runner/work/rust-analyzer/rust-analyzer/crates/ide-ssr)
+2026-12-21T21:34:13.9847195Z     Checking load-cargo v0.0.0 (/home/runner/work/rust-analyzer/rust-analyzer/crates/load-cargo)
+2026-12-21T21:34:17.1926737Z     Checking ide v0.0.0 (/home/runner/work/rust-analyzer/rust-analyzer/crates/ide)
+2026-12-21T21:34:27.9914032Z error: match expression looks like `matches!` macro
+2026-12-21T21:34:28.0017539Z ##[error]   --> crates/rust-analyzer/tests/slow-tests/support.rs:423:56
+2026-12-21T21:34:28.0029359Z     |
+2026-12-21T21:34:28.0029924Z 423 |           self.wait_for_message_cond(1, &|msg: &Message| match msg {
+2026-12-21T21:34:28.0030637Z     |  ________________________________________________________^
+2026-12-21T21:34:28.0066645Z 424 | |             Message::Notification(n) if n.method == "experimental/endRunTest" => true,
+2026-12-21T21:34:28.0067371Z 425 | |             _ => false,
+2026-12-21T21:34:28.0067723Z 426 | |         })
+2026-12-21T21:34:28.0068015Z     | |_________^
+2026-12-21T21:34:28.0068450Z     |
+2026-12-21T21:34:28.0069408Z     = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.100.0/index.html#match_like_matches_macro
+2026-12-21T21:34:28.0070508Z     = note: `-D clippy::match-like-matches-macro` implied by `-D warnings`
+2026-12-21T21:34:28.0071320Z     = help: to override `-D warnings` add `#[allow(clippy::match_like_matches_macro)]`
+2026-12-21T21:34:28.0072016Z help: use `matches!` directly
+2026-12-21T21:34:28.0072818Z     |
+2026-12-21T21:34:28.0073326Z 423 -         self.wait_for_message_cond(1, &|msg: &Message| match msg {
+2026-12-21T21:34:28.0074236Z 424 -             Message::Notification(n) if n.method == "experimental/endRunTest" => true,
+2026-12-21T21:34:28.0075057Z 425 -             _ => false,
+2026-12-21T21:34:28.0075696Z 426 -         })
+2026-12-21T21:34:28.0076696Z 423 +         self.wait_for_message_cond(1, &|msg: &Message| matches!(msg, Message::Notification(n) if n.method == "experimental/endRunTest"))
+2026-12-21T21:34:28.0077855Z     |
+2026-12-21T21:34:28.0078056Z 
+2026-12-21T21:34:28.0078347Z error: `to_string()` called on a `&str`
+2026-12-21T21:34:28.0079788Z ##[error]    --> crates/rust-analyzer/tests/slow-tests/main.rs:1762:28
+2026-12-21T21:34:28.0081557Z      |
+2026-12-21T21:34:28.0082139Z 1762 |         include: Some(vec!["missing_target::it_works".to_string()]),
+2026-12-21T21:34:28.0083006Z      |                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: try: `"missing_target::it_works".to_owned()`
+2026-12-21T21:34:28.0083755Z      |
+2026-12-21T21:34:28.0084692Z      = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.100.0/index.html#str_to_string
+2026-12-21T21:34:28.0086106Z      = note: `-D clippy::str-to-string` implied by `-D warnings`
+2026-12-21T21:34:28.0086938Z      = help: to override `-D warnings` add `#[allow(clippy::str_to_string)]`
+2026-12-21T21:34:28.0087512Z 
+2026-12-21T21:34:28.0226476Z error: could not compile `rust-analyzer` (test "slow-tests") due to 2 previous errors
+2026-12-21T21:34:28.0231288Z warning: build failed, waiting for other jobs to finish...
+2026-12-21T21:34:33.7848710Z ##[error]Process completed with exit code 101.
+2026-12-21T21:34:33.7981428Z Post job cleanup.
+2026-12-21T21:34:33.8897418Z [command]/usr/bin/git version
+2026-12-21T21:34:33.8942432Z git version 2.56.1
+2026-12-21T21:34:33.8986150Z Temporarily overriding HOME='/home/runner/work/_temp/cf9a39f0-0bc5-48b7-ac48-3a1051f9f29d' before making global git config changes
+2026-12-21T21:34:33.8987596Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-21T21:34:33.8992916Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/rust-analyzer/rust-analyzer
+2026-12-21T21:34:33.9029331Z Removing SSH command configuration
+2026-12-21T21:34:33.9036271Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-21T21:34:33.9073932Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-21T21:34:33.9373934Z Removing HTTP extra header
+2026-12-21T21:34:33.9379609Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-21T21:34:33.9419797Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-21T21:34:33.9703954Z Removing includeIf entries pointing to credentials config files
+2026-12-21T21:34:33.9711820Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-21T21:34:33.9747378Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-21T21:34:34.0228289Z Cleaning up orphan processes

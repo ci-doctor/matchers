@@ -1,0 +1,92 @@
+﻿2026-12-22T14:32:03.5131058Z Current runner version: '2.338.2'
+2026-12-22T14:32:03.5135805Z Runner name: 'windows-2022-8-core-1081196408'
+2026-12-22T14:32:03.5136326Z Runner group name: 'default'
+2026-12-22T14:32:03.5147409Z ##[group]Runner Image Provisioner
+2026-12-22T14:32:03.5147965Z Hosted Compute Agent
+2026-12-22T14:32:03.5148366Z Version: 20261207.648
+2026-12-22T14:32:03.5148827Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+2026-12-22T14:32:03.5149312Z Build Date: 2026-12-07T12:11:09Z
+2026-12-22T14:32:03.5149840Z Worker ID: ***7bb6c789-000a-4f17-845c-2e994a3d50c8***
+2026-12-22T14:32:03.5150538Z Region: westus3
+2026-12-22T14:32:03.5150933Z Cloud: Azure
+2026-12-22T14:32:03.5151304Z ##[endgroup]
+2026-12-22T14:32:05.1293926Z ##[group]Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0
+2026-12-22T14:32:05.1309741Z ##[endgroup]
+2026-12-22T14:32:09.9975037Z ##[group]Run cp ci/absl_alternate_options.h absl/base/options.h
+2026-12-22T14:32:09.9986577Z ##[endgroup]
+2026-12-22T14:32:10.1839266Z ##[group]Run bazel-contrib/setup-bazel@c5acdfb288317d0b5c0bbd7a396a3dc868bb0f86
+2026-12-22T14:32:10.1847534Z ##[endgroup]
+2026-12-22T14:32:28.8499912Z ##[group]Run bazel fetch //...
+2026-12-22T14:32:28.8500167Z [36;1mbazel fetch //...[0m
+2026-12-22T14:32:28.8506677Z shell: C:\Program Files\Git\bin\bash.EXE --noprofile --norc -e -o pipefail ***0***
+2026-12-22T14:32:28.8506956Z env:
+2026-12-22T14:32:28.8507119Z   BAZEL_LLVM: C:\Program Files\LLVM
+2026-12-22T14:32:28.8507811Z   MSYS2_ARG_CONV_EXCL: *
+2026-12-22T14:32:28.8507996Z   USE_BAZEL_VERSION: 9.3.3
+2026-12-22T14:32:28.8509368Z   BAZELISK_GITHUB_TOKEN: ***
+2026-12-22T14:32:28.8509554Z ##[endgroup]
+2026-12-22T14:33:10.9083562Z ##[group]Run bazel test ... --config=windows-msvc --cxxopt=/std:c++20 --host_cxxopt=/std:c++20 --compilation_mode=dbg 
+2026-12-22T14:33:10.9084129Z [36;1mbazel test ... --config=windows-msvc --cxxopt=/std:c++20 --host_cxxopt=/std:c++20 --compilation_mode=dbg [0m
+2026-12-22T14:33:10.9091834Z shell: C:\Program Files\Git\bin\bash.EXE --noprofile --norc -e -o pipefail ***0***
+2026-12-22T14:33:10.9092114Z env:
+2026-12-22T14:33:10.9092456Z   BAZEL_LLVM: C:\Program Files\LLVM
+2026-12-22T14:33:10.9092744Z   MSYS2_ARG_CONV_EXCL: *
+2026-12-22T14:33:10.9092926Z   USE_BAZEL_VERSION: 9.3.3
+2026-12-22T14:33:10.9094245Z   BAZELISK_GITHUB_TOKEN: ***
+2026-12-22T14:33:10.9094442Z ##[endgroup]
+2026-12-22T14:33:21.3792928Z cl : Command line warning D9025 : overriding '/std:c++17' with '/std:c++20'
+2026-12-22T14:33:21.3793591Z (14:33:21) INFO: From Compiling absl/hash/internal/canonical_hash_test.cc:
+2026-12-22T14:33:21.3794124Z cl : Command line warning D9025 : overriding '/std:c++17' with '/std:c++20'
+2026-12-22T14:33:21.3795198Z (14:33:21) INFO: From Compiling absl/debugging/internal/decode_rust_punycode_test.cc:
+2026-12-22T14:33:21.3795739Z cl : Command line warning D9025 : overriding '/std:c++17' with '/std:c++20'
+2026-12-22T14:33:21.3816939Z (14:33:21) INFO: From Compiling absl/container/internal/compressed_tuple_test.cc:
+2026-12-22T14:33:21.3817495Z cl : Command line warning D9025 : overriding '/std:c++17' with '/std:c++20'
+2026-12-22T14:33:21.6475263Z (14:33:21) [2,020 / 2,325] 59 / 253 tests; Compiling absl/base/internal/preprocessor_test.cc; 4s local, remote-cache ... (32 actions, 3 running)
+2026-12-22T14:33:22.6497383Z (14:33:22) [2,115 / 2,328] 91 / 253 tests; Compiling absl/base/internal/preprocessor_test.cc; 5s local, remote-cache ... (32 actions, 1 running)
+2026-12-22T14:33:23.6502824Z (14:33:23) [2,230 / 2,328] 181 / 253 tests; Compiling absl/base/internal/preprocessor_test.cc; 6s local, remote-cache ... (32 actions, 1 running)
+2026-12-22T14:33:24.6493018Z (14:33:24) ERROR: C:/a/abseil-cpp/abseil-cpp/absl/base/BUILD.bazel:527:8: Compiling absl/base/internal/preprocessor_test.cc failed: (Exit 2): cl.exe failed: error executing CppCompile command (from cc_test rule target //absl/base:preprocessor_test) C:\Program Files\Microsoft Visual Studio\2022\Enterprise\VC\Tools\MSVC\14.44.35207\bin\HostX64\x64\cl.exe @bazel-out/x64_windows-dbg/bin/absl/base/_objs/preprocessor_test/preprocessor_test.obj.params
+2026-12-22T14:33:24.6494207Z cl : Command line warning D9025 : overriding '/std:c++17' with '/std:c++20'
+2026-12-22T14:33:24.6494587Z absl/base/internal/preprocessor_test.cc(195): error C2220: the following warning is treated as an error
+2026-12-22T14:33:24.6495054Z absl/base/internal/preprocessor_test.cc(195): warning C4003: not enough arguments for function-like macro invocation 'PP_TWO_PARAMS'
+2026-12-22T14:33:24.6495553Z absl/base/internal/preprocessor_test.cc(198): warning C4003: not enough arguments for function-like macro invocation 'PP_TWO_PARAMS'
+2026-12-22T14:33:24.6496037Z absl/base/internal/preprocessor_test.cc(201): warning C4003: not enough arguments for function-like macro invocation 'PP_TWO_PARAMS'
+2026-12-22T14:33:24.6565000Z (14:33:24) [2,328 / 2,328] 253 / 253 tests, 1 failed; no actions running
+2026-12-22T14:33:24.6642846Z (14:33:24) INFO: Build succeeded for only 252 of 253 top-level targets
+2026-12-22T14:33:24.6653035Z (14:33:24) INFO: Found 253 test targets...
+2026-12-22T14:33:24.6889387Z (14:33:24) INFO: Elapsed time: 13.635s, Critical Path: 7.83s
+2026-12-22T14:33:24.6889727Z (14:33:24) INFO: 2325 processes: 1208 remote cache hit, 1120 internal.
+2026-12-22T14:33:24.6890218Z (14:33:24) ERROR: Build did NOT complete successfully
+2026-12-22T14:33:24.6926105Z //absl/algorithm:algorithm_test                                 (cached) PASSED in 0.1s
+2026-12-22T14:33:24.6928674Z //absl/algorithm:container_test                                 (cached) PASSED in 1.3s
+2026-12-22T14:33:24.6929229Z //absl/base:atomic_hook_test                                    (cached) PASSED in 0.1s
+2026-12-22T14:33:24.6929748Z //absl/base:attributes_test                                     (cached) PASSED in 0.1s
+2026-12-22T14:33:24.7127848Z //absl/time/internal/cctz:time_zone_name_win_test               (cached) PASSED in 0.1s
+2026-12-22T14:33:24.7128183Z //absl/time/internal/cctz:time_zone_posix_test                  (cached) PASSED in 4.5s
+2026-12-22T14:33:24.7128499Z //absl/types:any_span_test                                      (cached) PASSED in 1.8s
+2026-12-22T14:33:24.7128799Z //absl/types:compare_test                                       (cached) PASSED in 0.6s
+2026-12-22T14:33:24.7129259Z //absl/types:optional_ref_test                                  (cached) PASSED in 0.1s
+2026-12-22T14:33:24.7129577Z //absl/types:source_location_test                               (cached) PASSED in 0.1s
+2026-12-22T14:33:24.7129877Z //absl/types:span_test                                          (cached) PASSED in 0.1s
+2026-12-22T14:33:24.7130172Z //absl/types:variant_test                                       (cached) PASSED in 0.1s
+2026-12-22T14:33:24.7130478Z //absl/base:preprocessor_test                                   FAILED TO BUILD
+2026-12-22T14:33:24.7130668Z 
+2026-12-22T14:33:24.7130793Z Executed 0 out of 253 tests: 252 tests pass and 1 fails to build.
+2026-12-22T14:33:24.7131210Z There were tests whose specified size is too big. Use the --test_verbose_timeout_warnings command line option to see which ones these are.
+2026-12-22T14:33:24.7319445Z ##[error]Process completed with exit code 1.
+2026-12-22T14:33:24.7463578Z Post job cleanup.
+2026-12-22T14:33:24.9125020Z Post job cleanup.
+2026-12-22T14:33:25.0113498Z [command]"C:\Program Files\Git\bin\git.exe" version
+2026-12-22T14:33:25.0297179Z git version 2.56.1.windows.2
+2026-12-22T14:33:25.0333580Z Temporarily overriding HOME='C:\a\_temp\39b24139-fde3-4868-92f9-c3dd90d7b289' before making global git config changes
+2026-12-22T14:33:25.0334011Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-22T14:33:25.0339532Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory C:\a\abseil-cpp\abseil-cpp
+2026-12-22T14:33:25.0529347Z Removing SSH command configuration
+2026-12-22T14:33:25.0534981Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-22T14:33:25.0724471Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-22T14:33:25.3158877Z Removing HTTP extra header
+2026-12-22T14:33:25.3165626Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-22T14:33:25.7275069Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-86e40dd1-1b7a-4907-ac71-04c7efd5f510.config
+2026-12-22T14:33:25.7460423Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-22T14:33:25.9794524Z Removing credentials config 'C:\a\_temp\git-credentials-86e40dd1-1b7a-4907-ac71-04c7efd5f510.config'
+2026-12-22T14:33:25.9941440Z Cleaning up orphan processes
+2026-12-22T14:33:26.0072209Z Terminate orphan process: pid (2704) (java)

@@ -1,0 +1,32 @@
+… [47 lines elided] …
+  2 failing
+  1) no-invalid-this
+       valid
+         (obj.foo<string>) = function () { return this; };:
+      AssertionError [ERR_ASSERTION]: A fatal parsing error occurred: Parsing error: The left-hand side of an assignment expression must be a variable or a property access.
+      + expected - actual
+      -false
+      +true
+      roughly at RuleTester.run.valid[105] (/home/runner/work/eslint/eslint/tests/lib/rules/no-invalid-this.js:1452)
+      roughly at RuleTester.run.valid (/home/runner/work/eslint/eslint/tests/lib/rules/no-invalid-this.js:997)
+      at RuleTester.run (tests/lib/rules/no-invalid-this.js:996:22)
+      at runRuleForItem (lib/rule-tester/rule-tester.js:1336:4)
+      at testValidTemplate (lib/rule-tester/rule-tester.js:1392:19)
+      at Context.<anonymous> (lib/rule-tester/rule-tester.js:1940:10)
+      at process.processImmediate (node:internal/timers:574:21)
+  2) no-invalid-this
+       invalid
+         (foo<string>) = function () { return this; };:
+      AssertionError [ERR_ASSERTION]: A fatal parsing error occurred: Parsing error: The left-hand side of an assignment expression must be a variable or a property access.
+      + expected - actual
+      -false
+      +true
+      roughly at RuleTester.run.invalid[78] (unknown source)
+      roughly at RuleTester.run.invalid (/home/runner/work/eslint/eslint/tests/lib/rules/no-invalid-this.js:1500)
+      at RuleTester.run (tests/lib/rules/no-invalid-this.js:996:22)
+      at runRuleForItem (lib/rule-tester/rule-tester.js:1336:4)
+      at testInvalidTemplate (lib/rule-tester/rule-tester.js:1458:19)
+      at Context.<anonymous> (lib/rule-tester/rule-tester.js:1981:10)
+      at process.processImmediate (node:internal/timers:574:21)
+=============================== Coverage summary ===============================
+… [23 lines elided] …

@@ -1,0 +1,133 @@
+﻿2026-12-22T22:15:59.5907390Z Current runner version: '2.338.2'
+2026-12-22T22:15:59.5944710Z ##[group]Runner Image Provisioner
+2026-12-22T22:15:59.5946240Z Hosted Compute Agent
+2026-12-22T22:15:59.5947270Z Version: 20261207.648
+2026-12-22T22:15:59.5948500Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+2026-12-22T22:15:59.5949760Z Build Date: 2026-12-07T12:11:09Z
+2026-12-22T22:15:59.5950920Z Worker ID: {172b8dca-67f8-4db2-8033-bf01b0aa5956}
+2026-12-22T22:15:59.5952370Z Region: westus
+2026-12-22T22:15:59.5953420Z Cloud: MacCloud
+2026-12-22T22:15:59.5954450Z ##[endgroup]
+2026-12-22T22:15:59.5957190Z ##[group]Operating System
+2026-12-22T22:15:59.5958450Z macOS
+2026-12-22T22:16:01.3608510Z ##[group]Run actions/checkout@v7
+2026-12-22T22:16:01.3641870Z ##[endgroup]
+2026-12-22T22:16:09.5335960Z ##[group]Run sudo xcode-select -s /Applications/Xcode_26.2.app
+2026-12-22T22:16:09.5420780Z ##[endgroup]
+2026-12-22T22:16:09.6829600Z ##[group]Run for i in {1..5}; do
+2026-12-22T22:16:09.6874010Z ##[endgroup]
+2026-12-22T22:16:15.7120110Z ##[group]Run ./.github/workflows/scripts/common/name-artifacts.sh
+2026-12-22T22:16:15.7722330Z ##[endgroup]
+2026-12-22T22:16:16.0740420Z ##[group]Run if ! brew install ccache nasm; then
+2026-12-22T22:16:16.0940780Z ##[endgroup]
+2026-12-22T22:16:42.8370450Z ##[group]Run actions/cache@v6
+2026-12-22T22:16:42.8403750Z ##[endgroup]
+2026-12-22T22:16:47.0069600Z ##[group]Run cd bin/resources
+2026-12-22T22:16:47.1171710Z ##[endgroup]
+2026-12-22T22:16:47.9959150Z ##[group]Run echo "timestamp=$(date -u "+%Y-%m-%d-%H;%M;%S")" >> $GITHUB_OUTPUT
+2026-12-22T22:16:48.0008170Z ##[endgroup]
+2026-12-22T22:16:48.0664320Z ##[group]Run actions/cache@v6
+2026-12-22T22:16:48.0675560Z ##[endgroup]
+2026-12-22T22:16:51.5192200Z ##[group]Run cmake -DCMAKE_PREFIX_PATH="$HOME/deps" \
+2026-12-22T22:16:51.5193370Z [36;1mcmake -DCMAKE_PREFIX_PATH="$HOME/deps" \[0m
+2026-12-22T22:16:51.5194910Z [36;1m      -DCMAKE_BUILD_TYPE=Release \[0m
+2026-12-22T22:16:51.5195830Z [36;1m      -DCMAKE_OSX_ARCHITECTURES="x86_64" \[0m
+2026-12-22T22:16:51.5226610Z [36;1m      -DDISABLE_ADVANCE_SIMD=ON \[0m
+2026-12-22T22:16:51.5227770Z [36;1m      -DCMAKE_INTERPROCEDURAL_OPTIMIZATION=ON \[0m
+2026-12-22T22:16:51.5228470Z [36;1m      -DUSE_LINKED_FFMPEG=ON \[0m
+2026-12-22T22:16:51.5229220Z [36;1m      -DCMAKE_C_COMPILER_LAUNCHER=ccache \[0m
+2026-12-22T22:16:51.5229940Z [36;1m      -DCMAKE_CXX_COMPILER_LAUNCHER=ccache \[0m
+2026-12-22T22:16:51.5230770Z [36;1m      -DCMAKE_DISABLE_PRECOMPILE_HEADERS=ON \[0m
+2026-12-22T22:16:51.5231450Z [36;1m      -B build .[0m
+2026-12-22T22:16:51.5294110Z shell: /bin/bash -e {0}
+2026-12-22T22:16:51.5294690Z env:
+2026-12-22T22:16:51.5295310Z   POWERSHELL_TELEMETRY_OPTOUT: 1
+2026-12-22T22:16:51.5296130Z   CCACHE_BASEDIR: /Users/runner/work/pcsx2/pcsx2
+2026-12-22T22:16:51.5296980Z   CCACHE_DIR: /Users/runner/work/pcsx2/pcsx2/.ccache
+2026-12-22T22:16:51.5297710Z   CCACHE_COMPRESS: true
+2026-12-22T22:16:51.5298270Z   CCACHE_COMPRESSLEVEL: 9
+2026-12-22T22:16:51.5298830Z   CCACHE_MAXSIZE: 100M
+2026-12-22T22:16:51.5299430Z   SIGN_KEY: 
+2026-12-22T22:16:51.5299860Z ##[endgroup]
+2026-12-22T22:17:13.0645000Z ##[group]Run ccache -p
+2026-12-22T22:17:13.0645630Z [36;1mccache -p[0m
+2026-12-22T22:17:13.0645930Z [36;1mccache -s[0m
+2026-12-22T22:17:13.0646220Z [36;1mccache -z[0m
+2026-12-22T22:17:13.0646610Z [36;1mmake -j$(getconf _NPROCESSORS_ONLN) # macOS doesn't use make install[0m
+2026-12-22T22:17:13.0647130Z [36;1mccache -s[0m
+2026-12-22T22:17:13.0647540Z [36;1m# Ensure there's no global constructors in multi-isa files[0m
+2026-12-22T22:17:13.0648030Z [36;1mfor dir in */CMakeFiles/GS-{avx,avx2}.dir; do[0m
+2026-12-22T22:17:13.0648440Z [36;1m  if find "$dir" -name "*.o" | xargs nm | grep _GLOBAL_; then[0m
+2026-12-22T22:17:13.0650610Z [36;1m    echo "::error::Multi-isa files must not have global constructors!"[0m
+2026-12-22T22:17:13.0651120Z [36;1m    exit 1[0m
+2026-12-22T22:17:13.0652240Z [36;1m  fi[0m
+2026-12-22T22:17:13.0653980Z [36;1mdone[0m
+2026-12-22T22:17:13.1085660Z shell: /bin/bash -e {0}
+2026-12-22T22:17:13.1086830Z env:
+2026-12-22T22:17:13.1087670Z   POWERSHELL_TELEMETRY_OPTOUT: 1
+2026-12-22T22:17:13.1088540Z   CCACHE_BASEDIR: /Users/runner/work/pcsx2/pcsx2
+2026-12-22T22:17:13.1089490Z   CCACHE_DIR: /Users/runner/work/pcsx2/pcsx2/.ccache
+2026-12-22T22:17:13.1090480Z   CCACHE_COMPRESS: true
+2026-12-22T22:17:13.1091200Z   CCACHE_COMPRESSLEVEL: 9
+2026-12-22T22:17:13.1091800Z   CCACHE_MAXSIZE: 100M
+2026-12-22T22:17:13.1092480Z   SIGN_KEY: 
+2026-12-22T22:17:13.1093280Z ##[endgroup]
+2026-12-22T22:17:24.7796750Z [ 45%] Generating pcsx2-qt_it-IT.qm
+2026-12-22T22:17:25.0142320Z Updating '/Users/runner/work/pcsx2/pcsx2/build/pcsx2-qt/pcsx2-qt_it-IT.qm'...
+2026-12-22T22:17:25.0243720Z     Generated 5049 translation(s) (5049 finished and 0 unfinished)
+2026-12-22T22:17:25.0345370Z Updating '/Users/runner/work/pcsx2/pcsx2/build/pcsx2-qt/pcsx2-qt_id-ID.qm'...
+2026-12-22T22:17:25.0461240Z     Generated 5049 translation(s) (5049 finished and 0 unfinished)
+2026-12-22T22:17:25.0570790Z [ 45%] Generating pcsx2-qt_ja-JP.qm
+2026-12-22T22:17:25.0675540Z [ 45%] Generating pcsx2-qt_ka-GE.qm
+2026-12-22T22:17:25.3086810Z Updating '/Users/runner/work/pcsx2/pcsx2/build/pcsx2-qt/pcsx2-qt_ja-JP.qm'...
+2026-12-22T22:17:25.3266210Z     Generated 5049 translation(s) (3712 finished and 1337 unfinished)
+2026-12-22T22:17:25.3437110Z [ 45%] Generating pcsx2-qt_ko-KR.qm
+2026-12-22T22:17:25.3624060Z Updating '/Users/runner/work/pcsx2/pcsx2/build/pcsx2-qt/pcsx2-qt_ka-GE.qm'...
+2026-12-22T22:17:25.3726910Z In file included from ../../common/HTTPDownloaderCurl.cpp:4:
+2026-12-22T22:17:25.3728670Z     Generated 5049 translation(s) (367 finished and 4682 unfinished)
+2026-12-22T22:17:25.3828890Z ../../common/HTTPDownloaderCurl.h:21:7: error: virtual function 'WaitForEvent' has a different return type ('bool') than the function it overrides (which has return type 'void')
+2026-12-22T22:17:25.3933860Z    21 |         bool WaitForEvent(int timeout_milliseconds) override;
+2026-12-22T22:17:25.3934220Z [ 45%] Generating pcsx2-qt_lt-LT.qm
+2026-12-22T22:17:25.4036080Z       |         ~~~~ ^
+2026-12-22T22:17:25.4036880Z [ 45%] Generating pcsx2-qt_lv-LV.qm
+2026-12-22T22:17:25.4143180Z ../../common/HTTPDownloader.h:80:15: note: overridden virtual function is here
+2026-12-22T22:17:25.4245180Z    80 |         virtual void WaitForEvent(int timeout_milliseconds = DEFAULT_POLL_INTERVAL) = 0;
+2026-12-22T22:17:25.4347610Z       |                 ~~~~ ^
+2026-12-22T22:17:25.4463090Z 1 error generated.
+2026-12-22T22:17:25.4579380Z make[2]: *** [common/CMakeFiles/common.dir/HTTPDownloaderCurl.cpp.o] Error 1
+2026-12-22T22:17:25.4679920Z make[1]: *** [common/CMakeFiles/common.dir/all] Error 2
+2026-12-22T22:17:25.4782410Z make[1]: *** Waiting for unfinished jobs....
+2026-12-22T22:17:25.6048260Z Updating '/Users/runner/work/pcsx2/pcsx2/build/pcsx2-qt/pcsx2-qt_ko-KR.qm'...
+2026-12-22T22:17:25.6149760Z     Generated 5049 translation(s) (4548 finished and 501 unfinished)
+2026-12-22T22:17:25.6358330Z [ 46%] Generating pcsx2-qt_nl-NL.qm
+2026-12-22T22:17:25.6490840Z Updating '/Users/runner/work/pcsx2/pcsx2/build/pcsx2-qt/pcsx2-qt_lt-LT.qm'...
+2026-12-22T22:17:26.7558470Z Removed plural forms as the target language has less forms.
+2026-12-22T22:17:26.7660850Z If this sounds wrong, possibly the target language is not set or recognized.
+2026-12-22T22:17:26.7763690Z     Generated 5049 translation(s) (2410 finished and 2639 unfinished)
+2026-12-22T22:17:26.7866360Z [ 47%] Generating pcsx2-qt_zh-TW.qm
+2026-12-22T22:17:26.9360620Z Updating '/Users/runner/work/pcsx2/pcsx2/build/pcsx2-qt/pcsx2-qt_zh-CN.qm'...
+2026-12-22T22:17:26.9460950Z     Generated 5049 translation(s) (5049 finished and 0 unfinished)
+2026-12-22T22:17:26.9563670Z Updating '/Users/runner/work/pcsx2/pcsx2/build/pcsx2-qt/pcsx2-qt_vi-VN.qm'...
+2026-12-22T22:17:26.9666190Z     Generated 5049 translation(s) (57 finished and 4992 unfinished)
+2026-12-22T22:17:27.0004520Z Updating '/Users/runner/work/pcsx2/pcsx2/build/pcsx2-qt/pcsx2-qt_zh-TW.qm'...
+2026-12-22T22:17:27.0106070Z     Generated 5049 translation(s) (2308 finished and 2741 unfinished)
+2026-12-22T22:17:27.0268230Z make: *** [all] Error 2
+2026-12-22T22:17:27.0268890Z [ 47%] Built target Pcsx2_lrelease
+2026-12-22T22:17:27.0375630Z ##[error]Process completed with exit code 2.
+2026-12-22T22:17:27.0660200Z Post job cleanup.
+2026-12-22T22:17:27.5347420Z [command]/opt/homebrew/bin/git version
+2026-12-22T22:17:27.5649530Z git version 2.56.1
+2026-12-22T22:17:27.6184830Z Copying '/Users/runner/.gitconfig' to '/Users/runner/work/_temp/ef3d4987-f2e3-4f54-942e-4cc72d139c65/.gitconfig'
+2026-12-22T22:17:27.6288000Z Temporarily overriding HOME='/Users/runner/work/_temp/ef3d4987-f2e3-4f54-942e-4cc72d139c65' before making global git config changes
+2026-12-22T22:17:27.6390590Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-22T22:17:27.6492300Z [command]/opt/homebrew/bin/git config --global --add safe.directory /Users/runner/work/pcsx2/pcsx2
+2026-12-22T22:17:27.6781780Z Removing SSH command configuration
+2026-12-22T22:17:27.6882950Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-22T22:17:27.7189430Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-22T22:17:27.8640320Z Removing HTTP extra header
+2026-12-22T22:17:27.8742170Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-22T22:17:28.3843930Z /github/runner_temp/git-credentials-c577683a-c236-4c61-bafd-21e94990213c.config
+2026-12-22T22:17:28.4127330Z [command]/opt/homebrew/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-c577683a\-c236\-4c61\-bafd\-21e94990213c\.config
+2026-12-22T22:17:28.4432450Z [command]/opt/homebrew/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-22T22:17:28.4738180Z Removing credentials config '/Users/runner/work/_temp/git-credentials-c577683a-c236-4c61-bafd-21e94990213c.config'
+2026-12-22T22:17:28.5136080Z Cleaning up orphan processes

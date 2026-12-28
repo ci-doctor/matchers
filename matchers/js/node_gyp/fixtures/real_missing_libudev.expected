@@ -1,0 +1,17 @@
+… [52 lines elided] …
+npm ERR! ../native/src/key_injector.cpp:69:8: warning: ignoring return value of ‘ssize_t write(int, const void*, size_t)’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+npm ERR!    69 |   write(fd_, &ev, sizeof(ev));
+npm ERR!       |   ~~~~~^~~~~~~~~~~~~~~~~~~~~~
+npm ERR! ../native/src/keyboard_reader.cpp: In member function ‘void KeyboardReader::DoStop()’:
+npm ERR! ../native/src/keyboard_reader.cpp:47:44: warning: ignoring return value of ‘ssize_t write(int, const void*, size_t)’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+npm ERR!    47 |   if (cancel_wfd_ >= 0) { char c = 1; write(cancel_wfd_, &c, 1); }
+npm ERR!       |                                       ~~~~~^~~~~~~~~~~~~~~~~~~~
+npm ERR! ../native/src/udev_keyboard.cpp:5:10: fatal error: libudev.h: No such file or directory
+npm ERR!     5 | #include <libudev.h>
+npm ERR!       |          ^~~~~~~~~~~
+npm ERR! compilation terminated.
+npm ERR! make: *** [drm_backend.target.mk:158: Release/obj.target/drm_backend/native/src/udev_keyboard.o] Error 1
+npm ERR! gyp ERR! build error 
+npm ERR! gyp ERR! stack Error: `make` failed with exit code: 2
+npm ERR! gyp ERR! stack at ChildProcess.<anonymous> (/home/user/react-drm-for-touchbar/node_modules/node-gyp/lib/build.js:219:23)
+… [9 lines elided] …

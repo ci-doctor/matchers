@@ -1,0 +1,298 @@
+﻿2026-12-24T06:47:07.3480065Z Current runner version: '2.338.2'
+2026-12-24T06:47:07.3504324Z ##[group]Runner Image Provisioner
+2026-12-24T06:47:07.3505634Z Hosted Compute Agent
+2026-12-24T06:47:07.3506248Z Version: 20261207.648
+2026-12-24T06:47:07.3506962Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+2026-12-24T06:47:07.3507743Z Build Date: 2026-12-07T12:11:09Z
+2026-12-24T06:47:07.3508422Z Worker ID: {20f379d1-bfd8-4ab1-80bf-8b1de5b1b425}
+2026-12-24T06:47:07.3509177Z Region: westus
+2026-12-24T06:47:07.3509727Z Cloud: Azure
+2026-12-24T06:47:07.3510268Z ##[endgroup]
+2026-12-24T06:47:07.3511848Z ##[group]Operating System
+2026-12-24T06:47:07.3512477Z Ubuntu
+2026-12-24T06:47:07.3513042Z 26.04.1
+2026-12-24T06:47:07.3513566Z LTS
+2026-12-24T06:47:17.1591804Z ##[group]Run make test PYTEST_EXTRA=-q
+2026-12-24T06:47:17.1592177Z [36;1mmake test PYTEST_EXTRA=-q[0m
+2026-12-24T06:47:17.1629144Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-24T06:47:17.1629541Z env:
+2026-12-24T06:47:17.1629762Z   UV_FROZEN: true
+2026-12-24T06:47:17.1630003Z   UV_NO_SYNC: true
+2026-12-24T06:47:17.1630335Z   UV_PYTHON_INSTALL_DIR: /home/runner/work/_temp/uv-python-dir
+2026-12-24T06:47:17.1630736Z   UV_PYTHON: 3.11
+2026-12-24T06:47:17.1631031Z   UV_CACHE_DIR: /home/runner/work/_temp/setup-uv-cache
+2026-12-24T06:47:17.1631397Z ##[endgroup]
+2026-12-24T06:47:37.4144718Z ........................................................................ [ 57%]
+2026-12-24T06:47:37.6869591Z ........................................................................ [ 59%]
+2026-12-24T06:47:37.8816184Z ....................................................x................x.. [ 62%]
+2026-12-24T06:47:38.0858471Z ........................................................................ [ 64%]
+2026-12-24T06:47:38.2576181Z ..................x...........................s......................... [ 66%]
+2026-12-24T06:47:38.4123425Z ........................................................................ [ 68%]
+2026-12-24T06:47:38.5735501Z ........................................................................ [ 71%]
+2026-12-24T06:47:38.7872647Z ........................................................................ [ 73%]
+2026-12-24T06:47:38.9918424Z ..............................................................X......... [ 75%]
+2026-12-24T06:47:39.1333921Z ......x................................................................. [ 78%]
+2026-12-24T06:47:39.2740328Z ........................................................................ [ 80%]
+2026-12-24T06:47:39.4304905Z ........................................................................ [ 82%]
+2026-12-24T06:47:39.5410014Z .....ssssss.sssss....................................................... [ 85%]
+2026-12-24T06:47:39.6660692Z ..............x...x..................................................... [ 87%]
+2026-12-24T06:47:39.8255719Z ........................................................................ [ 89%]
+2026-12-24T06:47:39.9886426Z ........................................................................ [ 91%]
+2026-12-24T06:47:40.2627366Z ........................................................................ [ 94%]
+2026-12-24T06:47:40.5753725Z ........................................................................ [ 96%]
+2026-12-24T06:47:40.9197935Z ........................................................................ [ 98%]
+2026-12-24T06:47:41.8290940Z ....................................                                     [100%]
+2026-12-24T06:47:41.8291845Z =================================== FAILURES ===================================
+2026-12-24T06:47:41.8292595Z ____________________________ test_rate_limit_invoke ____________________________
+2026-12-24T06:47:41.8293726Z [gw1] linux -- Python 3.11.18 /home/runner/work/langchain/langchain/libs/core/.venv/bin/python
+2026-12-24T06:47:41.8294569Z 
+2026-12-24T06:47:41.8294832Z     def test_rate_limit_invoke() -> None:
+2026-12-24T06:47:41.8295702Z         """Add rate limiter."""
+2026-12-24T06:47:41.8296292Z         model = GenericFakeChatModel(
+2026-12-24T06:47:41.8297006Z             messages=iter(["hello", "world"]),
+2026-12-24T06:47:41.8297690Z             rate_limiter=InMemoryRateLimiter(
+2026-12-24T06:47:41.8298421Z                 requests_per_second=20,
+2026-12-24T06:47:41.8298805Z                 check_every_n_seconds=0.1,
+2026-12-24T06:47:41.8299183Z                 max_bucket_size=10,
+2026-12-24T06:47:41.8299661Z                 # At 20 requests per second we see a refresh every 0.05 seconds
+2026-12-24T06:47:41.8300372Z             ),
+2026-12-24T06:47:41.8300801Z         )
+2026-12-24T06:47:41.8301083Z         tic = time.time()
+2026-12-24T06:47:41.8301426Z         model.invoke("foo")
+2026-12-24T06:47:41.8301766Z         toc = time.time()
+2026-12-24T06:47:41.8302254Z         # Should be larger than check every n seconds since the token bucket starts
+2026-12-24T06:47:41.8302802Z         # with 0 tokens.
+2026-12-24T06:47:41.8303126Z >       assert 0.10 < toc - tic < 0.15
+2026-12-24T06:47:41.8303553Z E       assert 0.1 < (1798094847.2061965 - 1798094847.155593)
+2026-12-24T06:47:41.8303877Z 
+2026-12-24T06:47:41.8304224Z tests/unit_tests/language_models/chat_models/test_rate_limiting.py:35: AssertionError
+2026-12-24T06:47:41.8304964Z ___________________________ test_rate_limit_ainvoke ____________________________
+2026-12-24T06:47:41.8305954Z [gw1] linux -- Python 3.11.18 /home/runner/work/langchain/langchain/libs/core/.venv/bin/python
+2026-12-24T06:47:41.8306479Z 
+2026-12-24T06:47:41.8306646Z     async def test_rate_limit_ainvoke() -> None:
+2026-12-24T06:47:41.8307049Z         """Add rate limiter."""
+2026-12-24T06:47:41.8307518Z         model = GenericFakeChatModel(
+2026-12-24T06:47:41.8307826Z             messages=iter(["hello", "world", "!"]),
+2026-12-24T06:47:41.8308137Z             rate_limiter=InMemoryRateLimiter(
+2026-12-24T06:47:41.8308461Z                 requests_per_second=20,
+2026-12-24T06:47:41.8308726Z                 check_every_n_seconds=0.1,
+2026-12-24T06:47:41.8308991Z                 max_bucket_size=10,
+2026-12-24T06:47:41.8309316Z                 # At 20 requests per second we see a refresh every 0.05 seconds
+2026-12-24T06:47:41.8309651Z             ),
+2026-12-24T06:47:41.8309831Z         )
+2026-12-24T06:47:41.8310017Z         tic = time.time()
+2026-12-24T06:47:41.8310249Z         await model.ainvoke("foo")
+2026-12-24T06:47:41.8310493Z         toc = time.time()
+2026-12-24T06:47:41.8310831Z         # Should be larger than check every n seconds since the token bucket starts
+2026-12-24T06:47:41.8311202Z         # with 0 tokens.
+2026-12-24T06:47:41.8311429Z >       assert 0.1 < toc - tic < 0.2
+2026-12-24T06:47:41.8311727Z E       assert 0.1 < (1798094847.3507328 - 1798094847.299676)
+2026-12-24T06:47:41.8311948Z 
+2026-12-24T06:47:41.8312195Z tests/unit_tests/language_models/chat_models/test_rate_limiting.py:61: AssertionError
+2026-12-24T06:47:41.8312698Z ____________________________ test_rate_limit_stream ____________________________
+2026-12-24T06:47:41.8313209Z [gw1] linux -- Python 3.11.18 /home/runner/work/langchain/langchain/libs/core/.venv/bin/python
+2026-12-24T06:47:41.8313572Z 
+2026-12-24T06:47:41.8313682Z     def test_rate_limit_stream() -> None:
+2026-12-24T06:47:41.8313958Z         """Test rate limit by stream."""
+2026-12-24T06:47:41.8314241Z         model = GenericFakeChatModel(
+2026-12-24T06:47:41.8314572Z             messages=iter(["hello world", "hello world", "hello world"]),
+2026-12-24T06:47:41.8314939Z             rate_limiter=InMemoryRateLimiter(
+2026-12-24T06:47:41.8315594Z                 requests_per_second=20,
+2026-12-24T06:47:41.8315864Z                 check_every_n_seconds=0.1,
+2026-12-24T06:47:41.8316130Z                 max_bucket_size=10,
+2026-12-24T06:47:41.8316457Z                 # At 20 requests per second we see a refresh every 0.05 seconds
+2026-12-24T06:47:41.8316787Z             ),
+2026-12-24T06:47:41.8316976Z         )
+2026-12-24T06:47:41.8317156Z         # Check astream
+2026-12-24T06:47:41.8317370Z         tic = time.time()
+2026-12-24T06:47:41.8317608Z         response = list(model.stream("foo"))
+2026-12-24T06:47:41.8317968Z         assert [msg.content for msg in response] == ["hello", " ", "world"]
+2026-12-24T06:47:41.8318316Z         toc = time.time()
+2026-12-24T06:47:41.8318796Z         # Should be larger than check every n seconds since the token bucket starts
+2026-12-24T06:47:41.8319184Z >       assert 0.1 < toc - tic < 0.2
+2026-12-24T06:47:41.8319479Z E       assert 0.1 < (1798094847.6250684 - 1798094847.5742917)
+2026-12-24T06:47:41.8319714Z 
+2026-12-24T06:47:41.8319962Z tests/unit_tests/language_models/chat_models/test_rate_limiting.py:130: AssertionError
+2026-12-24T06:47:41.8320477Z ___________________________ test_rate_limit_astream ____________________________
+2026-12-24T06:47:41.8320986Z [gw1] linux -- Python 3.11.18 /home/runner/work/langchain/langchain/libs/core/.venv/bin/python
+2026-12-24T06:47:41.8321331Z 
+2026-12-24T06:47:41.8321452Z     async def test_rate_limit_astream() -> None:
+2026-12-24T06:47:41.8321778Z         """Test rate limiting astream."""
+2026-12-24T06:47:41.8322056Z         model = GenericFakeChatModel(
+2026-12-24T06:47:41.8322392Z             messages=iter(["hello world", "hello world", "hello world"]),
+2026-12-24T06:47:41.8322756Z             rate_limiter=InMemoryRateLimiter(
+2026-12-24T06:47:41.8323043Z                 requests_per_second=20,
+2026-12-24T06:47:41.8323304Z                 check_every_n_seconds=0.1,
+2026-12-24T06:47:41.8323564Z                 max_bucket_size=10,
+2026-12-24T06:47:41.8323886Z                 # At 20 requests per second we see a refresh every 0.05 seconds
+2026-12-24T06:47:41.8324217Z             ),
+2026-12-24T06:47:41.8324391Z         )
+2026-12-24T06:47:41.8324683Z         # Check astream
+2026-12-24T06:47:41.8324901Z         tic = time.time()
+2026-12-24T06:47:41.8325381Z         response = [msg async for msg in model.astream("foo")]
+2026-12-24T06:47:41.8325790Z         assert [msg.content for msg in response] == ["hello", " ", "world"]
+2026-12-24T06:47:41.8326150Z         toc = time.time()
+2026-12-24T06:47:41.8326491Z         # Should be larger than check every n seconds since the token bucket starts
+2026-12-24T06:47:41.8326881Z >       assert 0.1 < toc - tic < 0.2
+2026-12-24T06:47:41.8327175Z E       assert 0.1 < (1798094847.6843262 - 1798094847.6328442)
+2026-12-24T06:47:41.8327412Z 
+2026-12-24T06:47:41.8327650Z tests/unit_tests/language_models/chat_models/test_rate_limiting.py:165: AssertionError
+2026-12-24T06:47:41.8328161Z _________________________ test_rate_limit_skips_cache __________________________
+2026-12-24T06:47:41.8328676Z [gw1] linux -- Python 3.11.18 /home/runner/work/langchain/langchain/libs/core/.venv/bin/python
+2026-12-24T06:47:41.8329032Z 
+2026-12-24T06:47:41.8329149Z     def test_rate_limit_skips_cache() -> None:
+2026-12-24T06:47:41.8329515Z         """Test that rate limiting does not rate limit cache look ups."""
+2026-12-24T06:47:41.8329870Z         cache = InMemoryCache()
+2026-12-24T06:47:41.8330123Z         model = GenericFakeChatModel(
+2026-12-24T06:47:41.8330406Z             messages=iter(["hello", "world", "!"]),
+2026-12-24T06:47:41.8330706Z             rate_limiter=InMemoryRateLimiter(
+2026-12-24T06:47:41.8330984Z                 requests_per_second=20,
+2026-12-24T06:47:41.8331245Z                 check_every_n_seconds=0.1,
+2026-12-24T06:47:41.8331516Z                 max_bucket_size=1,
+2026-12-24T06:47:41.8331834Z                 # At 20 requests per second we see a refresh every 0.05 seconds
+2026-12-24T06:47:41.8332163Z             ),
+2026-12-24T06:47:41.8332352Z             cache=cache,
+2026-12-24T06:47:41.8332557Z         )
+2026-12-24T06:47:41.8332723Z     
+2026-12-24T06:47:41.8332899Z         tic = time.time()
+2026-12-24T06:47:41.8333126Z         model.invoke("foo")
+2026-12-24T06:47:41.8333350Z         toc = time.time()
+2026-12-24T06:47:41.8333680Z         # Should be larger than check every n seconds since the token bucket starts
+2026-12-24T06:47:41.8334059Z         # with 0 tokens.
+2026-12-24T06:47:41.8334276Z >       assert 0.1 < toc - tic < 0.2
+2026-12-24T06:47:41.8334563Z E       assert 0.1 < (1798094847.7419066 - 1798094847.6912246)
+2026-12-24T06:47:41.8334779Z 
+2026-12-24T06:47:41.8335170Z tests/unit_tests/language_models/chat_models/test_rate_limiting.py:202: AssertionError
+2026-12-24T06:47:41.8335935Z ____________________ test_rate_limit_skips_cache_async[v0] _____________________
+2026-12-24T06:47:41.8336459Z [gw1] linux -- Python 3.11.18 /home/runner/work/langchain/langchain/libs/core/.venv/bin/python
+2026-12-24T06:47:41.8336807Z 
+2026-12-24T06:47:41.8336893Z output_version = 'v0'
+2026-12-24T06:47:41.8337030Z 
+2026-12-24T06:47:41.8337180Z     @pytest.mark.parametrize("output_version", ["v0", "v1"])
+2026-12-24T06:47:41.8337622Z     async def test_rate_limit_skips_cache_async(output_version: str) -> None:
+2026-12-24T06:47:41.8338072Z         """Test that rate limiting does not rate limit cache look ups."""
+2026-12-24T06:47:41.8338423Z         cache = InMemoryCache()
+2026-12-24T06:47:41.8338674Z         model = GenericFakeChatModel(
+2026-12-24T06:47:41.8338952Z             messages=iter(["hello", "world", "!"]),
+2026-12-24T06:47:41.8339253Z             rate_limiter=InMemoryRateLimiter(
+2026-12-24T06:47:41.8339624Z                 requests_per_second=20, check_every_n_seconds=0.1, max_bucket_size=1
+2026-12-24T06:47:41.8339991Z             ),
+2026-12-24T06:47:41.8340179Z             cache=cache,
+2026-12-24T06:47:41.8340415Z             output_version=output_version,
+2026-12-24T06:47:41.8340665Z         )
+2026-12-24T06:47:41.8340834Z     
+2026-12-24T06:47:41.8341015Z         tic = time.time()
+2026-12-24T06:47:41.8341273Z         await model.ainvoke("foo")
+2026-12-24T06:47:41.8341527Z         toc = time.time()
+2026-12-24T06:47:41.8341964Z         # Should be larger than check every n seconds since the token bucket starts
+2026-12-24T06:47:41.8342338Z         # with 0 tokens.
+2026-12-24T06:47:41.8342553Z >       assert 0.1 < toc - tic < 0.2
+2026-12-24T06:47:41.8342838Z E       assert 0.1 < (1798094847.8053305 - 1798094847.753924)
+2026-12-24T06:47:41.8343053Z 
+2026-12-24T06:47:41.8343300Z tests/unit_tests/language_models/chat_models/test_rate_limiting.py:265: AssertionError
+2026-12-24T06:47:41.8343807Z ____________________ test_rate_limit_skips_cache_async[v1] _____________________
+2026-12-24T06:47:41.8344326Z [gw1] linux -- Python 3.11.18 /home/runner/work/langchain/langchain/libs/core/.venv/bin/python
+2026-12-24T06:47:41.8344668Z 
+2026-12-24T06:47:41.8344757Z output_version = 'v1'
+2026-12-24T06:47:41.8344884Z 
+2026-12-24T06:47:41.8345250Z     @pytest.mark.parametrize("output_version", ["v0", "v1"])
+2026-12-24T06:47:41.8345725Z     async def test_rate_limit_skips_cache_async(output_version: str) -> None:
+2026-12-24T06:47:41.8346181Z         """Test that rate limiting does not rate limit cache look ups."""
+2026-12-24T06:47:41.8346532Z         cache = InMemoryCache()
+2026-12-24T06:47:41.8346783Z         model = GenericFakeChatModel(
+2026-12-24T06:47:41.8347064Z             messages=iter(["hello", "world", "!"]),
+2026-12-24T06:47:41.8347369Z             rate_limiter=InMemoryRateLimiter(
+2026-12-24T06:47:41.8347744Z                 requests_per_second=20, check_every_n_seconds=0.1, max_bucket_size=1
+2026-12-24T06:47:41.8348103Z             ),
+2026-12-24T06:47:41.8348290Z             cache=cache,
+2026-12-24T06:47:41.8348526Z             output_version=output_version,
+2026-12-24T06:47:41.8348774Z         )
+2026-12-24T06:47:41.8348945Z     
+2026-12-24T06:47:41.8349122Z         tic = time.time()
+2026-12-24T06:47:41.8349355Z         await model.ainvoke("foo")
+2026-12-24T06:47:41.8349599Z         toc = time.time()
+2026-12-24T06:47:41.8349930Z         # Should be larger than check every n seconds since the token bucket starts
+2026-12-24T06:47:41.8350307Z         # with 0 tokens.
+2026-12-24T06:47:41.8350527Z >       assert 0.1 < toc - tic < 0.2
+2026-12-24T06:47:41.8350819Z E       assert 0.1 < (1798094847.8682573 - 1798094847.8167179)
+2026-12-24T06:47:41.8351034Z 
+2026-12-24T06:47:41.8351276Z tests/unit_tests/language_models/chat_models/test_rate_limiting.py:265: AssertionError
+2026-12-24T06:47:41.8351746Z =============================== warnings summary ===============================
+2026-12-24T06:47:41.8352273Z tests/unit_tests/chat_history/test_chat_history.py::test_in_memory_history_initialization
+2026-12-24T06:47:41.8355295Z   /home/runner/work/langchain/langchain/libs/core/tests/unit_tests/chat_history/test_chat_history.py:25: LangChainDeprecationWarning: The class `InMemoryChatMessageHistory` was deprecated in LangChain 1.6.4 and will be removed in 2.0.0 See the short-term memory documentation for recommended alternatives: https://docs.langchain.com/oss/python/langchain/short-term-memory
+2026-12-24T06:47:42.1289730Z     history = InMemoryChatMessageHistory(messages=messages)
+2026-12-24T06:47:42.1290228Z 
+2026-12-24T06:47:42.1290771Z tests/unit_tests/document_loaders/test_langsmith.py::test_init_with_client_and_client_kwargs_raises
+2026-12-24T06:47:42.1291694Z tests/unit_tests/document_loaders/test_langsmith.py::test_lazy_load
+2026-12-24T06:47:42.1292734Z tests/unit_tests/document_loaders/test_langsmith.py::test_lazy_load_with_missing_content_key_raises
+2026-12-24T06:47:42.1293970Z tests/unit_tests/document_loaders/test_langsmith.py::test_get_content_from_inputs_resolves_path[inputs0-content_key0-expected0]
+2026-12-24T06:47:42.1295329Z tests/unit_tests/runnables/test_tracing_interops.py::test_tree_is_constructed[lc]
+2026-12-24T06:47:42.1296373Z tests/unit_tests/runnables/test_tracing_interops.py::test_traceable_parent_run_map_no_runttree_accumulation
+2026-12-24T06:47:42.1297854Z   /home/runner/work/langchain/langchain/libs/core/.venv/lib/python3.11/site-packages/pytest_socket/__init__.py:115: UserWarning: A test tried to use socket.getaddrinfo.
+2026-12-24T06:47:42.1299651Z     raise SocketBlockedError("A test tried to use socket.getaddrinfo.")
+2026-12-24T06:47:42.1300139Z 
+2026-12-24T06:47:42.1300490Z tests/unit_tests/load/test_serializable.py::test_runnable_pick_roundtrips
+2026-12-24T06:47:42.1302839Z   /home/runner/work/langchain/langchain/libs/core/tests/unit_tests/load/test_serializable.py:1269: LangChainPendingDeprecationWarning: The default value of `allowed_objects` will change in a future version. Pass an explicit list of allowed classes (or 'messages' for untrusted input that contains only chat messages) to suppress this warning.
+2026-12-24T06:47:42.1304852Z     revived = load(dumpd(original))
+2026-12-24T06:47:42.1305281Z 
+2026-12-24T06:47:42.1305620Z tests/unit_tests/load/test_serializable.py::test_chain_using_pick_roundtrips
+2026-12-24T06:47:42.1307752Z   /home/runner/work/langchain/langchain/libs/core/tests/unit_tests/load/test_serializable.py:1279: LangChainPendingDeprecationWarning: The default value of `allowed_objects` will change in a future version. Pass an explicit list of allowed classes (or 'messages' for untrusted input that contains only chat messages) to suppress this warning.
+2026-12-24T06:47:42.1309735Z     revived = load(dumpd(chain))
+2026-12-24T06:47:42.1309979Z 
+2026-12-24T06:47:42.1310220Z tests/unit_tests/runnables/test_history.py::test_interfaces
+2026-12-24T06:47:42.1312406Z   /home/runner/work/langchain/langchain/libs/core/tests/unit_tests/runnables/test_history.py:39: LangChainDeprecationWarning: The class `InMemoryChatMessageHistory` was deprecated in LangChain 1.6.4 and will be removed in 2.0.0 See the short-term memory documentation for recommended alternatives: https://docs.langchain.com/oss/python/langchain/short-term-memory
+2026-12-24T06:47:42.1314509Z     history = InMemoryChatMessageHistory()
+2026-12-24T06:47:42.1314808Z 
+2026-12-24T06:47:42.1315441Z tests/unit_tests/runnables/test_tracing_interops.py::test_tree_is_constructed[lc]
+2026-12-24T06:47:42.1316954Z   /home/runner/work/langchain/langchain/libs/core/.venv/lib/python3.11/site-packages/langsmith/client.py:737: LangSmithMissingAPIKeyWarning: API key must be provided when using hosted LangSmith API
+2026-12-24T06:47:42.1318278Z     warnings.warn(
+2026-12-24T06:47:42.1318480Z 
+2026-12-24T06:47:42.1318730Z tests/unit_tests/runnables/test_runnable.py::test_retrying
+2026-12-24T06:47:42.1320003Z   /home/runner/work/langchain/langchain/libs/core/langchain_core/runnables/retry.py:148: DeprecationWarning: The 'initial' parameter is deprecated, use 'multiplier' instead
+2026-12-24T06:47:42.1321174Z     kwargs["wait"] = wait_exponential_jitter(
+2026-12-24T06:47:42.1321756Z 
+2026-12-24T06:47:42.1322065Z -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+2026-12-24T06:47:42.1322799Z --------------------------- snapshot report summary ----------------------------
+2026-12-24T06:47:42.1323350Z 65 snapshots passed.
+2026-12-24T06:47:42.1323768Z ============================= slowest 5 durations ==============================
+2026-12-24T06:47:42.1324476Z 2.69s call     tests/unit_tests/test_imports.py::test_importable_all_via_subprocess
+2026-12-24T06:47:42.1325441Z 0.91s call     tests/unit_tests/runnables/test_runnable.py::test_retrying
+2026-12-24T06:47:42.1326161Z 0.69s call     tests/unit_tests/runnables/test_runnable.py::test_map_astream
+2026-12-24T06:47:42.1327026Z 0.60s call     tests/unit_tests/tracers/test_memory_stream.py::test_queue_for_streaming_via_sync_call
+2026-12-24T06:47:42.1327865Z 0.55s call     tests/unit_tests/runnables/test_runnable.py::test_map_stream
+2026-12-24T06:47:42.1328503Z =========================== short test summary info ============================
+2026-12-24T06:47:42.1329568Z FAILED tests/unit_tests/language_models/chat_models/test_rate_limiting.py::test_rate_limit_invoke - assert 0.1 < (1798094847.2061965 - 1798094847.155593)
+2026-12-24T06:47:42.1331076Z FAILED tests/unit_tests/language_models/chat_models/test_rate_limiting.py::test_rate_limit_ainvoke - assert 0.1 < (1798094847.3507328 - 1798094847.299676)
+2026-12-24T06:47:42.1332832Z FAILED tests/unit_tests/language_models/chat_models/test_rate_limiting.py::test_rate_limit_stream - assert 0.1 < (1798094847.6250684 - 1798094847.5742917)
+2026-12-24T06:47:42.1334366Z FAILED tests/unit_tests/language_models/chat_models/test_rate_limiting.py::test_rate_limit_astream - assert 0.1 < (1798094847.6843262 - 1798094847.6328442)
+2026-12-24T06:47:42.1336075Z FAILED tests/unit_tests/language_models/chat_models/test_rate_limiting.py::test_rate_limit_skips_cache - assert 0.1 < (1798094847.7419066 - 1798094847.6912246)
+2026-12-24T06:47:42.1337708Z FAILED tests/unit_tests/language_models/chat_models/test_rate_limiting.py::test_rate_limit_skips_cache_async[v0] - assert 0.1 < (1798094847.8053305 - 1798094847.753924)
+2026-12-24T06:47:42.1339383Z FAILED tests/unit_tests/language_models/chat_models/test_rate_limiting.py::test_rate_limit_skips_cache_async[v1] - assert 0.1 < (1798094847.8682573 - 1798094847.8167179)
+2026-12-24T06:47:42.1340594Z 7 failed, 3102 passed, 13 skipped, 9 xfailed, 1 xpassed, 12 warnings in 22.24s
+2026-12-24T06:47:42.3445731Z make: *** [Makefile:14: test] Error 1
+2026-12-24T06:47:42.3463259Z ##[error]Process completed with exit code 2.
+2026-12-24T06:47:42.3612315Z Post job cleanup.
+2026-12-24T06:47:42.3616395Z ##[start-action display=Install uv and set the python version;id=__cc800d07-973c-442b-8ebe-0eed2cb417f8.__astral-sh_setup-uv]
+2026-12-24T06:47:42.3620610Z ##[end-action id=__cc800d07-973c-442b-8ebe-0eed2cb417f8.__astral-sh_setup-uv;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-12-24T06:47:42.3697053Z Post job cleanup.
+2026-12-24T06:47:42.4613512Z [command]/usr/bin/git version
+2026-12-24T06:47:42.4654623Z git version 2.56.1
+2026-12-24T06:47:42.4705466Z Temporarily overriding HOME='/home/runner/work/_temp/22263c39-d10c-40f9-9818-713bdad4efa5' before making global git config changes
+2026-12-24T06:47:42.4706242Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-24T06:47:42.4706857Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/langchain/langchain
+2026-12-24T06:47:42.4784288Z Removing SSH command configuration
+2026-12-24T06:47:42.4791704Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-24T06:47:42.4835581Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-24T06:47:42.5674479Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/langchain/langchain/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-75fee68e\-d7d1\-49e6\-8f68\-a3184c9bbc20\.config
+2026-12-24T06:47:42.5739783Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/langchain/langchain/.git/worktrees/*.path
+2026-12-24T06:47:42.5769584Z /home/runner/work/_temp/git-credentials-75fee68e-d7d1-49e6-8f68-a3184c9bbc20.config
+2026-12-24T06:47:42.5776942Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/langchain/langchain/.git/worktrees/*.path \/home\/runner\/work\/_temp\/git\-credentials\-75fee68e\-d7d1\-49e6\-8f68\-a3184c9bbc20\.config
+2026-12-24T06:47:42.5821074Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+2026-12-24T06:47:42.5846336Z /github/runner_temp/git-credentials-75fee68e-d7d1-49e6-8f68-a3184c9bbc20.config
+2026-12-24T06:47:42.5853574Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-75fee68e\-d7d1\-49e6\-8f68\-a3184c9bbc20\.config
+2026-12-24T06:47:42.6218461Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-24T06:47:42.6250650Z /github/runner_temp/git-credentials-75fee68e-d7d1-49e6-8f68-a3184c9bbc20.config
+2026-12-24T06:47:42.6259427Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-75fee68e\-d7d1\-49e6\-8f68\-a3184c9bbc20\.config
+2026-12-24T06:47:42.6301276Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-24T06:47:42.6605759Z Removing credentials config '/home/runner/work/_temp/git-credentials-75fee68e-d7d1-49e6-8f68-a3184c9bbc20.config'
+2026-12-24T06:47:42.6773176Z Cleaning up orphan processes

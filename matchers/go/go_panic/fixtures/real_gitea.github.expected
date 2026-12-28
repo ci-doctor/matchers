@@ -1,0 +1,16 @@
+… [18 lines elided] …
+??? [TestLogger] 2026/12/22 13:12:39 modules/graceful/server.go:78:(*Server).ListenAndServe() [E] Unable to GetListener: listen tcp 127.0.0.1:44833: bind: address already in use
+??? [TestLogger] 2026/12/22 13:12:39 modules/ssh/server.go:62:listen() [F] Failed to start SSH server: listen tcp 127.0.0.1:44833: bind: address already in use
+panic: non-zero exit code during testing: 1
+goroutine 959 [running] {graceful_lifecycle: "with-hammer"}:
+gitea.dev/modules/setting.SetupGiteaTestEnv.func1(0x5e392ac8540?)
+	/home/runner/work/gitea/gitea/modules/setting/testenv.go:51 +0x73
+gitea.dev/modules/log.Fatal({0x38e8289?, 0x5e395351f20?}, {0x5e395351f50?, 0xf?, 0x3705d5c?})
+	/home/runner/work/gitea/gitea/modules/log/logger_global.go:59 +0x57
+gitea.dev/modules/ssh.listen(0x5e3962a65a0)
+	/home/runner/work/gitea/gitea/modules/ssh/server.go:62 +0x15d
+gitea.dev/modules/ssh.Listen.func1()
+	/home/runner/work/gitea/gitea/modules/ssh/ssh.go:304 +0x85
+created by gitea.dev/modules/ssh.Listen in goroutine 1
+	/home/runner/work/gitea/gitea/modules/ssh/ssh.go:301 +0x872
+make: *** [Makefile:443: test-integration] Error 2

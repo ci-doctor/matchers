@@ -1,0 +1,22 @@
+… [175 lines elided] …
+ > [4/7] RUN python -m pip install --no-cache-dir       --index-url "https://download.pytorch.org/whl/nightly/***10.0/"       torch torchvision torchaudio:
+8.680     The user requested torch
+8.680     torchvision 0.30.0.dev20261027+***10.0 depends on torch>=2.14.0
+8.680     The user requested torch
+8.680     torchvision 0.30.0.dev20261026+***10.0 depends on torch>=2.14.0
+8.680 
+8.680 To fix this you could try to:
+8.680 1. loosen the range of package versions you've specified
+8.680 2. remove package versions to allow pip attempt to solve the dependency conflict
+8.680 
+8.681 ERROR: ResolutionImpossible: for help visit https://pip.pypa.io/en/latest/topics/dependency-resolution/#dealing-with-dependency-conflicts
+------
+Dockerfile:41
+--------------------
+  40 |     # Install PyTorch packages from download.pytorch.org.
+  41 | >>> RUN python -m pip install --no-cache-dir \
+  42 | >>>       --index-url "${TORCH_PACKAGE_INDEX_URL}" \
+  43 | >>>       torch torchvision torchaudio
+  44 |     
+--------------------
+ERROR: failed to build: failed to solve: process "/bin/bash -c python -m pip install --no-cache-dir       --index-url \"${TORCH_PACKAGE_INDEX_URL}\"       torch torchvision torchaudio" did not complete successfully: exit code: 1

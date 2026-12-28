@@ -1,0 +1,24 @@
+… [3 lines elided] …
+WARNING: DATA RACE
+Write at 0x00c00002e840 by goroutine 16:
+  runtime.slicecopy()
+      runtime/slice.go:392 +0x0
+  github.com/valyala/fastjson.(*Parser).Parse()
+      github.com/valyala/fastjson@v1.6.10/parser.go:32 +0xa8
+  github.com/open-telemetry/opentelemetry-collector-contrib/pkg/stanza/operator/parser/jsonarray.generateParseToArrayFunc.func1()
+      pkg/stanza/operator/parser/jsonarray/parser.go:41 +0x60
+  github.com/open-telemetry/opentelemetry-collector-contrib/pkg/stanza/operator/parser/jsonarray.TestParseFuncsConcurrent.func1()
+      pkg/stanza/operator/parser/jsonarray/parser_concurrency_test.go:26 +0x194
+Previous read at 0x00c00002e842 by goroutine 10:
+  runtime.slicebytetostring()
+      runtime/string.go:140 +0x0
+  github.com/open-telemetry/opentelemetry-collector-contrib/pkg/stanza/operator/parser/jsonarray.generateParseToArrayFunc.func1()
+      pkg/stanza/operator/parser/jsonarray/parser.go:54 +0x1ac
+  github.com/open-telemetry/opentelemetry-collector-contrib/pkg/stanza/operator/parser/jsonarray.TestParseFuncsConcurrent.func1()
+      pkg/stanza/operator/parser/jsonarray/parser_concurrency_test.go:26 +0x194
+[... 25 DATA RACE reports in total ...]
+    testing.go:1865: race detected during execution of test
+--- FAIL: TestParseFuncsConcurrent (0.82s)
+FAIL
+FAIL	github.com/open-telemetry/opentelemetry-collector-contrib/pkg/stanza/operator/parser/jsonarray	1.154s
+FAIL

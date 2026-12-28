@@ -1,0 +1,413 @@
+﻿2026-12-24T03:10:10.0189513Z Current runner version: '2.338.2'
+2026-12-24T03:10:10.0201787Z Runner name: 'opencv-cn-lin2-x86-64'
+2026-12-24T03:10:10.0203363Z Runner group name: 'default'
+2026-12-24T03:10:10.0205046Z Machine name: 'opencv-cn-ci-master'
+2026-12-24T03:10:10.0211283Z ##[group]GITHUB_TOKEN Permissions
+2026-12-24T03:10:10.0215358Z Actions: read
+2026-12-24T03:10:10.0216485Z Contents: read
+2026-12-24T03:10:10.0217550Z Metadata: read
+2026-12-24T03:10:10.0218628Z Packages: read
+2026-12-24T03:10:10.0219728Z SecurityEvents: write
+2026-12-24T03:10:10.0220865Z ##[endgroup]
+2026-12-24T03:10:10.0225334Z Secret source: Actions
+2026-12-24T03:10:10.0227096Z Cache mode: write
+2026-12-24T03:10:10.0228964Z Runner is running behind proxy server 'http://10.0.0.10:7897' for all HTTP requests.
+2026-12-24T03:10:10.0231441Z Runner is running behind proxy server 'http://10.0.0.10:7897' for all HTTPS requests.
+2026-12-24T03:10:10.0233394Z Prepare workflow directory
+2026-12-24T03:10:10.1131433Z Prepare all required actions
+2026-12-24T03:10:10.1271833Z Getting action download info
+2026-12-24T03:10:15.7096920Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-24T03:10:17.5129461Z Download action repository 'github/codeql-action@v3' (SHA:107d1bed955603d0450c957e04541fd3660ec063)
+2026-12-24T03:10:19.6608630Z Uses: opencv/ci-gha-workflow/.github/workflows/OCV-CodeQL.yaml@refs/heads/main (580aea7fee01c18dcb954775f1fd40d5539baea5)
+2026-12-24T03:10:19.6616745Z ##[group] Inputs
+2026-12-24T03:10:19.6617449Z   target_branch: 5.x
+2026-12-24T03:10:19.6618080Z   workflow_branch: main
+2026-12-24T03:10:19.6618719Z ##[endgroup]
+2026-12-24T03:10:19.6619327Z Complete job name: CodeQL / Analyze
+2026-12-24T03:10:19.7826497Z ##[group]Checking docker version
+2026-12-24T03:10:19.7853569Z ##[command]/usr/bin/docker version --format '{{.Server.APIVersion}}'
+2026-12-24T03:10:19.8198699Z '1.43'
+2026-12-24T03:10:19.8218581Z Docker daemon API version: '1.43'
+2026-12-24T03:10:19.8219911Z ##[command]/usr/bin/docker version --format '{{.Client.APIVersion}}'
+2026-12-24T03:10:19.8539421Z '1.43'
+2026-12-24T03:10:19.8560322Z Docker client API version: '1.43'
+2026-12-24T03:10:19.8573398Z ##[endgroup]
+2026-12-24T03:10:19.8582257Z ##[group]Clean up resources from previous jobs
+2026-12-24T03:10:19.8595910Z ##[command]/usr/bin/docker ps --all --quiet --no-trunc --filter "label=305f97"
+2026-12-24T03:10:19.8897378Z ##[command]/usr/bin/docker network prune --force --filter "label=305f97"
+2026-12-24T03:10:19.9154996Z ##[endgroup]
+2026-12-24T03:10:19.9155971Z ##[group]Create local container network
+2026-12-24T03:10:19.9181805Z ##[command]/usr/bin/docker network create --label 305f97 github_network_e0473edc208644e2b180d3754c2b7354
+2026-12-24T03:10:20.0006352Z 8964086b65e8d6448883c667bb9582341e6c9bde83f62917c8ee4cb93f32e88c
+2026-12-24T03:10:20.0040532Z ##[endgroup]
+2026-12-24T03:10:20.0103624Z ##[group]Starting job container
+2026-12-24T03:10:20.0162609Z ##[command]/usr/bin/docker pull quay.io/opencv-ci/opencv-ubuntu-24.04:20241031
+2026-12-24T03:10:22.9776408Z 20241031: Pulling from opencv-ci/opencv-ubuntu-24.04
+2026-12-24T03:10:22.9792916Z Digest: sha256:8c530d5d0fe74f881841b000533fce712a27a03500059d92114292d3ce2cc284
+2026-12-24T03:10:22.9794685Z Status: Image is up to date for quay.io/opencv-ci/opencv-ubuntu-24.04:20241031
+2026-12-24T03:10:22.9804994Z quay.io/opencv-ci/opencv-ubuntu-24.04:20241031
+2026-12-24T03:10:22.9996413Z ##[command]/usr/bin/docker create --name 18920f207f424b0c985ae6b86ba070ed_quayioopencvciopencvubuntu240420241031_3dbdc2 --label 305f97 --workdir /__w/opencv/opencv --network github_network_e0473edc208644e2b180d3754c2b7354  -e "HTTP_PROXY=http://10.0.0.10:7897" -e "http_proxy=http://10.0.0.10:7897" -e "HTTPS_PROXY=http://10.0.0.10:7897" -e "https_proxy=http://10.0.0.10:7897" -e "HOME=/github/home" -e GITHUB_ACTIONS=true -e CI=true -v "/var/run/docker.sock":"/var/run/docker.sock" -v "/home/user/git_cache":"/opt/git_cache" -v "/home/user/ci_cache/opencv":"/opt/.ccache" -v "/home/user/binaries_cache":"/opt/binaries_cache" -v "/home/user/dnn-models":"/opt/dnn-models" -v "/home/user/GHA-OCV-5/_work":"/__w" -v "/home/user/GHA-OCV-5/externals":"/__e":ro -v "/home/user/GHA-OCV-5/_work/_temp":"/__w/_temp" -v "/home/user/GHA-OCV-5/_work/_actions":"/__w/_actions" -v "/home/user/GHA-OCV-5/_work/_tool":"/__w/_tool" -v "/home/user/GHA-OCV-5/_work/_temp/_github_home":"/github/home" -v "/home/user/GHA-OCV-5/_work/_temp/_github_workflow":"/github/workflow" --entrypoint "tail" quay.io/opencv-ci/opencv-ubuntu-24.04:20241031 "-f" "/dev/null"
+2026-12-24T03:10:23.0518524Z 402fdd60b21bf47529c76354aa94c551c0c5dc9e54242128a7eef2eb4322c899
+2026-12-24T03:10:23.0564412Z ##[command]/usr/bin/docker start 402fdd60b21bf47529c76354aa94c551c0c5dc9e54242128a7eef2eb4322c899
+2026-12-24T03:10:23.4534505Z 402fdd60b21bf47529c76354aa94c551c0c5dc9e54242128a7eef2eb4322c899
+2026-12-24T03:10:23.4563960Z ##[command]/usr/bin/docker ps --all --filter id=402fdd60b21bf47529c76354aa94c551c0c5dc9e54242128a7eef2eb4322c899 --filter status=running --no-trunc --format "{{.ID}} {{.Status}}"
+2026-12-24T03:10:23.4826350Z 402fdd60b21bf47529c76354aa94c551c0c5dc9e54242128a7eef2eb4322c899 Up Less than a second
+2026-12-24T03:10:23.4859431Z ##[command]/usr/bin/docker inspect --format "{{range .Config.Env}}{{println .}}{{end}}" 402fdd60b21bf47529c76354aa94c551c0c5dc9e54242128a7eef2eb4322c899
+2026-12-24T03:10:23.5105332Z GITHUB_ACTIONS=true
+2026-12-24T03:10:23.5106103Z CI=true
+2026-12-24T03:10:23.5106815Z HTTP_PROXY=http://10.0.0.10:7897
+2026-12-24T03:10:23.5107766Z http_proxy=http://10.0.0.10:7897
+2026-12-24T03:10:23.5108686Z HTTPS_PROXY=http://10.0.0.10:7897
+2026-12-24T03:10:23.5110720Z https_proxy=http://10.0.0.10:7897
+2026-12-24T03:10:23.5111646Z HOME=/github/home
+2026-12-24T03:10:23.5112859Z PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+2026-12-24T03:10:23.5139251Z ##[endgroup]
+2026-12-24T03:10:23.5163807Z ##[group]Waiting for all services to be ready
+2026-12-24T03:10:23.5167658Z ##[endgroup]
+2026-12-24T03:10:23.5910140Z ##[group]Run actions/checkout@v4
+2026-12-24T03:10:23.5911492Z with:
+2026-12-24T03:10:23.5912010Z   repository: opencv/ci-gha-workflow
+2026-12-24T03:10:23.5912642Z   ref: main
+2026-12-24T03:10:23.5919222Z   token: ***
+2026-12-24T03:10:23.5919698Z   ssh-strict: true
+2026-12-24T03:10:23.5920173Z   ssh-user: git
+2026-12-24T03:10:23.5920685Z   persist-credentials: true
+2026-12-24T03:10:23.5921230Z   clean: true
+2026-12-24T03:10:23.5921724Z   sparse-checkout-cone-mode: true
+2026-12-24T03:10:23.5922314Z   fetch-depth: 1
+2026-12-24T03:10:23.5922795Z   fetch-tags: false
+2026-12-24T03:10:23.5923274Z   show-progress: true
+2026-12-24T03:10:23.5923758Z   lfs: false
+2026-12-24T03:10:23.5924222Z   submodules: false
+2026-12-24T03:10:23.5924752Z   set-safe-directory: true
+2026-12-24T03:10:23.5925334Z   allow-unsafe-pr-checkout: false
+2026-12-24T03:10:23.5926435Z env:
+2026-12-24T03:10:23.5926892Z   ANT_HOME: /usr/share/ant
+2026-12-24T03:10:23.5927447Z   DNN_MODELS: /opt/dnn-models
+2026-12-24T03:10:23.5928097Z   CCACHE_DIR: /opt/.ccache
+2026-12-24T03:10:23.5928859Z   CCACHE_MAXSIZE: 3G
+2026-12-24T03:10:23.5929406Z   OPENCV_DOWNLOAD_PATH: /opt/binaries_cache
+2026-12-24T03:10:23.5930342Z   CMAKE_OPT: -DBUILD_DOCS=ON -DBUILD_EXAMPLES=OFF -DOPENCV_ENABLE_NONFREE=ON
+2026-12-24T03:10:23.5931229Z   HOME: /home/user
+2026-12-24T03:10:23.5931722Z   MAIN_BUILD_DIR: build
+2026-12-24T03:10:23.5932223Z ##[endgroup]
+2026-12-24T03:10:23.6062274Z ##[command]/usr/bin/docker exec  402fdd60b21bf47529c76354aa94c551c0c5dc9e54242128a7eef2eb4322c899 sh -c "cat /etc/*release | grep ^ID"
+2026-12-24T03:10:24.1486658Z Syncing repository: opencv/ci-gha-workflow
+2026-12-24T03:10:24.1489473Z ##[group]Getting Git version info
+2026-12-24T03:10:24.1490210Z Working directory is '/__w/opencv/opencv'
+2026-12-24T03:10:24.1491292Z [command]/usr/bin/git version
+2026-12-24T03:10:24.1653073Z git version 2.43.0
+2026-12-24T03:10:24.1746306Z ##[endgroup]
+2026-12-24T03:10:24.1770743Z Copying '/home/user/.gitconfig' to '/__w/_temp/0c288a26-6784-468b-9aed-469045849d89/.gitconfig'
+2026-12-24T03:10:24.1789088Z Temporarily overriding HOME='/__w/_temp/0c288a26-6784-468b-9aed-469045849d89' before making global git config changes
+2026-12-24T03:10:24.1791395Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-24T03:10:24.1797065Z [command]/usr/bin/git config --global --add safe.directory /__w/opencv/opencv
+2026-12-24T03:10:24.1870231Z [command]/usr/bin/git config --local --get remote.origin.url
+2026-12-24T03:10:24.1904227Z https://github.com/opencv/ci-gha-workflow
+2026-12-24T03:10:24.1929944Z ##[group]Removing previously created refs, to avoid conflicts
+2026-12-24T03:10:24.1937451Z [command]/usr/bin/git rev-parse --symbolic-full-name --verify --quiet HEAD
+2026-12-24T03:10:24.1995839Z refs/heads/main
+2026-12-24T03:10:24.2014390Z [command]/usr/bin/git checkout --detach
+2026-12-24T03:10:24.2228866Z HEAD is now at 580aea7 Add opt-in GA4 and an AdSense sidebar to current and archived OpenCV Docs (#388)
+2026-12-24T03:10:24.2308195Z [command]/usr/bin/git branch --delete --force main
+2026-12-24T03:10:24.2366507Z Deleted branch main (was 580aea7).
+2026-12-24T03:10:24.2449894Z ##[endgroup]
+2026-12-24T03:10:24.2456801Z [command]/usr/bin/git submodule status
+2026-12-24T03:10:24.3148189Z ##[group]Cleaning the repository
+2026-12-24T03:10:24.3158696Z [command]/usr/bin/git clean -ffdx
+2026-12-24T03:10:24.3229810Z [command]/usr/bin/git reset --hard HEAD
+2026-12-24T03:10:24.3332459Z HEAD is now at 580aea7 Add opt-in GA4 and an AdSense sidebar to current and archived OpenCV Docs (#388)
+2026-12-24T03:10:24.3339698Z ##[endgroup]
+2026-12-24T03:10:24.3344173Z ##[group]Disabling automatic garbage collection
+2026-12-24T03:10:24.3352167Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-24T03:10:24.3405639Z ##[endgroup]
+2026-12-24T03:10:24.3406845Z ##[group]Setting up auth
+2026-12-24T03:10:24.3422888Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-24T03:10:24.3477866Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-24T03:10:24.3915288Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-24T03:10:24.3969652Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-24T03:10:24.4421266Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-24T03:10:24.4474467Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-24T03:10:24.4909044Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-24T03:10:24.4975926Z ##[endgroup]
+2026-12-24T03:10:24.4977232Z ##[group]Fetching the repository
+2026-12-24T03:10:24.5010499Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +refs/heads/main*:refs/remotes/origin/main* +refs/tags/main*:refs/tags/main*
+2026-12-24T03:10:25.9810625Z ##[endgroup]
+2026-12-24T03:10:25.9811850Z ##[group]Determining the checkout info
+2026-12-24T03:10:25.9822807Z [command]/usr/bin/git branch --list --remote origin/main
+2026-12-24T03:10:25.9862549Z   origin/main
+2026-12-24T03:10:25.9870279Z ##[endgroup]
+2026-12-24T03:10:25.9878490Z [command]/usr/bin/git sparse-checkout disable
+2026-12-24T03:10:25.9951645Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-24T03:10:26.0042421Z ##[group]Checking out the ref
+2026-12-24T03:10:26.0044152Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+2026-12-24T03:10:26.0075088Z Switched to a new branch 'main'
+2026-12-24T03:10:26.0076039Z branch 'main' set up to track 'origin/main'.
+2026-12-24T03:10:26.0083038Z ##[endgroup]
+2026-12-24T03:10:26.0155102Z [command]/usr/bin/git log -1 --format=%H
+2026-12-24T03:10:26.0194268Z 580aea7fee01c18dcb954775f1fd40d5539baea5
+2026-12-24T03:10:26.0956357Z Prepare all required actions
+2026-12-24T03:10:26.1277229Z ##[group]Run ./checkout-and-merge
+2026-12-24T03:10:26.1277861Z with:
+2026-12-24T03:10:26.1278301Z   repos: main
+2026-12-24T03:10:26.1278775Z   target_branch: 5.x
+2026-12-24T03:10:26.1279307Z   gitcache: /opt/git_cache
+2026-12-24T03:10:26.1279866Z   home: /home/user
+2026-12-24T03:10:26.1280396Z   workdir: /home/user
+2026-12-24T03:10:26.1280900Z env:
+2026-12-24T03:10:26.1281339Z   ANT_HOME: /usr/share/ant
+2026-12-24T03:10:26.1281920Z   DNN_MODELS: /opt/dnn-models
+2026-12-24T03:10:26.1282524Z   CCACHE_DIR: /opt/.ccache
+2026-12-24T03:10:26.1283077Z   CCACHE_MAXSIZE: 3G
+2026-12-24T03:10:26.1283655Z   OPENCV_DOWNLOAD_PATH: /opt/binaries_cache
+2026-12-24T03:10:26.1284649Z   CMAKE_OPT: -DBUILD_DOCS=ON -DBUILD_EXAMPLES=OFF -DOPENCV_ENABLE_NONFREE=ON
+2026-12-24T03:10:26.1285672Z   HOME: /home/user
+2026-12-24T03:10:26.1286210Z   MAIN_BUILD_DIR: build
+2026-12-24T03:10:26.1286735Z ##[endgroup]
+2026-12-24T03:10:26.1455649Z ##[start-action display=Run git config --global url."***github.com/".insteadOf "https://github.com";id=__self.__run]
+2026-12-24T03:10:26.1467699Z ##[end-action id=__self.__run;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-12-24T03:10:26.1474054Z ##[start-action display=Run sync_repo() {;id=__self.__run_2]
+2026-12-24T03:10:26.1551930Z ##[group]Run sync_repo() {
+2026-12-24T03:10:26.1552656Z [36;1msync_repo() {[0m
+2026-12-24T03:10:26.1553183Z [36;1m  local repo="$1"[0m
+2026-12-24T03:10:26.1553894Z [36;1m  local url="https://github.com/opencv/${repo}.git"[0m
+2026-12-24T03:10:26.1554681Z [36;1m  local cache_repo=""[0m
+2026-12-24T03:10:26.1555232Z [36;1m[0m
+2026-12-24T03:10:26.1555690Z [36;1m  echo "::group::Clone ${repo}"[0m
+2026-12-24T03:10:26.1556363Z [36;1m  if [ -n "${GIT_CACHE_ROOT}" ]; then[0m
+2026-12-24T03:10:26.1557110Z [36;1m    cache_repo="${GIT_CACHE_ROOT}/${repo}.git"[0m
+2026-12-24T03:10:26.1557915Z [36;1m    if [ ! -d "${cache_repo}/objects" ]; then[0m
+2026-12-24T03:10:26.1558737Z [36;1m      if mkdir -p "${GIT_CACHE_ROOT}" 2>/dev/null; then[0m
+2026-12-24T03:10:26.1559575Z [36;1m        local tmp_cache="${cache_repo}.tmp.$$"[0m
+2026-12-24T03:10:26.1560507Z [36;1m        rm -rf "${tmp_cache}"[0m
+2026-12-24T03:10:26.1561671Z [36;1m        if git clone --bare --no-tags --single-branch --branch "${TARGET_BRANCH}" "${url}" "${tmp_cache}"; then[0m
+2026-12-24T03:10:26.1562889Z [36;1m          touch "${tmp_cache}/.ci-managed"[0m
+2026-12-24T03:10:26.1563927Z [36;1m          if [ ! -d "${cache_repo}/objects" ] && mv "${tmp_cache}" "${cache_repo}" 2>/dev/null; then[0m
+2026-12-24T03:10:26.1565089Z [36;1m            echo "Bootstrapped local git cache at ${cache_repo}"[0m
+2026-12-24T03:10:26.1565875Z [36;1m          else[0m
+2026-12-24T03:10:26.1566418Z [36;1m            rm -rf "${tmp_cache}"[0m
+2026-12-24T03:10:26.1567019Z [36;1m          fi[0m
+2026-12-24T03:10:26.1567519Z [36;1m        else[0m
+2026-12-24T03:10:26.1568033Z [36;1m          rm -rf "${tmp_cache}"[0m
+2026-12-24T03:10:26.1568757Z [36;1m        fi[0m
+2026-12-24T03:10:26.1569215Z [36;1m      fi[0m
+2026-12-24T03:10:26.1569781Z [36;1m    elif [ -f "${cache_repo}/.ci-managed" ]; then[0m
+2026-12-24T03:10:26.1571111Z [36;1m      git --git-dir="${cache_repo}" fetch --no-tags origin "+refs/heads/${TARGET_BRANCH}:refs/heads/${TARGET_BRANCH}" || true[0m
+2026-12-24T03:10:26.1572333Z [36;1m    fi[0m
+2026-12-24T03:10:26.1572787Z [36;1m  fi[0m
+2026-12-24T03:10:26.1573214Z [36;1m[0m
+2026-12-24T03:10:26.1573653Z [36;1m  local reused=0[0m
+2026-12-24T03:10:26.1574597Z [36;1m  if [ -d "${repo}/.git" ] && git -C "${repo}" rev-parse --is-inside-work-tree >/dev/null 2>&1; then[0m
+2026-12-24T03:10:26.1575933Z [36;1m    rm -f "${repo}/.git/MERGE_HEAD" "${repo}/.git/MERGE_MSG" "${repo}/.git/MERGE_MODE"[0m
+2026-12-24T03:10:26.1577017Z [36;1m    if git -C "${repo}" remote set-url origin "${url}" \[0m
+2026-12-24T03:10:26.1578306Z [36;1m      && git -C "${repo}" fetch --no-tags origin "${TARGET_BRANCH}" \[0m
+2026-12-24T03:10:26.1579535Z [36;1m      && git -C "${repo}" checkout -B "${TARGET_BRANCH}" FETCH_HEAD \[0m
+2026-12-24T03:10:26.1580475Z [36;1m      && git -C "${repo}" reset --hard FETCH_HEAD \[0m
+2026-12-24T03:10:26.1581260Z [36;1m      && git -C "${repo}" clean -ffdx; then[0m
+2026-12-24T03:10:26.1581919Z [36;1m      reused=1[0m
+2026-12-24T03:10:26.1582407Z [36;1m    fi[0m
+2026-12-24T03:10:26.1582842Z [36;1m  fi[0m
+2026-12-24T03:10:26.1583265Z [36;1m[0m
+2026-12-24T03:10:26.1583718Z [36;1m  if [ "${reused}" -eq 0 ]; then[0m
+2026-12-24T03:10:26.1584339Z [36;1m    rm -rf "${repo}"[0m
+2026-12-24T03:10:26.1584898Z [36;1m    local ref_args=()[0m
+2026-12-24T03:10:26.1585491Z [36;1m    if [ -n "${cache_repo}" ]; then[0m
+2026-12-24T03:10:26.1586259Z [36;1m      ref_args=(--reference-if-able "${cache_repo}")[0m
+2026-12-24T03:10:26.1586983Z [36;1m    fi[0m
+2026-12-24T03:10:26.1587583Z [36;1m    git clone \[0m
+2026-12-24T03:10:26.1588404Z [36;1m      "${ref_args[@]}" \[0m
+2026-12-24T03:10:26.1589153Z [36;1m      --no-tags \[0m
+2026-12-24T03:10:26.1589842Z [36;1m      --single-branch \[0m
+2026-12-24T03:10:26.1590738Z [36;1m      --branch "${TARGET_BRANCH}" \[0m
+2026-12-24T03:10:26.1591525Z [36;1m      "${url}" \[0m
+2026-12-24T03:10:26.1592300Z [36;1m      "${repo}"[0m
+2026-12-24T03:10:26.1627092Z [36;1m  fi[0m
+2026-12-24T03:10:26.1627595Z [36;1m[0m
+2026-12-24T03:10:26.1628187Z [36;1m  git -C "${repo}" config user.email "opencv.ci"[0m
+2026-12-24T03:10:26.1629037Z [36;1m  git -C "${repo}" config user.name "opencv.ci"[0m
+2026-12-24T03:10:26.1629832Z [36;1m  git -C "${repo}" config pull.rebase false[0m
+2026-12-24T03:10:26.1630536Z [36;1m  echo "::endgroup::"[0m
+2026-12-24T03:10:26.1631065Z [36;1m}[0m
+2026-12-24T03:10:26.1631477Z [36;1m[0m
+2026-12-24T03:10:26.1631976Z [36;1mif [[ "${CHECKOUT_REPOS}" == *main* ]]; then[0m
+2026-12-24T03:10:26.1632650Z [36;1m  sync_repo opencv[0m
+2026-12-24T03:10:26.1633194Z [36;1mfi[0m
+2026-12-24T03:10:26.1633733Z [36;1mif [[ "${CHECKOUT_REPOS}" == *contrib* ]]; then[0m
+2026-12-24T03:10:26.1634443Z [36;1m  sync_repo opencv_contrib[0m
+2026-12-24T03:10:26.1635005Z [36;1mfi[0m
+2026-12-24T03:10:26.1635515Z [36;1mif [[ "${CHECKOUT_REPOS}" == *extra* ]]; then[0m
+2026-12-24T03:10:26.1636199Z [36;1m  sync_repo opencv_extra[0m
+2026-12-24T03:10:26.1636752Z [36;1mfi[0m
+2026-12-24T03:10:26.1644367Z shell: bash --noprofile --norc -e -o pipefail {0}
+2026-12-24T03:10:26.1645072Z env:
+2026-12-24T03:10:26.1645504Z   ANT_HOME: /usr/share/ant
+2026-12-24T03:10:26.1646056Z   DNN_MODELS: /opt/dnn-models
+2026-12-24T03:10:26.1646601Z   CCACHE_DIR: /opt/.ccache
+2026-12-24T03:10:26.1647153Z   CCACHE_MAXSIZE: 3G
+2026-12-24T03:10:26.1647721Z   OPENCV_DOWNLOAD_PATH: /opt/binaries_cache
+2026-12-24T03:10:26.1648763Z   CMAKE_OPT: -DBUILD_DOCS=ON -DBUILD_EXAMPLES=OFF -DOPENCV_ENABLE_NONFREE=ON
+2026-12-24T03:10:26.1649637Z   HOME: /home/user
+2026-12-24T03:10:26.1650143Z   MAIN_BUILD_DIR: build
+2026-12-24T03:10:26.1650647Z   CHECKOUT_REPOS: main
+2026-12-24T03:10:26.1651146Z   TARGET_BRANCH: 5.x
+2026-12-24T03:10:26.1651644Z   GIT_CACHE_ROOT: /opt/git_cache
+2026-12-24T03:10:26.1652189Z ##[endgroup]
+2026-12-24T03:10:26.2948507Z ##[group]Clone opencv
+2026-12-24T03:10:26.2999686Z Cloning into 'opencv'...
+2026-12-24T03:10:33.0081708Z Updating files:  39% (2950/7537)
+2026-12-24T03:10:33.0256346Z Updating files:  40% (3015/7537)
+2026-12-24T03:10:33.0656238Z Updating files:  41% (3091/7537)
+2026-12-24T03:10:33.0933867Z Updating files:  42% (3166/7537)
+2026-12-24T03:10:33.1234256Z Updating files:  43% (3241/7537)
+2026-12-24T03:10:33.1349631Z Updating files:  44% (3317/7537)
+2026-12-24T03:10:33.1442632Z Updating files:  45% (3392/7537)
+2026-12-24T03:10:33.1663669Z Updating files:  46% (3468/7537)
+2026-12-24T03:10:33.1884483Z Updating files:  47% (3543/7537)
+2026-12-24T03:10:33.2144706Z Updating files:  48% (3618/7537)
+2026-12-24T03:10:33.2327715Z Updating files:  49% (3694/7537)
+2026-12-24T03:10:33.2560705Z Updating files:  50% (3769/7537)
+2026-12-24T03:10:33.2901613Z Updating files:  51% (3844/7537)
+2026-12-24T03:10:33.3129967Z Updating files:  52% (3920/7537)
+2026-12-24T03:10:33.3282648Z Updating files:  53% (3995/7537)
+2026-12-24T03:10:33.3502625Z Updating files:  54% (4070/7537)
+2026-12-24T03:10:33.3712184Z Updating files:  55% (4146/7537)
+2026-12-24T03:10:33.3892649Z Updating files:  56% (4221/7537)
+2026-12-24T03:10:33.4151155Z Updating files:  57% (4297/7537)
+2026-12-24T03:10:33.4361748Z Updating files:  58% (4372/7537)
+2026-12-24T03:10:33.4642156Z Updating files:  59% (4447/7537)
+2026-12-24T03:10:33.4953252Z Updating files:  60% (4523/7537)
+2026-12-24T03:10:33.5194190Z Updating files:  61% (4598/7537)
+2026-12-24T03:10:33.5501349Z Updating files:  62% (4673/7537)
+2026-12-24T03:10:33.5805103Z Updating files:  63% (4749/7537)
+2026-12-24T03:10:33.6124415Z Updating files:  64% (4824/7537)
+2026-12-24T03:10:33.6376308Z Updating files:  65% (4900/7537)
+2026-12-24T03:10:33.6708716Z Updating files:  66% (4975/7537)
+2026-12-24T03:10:33.7005151Z Updating files:  67% (5050/7537)
+2026-12-24T03:10:33.7285653Z Updating files:  68% (5126/7537)
+2026-12-24T03:10:33.7537024Z Updating files:  69% (5201/7537)
+2026-12-24T03:10:33.7788487Z Updating files:  70% (5276/7537)
+2026-12-24T03:10:33.8096718Z Updating files:  71% (5352/7537)
+2026-12-24T03:10:33.8445497Z Updating files:  72% (5427/7537)
+2026-12-24T03:10:33.8671336Z Updating files:  73% (5503/7537)
+2026-12-24T03:10:33.9010645Z Updating files:  74% (5578/7537)
+2026-12-24T03:10:33.9199177Z Updating files:  75% (5653/7537)
+2026-12-24T03:10:33.9345277Z Updating files:  76% (5729/7537)
+2026-12-24T03:10:33.9639752Z Updating files:  77% (5804/7537)
+2026-12-24T03:10:33.9844525Z Updating files:  78% (5879/7537)
+2026-12-24T03:10:34.0092892Z Updating files:  78% (5908/7537)
+2026-12-24T03:10:34.0376450Z Updating files:  79% (5955/7537)
+2026-12-24T03:10:34.0650622Z Updating files:  80% (6030/7537)
+2026-12-24T03:10:34.0919132Z Updating files:  81% (6105/7537)
+2026-12-24T03:10:34.1094418Z Updating files:  82% (6181/7537)
+2026-12-24T03:10:34.1232739Z Updating files:  83% (6256/7537)
+2026-12-24T03:10:34.1336483Z Updating files:  84% (6332/7537)
+2026-12-24T03:10:34.1514717Z Updating files:  85% (6407/7537)
+2026-12-24T03:10:34.1747567Z Updating files:  86% (6482/7537)
+2026-12-24T03:10:34.2290578Z Updating files:  87% (6558/7537)
+2026-12-24T03:10:34.2415642Z Updating files:  88% (6633/7537)
+2026-12-24T03:10:34.3254628Z Updating files:  89% (6708/7537)
+2026-12-24T03:10:34.4694738Z Updating files:  90% (6784/7537)
+2026-12-24T03:10:34.4836482Z Updating files:  91% (6859/7537)
+2026-12-24T03:10:34.5144175Z Updating files:  92% (6935/7537)
+2026-12-24T03:10:34.5286118Z Updating files:  93% (7010/7537)
+2026-12-24T03:10:34.5413917Z Updating files:  94% (7085/7537)
+2026-12-24T03:10:34.5511669Z Updating files:  95% (7161/7537)
+2026-12-24T03:10:34.5732614Z Updating files:  96% (7236/7537)
+2026-12-24T03:10:34.5903149Z Updating files:  97% (7311/7537)
+2026-12-24T03:10:34.6019872Z Updating files:  98% (7387/7537)
+2026-12-24T03:10:34.6195100Z Updating files:  99% (7462/7537)
+2026-12-24T03:10:34.6196044Z Updating files: 100% (7537/7537)
+2026-12-24T03:10:34.6196883Z Updating files: 100% (7537/7537), done.
+2026-12-24T03:10:34.7235893Z ##[endgroup]
+2026-12-24T03:10:34.7305051Z ##[end-action id=__self.__run_2;outcome=success;conclusion=success;duration_ms=8582]
+2026-12-24T03:10:34.7318983Z ##[start-action display=Run echo "OPENCV_MAIN_FORK=$(git ls-remote --heads https://github.com//opencv )" >> $GITHUB_ENV;id=__self.__run_3]
+2026-12-24T03:10:34.7349521Z ##[end-action id=__self.__run_3;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-12-24T03:10:34.7358107Z ##[start-action display=Run echo "::group::Merge opencv";id=__self.__run_4]
+2026-12-24T03:10:34.7376073Z ##[end-action id=__self.__run_4;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-12-24T03:10:34.7382907Z ##[start-action display=Run echo "OPENCV_CONTRIB_FORK=$(git ls-remote --heads https://github.com//opencv_contrib )" >> $GITHUB_ENV;id=__self.__run_5]
+2026-12-24T03:10:34.7396396Z ##[end-action id=__self.__run_5;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-12-24T03:10:34.7402398Z ##[start-action display=Run echo "::group::Merge opencv_contrib";id=__self.__run_6]
+2026-12-24T03:10:34.7415472Z ##[end-action id=__self.__run_6;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-12-24T03:10:34.7422073Z ##[start-action display=Run echo "OPENCV_EXTRA_FORK=$(git ls-remote --heads https://github.com//opencv_extra )" >> $GITHUB_ENV;id=__self.__run_7]
+2026-12-24T03:10:34.7434872Z ##[end-action id=__self.__run_7;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-12-24T03:10:34.7440463Z ##[start-action display=Run echo "::group::Merge opencv_extra";id=__self.__run_8]
+2026-12-24T03:10:34.7475462Z ##[end-action id=__self.__run_8;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-12-24T03:10:34.7664113Z ##[group]Run github/codeql-action/init@v3
+2026-12-24T03:10:34.7664787Z with:
+2026-12-24T03:10:34.7665215Z   languages: c-cpp
+2026-12-24T03:10:34.7665708Z   build-mode: manual
+2026-12-24T03:10:34.7666314Z   queries: security-extended,security-and-quality
+2026-12-24T03:10:34.7667062Z   analysis-kinds: code-scanning
+2026-12-24T03:10:34.7673586Z   token: ***
+2026-12-24T03:10:34.7674029Z   matrix: null
+2026-12-24T03:10:34.7674470Z   debug: false
+2026-12-24T03:10:34.7674929Z   check-run-id: 159149119100
+2026-12-24T03:10:34.7675464Z   job-status: success
+2026-12-24T03:10:34.7675931Z env:
+2026-12-24T03:10:34.7676359Z   ANT_HOME: /usr/share/ant
+2026-12-24T03:10:34.7676894Z   DNN_MODELS: /opt/dnn-models
+2026-12-24T03:10:34.7677459Z   CCACHE_DIR: /opt/.ccache
+2026-12-24T03:10:34.7677969Z   CCACHE_MAXSIZE: 3G
+2026-12-24T03:10:34.7678502Z   OPENCV_DOWNLOAD_PATH: /opt/binaries_cache
+2026-12-24T03:10:34.7679406Z   CMAKE_OPT: -DBUILD_DOCS=ON -DBUILD_EXAMPLES=OFF -DOPENCV_ENABLE_NONFREE=ON
+2026-12-24T03:10:34.7680341Z   HOME: /home/user
+2026-12-24T03:10:34.7680832Z   MAIN_BUILD_DIR: build
+2026-12-24T03:10:34.7681317Z ##[endgroup]
+2026-12-24T03:10:34.7699957Z ##[command]/usr/bin/docker exec  402fdd60b21bf47529c76354aa94c551c0c5dc9e54242128a7eef2eb4322c899 sh -c "cat /etc/*release | grep ^ID"
+2026-12-24T03:10:35.7437931Z Job run UUID is ad8ebe7d-1739-4a7c-a652-bcb66cf6d234.
+2026-12-24T03:10:35.7585263Z ##[warning]CodeQL Action v3 will be deprecated in December 2026. Please update all occurrences of the CodeQL Action in your workflow files to v4. For more information, see https://github.blog/changelog/2025-10-28-upcoming-deprecation-of-codeql-action-v3/
+2026-12-24T03:11:01.6304750Z ##[group]Setup CodeQL tools
+2026-12-24T03:11:01.6363148Z [command]/usr/bin/tar --version
+2026-12-24T03:11:01.6468898Z tar (GNU tar) 1.35
+2026-12-24T03:11:01.6469808Z Copyright (C) 2023 Free Software Foundation, Inc.
+2026-12-24T03:11:01.6471282Z License GPLv3+: GNU GPL version 3 or later <https://gnu.org/licenses/gpl.html>.
+2026-12-24T03:11:01.6472924Z This is free software: you are free to change and redistribute it.
+2026-12-24T03:11:01.6474241Z There is NO WARRANTY, to the extent permitted by law.
+2026-12-24T03:11:01.6475006Z 
+2026-12-24T03:11:01.6475369Z Written by John Gilmore and Jay Fenlason.
+2026-12-24T03:11:01.6488602Z Found gnu tar version 1.35.
+2026-12-24T03:11:01.6604539Z Did not find CodeQL tools version 2.27.7 in the toolcache.
+2026-12-24T03:11:01.6620833Z Using CodeQL CLI version 2.27.7 sourced from https://github.com/github/codeql-action/releases/download/codeql-bundle-v2.27.7/codeql-bundle-linux64.tar.gz .
+2026-12-24T03:11:01.6638358Z Downloading CodeQL tools from https://github.com/github/codeql-action/releases/download/codeql-bundle-v2.27.7/codeql-bundle-linux64.tar.gz . This may take a while.
+2026-12-24T03:46:24.1850923Z aborted
+2026-12-24T03:46:24.1851669Z Waiting 16 seconds before trying again
+2026-12-24T03:46:45.6113673Z Client network socket disconnected before secure TLS connection was established
+2026-12-24T03:46:45.6115180Z Waiting 15 seconds before trying again
+2026-12-24T03:47:06.0183957Z ##[error]Unable to download and extract CodeQL CLI: Client network socket disconnected before secure TLS connection was established
+
+Details: Error: Client network socket disconnected before secure TLS connection was established
+    at TLSSocket.onConnectEnd (node:internal/tls/wrap:1840:19)
+    at TLSSocket.emit (node:events:526:24)
+    at endReadableNT (node:internal/streams/readable:1783:12)
+    at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+2026-12-24T03:47:11.1580196Z Post job cleanup.
+2026-12-24T03:47:11.1598606Z ##[command]/usr/bin/docker exec  402fdd60b21bf47529c76354aa94c551c0c5dc9e54242128a7eef2eb4322c899 sh -c "cat /etc/*release | grep ^ID"
+2026-12-24T03:47:12.1554042Z Existing job run UUID is ad8ebe7d-1739-4a7c-a652-bcb66cf6d234.
+2026-12-24T03:47:12.1604155Z ##[warning]Debugging artifacts are unavailable since the 'init' Action failed before it could produce any.
+2026-12-24T03:47:12.1607449Z CodeQL job status was failure.
+2026-12-24T03:47:12.1628938Z Sending status report for init-post step.
+2026-12-24T03:47:16.3882696Z Status report sent for init-post step.
+2026-12-24T03:47:16.4712316Z Post job cleanup.
+2026-12-24T03:47:16.4731248Z ##[command]/usr/bin/docker exec  402fdd60b21bf47529c76354aa94c551c0c5dc9e54242128a7eef2eb4322c899 sh -c "cat /etc/*release | grep ^ID"
+2026-12-24T03:47:16.9218083Z [command]/usr/bin/git version
+2026-12-24T03:47:16.9314246Z git version 2.43.0
+2026-12-24T03:47:16.9386994Z Copying '/home/user/.gitconfig' to '/__w/_temp/9b66cb40-3e74-42f1-9929-90023e1990dd/.gitconfig'
+2026-12-24T03:47:16.9408715Z Temporarily overriding HOME='/__w/_temp/9b66cb40-3e74-42f1-9929-90023e1990dd' before making global git config changes
+2026-12-24T03:47:16.9410817Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-24T03:47:16.9418381Z [command]/usr/bin/git config --global --add safe.directory /__w/opencv/opencv
+2026-12-24T03:47:16.9477890Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-24T03:47:16.9525473Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-24T03:47:16.9974984Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-24T03:47:17.0011673Z http.https://github.com/.extraheader
+2026-12-24T03:47:17.0034979Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-24T03:47:17.0088882Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-24T03:47:17.0579135Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-24T03:47:17.0634826Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-24T03:47:17.1315762Z Stop and remove container: 18920f207f424b0c985ae6b86ba070ed_quayioopencvciopencvubuntu240420241031_3dbdc2
+2026-12-24T03:47:17.1330331Z ##[command]/usr/bin/docker rm --force 402fdd60b21bf47529c76354aa94c551c0c5dc9e54242128a7eef2eb4322c899
+2026-12-24T03:47:17.6753882Z 402fdd60b21bf47529c76354aa94c551c0c5dc9e54242128a7eef2eb4322c899
+2026-12-24T03:47:17.6806772Z Remove container network: github_network_e0473edc208644e2b180d3754c2b7354
+2026-12-24T03:47:17.6819499Z ##[command]/usr/bin/docker network rm github_network_e0473edc208644e2b180d3754c2b7354
+2026-12-24T03:47:17.8320824Z github_network_e0473edc208644e2b180d3754c2b7354
+2026-12-24T03:47:17.8498673Z Cleaning up orphan processes
+2026-12-24T03:47:17.9485848Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, github/codeql-action/init@v3. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

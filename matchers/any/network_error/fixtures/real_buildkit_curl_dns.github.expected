@@ -1,0 +1,22 @@
+… [35 lines elided] …
+#7 DONE 0.0s
+#8 [4/6] RUN curl -sSfL --retry 5 --retry-all-errors --connect-timeout 30 --max-time 600         -o xfsprogs.tar.xz         "https://www.kernel.org/pub/linux/utils/fs/xfs/xfsprogs/xfsprogs-6.13.0.tar.xz"     && echo "0459933f93d94c82bc2789e7bd63742273d9d74207cdae67dc3032038da08337  xfsprogs.tar.xz" | sha256sum -c -     && tar -xJf xfsprogs.tar.xz
+#8 6.776 curl: (6) Could not resolve host: www.kernel.org
+#8 17.79 curl: (6) Could not resolve host: www.kernel.org
+#8 26.45 curl: (6) Could not resolve host: www.kernel.org
+#8 36.69 curl: (6) Could not resolve host: www.kernel.org
+#8 51.42 curl: (6) Could not resolve host: www.kernel.org
+#8 73.80 curl: (6) Could not resolve host: www.kernel.org
+#8 ERROR: process "/bin/sh -c curl -sSfL --retry 5 --retry-all-errors --connect-timeout 30 --max-time 600         -o xfsprogs.tar.xz         \"https://www.kernel.org/pub/linux/utils/fs/xfs/xfsprogs/xfsprogs-${version}.tar.xz\"     && echo \"${sha256}  xfsprogs.tar.xz\" | sha256sum -c -     && tar -xJf xfsprogs.tar.xz" did not complete successfully: exit code: 6
+------
+ > [4/6] RUN curl -sSfL --retry 5 --retry-all-errors --connect-timeout 30 --max-time 600         -o xfsprogs.tar.xz         "https://www.kernel.org/pub/linux/utils/fs/xfs/xfsprogs/xfsprogs-6.13.0.tar.xz"     && echo "0459933f93d94c82bc2789e7bd63742273d9d74207cdae67dc3032038da08337  xfsprogs.tar.xz" | sha256sum -c -     && tar -xJf xfsprogs.tar.xz:
+6.776 curl: (6) Could not resolve host: www.kernel.org
+17.79 curl: (6) Could not resolve host: www.kernel.org
+26.45 curl: (6) Could not resolve host: www.kernel.org
+36.69 curl: (6) Could not resolve host: www.kernel.org
+51.42 curl: (6) Could not resolve host: www.kernel.org
+73.80 curl: (6) Could not resolve host: www.kernel.org
+------
+Dockerfile.xfsprogs:30
+--------------------
+… [12 lines elided] …

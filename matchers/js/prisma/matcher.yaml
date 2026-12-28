@@ -4,5 +4,12 @@ description: >-
   Prisma Migrate refusing - P3009 (a failed migration blocks new ones), P3018 (a migration
   failed to apply, with the database error) or schema drift. Not P1001, the database unreachable.
 tags: [js, deps]
-match: {regex: '^Error: P30\d\d$|^Drift detected: '}
-window: {after: 10}
+variants:
+  migrate:
+    match: {regex: '^(\S+\s+\| )?Error: P30\d\d$'}
+    window: {after: 10}
+  drift:
+    match: {regex: '^Drift detected: '}
+    window:
+      until: {regex: '^\? We need to reset|^Do you want to continue|^You may use prisma migrate reset'}
+      max_lines: 60

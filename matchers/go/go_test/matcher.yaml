@@ -1,7 +1,24 @@
 schema: 1
 id: go_test
 role: tool
-description: '`go test`''s per-test `--- FAIL` marker, plus the assertion output printed under it.'
+description: >-
+  `go test`'s per-test `--- FAIL` marker (gotestsum: `=== FAIL`) with its assertion output, printed
+  under it, or above it with -v.
 tags: [go, test]
-match: {regex: ^--- FAIL}
-window: {before: 2, after: 15}
+variants:
+  result:
+    match: {regex: ^--- FAIL}
+    window: {before: 2, after: 15}
+  # Under -v, or after pages of t.Log, testify's report is far from the marker.
+  testify:
+    match: {regex: '\sError Trace:\s+\S+\.go:\d+'}
+    window:
+      before: 1
+      while: {regex: '^(\[\d+\] )?\s'}
+      max_lines: 20
+  gotestsum:
+    match: {regex: '^=== FAIL: '}
+    window:
+      while: {not: {regex: '^(=== |DONE )'}}
+      max_lines: 40
+      condense: {regex: '^\s*--- FAIL|\S+\.go:\d+: |Error Trace:|Error:|expected|actual|panic: '}

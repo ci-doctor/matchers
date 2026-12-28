@@ -1,0 +1,121 @@
+﻿2026-12-23T02:04:34.9931596Z Current runner version: '2.338.2'
+2026-12-23T02:04:34.9939790Z Runner name: '4-core-ubuntu-1083271064'
+2026-12-23T02:04:34.9940849Z Runner group name: 'default'
+2026-12-23T02:04:34.9962768Z ##[group]Runner Image Provisioner
+2026-12-23T02:04:34.9963676Z Hosted Compute Agent
+2026-12-23T02:04:34.9964347Z Version: 20261207.648
+2026-12-23T02:04:34.9965321Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+2026-12-23T02:04:34.9966125Z Build Date: 2026-12-07T12:11:09Z
+2026-12-23T02:04:34.9966877Z ##[endgroup]
+2026-12-23T02:04:34.9968879Z ##[group]Operating System
+2026-12-23T02:04:34.9969605Z Ubuntu
+2026-12-23T02:04:34.9970317Z 26.04.1
+2026-12-23T02:05:25.6343242Z ##[group]Run actions/checkout@v4.1.0
+2026-12-23T02:05:25.6348761Z ##[endgroup]
+2026-12-23T02:05:26.8244915Z ##[group]Run ./.github/actions/pre-steps
+2026-12-23T02:05:26.8245489Z ##[endgroup]
+2026-12-23T02:05:26.8326894Z ##[group]Run echo "=== ulimits (soft) ==="
+2026-12-23T02:05:26.8333501Z ##[endgroup]
+2026-12-23T02:05:26.8924555Z ##[group]Run apt-get update -y && apt-get install -y lld 2>/dev/null || true
+2026-12-23T02:05:26.8926003Z ##[endgroup]
+2026-12-23T02:05:34.1036005Z ##[group]Run echo "GTEST_THROW_ON_FAILURE=0" >> "$GITHUB_ENV"
+2026-12-23T02:05:34.1044059Z ##[endgroup]
+2026-12-23T02:05:34.3912775Z ##[group]Run ./.github/actions/setup-ccache
+2026-12-23T02:05:34.3917411Z ##[endgroup]
+2026-12-23T02:05:34.3956706Z ##[group]Run echo "CCACHE_DIR=/home/runner/work/rocksdb/rocksdb/.ccache" >> $GITHUB_ENV
+2026-12-23T02:05:34.3964548Z ##[endgroup]
+2026-12-23T02:05:34.4494227Z ##[group]Run actions/cache@v4
+2026-12-23T02:05:34.4503012Z ##[endgroup]
+2026-12-23T02:05:34.6933232Z ##[group]Run if [ "$RUNNER_OS" = "macOS" ]; then
+2026-12-23T02:05:34.6941986Z ##[endgroup]
+2026-12-23T02:05:34.7472752Z ##[group]Run if [ "$RUNNER_OS" = "macOS" ]; then
+2026-12-23T02:05:34.7480677Z ##[endgroup]
+2026-12-23T02:05:34.7996956Z ##[group]Run ccache -z
+2026-12-23T02:05:34.8004891Z ##[endgroup]
+2026-12-23T02:05:34.8944722Z ##[group]Run update-alternatives --set x86_64-w64-mingw32-g++ /usr/bin/x86_64-w64-mingw32-g++-posix
+2026-12-23T02:05:34.8945258Z [36;1mupdate-alternatives --set x86_64-w64-mingw32-g++ /usr/bin/x86_64-w64-mingw32-g++-posix[0m
+2026-12-23T02:05:34.8946801Z shell: sh -e {0}
+2026-12-23T02:05:34.8946978Z env:
+2026-12-23T02:05:34.8947136Z   ONLY_JOB: 
+2026-12-23T02:05:34.8947309Z   GTEST_THROW_ON_FAILURE: 0
+2026-12-23T02:05:34.8947533Z   SKIP_FORMAT_BUCK_CHECKS: 1
+2026-12-23T02:05:34.8947725Z   GTEST_COLOR: 1
+2026-12-23T02:05:34.8947899Z   CTEST_OUTPUT_ON_FAILURE: 1
+2026-12-23T02:05:34.8948253Z   ZLIB_DOWNLOAD_PREFIX: https://github.com/meta/rocksdb/releases/download/third-party-deps/zlib-
+2026-12-23T02:05:34.8949154Z   BZIP2_DOWNLOAD_PREFIX: https://github.com/meta/rocksdb/releases/download/third-party-deps/bzip2-
+2026-12-23T02:05:34.8949660Z   SNAPPY_DOWNLOAD_PREFIX: https://github.com/meta/rocksdb/releases/download/third-party-deps/snappy-
+2026-12-23T02:05:34.8950187Z   LZ4_DOWNLOAD_PREFIX: https://github.com/meta/rocksdb/releases/download/third-party-deps/lz4-
+2026-12-23T02:05:34.8950670Z   ZSTD_DOWNLOAD_PREFIX: https://github.com/meta/rocksdb/releases/download/third-party-deps/zstd-
+2026-12-23T02:05:34.8951058Z   CCACHE_DIR: /home/runner/work/rocksdb/rocksdb/.ccache
+2026-12-23T02:05:34.8951332Z   CCACHE_BASEDIR: /home/runner/work/rocksdb/rocksdb
+2026-12-23T02:05:34.8951571Z   CCACHE_NOHASHDIR: true
+2026-12-23T02:05:34.8951769Z   CCACHE_COMPILERCHECK: content
+2026-12-23T02:05:34.8952261Z   CCACHE_SLOPPINESS: clang_index_store,file_stat_matches,include_file_ctime,include_file_mtime,ivfsoverlay,pch_defines,modules,system_headers,time_macros
+2026-12-23T02:05:34.8952750Z   CCACHE_MAXSIZE: 4G
+2026-12-23T02:05:34.8952930Z   PORTABLE: 1
+2026-12-23T02:05:34.8953089Z ##[endgroup]
+2026-12-23T02:05:34.9502376Z ##[group]Run export PATH=$JAVA_HOME/bin:$PATH
+2026-12-23T02:05:34.9502684Z [36;1mexport PATH=$JAVA_HOME/bin:$PATH[0m
+2026-12-23T02:05:34.9502923Z [36;1mecho "JAVA_HOME=${JAVA_HOME}"[0m
+2026-12-23T02:05:34.9503156Z [36;1mwhich java && java -version[0m
+2026-12-23T02:05:34.9503388Z [36;1mwhich javac && javac -version[0m
+2026-12-23T02:05:34.9504035Z [36;1mmkdir build && cd build && cmake -DJNI=1 -DWITH_GFLAGS=OFF .. -DCMAKE_C_COMPILER=x86_64-w64-mingw32-gcc -DCMAKE_CXX_COMPILER=x86_64-w64-mingw32-g++ -DCMAKE_SYSTEM_NAME=Windows && make -j4 rocksdb rocksdbjni[0m
+2026-12-23T02:05:34.9504761Z shell: sh -e {0}
+2026-12-23T02:05:34.9504937Z env:
+2026-12-23T02:05:34.9505099Z   ONLY_JOB: 
+2026-12-23T02:05:34.9505270Z   GTEST_THROW_ON_FAILURE: 0
+2026-12-23T02:05:34.9505471Z   SKIP_FORMAT_BUCK_CHECKS: 1
+2026-12-23T02:05:34.9505663Z   GTEST_COLOR: 1
+2026-12-23T02:05:34.9505834Z   CTEST_OUTPUT_ON_FAILURE: 1
+2026-12-23T02:05:34.9506224Z   ZLIB_DOWNLOAD_PREFIX: https://github.com/meta/rocksdb/releases/download/third-party-deps/zlib-
+2026-12-23T02:05:34.9506740Z   BZIP2_DOWNLOAD_PREFIX: https://github.com/meta/rocksdb/releases/download/third-party-deps/bzip2-
+2026-12-23T02:05:34.9507243Z   SNAPPY_DOWNLOAD_PREFIX: https://github.com/meta/rocksdb/releases/download/third-party-deps/snappy-
+2026-12-23T02:05:34.9507740Z   LZ4_DOWNLOAD_PREFIX: https://github.com/meta/rocksdb/releases/download/third-party-deps/lz4-
+2026-12-23T02:05:34.9508217Z   ZSTD_DOWNLOAD_PREFIX: https://github.com/meta/rocksdb/releases/download/third-party-deps/zstd-
+2026-12-23T02:05:34.9508994Z   CCACHE_DIR: /home/runner/work/rocksdb/rocksdb/.ccache
+2026-12-23T02:05:34.9509279Z   CCACHE_BASEDIR: /home/runner/work/rocksdb/rocksdb
+2026-12-23T02:05:34.9509524Z   CCACHE_NOHASHDIR: true
+2026-12-23T02:05:34.9509728Z   CCACHE_COMPILERCHECK: content
+2026-12-23T02:05:34.9510223Z   CCACHE_SLOPPINESS: clang_index_store,file_stat_matches,include_file_ctime,include_file_mtime,ivfsoverlay,pch_defines,modules,system_headers,time_macros
+2026-12-23T02:05:34.9510725Z   CCACHE_MAXSIZE: 4G
+2026-12-23T02:05:34.9510901Z   PORTABLE: 1
+2026-12-23T02:05:34.9511069Z ##[endgroup]
+2026-12-23T02:05:36.6090716Z fatal: detected dubious ownership in repository at '/__w/rocksdb/rocksdb'
+2026-12-23T02:05:36.6091328Z To add an exception for this directory, call:
+2026-12-23T02:05:36.6091637Z 
+2026-12-23T02:05:36.6091885Z 	git config --global --add safe.directory /__w/rocksdb/rocksdb
+2026-12-23T02:05:36.6108298Z -- JNI library is enabled
+2026-12-23T02:05:36.6434719Z -- Found Java: /usr/lib/jvm/java-1.8.0-openjdk-amd64/bin/java (found version "1.8.0.482") 
+2026-12-23T02:05:36.7124071Z -- Could NOT find JNI (missing: AWT JVM) 
+2026-12-23T02:05:36.7124537Z CMAKE_SYSTEM_NAME: Windows
+2026-12-23T02:05:36.7124826Z MINGW: 1
+2026-12-23T02:05:36.7129814Z Preparing Jar for JDK 1.8.0_482
+2026-12-23T02:05:36.7131342Z JAVA_TESTCLASSPATH=/__w/rocksdb/rocksdb/java/test-libs/junit-4.13.1.jar;/__w/rocksdb/rocksdb/java/test-libs/hamcrest-2.2.jar;/__w/rocksdb/rocksdb/java/test-libs/mockito-all-1.10.19.jar;/__w/rocksdb/rocksdb/java/test-libs/cglib-3.3.0.jar;/__w/rocksdb/rocksdb/java/test-libs/assertj-core-2.9.0.jar
+2026-12-23T02:05:36.7481960Z Downloading /__w/rocksdb/rocksdb/java/test-libs/junit-4.13.1.jar
+2026-12-23T02:07:36.7848798Z CMake Error at java/CMakeLists.txt:633 (message):
+2026-12-23T02:07:36.7849376Z   Failed downloading /__w/rocksdb/rocksdb/java/test-libs/junit-4.13.1.jar:
+2026-12-23T02:07:36.7849834Z   "HTTP response code said error"
+2026-12-23T02:07:36.7850041Z 
+2026-12-23T02:07:36.7850056Z 
+2026-12-23T02:07:36.7933088Z -- Configuring incomplete, errors occurred!
+2026-12-23T02:07:36.7973178Z ##[error]Process completed with exit code 1.
+2026-12-23T02:07:36.8035221Z Prepare all required actions
+2026-12-23T02:07:36.8059154Z ##[group]Run ./.github/actions/teardown-ccache
+2026-12-23T02:07:36.8059403Z env:
+2026-12-23T02:07:36.8059561Z   ONLY_JOB: 
+2026-12-23T02:07:36.8059733Z   GTEST_THROW_ON_FAILURE: 0
+2026-12-23T02:07:36.8059933Z   SKIP_FORMAT_BUCK_CHECKS: 1
+2026-12-23T02:07:36.8060123Z   GTEST_COLOR: 1
+2026-12-23T02:07:36.8060300Z   CTEST_OUTPUT_ON_FAILURE: 1
+2026-12-23T02:07:36.8060664Z   ZLIB_DOWNLOAD_PREFIX: https://github.com/meta/rocksdb/releases/download/third-party-deps/zlib-
+2026-12-23T02:07:36.8061166Z   BZIP2_DOWNLOAD_PREFIX: https://github.com/meta/rocksdb/releases/download/third-party-deps/bzip2-
+2026-12-23T02:07:36.8061672Z   SNAPPY_DOWNLOAD_PREFIX: https://github.com/meta/rocksdb/releases/download/third-party-deps/snappy-
+2026-12-23T02:07:36.8062156Z   LZ4_DOWNLOAD_PREFIX: https://github.com/meta/rocksdb/releases/download/third-party-deps/lz4-
+2026-12-23T02:07:36.8065309Z ##[endgroup]
+2026-12-23T02:07:36.8082737Z ##[group]Run if [ -z "$CCACHE_DIR" ]; then
+2026-12-23T02:07:36.8091095Z ##[endgroup]
+2026-12-23T02:07:37.2731386Z Remove container network: github_network_138380418bf84538b42ff231481d963e
+2026-12-23T02:07:37.2734720Z ##[command]/usr/bin/docker network rm github_network_138380418bf84538b42ff231481d963e
+2026-12-23T02:07:37.3369144Z github_network_138380418bf84538b42ff231481d963e
+2026-12-23T02:07:37.3453581Z Cleaning up orphan processes
+2026-12-23T02:07:37.3776045Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/cache@v4, actions/checkout@v4.1.0. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

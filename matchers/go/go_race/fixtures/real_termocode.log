@@ -1,0 +1,47 @@
+=== RUN   TestCovCoreRunVersion
+==================
+WARNING: DATA RACE
+Write at 0x00000436b468 by goroutine 685:
+  github.com/amin-jalali/termocode/cmd/termocode.covCall()
+      /home/runner/work/termocode/termocode/cmd/termocode/cov_core_main_test.go:81 +0x604
+  github.com/amin-jalali/termocode/cmd/termocode.TestCovCoreRunVersion()
+      /home/runner/work/termocode/termocode/cmd/termocode/cov_core_main_test.go:95 +0x1c4
+  testing.tRunner()
+      /opt/hostedtoolcache/go/1.26.10/x64/src/testing/testing.go:2036 +0x21c
+  testing.(*T).Run.gowrap1()
+      /opt/hostedtoolcache/go/1.26.10/x64/src/testing/testing.go:2101 +0x38
+
+Previous read at 0x00000436b468 by goroutine 364:
+  github.com/amin-jalali/termocode/cmd/termocode.watchRepaint.func1()
+      /home/runner/work/termocode/termocode/cmd/termocode/session_unix.go:280 +0x19c
+  github.com/amin-jalali/termocode/internal/crash.Go.func1()
+      /home/runner/work/termocode/termocode/internal/crash/guard.go:53 +0x97
+
+Goroutine 685 (running) created at:
+  testing.(*T).Run()
+      /opt/hostedtoolcache/go/1.26.10/x64/src/testing/testing.go:2101 +0xb12
+  testing.runTests.func1()
+      /opt/hostedtoolcache/go/1.26.10/x64/src/testing/testing.go:2585 +0x84
+  testing.tRunner()
+      /opt/hostedtoolcache/go/1.26.10/x64/src/testing/testing.go:2036 +0x21c
+  testing.runTests()
+      /opt/hostedtoolcache/go/1.26.10/x64/src/testing/testing.go:2583 +0x9e9
+  testing.(*M).Run()
+      /opt/hostedtoolcache/go/1.26.10/x64/src/testing/testing.go:2443 +0xf4b
+  main.main()
+      _testmain.go:246 +0x164
+
+Goroutine 364 (running) created at:
+  github.com/amin-jalali/termocode/internal/crash.Go()
+      /home/runner/work/termocode/termocode/internal/crash/guard.go:51 +0xd9
+  github.com/amin-jalali/termocode/cmd/termocode.watchRepaint()
+      /home/runner/work/termocode/termocode/cmd/termocode/session_unix.go:278 +0x1af
+  github.com/amin-jalali/termocode/cmd/termocode.TestCovCoreWatchRepaint()
+      /home/runner/work/termocode/termocode/cmd/termocode/cov_core_cli_test.go:310 +0x9a4
+  testing.tRunner()
+      /opt/hostedtoolcache/go/1.26.10/x64/src/testing/testing.go:2036 +0x21c
+  testing.(*T).Run.gowrap1()
+      /opt/hostedtoolcache/go/1.26.10/x64/src/testing/testing.go:2101 +0x38
+==================
+    testing.go:1712: race detected during execution of test
+--- FAIL: TestCovCoreRunVersion (0.00s)

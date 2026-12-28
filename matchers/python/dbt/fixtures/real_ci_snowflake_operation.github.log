@@ -1,0 +1,193 @@
+﻿2026-12-07T03:27:39.3858349Z Current runner version: '2.338.2'
+2026-12-07T03:27:39.3892938Z ##[group]Runner Image Provisioner
+2026-12-07T03:27:39.3894405Z Hosted Compute Agent
+2026-12-07T03:27:39.3895485Z Version: 20261111.635
+2026-12-07T03:27:39.3896590Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-07T03:27:39.3897981Z Build Date: 2026-11-11T01:49:01Z
+2026-12-07T03:27:39.3899223Z Worker ID: {f5a747cb-60d0-4e22-a79a-bfaeea43f9a7}
+2026-12-07T03:27:39.3900489Z Region: eastus
+2026-12-07T03:27:44.0188011Z transform/prod-target/manifest.json
+2026-12-07T03:27:44.0222552Z ##[group]Run uv run dbt deps --project-dir transform
+2026-12-07T03:27:44.0222971Z [36;1muv run dbt deps --project-dir transform[0m
+2026-12-07T03:27:44.0223441Z [36;1m[0m
+2026-12-07T03:27:44.0223787Z [36;1m#slim ci: if a manifest from the most recent successful production run is available,[0m
+2026-12-07T03:27:44.0224283Z [36;1m#use it to only run models that have changed since that run.[0m
+2026-12-07T03:27:44.0224699Z [36;1m#If no manifest is available, run the full dbt build.[0m
+2026-12-07T03:27:44.0225097Z [36;1mif [ -f transform/prod-target/manifest.json ]; then[0m
+2026-12-07T03:27:44.0225491Z [36;1m  echo "Manifest found, running slim CI"[0m
+2026-12-07T03:27:44.0225793Z [36;1m  uv run dbt build \[0m
+2026-12-07T03:27:44.0226044Z [36;1m    --project-dir transform \[0m
+2026-12-07T03:27:44.0226321Z [36;1m    --select state:modified+ \[0m
+2026-12-07T03:27:44.0226586Z [36;1m    --defer \[0m
+2026-12-07T03:27:44.0226808Z [36;1m    --state prod-target/[0m
+2026-12-07T03:27:44.0227074Z [36;1melse[0m
+2026-12-07T03:27:44.0227311Z [36;1m  echo "No manifest found, running full build"[0m
+2026-12-07T03:27:44.0227650Z [36;1m  uv run dbt build --project-dir transform[0m
+2026-12-07T03:27:44.0227933Z [36;1mfi[0m
+2026-12-07T03:27:44.0228108Z [36;1m[0m
+2026-12-07T03:27:44.0228500Z [36;1muv run dbt run-operation validate_all_schemas --args '{"slim_ci": true}' --project-dir transform[0m
+2026-12-07T03:27:44.0260326Z shell: /usr/bin/bash -e {0}
+2026-12-07T03:27:44.0260569Z env:
+2026-12-07T03:27:44.0260767Z   DBT_PROFILES_DIR: transform/ci
+2026-12-07T03:27:44.0261021Z   DBT_RAW_DB: RAW_ENGCA_PRD
+2026-12-07T03:27:44.0261494Z   SNOWFLAKE_PRIVATE_KEY: 
+2026-12-07T03:27:44.0261713Z   SNOWFLAKE_USER: 
+2026-12-07T03:27:44.0261906Z   SNOWFLAKE_ACCOUNT: 
+2026-12-07T03:27:44.0262121Z   SNOWFLAKE_ROLE: TRANSFORMER_ENGCA_DEV
+2026-12-07T03:27:44.0262411Z   SNOWFLAKE_WAREHOUSE: TRANSFORMING_XS_ENGCA_DEV
+2026-12-07T03:27:44.0262720Z   SNOWFLAKE_DATABASE: TRANSFORM_ENGCA_DEV
+2026-12-07T03:27:44.0263006Z   SNOWFLAKE_SCHEMA: GH_CI_PR_257
+2026-12-07T03:27:44.0263243Z   LLM_MODEL_LOW: 
+2026-12-07T03:27:44.0263426Z   LLM_MODEL_MED: 
+2026-12-07T03:27:44.0263605Z   LLM_MODEL_HIGH: 
+2026-12-07T03:27:44.0263796Z   LLM_MODEL: 
+2026-12-07T03:27:44.0263972Z   SENDGRID_API_KEY: 
+2026-12-07T03:27:44.0264170Z   BITLY_API_KEY: 
+2026-12-07T03:27:44.0264365Z   BITLY_GROUP_GUID: 
+2026-12-07T03:27:44.0264664Z   UV_CACHE_DIR: /home/runner/work/_temp/setup-uv-cache
+2026-12-07T03:27:44.0265028Z   pythonLocation: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-07T03:27:44.0265441Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib/pkgconfig
+2026-12-07T03:27:44.0265852Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-07T03:27:44.0266216Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-07T03:27:44.0266589Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-07T03:27:44.0266961Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib
+2026-12-07T03:27:44.0267276Z ##[endgroup]
+2026-12-07T03:27:44.5587922Z Using CPython 3.13.18 interpreter at: /opt/hostedtoolcache/Python/3.13.18/x64/bin/python3.13
+2026-12-07T03:27:44.5588861Z Creating virtual environment at: .venv
+2026-12-07T03:27:44.7126824Z Downloading numpy (15.9MiB)
+2026-12-07T03:27:44.7127319Z Downloading pygments (1.2MiB)
+2026-12-07T03:27:44.7154754Z Downloading scikit-learn (8.7MiB)
+2026-12-07T03:27:44.7552310Z Downloading snowflake-connector-python (2.8MiB)
+2026-12-07T03:27:44.7576343Z Downloading igraph (5.4MiB)
+2026-12-07T03:27:44.7579013Z Downloading virtualenv (5.4MiB)
+2026-12-07T03:27:44.7581527Z Downloading rapidfuzz (3.0MiB)
+2026-12-07T03:27:44.7585259Z Downloading botocore (15.5MiB)
+2026-12-07T03:27:44.7589598Z Downloading networkx (2.0MiB)
+2026-12-07T03:27:44.7593461Z Downloading scipy (33.7MiB)
+2026-12-07T03:27:44.7595139Z Downloading chardet (1.6MiB)
+2026-12-07T03:27:44.7596994Z Downloading pyarrow (52.5MiB)
+2026-12-07T03:27:44.7598985Z Downloading mkdocs (3.7MiB)
+2026-12-07T03:27:44.7601543Z Downloading babel (9.7MiB)
+2026-12-07T03:27:44.7604723Z Downloading sqlfluff (1.1MiB)
+2026-12-07T03:27:44.7606476Z Downloading pandas (11.7MiB)
+2026-12-07T03:27:44.7610729Z Downloading cryptography (4.5MiB)
+2026-12-07T03:27:44.7614005Z Downloading pydantic-core (2.2MiB)
+2026-12-07T03:27:44.7615712Z Downloading mkdocs-material (8.9MiB)
+2026-12-07T03:27:44.7621305Z Downloading dbt-core (1.1MiB)
+2026-12-07T03:27:44.7623588Z Downloading leidenalg (2.6MiB)
+2026-12-07T03:27:45.1140411Z    Building dbt-core-experimental-parser==2.0.11
+2026-12-07T03:27:45.2189481Z  Downloaded dbt-core
+2026-12-07T03:27:45.2319439Z  Downloaded sqlfluff
+2026-12-07T03:27:45.2408714Z  Downloaded pygments
+2026-12-07T03:27:45.2808341Z  Downloaded chardet
+2026-12-07T03:27:45.3324136Z  Downloaded networkx
+2026-12-07T03:27:45.3635390Z  Downloaded pydantic-core
+2026-12-07T03:27:45.4089898Z  Downloaded leidenalg
+2026-12-07T03:27:45.4299591Z  Downloaded snowflake-connector-python
+2026-12-07T03:27:45.4473166Z  Downloaded rapidfuzz
+2026-12-07T03:27:45.5106837Z  Downloaded mkdocs
+2026-12-07T03:27:45.6080456Z  Downloaded cryptography
+2026-12-07T03:27:45.6823751Z  Downloaded igraph
+2026-12-07T03:27:45.6861286Z  Downloaded virtualenv
+2026-12-07T03:27:45.9473870Z  Downloaded scikit-learn
+2026-12-07T03:27:46.0233288Z  Downloaded babel
+2026-12-07T03:27:46.1524692Z  Downloaded pandas
+2026-12-07T03:27:46.2072016Z       Built dbt-core-experimental-parser==2.0.11
+2026-12-07T03:27:46.2682335Z  Downloaded botocore
+2026-12-07T03:27:46.2829095Z  Downloaded numpy
+2026-12-07T03:27:46.3020617Z  Downloaded mkdocs-material
+2026-12-07T03:27:46.5974506Z  Downloaded scipy
+2026-12-07T03:27:46.9222559Z  Downloaded pyarrow
+2026-12-07T03:27:47.3327144Z Installed 123 packages in 410ms
+2026-12-07T03:27:51.9871005Z [0m03:27:51  Running with dbt=1.12.6
+2026-12-07T03:27:52.5017201Z [0m03:27:52  Installing dbt-labs/dbt_utils
+2026-12-07T03:27:52.5877150Z [0m03:27:52  Installed from version 1.3.3
+2026-12-07T03:27:52.5882397Z [0m03:27:52  Updated version available: 1.4.2
+2026-12-07T03:27:52.5887607Z [0m03:27:52  
+2026-12-07T03:27:52.5894249Z [0m03:27:52  Updates available for packages: ['dbt-labs/dbt_utils']                 
+2026-12-07T03:27:52.5895358Z Update your versions in packages.yml, then run dbt deps
+2026-12-07T03:27:52.8784074Z Manifest found, running slim CI
+2026-12-07T03:27:54.6249630Z [0m03:27:54  Running with dbt=1.12.6
+2026-12-07T03:27:57.2622393Z [0m03:27:57   adapter: Invalid profile: 'user' is a required property.
+2026-12-07T03:27:57.2760224Z [0m03:27:57  [[33mWARNING[0m][CustomKeyInConfigDeprecation]: Deprecated functionality
+2026-12-07T03:27:57.2761388Z Custom key `ethelo_la_agenda_setting` found in `config` at path
+2026-12-07T03:27:57.2762206Z `caldata_engaged_california.ethelo_la_agenda_setting` in file
+2026-12-07T03:27:57.2763010Z `transform/dbt_project.yml`. Custom config keys should move into the
+2026-12-07T03:27:57.2763634Z `config.meta`.
+2026-12-07T03:27:57.4984353Z [0m03:27:57  Registered adapter: snowflake=1.12.5
+2026-12-07T03:27:57.6314203Z [0m03:27:57  Unable to do partial parsing because saved manifest not found. Starting full parse.
+2026-12-07T03:27:57.6568813Z [0m03:27:57  [[33mWARNING[0m][CustomKeyInObjectDeprecation]: Deprecated functionality
+2026-12-07T03:27:57.6569815Z Custom key `url` found at `seeds[0]` in file `models/seeds.yml`. This may mean
+2026-12-07T03:27:57.6570476Z the key is a typo, or is simply not a key supported by the object.
+2026-12-07T03:27:57.8658575Z [0m03:27:57  [[33mWARNING[0m][PropertyMovedToConfigDeprecation]: Deprecated functionality
+2026-12-07T03:27:57.8659713Z Found `loaded_at_field` as a top-level property of `sources[2].tables[1]` in
+2026-12-07T03:27:57.8660713Z file `models/sources/_ethelo__sources.yml`. The `loaded_at_field` top-level
+2026-12-07T03:27:57.8662055Z property should be moved into the `config` of `sources[2].tables[1]`.
+2026-12-07T03:28:01.1340209Z [0m03:28:01  [[33mWARNING[0m][MissingArgumentsPropertyInGenericTestDeprecation]: Deprecated
+2026-12-07T03:28:01.1340905Z functionality
+2026-12-07T03:28:01.1342014Z Found top-level arguments to test `accepted_values` defined on
+2026-12-07T03:28:01.1342734Z 'phase2_transcript_session_summaries' in package 'caldata_engaged_california'
+2026-12-07T03:28:01.1343627Z (models/marts/ai_engagement/_ai_engagement_mart_models.yml). Arguments to
+2026-12-07T03:28:01.1344257Z generic tests should be nested under the `arguments` property.
+2026-12-07T03:28:02.0799993Z [0m03:28:02  [[33mWARNING[0m]: The number of arguments in the yaml for macro validate_all_schemas does not match the jinja definition.
+2026-12-07T03:28:02.0805176Z [0m03:28:02  [[33mWARNING[0m]: Argument errors_only in the yaml for macro validate_all_schemas has an invalid type.
+2026-12-07T03:28:02.0810242Z [0m03:28:02  [[33mWARNING[0m]: Argument undocumented_columns_as_errors in the yaml for macro validate_all_schemas has an invalid type.
+2026-12-07T03:28:02.0840100Z [0m03:28:02  [[33mWARNING[0m]: Argument prefix in yaml for macro drop_schemas_with_prefix does not match the jinja definition.
+2026-12-07T03:28:02.0845068Z [0m03:28:02  [[33mWARNING[0m]: Argument database in yaml for macro drop_schemas_with_prefix does not match the jinja definition.
+2026-12-07T03:28:02.0890362Z [0m03:28:02  [[33mWARNING[0m]: Argument model_name in yaml for macro generate_schema_name does not match the jinja definition.
+2026-12-07T03:28:02.0895453Z [0m03:28:02  [[33mWARNING[0m]: Argument environment in yaml for macro generate_schema_name does not match the jinja definition.
+2026-12-07T03:28:03.5040177Z [0m03:28:03  Found 183 models, 1 snapshot, 6 seeds, 50 data tests, 93 sources, 688 macros
+2026-12-07T03:28:03.5139431Z [0m03:28:03  [[33mWARNING[0m]: Found a seed (caldata_engaged_california.california_zip_codes) >1MiB in size at the same path, dbt cannot tell if it has changed: assuming they are the same
+2026-12-07T03:28:03.5145178Z [0m03:28:03  [[33mWARNING[0m]: Found a seed (caldata_engaged_california.maximum_extent_evacuation_zones) >1MiB in size at the same path, dbt cannot tell if it has changed: assuming they are the same
+2026-12-07T03:28:03.5451805Z [0m03:28:03  [[33mWARNING[0m]: Found a seed (caldata_engaged_california.california_zip_codes) >1MiB in size at the same path, dbt cannot tell if it has changed: assuming they are the same
+2026-12-07T03:28:03.5456729Z [0m03:28:03  [[33mWARNING[0m]: Found a seed (caldata_engaged_california.maximum_extent_evacuation_zones) >1MiB in size at the same path, dbt cannot tell if it has changed: assuming they are the same
+2026-12-07T03:28:03.5747150Z [0m03:28:03  [[33mWARNING[0m]: Found a seed (caldata_engaged_california.california_zip_codes) >1MiB in size at the same path, dbt cannot tell if it has changed: assuming they are the same
+2026-12-07T03:28:03.5752742Z [0m03:28:03  [[33mWARNING[0m]: Found a seed (caldata_engaged_california.maximum_extent_evacuation_zones) >1MiB in size at the same path, dbt cannot tell if it has changed: assuming they are the same
+2026-12-07T03:28:03.5966778Z [0m03:28:03  [[33mWARNING[0m]: The selection criterion 'state:modified+' does not match any enabled nodes
+2026-12-07T03:28:03.6001275Z [0m03:28:03  [[33mWARNING[0m]: Nothing to do. Try checking your model configs and model specification args
+2026-12-07T03:28:03.9718325Z [0m03:28:03  [[33mWARNING[0m][DeprecationsSummary]: Deprecated functionality
+2026-12-07T03:28:03.9719088Z Summary of encountered deprecations:
+2026-12-07T03:28:03.9719601Z - CustomKeyInConfigDeprecation: 1 occurrence
+2026-12-07T03:28:03.9720186Z - CustomKeyInObjectDeprecation: 2 occurrences
+2026-12-07T03:28:03.9720763Z - PropertyMovedToConfigDeprecation: 7 occurrences
+2026-12-07T03:28:03.9721630Z - MissingArgumentsPropertyInGenericTestDeprecation: 8 occurrences
+2026-12-07T03:28:03.9722249Z To see all deprecation instances instead of just the first occurrence of each,
+2026-12-07T03:28:03.9722833Z run command again with the `--show-all-deprecations` flag. You may also need to
+2026-12-07T03:28:03.9723416Z run with `--no-partial-parse` as some deprecations are only encountered during
+2026-12-07T03:28:03.9724110Z parsing.
+2026-12-07T03:28:06.0994908Z [0m03:28:06  Running with dbt=1.12.6
+2026-12-07T03:28:06.7476455Z [0m03:28:06   adapter: Invalid profile: 'user' is a required property.
+2026-12-07T03:28:06.7612586Z [0m03:28:06  [[33mWARNING[0m][CustomKeyInConfigDeprecation]: Deprecated functionality
+2026-12-07T03:28:06.7613521Z Custom key `ethelo_la_agenda_setting` found in `config` at path
+2026-12-07T03:28:06.7614281Z `caldata_engaged_california.ethelo_la_agenda_setting` in file
+2026-12-07T03:28:06.7615098Z `transform/dbt_project.yml`. Custom config keys should move into the
+2026-12-07T03:28:06.7615744Z `config.meta`.
+2026-12-07T03:28:06.9854704Z [0m03:28:06  Registered adapter: snowflake=1.12.5
+2026-12-07T03:28:07.9859290Z [0m03:28:07  Found 183 models, 1 snapshot, 6 seeds, 50 data tests, 93 sources, 688 macros
+2026-12-07T03:28:08.0175368Z [0m03:28:08  ℹ️  Slim CI mode: TABLE_NOT_FOUND errors will be skipped. Only built tables are validated.
+2026-12-07T03:28:08.0740949Z [0m03:28:08  [[31mERROR[0m]: Encountered an error while running operation: Database Error
+2026-12-07T03:28:08.0742641Z   251005: User is empty, but it must be provided unless authenticator is one of PROGRAMMATIC_ACCESS_TOKEN, WORKLOAD_IDENTITY, OAUTH_AUTHORIZATION_CODE, PAT_WITH_EXTERNAL_SESSION, OAUTH_CLIENT_CREDENTIALS, NO_AUTH, OAUTH.
+2026-12-07T03:28:08.0917347Z [0m03:28:08  [[33mWARNING[0m][DeprecationsSummary]: Deprecated functionality
+2026-12-07T03:28:08.0917837Z Summary of encountered deprecations:
+2026-12-07T03:28:08.0918189Z - CustomKeyInConfigDeprecation: 1 occurrence
+2026-12-07T03:28:08.0918658Z To see all deprecation instances instead of just the first occurrence of each,
+2026-12-07T03:28:08.0919238Z run command again with the `--show-all-deprecations` flag. You may also need to
+2026-12-07T03:28:08.0919812Z run with `--no-partial-parse` as some deprecations are only encountered during
+2026-12-07T03:28:08.0920234Z parsing.
+2026-12-07T03:28:08.4996688Z ##[error]Process completed with exit code 1.
+2026-12-07T03:28:08.5116248Z Post job cleanup.
+2026-12-07T03:28:08.5987591Z [command]/usr/bin/git version
+2026-12-07T03:28:08.6027178Z git version 2.56.1
+2026-12-07T03:28:08.6064846Z Temporarily overriding HOME='/home/runner/work/_temp/0034bf9e-d2f6-465d-8960-9297b9155b2e' before making global git config changes
+2026-12-07T03:28:08.6066151Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-07T03:28:08.6070860Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/caldata-engaged-california/caldata-engaged-california
+2026-12-07T03:28:08.6111413Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-07T03:28:08.6148014Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-07T03:28:08.6433115Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-07T03:28:08.6458012Z http.https://github.com/.extraheader
+2026-12-07T03:28:08.6470365Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-07T03:28:08.6506092Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-07T03:28:08.6778290Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-07T03:28:08.6810452Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-07T03:28:08.7277359Z Cleaning up orphan processes
+2026-12-07T03:28:08.7703115Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-python@v5, astral-sh/setup-uv@v5. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

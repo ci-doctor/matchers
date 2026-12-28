@@ -3,5 +3,8 @@ id: oom
 role: tool
 description: The job or a process in it killed for memory - exit code 137, the shell's `Killed`, the kernel OOM killer, `OOMKilled`. Nothing else in the log explains a SIGKILL.
 tags: [any, infra]
-match: {regex: 'exit code:? 137\b|\d+ Killed\s|^Killed$|Killed signal terminated|Out of memory: Killed process|signal: killed|OOMKilled'}
+match:
+  all:
+    - regex: 'exit code:? 137\b|\d+ Killed\s|^Killed$|Killed signal terminated|terminated with signal 9 \[Killed\]|Out of memory: Killed process|(?:compile|link|asm|cgo|vet):\s*signal: killed|^signal: killed$|OOMKilled'
+    - not: {regex: 'should terminate with exitCode'}
 window: {before: 5, after: 2}

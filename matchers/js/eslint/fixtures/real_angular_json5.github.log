@@ -1,0 +1,533 @@
+﻿2026-12-22T13:13:34.1029282Z Current runner version: '2.338.2'
+2026-12-22T13:13:34.1048061Z ##[group]Runner Image Provisioner
+2026-12-22T13:13:34.1048603Z Hosted Compute Agent
+2026-12-22T13:13:34.1048938Z Version: 20261207.648
+2026-12-22T13:13:34.1049364Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+2026-12-22T13:13:34.1049772Z Build Date: 2026-12-07T12:11:09Z
+2026-12-22T13:13:34.1050143Z Worker ID: {fd7205a7-87ab-4ad0-9fd5-e209a38d834d}
+2026-12-22T13:13:34.1050577Z Region: centralus
+2026-12-22T13:13:34.1050890Z Cloud: Azure
+2026-12-22T13:13:34.1051244Z ##[endgroup]
+2026-12-22T13:13:34.1051998Z ##[group]Operating System
+2026-12-22T13:13:34.1052353Z Ubuntu
+2026-12-22T13:13:34.1052701Z 26.04.1
+2026-12-22T13:13:34.1052996Z LTS
+2026-12-22T13:13:34.1053345Z ##[endgroup]
+2026-12-22T13:13:34.1053674Z ##[group]Runner Image
+2026-12-22T13:13:34.1054029Z Image: ubuntu-26.04
+2026-12-22T13:13:34.1054387Z Version: 20261214.36.1
+2026-12-22T13:13:34.1055103Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261214.36/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-22T13:13:34.1055957Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261214.36
+2026-12-22T13:13:34.1056473Z ##[endgroup]
+2026-12-22T13:13:34.1057176Z ##[group]GITHUB_TOKEN Permissions
+2026-12-22T13:13:34.1058473Z Contents: read
+2026-12-22T13:13:34.1058855Z Metadata: read
+2026-12-22T13:13:34.1059176Z Packages: read
+2026-12-22T13:13:34.1059803Z ##[endgroup]
+2026-12-22T13:13:34.1061144Z Secret source: None
+2026-12-22T13:13:34.1061652Z Cache mode: write
+2026-12-22T13:13:34.1062240Z Prepare workflow directory
+2026-12-22T13:13:34.1419281Z Prepare all required actions
+2026-12-22T13:13:34.1463598Z Getting action download info
+2026-12-22T13:13:34.5341732Z Download action repository 'actions/checkout@v7' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+2026-12-22T13:13:34.6311586Z Download action repository 'actions/setup-node@v7' (SHA:8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce)
+2026-12-22T13:13:35.0761123Z Download action repository 'actions/cache@v6' (SHA:55cc8345863c7cc4c66a329aec7e433d2d1c52a9)
+2026-12-22T13:13:35.1817340Z Download action repository 'actions/upload-artifact@v7' (SHA:cf430e030ddbb5b0abf93d22962f4752f3646cd9)
+2026-12-22T13:13:35.2214240Z Download action repository 'docker/login-action@v4' (SHA:8aa5831fb8d48d8f76594c7ddde61ae58019f550)
+2026-12-22T13:13:35.8192936Z Download action repository 'browser-actions/setup-chrome@v2' (SHA:48ad923757ca74d66703209fe939badbdf80f2f4)
+2026-12-22T13:13:36.0967992Z Download action repository 'cypress-io/github-action@v7.4.10' (SHA:0ed14f5d30c4ad6e5e8ffb6f57dbb69150137a3f)
+2026-12-22T13:13:36.8897478Z Complete job name: tests (22.x)
+2026-12-22T13:13:36.9473945Z ##[group]Run actions/checkout@v7
+2026-12-22T13:13:36.9474246Z with:
+2026-12-22T13:13:36.9474413Z   repository: DSpace/dspace-angular
+2026-12-22T13:13:36.9475754Z   token: ***
+2026-12-22T13:13:36.9475898Z   ssh-strict: true
+2026-12-22T13:13:36.9476041Z   ssh-user: git
+2026-12-22T13:13:36.9476196Z   persist-credentials: true
+2026-12-22T13:13:36.9476387Z   clean: true
+2026-12-22T13:13:36.9476535Z   sparse-checkout-cone-mode: true
+2026-12-22T13:13:36.9476710Z   fetch-depth: 1
+2026-12-22T13:13:36.9476855Z   fetch-tags: false
+2026-12-22T13:13:36.9477001Z   show-progress: true
+2026-12-22T13:13:36.9477147Z   lfs: false
+2026-12-22T13:13:36.9477388Z   submodules: false
+2026-12-22T13:13:36.9477535Z   set-safe-directory: true
+2026-12-22T13:13:36.9477791Z   allow-unsafe-pr-checkout: false
+2026-12-22T13:13:36.9478035Z env:
+2026-12-22T13:13:36.9478172Z   DSPACE_REST_HOST: 127.0.0.1
+2026-12-22T13:13:36.9478341Z   DSPACE_REST_PORT: 8080
+2026-12-22T13:13:36.9478540Z   DSPACE_REST_NAMESPACE: /server
+2026-12-22T13:13:36.9478712Z   DSPACE_REST_SSL: false
+2026-12-22T13:13:36.9478874Z   DSPACE_UI_HOST: 127.0.0.1
+2026-12-22T13:13:36.9479055Z   DSPACE_UI_PORT: 4000
+2026-12-22T13:13:36.9479230Z   DSPACE_UI_BASEURL: http://127.0.0.1:4000
+2026-12-22T13:13:36.9479423Z   DSPACE_CACHE_SERVERSIDE_BOTCACHE_MAX: 0
+2026-12-22T13:13:36.9479621Z   DSPACE_CACHE_SERVERSIDE_ANONYMOUSCACHE_MAX: 0
+2026-12-22T13:13:36.9480006Z   CYPRESS_BASE_URL: http://127.0.0.1:4000
+2026-12-22T13:13:36.9480203Z   DSPACE_INFO_ENABLECOOKIECONSENTPOPUP: false
+2026-12-22T13:13:36.9480440Z   NODE_OPTIONS: --max-old-space-size=4096
+2026-12-22T13:13:36.9480622Z   COMPOSE_PROJECT_NAME: ci
+2026-12-22T13:13:36.9480782Z   DOCKER_REGISTRY: ghcr.io
+2026-12-22T13:13:36.9480937Z ##[endgroup]
+2026-12-22T13:13:37.0264837Z Syncing repository: DSpace/dspace-angular
+2026-12-22T13:13:37.0266444Z ##[group]Getting Git version info
+2026-12-22T13:13:37.0266917Z Working directory is '/home/runner/work/dspace-angular/dspace-angular'
+2026-12-22T13:13:37.0267599Z [command]/usr/bin/git version
+2026-12-22T13:13:37.0268037Z git version 2.56.1
+2026-12-22T13:13:37.0269060Z ##[endgroup]
+2026-12-22T13:13:37.0278484Z Temporarily overriding HOME='/home/runner/work/_temp/9f4d082a-e695-4cd3-a84a-806a3e290953' before making global git config changes
+2026-12-22T13:13:37.0279268Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-22T13:13:37.0283685Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/dspace-angular/dspace-angular
+2026-12-22T13:13:37.0355323Z Deleting the contents of '/home/runner/work/dspace-angular/dspace-angular'
+2026-12-22T13:13:37.0358375Z ##[group]Determining repository object format
+2026-12-22T13:13:37.0359754Z ##[endgroup]
+2026-12-22T13:13:37.0360195Z ##[group]Initializing the repository
+2026-12-22T13:13:37.0364252Z [command]/usr/bin/git init /home/runner/work/dspace-angular/dspace-angular
+2026-12-22T13:13:37.0504673Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-22T13:13:37.0509847Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-22T13:13:37.0510996Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-22T13:13:37.0511434Z hint: call:
+2026-12-22T13:13:37.0511665Z hint:
+2026-12-22T13:13:37.0512042Z hint: 	git config --global init.defaultBranch <name>
+2026-12-22T13:13:37.0512413Z hint:
+2026-12-22T13:13:37.0512728Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-22T13:13:37.0513220Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-22T13:13:37.0513592Z hint:
+2026-12-22T13:13:37.0513813Z hint: 	git branch -m <name>
+2026-12-22T13:13:37.0514076Z hint:
+2026-12-22T13:13:37.0514412Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-22T13:13:37.0517032Z Initialized empty Git repository in /home/runner/work/dspace-angular/dspace-angular/.git/
+2026-12-22T13:13:37.0539245Z [command]/usr/bin/git remote add origin https://github.com/DSpace/dspace-angular
+2026-12-22T13:13:37.0609491Z ##[endgroup]
+2026-12-22T13:13:37.0610169Z ##[group]Disabling automatic garbage collection
+2026-12-22T13:13:37.0611181Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-22T13:13:37.0643765Z ##[endgroup]
+2026-12-22T13:13:37.0644738Z ##[group]Setting up auth
+2026-12-22T13:13:37.0645127Z Removing SSH command configuration
+2026-12-22T13:13:37.0650772Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-22T13:13:37.0688300Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-22T13:13:37.1094729Z Removing HTTP extra header
+2026-12-22T13:13:37.1099356Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-22T13:13:37.1130147Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-22T13:13:37.1456131Z Removing includeIf entries pointing to credentials config files
+2026-12-22T13:13:37.1466294Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-22T13:13:37.1492342Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-22T13:13:37.1741255Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-d23394d2-85f8-4989-8c59-d8aa6291c4e4.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-22T13:13:37.1779837Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/dspace-angular/dspace-angular/.git.path /home/runner/work/_temp/git-credentials-d23394d2-85f8-4989-8c59-d8aa6291c4e4.config
+2026-12-22T13:13:37.1812243Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/dspace-angular/dspace-angular/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-d23394d2-85f8-4989-8c59-d8aa6291c4e4.config
+2026-12-22T13:13:37.1849079Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-d23394d2-85f8-4989-8c59-d8aa6291c4e4.config
+2026-12-22T13:13:37.1881624Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-d23394d2-85f8-4989-8c59-d8aa6291c4e4.config
+2026-12-22T13:13:37.1910177Z ##[endgroup]
+2026-12-22T13:13:37.1910554Z ##[group]Fetching the repository
+2026-12-22T13:13:37.1915798Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +f82f05c4d4a9c0669872b20e2a030b1aec0c2af1:refs/remotes/pull/4661/merge
+2026-12-22T13:13:38.9397264Z From https://github.com/DSpace/dspace-angular
+2026-12-22T13:13:38.9397805Z  * [new ref]         f82f05c4d4a9c0669872b20e2a030b1aec0c2af1 -> pull/4661/merge
+2026-12-22T13:13:38.9401490Z ##[endgroup]
+2026-12-22T13:13:38.9401829Z ##[group]Determining the checkout info
+2026-12-22T13:13:38.9402486Z ##[endgroup]
+2026-12-22T13:13:38.9407554Z [command]/usr/bin/git sparse-checkout disable
+2026-12-22T13:13:38.9464602Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-22T13:13:38.9495323Z ##[group]Checking out the ref
+2026-12-22T13:13:38.9499117Z [command]/usr/bin/git checkout --progress --force refs/remotes/pull/4661/merge
+2026-12-22T13:13:39.1600234Z Note: switching to 'refs/remotes/pull/4661/merge'.
+2026-12-22T13:13:39.1600528Z 
+2026-12-22T13:13:39.1600706Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-22T13:13:39.1601114Z changes and commit them, and you can discard any commits you make in this
+2026-12-22T13:13:39.1601518Z state without impacting any branches by switching back to a branch.
+2026-12-22T13:13:39.1601908Z 
+2026-12-22T13:13:39.1602390Z If you want to create a new branch to retain commits you create, you may
+2026-12-22T13:13:39.1602765Z do so (now or later) by using -c with the switch command. Example:
+2026-12-22T13:13:39.1602981Z 
+2026-12-22T13:13:39.1603082Z   git switch -c <new-branch-name>
+2026-12-22T13:13:39.1603229Z 
+2026-12-22T13:13:39.1603328Z Or undo this operation with:
+2026-12-22T13:13:39.1603465Z 
+2026-12-22T13:13:39.1603568Z   git switch -
+2026-12-22T13:13:39.1603715Z 
+2026-12-22T13:13:39.1603898Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-22T13:13:39.1604153Z 
+2026-12-22T13:13:39.1604423Z HEAD is now at f82f05c Merge 6d8911014c8280279984722c0c19e6ff65958585 into dcf07a47e04badb3bf39addf4c6bd8ead92bbe38
+2026-12-22T13:13:39.1621119Z ##[endgroup]
+2026-12-22T13:13:39.1672490Z [command]/usr/bin/git log -1 --format=%H
+2026-12-22T13:13:39.1698428Z f82f05c4d4a9c0669872b20e2a030b1aec0c2af1
+2026-12-22T13:13:39.1942494Z ##[group]Run actions/setup-node@v7
+2026-12-22T13:13:39.1942668Z with:
+2026-12-22T13:13:39.1942798Z   node-version: 22.x
+2026-12-22T13:13:39.1942924Z   check-latest: false
+2026-12-22T13:13:39.1943044Z   allow-alpha: false
+2026-12-22T13:13:39.1944297Z   token: ***
+2026-12-22T13:13:39.1944432Z   package-manager-cache: true
+2026-12-22T13:13:39.1944605Z env:
+2026-12-22T13:13:39.1944719Z   DSPACE_REST_HOST: 127.0.0.1
+2026-12-22T13:13:39.1944859Z   DSPACE_REST_PORT: 8080
+2026-12-22T13:13:39.1945125Z   DSPACE_REST_NAMESPACE: /server
+2026-12-22T13:13:39.1945266Z   DSPACE_REST_SSL: false
+2026-12-22T13:13:39.1945393Z   DSPACE_UI_HOST: 127.0.0.1
+2026-12-22T13:13:39.1945520Z   DSPACE_UI_PORT: 4000
+2026-12-22T13:13:39.1945664Z   DSPACE_UI_BASEURL: http://127.0.0.1:4000
+2026-12-22T13:13:39.1945842Z   DSPACE_CACHE_SERVERSIDE_BOTCACHE_MAX: 0
+2026-12-22T13:13:39.1946017Z   DSPACE_CACHE_SERVERSIDE_ANONYMOUSCACHE_MAX: 0
+2026-12-22T13:13:39.1946188Z   CYPRESS_BASE_URL: http://127.0.0.1:4000
+2026-12-22T13:13:39.1946399Z   DSPACE_INFO_ENABLECOOKIECONSENTPOPUP: false
+2026-12-22T13:13:39.1946572Z   NODE_OPTIONS: --max-old-space-size=4096
+2026-12-22T13:13:39.1946722Z   COMPOSE_PROJECT_NAME: ci
+2026-12-22T13:13:39.1946855Z   DOCKER_REGISTRY: ghcr.io
+2026-12-22T13:13:39.1946981Z ##[endgroup]
+2026-12-22T13:13:39.2859909Z Found in cache @ /opt/hostedtoolcache/node/22.24.0/x64
+2026-12-22T13:13:39.3709284Z ##[group]Environment details
+2026-12-22T13:13:39.6264034Z node: v22.24.0
+2026-12-22T13:13:39.6264240Z npm: 10.9.9
+2026-12-22T13:13:39.6264400Z yarn: 1.22.22
+2026-12-22T13:13:39.6264822Z ##[endgroup]
+2026-12-22T13:13:39.6271450Z Detected npm as the package manager from package.json's packageManager field. Auto caching has been enabled for npm. If you want to disable it, set package-manager-cache input to false
+2026-12-22T13:13:39.6286553Z [command]/opt/hostedtoolcache/node/22.24.0/x64/bin/npm config get cache
+2026-12-22T13:13:39.7174537Z /home/runner/.npm
+2026-12-22T13:13:39.8530680Z Cache hit for: node-cache-Linux-x64-npm-17cbc64126b21dc4c8a5de272575837ea8ada4e8e9bfa197f6a2fd20b82aca97
+2026-12-22T13:13:41.0007628Z Received 109051904 of 157026134 (69.4%), 103.4 MBs/sec
+2026-12-22T13:13:41.7515793Z Received 157026134 of 157026134 (100.0%), 85.2 MBs/sec
+2026-12-22T13:13:41.7516239Z Cache Size: ~150 MB (157026134 B)
+2026-12-22T13:13:41.7589589Z [command]/usr/bin/tar -xf /home/runner/work/_temp/04de0b90-17fa-4283-ae1d-be0169adb50f/cache.tzst -P -C /home/runner/work/dspace-angular/dspace-angular --use-compress-program unzstd
+2026-12-22T13:13:42.2864377Z Cache restored successfully
+2026-12-22T13:13:42.2929556Z Cache restored from key: node-cache-Linux-x64-npm-17cbc64126b21dc4c8a5de272575837ea8ada4e8e9bfa197f6a2fd20b82aca97
+2026-12-22T13:13:42.3103395Z ##[group]Run echo "dir=$(npm config get cache)" >> $GITHUB_OUTPUT
+2026-12-22T13:13:42.3103719Z [36;1mecho "dir=$(npm config get cache)" >> $GITHUB_OUTPUT[0m
+2026-12-22T13:13:42.3145021Z shell: /usr/bin/bash -e {0}
+2026-12-22T13:13:42.3145207Z env:
+2026-12-22T13:13:42.3145342Z   DSPACE_REST_HOST: 127.0.0.1
+2026-12-22T13:13:42.3145491Z   DSPACE_REST_PORT: 8080
+2026-12-22T13:13:42.3145638Z   DSPACE_REST_NAMESPACE: /server
+2026-12-22T13:13:42.3145786Z   DSPACE_REST_SSL: false
+2026-12-22T13:13:42.3145916Z   DSPACE_UI_HOST: 127.0.0.1
+2026-12-22T13:13:42.3146056Z   DSPACE_UI_PORT: 4000
+2026-12-22T13:13:42.3146217Z   DSPACE_UI_BASEURL: http://127.0.0.1:4000
+2026-12-22T13:13:42.3146390Z   DSPACE_CACHE_SERVERSIDE_BOTCACHE_MAX: 0
+2026-12-22T13:13:42.3146562Z   DSPACE_CACHE_SERVERSIDE_ANONYMOUSCACHE_MAX: 0
+2026-12-22T13:13:42.3146760Z   CYPRESS_BASE_URL: http://127.0.0.1:4000
+2026-12-22T13:13:42.3146946Z   DSPACE_INFO_ENABLECOOKIECONSENTPOPUP: false
+2026-12-22T13:13:42.3147179Z   NODE_OPTIONS: --max-old-space-size=4096
+2026-12-22T13:13:42.3147338Z   COMPOSE_PROJECT_NAME: ci
+2026-12-22T13:13:42.3147476Z   DOCKER_REGISTRY: ghcr.io
+2026-12-22T13:13:42.3147618Z ##[endgroup]
+2026-12-22T13:13:42.6444694Z ##[group]Run actions/cache@v6
+2026-12-22T13:13:42.6444857Z with:
+2026-12-22T13:13:42.6444980Z   path: /home/runner/.npm
+2026-12-22T13:13:42.6445204Z   key: Linux-npm-17cbc64126b21dc4c8a5de272575837ea8ada4e8e9bfa197f6a2fd20b82aca97
+2026-12-22T13:13:42.6445449Z   restore-keys: Linux-npm-
+2026-12-22T13:13:42.6445591Z   enableCrossOsArchive: false
+2026-12-22T13:13:42.6445730Z   fail-on-cache-miss: false
+2026-12-22T13:13:42.6445864Z   lookup-only: false
+2026-12-22T13:13:42.6445983Z   save-always: false
+2026-12-22T13:13:42.6446105Z env:
+2026-12-22T13:13:42.6446221Z   DSPACE_REST_HOST: 127.0.0.1
+2026-12-22T13:13:42.6446499Z   DSPACE_REST_PORT: 8080
+2026-12-22T13:13:42.6446635Z   DSPACE_REST_NAMESPACE: /server
+2026-12-22T13:13:42.6446777Z   DSPACE_REST_SSL: false
+2026-12-22T13:13:42.6446905Z   DSPACE_UI_HOST: 127.0.0.1
+2026-12-22T13:13:42.6447036Z   DSPACE_UI_PORT: 4000
+2026-12-22T13:13:42.6447187Z   DSPACE_UI_BASEURL: http://127.0.0.1:4000
+2026-12-22T13:13:42.6447388Z   DSPACE_CACHE_SERVERSIDE_BOTCACHE_MAX: 0
+2026-12-22T13:13:42.6447558Z   DSPACE_CACHE_SERVERSIDE_ANONYMOUSCACHE_MAX: 0
+2026-12-22T13:13:42.6447964Z   CYPRESS_BASE_URL: http://127.0.0.1:4000
+2026-12-22T13:13:42.6448225Z   DSPACE_INFO_ENABLECOOKIECONSENTPOPUP: false
+2026-12-22T13:13:42.6448466Z   NODE_OPTIONS: --max-old-space-size=4096
+2026-12-22T13:13:42.6448622Z   COMPOSE_PROJECT_NAME: ci
+2026-12-22T13:13:42.6448756Z   DOCKER_REGISTRY: ghcr.io
+2026-12-22T13:13:42.6448889Z ##[endgroup]
+2026-12-22T13:13:42.8716970Z Cache hit for: Linux-npm-17cbc64126b21dc4c8a5de272575837ea8ada4e8e9bfa197f6a2fd20b82aca97
+2026-12-22T13:13:44.0459918Z Received 113246208 of 157026172 (72.1%), 107.9 MBs/sec
+2026-12-22T13:13:44.3116507Z Received 157026172 of 157026172 (100.0%), 118.2 MBs/sec
+2026-12-22T13:13:44.3117206Z Cache Size: ~150 MB (157026172 B)
+2026-12-22T13:13:44.3161156Z [command]/usr/bin/tar -xf /home/runner/work/_temp/3c27a5e6-0e94-479a-8992-e69bd164df65/cache.tzst -P -C /home/runner/work/dspace-angular/dspace-angular --use-compress-program unzstd
+2026-12-22T13:13:45.1058084Z Cache restored successfully
+2026-12-22T13:13:45.1171126Z Cache restored from key: Linux-npm-17cbc64126b21dc4c8a5de272575837ea8ada4e8e9bfa197f6a2fd20b82aca97
+2026-12-22T13:13:45.1288784Z ##[group]Run npm clean-install
+2026-12-22T13:13:45.1288990Z [36;1mnpm clean-install[0m
+2026-12-22T13:13:45.1319235Z shell: /usr/bin/bash -e {0}
+2026-12-22T13:13:45.1319393Z env:
+2026-12-22T13:13:45.1319515Z   DSPACE_REST_HOST: 127.0.0.1
+2026-12-22T13:13:45.1319663Z   DSPACE_REST_PORT: 8080
+2026-12-22T13:13:45.1319806Z   DSPACE_REST_NAMESPACE: /server
+2026-12-22T13:13:45.1319952Z   DSPACE_REST_SSL: false
+2026-12-22T13:13:45.1320111Z   DSPACE_UI_HOST: 127.0.0.1
+2026-12-22T13:13:45.1320247Z   DSPACE_UI_PORT: 4000
+2026-12-22T13:13:45.1320403Z   DSPACE_UI_BASEURL: http://127.0.0.1:4000
+2026-12-22T13:13:45.1320583Z   DSPACE_CACHE_SERVERSIDE_BOTCACHE_MAX: 0
+2026-12-22T13:13:45.1320759Z   DSPACE_CACHE_SERVERSIDE_ANONYMOUSCACHE_MAX: 0
+2026-12-22T13:13:45.1320938Z   CYPRESS_BASE_URL: http://127.0.0.1:4000
+2026-12-22T13:13:45.1321111Z   DSPACE_INFO_ENABLECOOKIECONSENTPOPUP: false
+2026-12-22T13:13:45.1321290Z   NODE_OPTIONS: --max-old-space-size=4096
+2026-12-22T13:13:45.1321518Z   COMPOSE_PROJECT_NAME: ci
+2026-12-22T13:13:45.1321664Z   DOCKER_REGISTRY: ghcr.io
+2026-12-22T13:13:45.1321801Z ##[endgroup]
+2026-12-22T13:13:48.8721198Z npm warn deprecated inflight@1.0.6: This module is not supported, and leaks memory. Do not use it. Check out lru-cache if you want a good and tested way to coalesce async requests by a key value, which is much more comprehensive and powerful.
+2026-12-22T13:13:48.9620699Z npm warn deprecated rimraf@2.7.1: Rimraf versions prior to v4 are no longer supported
+2026-12-22T13:13:49.0199465Z npm warn deprecated rimraf@3.0.2: Rimraf versions prior to v4 are no longer supported
+2026-12-22T13:13:49.0859044Z npm warn deprecated glob@7.2.3: Glob versions prior to v9 are no longer supported
+2026-12-22T13:13:49.0868804Z npm warn deprecated glob@7.2.3: Glob versions prior to v9 are no longer supported
+2026-12-22T13:13:49.0869881Z npm warn deprecated glob@7.2.3: Glob versions prior to v9 are no longer supported
+2026-12-22T13:13:49.0871553Z npm warn deprecated glob@7.2.3: Glob versions prior to v9 are no longer supported
+2026-12-22T13:13:49.2810317Z npm warn deprecated redux-devtools-extension@2.13.9: Package moved to @redux-devtools/extension.
+2026-12-22T13:13:49.4035955Z npm warn deprecated @angular/platform-browser-dynamic@20.3.34: @angular/platform-browser-dynamic is deprecated. Use `@angular/platform-browser` instead.
+2026-12-22T13:13:49.4698663Z npm warn deprecated sourcemap-codec@1.4.8: Please use @jridgewell/sourcemap-codec instead
+2026-12-22T13:13:49.7216779Z npm warn deprecated uuid@3.4.0: Please upgrade  to version 7 or higher.  Older versions may use Math.random() in certain circumstances, which is known to be problematic.  See https://v8.dev/blog/math-random for details.
+2026-12-22T13:13:49.7219352Z npm warn deprecated uuid@3.4.0: Please upgrade  to version 7 or higher.  Older versions may use Math.random() in certain circumstances, which is known to be problematic.  See https://v8.dev/blog/math-random for details.
+2026-12-22T13:13:50.3190932Z npm warn deprecated @angular/animations@20.3.34: @angular/animations is deprecated. Use `animate.enter` and `animate.leave` instead. For more information see: https://v22.angular.dev/guide/animations.
+2026-12-22T13:13:51.4125554Z npm warn deprecated uuid@8.3.2: uuid@10 and below is no longer supported.  For ESM codebases, update to uuid@latest.  For CommonJS codebases, use uuid@11 (but be aware this version will likely be deprecated in 2028).
+2026-12-22T13:13:52.2564822Z npm warn deprecated @material-ui/styles@4.11.5: Material UI v4 doesn't receive active development since September 2021. See the guide https://mui.com/material-ui/migration/migration-v4/ to upgrade to v5.
+2026-12-22T13:13:53.0408796Z npm warn deprecated @material-ui/lab@4.0.0-alpha.61: Material UI v4 doesn't receive active development since September 2021. See the guide https://mui.com/material-ui/migration/migration-v4/ to upgrade to v5.
+2026-12-22T13:13:53.3444409Z npm warn deprecated react-beautiful-dnd@13.1.1: react-beautiful-dnd is now deprecated. Context and options: https://github.com/atlassian/react-beautiful-dnd/issues/2672
+2026-12-22T13:13:55.2144227Z npm warn deprecated @material-ui/core@4.12.4: Material UI v4 doesn't receive active development since September 2021. See the guide https://mui.com/material-ui/migration/migration-v4/ to upgrade to v5.
+2026-12-22T13:14:05.8430922Z 
+2026-12-22T13:14:05.8431686Z > dspace-angular@11.0.0-next postinstall
+2026-12-22T13:14:05.8443562Z > npm run build:lint || echo 'Skipped DSpace ESLint plugins.'
+2026-12-22T13:14:05.8443880Z 
+2026-12-22T13:14:05.9550886Z 
+2026-12-22T13:14:05.9551584Z > dspace-angular@11.0.0-next build:lint
+2026-12-22T13:14:05.9552054Z > rimraf --glob 'lint/dist/**/*.js' 'lint/dist/**/*.js.map' && tsc -b lint/tsconfig.json
+2026-12-22T13:14:05.9552262Z 
+2026-12-22T13:14:07.2678706Z 
+2026-12-22T13:14:07.2679988Z added 1742 packages, and audited 1745 packages in 22s
+2026-12-22T13:14:07.2680298Z 
+2026-12-22T13:14:07.2680544Z 396 packages are looking for funding
+2026-12-22T13:14:07.2680855Z   run `npm fund` for details
+2026-12-22T13:14:07.3486983Z 
+2026-12-22T13:14:07.3488128Z 51 vulnerabilities (1 low, 36 moderate, 11 high, 3 critical)
+2026-12-22T13:14:07.3488548Z 
+2026-12-22T13:14:07.3488851Z To address issues that do not require attention, run:
+2026-12-22T13:14:07.3489218Z   npm audit fix
+2026-12-22T13:14:07.3489344Z 
+2026-12-22T13:14:07.3489565Z To address all issues (including breaking changes), run:
+2026-12-22T13:14:07.3489926Z   npm audit fix --force
+2026-12-22T13:14:07.3490118Z 
+2026-12-22T13:14:07.3490292Z Run `npm audit` for details.
+2026-12-22T13:14:07.4766943Z ##[group]Run npm run build:lint
+2026-12-22T13:14:07.4767140Z [36;1mnpm run build:lint[0m
+2026-12-22T13:14:07.4810123Z shell: /usr/bin/bash -e {0}
+2026-12-22T13:14:07.4810285Z env:
+2026-12-22T13:14:07.4810411Z   DSPACE_REST_HOST: 127.0.0.1
+2026-12-22T13:14:07.4810569Z   DSPACE_REST_PORT: 8080
+2026-12-22T13:14:07.4810712Z   DSPACE_REST_NAMESPACE: /server
+2026-12-22T13:14:07.4810859Z   DSPACE_REST_SSL: false
+2026-12-22T13:14:07.4810996Z   DSPACE_UI_HOST: 127.0.0.1
+2026-12-22T13:14:07.4811132Z   DSPACE_UI_PORT: 4000
+2026-12-22T13:14:07.4811297Z   DSPACE_UI_BASEURL: http://127.0.0.1:4000
+2026-12-22T13:14:07.4811474Z   DSPACE_CACHE_SERVERSIDE_BOTCACHE_MAX: 0
+2026-12-22T13:14:07.4811651Z   DSPACE_CACHE_SERVERSIDE_ANONYMOUSCACHE_MAX: 0
+2026-12-22T13:14:07.4811835Z   CYPRESS_BASE_URL: http://127.0.0.1:4000
+2026-12-22T13:14:07.4812011Z   DSPACE_INFO_ENABLECOOKIECONSENTPOPUP: false
+2026-12-22T13:14:07.4812382Z   NODE_OPTIONS: --max-old-space-size=4096
+2026-12-22T13:14:07.4812597Z   COMPOSE_PROJECT_NAME: ci
+2026-12-22T13:14:07.4812739Z   DOCKER_REGISTRY: ghcr.io
+2026-12-22T13:14:07.4812884Z ##[endgroup]
+2026-12-22T13:14:07.5625577Z 
+2026-12-22T13:14:07.5626285Z > dspace-angular@11.0.0-next build:lint
+2026-12-22T13:14:07.5626896Z > rimraf --glob 'lint/dist/**/*.js' 'lint/dist/**/*.js.map' && tsc -b lint/tsconfig.json
+2026-12-22T13:14:07.5627201Z 
+2026-12-22T13:14:08.7986053Z ##[group]Run npm run test:lint:nobuild
+2026-12-22T13:14:08.7986268Z [36;1mnpm run test:lint:nobuild[0m
+2026-12-22T13:14:08.8018053Z shell: /usr/bin/bash -e {0}
+2026-12-22T13:14:08.8018208Z env:
+2026-12-22T13:14:08.8018336Z   DSPACE_REST_HOST: 127.0.0.1
+2026-12-22T13:14:08.8018491Z   DSPACE_REST_PORT: 8080
+2026-12-22T13:14:08.8018639Z   DSPACE_REST_NAMESPACE: /server
+2026-12-22T13:14:08.8018790Z   DSPACE_REST_SSL: false
+2026-12-22T13:14:08.8018925Z   DSPACE_UI_HOST: 127.0.0.1
+2026-12-22T13:14:08.8019073Z   DSPACE_UI_PORT: 4000
+2026-12-22T13:14:08.8019269Z   DSPACE_UI_BASEURL: http://127.0.0.1:4000
+2026-12-22T13:14:08.8019457Z   DSPACE_CACHE_SERVERSIDE_BOTCACHE_MAX: 0
+2026-12-22T13:14:08.8019656Z   DSPACE_CACHE_SERVERSIDE_ANONYMOUSCACHE_MAX: 0
+2026-12-22T13:14:08.8019839Z   CYPRESS_BASE_URL: http://127.0.0.1:4000
+2026-12-22T13:14:08.8020035Z   DSPACE_INFO_ENABLECOOKIECONSENTPOPUP: false
+2026-12-22T13:14:08.8020224Z   NODE_OPTIONS: --max-old-space-size=4096
+2026-12-22T13:14:08.8020435Z   COMPOSE_PROJECT_NAME: ci
+2026-12-22T13:14:08.8020582Z   DOCKER_REGISTRY: ghcr.io
+2026-12-22T13:14:08.8020727Z ##[endgroup]
+2026-12-22T13:14:08.8778422Z 
+2026-12-22T13:14:08.8779195Z > dspace-angular@11.0.0-next test:lint:nobuild
+2026-12-22T13:14:08.8779637Z > jasmine --config=lint/jasmine.json
+2026-12-22T13:14:08.8779825Z 
+2026-12-22T13:14:09.2910150Z Randomized with seed 76895
+2026-12-22T13:14:09.2910674Z Started
+2026-12-22T13:14:10.8380265Z .........................................................................................................................................................................
+2026-12-22T13:14:10.8380744Z 
+2026-12-22T13:14:10.8380750Z 
+2026-12-22T13:14:10.8380873Z 169 specs, 0 failures
+2026-12-22T13:14:10.8381126Z Finished in 1.548 seconds
+2026-12-22T13:14:10.8381508Z Randomized with seed 76895 (jasmine --random=true --seed=76895)
+2026-12-22T13:14:10.9362326Z ##[group]Run npm run lint:nobuild -- --quiet
+2026-12-22T13:14:10.9362668Z [36;1mnpm run lint:nobuild -- --quiet[0m
+2026-12-22T13:14:10.9401737Z shell: /usr/bin/bash -e {0}
+2026-12-22T13:14:10.9401918Z env:
+2026-12-22T13:14:10.9402052Z   DSPACE_REST_HOST: 127.0.0.1
+2026-12-22T13:14:10.9402227Z   DSPACE_REST_PORT: 8080
+2026-12-22T13:14:10.9402380Z   DSPACE_REST_NAMESPACE: /server
+2026-12-22T13:14:10.9402535Z   DSPACE_REST_SSL: false
+2026-12-22T13:14:10.9402680Z   DSPACE_UI_HOST: 127.0.0.1
+2026-12-22T13:14:10.9402824Z   DSPACE_UI_PORT: 4000
+2026-12-22T13:14:10.9402986Z   DSPACE_UI_BASEURL: http://127.0.0.1:4000
+2026-12-22T13:14:10.9403174Z   DSPACE_CACHE_SERVERSIDE_BOTCACHE_MAX: 0
+2026-12-22T13:14:10.9403382Z   DSPACE_CACHE_SERVERSIDE_ANONYMOUSCACHE_MAX: 0
+2026-12-22T13:14:10.9403569Z   CYPRESS_BASE_URL: http://127.0.0.1:4000
+2026-12-22T13:14:10.9403748Z   DSPACE_INFO_ENABLECOOKIECONSENTPOPUP: false
+2026-12-22T13:14:10.9403941Z   NODE_OPTIONS: --max-old-space-size=4096
+2026-12-22T13:14:10.9404184Z   COMPOSE_PROJECT_NAME: ci
+2026-12-22T13:14:10.9404341Z   DOCKER_REGISTRY: ghcr.io
+2026-12-22T13:14:10.9404480Z ##[endgroup]
+2026-12-22T13:14:11.1401510Z 
+2026-12-22T13:14:11.1402223Z > dspace-angular@11.0.0-next lint:nobuild
+2026-12-22T13:14:11.1402554Z > ng lint --quiet
+2026-12-22T13:14:11.1402643Z 
+2026-12-22T13:14:11.4194481Z 
+2026-12-22T13:14:11.4195208Z Linting "dspace-angular"...
+2026-12-22T13:15:46.9094275Z 
+2026-12-22T13:15:46.9095256Z /home/runner/work/dspace-angular/dspace-angular/src/assets/i18n/en.json5
+2026-12-22T13:15:46.9117580Z ##[error]  7933:1  error  Trailing spaces not allowed  no-trailing-spaces
+2026-12-22T13:15:46.9123258Z [1m[31mLint errors found in the listed files.
+2026-12-22T13:15:46.9123848Z [39m[22m
+2026-12-22T13:15:46.9123938Z 
+2026-12-22T13:15:46.9124079Z ✖ 1 problem (1 error, 0 warnings)
+2026-12-22T13:15:46.9124379Z   1 error and 0 warnings potentially fixable with the `--fix` option.
+2026-12-22T13:15:46.9124538Z 
+2026-12-22T13:15:47.4545958Z ##[error]Process completed with exit code 1.
+2026-12-22T13:15:47.4612649Z ##[group]Run actions/upload-artifact@v7
+2026-12-22T13:15:47.4612824Z with:
+2026-12-22T13:15:47.4612961Z   name: e2e-test-videos-22.x
+2026-12-22T13:15:47.4613111Z   path: cypress/videos
+2026-12-22T13:15:47.4613247Z   if-no-files-found: warn
+2026-12-22T13:15:47.4613391Z   compression-level: 6
+2026-12-22T13:15:47.4613526Z   overwrite: false
+2026-12-22T13:15:47.4613663Z   include-hidden-files: false
+2026-12-22T13:15:47.4613812Z   archive: true
+2026-12-22T13:15:47.4613934Z env:
+2026-12-22T13:15:47.4614056Z   DSPACE_REST_HOST: 127.0.0.1
+2026-12-22T13:15:47.4614204Z   DSPACE_REST_PORT: 8080
+2026-12-22T13:15:47.4614349Z   DSPACE_REST_NAMESPACE: /server
+2026-12-22T13:15:47.4614523Z   DSPACE_REST_SSL: false
+2026-12-22T13:15:47.4614660Z   DSPACE_UI_HOST: 127.0.0.1
+2026-12-22T13:15:47.4614796Z   DSPACE_UI_PORT: 4000
+2026-12-22T13:15:47.4614959Z   DSPACE_UI_BASEURL: http://127.0.0.1:4000
+2026-12-22T13:15:47.4615136Z   DSPACE_CACHE_SERVERSIDE_BOTCACHE_MAX: 0
+2026-12-22T13:15:47.4615349Z   DSPACE_CACHE_SERVERSIDE_ANONYMOUSCACHE_MAX: 0
+2026-12-22T13:15:47.4615531Z   CYPRESS_BASE_URL: http://127.0.0.1:4000
+2026-12-22T13:15:47.4615712Z   DSPACE_INFO_ENABLECOOKIECONSENTPOPUP: false
+2026-12-22T13:15:47.4615893Z   NODE_OPTIONS: --max-old-space-size=4096
+2026-12-22T13:15:47.4616064Z   COMPOSE_PROJECT_NAME: ci
+2026-12-22T13:15:47.4616210Z   DOCKER_REGISTRY: ghcr.io
+2026-12-22T13:15:47.4616345Z ##[endgroup]
+2026-12-22T13:15:47.5598259Z ##[warning]No files were found with the provided path: cypress/videos. No artifacts will be uploaded.
+2026-12-22T13:15:47.5779850Z ##[group]Run actions/upload-artifact@v7
+2026-12-22T13:15:47.5780126Z with:
+2026-12-22T13:15:47.5780352Z   name: e2e-test-screenshots-22.x
+2026-12-22T13:15:47.5780695Z   path: cypress/screenshots
+2026-12-22T13:15:47.5780970Z   if-no-files-found: warn
+2026-12-22T13:15:47.5781156Z   compression-level: 6
+2026-12-22T13:15:47.5781398Z   overwrite: false
+2026-12-22T13:15:47.5781695Z   include-hidden-files: false
+2026-12-22T13:15:47.5781997Z   archive: true
+2026-12-22T13:15:47.5782247Z env:
+2026-12-22T13:15:47.5782523Z   DSPACE_REST_HOST: 127.0.0.1
+2026-12-22T13:15:47.5782830Z   DSPACE_REST_PORT: 8080
+2026-12-22T13:15:47.5783145Z   DSPACE_REST_NAMESPACE: /server
+2026-12-22T13:15:47.5783459Z   DSPACE_REST_SSL: false
+2026-12-22T13:15:47.5783756Z   DSPACE_UI_HOST: 127.0.0.1
+2026-12-22T13:15:47.5784054Z   DSPACE_UI_PORT: 4000
+2026-12-22T13:15:47.5784341Z   DSPACE_UI_BASEURL: http://127.0.0.1:4000
+2026-12-22T13:15:47.5784728Z   DSPACE_CACHE_SERVERSIDE_BOTCACHE_MAX: 0
+2026-12-22T13:15:47.5785166Z   DSPACE_CACHE_SERVERSIDE_ANONYMOUSCACHE_MAX: 0
+2026-12-22T13:15:47.5785555Z   CYPRESS_BASE_URL: http://127.0.0.1:4000
+2026-12-22T13:15:47.5785925Z   DSPACE_INFO_ENABLECOOKIECONSENTPOPUP: false
+2026-12-22T13:15:47.5786187Z   NODE_OPTIONS: --max-old-space-size=4096
+2026-12-22T13:15:47.5786352Z   COMPOSE_PROJECT_NAME: ci
+2026-12-22T13:15:47.5786501Z   DOCKER_REGISTRY: ghcr.io
+2026-12-22T13:15:47.5786700Z ##[endgroup]
+2026-12-22T13:15:47.6800724Z ##[warning]No files were found with the provided path: cypress/screenshots. No artifacts will be uploaded.
+2026-12-22T13:15:47.6946945Z ##[group]Run docker compose -f ./docker/docker-compose-ci.yml logs > backend-logs-22.x.txt
+2026-12-22T13:15:47.6947336Z [36;1mdocker compose -f ./docker/docker-compose-ci.yml logs > backend-logs-22.x.txt[0m
+2026-12-22T13:15:47.6982482Z shell: /usr/bin/bash -e {0}
+2026-12-22T13:15:47.6982662Z env:
+2026-12-22T13:15:47.6982822Z   DSPACE_REST_HOST: 127.0.0.1
+2026-12-22T13:15:47.6982981Z   DSPACE_REST_PORT: 8080
+2026-12-22T13:15:47.6983134Z   DSPACE_REST_NAMESPACE: /server
+2026-12-22T13:15:47.6983290Z   DSPACE_REST_SSL: false
+2026-12-22T13:15:47.6983431Z   DSPACE_UI_HOST: 127.0.0.1
+2026-12-22T13:15:47.6983785Z   DSPACE_UI_PORT: 4000
+2026-12-22T13:15:47.6983948Z   DSPACE_UI_BASEURL: http://127.0.0.1:4000
+2026-12-22T13:15:47.6984126Z   DSPACE_CACHE_SERVERSIDE_BOTCACHE_MAX: 0
+2026-12-22T13:15:47.6984335Z   DSPACE_CACHE_SERVERSIDE_ANONYMOUSCACHE_MAX: 0
+2026-12-22T13:15:47.6984599Z   CYPRESS_BASE_URL: http://127.0.0.1:4000
+2026-12-22T13:15:47.6984846Z   DSPACE_INFO_ENABLECOOKIECONSENTPOPUP: false
+2026-12-22T13:15:47.6985038Z   NODE_OPTIONS: --max-old-space-size=4096
+2026-12-22T13:15:47.6985203Z   COMPOSE_PROJECT_NAME: ci
+2026-12-22T13:15:47.6985357Z   DOCKER_REGISTRY: ghcr.io
+2026-12-22T13:15:47.6985502Z ##[endgroup]
+2026-12-22T13:15:47.9086487Z ##[group]Run actions/upload-artifact@v7
+2026-12-22T13:15:47.9086664Z with:
+2026-12-22T13:15:47.9086791Z   name: backend-logs-22.x
+2026-12-22T13:15:47.9086940Z   path: backend-logs-22.x.txt
+2026-12-22T13:15:47.9087088Z   retention-days: 14
+2026-12-22T13:15:47.9087227Z   if-no-files-found: warn
+2026-12-22T13:15:47.9087374Z   compression-level: 6
+2026-12-22T13:15:47.9087521Z   overwrite: false
+2026-12-22T13:15:47.9087658Z   include-hidden-files: false
+2026-12-22T13:15:47.9088002Z   archive: true
+2026-12-22T13:15:47.9088124Z env:
+2026-12-22T13:15:47.9088244Z   DSPACE_REST_HOST: 127.0.0.1
+2026-12-22T13:15:47.9088396Z   DSPACE_REST_PORT: 8080
+2026-12-22T13:15:47.9088536Z   DSPACE_REST_NAMESPACE: /server
+2026-12-22T13:15:47.9088690Z   DSPACE_REST_SSL: false
+2026-12-22T13:15:47.9088829Z   DSPACE_UI_HOST: 127.0.0.1
+2026-12-22T13:15:47.9088965Z   DSPACE_UI_PORT: 4000
+2026-12-22T13:15:47.9089155Z   DSPACE_UI_BASEURL: http://127.0.0.1:4000
+2026-12-22T13:15:47.9089372Z   DSPACE_CACHE_SERVERSIDE_BOTCACHE_MAX: 0
+2026-12-22T13:15:47.9089552Z   DSPACE_CACHE_SERVERSIDE_ANONYMOUSCACHE_MAX: 0
+2026-12-22T13:15:47.9089740Z   CYPRESS_BASE_URL: http://127.0.0.1:4000
+2026-12-22T13:15:47.9089921Z   DSPACE_INFO_ENABLECOOKIECONSENTPOPUP: false
+2026-12-22T13:15:47.9090108Z   NODE_OPTIONS: --max-old-space-size=4096
+2026-12-22T13:15:47.9090274Z   COMPOSE_PROJECT_NAME: ci
+2026-12-22T13:15:47.9090419Z   DOCKER_REGISTRY: ghcr.io
+2026-12-22T13:15:47.9090556Z ##[endgroup]
+2026-12-22T13:15:48.0104464Z With the provided path, there will be 1 file uploaded
+2026-12-22T13:15:48.0110750Z Artifact name is valid!
+2026-12-22T13:15:48.0111804Z Root directory input is valid!
+2026-12-22T13:15:48.2380198Z Uploading artifact: backend-logs-22.x.zip
+2026-12-22T13:15:48.2403568Z Beginning upload of artifact content to blob storage
+2026-12-22T13:15:48.4253246Z Uploaded bytes 158
+2026-12-22T13:15:48.4690929Z Finished uploading artifact content to blob storage!
+2026-12-22T13:15:48.4691825Z SHA256 digest of uploaded artifact is 645d2e5b5442c1ccf36efb3177e081103c4d89665adaa50c98d2c947bb2a9f3f
+2026-12-22T13:15:48.4692374Z Finalizing artifact upload
+2026-12-22T13:15:48.9258226Z Artifact backend-logs-22.x successfully finalized. Artifact ID 17550890788
+2026-12-22T13:15:48.9258916Z Artifact backend-logs-22.x has been successfully uploaded! Final size is 158 bytes. Artifact ID is 17550890788
+2026-12-22T13:15:48.9261180Z Artifact download URL: https://github.com/DSpace/dspace-angular/actions/runs/51066446273/artifacts/17550890788
+2026-12-22T13:15:48.9422912Z Post job cleanup.
+2026-12-22T13:15:48.9998215Z [command]/usr/bin/git version
+2026-12-22T13:15:49.0036578Z git version 2.56.1
+2026-12-22T13:15:49.0062447Z Temporarily overriding HOME='/home/runner/work/_temp/94d65667-8570-4178-9c20-283a43e45642' before making global git config changes
+2026-12-22T13:15:49.0062923Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-22T13:15:49.0066066Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/dspace-angular/dspace-angular
+2026-12-22T13:15:49.0102843Z Removing SSH command configuration
+2026-12-22T13:15:49.0107632Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-22T13:15:49.0142580Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-22T13:15:49.0449623Z Removing HTTP extra header
+2026-12-22T13:15:49.0454760Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-22T13:15:49.0498535Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-22T13:15:49.0767513Z Removing includeIf entries pointing to credentials config files
+2026-12-22T13:15:49.0775607Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-22T13:15:49.0803533Z includeif.gitdir:/home/runner/work/dspace-angular/dspace-angular/.git.path
+2026-12-22T13:15:49.0804367Z includeif.gitdir:/home/runner/work/dspace-angular/dspace-angular/.git/worktrees/*.path
+2026-12-22T13:15:49.0805133Z includeif.gitdir:/github/workspace/.git.path
+2026-12-22T13:15:49.0805808Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-22T13:15:49.0811867Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/dspace-angular/dspace-angular/.git.path
+2026-12-22T13:15:49.0832262Z /home/runner/work/_temp/git-credentials-d23394d2-85f8-4989-8c59-d8aa6291c4e4.config
+2026-12-22T13:15:49.0840511Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/dspace-angular/dspace-angular/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-d23394d2\-85f8\-4989\-8c59\-d8aa6291c4e4\.config
+2026-12-22T13:15:49.0881895Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/dspace-angular/dspace-angular/.git/worktrees/*.path
+2026-12-22T13:15:49.0904867Z /home/runner/work/_temp/git-credentials-d23394d2-85f8-4989-8c59-d8aa6291c4e4.config
+2026-12-22T13:15:49.0910616Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/dspace-angular/dspace-angular/.git/worktrees/*.path \/home\/runner\/work\/_temp\/git\-credentials\-d23394d2\-85f8\-4989\-8c59\-d8aa6291c4e4\.config
+2026-12-22T13:15:49.0939965Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+2026-12-22T13:15:49.0960234Z /github/runner_temp/git-credentials-d23394d2-85f8-4989-8c59-d8aa6291c4e4.config
+2026-12-22T13:15:49.0966037Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-d23394d2\-85f8\-4989\-8c59\-d8aa6291c4e4\.config
+2026-12-22T13:15:49.0996489Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-22T13:15:49.1018339Z /github/runner_temp/git-credentials-d23394d2-85f8-4989-8c59-d8aa6291c4e4.config
+2026-12-22T13:15:49.1022078Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-d23394d2\-85f8\-4989\-8c59\-d8aa6291c4e4\.config
+2026-12-22T13:15:49.1054471Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-22T13:15:49.1292570Z Removing credentials config '/home/runner/work/_temp/git-credentials-d23394d2-85f8-4989-8c59-d8aa6291c4e4.config'
+2026-12-22T13:15:49.1416046Z Cleaning up orphan processes

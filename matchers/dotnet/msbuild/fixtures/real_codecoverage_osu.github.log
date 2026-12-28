@@ -1,0 +1,132 @@
+﻿2026-12-23T17:05:21.5308071Z Current runner version: '2.338.2'
+2026-12-23T17:05:21.5332547Z ##[group]Runner Image Provisioner
+2026-12-23T17:05:21.5333209Z Hosted Compute Agent
+2026-12-23T17:05:21.5333702Z Version: 20261207.648
+2026-12-23T17:05:21.5334195Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+2026-12-23T17:05:21.5334850Z Build Date: 2026-12-07T12:11:09Z
+2026-12-23T17:05:21.5335509Z Worker ID: {d769bd8a-7cd9-4eea-b4e9-d97773ee74f2}
+2026-12-23T17:05:21.5336273Z Region: eastus
+2026-12-23T17:05:21.5336752Z Cloud: Azure
+2026-12-23T17:05:21.5337184Z ##[endgroup]
+2026-12-23T17:05:21.5338324Z ##[group]Operating System
+2026-12-23T17:05:21.5338844Z Microsoft Windows Server 2025
+2026-12-23T17:05:21.5339330Z 10.0.26100
+2026-12-23T17:05:21.5339761Z Datacenter
+2026-12-23T17:05:21.5340192Z ##[endgroup]
+2026-12-23T17:05:21.5340609Z ##[group]Runner Image
+2026-12-23T17:05:21.5341069Z Image: windows-2025-vs2026
+2026-12-23T17:05:21.5341559Z Version: 20261213.340.1
+2026-12-23T17:05:21.5342954Z Included Software: https://github.com/actions/runner-images/blob/win25-vs2026/20261213.340/images/windows/Windows2025-VS2026-Readme.md
+2026-12-23T17:05:21.5344287Z Image Release: https://github.com/actions/runner-images/releases/tag/win25-vs2026%2F20261213.340
+2026-12-23T17:05:21.5345072Z ##[endgroup]
+2026-12-23T17:05:21.5346133Z ##[group]GITHUB_TOKEN Permissions
+2026-12-23T17:05:21.5348449Z Contents: read
+2026-12-23T17:05:21.5348931Z Metadata: read
+2026-12-23T17:05:21.5349366Z SecurityEvents: read
+2026-12-23T17:05:21.5349822Z ##[endgroup]
+2026-12-23T17:05:21.5351683Z Secret source: None
+2026-12-23T17:05:21.5352421Z Cache mode: write
+2026-12-23T17:05:21.5353041Z Prepare workflow directory
+2026-12-23T17:05:21.5755495Z Prepare all required actions
+2026-12-23T17:05:22.5663024Z ##[group]Run actions/checkout@v6
+2026-12-23T17:05:22.5675436Z ##[endgroup]
+2026-12-23T17:05:23.2236017Z ##[endgroup]
+2026-12-23T17:05:23.3034585Z ##[endgroup]
+2026-12-23T17:05:23.6008305Z ##[endgroup]
+2026-12-23T17:05:23.6321574Z ##[endgroup]
+2026-12-23T17:05:27.0687064Z ##[endgroup]
+2026-12-23T17:05:28.7571957Z ##[endgroup]
+2026-12-23T17:05:28.7573448Z ##[endgroup]
+2026-12-23T17:05:30.2228468Z ##[endgroup]
+2026-12-23T17:05:30.4391068Z ##[group]Run actions/setup-dotnet@v5
+2026-12-23T17:05:30.4392244Z ##[endgroup]
+2026-12-23T17:05:33.6395892Z ##[group]Run dotnet build -c Debug -warnaserror osu.Desktop.slnf
+2026-12-23T17:05:34.0474336Z ##[endgroup]
+2026-12-23T17:08:25.0011051Z ##[group]Run dotnet test osu.Desktop.slnf --logger "trx;LogFileName=TestResults-Windows-SingleThread.trx" -- NUnit.ConsoleOut=0
+2026-12-23T17:08:25.0073477Z ##[endgroup]
+2026-12-23T17:34:28.4144768Z    at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+2026-12-23T17:34:28.4145211Z --InvalidCastException
+2026-12-23T17:34:28.4146093Z    at osu.Game.Rulesets.Osu.Mods.OsuModHardRock.ApplyToHitObject(HitObject hitObject) in D:\a\osu\osu\osu.Game.Rulesets.Osu\Mods\OsuModHardRock.cs:line 20
+2026-12-23T17:34:28.4147211Z    at osu.Game.Beatmaps.WorkingBeatmap.GetPlayableBeatmap(IRulesetInfo ruleset, IReadOnlyList`1 mods, CancellationToken token) in D:\a\osu\osu\osu.Game\Beatmaps\WorkingBeatmap.cs:line 339
+2026-12-23T17:34:28.4148625Z    at osu.Game.Screens.RankingV2.Extended.BeatmapInfoPanel.<>c__DisplayClass23_0.<updateState>b__2() in D:\a\osu\osu\osu.Game\Screens\RankingV2\Extended\BeatmapInfoPanel.cs:line 214
+2026-12-23T17:34:28.4149723Z    at System.Threading.ExecutionContext.RunFromThreadPoolDispatchLoop(Thread threadPoolThread, ExecutionContext executionContext, ContextCallback callback, Object state)
+2026-12-23T17:34:28.4150418Z --- End of stack trace from previous location ---
+2026-12-23T17:34:28.4151412Z    at System.Threading.ExecutionContext.RunFromThreadPoolDispatchLoop(Thread threadPoolThread, ExecutionContext executionContext, ContextCallback callback, Object state)
+2026-12-23T17:34:28.4171743Z    at System.Threading.Tasks.Task.ExecuteWithThreadLocal(Task& currentTaskSlot, Thread threadPoolThread)
+2026-12-23T17:34:28.4172524Z --- End of stack trace from previous location ---
+2026-12-23T17:34:28.4173070Z    at osu.Framework.Platform.GameHost.<>c__DisplayClass142_0.<abortExecutionFromException>b__0()
+2026-12-23T17:34:28.4173615Z    at osu.Framework.Threading.ScheduledDelegate.RunTaskInternal()
+2026-12-23T17:34:28.4174040Z    at osu.Framework.Threading.Scheduler.Update()
+2026-12-23T17:34:28.4174422Z    at osu.Framework.Threading.GameThread.processFrame()
+2026-12-23T17:34:28.4174808Z    at osu.Framework.Platform.ThreadRunner.RunMainLoop()
+2026-12-23T17:34:28.4175178Z    at osu.Framework.Platform.GameHost.windowUpdate()
+2026-12-23T17:34:28.4175581Z    at osu.Framework.Platform.GameHost.Run(Game game)
+2026-12-23T17:34:28.4176177Z    at System.Threading.ExecutionContext.RunInternal(ExecutionContext executionContext, ContextCallback callback, Object state)
+2026-12-23T17:34:28.4176915Z --- End of stack trace from previous location ---
+2026-12-23T17:34:28.4177503Z    at System.Threading.ExecutionContext.RunInternal(ExecutionContext executionContext, ContextCallback callback, Object state)
+2026-12-23T17:34:28.4178242Z    at System.Threading.Tasks.Task.ExecuteWithThreadLocal(Task& currentTaskSlot, Thread threadPoolThread)
+2026-12-23T17:34:28.4178607Z 
+2026-12-23T17:34:44.4950041Z   Skipped TestAddRemoveRepeatedOps [< 1 ms]
+2026-12-23T17:34:44.4950669Z   Skipped TestBasics [< 1 ms]
+2026-12-23T17:34:45.9577590Z   Skipped TestLoadingDisplay [< 1 ms]
+2026-12-23T17:34:45.9578143Z   Skipped TestMasking [< 1 ms]
+2026-12-23T17:34:45.9580416Z   Skipped TestPerformanceWithManyBeatmaps [< 1 ms]
+2026-12-23T17:34:45.9581019Z   Skipped TestRandomStatus [< 1 ms]
+2026-12-23T17:34:45.9582102Z   Skipped TestRemovals [< 1 ms]
+2026-12-23T17:34:45.9582587Z   Skipped TestSorting [< 1 ms]
+2026-12-23T17:36:03.5163240Z   Skipped TestPerformanceWithLongBeatmap [< 1 ms]
+2026-12-23T17:36:41.3219369Z   Skipped TestDebounceNotBypassedOnUpdate [< 1 ms]
+2026-12-23T17:37:17.3694883Z   Skipped TestPerformance [< 1 ms]
+2026-12-23T17:39:04.9126440Z Results File: D:\a\osu\osu\osu.Game.Tests\TestResults\TestResults-Windows-SingleThread.trx
+2026-12-23T17:39:04.9130646Z 
+2026-12-23T17:39:04.9224574Z Failed!  - Failed:     1, Passed:  5607, Skipped:    24, Total:  5632, Duration: 25 m 27 s - osu.Game.Tests.dll (net10.0)
+2026-12-23T17:39:04.9657278Z Test run for D:\a\osu\osu\Templates\Rulesets\ruleset-empty\osu.Game.Rulesets.EmptyFreeform.Tests\bin\Debug\net10.0\osu.Game.Rulesets.EmptyFreeform.Tests.dll (.NETCoreApp,Version=v10.0)
+2026-12-23T17:39:05.1487227Z A total of 1 test files matched the specified pattern.
+2026-12-23T17:39:08.6994617Z Results File: D:\a\osu\osu\Templates\Rulesets\ruleset-empty\osu.Game.Rulesets.EmptyFreeform.Tests\TestResults\TestResults-Windows-SingleThread.trx
+2026-12-23T17:39:08.6997132Z 
+2026-12-23T17:39:08.7032180Z Passed!  - Failed:     0, Passed:     2, Skipped:     0, Total:     2, Duration: 2 s - osu.Game.Rulesets.EmptyFreeform.Tests.dll (net10.0)
+2026-12-23T17:39:08.9053014Z C:\Users\runneradmin\.nuget\packages\microsoft.codecoverage\18.10.0\build\netstandard2.0\Microsoft.CodeCoverage.targets(38,5): error MSB4181: The "MSBuild" task returned false but did not log an error. [D:\a\osu\osu\osu.Game.Rulesets.Taiko.Tests\osu.Game.Rulesets.Taiko.Tests.csproj]
+2026-12-23T17:39:09.1374900Z ##[error]Process completed with exit code 1.
+2026-12-23T17:39:09.1612401Z ##[group]Run actions/upload-artifact@v7
+2026-12-23T17:39:09.1612729Z with:
+2026-12-23T17:39:09.1612977Z   name: osu-test-results-Windows-SingleThread
+2026-12-23T17:39:09.1613342Z   path: D:\a\osu\osu/**/TestResults/TestResults-Windows-SingleThread.trx
+2026-12-23T17:39:09.1613695Z   if-no-files-found: warn
+2026-12-23T17:39:09.1613936Z   compression-level: 6
+2026-12-23T17:39:09.1614176Z   overwrite: false
+2026-12-23T17:39:09.1614400Z   include-hidden-files: false
+2026-12-23T17:39:09.1614665Z   archive: true
+2026-12-23T17:39:09.1614864Z env:
+2026-12-23T17:39:09.1615089Z   OSU_EXECUTION_MODE: SingleThread
+2026-12-23T17:39:09.1615360Z   DOTNET_ROOT: C:\Program Files\dotnet
+2026-12-23T17:39:09.1615608Z ##[endgroup]
+2026-12-23T17:39:11.4398848Z With the provided path, there will be 8 files uploaded
+2026-12-23T17:39:12.7803533Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-23T17:39:12.7811102Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\osu\osu
+2026-12-23T17:39:12.8165655Z Removing SSH command configuration
+2026-12-23T17:39:12.8175749Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-23T17:39:12.8506793Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-23T17:39:13.4482687Z Removing HTTP extra header
+2026-12-23T17:39:13.4492291Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-23T17:39:13.4802923Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-23T17:39:14.0004202Z Removing includeIf entries pointing to credentials config files
+2026-12-23T17:39:14.0016485Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-23T17:39:14.0295651Z includeif.gitdir:D:/a/osu/osu/.git.path
+2026-12-23T17:39:14.0296091Z includeif.gitdir:D:/a/osu/osu/.git/worktrees/*.path
+2026-12-23T17:39:14.0296475Z includeif.gitdir:/github/workspace/.git.path
+2026-12-23T17:39:14.0296888Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-23T17:39:14.0335280Z [command]"C:\Program Files\Git\bin\git.exe" config --local --get-all includeif.gitdir:D:/a/osu/osu/.git.path
+2026-12-23T17:39:14.0616327Z D:\a\_temp\git-credentials-23bad61d-e279-4ccc-b356-a9ed082a1a2d.config
+2026-12-23T17:39:14.0661173Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset includeif.gitdir:D:/a/osu/osu/.git.path D:\a\_temp\git-credentials-23bad61d-e279-4ccc-b356-a9ed082a1a2d.config
+2026-12-23T17:39:14.0991621Z [command]"C:\Program Files\Git\bin\git.exe" config --local --get-all includeif.gitdir:D:/a/osu/osu/.git/worktrees/*.path
+2026-12-23T17:39:14.1278073Z D:\a\_temp\git-credentials-23bad61d-e279-4ccc-b356-a9ed082a1a2d.config
+2026-12-23T17:39:14.1319204Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset includeif.gitdir:D:/a/osu/osu/.git/worktrees/*.path D:\a\_temp\git-credentials-23bad61d-e279-4ccc-b356-a9ed082a1a2d.config
+2026-12-23T17:39:14.1640177Z [command]"C:\Program Files\Git\bin\git.exe" config --local --get-all includeif.gitdir:/github/workspace/.git.path
+2026-12-23T17:39:14.1917831Z /github/runner_temp/git-credentials-23bad61d-e279-4ccc-b356-a9ed082a1a2d.config
+2026-12-23T17:39:14.1956301Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset includeif.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-23bad61d-e279-4ccc-b356-a9ed082a1a2d.config
+2026-12-23T17:39:14.2276311Z [command]"C:\Program Files\Git\bin\git.exe" config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-23T17:39:14.2547003Z /github/runner_temp/git-credentials-23bad61d-e279-4ccc-b356-a9ed082a1a2d.config
+2026-12-23T17:39:14.2584791Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-23bad61d-e279-4ccc-b356-a9ed082a1a2d.config
+2026-12-23T17:39:14.2900188Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-23T17:39:14.7754560Z Removing credentials config 'D:\a\_temp\git-credentials-23bad61d-e279-4ccc-b356-a9ed082a1a2d.config'
+2026-12-23T17:39:14.7946320Z Cleaning up orphan processes

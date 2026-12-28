@@ -1,0 +1,200 @@
+﻿2026-12-14T18:38:37.9949808Z Current runner version: '2.338.2'
+2026-12-14T18:38:37.9972376Z ##[group]Runner Image Provisioner
+2026-12-14T18:38:37.9973353Z Hosted Compute Agent
+2026-12-14T18:38:37.9974204Z Version: 20261111.635
+2026-12-14T18:38:37.9975055Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-14T18:38:37.9975951Z Build Date: 2026-11-11T01:49:01Z
+2026-12-14T18:38:37.9976861Z Worker ID: {f19b4db2-69ed-48e6-acb3-ee3725e1a2ff}
+2026-12-14T18:38:37.9977978Z Region: eastus2
+2026-12-14T18:38:37.9978689Z Cloud: Azure
+2026-12-14T18:38:37.9979478Z ##[endgroup]
+2026-12-14T18:38:37.9981227Z ##[group]Operating System
+2026-12-14T18:38:37.9981981Z Ubuntu
+2026-12-14T18:38:37.9982752Z 26.04.1
+2026-12-14T18:38:37.9983511Z LTS
+2026-12-14T18:38:37.9984172Z ##[endgroup]
+2026-12-14T18:38:37.9984991Z ##[group]Runner Image
+2026-12-14T18:38:37.9985769Z Image: ubuntu-26.04
+2026-12-14T18:38:37.9986526Z Version: 20261129.15.1
+2026-12-14T18:38:37.9988207Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-14T18:38:37.9989806Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+2026-12-14T18:38:37.9990997Z ##[endgroup]
+2026-12-14T18:38:37.9992460Z ##[group]GITHUB_TOKEN Permissions
+2026-12-14T18:38:37.9994858Z Actions: read
+2026-12-14T18:38:37.9995645Z Contents: read
+2026-12-14T18:38:37.9996414Z Metadata: read
+2026-12-14T18:38:37.9997503Z ##[endgroup]
+2026-12-14T18:38:37.9999541Z Secret source: Actions
+2026-12-14T18:38:38.0000751Z Cache mode: write
+2026-12-14T18:38:38.0001850Z Prepare workflow directory
+2026-12-14T18:38:38.0305927Z Prepare all required actions
+2026-12-14T18:38:38.0402127Z Getting action download info
+2026-12-14T18:38:38.3385334Z Download action repository 'actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333' (SHA:9000827ccba6bdab643e8b6fd33ac0654aef8333)
+2026-12-14T18:38:38.6902576Z Download action repository 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+2026-12-14T18:38:38.7423572Z Download action repository 'ruby/setup-ruby@d04e0ade5751d863a3a446549819cebffb0a6973' (SHA:d04e0ade5751d863a3a446549819cebffb0a6973)
+2026-12-14T18:38:38.9593860Z Download action repository 'actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc' (SHA:f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc)
+2026-12-14T18:38:39.2540292Z Complete job name: update_docs
+2026-12-14T18:38:39.3366552Z ##[group]Run if [ "$EVENT_NAME" = "workflow_run" ]; then
+2026-12-14T18:38:39.3367785Z [36;1mif [ "$EVENT_NAME" = "workflow_run" ]; then[0m
+2026-12-14T18:38:39.3368617Z [36;1m  version=$(cat "$TAG_FILE")[0m
+2026-12-14T18:38:39.3369331Z [36;1melse[0m
+2026-12-14T18:38:39.3369932Z [36;1m  version="$INPUT_VERSION"[0m
+2026-12-14T18:38:39.3370630Z [36;1mfi[0m
+2026-12-14T18:38:39.3371592Z [36;1m# The artifact comes from another workflow run: accept a version number and nothing else[0m
+2026-12-14T18:38:39.3372800Z [36;1mif [[ ! "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then[0m
+2026-12-14T18:38:39.3373758Z [36;1m  echo "Refusing unexpected version: '$version'"[0m
+2026-12-14T18:38:39.3730857Z ##[group]Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+2026-12-14T18:38:42.0139283Z ##[group]Run ruby/setup-ruby@d04e0ade5751d863a3a446549819cebffb0a6973
+2026-12-14T18:38:46.1933098Z ##[group]Run actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc
+2026-12-14T18:38:46.7451523Z ##[group]Run user_id=$(gh api "/users/${APP_SLUG}[bot]" --jq .id)
+2026-12-14T18:38:47.2951468Z ##[group]Run bundle exec fastlane update_docs version:"$VERSION"
+2026-12-14T18:38:47.2951973Z [36;1mbundle exec fastlane update_docs version:"$VERSION"[0m
+2026-12-14T18:38:47.2981005Z shell: /usr/bin/bash -e {0}
+2026-12-14T18:38:47.2981292Z env:
+2026-12-14T18:38:47.2981546Z   VERSION: 2.243.0
+2026-12-14T18:38:47.2983997Z   GH_TOKEN: ***
+2026-12-14T18:38:47.2986239Z   FL_GITHUB_RELEASE_API_BEARER: ***
+2026-12-14T18:38:47.2986725Z   SLACK_URL: ***
+2026-12-14T18:38:47.2987157Z ##[endgroup]
+2026-12-14T18:38:48.0872769Z [18:38:48]: fastlane 2.243.0 (Ruby 3.4.13, bundler)
+2026-12-14T18:38:48.6115841Z +-------------------------------------------------+
+2026-12-14T18:38:48.6116538Z |                  [32mUsed plugins[0m                   |
+2026-12-14T18:38:48.6117128Z +----------------------+---------+----------------+
+2026-12-14T18:38:48.6117633Z | Plugin               | Version | Action         |
+2026-12-14T18:38:48.6118110Z +----------------------+---------+----------------+
+2026-12-14T18:38:48.6118596Z | fastlane-plugin-ruby | 0.1.3   | rspec, rubocop |
+2026-12-14T18:38:48.6118960Z +----------------------+---------+----------------+
+2026-12-14T18:38:48.6119183Z 
+2026-12-14T18:38:48.6175564Z [18:38:48]: Sending anonymous analytics information
+2026-12-14T18:38:48.6176311Z [18:38:48]: Learn more at https://docs.fastlane.tools/#metrics
+2026-12-14T18:38:48.6177139Z [18:38:48]: No personal or sensitive data is sent.
+2026-12-14T18:38:48.6177891Z [18:38:48]: You can disable this by adding `opt_out_usage` at the top of your Fastfile
+2026-12-14T18:38:48.6220505Z [18:38:48]: [32m---------------------------[0m
+2026-12-14T18:38:48.6221105Z [18:38:48]: [32m--- Step: opt_out_usage ---[0m
+2026-12-14T18:38:48.6221676Z [18:38:48]: [32m---------------------------[0m
+2026-12-14T18:38:48.6222181Z [18:38:48]: Disabled upload of used actions
+2026-12-14T18:38:48.6225419Z [18:38:48]: [32mDriving the lane 'update_docs' 🚀[0m
+2026-12-14T18:38:48.6228917Z [18:38:48]: Starting docs update for version 2.243.0 🚀
+2026-12-14T18:38:48.6233069Z [18:38:48]: [32m-----------------------------[0m
+2026-12-14T18:38:48.6233966Z [18:38:48]: [32m--- Step: ensure_env_vars ---[0m
+2026-12-14T18:38:48.6234471Z [18:38:48]: [32m-----------------------------[0m
+2026-12-14T18:38:48.6235137Z [18:38:48]: [32mEnvironment variable 'FL_GITHUB_RELEASE_API_BEARER' is set![0m
+2026-12-14T18:38:48.6250089Z [18:38:48]: [32m-------------------------------------------------------------------[0m
+2026-12-14T18:38:48.6250986Z [18:38:48]: [32m--- Step: Switch to ensure_actions_config_items_formatting lane ---[0m
+2026-12-14T18:38:48.6251830Z [18:38:48]: [32m-------------------------------------------------------------------[0m
+2026-12-14T18:38:48.6252664Z [18:38:48]: Cruising over to lane 'ensure_actions_config_items_formatting' 🚖
+2026-12-14T18:38:48.6253545Z [18:38:48]: 🕗  Verifying actions' config items formatting...
+2026-12-14T18:38:49.0015577Z [18:38:49]: [32m✅  fastlane actions' config items formatting is correct[0m
+2026-12-14T18:38:49.0016193Z [18:38:49]: Cruising back to lane 'update_docs' 🚘
+2026-12-14T18:38:49.0017079Z [18:38:49]: [32m------------------------------------------------------------------[0m
+2026-12-14T18:42:45.4216697Z [18:42:45]: [31mCalled from Fastfile at line 519[0m
+2026-12-14T18:42:45.4224498Z [18:42:45]: [31m```[0m
+2026-12-14T18:42:45.4225156Z [18:42:45]: [31m    517:	      plugins_path = "docs/generated/available-plugins.md"[0m
+2026-12-14T18:42:45.4225902Z [18:42:45]: [31m    518:	      unless options[:skip_plugin_scores][0m
+2026-12-14T18:42:45.4226624Z [18:42:45]: [31m => 519:	        plugin_scores(template_path: template_path,[0m
+2026-12-14T18:42:45.4227474Z [18:42:45]: [31m    520:	                        output_path: plugins_path,[0m
+2026-12-14T18:42:45.4228212Z [18:42:45]: [31m    521:	                         cache_path: plugin_scores_cache_path)[0m
+2026-12-14T18:42:45.4228741Z [18:42:45]: [31m```[0m
+2026-12-14T18:42:45.4691112Z 
+2026-12-14T18:42:45.4699617Z +----------------------------------------------------------------------------+
+2026-12-14T18:42:45.4700486Z |                              [32mfastlane summary[0m                              |
+2026-12-14T18:42:45.4701107Z +------+-------------------------------------------------------+-------------+
+2026-12-14T18:42:45.4701762Z | Step | Action                                                | Time (in s) |
+2026-12-14T18:42:45.4702376Z +------+-------------------------------------------------------+-------------+
+2026-12-14T18:42:45.4702991Z | 1    | opt_out_usage                                         | 0           |
+2026-12-14T18:42:45.4703444Z | 2    | ensure_env_vars                                       | 0           |
+2026-12-14T18:42:45.4703937Z | 3    | Switch to ensure_actions_config_items_formatting lane | 0           |
+2026-12-14T18:42:45.4704434Z | 4    | git clone https://github.com/fastlane/docs --depth=1  | 0           |
+2026-12-14T18:42:45.4704916Z | 5    | bundle update fastlane                                | 25          |
+2026-12-14T18:42:45.4705382Z | 6    | git checkout -b 'update-actions-md-1797273556'        | 0           |
+2026-12-14T18:42:45.4706241Z | 💥   | [31mplugin_scores[0m                                         | 207         |
+2026-12-14T18:42:45.4706697Z | 8    | slack                                                 | 0           |
+2026-12-14T18:42:45.4707323Z +------+-------------------------------------------------------+-------------+
+2026-12-14T18:42:45.4707580Z 
+2026-12-14T18:42:45.4707778Z [18:42:45]: [31mfastlane finished with errors[0m
+2026-12-14T18:42:45.4765274Z 
+2026-12-14T18:42:45.4765521Z Looking for related GitHub issues on fastlane/fastlane...
+2026-12-14T18:42:45.4765870Z 
+2026-12-14T18:42:45.7986093Z ➡️  [33msilent option is not available in ipa block[0m
+2026-12-14T18:42:45.7986844Z     https://github.com/fastlane/fastlane/issues/403 [[32mclosed[0m] 4 💬
+2026-12-14T18:42:45.7987468Z     22 Sep 2016
+2026-12-14T18:42:45.7987627Z 
+2026-12-14T18:42:45.7989411Z bundler: failed to load command: fastlane (/home/runner/work/fastlane/fastlane/vendor/bundle/ruby/3.4.0/bin/fastlane)
+2026-12-14T18:42:45.7992256Z /home/runner/work/fastlane/fastlane/internal/docs/plugin_scores.rb:319:in 'Fastlane::Internal::Docs::PluginScores::FastlanePluginScore#append_github_data': [31m[!] GitHub returned 403 for https://api.github.com/repos/GetStream/fastlane-plugin-stream_actions/contributors[0m (RuntimeError)
+2026-12-14T18:42:45.7993591Z 	from /home/runner/work/fastlane/fastlane/internal/docs/plugin_scores.rb:98:in 'Fastlane::Internal::Docs::PluginScores::FastlanePluginScore#initialize'
+2026-12-14T18:42:45.7994342Z 	from /home/runner/work/fastlane/fastlane/fastlane/actions/plugin_scores.rb:35:in 'Class#new'
+2026-12-14T18:42:45.7995084Z 	from /home/runner/work/fastlane/fastlane/fastlane/actions/plugin_scores.rb:35:in 'block (2 levels) in Fastlane::Actions::PluginScoresAction.fetch_plugins'
+2026-12-14T18:42:45.7996212Z 	from /home/runner/work/fastlane/fastlane/fastlane/actions/plugin_scores.rb:32:in 'Array#collect'
+2026-12-14T18:42:45.7997136Z 	from /home/runner/work/fastlane/fastlane/fastlane/actions/plugin_scores.rb:32:in 'block in Fastlane::Actions::PluginScoresAction.fetch_plugins'
+2026-12-14T18:42:45.7997749Z 	from <internal:kernel>:168:in 'Kernel#loop'
+2026-12-14T18:42:45.7998326Z 	from /home/runner/work/fastlane/fastlane/fastlane/actions/plugin_scores.rb:26:in 'Fastlane::Actions::PluginScoresAction.fetch_plugins'
+2026-12-14T18:42:45.7999102Z 	from /home/runner/work/fastlane/fastlane/fastlane/actions/plugin_scores.rb:9:in 'Fastlane::Actions::PluginScoresAction.run'
+2026-12-14T18:42:45.7999869Z 	from /home/runner/work/fastlane/fastlane/fastlane/lib/fastlane/runner.rb:265:in 'block (2 levels) in Fastlane::Runner#execute_action'
+2026-12-14T18:42:45.8000652Z 	from /home/runner/work/fastlane/fastlane/fastlane/lib/fastlane/actions/actions_helper.rb:69:in 'Fastlane::Actions.execute_action'
+2026-12-14T18:42:45.8001426Z 	from /home/runner/work/fastlane/fastlane/fastlane/lib/fastlane/runner.rb:257:in 'block in Fastlane::Runner#execute_action'
+2026-12-14T18:42:45.8002069Z 	from /home/runner/work/fastlane/fastlane/fastlane/lib/fastlane/runner.rb:231:in 'Dir.chdir'
+2026-12-14T18:42:45.8002713Z 	from /home/runner/work/fastlane/fastlane/fastlane/lib/fastlane/runner.rb:231:in 'Fastlane::Runner#execute_action'
+2026-12-14T18:42:45.8003420Z 	from /home/runner/work/fastlane/fastlane/fastlane/lib/fastlane/runner.rb:158:in 'Fastlane::Runner#trigger_action_by_name'
+2026-12-14T18:42:45.8004133Z 	from /home/runner/work/fastlane/fastlane/fastlane/lib/fastlane/fast_file.rb:154:in 'Fastlane::FastFile#method_missing'
+2026-12-14T18:42:45.8004736Z 	from Fastfile:519:in 'block (2 levels) in Fastlane::FastFile#parsing_binding'
+2026-12-14T18:42:45.8005207Z 	from Fastfile:563:in 'block (3 levels) in Fastlane::FastFile#clone_docs'
+2026-12-14T18:42:45.8005597Z 	from Fastfile:562:in 'Dir.chdir'
+2026-12-14T18:42:45.8005955Z 	from Fastfile:562:in 'block (2 levels) in Fastlane::FastFile#clone_docs'
+2026-12-14T18:42:45.8006344Z 	from Fastfile:560:in 'Dir.chdir'
+2026-12-14T18:42:45.8006696Z 	from Fastfile:560:in 'block in Fastlane::FastFile#clone_docs'
+2026-12-14T18:42:45.8007424Z 	from /opt/hostedtoolcache/Ruby/3.4.13/x64/lib/ruby/3.4.0/tmpdir.rb:105:in 'Dir.mktmpdir'
+2026-12-14T18:42:45.8007888Z 	from Fastfile:559:in 'Fastlane::FastFile#clone_docs'
+2026-12-14T18:42:45.8008294Z 	from Fastfile:494:in 'block in Fastlane::FastFile#parsing_binding'
+2026-12-14T18:42:45.8008822Z 	from /home/runner/work/fastlane/fastlane/fastlane/lib/fastlane/lane.rb:41:in 'Fastlane::Lane#call'
+2026-12-14T18:42:45.8009487Z 	from /home/runner/work/fastlane/fastlane/fastlane/lib/fastlane/runner.rb:49:in 'block in Fastlane::Runner#execute'
+2026-12-14T18:42:45.8010132Z 	from /home/runner/work/fastlane/fastlane/fastlane/lib/fastlane/runner.rb:45:in 'Dir.chdir'
+2026-12-14T18:42:45.8010739Z 	from /home/runner/work/fastlane/fastlane/fastlane/lib/fastlane/runner.rb:45:in 'Fastlane::Runner#execute'
+2026-12-14T18:42:45.8011434Z 	from /home/runner/work/fastlane/fastlane/fastlane/lib/fastlane/lane_manager.rb:46:in 'Fastlane::LaneManager.cruise_lane'
+2026-12-14T18:42:45.8012200Z 	from /home/runner/work/fastlane/fastlane/fastlane/lib/fastlane/command_line_handler.rb:34:in 'Fastlane::CommandLineHandler.handle'
+2026-12-14T18:42:45.8013022Z 	from /home/runner/work/fastlane/fastlane/fastlane/lib/fastlane/commands_generator.rb:110:in 'block (2 levels) in Fastlane::CommandsGenerator#run'
+2026-12-14T18:42:45.8013863Z 	from /home/runner/work/fastlane/fastlane/vendor/bundle/ruby/3.4.0/gems/commander-6.0.0/lib/commander/command.rb:204:in 'Commander::Command#call'
+2026-12-14T18:42:45.8014685Z 	from /home/runner/work/fastlane/fastlane/vendor/bundle/ruby/3.4.0/gems/commander-6.0.0/lib/commander/command.rb:176:in 'Commander::Command#run'
+2026-12-14T18:42:45.8017834Z 	from /home/runner/work/fastlane/fastlane/vendor/bundle/ruby/3.4.0/gems/commander-6.0.0/lib/commander/runner.rb:424:in 'Commander::Runner#run_active_command'
+2026-12-14T18:42:45.8019226Z 	from /home/runner/work/fastlane/fastlane/fastlane_core/lib/fastlane_core/ui/fastlane_runner.rb:129:in 'Commander::Runner#run!'
+2026-12-14T18:42:45.8020426Z 	from /home/runner/work/fastlane/fastlane/vendor/bundle/ruby/3.4.0/gems/commander-6.0.0/lib/commander/delegates.rb:25:in 'Commander::Delegates#run!'
+2026-12-14T18:42:45.8021677Z 	from /home/runner/work/fastlane/fastlane/fastlane/lib/fastlane/commands_generator.rb:372:in 'Fastlane::CommandsGenerator#run'
+2026-12-14T18:42:45.8022829Z 	from /home/runner/work/fastlane/fastlane/fastlane/lib/fastlane/commands_generator.rb:43:in 'Fastlane::CommandsGenerator.start'
+2026-12-14T18:42:45.8023704Z 	from /home/runner/work/fastlane/fastlane/fastlane/lib/fastlane/cli_tools_distributor.rb:144:in 'Fastlane::CLIToolsDistributor.take_off'
+2026-12-14T18:42:45.8024395Z 	from /home/runner/work/fastlane/fastlane/bin/fastlane:25:in '<top (required)>'
+2026-12-14T18:42:45.8024965Z 	from /home/runner/work/fastlane/fastlane/vendor/bundle/ruby/3.4.0/bin/fastlane:25:in 'Kernel#load'
+2026-12-14T18:42:45.8025622Z 	from /home/runner/work/fastlane/fastlane/vendor/bundle/ruby/3.4.0/bin/fastlane:25:in '<top (required)>'
+2026-12-14T18:42:45.8026315Z 	from /opt/hostedtoolcache/Ruby/3.4.13/x64/lib/ruby/gems/3.4.0/gems/bundler-4.1.2/lib/bundler/cli/exec.rb:61:in 'Kernel.load'
+2026-12-14T18:42:45.8027313Z 	from /opt/hostedtoolcache/Ruby/3.4.13/x64/lib/ruby/gems/3.4.0/gems/bundler-4.1.2/lib/bundler/cli/exec.rb:61:in 'Bundler::CLI::Exec#kernel_load'
+2026-12-14T18:42:45.8028124Z 	from /opt/hostedtoolcache/Ruby/3.4.13/x64/lib/ruby/gems/3.4.0/gems/bundler-4.1.2/lib/bundler/cli/exec.rb:24:in 'Bundler::CLI::Exec#run'
+2026-12-14T18:42:45.8028854Z 	from /opt/hostedtoolcache/Ruby/3.4.13/x64/lib/ruby/gems/3.4.0/gems/bundler-4.1.2/lib/bundler/cli.rb:525:in 'Bundler::CLI#exec'
+2026-12-14T18:42:45.8029653Z 	from /opt/hostedtoolcache/Ruby/3.4.13/x64/lib/ruby/gems/3.4.0/gems/bundler-4.1.2/lib/bundler/vendor/thor/lib/thor/command.rb:28:in 'Bundler::Thor::Command#run'
+2026-12-14T18:42:45.8030600Z 	from /opt/hostedtoolcache/Ruby/3.4.13/x64/lib/ruby/gems/3.4.0/gems/bundler-4.1.2/lib/bundler/vendor/thor/lib/thor/invocation.rb:127:in 'Bundler::Thor::Invocation#invoke_command'
+2026-12-14T18:42:45.8031714Z 	from /opt/hostedtoolcache/Ruby/3.4.13/x64/lib/ruby/gems/3.4.0/gems/bundler-4.1.2/lib/bundler/vendor/thor/lib/thor.rb:538:in 'Bundler::Thor.dispatch'
+2026-12-14T18:42:45.8032487Z 	from /opt/hostedtoolcache/Ruby/3.4.13/x64/lib/ruby/gems/3.4.0/gems/bundler-4.1.2/lib/bundler/cli.rb:35:in 'Bundler::CLI.dispatch'
+2026-12-14T18:42:45.8033322Z 	from /opt/hostedtoolcache/Ruby/3.4.13/x64/lib/ruby/gems/3.4.0/gems/bundler-4.1.2/lib/bundler/vendor/thor/lib/thor/base.rb:585:in 'Bundler::Thor::Base::ClassMethods#start'
+2026-12-14T18:42:45.8034131Z 	from /opt/hostedtoolcache/Ruby/3.4.13/x64/lib/ruby/gems/3.4.0/gems/bundler-4.1.2/lib/bundler/cli.rb:29:in 'Bundler::CLI.start'
+2026-12-14T18:42:45.8034824Z 	from /opt/hostedtoolcache/Ruby/3.4.13/x64/lib/ruby/gems/3.4.0/gems/bundler-4.1.2/exe/bundle:28:in 'block in <top (required)>'
+2026-12-14T18:42:45.8035595Z 	from /opt/hostedtoolcache/Ruby/3.4.13/x64/lib/ruby/gems/3.4.0/gems/bundler-4.1.2/lib/bundler/friendly_errors.rb:118:in 'Bundler.with_friendly_errors'
+2026-12-14T18:42:45.8036345Z 	from /opt/hostedtoolcache/Ruby/3.4.13/x64/lib/ruby/gems/3.4.0/gems/bundler-4.1.2/exe/bundle:20:in '<top (required)>'
+2026-12-14T18:42:45.8037061Z 	from /opt/hostedtoolcache/Ruby/3.4.13/x64/bin/bundle:25:in 'Kernel#load'
+2026-12-14T18:42:45.8037530Z 	from /opt/hostedtoolcache/Ruby/3.4.13/x64/bin/bundle:25:in '<main>'
+2026-12-14T18:42:45.9357754Z ##[error]Process completed with exit code 1.
+2026-12-14T18:42:45.9504800Z Post job cleanup.
+2026-12-14T18:42:46.3094688Z Token revoked
+2026-12-14T18:42:46.3552491Z Post job cleanup.
+2026-12-14T18:42:46.4233670Z [command]/usr/bin/git version
+2026-12-14T18:42:46.4305638Z git version 2.56.1
+2026-12-14T18:42:46.4327304Z Copying '/home/runner/.gitconfig' to '/home/runner/work/_temp/31c0392a-e1aa-4252-961c-92a407319613/.gitconfig'
+2026-12-14T18:42:46.4334439Z Temporarily overriding HOME='/home/runner/work/_temp/31c0392a-e1aa-4252-961c-92a407319613' before making global git config changes
+2026-12-14T18:42:46.4335439Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-14T18:42:46.4338691Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/fastlane/fastlane
+2026-12-14T18:42:46.4463922Z Removing SSH command configuration
+2026-12-14T18:42:46.4468834Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-14T18:42:46.4498572Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-14T18:42:46.4749747Z Removing HTTP extra header
+2026-12-14T18:42:46.4755917Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-14T18:42:46.4791226Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-14T18:42:46.5041516Z Removing includeIf entries pointing to credentials config files
+2026-12-14T18:42:46.5042303Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-14T18:42:46.5073481Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-14T18:42:46.5464027Z Cleaning up orphan processes

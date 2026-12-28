@@ -1,0 +1,48 @@
+… [4 lines elided] …
+WARNING: DATA RACE
+Read at 0x0000014af870 by goroutine 55:
+  net/http/httptest.(*Server).Close()
+      net/http/httptest/server.go:514 +0x388
+  github.com/Jguer/yay/v13.TestSyncUpgrade_WaitsForCompletionCache.deferwrap1()
+      github.com/Jguer/yay/v13/sync_test.go:332 +0x2e
+  runtime.deferreturn()
+      runtime/panic.go:668 +0x53
+  testing.tRunner()
+      testing/testing.go:2195 +0x21c
+  testing.(*T).Run.gowrap1()
+      testing/testing.go:2260 +0x38
+Previous write at 0x0000014af870 by goroutine 100:
+  gopkg.in/h2non/gock%2ev1.Disable()
+      gopkg.in/h2non/gock.v1@v1.1.2/gock.go:96 +0xc8
+  gopkg.in/h2non/gock%2ev1.Off()
+      gopkg.in/h2non/gock.v1@v1.1.2/gock.go:103 +0x24
+  runtime.deferreturn()
+      runtime/panic.go:668 +0x53
+  testing.tRunner()
+      testing/testing.go:2195 +0x21c
+  testing.(*T).Run.gowrap1()
+      testing/testing.go:2260 +0x38
+Goroutine 55 (running) created at:
+  testing.(*T).Run()
+      testing/testing.go:2260 +0xb12
+  testing.runTests.func1()
+      testing/testing.go:2744 +0x84
+  testing.tRunner()
+      testing/testing.go:2195 +0x21c
+  testing.runTests()
+      testing/testing.go:2742 +0x9e9
+  testing.(*M).Run()
+      testing/testing.go:2602 +0xf44
+  main.main()
+      _testmain.go:108 +0x164
+Goroutine 100 (finished) created at:
+  testing.(*T).Run()
+      testing/testing.go:2260 +0xb12
+  github.com/Jguer/yay/v13.TestPrintPkgbuilds()
+      github.com/Jguer/yay/v13/get_ops_test.go:45 +0x349
+  testing.tRunner()
+      testing/testing.go:2195 +0x21c
+  testing.(*T).Run.gowrap1()
+      testing/testing.go:2260 +0x38
+==================
+… [34 lines elided] …

@@ -1,0 +1,79 @@
+npm WARN deprecated npmlog@4.1.2: This package is no longer supported.
+npm WARN deprecated are-we-there-yet@1.1.7: This package is no longer supported.
+npm WARN deprecated gauge@2.7.4: This package is no longer supported.
+npm ERR! code 1
+npm ERR! path /home/user/react-drm-for-touchbar/linux-touchbar-control-center/node_modules/react-drm
+npm ERR! command failed
+npm ERR! command sh -c node-gyp rebuild
+npm ERR! make: Entering directory '/home/user/react-drm-for-touchbar/linux-touchbar-control-center/node_modules/react-drm/build'
+npm ERR!   CXX(target) Release/obj.target/drm_backend/native/src/binding.o
+npm ERR!   CXX(target) Release/obj.target/drm_backend/native/src/drm.o
+npm ERR!   CXX(target) Release/obj.target/drm_backend/native/src/cairo_renderer.o
+npm ERR!   CXX(target) Release/obj.target/drm_backend/native/src/touch_input.o
+npm ERR!   CXX(target) Release/obj.target/drm_backend/native/src/key_injector.o
+npm ERR!   CXX(target) Release/obj.target/drm_backend/native/src/keyboard_reader.o
+npm ERR!   CXX(target) Release/obj.target/drm_backend/native/src/udev_keyboard.o
+npm ERR! make: Leaving directory '/home/user/react-drm-for-touchbar/linux-touchbar-control-center/node_modules/react-drm/build'
+npm ERR! gyp info it worked if it ends with ok
+npm ERR! gyp info using node-gyp@12.4.0
+npm ERR! gyp info using node@22.22.1 | linux | x64
+npm ERR! gyp info find Python using Python version 3.14.4 found at "/usr/bin/python3"
+npm ERR! gyp info spawn /usr/bin/python3
+npm ERR! gyp info spawn args [
+npm ERR! gyp info spawn args '/home/user/react-drm-for-touchbar/node_modules/node-gyp/gyp/gyp_main.py',
+npm ERR! gyp info spawn args 'binding.gyp',
+npm ERR! gyp info spawn args '-f',
+npm ERR! gyp info spawn args 'make',
+npm ERR! gyp info spawn args '-I',
+npm ERR! gyp info spawn args '/home/user/react-drm-for-touchbar/linux-touchbar-control-center/node_modules/react-drm/build/config.gypi',
+npm ERR! gyp info spawn args '-I',
+npm ERR! gyp info spawn args '/home/user/react-drm-for-touchbar/node_modules/node-gyp/addon.gypi',
+npm ERR! gyp info spawn args '-I',
+npm ERR! gyp info spawn args '/home/user/.cache/node-gyp/22.22.1/include/node/common.gypi',
+npm ERR! gyp info spawn args '-Dlibrary=shared_library',
+npm ERR! gyp info spawn args '-Dvisibility=default',
+npm ERR! gyp info spawn args '-Dnode_root_dir=/home/user/.cache/node-gyp/22.22.1',
+npm ERR! gyp info spawn args '-Dnode_gyp_dir=/home/user/react-drm-for-touchbar/node_modules/node-gyp',
+npm ERR! gyp info spawn args '-Dnode_lib_file=/home/user/.cache/node-gyp/22.22.1/<(target_arch)/node.lib',
+npm ERR! gyp info spawn args '-Dmodule_root_dir=/home/user/react-drm-for-touchbar/linux-touchbar-control-center/node_modules/react-drm',
+npm ERR! gyp info spawn args '-Dnode_engine=v8',
+npm ERR! gyp info spawn args '--depth=.',
+npm ERR! gyp info spawn args '--no-parallel',
+npm ERR! gyp info spawn args '--generator-output',
+npm ERR! gyp info spawn args 'build',
+npm ERR! gyp info spawn args '-Goutput_dir=.'
+npm ERR! gyp info spawn args ]
+npm ERR! gyp info spawn make
+npm ERR! gyp info spawn args [ 'BUILDTYPE=Release', '-C', 'build' ]
+npm ERR! ../native/src/touch_input.cpp: In member function ‘void TouchReader::DoStop()’:
+npm ERR! ../native/src/touch_input.cpp:63:10: warning: ignoring return value of ‘ssize_t write(int, const void*, size_t)’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+npm ERR!    63 |     write(cancel_wfd_, &c, 1);
+npm ERR!       |     ~~~~~^~~~~~~~~~~~~~~~~~~~
+npm ERR! ../native/src/key_injector.cpp: In member function ‘void KeyInjector::SendEvent(uint16_t, uint16_t, int32_t)’:
+npm ERR! ../native/src/key_injector.cpp:69:8: warning: ignoring return value of ‘ssize_t write(int, const void*, size_t)’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+npm ERR!    69 |   write(fd_, &ev, sizeof(ev));
+npm ERR!       |   ~~~~~^~~~~~~~~~~~~~~~~~~~~~
+npm ERR! ../native/src/keyboard_reader.cpp: In member function ‘void KeyboardReader::DoStop()’:
+npm ERR! ../native/src/keyboard_reader.cpp:47:44: warning: ignoring return value of ‘ssize_t write(int, const void*, size_t)’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+npm ERR!    47 |   if (cancel_wfd_ >= 0) { char c = 1; write(cancel_wfd_, &c, 1); }
+npm ERR!       |                                       ~~~~~^~~~~~~~~~~~~~~~~~~~
+npm ERR! ../native/src/udev_keyboard.cpp:5:10: fatal error: libudev.h: No such file or directory
+npm ERR!     5 | #include <libudev.h>
+npm ERR!       |          ^~~~~~~~~~~
+npm ERR! compilation terminated.
+npm ERR! make: *** [drm_backend.target.mk:158: Release/obj.target/drm_backend/native/src/udev_keyboard.o] Error 1
+npm ERR! gyp ERR! build error 
+npm ERR! gyp ERR! stack Error: `make` failed with exit code: 2
+npm ERR! gyp ERR! stack at ChildProcess.<anonymous> (/home/user/react-drm-for-touchbar/node_modules/node-gyp/lib/build.js:219:23)
+npm ERR! gyp ERR! System Linux 7.0.0-48-generic
+npm ERR! gyp ERR! command "/usr/bin/node" "/home/user/react-drm-for-touchbar/node_modules/.bin/node-gyp" "rebuild"
+npm ERR! gyp ERR! cwd /home/user/react-drm-for-touchbar/linux-touchbar-control-center/node_modules/react-drm
+npm ERR! gyp ERR! node -v v22.22.1
+npm ERR! gyp ERR! node-gyp -v v12.4.0
+npm ERR! gyp ERR! $npm_package_name react-drm
+npm ERR! gyp ERR! $npm_package_version 0.1.0
+npm ERR! gyp ERR! not ok
+
+npm ERR! A complete log of this run can be found in:
+
+

@@ -1,0 +1,648 @@
+﻿2026-11-30T02:17:11.8285165Z Current runner version: '2.338.2'
+2026-11-30T02:17:11.8318287Z ##[group]Runner Image Provisioner
+2026-11-30T02:17:11.8319391Z Hosted Compute Agent
+2026-11-30T02:17:11.8320066Z Version: 20261111.635
+2026-11-30T02:17:11.8320808Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-11-30T02:17:11.8321617Z Build Date: 2026-11-11T01:49:01Z
+2026-11-30T02:17:11.8322331Z Worker ID: {8eb0050d-21b1-47be-a6d8-f33870c310cb}
+2026-11-30T02:17:11.8323127Z Region: northcentralus
+2026-11-30T02:17:11.8323773Z Cloud: Azure
+2026-11-30T02:17:11.8324337Z ##[endgroup]
+2026-11-30T02:17:11.8325884Z ##[group]Operating System
+2026-11-30T02:17:11.8326592Z Ubuntu
+2026-11-30T02:17:11.8327219Z 26.04.1
+2026-11-30T02:17:11.8327847Z LTS
+2026-11-30T02:17:45.6546505Z ##[group]Run python -m pytest \
+2026-11-30T02:17:45.6546840Z [36;1mpython -m pytest \[0m
+2026-11-30T02:17:45.6547114Z [36;1m  tests/adapter \[0m
+2026-11-30T02:17:45.6547380Z [36;1m  tests/connection_api \[0m
+2026-11-30T02:17:45.6547691Z [36;1m  tests/correctness/test_correctness.py \[0m
+2026-11-30T02:17:45.6548377Z [36;1m  tests/fabric_remote \[0m
+2026-11-30T02:17:45.6548662Z [36;1m  -q -p no:cacheprovider[0m
+2026-11-30T02:17:45.6587818Z shell: /usr/bin/bash -e {0}
+2026-11-30T02:17:45.6588379Z env:
+2026-11-30T02:17:45.6588661Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-30T02:17:45.6589128Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-11-30T02:17:45.6589559Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-30T02:17:45.6589936Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-30T02:17:45.6590312Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-30T02:17:45.6590731Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-11-30T02:17:45.6591056Z ##[endgroup]
+2026-11-30T02:21:11.7336619Z ........................................................................ [  7%]
+2026-11-30T02:23:03.6648234Z ........................................................................ [ 14%]
+2026-11-30T02:23:29.3871211Z .............ss......................................................... [ 22%]
+2026-11-30T02:23:33.5634048Z ........................................................................ [ 29%]
+2026-11-30T02:24:08.6986584Z ........................................................................ [ 37%]
+2026-11-30T02:24:35.7192426Z ........................................................................ [ 44%]
+2026-11-30T02:25:13.0420443Z ........................................................................ [ 52%]
+2026-11-30T02:26:04.9534908Z ........................................................................ [ 59%]
+2026-11-30T02:26:47.1155644Z ........................................................................ [ 67%]
+2026-11-30T02:27:11.6593009Z ........................................................................ [ 74%]
+2026-11-30T02:27:58.0990678Z ......................................FFFFFF............................ [ 81%]
+2026-11-30T02:28:19.1612743Z ........................................................................ [ 89%]
+2026-11-30T02:28:19.2457178Z ........................................................................ [ 96%]
+2026-11-30T02:28:19.3280651Z ...............................                                          [100%]
+2026-11-30T02:28:19.3282789Z =================================== FAILURES ===================================
+2026-11-30T02:28:19.3283650Z _ test_rewrite_of_a_multi_file_deletion_vector_table[delete from {t} where amount = 3.5-<lambda>] _
+2026-11-30T02:28:19.3284254Z 
+2026-11-30T02:28:19.3284511Z c = <duckrun.session.DuckSession object at 0x7c76a17a6330>
+2026-11-30T02:28:19.3285071Z stmt = 'delete from {t} where amount = 3.5'
+2026-11-30T02:28:19.3285531Z want = <function <lambda> at 0x7c76b4337420>
+2026-11-30T02:28:19.3285821Z 
+2026-11-30T02:28:19.3285999Z     @pytest.mark.parametrize("stmt, want", [
+2026-11-30T02:28:19.3286457Z         ("delete from {t} where amount = 3.5",
+2026-11-30T02:28:19.3286925Z          lambda r: [x for x in r if x[4] != 3.5]),
+2026-11-30T02:28:19.3287451Z         ("update {t} set qty = 9 where amount in (3.5, 13.5)",
+2026-11-30T02:28:19.3288217Z          lambda r: _with(_with(r, 3.5, qty=9), 13.5, qty=9)),
+2026-11-30T02:28:19.3288925Z         ("update {t} set channel = 'app', qty = qty + 1 where amount > 5 and region = 'east'",
+2026-11-30T02:28:19.3289728Z          lambda r: [(x[0], x[1], "app", x[3] + 1, x[4]) if x[0] == "east" and x[4] > 5 else x
+2026-11-30T02:28:19.3290338Z                     for x in r]),
+2026-11-30T02:28:19.3290876Z         ("merge into {t} using (select " + _EAST_ROW + ", 13.5 amount union all "
+2026-11-30T02:28:19.3291987Z          "select 'north', DATE '2026-01-03', 'web', 2, 99.5) s on {t}.amount = s.amount "
+2026-11-30T02:28:19.3292685Z          "when matched then delete when not matched then insert *",
+2026-11-30T02:28:19.3293254Z          lambda r: [x for x in r if x[4] != 13.5]
+2026-11-30T02:28:19.3293733Z          + [("north", date(2026, 1, 3), "web", 2, 99.5)]),
+2026-11-30T02:28:19.3294436Z         ("insert into {t} replace where amount = 4.5 select " + _EAST_ROW.replace("1 qty", "7 qty")
+2026-11-30T02:28:19.3295104Z          + ", 4.5 amount",
+2026-11-30T02:28:19.3295456Z          lambda r: _with(r, 4.5, qty=7)),
+2026-11-30T02:28:19.3295847Z     ])
+2026-11-30T02:28:19.3296306Z     def test_rewrite_of_a_multi_file_deletion_vector_table(c, stmt, want):
+2026-11-30T02:28:19.3296925Z         # Both vector files share every key column, and the table has four matchable columns: the
+2026-11-30T02:28:19.3297550Z         # no-change rewrite (dv_fallback) must match on all of them, see each target row once, and
+2026-11-30T02:28:19.3298428Z         # leave the rows exactly as they were. The deleted rows (1.5, 11.5) never come back.
+2026-11-30T02:28:19.3298846Z         _dvm_copy(c, "dvm")
+2026-11-30T02:28:19.3299105Z         v = _version(c, "dvm")
+2026-11-30T02:28:19.3299362Z         c.sql(stmt.format(t="dvm"))
+2026-11-30T02:28:19.3299623Z         path = _p(c, "dvm")
+2026-11-30T02:28:19.3299890Z         expected = _sorted(want(_dvm_live()))
+2026-11-30T02:28:19.3300238Z >       assert _both(c, "dvm", _DVM_COLS) == expected
+2026-11-30T02:28:19.3300543Z                ^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-11-30T02:28:19.3300725Z 
+2026-11-30T02:28:19.3300857Z tests/connection_api/test_writer_edges.py:595: 
+2026-11-30T02:28:19.3301257Z _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+2026-11-30T02:28:19.3301833Z tests/connection_api/test_writer_edges.py:46: in _both
+2026-11-30T02:28:19.3302343Z     assert _dl(c, t, cols) == duck
+2026-11-30T02:28:19.3302723Z            ^^^^^^^^^^^^^^^
+2026-11-30T02:28:19.3303140Z tests/connection_api/test_writer_edges.py:39: in _dl
+2026-11-30T02:28:19.3303764Z     tbl = deltalake.DeltaTable(_p(c, t)).to_pyarrow_table(columns=cols)
+2026-11-30T02:28:19.3304357Z           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-11-30T02:28:19.3305204Z /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/deltalake/table.py:1496: in to_pyarrow_table
+2026-11-30T02:28:19.3306030Z     return self._to_pyarrow_table_pyarrow(
+2026-11-30T02:28:19.3306887Z /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/deltalake/table.py:1532: in _to_pyarrow_table_pyarrow
+2026-11-30T02:28:19.3307828Z     return self.to_pyarrow_dataset(
+2026-11-30T02:28:19.3308331Z _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+2026-11-30T02:28:19.3308590Z 
+2026-11-30T02:28:19.3308746Z self = DeltaTable(), partitions = None, filesystem = None
+2026-11-30T02:28:19.3309150Z parquet_read_options = None, schema = None, as_large_types = False
+2026-11-30T02:28:19.3309523Z file_pruning_predicate = None
+2026-11-30T02:28:19.3309686Z 
+2026-11-30T02:28:19.3309778Z     def to_pyarrow_dataset(
+2026-11-30T02:28:19.3310001Z         self,
+2026-11-30T02:28:19.3310225Z         partitions: FilterType | None = None,
+2026-11-30T02:28:19.3310550Z         filesystem: str | pa_fs.FileSystem | None = None,
+2026-11-30T02:28:19.3310928Z         parquet_read_options: ParquetReadOptions | None = None,
+2026-11-30T02:28:19.3311275Z         schema: pyarrow.Schema | None = None,
+2026-11-30T02:28:19.3311556Z         as_large_types: bool = False,
+2026-11-30T02:28:19.3311905Z         file_pruning_predicate: FilePruningPredicateType | None = None,
+2026-11-30T02:28:19.3312394Z     ) -> "pyarrow.dataset.Dataset":
+2026-11-30T02:28:19.3312777Z         """
+2026-11-30T02:28:19.3313162Z         Build a PyArrow Dataset using data from the DeltaTable.
+2026-11-30T02:28:19.3313659Z     
+2026-11-30T02:28:19.3313919Z         Args:
+2026-11-30T02:28:19.3314860Z             partitions: Deprecated. Pass tuple filters to `file_pruning_predicate` instead
+2026-11-30T02:28:19.3316377Z             filesystem: A concrete implementation of the Pyarrow FileSystem or a fsspec-compatible interface. If None, the first file path will be used to determine the right FileSystem
+2026-11-30T02:28:19.3318195Z             parquet_read_options: Optional read options for Parquet. Use this to handle INT96 to timestamp conversion for edge cases like 0001-01-01 or 9999-12-31
+2026-11-30T02:28:19.3319178Z             schema: The schema to use for the dataset. If None, the schema of the DeltaTable will be used. This can be used to force reading of Parquet/Arrow datatypes
+2026-11-30T02:28:19.3319907Z                 that DeltaLake can't represent in it's schema (e.g. LargeString).
+2026-11-30T02:28:19.3320634Z                 If you only need to read the schema with large types (e.g. for compatibility with Polars) you may want to use the `as_large_types` parameter instead.
+2026-11-30T02:28:19.3321515Z             as_large_types: get schema with all variable size types (list, binary, string) as large variants (with int64 indices).
+2026-11-30T02:28:19.3322294Z                 This is for compatibility with systems like Polars that only support the large versions of Arrow types.
+2026-11-30T02:28:19.3323224Z                 If `schema` is passed it takes precedence over this option.
+2026-11-30T02:28:19.3323991Z             file_pruning_predicate: A SQL predicate string or tuple filters selecting the
+2026-11-30T02:28:19.3324790Z                 files to include; see the `file_uris` docstring for the syntax and
+2026-11-30T02:28:19.3325378Z                 pruning semantics
+2026-11-30T02:28:19.3325749Z     
+2026-11-30T02:28:19.3326671Z          More info on [pyarrow dataset ParquetReadOptions](https://arrow.apache.org/docs/python/generated/pyarrow.dataset.ParquetReadOptions.html).
+2026-11-30T02:28:19.3327664Z     
+2026-11-30T02:28:19.3328177Z         Example:
+2026-11-30T02:28:19.3329084Z             ``deltalake`` will work with any storage compliant with [pyarrow.fs.FileSystem][pyarrow.fs.FileSystem], however the root of the filesystem has
+2026-11-30T02:28:19.3330376Z             to be adjusted to point at the root of the Delta table. We can achieve this by wrapping the custom filesystem into
+2026-11-30T02:28:19.3330984Z             a [pyarrow.fs.SubTreeFileSystem][pyarrow.fs.SubTreeFileSystem].
+2026-11-30T02:28:19.3331589Z             ```
+2026-11-30T02:28:19.3331918Z             import pyarrow.fs as fs
+2026-11-30T02:28:19.3332340Z             from deltalake import DeltaTable
+2026-11-30T02:28:19.3332745Z     
+2026-11-30T02:28:19.3333048Z             table_uri = "s3://<bucket>/<path>"
+2026-11-30T02:28:19.3333806Z             raw_fs, normalized_path = fs.FileSystem.from_uri(table_uri)
+2026-11-30T02:28:19.3334471Z             filesystem = fs.SubTreeFileSystem(normalized_path, raw_fs)
+2026-11-30T02:28:19.3334987Z     
+2026-11-30T02:28:19.3335277Z             dt = DeltaTable(table_uri)
+2026-11-30T02:28:19.3335761Z             ds = dt.to_pyarrow_dataset(filesystem=filesystem)
+2026-11-30T02:28:19.3336237Z             ```
+2026-11-30T02:28:19.3336512Z     
+2026-11-30T02:28:19.3336766Z         Returns:
+2026-11-30T02:28:19.3337092Z             the PyArrow dataset in PyArrow
+2026-11-30T02:28:19.3337489Z         """
+2026-11-30T02:28:19.3337857Z         file_pruning_predicate = _merge_deprecated_filters(
+2026-11-30T02:28:19.3338580Z             "partitions", partitions, file_pruning_predicate
+2026-11-30T02:28:19.3339039Z         )
+2026-11-30T02:28:19.3339299Z         try:
+2026-11-30T02:28:19.3339515Z             from pyarrow.dataset import (
+2026-11-30T02:28:19.3339806Z                 FileSystemDataset,
+2026-11-30T02:28:19.3340082Z                 ParquetFileFormat,
+2026-11-30T02:28:19.3340351Z                 ParquetFragmentScanOptions,
+2026-11-30T02:28:19.3340629Z             )
+2026-11-30T02:28:19.3340920Z         except ImportError:
+2026-11-30T02:28:19.3341298Z             raise ImportError(
+2026-11-30T02:28:19.3342097Z                 "Pyarrow is required, install deltalake[pyarrow] for pyarrow read functionality."
+2026-11-30T02:28:19.3342754Z             )
+2026-11-30T02:28:19.3343079Z         table_protocol = self.protocol()
+2026-11-30T02:28:19.3343666Z         if table_protocol.min_reader_version > MAX_SUPPORTED_READER_VERSION:
+2026-11-30T02:28:19.3344284Z             raise DeltaProtocolError(
+2026-11-30T02:28:19.3344791Z                 f"The table's minimum reader version greater than the "
+2026-11-30T02:28:19.3345445Z                 f"maximum supported version {MAX_SUPPORTED_READER_VERSION} "
+2026-11-30T02:28:19.3346110Z                 f"with these reader features: {SUPPORTED_READER_FEATURES}"
+2026-11-30T02:28:19.3346628Z             )
+2026-11-30T02:28:19.3346901Z         if (
+2026-11-30T02:28:19.3347235Z             table_protocol.min_reader_version >= 3
+2026-11-30T02:28:19.3347752Z             and table_protocol.reader_features is not None
+2026-11-30T02:28:19.3348354Z         ):
+2026-11-30T02:28:19.3348805Z             missing_features = {*table_protocol.reader_features}.difference(
+2026-11-30T02:28:19.3349224Z                 SUPPORTED_READER_FEATURES
+2026-11-30T02:28:19.3349488Z             )
+2026-11-30T02:28:19.3349698Z             if len(missing_features) > 0:
+2026-11-30T02:28:19.3349960Z                 hint = (
+2026-11-30T02:28:19.3350206Z                     _DATAFUSION_ENGINE_HINT
+2026-11-30T02:28:19.3350570Z                     if missing_features <= {"columnMapping", "deletionVectors"}
+2026-11-30T02:28:19.3350916Z                     else ""
+2026-11-30T02:28:19.3351135Z                 )
+2026-11-30T02:28:19.3351359Z >               raise DeltaProtocolError(
+2026-11-30T02:28:19.3351731Z                     f"The table has set these reader features: {missing_features} "
+2026-11-30T02:28:19.3352176Z                     "but these are not supported by the pyarrow engine." + hint
+2026-11-30T02:28:19.3352511Z                 )
+2026-11-30T02:28:19.3354028Z E               _internal.DeltaProtocolError: The table has set these reader features: {'deletionVectors'} but these are not supported by the pyarrow engine. Read the table with the datafusion engine instead: pass engine="datafusion" to to_pyarrow_table or to_pandas, or use DeltaTable.scan.
+2026-11-30T02:28:19.3355645Z 
+2026-11-30T02:28:19.3356180Z /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/deltalake/table.py:1363: DeltaProtocolError
+2026-11-30T02:28:19.3357160Z ---------------------------- Captured stdout setup -----------------------------
+2026-11-30T02:28:19.3358544Z [0m02:27:33  Duckrun adapter: DuckDB memory_limit pinned to 12.21 GiB (85% of 14.37 GiB available RAM)
+2026-11-30T02:28:19.3359348Z Connected to wh (catalog 'wh') - discovered 0 table(s)
+2026-11-30T02:28:19.3360187Z ------------------------------ Captured log setup ------------------------------
+2026-11-30T02:28:19.3361366Z INFO     stdout_log:logger.py:67 [0m02:27:33  Duckrun adapter: DuckDB memory_limit pinned to 12.21 GiB (85% of 14.37 GiB available RAM)
+2026-11-30T02:28:19.3362737Z INFO     file_log:logger.py:67 [0m02:27:33.299480 [info ] [MainThread]: Duckrun adapter: DuckDB memory_limit pinned to 12.21 GiB (85% of 14.37 GiB available RAM)
+2026-11-30T02:28:19.3363442Z ----------------------------- Captured stdout call -----------------------------
+2026-11-30T02:28:19.3363881Z Connected to wh (catalog 'wh') - discovered 1 table(s): dbo.dvm
+2026-11-30T02:28:19.3364594Z [0m02:27:33  Duckrun adapter: delete: 1 file(s) carry a deletion vector; delta_rs rewrites them first, rows unchanged (delta-rs#5131)
+2026-11-30T02:28:19.3365325Z [0m02:27:33  Duckrun adapter: delete: copy-on-write (DuckDB rewrite, delta_rs commit)
+2026-11-30T02:28:19.3365811Z ------------------------------ Captured log call -------------------------------
+2026-11-30T02:28:19.3366633Z INFO     stdout_log:logger.py:67 [0m02:27:33  Duckrun adapter: delete: 1 file(s) carry a deletion vector; delta_rs rewrites them first, rows unchanged (delta-rs#5131)
+2026-11-30T02:28:19.3368102Z INFO     file_log:logger.py:67 [0m02:27:33.530971 [info ] [MainThread]: Duckrun adapter: delete: 1 file(s) carry a deletion vector; delta_rs rewrites them first, rows unchanged (delta-rs#5131)
+2026-11-30T02:28:19.3369178Z INFO     stdout_log:logger.py:67 [0m02:27:33  Duckrun adapter: delete: copy-on-write (DuckDB rewrite, delta_rs commit)
+2026-11-30T02:28:19.3370050Z INFO     file_log:logger.py:67 [0m02:27:33.567893 [info ] [MainThread]: Duckrun adapter: delete: copy-on-write (DuckDB rewrite, delta_rs commit)
+2026-11-30T02:28:19.3370834Z _ test_rewrite_of_a_multi_file_deletion_vector_table[update {t} set qty = 9 where amount in (3.5, 13.5)-<lambda>] _
+2026-11-30T02:28:19.3371241Z 
+2026-11-30T02:28:19.3371402Z c = <duckrun.session.DuckSession object at 0x7c76bd7e3c20>
+2026-11-30T02:28:19.3371793Z stmt = 'update {t} set qty = 9 where amount in (3.5, 13.5)'
+2026-11-30T02:28:19.3372131Z want = <function <lambda> at 0x7c76b43374c0>
+2026-11-30T02:28:19.3372326Z 
+2026-11-30T02:28:19.3372439Z     @pytest.mark.parametrize("stmt, want", [
+2026-11-30T02:28:19.3372739Z         ("delete from {t} where amount = 3.5",
+2026-11-30T02:28:19.3373046Z          lambda r: [x for x in r if x[4] != 3.5]),
+2026-11-30T02:28:19.3373381Z         ("update {t} set qty = 9 where amount in (3.5, 13.5)",
+2026-11-30T02:28:19.3373733Z          lambda r: _with(_with(r, 3.5, qty=9), 13.5, qty=9)),
+2026-11-30T02:28:19.3374159Z         ("update {t} set channel = 'app', qty = qty + 1 where amount > 5 and region = 'east'",
+2026-11-30T02:28:19.3374637Z          lambda r: [(x[0], x[1], "app", x[3] + 1, x[4]) if x[0] == "east" and x[4] > 5 else x
+2026-11-30T02:28:19.3374998Z                     for x in r]),
+2026-11-30T02:28:19.3375337Z         ("merge into {t} using (select " + _EAST_ROW + ", 13.5 amount union all "
+2026-11-30T02:28:19.3375819Z          "select 'north', DATE '2026-01-03', 'web', 2, 99.5) s on {t}.amount = s.amount "
+2026-11-30T02:28:19.3376260Z          "when matched then delete when not matched then insert *",
+2026-11-30T02:28:19.3376610Z          lambda r: [x for x in r if x[4] != 13.5]
+2026-11-30T02:28:19.3376919Z          + [("north", date(2026, 1, 3), "web", 2, 99.5)]),
+2026-11-30T02:28:19.3377359Z         ("insert into {t} replace where amount = 4.5 select " + _EAST_ROW.replace("1 qty", "7 qty")
+2026-11-30T02:28:19.3377779Z          + ", 4.5 amount",
+2026-11-30T02:28:19.3378156Z          lambda r: _with(r, 4.5, qty=7)),
+2026-11-30T02:28:19.3378420Z     ])
+2026-11-30T02:28:19.3378712Z     def test_rewrite_of_a_multi_file_deletion_vector_table(c, stmt, want):
+2026-11-30T02:28:19.3379246Z         # Both vector files share every key column, and the table has four matchable columns: the
+2026-11-30T02:28:19.3379827Z         # no-change rewrite (dv_fallback) must match on all of them, see each target row once, and
+2026-11-30T02:28:19.3380536Z         # leave the rows exactly as they were. The deleted rows (1.5, 11.5) never come back.
+2026-11-30T02:28:19.3380935Z         _dvm_copy(c, "dvm")
+2026-11-30T02:28:19.3381188Z         v = _version(c, "dvm")
+2026-11-30T02:28:19.3381446Z         c.sql(stmt.format(t="dvm"))
+2026-11-30T02:28:19.3381734Z         path = _p(c, "dvm")
+2026-11-30T02:28:19.3381997Z         expected = _sorted(want(_dvm_live()))
+2026-11-30T02:28:19.3382325Z >       assert _both(c, "dvm", _DVM_COLS) == expected
+2026-11-30T02:28:19.3382633Z                ^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-11-30T02:28:19.3382805Z 
+2026-11-30T02:28:19.3382938Z tests/connection_api/test_writer_edges.py:595: 
+2026-11-30T02:28:19.3383297Z _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+2026-11-30T02:28:19.3383685Z tests/connection_api/test_writer_edges.py:46: in _both
+2026-11-30T02:28:19.3384007Z     assert _dl(c, t, cols) == duck
+2026-11-30T02:28:19.3384270Z            ^^^^^^^^^^^^^^^
+2026-11-30T02:28:19.3384541Z tests/connection_api/test_writer_edges.py:39: in _dl
+2026-11-30T02:28:19.3384949Z     tbl = deltalake.DeltaTable(_p(c, t)).to_pyarrow_table(columns=cols)
+2026-11-30T02:28:19.3385353Z           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-11-30T02:28:19.3386042Z /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/deltalake/table.py:1496: in to_pyarrow_table
+2026-11-30T02:28:19.3386573Z     return self._to_pyarrow_table_pyarrow(
+2026-11-30T02:28:19.3387120Z /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/deltalake/table.py:1532: in _to_pyarrow_table_pyarrow
+2026-11-30T02:28:19.3387674Z     return self.to_pyarrow_dataset(
+2026-11-30T02:28:19.3388101Z _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+2026-11-30T02:28:19.3388341Z 
+2026-11-30T02:28:19.3388503Z self = DeltaTable(), partitions = None, filesystem = None
+2026-11-30T02:28:19.3388914Z parquet_read_options = None, schema = None, as_large_types = False
+2026-11-30T02:28:19.3389282Z file_pruning_predicate = None
+2026-11-30T02:28:19.3389446Z 
+2026-11-30T02:28:19.3389539Z     def to_pyarrow_dataset(
+2026-11-30T02:28:19.3389768Z         self,
+2026-11-30T02:28:19.3389985Z         partitions: FilterType | None = None,
+2026-11-30T02:28:19.3390329Z         filesystem: str | pa_fs.FileSystem | None = None,
+2026-11-30T02:28:19.3390693Z         parquet_read_options: ParquetReadOptions | None = None,
+2026-11-30T02:28:19.3391040Z         schema: pyarrow.Schema | None = None,
+2026-11-30T02:28:19.3391324Z         as_large_types: bool = False,
+2026-11-30T02:28:19.3391675Z         file_pruning_predicate: FilePruningPredicateType | None = None,
+2026-11-30T02:28:19.3392042Z     ) -> "pyarrow.dataset.Dataset":
+2026-11-30T02:28:19.3392292Z         """
+2026-11-30T02:28:19.3392548Z         Build a PyArrow Dataset using data from the DeltaTable.
+2026-11-30T02:28:19.3392855Z     
+2026-11-30T02:28:19.3393035Z         Args:
+2026-11-30T02:28:19.3393390Z             partitions: Deprecated. Pass tuple filters to `file_pruning_predicate` instead
+2026-11-30T02:28:19.3394260Z             filesystem: A concrete implementation of the Pyarrow FileSystem or a fsspec-compatible interface. If None, the first file path will be used to determine the right FileSystem
+2026-11-30T02:28:19.3395326Z             parquet_read_options: Optional read options for Parquet. Use this to handle INT96 to timestamp conversion for edge cases like 0001-01-01 or 9999-12-31
+2026-11-30T02:28:19.3396291Z             schema: The schema to use for the dataset. If None, the schema of the DeltaTable will be used. This can be used to force reading of Parquet/Arrow datatypes
+2026-11-30T02:28:19.3397002Z                 that DeltaLake can't represent in it's schema (e.g. LargeString).
+2026-11-30T02:28:19.3397716Z                 If you only need to read the schema with large types (e.g. for compatibility with Polars) you may want to use the `as_large_types` parameter instead.
+2026-11-30T02:28:19.3398846Z             as_large_types: get schema with all variable size types (list, binary, string) as large variants (with int64 indices).
+2026-11-30T02:28:19.3399580Z                 This is for compatibility with systems like Polars that only support the large versions of Arrow types.
+2026-11-30T02:28:19.3400156Z                 If `schema` is passed it takes precedence over this option.
+2026-11-30T02:28:19.3400640Z             file_pruning_predicate: A SQL predicate string or tuple filters selecting the
+2026-11-30T02:28:19.3401139Z                 files to include; see the `file_uris` docstring for the syntax and
+2026-11-30T02:28:19.3401509Z                 pruning semantics
+2026-11-30T02:28:19.3401753Z     
+2026-11-30T02:28:19.3402335Z          More info on [pyarrow dataset ParquetReadOptions](https://arrow.apache.org/docs/python/generated/pyarrow.dataset.ParquetReadOptions.html).
+2026-11-30T02:28:19.3402940Z     
+2026-11-30T02:28:19.3403118Z         Example:
+2026-11-30T02:28:19.3403672Z             ``deltalake`` will work with any storage compliant with [pyarrow.fs.FileSystem][pyarrow.fs.FileSystem], however the root of the filesystem has
+2026-11-30T02:28:19.3404501Z             to be adjusted to point at the root of the Delta table. We can achieve this by wrapping the custom filesystem into
+2026-11-30T02:28:19.3405225Z             a [pyarrow.fs.SubTreeFileSystem][pyarrow.fs.SubTreeFileSystem].
+2026-11-30T02:28:19.3405585Z             ```
+2026-11-30T02:28:19.3405800Z             import pyarrow.fs as fs
+2026-11-30T02:28:19.3406086Z             from deltalake import DeltaTable
+2026-11-30T02:28:19.3406348Z     
+2026-11-30T02:28:19.3406552Z             table_uri = "s3://<bucket>/<path>"
+2026-11-30T02:28:19.3406906Z             raw_fs, normalized_path = fs.FileSystem.from_uri(table_uri)
+2026-11-30T02:28:19.3407324Z             filesystem = fs.SubTreeFileSystem(normalized_path, raw_fs)
+2026-11-30T02:28:19.3407649Z     
+2026-11-30T02:28:19.3407843Z             dt = DeltaTable(table_uri)
+2026-11-30T02:28:19.3408293Z             ds = dt.to_pyarrow_dataset(filesystem=filesystem)
+2026-11-30T02:28:19.3408632Z             ```
+2026-11-30T02:28:19.3408823Z     
+2026-11-30T02:28:19.3408998Z         Returns:
+2026-11-30T02:28:19.3409224Z             the PyArrow dataset in PyArrow
+2026-11-30T02:28:19.3409480Z         """
+2026-11-30T02:28:19.3409736Z         file_pruning_predicate = _merge_deprecated_filters(
+2026-11-30T02:28:19.3410100Z             "partitions", partitions, file_pruning_predicate
+2026-11-30T02:28:19.3410400Z         )
+2026-11-30T02:28:19.3410579Z         try:
+2026-11-30T02:28:19.3410788Z             from pyarrow.dataset import (
+2026-11-30T02:28:19.3411066Z                 FileSystemDataset,
+2026-11-30T02:28:19.3411321Z                 ParquetFileFormat,
+2026-11-30T02:28:19.3411586Z                 ParquetFragmentScanOptions,
+2026-11-30T02:28:19.3411854Z             )
+2026-11-30T02:28:19.3412063Z         except ImportError:
+2026-11-30T02:28:19.3412302Z             raise ImportError(
+2026-11-30T02:28:19.3412704Z                 "Pyarrow is required, install deltalake[pyarrow] for pyarrow read functionality."
+2026-11-30T02:28:19.3413107Z             )
+2026-11-30T02:28:19.3413315Z         table_protocol = self.protocol()
+2026-11-30T02:28:19.3413688Z         if table_protocol.min_reader_version > MAX_SUPPORTED_READER_VERSION:
+2026-11-30T02:28:19.3414071Z             raise DeltaProtocolError(
+2026-11-30T02:28:19.3414404Z                 f"The table's minimum reader version greater than the "
+2026-11-30T02:28:19.3414818Z                 f"maximum supported version {MAX_SUPPORTED_READER_VERSION} "
+2026-11-30T02:28:19.3415228Z                 f"with these reader features: {SUPPORTED_READER_FEATURES}"
+2026-11-30T02:28:19.3415562Z             )
+2026-11-30T02:28:19.3415743Z         if (
+2026-11-30T02:28:19.3415971Z             table_protocol.min_reader_version >= 3
+2026-11-30T02:28:19.3416306Z             and table_protocol.reader_features is not None
+2026-11-30T02:28:19.3416606Z         ):
+2026-11-30T02:28:19.3417072Z             missing_features = {*table_protocol.reader_features}.difference(
+2026-11-30T02:28:19.3417450Z                 SUPPORTED_READER_FEATURES
+2026-11-30T02:28:19.3417709Z             )
+2026-11-30T02:28:19.3418048Z             if len(missing_features) > 0:
+2026-11-30T02:28:19.3418314Z                 hint = (
+2026-11-30T02:28:19.3418558Z                     _DATAFUSION_ENGINE_HINT
+2026-11-30T02:28:19.3418920Z                     if missing_features <= {"columnMapping", "deletionVectors"}
+2026-11-30T02:28:19.3419271Z                     else ""
+2026-11-30T02:28:19.3419492Z                 )
+2026-11-30T02:28:19.3419713Z >               raise DeltaProtocolError(
+2026-11-30T02:28:19.3420066Z                     f"The table has set these reader features: {missing_features} "
+2026-11-30T02:28:19.3420506Z                     "but these are not supported by the pyarrow engine." + hint
+2026-11-30T02:28:19.3420839Z                 )
+2026-11-30T02:28:19.3421816Z E               _internal.DeltaProtocolError: The table has set these reader features: {'deletionVectors'} but these are not supported by the pyarrow engine. Read the table with the datafusion engine instead: pass engine="datafusion" to to_pyarrow_table or to_pandas, or use DeltaTable.scan.
+2026-11-30T02:28:19.3422752Z 
+2026-11-30T02:28:19.3423215Z /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/deltalake/table.py:1363: DeltaProtocolError
+2026-11-30T02:28:19.3423830Z ---------------------------- Captured stdout setup -----------------------------
+2026-11-30T02:28:19.3424504Z [0m02:27:34  Duckrun adapter: DuckDB memory_limit pinned to 12.31 GiB (85% of 14.48 GiB available RAM)
+2026-11-30T02:28:19.3425009Z Connected to wh (catalog 'wh') - discovered 0 table(s)
+2026-11-30T02:28:19.3425410Z ------------------------------ Captured log setup ------------------------------
+2026-11-30T02:28:19.3426127Z INFO     stdout_log:logger.py:67 [0m02:27:34  Duckrun adapter: DuckDB memory_limit pinned to 12.31 GiB (85% of 14.48 GiB available RAM)
+2026-11-30T02:28:19.3427114Z INFO     file_log:logger.py:67 [0m02:27:34.209779 [info ] [MainThread]: Duckrun adapter: DuckDB memory_limit pinned to 12.31 GiB (85% of 14.48 GiB available RAM)
+2026-11-30T02:28:19.3427798Z ----------------------------- Captured stdout call -----------------------------
+2026-11-30T02:28:19.3428319Z Connected to wh (catalog 'wh') - discovered 1 table(s): dbo.dvm
+2026-11-30T02:28:19.3429039Z [0m02:27:34  Duckrun adapter: update: 2 file(s) carry a deletion vector; delta_rs rewrites them first, rows unchanged (delta-rs#5131)
+2026-11-30T02:28:19.3429772Z [0m02:27:34  Duckrun adapter: update: copy-on-write (DuckDB rewrite, delta_rs commit)
+2026-11-30T02:28:19.3430257Z ------------------------------ Captured log call -------------------------------
+2026-11-30T02:28:19.3431056Z INFO     stdout_log:logger.py:67 [0m02:27:34  Duckrun adapter: update: 2 file(s) carry a deletion vector; delta_rs rewrites them first, rows unchanged (delta-rs#5131)
+2026-11-30T02:28:19.3432209Z INFO     file_log:logger.py:67 [0m02:27:34.439885 [info ] [MainThread]: Duckrun adapter: update: 2 file(s) carry a deletion vector; delta_rs rewrites them first, rows unchanged (delta-rs#5131)
+2026-11-30T02:28:19.3433183Z INFO     stdout_log:logger.py:67 [0m02:27:34  Duckrun adapter: update: copy-on-write (DuckDB rewrite, delta_rs commit)
+2026-11-30T02:28:19.3434048Z INFO     file_log:logger.py:67 [0m02:27:34.477953 [info ] [MainThread]: Duckrun adapter: update: copy-on-write (DuckDB rewrite, delta_rs commit)
+2026-11-30T02:28:19.3434909Z _ test_rewrite_of_a_multi_file_deletion_vector_table[update {t} set channel = 'app', qty = qty + 1 where amount > 5 and region = 'east'-<lambda>] _
+2026-11-30T02:28:19.3435406Z 
+2026-11-30T02:28:19.3435569Z c = <duckrun.session.DuckSession object at 0x7c76a1819ee0>
+2026-11-30T02:28:19.3436011Z stmt = "update {t} set channel = 'app', qty = qty + 1 where amount > 5 and region = 'east'"
+2026-11-30T02:28:19.3436429Z want = <function <lambda> at 0x7c76b4337560>
+2026-11-30T02:28:19.3436759Z 
+2026-11-30T02:28:19.3436873Z     @pytest.mark.parametrize("stmt, want", [
+2026-11-30T02:28:19.3437170Z         ("delete from {t} where amount = 3.5",
+2026-11-30T02:28:19.3437474Z          lambda r: [x for x in r if x[4] != 3.5]),
+2026-11-30T02:28:19.3437812Z         ("update {t} set qty = 9 where amount in (3.5, 13.5)",
+2026-11-30T02:28:19.3438299Z          lambda r: _with(_with(r, 3.5, qty=9), 13.5, qty=9)),
+2026-11-30T02:28:19.3438722Z         ("update {t} set channel = 'app', qty = qty + 1 where amount > 5 and region = 'east'",
+2026-11-30T02:28:19.3439205Z          lambda r: [(x[0], x[1], "app", x[3] + 1, x[4]) if x[0] == "east" and x[4] > 5 else x
+2026-11-30T02:28:19.3439568Z                     for x in r]),
+2026-11-30T02:28:19.3439914Z         ("merge into {t} using (select " + _EAST_ROW + ", 13.5 amount union all "
+2026-11-30T02:28:19.3440387Z          "select 'north', DATE '2026-01-03', 'web', 2, 99.5) s on {t}.amount = s.amount "
+2026-11-30T02:28:19.3440828Z          "when matched then delete when not matched then insert *",
+2026-11-30T02:28:19.3441192Z          lambda r: [x for x in r if x[4] != 13.5]
+2026-11-30T02:28:19.3441501Z          + [("north", date(2026, 1, 3), "web", 2, 99.5)]),
+2026-11-30T02:28:19.3441940Z         ("insert into {t} replace where amount = 4.5 select " + _EAST_ROW.replace("1 qty", "7 qty")
+2026-11-30T02:28:19.3442357Z          + ", 4.5 amount",
+2026-11-30T02:28:19.3442722Z          lambda r: _with(r, 4.5, qty=7)),
+2026-11-30T02:28:19.3442982Z     ])
+2026-11-30T02:28:19.3443271Z     def test_rewrite_of_a_multi_file_deletion_vector_table(c, stmt, want):
+2026-11-30T02:28:19.3443792Z         # Both vector files share every key column, and the table has four matchable columns: the
+2026-11-30T02:28:19.3444367Z         # no-change rewrite (dv_fallback) must match on all of them, see each target row once, and
+2026-11-30T02:28:19.3444913Z         # leave the rows exactly as they were. The deleted rows (1.5, 11.5) never come back.
+2026-11-30T02:28:19.3445317Z         _dvm_copy(c, "dvm")
+2026-11-30T02:28:19.3445558Z         v = _version(c, "dvm")
+2026-11-30T02:28:19.3445807Z         c.sql(stmt.format(t="dvm"))
+2026-11-30T02:28:19.3446062Z         path = _p(c, "dvm")
+2026-11-30T02:28:19.3446313Z         expected = _sorted(want(_dvm_live()))
+2026-11-30T02:28:19.3446633Z >       assert _both(c, "dvm", _DVM_COLS) == expected
+2026-11-30T02:28:19.3446933Z                ^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-11-30T02:28:19.3447106Z 
+2026-11-30T02:28:19.3447230Z tests/connection_api/test_writer_edges.py:595: 
+2026-11-30T02:28:19.3447579Z _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+2026-11-30T02:28:19.3448067Z tests/connection_api/test_writer_edges.py:46: in _both
+2026-11-30T02:28:19.3448389Z     assert _dl(c, t, cols) == duck
+2026-11-30T02:28:19.3448636Z            ^^^^^^^^^^^^^^^
+2026-11-30T02:28:19.3448900Z tests/connection_api/test_writer_edges.py:39: in _dl
+2026-11-30T02:28:19.3449298Z     tbl = deltalake.DeltaTable(_p(c, t)).to_pyarrow_table(columns=cols)
+2026-11-30T02:28:19.3449690Z           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-11-30T02:28:19.3450215Z /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/deltalake/table.py:1496: in to_pyarrow_table
+2026-11-30T02:28:19.3450735Z     return self._to_pyarrow_table_pyarrow(
+2026-11-30T02:28:19.3451713Z /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/deltalake/table.py:1532: in _to_pyarrow_table_pyarrow
+2026-11-30T02:28:19.3452457Z     return self.to_pyarrow_dataset(
+2026-11-30T02:28:19.3452865Z _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+2026-11-30T02:28:19.3453255Z 
+2026-11-30T02:28:19.3453450Z self = DeltaTable(), partitions = None, filesystem = None
+2026-11-30T02:28:19.3515189Z parquet_read_options = None, schema = None, as_large_types = False
+2026-11-30T02:28:19.3515620Z file_pruning_predicate = None
+2026-11-30T02:28:19.3515806Z 
+2026-11-30T02:28:19.3515907Z     def to_pyarrow_dataset(
+2026-11-30T02:28:19.3516519Z         self,
+2026-11-30T02:28:19.3516748Z         partitions: FilterType | None = None,
+2026-11-30T02:28:19.3517119Z         filesystem: str | pa_fs.FileSystem | None = None,
+2026-11-30T02:28:19.3517552Z         parquet_read_options: ParquetReadOptions | None = None,
+2026-11-30T02:28:19.3518052Z         schema: pyarrow.Schema | None = None,
+2026-11-30T02:28:19.3518360Z         as_large_types: bool = False,
+2026-11-30T02:28:19.3518722Z         file_pruning_predicate: FilePruningPredicateType | None = None,
+2026-11-30T02:28:19.3519106Z     ) -> "pyarrow.dataset.Dataset":
+2026-11-30T02:28:19.3519460Z         """
+2026-11-30T02:28:19.3519783Z         Build a PyArrow Dataset using data from the DeltaTable.
+2026-11-30T02:28:19.3520105Z     
+2026-11-30T02:28:19.3520295Z         Args:
+2026-11-30T02:28:19.3520646Z             partitions: Deprecated. Pass tuple filters to `file_pruning_predicate` instead
+2026-11-30T02:28:19.3521512Z             filesystem: A concrete implementation of the Pyarrow FileSystem or a fsspec-compatible interface. If None, the first file path will be used to determine the right FileSystem
+2026-11-30T02:28:19.3522570Z             parquet_read_options: Optional read options for Parquet. Use this to handle INT96 to timestamp conversion for edge cases like 0001-01-01 or 9999-12-31
+2026-11-30T02:28:19.3523675Z             schema: The schema to use for the dataset. If None, the schema of the DeltaTable will be used. This can be used to force reading of Parquet/Arrow datatypes
+2026-11-30T02:28:19.3524395Z                 that DeltaLake can't represent in it's schema (e.g. LargeString).
+2026-11-30T02:28:19.3525102Z                 If you only need to read the schema with large types (e.g. for compatibility with Polars) you may want to use the `as_large_types` parameter instead.
+2026-11-30T02:28:19.3525945Z             as_large_types: get schema with all variable size types (list, binary, string) as large variants (with int64 indices).
+2026-11-30T02:28:19.3526679Z                 This is for compatibility with systems like Polars that only support the large versions of Arrow types.
+2026-11-30T02:28:19.3527246Z                 If `schema` is passed it takes precedence over this option.
+2026-11-30T02:28:19.3527728Z             file_pruning_predicate: A SQL predicate string or tuple filters selecting the
+2026-11-30T02:28:19.3528433Z                 files to include; see the `file_uris` docstring for the syntax and
+2026-11-30T02:28:19.3528810Z                 pruning semantics
+2026-11-30T02:28:19.3529064Z     
+2026-11-30T02:28:19.3529646Z          More info on [pyarrow dataset ParquetReadOptions](https://arrow.apache.org/docs/python/generated/pyarrow.dataset.ParquetReadOptions.html).
+2026-11-30T02:28:19.3530255Z     
+2026-11-30T02:28:19.3530432Z         Example:
+2026-11-30T02:28:19.3530978Z             ``deltalake`` will work with any storage compliant with [pyarrow.fs.FileSystem][pyarrow.fs.FileSystem], however the root of the filesystem has
+2026-11-30T02:28:19.3531789Z             to be adjusted to point at the root of the Delta table. We can achieve this by wrapping the custom filesystem into
+2026-11-30T02:28:19.3532379Z             a [pyarrow.fs.SubTreeFileSystem][pyarrow.fs.SubTreeFileSystem].
+2026-11-30T02:28:19.3532730Z             ```
+2026-11-30T02:28:19.3532942Z             import pyarrow.fs as fs
+2026-11-30T02:28:19.3533220Z             from deltalake import DeltaTable
+2026-11-30T02:28:19.3533488Z     
+2026-11-30T02:28:19.3533709Z             table_uri = "s3://<bucket>/<path>"
+2026-11-30T02:28:19.3534069Z             raw_fs, normalized_path = fs.FileSystem.from_uri(table_uri)
+2026-11-30T02:28:19.3534486Z             filesystem = fs.SubTreeFileSystem(normalized_path, raw_fs)
+2026-11-30T02:28:19.3534812Z     
+2026-11-30T02:28:19.3535009Z             dt = DeltaTable(table_uri)
+2026-11-30T02:28:19.3535317Z             ds = dt.to_pyarrow_dataset(filesystem=filesystem)
+2026-11-30T02:28:19.3535615Z             ```
+2026-11-30T02:28:19.3535803Z     
+2026-11-30T02:28:19.3535982Z         Returns:
+2026-11-30T02:28:19.3536355Z             the PyArrow dataset in PyArrow
+2026-11-30T02:28:19.3536624Z         """
+2026-11-30T02:28:19.3536875Z         file_pruning_predicate = _merge_deprecated_filters(
+2026-11-30T02:28:19.3537238Z             "partitions", partitions, file_pruning_predicate
+2026-11-30T02:28:19.3537534Z         )
+2026-11-30T02:28:19.3537720Z         try:
+2026-11-30T02:28:19.3538137Z             from pyarrow.dataset import (
+2026-11-30T02:28:19.3538426Z                 FileSystemDataset,
+2026-11-30T02:28:19.3538682Z                 ParquetFileFormat,
+2026-11-30T02:28:19.3538948Z                 ParquetFragmentScanOptions,
+2026-11-30T02:28:19.3539223Z             )
+2026-11-30T02:28:19.3539432Z         except ImportError:
+2026-11-30T02:28:19.3539681Z             raise ImportError(
+2026-11-30T02:28:19.3540078Z                 "Pyarrow is required, install deltalake[pyarrow] for pyarrow read functionality."
+2026-11-30T02:28:19.3540485Z             )
+2026-11-30T02:28:19.3540693Z         table_protocol = self.protocol()
+2026-11-30T02:28:19.3541074Z         if table_protocol.min_reader_version > MAX_SUPPORTED_READER_VERSION:
+2026-11-30T02:28:19.3541459Z             raise DeltaProtocolError(
+2026-11-30T02:28:19.3541780Z                 f"The table's minimum reader version greater than the "
+2026-11-30T02:28:19.3542181Z                 f"maximum supported version {MAX_SUPPORTED_READER_VERSION} "
+2026-11-30T02:28:19.3542724Z                 f"with these reader features: {SUPPORTED_READER_FEATURES}"
+2026-11-30T02:28:19.3543065Z             )
+2026-11-30T02:28:19.3543243Z         if (
+2026-11-30T02:28:19.3543465Z             table_protocol.min_reader_version >= 3
+2026-11-30T02:28:19.3543797Z             and table_protocol.reader_features is not None
+2026-11-30T02:28:19.3544088Z         ):
+2026-11-30T02:28:19.3544373Z             missing_features = {*table_protocol.reader_features}.difference(
+2026-11-30T02:28:19.3544746Z                 SUPPORTED_READER_FEATURES
+2026-11-30T02:28:19.3545001Z             )
+2026-11-30T02:28:19.3545210Z             if len(missing_features) > 0:
+2026-11-30T02:28:19.3545470Z                 hint = (
+2026-11-30T02:28:19.3545712Z                     _DATAFUSION_ENGINE_HINT
+2026-11-30T02:28:19.3546056Z                     if missing_features <= {"columnMapping", "deletionVectors"}
+2026-11-30T02:28:19.3546404Z                     else ""
+2026-11-30T02:28:19.3546627Z                 )
+2026-11-30T02:28:19.3546846Z >               raise DeltaProtocolError(
+2026-11-30T02:28:19.3547197Z                     f"The table has set these reader features: {missing_features} "
+2026-11-30T02:28:19.3547623Z                     "but these are not supported by the pyarrow engine." + hint
+2026-11-30T02:28:19.3548057Z                 )
+2026-11-30T02:28:19.3549029Z E               _internal.DeltaProtocolError: The table has set these reader features: {'deletionVectors'} but these are not supported by the pyarrow engine. Read the table with the datafusion engine instead: pass engine="datafusion" to to_pyarrow_table or to_pandas, or use DeltaTable.scan.
+2026-11-30T02:28:19.3550005Z 
+2026-11-30T02:28:19.3550358Z /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/deltalake/table.py:1363: DeltaProtocolError
+2026-11-30T02:28:19.3550961Z ---------------------------- Captured stdout setup -----------------------------
+2026-11-30T02:28:19.3551785Z [0m02:27:35  Duckrun adapter: DuckDB memory_limit pinned to 12.34 GiB (85% of 14.52 GiB available RAM)
+2026-11-30T02:28:19.3552286Z Connected to wh (catalog 'wh') - discovered 0 table(s)
+2026-11-30T02:28:19.3552698Z ------------------------------ Captured log setup ------------------------------
+2026-11-30T02:28:19.3553435Z INFO     stdout_log:logger.py:67 [0m02:27:35  Duckrun adapter: DuckDB memory_limit pinned to 12.34 GiB (85% of 14.52 GiB available RAM)
+2026-11-30T02:28:19.3554417Z INFO     file_log:logger.py:67 [0m02:27:35.127274 [info ] [MainThread]: Duckrun adapter: DuckDB memory_limit pinned to 12.34 GiB (85% of 14.52 GiB available RAM)
+2026-11-30T02:28:19.3555239Z ----------------------------- Captured stdout call -----------------------------
+2026-11-30T02:28:19.3555669Z Connected to wh (catalog 'wh') - discovered 1 table(s): dbo.dvm
+2026-11-30T02:28:19.3556383Z [0m02:27:35  Duckrun adapter: update: 2 file(s) carry a deletion vector; delta_rs rewrites them first, rows unchanged (delta-rs#5131)
+2026-11-30T02:28:19.3557115Z [0m02:27:35  Duckrun adapter: update: copy-on-write (DuckDB rewrite, delta_rs commit)
+2026-11-30T02:28:19.3557604Z ------------------------------ Captured log call -------------------------------
+2026-11-30T02:28:19.3558531Z INFO     stdout_log:logger.py:67 [0m02:27:35  Duckrun adapter: update: 2 file(s) carry a deletion vector; delta_rs rewrites them first, rows unchanged (delta-rs#5131)
+2026-11-30T02:28:19.3559693Z INFO     file_log:logger.py:67 [0m02:27:35.354887 [info ] [MainThread]: Duckrun adapter: update: 2 file(s) carry a deletion vector; delta_rs rewrites them first, rows unchanged (delta-rs#5131)
+2026-11-30T02:28:19.3560716Z INFO     stdout_log:logger.py:67 [0m02:27:35  Duckrun adapter: update: copy-on-write (DuckDB rewrite, delta_rs commit)
+2026-11-30T02:28:19.3561580Z INFO     file_log:logger.py:67 [0m02:27:35.390388 [info ] [MainThread]: Duckrun adapter: update: copy-on-write (DuckDB rewrite, delta_rs commit)
+2026-11-30T02:28:19.3562234Z ______ test_rewrite_of_a_multi_file_deletion_vector_table[stmt3-<lambda>] ______
+2026-11-30T02:28:19.3562652Z 
+2026-11-30T02:28:19.3562814Z c = <duckrun.session.DuckSession object at 0x7c769d740b30>
+2026-11-30T02:28:19.3563705Z stmt = "merge into {t} using (select 'east' region, DATE '2026-01-01' sale_date, 'web' channel, 1 qty, 13.5 amount union all ... DATE '2026-01-03', 'web', 2, 99.5) s on {t}.amount = s.amount when matched then delete when not matched then insert *"
+2026-11-30T02:28:19.3564525Z want = <function <lambda> at 0x7c76b4337600>
+2026-11-30T02:28:19.3564713Z 
+2026-11-30T02:28:19.3564834Z     @pytest.mark.parametrize("stmt, want", [
+2026-11-30T02:28:19.3565127Z         ("delete from {t} where amount = 3.5",
+2026-11-30T02:28:19.3565432Z          lambda r: [x for x in r if x[4] != 3.5]),
+2026-11-30T02:28:19.3565770Z         ("update {t} set qty = 9 where amount in (3.5, 13.5)",
+2026-11-30T02:28:19.3566127Z          lambda r: _with(_with(r, 3.5, qty=9), 13.5, qty=9)),
+2026-11-30T02:28:19.3566553Z         ("update {t} set channel = 'app', qty = qty + 1 where amount > 5 and region = 'east'",
+2026-11-30T02:28:19.3567052Z          lambda r: [(x[0], x[1], "app", x[3] + 1, x[4]) if x[0] == "east" and x[4] > 5 else x
+2026-11-30T02:28:19.3567413Z                     for x in r]),
+2026-11-30T02:28:19.3567767Z         ("merge into {t} using (select " + _EAST_ROW + ", 13.5 amount union all "
+2026-11-30T02:28:19.3568387Z          "select 'north', DATE '2026-01-03', 'web', 2, 99.5) s on {t}.amount = s.amount "
+2026-11-30T02:28:19.3568843Z          "when matched then delete when not matched then insert *",
+2026-11-30T02:28:19.3569197Z          lambda r: [x for x in r if x[4] != 13.5]
+2026-11-30T02:28:19.3569509Z          + [("north", date(2026, 1, 3), "web", 2, 99.5)]),
+2026-11-30T02:28:19.3569952Z         ("insert into {t} replace where amount = 4.5 select " + _EAST_ROW.replace("1 qty", "7 qty")
+2026-11-30T02:28:19.3570376Z          + ", 4.5 amount",
+2026-11-30T02:28:19.3570613Z          lambda r: _with(r, 4.5, qty=7)),
+2026-11-30T02:28:19.3570867Z     ])
+2026-11-30T02:28:19.3571165Z     def test_rewrite_of_a_multi_file_deletion_vector_table(c, stmt, want):
+2026-11-30T02:28:19.3571690Z         # Both vector files share every key column, and the table has four matchable columns: the
+2026-11-30T02:28:19.3572259Z         # no-change rewrite (dv_fallback) must match on all of them, see each target row once, and
+2026-11-30T02:28:19.3572803Z         # leave the rows exactly as they were. The deleted rows (1.5, 11.5) never come back.
+2026-11-30T02:28:19.3573198Z         _dvm_copy(c, "dvm")
+2026-11-30T02:28:19.3573448Z         v = _version(c, "dvm")
+2026-11-30T02:28:19.3573699Z         c.sql(stmt.format(t="dvm"))
+2026-11-30T02:28:19.3574127Z         path = _p(c, "dvm")
+2026-11-30T02:28:19.3574376Z         expected = _sorted(want(_dvm_live()))
+2026-11-30T02:28:19.3574688Z >       assert _both(c, "dvm", _DVM_COLS) == expected
+2026-11-30T02:28:19.3574983Z                ^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-11-30T02:28:19.3575157Z 
+2026-11-30T02:28:19.3575286Z tests/connection_api/test_writer_edges.py:595: 
+2026-11-30T02:28:19.3575636Z _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+2026-11-30T02:28:19.3576011Z tests/connection_api/test_writer_edges.py:46: in _both
+2026-11-30T02:28:19.3576332Z     assert _dl(c, t, cols) == duck
+2026-11-30T02:28:19.3576580Z            ^^^^^^^^^^^^^^^
+2026-11-30T02:28:19.3576850Z tests/connection_api/test_writer_edges.py:39: in _dl
+2026-11-30T02:28:19.3577248Z     tbl = deltalake.DeltaTable(_p(c, t)).to_pyarrow_table(columns=cols)
+2026-11-30T02:28:19.3577629Z           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-11-30T02:28:19.3578329Z /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/deltalake/table.py:1496: in to_pyarrow_table
+2026-11-30T02:28:19.3578867Z     return self._to_pyarrow_table_pyarrow(
+2026-11-30T02:28:19.3579402Z /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/deltalake/table.py:1532: in _to_pyarrow_table_pyarrow
+2026-11-30T02:28:19.3579947Z     return self.to_pyarrow_dataset(
+2026-11-30T02:28:19.3580419Z _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+2026-11-30T02:28:19.3580652Z 
+2026-11-30T02:28:19.3580809Z self = DeltaTable(), partitions = None, filesystem = None
+2026-11-30T02:28:19.3581212Z parquet_read_options = None, schema = None, as_large_types = False
+2026-11-30T02:28:19.3581569Z file_pruning_predicate = None
+2026-11-30T02:28:19.3581732Z 
+2026-11-30T02:28:19.3581823Z     def to_pyarrow_dataset(
+2026-11-30T02:28:19.3582049Z         self,
+2026-11-30T02:28:19.3582268Z         partitions: FilterType | None = None,
+2026-11-30T02:28:19.3582588Z         filesystem: str | pa_fs.FileSystem | None = None,
+2026-11-30T02:28:19.3582965Z         parquet_read_options: ParquetReadOptions | None = None,
+2026-11-30T02:28:19.3583306Z         schema: pyarrow.Schema | None = None,
+2026-11-30T02:28:19.3583586Z         as_large_types: bool = False,
+2026-11-30T02:28:19.3583936Z         file_pruning_predicate: FilePruningPredicateType | None = None,
+2026-11-30T02:28:19.3584325Z     ) -> "pyarrow.dataset.Dataset":
+2026-11-30T02:28:19.3584567Z         """
+2026-11-30T02:28:19.3584821Z         Build a PyArrow Dataset using data from the DeltaTable.
+2026-11-30T02:28:19.3585134Z     
+2026-11-30T02:28:19.3585325Z         Args:
+2026-11-30T02:28:19.3585667Z             partitions: Deprecated. Pass tuple filters to `file_pruning_predicate` instead
+2026-11-30T02:28:19.3586516Z             filesystem: A concrete implementation of the Pyarrow FileSystem or a fsspec-compatible interface. If None, the first file path will be used to determine the right FileSystem
+2026-11-30T02:28:19.3587561Z             parquet_read_options: Optional read options for Parquet. Use this to handle INT96 to timestamp conversion for edge cases like 0001-01-01 or 9999-12-31
+2026-11-30T02:28:19.3588731Z             schema: The schema to use for the dataset. If None, the schema of the DeltaTable will be used. This can be used to force reading of Parquet/Arrow datatypes
+2026-11-30T02:28:19.3589443Z                 that DeltaLake can't represent in it's schema (e.g. LargeString).
+2026-11-30T02:28:19.3590151Z                 If you only need to read the schema with large types (e.g. for compatibility with Polars) you may want to use the `as_large_types` parameter instead.
+2026-11-30T02:28:19.3591000Z             as_large_types: get schema with all variable size types (list, binary, string) as large variants (with int64 indices).
+2026-11-30T02:28:19.3591727Z                 This is for compatibility with systems like Polars that only support the large versions of Arrow types.
+2026-11-30T02:28:19.3592284Z                 If `schema` is passed it takes precedence over this option.
+2026-11-30T02:28:19.3592900Z             file_pruning_predicate: A SQL predicate string or tuple filters selecting the
+2026-11-30T02:28:19.3593399Z                 files to include; see the `file_uris` docstring for the syntax and
+2026-11-30T02:28:19.3593764Z                 pruning semantics
+2026-11-30T02:28:19.3594007Z     
+2026-11-30T02:28:19.3594573Z          More info on [pyarrow dataset ParquetReadOptions](https://arrow.apache.org/docs/python/generated/pyarrow.dataset.ParquetReadOptions.html).
+2026-11-30T02:28:19.3595171Z     
+2026-11-30T02:28:19.3595350Z         Example:
+2026-11-30T02:28:19.3595892Z             ``deltalake`` will work with any storage compliant with [pyarrow.fs.FileSystem][pyarrow.fs.FileSystem], however the root of the filesystem has
+2026-11-30T02:28:19.3596706Z             to be adjusted to point at the root of the Delta table. We can achieve this by wrapping the custom filesystem into
+2026-11-30T02:28:19.3597292Z             a [pyarrow.fs.SubTreeFileSystem][pyarrow.fs.SubTreeFileSystem].
+2026-11-30T02:28:19.3597651Z             ```
+2026-11-30T02:28:19.3597965Z             import pyarrow.fs as fs
+2026-11-30T02:28:19.3598248Z             from deltalake import DeltaTable
+2026-11-30T02:28:19.3598513Z     
+2026-11-30T02:28:19.3598719Z             table_uri = "s3://<bucket>/<path>"
+2026-11-30T02:28:19.3813979Z   /home/runner/work/duckrun/duckrun/tests/connection_api/test_writer_edges.py:286: DeprecationWarning: The pyarrow engine of to_pyarrow_table is deprecated and will be removed in a future release; pass engine="datafusion". The engines differ in edge cases: see the "Choosing an engine" section of the Querying Delta Tables docs before migrating.
+2026-11-30T02:28:19.3817225Z     assert dt.to_pyarrow_table(filters=[flt]).num_rows == want, pred
+2026-11-30T02:28:19.3817490Z 
+2026-11-30T02:28:19.6559192Z tests/connection_api/test_writer_edges.py::test_write_delta_takes_arrow_tables_streams_and_dataframes_without_a_cursor
+2026-11-30T02:28:19.6560771Z   /home/runner/work/duckrun/duckrun/tests/connection_api/test_writer_edges.py:679: DeprecationWarning: The pyarrow engine of to_pyarrow_table is deprecated and will be removed in a future release; pass engine="datafusion". The engines differ in edge cases: see the "Choosing an engine" section of the Querying Delta Tables docs before migrating.
+2026-11-30T02:28:19.6562237Z     rows = deltalake.DeltaTable(path).to_pyarrow_table().to_pylist()
+2026-11-30T02:28:19.6562509Z 
+2026-11-30T02:28:19.6562754Z tests/correctness/test_correctness.py::test_pinned_merge_commits_without_conflict
+2026-11-30T02:28:19.6564472Z   /home/runner/work/duckrun/duckrun/tests/correctness/test_correctness.py:72: DeprecationWarning: The pyarrow engine of to_pyarrow_table is deprecated and will be removed in a future release; pass engine="datafusion". The engines differ in edge cases: see the "Choosing an engine" section of the Querying Delta Tables docs before migrating.
+2026-11-30T02:28:19.6565767Z     rows = {r["id"]: r["value"] for r in DeltaTable(path).to_pyarrow_table().to_pylist()}
+2026-11-30T02:28:19.6566079Z 
+2026-11-30T02:28:19.6566326Z tests/correctness/test_correctness.py::test_replace_where_is_single_atomic_commit
+2026-11-30T02:28:19.6567663Z   /home/runner/work/duckrun/duckrun/tests/correctness/test_correctness.py:86: DeprecationWarning: The pyarrow engine of to_pyarrow_table is deprecated and will be removed in a future release; pass engine="datafusion". The engines differ in edge cases: see the "Choosing an engine" section of the Querying Delta Tables docs before migrating.
+2026-11-30T02:28:19.6569907Z     rows = {r["id"]: r["value"] for r in DeltaTable(path).to_pyarrow_table().to_pylist()}
+2026-11-30T02:28:19.6570359Z 
+2026-11-30T02:28:19.6570680Z tests/correctness/test_correctness.py::test_pinned_write_leaves_clean_head
+2026-11-30T02:28:19.6572813Z   /home/runner/work/duckrun/duckrun/tests/correctness/test_correctness.py:146: DeprecationWarning: The pyarrow engine of to_pyarrow_table is deprecated and will be removed in a future release; pass engine="datafusion". The engines differ in edge cases: see the "Choosing an engine" section of the Querying Delta Tables docs before migrating.
+2026-11-30T02:28:19.6574891Z     rows = {r["id"]: r["value"] for r in DeltaTable(path).to_pyarrow_table().to_pylist()}
+2026-11-30T02:28:19.6575358Z 
+2026-11-30T02:28:19.6575694Z -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+2026-11-30T02:28:19.6576380Z =========================== short test summary info ============================
+2026-11-30T02:28:19.6578879Z FAILED tests/connection_api/test_writer_edges.py::test_rewrite_of_a_multi_file_deletion_vector_table[delete from {t} where amount = 3.5-<lambda>] - _internal.DeltaProtocolError: The table has set these reader features: {'deletionVectors'} but these are not supported by the pyarrow engine. Read the table with the datafusion engine instead: pass engine="datafusion" to to_pyarrow_table or to_pandas, or use DeltaTable.scan.
+2026-11-30T02:28:19.6581498Z FAILED tests/connection_api/test_writer_edges.py::test_rewrite_of_a_multi_file_deletion_vector_table[update {t} set qty = 9 where amount in (3.5, 13.5)-<lambda>] - _internal.DeltaProtocolError: The table has set these reader features: {'deletionVectors'} but these are not supported by the pyarrow engine. Read the table with the datafusion engine instead: pass engine="datafusion" to to_pyarrow_table or to_pandas, or use DeltaTable.scan.
+2026-11-30T02:28:19.6584447Z FAILED tests/connection_api/test_writer_edges.py::test_rewrite_of_a_multi_file_deletion_vector_table[update {t} set channel = 'app', qty = qty + 1 where amount > 5 and region = 'east'-<lambda>] - _internal.DeltaProtocolError: The table has set these reader features: {'deletionVectors'} but these are not supported by the pyarrow engine. Read the table with the datafusion engine instead: pass engine="datafusion" to to_pyarrow_table or to_pandas, or use DeltaTable.scan.
+2026-11-30T02:28:19.6586999Z FAILED tests/connection_api/test_writer_edges.py::test_rewrite_of_a_multi_file_deletion_vector_table[stmt3-<lambda>] - _internal.DeltaProtocolError: The table has set these reader features: {'deletionVectors'} but these are not supported by the pyarrow engine. Read the table with the datafusion engine instead: pass engine="datafusion" to to_pyarrow_table or to_pandas, or use DeltaTable.scan.
+2026-11-30T02:28:19.6589711Z FAILED tests/connection_api/test_writer_edges.py::test_rewrite_of_a_multi_file_deletion_vector_table[stmt4-<lambda>] - _internal.DeltaProtocolError: The table has set these reader features: {'deletionVectors'} but these are not supported by the pyarrow engine. Read the table with the datafusion engine instead: pass engine="datafusion" to to_pyarrow_table or to_pandas, or use DeltaTable.scan.
+2026-11-30T02:28:19.6592283Z FAILED tests/connection_api/test_writer_edges.py::test_rewrite_of_the_file_without_a_vector_leaves_the_vector_files_alone - _internal.DeltaProtocolError: The table has set these reader features: {'deletionVectors'} but these are not supported by the pyarrow engine. Read the table with the datafusion engine instead: pass engine="datafusion" to to_pyarrow_table or to_pandas, or use DeltaTable.scan.
+2026-11-30T02:28:19.6593712Z 6 failed, 959 passed, 2 skipped, 69 warnings in 633.40s (0:10:33)
+2026-11-30T02:28:20.4466448Z ##[error]Process completed with exit code 1.
+2026-11-30T02:28:20.4607399Z Post job cleanup.
+2026-11-30T02:28:20.4611873Z ##[start-action display=Run actions/setup-python@v5;id=__9577843f-0103-4e95-8515-99b514ef3b84.__actions_setup-python]
+2026-11-30T02:28:20.4615249Z ##[end-action id=__9577843f-0103-4e95-8515-99b514ef3b84.__actions_setup-python;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-11-30T02:28:20.4702529Z Post job cleanup.
+2026-11-30T02:28:20.5591927Z [command]/usr/bin/git version
+2026-11-30T02:28:20.5633462Z git version 2.56.1
+2026-11-30T02:28:20.5670485Z Temporarily overriding HOME='/home/runner/work/_temp/45dc2560-a38b-4ed2-a581-0ca0013fae5d' before making global git config changes
+2026-11-30T02:28:20.5671685Z Adding repository directory to the temporary git global config as a safe directory
+2026-11-30T02:28:20.5675438Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/duckrun/duckrun
+2026-11-30T02:28:20.5720199Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-30T02:28:20.5759138Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-30T02:28:20.6082220Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-30T02:28:20.6111610Z http.https://github.com/.extraheader
+2026-11-30T02:28:20.6123159Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-11-30T02:28:20.6161929Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-30T02:28:20.6494842Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-30T02:28:20.6542024Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-11-30T02:28:20.7031534Z Cleaning up orphan processes
+2026-11-30T02:28:20.7411404Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-python@v5. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

@@ -1,0 +1,221 @@
+﻿2026-12-24T05:10:47.6772070Z Current runner version: '2.338.2'
+2026-12-24T05:10:47.6796158Z ##[group]Runner Image Provisioner
+2026-12-24T05:10:47.6796953Z Hosted Compute Agent
+2026-12-24T05:10:47.6797525Z Version: 20261207.648
+2026-12-24T05:10:47.6798104Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+2026-12-24T05:10:47.6798779Z Build Date: 2026-12-07T12:11:09Z
+2026-12-24T05:10:47.6799485Z Worker ID: {2d3a3a3e-17ee-4760-a502-728080ef86e6}
+2026-12-24T05:10:47.6800180Z Region: eastus
+2026-12-24T05:10:47.6800693Z Cloud: Azure
+2026-12-24T05:10:47.6801463Z ##[endgroup]
+2026-12-24T05:10:47.6802873Z ##[group]Operating System
+2026-12-24T05:10:47.6803505Z Ubuntu
+2026-12-24T05:10:48.3971071Z ##[group]Run actions/checkout@v4
+2026-12-24T05:10:48.3985180Z ##[endgroup]
+2026-12-24T05:10:49.7723492Z ##[group]Run actions/setup-go@v5
+2026-12-24T05:10:49.7724256Z with:
+2026-12-24T05:10:49.7724771Z   go-version: 1.26
+2026-12-24T05:10:49.7725409Z   cache-dependency-path: **/*go.sum
+2026-12-24T05:10:49.7726164Z   check-latest: false
+2026-12-24T05:10:49.7734758Z   token: ***
+2026-12-24T05:10:49.7735771Z   cache: true
+2026-12-24T05:10:49.7736317Z env:
+2026-12-24T05:10:49.7736762Z   GO111MODULE: on
+2026-12-24T05:10:49.7737263Z ##[endgroup]
+2026-12-24T05:10:57.7176968Z ##[group]Run ./scripts/vet.sh -install && ./scripts/vet.sh
+2026-12-24T05:10:57.7177467Z [36;1m./scripts/vet.sh -install && ./scripts/vet.sh[0m
+2026-12-24T05:10:57.7207288Z shell: /usr/bin/bash -e {0}
+2026-12-24T05:10:57.7207603Z env:
+2026-12-24T05:10:57.7207811Z   GO111MODULE: on
+2026-12-24T05:10:57.7208027Z ##[endgroup]
+2026-12-24T05:11:24.3721045Z + git status --porcelain
+2026-12-24T05:11:24.3732363Z + fail_on_output
+2026-12-24T05:11:24.3733085Z + tee /dev/stderr
+2026-12-24T05:11:24.3733580Z + not read
+2026-12-24T05:11:24.3733983Z + read
+2026-12-24T05:11:24.3799616Z + revive -set_exit_status=1 -exclude testdata/grpc_testing_not_regenerated/ -exclude '**/*.pb.go' -formatter plain -config /home/runner/work/grpc-go/grpc-go/scripts/revive.toml ./...
+2026-12-24T05:11:24.9384415Z ++ mktemp
+2026-12-24T05:11:24.9408279Z + SC_OUT=/tmp/tmp.EpNfrrCwee
+2026-12-24T05:11:24.9409003Z + staticcheck -checks all ./...
+2026-12-24T05:11:32.1142846Z + true
+2026-12-24T05:11:32.1146094Z + noret_grep -v '(ST1000)' /tmp/tmp.EpNfrrCwee
+2026-12-24T05:11:32.1146959Z + grep -v '(ST1000)' /tmp/tmp.EpNfrrCwee
+2026-12-24T05:11:32.1148467Z + noret_grep -v '(SA1019)'
+2026-12-24T05:11:32.1149188Z + grep -v '(SA1019)'
+2026-12-24T05:11:32.1154703Z + noret_grep -v '(ST1003)'
+2026-12-24T05:11:32.1155232Z + grep -v '(ST1003)'
+2026-12-24T05:11:32.1158306Z + noret_grep -v '(ST1019)\|\(other import of\)'
+2026-12-24T05:11:32.1158964Z + grep -v '(ST1019)\|\(other import of\)'
+2026-12-24T05:11:32.1171438Z + not grep -v '(SA4000)'
+2026-12-24T05:11:32.1172592Z + grep -v '(SA4000)'
+2026-12-24T05:11:32.1179133Z + [[ 1 == 1 ]]
+2026-12-24T05:11:32.1186036Z + noret_grep '(ST1003)' /tmp/tmp.EpNfrrCwee
+2026-12-24T05:11:32.1186753Z + grep '(ST1003)' /tmp/tmp.EpNfrrCwee
+2026-12-24T05:11:32.1188232Z + not grep -v '\(.pb.go:\)\|\(code_string_test.go:\)\|\(grpc_testing_not_regenerated\)'
+2026-12-24T05:11:32.1189008Z + grep -v '\(.pb.go:\)\|\(code_string_test.go:\)\|\(grpc_testing_not_regenerated\)'
+2026-12-24T05:11:32.1197771Z + [[ 1 == 1 ]]
+2026-12-24T05:11:32.1209645Z + not grep -Fv $'XXXXX PleaseIgnoreUnused\nbalancer/autosharding/internal/proto"\nchannelz/grpc_channelz_v1"\ngo-control-plane/envoy\ngrpclb/grpc_lb_v1"\nhealth/grpc_health_v1"\ninterop/grpc_testing"\norca/v3"\nproto/grpc_gcp"\nproto/grpc_lookup_v1"\nexamples/features/proto/echo"\nreflection/grpc_reflection_v1"\nreflection/grpc_reflection_v1alpha"\nXXXXX PleaseIgnoreUnused'
+2026-12-24T05:11:32.1213176Z + grep -Fv $'XXXXX PleaseIgnoreUnused\nbalancer/autosharding/internal/proto"\nchannelz/grpc_channelz_v1"\ngo-control-plane/envoy\ngrpclb/grpc_lb_v1"\nhealth/grpc_health_v1"\ninterop/grpc_testing"\norca/v3"\nproto/grpc_gcp"\nproto/grpc_lookup_v1"\nexamples/features/proto/echo"\nreflection/grpc_reflection_v1"\nreflection/grpc_reflection_v1alpha"\nXXXXX PleaseIgnoreUnused'
+2026-12-24T05:11:32.1225913Z + noret_grep '(ST1000)' /tmp/tmp.EpNfrrCwee
+2026-12-24T05:11:32.1227255Z + grep '(ST1000)' /tmp/tmp.EpNfrrCwee
+2026-12-24T05:11:32.1228019Z + not grep -v '\.pb\.go:'
+2026-12-24T05:11:32.1228418Z + grep -v '\.pb\.go:'
+2026-12-24T05:11:32.1239236Z + [[ 1 == 1 ]]
+2026-12-24T05:11:32.1247123Z + noret_grep '(SA4000)' /tmp/tmp.EpNfrrCwee
+2026-12-24T05:11:32.1247619Z + grep '(SA4000)' /tmp/tmp.EpNfrrCwee
+2026-12-24T05:11:32.1248408Z + not grep -v -e 'crl.go:[0-9]\+:[0-9]\+: identical expressions on the left and right side of the '\''||'\'' operator (SA4000)'
+2026-12-24T05:11:32.1250076Z + grep -v -e 'crl.go:[0-9]\+:[0-9]\+: identical expressions on the left and right side of the '\''||'\'' operator (SA4000)'
+2026-12-24T05:11:32.1259960Z + [[ 1 == 1 ]]
+2026-12-24T05:11:32.1268106Z + noret_grep '(SA1019)' /tmp/tmp.EpNfrrCwee
+2026-12-24T05:11:32.1269322Z + grep '(SA1019)' /tmp/tmp.EpNfrrCwee
+2026-12-24T05:11:32.1269888Z + noret_grep 'internal.Logger is deprecated:'
+2026-12-24T05:11:32.1270523Z + grep 'internal.Logger is deprecated:'
+2026-12-24T05:11:32.1271529Z + not grep -v -e grpclog/logger.go
+2026-12-24T05:11:32.1272255Z + grep -v -e grpclog/logger.go
+2026-12-24T05:11:32.1280706Z + [[ 1 == 1 ]]
+2026-12-24T05:11:32.1284110Z + [[ 1 == 1 ]]
+2026-12-24T05:11:32.1290996Z + noret_grep '(SA1019)' /tmp/tmp.EpNfrrCwee
+2026-12-24T05:11:32.1291977Z + grep '(SA1019)' /tmp/tmp.EpNfrrCwee
+2026-12-24T05:11:32.1299455Z + not grep -Fv $'XXXXX PleaseIgnoreUnused\nXXXXX Protobuf related deprecation errors:\n"github.com/golang/protobuf\n.pb.go:\ngrpc_testing_not_regenerated\n: ptypes.\nproto.RegisterType\nXXXXX gRPC internal usage deprecation errors:\n"google.golang.org/grpc\n: grpc.\n: v1alpha.\n: v1alphareflectionpb.\nBalancerAttributes is deprecated:\nCredsBundle is deprecated:\nGetMetadata is deprecated:\ninternal.Logger is deprecated:\nMetadata is deprecated: use Attributes instead.\nNewAddress is deprecated:\nNewSubConn is deprecated:\nOverrideServerName is deprecated:\nRemoveSubConn is deprecated:\nSecurityVersion is deprecated:\n.ServerName is deprecated:\nstats.PickerUpdated is deprecated:\nTarget is deprecated: Use the Target field in the BuildOptions instead.\nUpdateAddresses is deprecated:\nUpdateSubConnState is deprecated:\nbalancer.ErrTransientFailure is deprecated:\ngrpc/reflection/v1alpha/reflection.proto\nSwitchTo is deprecated:\nXXXXX xDS deprecated fields we support\n.ContainsMatch\n.ExactMatch\n.PrefixMatch\n.SafeRegexMatch\n.SuffixMatch\nGetContainsMatch\nGetExactMatch\nGetMatchSubjectAltNames\nGetPrefixMatch\nGetRequestDrain\nGetSafeRegexMatch\nGetSuffixMatch\nGetSourceIp\nGetTlsCertificateCertificateProviderInstance\nGetValidationContextCertificateProviderInstance\nXXXXX PleaseIgnoreUnused'
+2026-12-24T05:11:32.1313781Z + grep -Fv $'XXXXX PleaseIgnoreUnused\nXXXXX Protobuf related deprecation errors:\n"github.com/golang/protobuf\n.pb.go:\ngrpc_testing_not_regenerated\n: ptypes.\nproto.RegisterType\nXXXXX gRPC internal usage deprecation errors:\n"google.golang.org/grpc\n: grpc.\n: v1alpha.\n: v1alphareflectionpb.\nBalancerAttributes is deprecated:\nCredsBundle is deprecated:\nGetMetadata is deprecated:\ninternal.Logger is deprecated:\nMetadata is deprecated: use Attributes instead.\nNewAddress is deprecated:\nNewSubConn is deprecated:\nOverrideServerName is deprecated:\nRemoveSubConn is deprecated:\nSecurityVersion is deprecated:\n.ServerName is deprecated:\nstats.PickerUpdated is deprecated:\nTarget is deprecated: Use the Target field in the BuildOptions instead.\nUpdateAddresses is deprecated:\nUpdateSubConnState is deprecated:\nbalancer.ErrTransientFailure is deprecated:\ngrpc/reflection/v1alpha/reflection.proto\nSwitchTo is deprecated:\nXXXXX xDS deprecated fields we support\n.ContainsMatch\n.ExactMatch\n.PrefixMatch\n.SafeRegexMatch\n.SuffixMatch\nGetContainsMatch\nGetExactMatch\nGetMatchSubjectAltNames\nGetPrefixMatch\nGetRequestDrain\nGetSafeRegexMatch\nGetSuffixMatch\nGetSourceIp\nGetTlsCertificateCertificateProviderInstance\nGetValidationContextCertificateProviderInstance\nXXXXX PleaseIgnoreUnused'
+2026-12-24T05:11:32.1318906Z + [[ 1 == 1 ]]
+2026-12-24T05:11:32.1319160Z + popd
+2026-12-24T05:11:32.1319602Z + for MOD_FILE in $(find . -name 'go.mod')
+2026-12-24T05:11:32.1319930Z ++ dirname ./stats/opencensus/go.mod
+2026-12-24T05:11:32.1320242Z ~/work/grpc-go/grpc-go
+2026-12-24T05:11:32.1338336Z + MOD_DIR=./stats/opencensus
+2026-12-24T05:11:32.1338752Z + pushd ./stats/opencensus
+2026-12-24T05:11:32.1339414Z ~/work/grpc-go/grpc-go/stats/opencensus ~/work/grpc-go/grpc-go
+2026-12-24T05:11:32.1342271Z + go vet -all ./...
+2026-12-24T05:11:32.1343101Z + fail_on_output
+2026-12-24T05:11:32.6647105Z + git status --porcelain
+2026-12-24T05:11:32.6648060Z + fail_on_output
+2026-12-24T05:11:32.6652947Z + tee /dev/stderr
+2026-12-24T05:11:32.6653299Z + not read
+2026-12-24T05:11:32.6653588Z + read
+2026-12-24T05:11:32.6722421Z + revive -set_exit_status=1 -exclude testdata/grpc_testing_not_regenerated/ -exclude '**/*.pb.go' -formatter plain -config /home/runner/work/grpc-go/grpc-go/scripts/revive.toml ./...
+2026-12-24T05:11:33.0769267Z ++ mktemp
+2026-12-24T05:11:33.0793825Z + SC_OUT=/tmp/tmp.6KuumEw1wm
+2026-12-24T05:11:33.0794480Z + staticcheck -checks all ./...
+2026-12-24T05:11:33.3802436Z + true
+2026-12-24T05:11:33.3805603Z + noret_grep -v '(ST1000)' /tmp/tmp.6KuumEw1wm
+2026-12-24T05:11:33.3806631Z + grep -v '(ST1000)' /tmp/tmp.6KuumEw1wm
+2026-12-24T05:11:33.3807727Z + noret_grep -v '(SA1019)'
+2026-12-24T05:11:33.3808291Z + grep -v '(SA1019)'
+2026-12-24T05:11:33.3814295Z + noret_grep -v '(ST1003)'
+2026-12-24T05:11:33.3814817Z + grep -v '(ST1003)'
+2026-12-24T05:11:33.3817877Z + noret_grep -v '(ST1019)\|\(other import of\)'
+2026-12-24T05:11:33.3818459Z + grep -v '(ST1019)\|\(other import of\)'
+2026-12-24T05:11:33.3821904Z + not grep -v '(SA4000)'
+2026-12-24T05:11:33.3822354Z + grep -v '(SA4000)'
+2026-12-24T05:11:33.3839647Z + [[ 1 == 1 ]]
+2026-12-24T05:11:33.3846290Z + noret_grep '(ST1003)' /tmp/tmp.6KuumEw1wm
+2026-12-24T05:11:33.3847061Z + grep '(ST1003)' /tmp/tmp.6KuumEw1wm
+2026-12-24T05:11:33.3847915Z + not grep -v '\(.pb.go:\)\|\(code_string_test.go:\)\|\(grpc_testing_not_regenerated\)'
+2026-12-24T05:11:33.3848790Z + grep -v '\(.pb.go:\)\|\(code_string_test.go:\)\|\(grpc_testing_not_regenerated\)'
+2026-12-24T05:11:33.3858796Z + [[ 1 == 1 ]]
+2026-12-24T05:11:33.3868941Z + not grep -Fv $'XXXXX PleaseIgnoreUnused\nbalancer/autosharding/internal/proto"\nchannelz/grpc_channelz_v1"\ngo-control-plane/envoy\ngrpclb/grpc_lb_v1"\nhealth/grpc_health_v1"\ninterop/grpc_testing"\norca/v3"\nproto/grpc_gcp"\nproto/grpc_lookup_v1"\nexamples/features/proto/echo"\nreflection/grpc_reflection_v1"\nreflection/grpc_reflection_v1alpha"\nXXXXX PleaseIgnoreUnused'
+2026-12-24T05:11:33.3873568Z + grep -Fv $'XXXXX PleaseIgnoreUnused\nbalancer/autosharding/internal/proto"\nchannelz/grpc_channelz_v1"\ngo-control-plane/envoy\ngrpclb/grpc_lb_v1"\nhealth/grpc_health_v1"\ninterop/grpc_testing"\norca/v3"\nproto/grpc_gcp"\nproto/grpc_lookup_v1"\nexamples/features/proto/echo"\nreflection/grpc_reflection_v1"\nreflection/grpc_reflection_v1alpha"\nXXXXX PleaseIgnoreUnused'
+2026-12-24T05:11:33.3884719Z + noret_grep '(ST1000)' /tmp/tmp.6KuumEw1wm
+2026-12-24T05:11:33.3885425Z + grep '(ST1000)' /tmp/tmp.6KuumEw1wm
+2026-12-24T05:11:33.3886287Z + not grep -v '\.pb\.go:'
+2026-12-24T05:11:33.3886713Z + grep -v '\.pb\.go:'
+2026-12-24T05:11:33.3897172Z + [[ 1 == 1 ]]
+2026-12-24T05:11:33.3905774Z + noret_grep '(SA4000)' /tmp/tmp.6KuumEw1wm
+2026-12-24T05:11:33.3914730Z + grep '(SA4000)' /tmp/tmp.6KuumEw1wm
+2026-12-24T05:11:33.3915553Z + not grep -v -e 'crl.go:[0-9]\+:[0-9]\+: identical expressions on the left and right side of the '\''||'\'' operator (SA4000)'
+2026-12-24T05:11:33.3916585Z + grep -v -e 'crl.go:[0-9]\+:[0-9]\+: identical expressions on the left and right side of the '\''||'\'' operator (SA4000)'
+2026-12-24T05:11:33.3917202Z + [[ 1 == 1 ]]
+2026-12-24T05:11:33.3926499Z + noret_grep '(SA1019)' /tmp/tmp.6KuumEw1wm
+2026-12-24T05:11:33.3937271Z + grep '(SA1019)' /tmp/tmp.6KuumEw1wm
+2026-12-24T05:11:33.3937890Z + noret_grep 'internal.Logger is deprecated:'
+2026-12-24T05:11:33.3938453Z + grep 'internal.Logger is deprecated:'
+2026-12-24T05:11:33.3938802Z + not grep -v -e grpclog/logger.go
+2026-12-24T05:11:33.3939175Z + grep -v -e grpclog/logger.go
+2026-12-24T05:11:33.3940505Z + [[ 1 == 1 ]]
+2026-12-24T05:11:33.3947865Z + noret_grep '(SA1019)' /tmp/tmp.6KuumEw1wm
+2026-12-24T05:11:33.3948580Z + grep '(SA1019)' /tmp/tmp.6KuumEw1wm
+2026-12-24T05:11:33.3955589Z + not grep -Fv $'XXXXX PleaseIgnoreUnused\nXXXXX Protobuf related deprecation errors:\n"github.com/golang/protobuf\n.pb.go:\ngrpc_testing_not_regenerated\n: ptypes.\nproto.RegisterType\nXXXXX gRPC internal usage deprecation errors:\n"google.golang.org/grpc\n: grpc.\n: v1alpha.\n: v1alphareflectionpb.\nBalancerAttributes is deprecated:\nCredsBundle is deprecated:\nGetMetadata is deprecated:\ninternal.Logger is deprecated:\nMetadata is deprecated: use Attributes instead.\nNewAddress is deprecated:\nNewSubConn is deprecated:\nOverrideServerName is deprecated:\nRemoveSubConn is deprecated:\nSecurityVersion is deprecated:\n.ServerName is deprecated:\nstats.PickerUpdated is deprecated:\nTarget is deprecated: Use the Target field in the BuildOptions instead.\nUpdateAddresses is deprecated:\nUpdateSubConnState is deprecated:\nbalancer.ErrTransientFailure is deprecated:\ngrpc/reflection/v1alpha/reflection.proto\nSwitchTo is deprecated:\nXXXXX xDS deprecated fields we support\n.ContainsMatch\n.ExactMatch\n.PrefixMatch\n.SafeRegexMatch\n.SuffixMatch\nGetContainsMatch\nGetExactMatch\nGetMatchSubjectAltNames\nGetPrefixMatch\nGetRequestDrain\nGetSafeRegexMatch\nGetSuffixMatch\nGetSourceIp\nGetTlsCertificateCertificateProviderInstance\nGetValidationContextCertificateProviderInstance\nXXXXX PleaseIgnoreUnused'
+2026-12-24T05:11:33.3968831Z + grep -Fv $'XXXXX PleaseIgnoreUnused\nXXXXX Protobuf related deprecation errors:\n"github.com/golang/protobuf\n.pb.go:\ngrpc_testing_not_regenerated\n: ptypes.\nproto.RegisterType\nXXXXX gRPC internal usage deprecation errors:\n"google.golang.org/grpc\n: grpc.\n: v1alpha.\n: v1alphareflectionpb.\nBalancerAttributes is deprecated:\nCredsBundle is deprecated:\nGetMetadata is deprecated:\ninternal.Logger is deprecated:\nMetadata is deprecated: use Attributes instead.\nNewAddress is deprecated:\nNewSubConn is deprecated:\nOverrideServerName is deprecated:\nRemoveSubConn is deprecated:\nSecurityVersion is deprecated:\n.ServerName is deprecated:\nstats.PickerUpdated is deprecated:\nTarget is deprecated: Use the Target field in the BuildOptions instead.\nUpdateAddresses is deprecated:\nUpdateSubConnState is deprecated:\nbalancer.ErrTransientFailure is deprecated:\ngrpc/reflection/v1alpha/reflection.proto\nSwitchTo is deprecated:\nXXXXX xDS deprecated fields we support\n.ContainsMatch\n.ExactMatch\n.PrefixMatch\n.SafeRegexMatch\n.SuffixMatch\nGetContainsMatch\nGetExactMatch\nGetMatchSubjectAltNames\nGetPrefixMatch\nGetRequestDrain\nGetSafeRegexMatch\nGetSuffixMatch\nGetSourceIp\nGetTlsCertificateCertificateProviderInstance\nGetValidationContextCertificateProviderInstance\nXXXXX PleaseIgnoreUnused'
+2026-12-24T05:11:33.3974217Z + popd
+2026-12-24T05:11:33.3974478Z + for MOD_FILE in $(find . -name 'go.mod')
+2026-12-24T05:11:33.3974994Z ++ dirname ./interop/xds/go.mod
+2026-12-24T05:11:33.3975334Z ~/work/grpc-go/grpc-go
+2026-12-24T05:11:33.3994702Z + MOD_DIR=./interop/xds
+2026-12-24T05:11:33.3995105Z + pushd ./interop/xds
+2026-12-24T05:11:33.4002064Z + go vet -all ./...
+2026-12-24T05:11:33.4002555Z ~/work/grpc-go/grpc-go/interop/xds ~/work/grpc-go/grpc-go
+2026-12-24T05:11:33.4011539Z + fail_on_output
+2026-12-24T05:11:33.4011907Z + tee /dev/stderr
+2026-12-24T05:11:37.3431567Z + git status --porcelain
+2026-12-24T05:11:37.3432338Z + fail_on_output
+2026-12-24T05:11:37.3437030Z + tee /dev/stderr
+2026-12-24T05:11:37.3437693Z + not read
+2026-12-24T05:11:37.3438490Z + read
+2026-12-24T05:11:37.3508021Z + revive -set_exit_status=1 -exclude testdata/grpc_testing_not_regenerated/ -exclude '**/*.pb.go' -formatter plain -config /home/runner/work/grpc-go/grpc-go/scripts/revive.toml ./...
+2026-12-24T05:11:37.6443014Z ++ mktemp
+2026-12-24T05:11:37.6467724Z + SC_OUT=/tmp/tmp.4ik4UtUOnM
+2026-12-24T05:11:37.6468188Z + staticcheck -checks all ./...
+2026-12-24T05:11:42.0914588Z + true
+2026-12-24T05:11:42.0917653Z + noret_grep -v '(ST1000)' /tmp/tmp.4ik4UtUOnM
+2026-12-24T05:11:42.0918363Z + grep -v '(ST1000)' /tmp/tmp.4ik4UtUOnM
+2026-12-24T05:11:42.0919519Z + noret_grep -v '(SA1019)'
+2026-12-24T05:11:42.0920233Z + grep -v '(SA1019)'
+2026-12-24T05:11:42.0926979Z + noret_grep -v '(ST1003)'
+2026-12-24T05:11:42.0927366Z + grep -v '(ST1003)'
+2026-12-24T05:11:42.0929749Z + noret_grep -v '(ST1019)\|\(other import of\)'
+2026-12-24T05:11:42.0936005Z + grep -v '(ST1019)\|\(other import of\)'
+2026-12-24T05:11:42.0945639Z + not grep -v '(SA4000)'
+2026-12-24T05:11:42.0946230Z + grep -v '(SA4000)'
+2026-12-24T05:11:42.0951851Z + [[ 1 == 1 ]]
+2026-12-24T05:11:42.0958102Z + noret_grep '(ST1003)' /tmp/tmp.4ik4UtUOnM
+2026-12-24T05:11:42.0959152Z + grep '(ST1003)' /tmp/tmp.4ik4UtUOnM
+2026-12-24T05:11:42.0959940Z + not grep -v '\(.pb.go:\)\|\(code_string_test.go:\)\|\(grpc_testing_not_regenerated\)'
+2026-12-24T05:11:42.0960711Z + grep -v '\(.pb.go:\)\|\(code_string_test.go:\)\|\(grpc_testing_not_regenerated\)'
+2026-12-24T05:11:42.0970564Z + [[ 1 == 1 ]]
+2026-12-24T05:11:42.0980502Z + not grep -Fv $'XXXXX PleaseIgnoreUnused\nbalancer/autosharding/internal/proto"\nchannelz/grpc_channelz_v1"\ngo-control-plane/envoy\ngrpclb/grpc_lb_v1"\nhealth/grpc_health_v1"\ninterop/grpc_testing"\norca/v3"\nproto/grpc_gcp"\nproto/grpc_lookup_v1"\nexamples/features/proto/echo"\nreflection/grpc_reflection_v1"\nreflection/grpc_reflection_v1alpha"\nXXXXX PleaseIgnoreUnused'
+2026-12-24T05:11:42.0984930Z + grep -Fv $'XXXXX PleaseIgnoreUnused\nbalancer/autosharding/internal/proto"\nchannelz/grpc_channelz_v1"\ngo-control-plane/envoy\ngrpclb/grpc_lb_v1"\nhealth/grpc_health_v1"\ninterop/grpc_testing"\norca/v3"\nproto/grpc_gcp"\nproto/grpc_lookup_v1"\nexamples/features/proto/echo"\nreflection/grpc_reflection_v1"\nreflection/grpc_reflection_v1alpha"\nXXXXX PleaseIgnoreUnused'
+2026-12-24T05:11:42.0997082Z + noret_grep '(ST1000)' /tmp/tmp.4ik4UtUOnM
+2026-12-24T05:11:42.0997802Z + grep '(ST1000)' /tmp/tmp.4ik4UtUOnM
+2026-12-24T05:11:42.0998579Z + not grep -v '\.pb\.go:'
+2026-12-24T05:11:42.0999014Z + grep -v '\.pb\.go:'
+2026-12-24T05:11:42.1008811Z + [[ 1 == 1 ]]
+2026-12-24T05:11:42.1015680Z + noret_grep '(SA4000)' /tmp/tmp.4ik4UtUOnM
+2026-12-24T05:11:42.1016726Z + grep '(SA4000)' /tmp/tmp.4ik4UtUOnM
+2026-12-24T05:11:42.1017632Z + not grep -v -e 'crl.go:[0-9]\+:[0-9]\+: identical expressions on the left and right side of the '\''||'\'' operator (SA4000)'
+2026-12-24T05:11:42.1018737Z + grep -v -e 'crl.go:[0-9]\+:[0-9]\+: identical expressions on the left and right side of the '\''||'\'' operator (SA4000)'
+2026-12-24T05:11:42.1028722Z + [[ 1 == 1 ]]
+2026-12-24T05:11:42.1035065Z + noret_grep '(SA1019)' /tmp/tmp.4ik4UtUOnM
+2026-12-24T05:11:42.1035900Z + grep '(SA1019)' /tmp/tmp.4ik4UtUOnM
+2026-12-24T05:11:42.1036863Z + noret_grep 'internal.Logger is deprecated:'
+2026-12-24T05:11:42.1037482Z + grep 'internal.Logger is deprecated:'
+2026-12-24T05:11:42.1038226Z + not grep -v -e grpclog/logger.go
+2026-12-24T05:11:42.1038729Z + grep -v -e grpclog/logger.go
+2026-12-24T05:11:42.1050817Z + [[ 1 == 1 ]]
+2026-12-24T05:11:42.1057890Z + noret_grep '(SA1019)' /tmp/tmp.4ik4UtUOnM
+2026-12-24T05:11:42.1058390Z + grep '(SA1019)' /tmp/tmp.4ik4UtUOnM
+2026-12-24T05:11:42.1065905Z + not grep -Fv $'XXXXX PleaseIgnoreUnused\nXXXXX Protobuf related deprecation errors:\n"github.com/golang/protobuf\n.pb.go:\ngrpc_testing_not_regenerated\n: ptypes.\nproto.RegisterType\nXXXXX gRPC internal usage deprecation errors:\n"google.golang.org/grpc\n: grpc.\n: v1alpha.\n: v1alphareflectionpb.\nBalancerAttributes is deprecated:\nCredsBundle is deprecated:\nGetMetadata is deprecated:\ninternal.Logger is deprecated:\nMetadata is deprecated: use Attributes instead.\nNewAddress is deprecated:\nNewSubConn is deprecated:\nOverrideServerName is deprecated:\nRemoveSubConn is deprecated:\nSecurityVersion is deprecated:\n.ServerName is deprecated:\nstats.PickerUpdated is deprecated:\nTarget is deprecated: Use the Target field in the BuildOptions instead.\nUpdateAddresses is deprecated:\nUpdateSubConnState is deprecated:\nbalancer.ErrTransientFailure is deprecated:\ngrpc/reflection/v1alpha/reflection.proto\nSwitchTo is deprecated:\nXXXXX xDS deprecated fields we support\n.ContainsMatch\n.ExactMatch\n.PrefixMatch\n.SafeRegexMatch\n.SuffixMatch\nGetContainsMatch\nGetExactMatch\nGetMatchSubjectAltNames\nGetPrefixMatch\nGetRequestDrain\nGetSafeRegexMatch\nGetSuffixMatch\nGetSourceIp\nGetTlsCertificateCertificateProviderInstance\nGetValidationContextCertificateProviderInstance\nXXXXX PleaseIgnoreUnused'
+2026-12-24T05:11:42.1078623Z + grep -Fv $'XXXXX PleaseIgnoreUnused\nXXXXX Protobuf related deprecation errors:\n"github.com/golang/protobuf\n.pb.go:\ngrpc_testing_not_regenerated\n: ptypes.\nproto.RegisterType\nXXXXX gRPC internal usage deprecation errors:\n"google.golang.org/grpc\n: grpc.\n: v1alpha.\n: v1alphareflectionpb.\nBalancerAttributes is deprecated:\nCredsBundle is deprecated:\nGetMetadata is deprecated:\ninternal.Logger is deprecated:\nMetadata is deprecated: use Attributes instead.\nNewAddress is deprecated:\nNewSubConn is deprecated:\nOverrideServerName is deprecated:\nRemoveSubConn is deprecated:\nSecurityVersion is deprecated:\n.ServerName is deprecated:\nstats.PickerUpdated is deprecated:\nTarget is deprecated: Use the Target field in the BuildOptions instead.\nUpdateAddresses is deprecated:\nUpdateSubConnState is deprecated:\nbalancer.ErrTransientFailure is deprecated:\ngrpc/reflection/v1alpha/reflection.proto\nSwitchTo is deprecated:\nXXXXX xDS deprecated fields we support\n.ContainsMatch\n.ExactMatch\n.PrefixMatch\n.SafeRegexMatch\n.SuffixMatch\nGetContainsMatch\nGetExactMatch\nGetMatchSubjectAltNames\nGetPrefixMatch\nGetRequestDrain\nGetSafeRegexMatch\nGetSuffixMatch\nGetSourceIp\nGetTlsCertificateCertificateProviderInstance\nGetValidationContextCertificateProviderInstance\nXXXXX PleaseIgnoreUnused'
+2026-12-24T05:11:42.1103992Z ##[error]client/client.go:151:3: (google.golang.org/grpc/interop/grpc_testing.LoadBalancerAccumulatedStatsResponse).NumRpcsStartedByMethod is deprecated: Marked as deprecated in grpc/testing/messages.proto.  (SA1019)
+2026-12-24T05:11:42.1112795Z ##[error]client/client.go:152:3: (google.golang.org/grpc/interop/grpc_testing.LoadBalancerAccumulatedStatsResponse).NumRpcsSucceededByMethod is deprecated: Marked as deprecated in grpc/testing/messages.proto.  (SA1019)
+2026-12-24T05:11:42.1115469Z ##[error]client/client.go:153:3: (google.golang.org/grpc/interop/grpc_testing.LoadBalancerAccumulatedStatsResponse).NumRpcsFailedByMethod is deprecated: Marked as deprecated in grpc/testing/messages.proto.  (SA1019)
+2026-12-24T05:11:42.1116646Z + cleanup
+2026-12-24T05:11:42.1116891Z + git reset --hard HEAD
+2026-12-24T05:11:42.1136478Z HEAD is now at 3ab9a51 Merge f4d3c96cc700693839812c0c2efd48f96bcec3f7 into e8ebf478b8ff4def6d594804409418f60e4c2861
+2026-12-24T05:11:42.1148176Z ##[error]Process completed with exit code 1.
+2026-12-24T05:11:42.1293245Z Post job cleanup.
+2026-12-24T05:11:42.2090264Z [command]/usr/bin/git version
+2026-12-24T05:11:42.2125577Z git version 2.56.1
+2026-12-24T05:11:42.2156939Z Temporarily overriding HOME='/home/runner/work/_temp/711f21b8-72f2-43ec-ab57-fe8712d6c23d' before making global git config changes
+2026-12-24T05:11:42.2157651Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-24T05:11:42.2161878Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/grpc-go/grpc-go
+2026-12-24T05:11:42.2196358Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-24T05:11:42.2227798Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-24T05:11:42.2454380Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-24T05:11:42.2474965Z http.https://github.com/.extraheader
+2026-12-24T05:11:42.2483399Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-24T05:11:42.2510720Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-24T05:11:42.2732365Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-24T05:11:42.2757874Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-24T05:11:42.3110664Z Cleaning up orphan processes
+2026-12-24T05:11:42.3439991Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-go@v5. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

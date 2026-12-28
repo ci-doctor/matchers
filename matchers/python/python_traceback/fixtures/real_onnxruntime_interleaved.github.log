@@ -1,0 +1,220 @@
+﻿2026-12-24T05:46:33.1325859Z Current runner version: '2.339.1'
+2026-12-24T05:46:33.1331363Z Runner name: '2d7f84a2c_1.5285097242727590423'
+2026-12-24T05:46:33.1332124Z Runner group name: 'Default'
+2026-12-24T05:46:33.1332917Z Machine name: '2d7f84a2c000001'
+2026-12-24T05:46:33.1347883Z ##[group]1ES Hosted Pool
+2026-12-24T05:46:33.1348558Z SKU: Standard_D16ads_v6
+2026-12-24T05:46:33.1349171Z Image: onnxruntime-ubuntu2404-nvme-x64
+2026-12-24T05:46:33.1349742Z Image Version: 110.0.0
+2026-12-24T05:46:33.1350226Z Local IP: 192.0.2.1
+2026-12-24T05:46:33.1351071Z Public Outgoing IP(s): 192.0.2.1, 192.0.2.1, 192.0.2.1, 192.0.2.1
+2026-12-24T05:46:33.1351860Z Interactive Mode: False
+2026-12-24T05:46:33.1352397Z Request Id: 5285097242727590423
+2026-12-24T05:46:33.1352963Z Pool Name: ort-github-linux-16-amd-wcus-ss
+2026-12-24T05:46:33.1353541Z Location: westcentralus
+2026-12-24T05:51:37.0477558Z ##[group]Run set -euo pipefail
+2026-12-24T05:51:37.0477887Z [36;1mset -euo pipefail[0m
+2026-12-24T05:51:37.0478253Z [36;1m[0m
+2026-12-24T05:51:37.0478609Z [36;1m# Trim inputs like @actions/core getInput() so block-scalar newlines cannot split the container command.[0m
+2026-12-24T05:51:37.0479207Z [36;1mfor name in DOCKER_IMAGE BUILD_CONFIG MODE EXECUTION_PROVIDERS EXTRA_BUILD_FLAGS PYTHON_PATH_PREFIX; do[0m
+2026-12-24T05:51:37.0479608Z [36;1m  value="${!name}"[0m
+2026-12-24T05:51:37.0479857Z [36;1m  value="${value#"${value%%[![:space:]]*}"}"[0m
+2026-12-24T05:51:37.0480168Z [36;1m  printf -v "$name" '%s' "${value%"${value##*[![:space:]]}"}"[0m
+2026-12-24T05:51:37.0480445Z [36;1mdone[0m
+2026-12-24T05:51:37.0480792Z [36;1m[0m
+2026-12-24T05:51:37.0480959Z [36;1mmode="${MODE,,}"[0m
+2026-12-24T05:51:37.0481167Z [36;1mcase "$mode" in[0m
+2026-12-24T05:51:37.0481407Z [36;1m  update|build|test) build_py_arg="--$mode" ;;[0m
+2026-12-24T05:51:37.0481708Z [36;1m  *) echo "::error::Invalid mode: '$MODE'."; exit 1 ;;[0m
+2026-12-24T05:51:37.0481968Z [36;1mesac[0m
+2026-12-24T05:51:37.0482170Z [36;1mecho "Running mode: $MODE ($build_py_arg)"[0m
+2026-12-24T05:51:37.0482419Z [36;1m[0m
+2026-12-24T05:51:37.0482680Z [36;1m# build.py rejects unknown --use_<ep> flags during the update step.[0m
+2026-12-24T05:51:37.0482983Z [36;1mep_flags=()[0m
+2026-12-24T05:51:37.0483246Z [36;1mIFS=' ' read -r -a requested_eps <<< "$EXECUTION_PROVIDERS"[0m
+2026-12-24T05:51:37.0483554Z [36;1mfor ep in "${requested_eps[@]}"; do[0m
+2026-12-24T05:51:37.0483820Z [36;1m  if [[ ! "$ep" =~ ^[a-z0-9_]+$ ]]; then[0m
+2026-12-24T05:51:37.0484113Z [36;1m    echo "::error::Invalid execution provider name: '$ep'."[0m
+2026-12-24T05:51:37.0484380Z [36;1m    exit 1[0m
+2026-12-24T05:51:37.0484562Z [36;1m  fi[0m
+2026-12-24T05:51:37.0484742Z [36;1m  ep_flags+=("--use_$ep")[0m
+2026-12-24T05:51:37.0484956Z [36;1mdone[0m
+2026-12-24T05:51:37.0485117Z [36;1m[0m
+2026-12-24T05:51:37.0485300Z [36;1mcontainer_home=/home/onnxruntimedev[0m
+2026-12-24T05:51:37.0485549Z [36;1mhost_cache_dir="$HOME/.cache"[0m
+2026-12-24T05:51:37.0485776Z [36;1mhost_onnx_dir="$HOME/.onnx"[0m
+2026-12-24T05:51:37.0485979Z [36;1m[0m
+2026-12-24T05:51:37.0486425Z [36;1mdata_onnx_exists=false; [[ -e /data/onnx ]] && data_onnx_exists=true[0m
+2026-12-24T05:51:37.0486835Z [36;1mdata_models_exists=false; [[ -e /data/models ]] && data_models_exists=true[0m
+2026-12-24T05:51:37.0487169Z [36;1menable_onnx_tests=false[0m
+2026-12-24T05:51:37.0487519Z [36;1m[[ "$data_onnx_exists" == true && "$data_models_exists" == true ]] && enable_onnx_tests=true[0m
+2026-12-24T05:51:37.0488026Z [36;1mecho "--enable_onnx_tests will be $([[ "$enable_onnx_tests" == true ]] && echo added || echo skipped)."[0m
+2026-12-24T05:51:37.0488390Z [36;1m[0m
+2026-12-24T05:51:37.0488562Z [36;1mgpu_available=false[0m
+2026-12-24T05:51:37.0488867Z [36;1mif command -v nvidia-smi > /dev/null && nvidia-smi > /dev/null 2>&1; then[0m
+2026-12-24T05:51:37.0489212Z [36;1m  echo "NVIDIA GPU detected via nvidia-smi."[0m
+2026-12-24T05:51:37.0489467Z [36;1m  gpu_available=true[0m
+2026-12-24T05:51:37.0489666Z [36;1melse[0m
+2026-12-24T05:51:37.0489899Z [36;1m  echo "nvidia-smi failed or not found. Assuming no GPU."[0m
+2026-12-24T05:51:37.0490179Z [36;1mfi[0m
+2026-12-24T05:51:37.0490344Z [36;1m[0m
+2026-12-24T05:51:37.0490850Z [36;1m# The command runs through `bash -c`, so extra flags and the prefix are interpreted by the container shell.[0m
+2026-12-24T05:51:37.0491577Z [36;1mbuild_py="python3 tools/ci_build/build.py --build_dir build/$BUILD_CONFIG --config $BUILD_CONFIG"[0m
+2026-12-24T05:51:37.0492113Z [36;1mbuild_py+=" --cmake_generator Ninja --skip_submodule_sync --build_shared_lib --parallel"[0m
+2026-12-24T05:51:37.0492565Z [36;1mbuild_py+=" --use_vcpkg --use_vcpkg_ms_internal_asset_cache"[0m
+2026-12-24T05:51:37.0492931Z [36;1m[[ "$enable_onnx_tests" == true ]] && build_py+=" --enable_onnx_tests"[0m
+2026-12-24T05:51:37.0493297Z [36;1mfor flag in "${ep_flags[@]}"; do build_py+=" $flag"; done[0m
+2026-12-24T05:51:37.0493639Z [36;1m[[ -n "$EXTRA_BUILD_FLAGS" ]] && build_py+=" $EXTRA_BUILD_FLAGS"[0m
+2026-12-24T05:51:37.0493932Z [36;1mbuild_py+=" $build_py_arg"[0m
+2026-12-24T05:51:37.0494147Z [36;1m[0m
+2026-12-24T05:51:37.0494430Z [36;1mcommands="ccache --version && ccache --max-size=20GiB && ccache --zero-stats"[0m
+2026-12-24T05:51:37.0494905Z [36;1mif [[ "$EXTRA_BUILD_FLAGS" == *--build_wheel* || "$EXTRA_BUILD_FLAGS" == *--enable_pybind* ]]; then[0m
+2026-12-24T05:51:37.0495435Z [36;1m  commands+=" && python3 -m pip install --user -r tools/ci_build/github/linux/python/requirements.txt"[0m
+2026-12-24T05:51:37.0495808Z [36;1mfi[0m
+2026-12-24T05:51:37.0496022Z [36;1mcommands+=" && $build_py && ccache --show-stats"[0m
+2026-12-24T05:51:37.0496274Z [36;1m[0m
+2026-12-24T05:51:37.0496470Z [36;1mif [[ -n "$PYTHON_PATH_PREFIX" ]]; then[0m
+2026-12-24T05:51:37.0496785Z [36;1m  container_command="set -ex; $PYTHON_PATH_PREFIX && $commands"[0m
+2026-12-24T05:51:37.0497078Z [36;1melse[0m
+2026-12-24T05:51:37.0497282Z [36;1m  container_command="set -ex; $commands"[0m
+2026-12-24T05:51:37.0497517Z [36;1mfi[0m
+2026-12-24T05:51:37.0497679Z [36;1m[0m
+2026-12-24T05:51:37.0497956Z [36;1mmkdir -p "$host_cache_dir" || echo "::warning::Could not create $host_cache_dir."[0m
+2026-12-24T05:51:37.0498273Z [36;1m[0m
+2026-12-24T05:51:37.0498449Z [36;1mdocker_args=(run --rm)[0m
+2026-12-24T05:51:37.0498728Z [36;1m[[ "$gpu_available" == true ]] && docker_args+=(--gpus all)[0m
+2026-12-24T05:51:37.0499085Z [36;1mdocker_args+=(--volume "$GITHUB_WORKSPACE:/onnxruntime_src")[0m
+2026-12-24T05:51:37.0499442Z [36;1mdocker_args+=(--volume "$RUNNER_TEMP:/onnxruntime_src/build")[0m
+2026-12-24T05:51:37.0499803Z [36;1mdocker_args+=(--volume "$host_cache_dir:$container_home/.cache")[0m
+2026-12-24T05:51:37.0500112Z [36;1mif [[ "$mode" == test ]]; then[0m
+2026-12-24T05:51:37.0500522Z [36;1m  [[ "$data_onnx_exists" == true ]] && docker_args+=(--volume /data/onnx:/data/onnx:ro)[0m
+2026-12-24T05:51:37.0501191Z [36;1m  [[ "$data_models_exists" == true ]] && docker_args+=(--volume /data/models:/data/models:ro)[0m
+2026-12-24T05:51:37.0501551Z [36;1m  if mkdir -p "$host_onnx_dir"; then[0m
+2026-12-24T05:51:37.0501996Z [36;1m    docker_args+=(--volume "$host_onnx_dir:$container_home/.onnx")[0m
+2026-12-24T05:51:37.0502282Z [36;1m  else[0m
+2026-12-24T05:51:37.0502541Z [36;1m    echo "::warning::Could not create $host_onnx_dir. Skipping mount."[0m
+2026-12-24T05:51:37.0502850Z [36;1m  fi[0m
+2026-12-24T05:51:37.0503011Z [36;1mfi[0m
+2026-12-24T05:51:37.0503191Z [36;1mdocker_args+=(-w /onnxruntime_src)[0m
+2026-12-24T05:51:37.0503478Z [36;1mdocker_args+=(-e ALLOW_RELEASED_ONNX_OPSET_ONLY=0)[0m
+2026-12-24T05:51:37.0503774Z [36;1mdocker_args+=(-e NIGHTLY_BUILD=1)[0m
+2026-12-24T05:51:37.0504069Z [36;1mdocker_args+=(-e RUNNER_TEMP=/onnxruntime_src/build)[0m
+2026-12-24T05:51:37.0504410Z [36;1mdocker_args+=(-e "CCACHE_DIR=$container_home/.cache/ccache")[0m
+2026-12-24T05:51:37.0504776Z [36;1mdocker_args+=("$DOCKER_IMAGE" /bin/bash -c "$container_command")[0m
+2026-12-24T05:51:37.0505062Z [36;1m[0m
+2026-12-24T05:51:37.0505259Z [36;1mecho "Executing: docker ${docker_args[*]}"[0m
+2026-12-24T05:51:37.0505527Z [36;1mdocker "${docker_args[@]}"[0m
+2026-12-24T05:51:37.0505743Z [36;1m[0m
+2026-12-24T05:51:37.0505957Z [36;1mif [[ "$EXTRA_BUILD_FLAGS" == *--build_wheel* ]]; then[0m
+2026-12-24T05:51:37.0506256Z [36;1m  wheel_dir="$RUNNER_TEMP/$BUILD_CONFIG/dist"[0m
+2026-12-24T05:51:37.0506626Z [36;1m  if [[ ! -d "$wheel_dir" ]]; then[0m
+2026-12-24T05:51:37.0506948Z [36;1m    echo "::warning::Wheel output directory $wheel_dir does not exist."[0m
+2026-12-24T05:51:37.0507302Z [36;1m  elif compgen -G "$wheel_dir/*.whl" > /dev/null; then[0m
+2026-12-24T05:51:37.0507637Z [36;1m    echo "Found wheel file(s): $(cd "$wheel_dir" && ls -- *.whl)"[0m
+2026-12-24T05:51:37.0507918Z [36;1m  else[0m
+2026-12-24T05:51:37.0508224Z [36;1m    echo "::warning::Wheel directory $wheel_dir exists, but no .whl file was found inside."[0m
+2026-12-24T05:51:37.0508573Z [36;1m  fi[0m
+2026-12-24T05:51:37.0508736Z [36;1mfi[0m
+2026-12-24T05:51:37.0547634Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-24T05:51:37.0547913Z env:
+2026-12-24T05:51:37.0548141Z   pythonLocation: /opt/hostedtoolcache/Python/3.15.3/x64
+2026-12-24T05:51:37.0548482Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.15.3/x64/lib/pkgconfig
+2026-12-24T05:51:37.0548823Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.15.3/x64
+2026-12-24T05:51:37.0549128Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.15.3/x64
+2026-12-24T05:51:37.0549433Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.15.3/x64
+2026-12-24T05:51:37.0549740Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.15.3/x64/lib
+2026-12-24T05:51:37.0550119Z   CCACHE_DIR: /usr/local/vss-agent/2.339.1/_work/onnxruntime/onnxruntime/.cache/ccache
+2026-12-24T05:51:37.0550450Z   CCACHE_UMASK: 000
+2026-12-24T05:51:37.0551061Z   DOCKER_IMAGE: ghcr.io/microsoft/onnxruntime/onnxruntimecpubuildpythonx64:sha256-d8fae057a6197dc4408ea93632b364bd02332fe2e08cf349ba7c1ec1297179c8
+2026-12-24T05:51:37.0551591Z   BUILD_CONFIG: Release
+2026-12-24T05:51:37.0551778Z   MODE: build
+2026-12-24T05:51:37.0551966Z   EXECUTION_PROVIDERS: webgpu
+2026-12-24T05:51:37.0552491Z   EXTRA_BUILD_FLAGS: --use_binskim_compliant_compile_flags --build_wheel --use_webgpu static_plugin --cmake_extra_defines onnxruntime_BUILD_UNIT_TESTS=ON --use_cache
+2026-12-24T05:51:37.0553247Z   PYTHON_PATH_PREFIX: export CCACHE_DIR=/onnxruntime_src/.cache/ccache CCACHE_UMASK=000 && PATH=/opt/python/cp311-cp311/bin:$PATH
+2026-12-24T05:51:37.0553697Z ##[endgroup]
+2026-12-24T05:53:16.6508783Z [1458/2322] Building CXX object CMakeFiles/onnxruntime_providers_webgpu.dir/onnxruntime_src/onnxruntime/core/providers/webgpu/math/subgroup_matrix_pad_b.cc.o
+2026-12-24T05:53:16.7173143Z [1459/2322] Building CXX object CMakeFiles/onnxruntime_providers_webgpu.dir/onnxruntime_src/onnxruntime/core/providers/webgpu/math/subgroup_matrix_gemm.cc.o
+2026-12-24T05:53:17.0319899Z [1460/2322] Building CXX object CMakeFiles/onnxruntime_providers_webgpu.dir/onnxruntime_src/onnxruntime/core/providers/webgpu/math/softmax.cc.o
+2026-12-24T05:53:17.5489542Z [1461/2322] Building CXX object CMakeFiles/onnxruntime_providers_webgpu.dir/onnxruntime_src/onnxruntime/core/providers/webgpu/math/matmul.cc.o
+2026-12-24T05:53:17.5492107Z FAILED: [code=1] CMakeFiles/onnxruntime_providers_webgpu.dir/onnxruntime_src/onnxruntime/core/providers/webgpu/math/matmul.cc.o 
+2026-12-24T05:53:17.5503407Z ccache /opt/rh/gcc-toolset-14/root/usr/bin/c++ -DCPUINFO_SUPPORTED -DCPUINFO_SUPPORTED_PLATFORM=1 -DDAWN_ENABLE_VULKAN=1 -DEIGEN_MPL2_ONLY -DEIGEN_USE_THREADS -DENABLE_DLPACK -DHAS_STRING_VIEW=1 -DONLY_C_LOCALE=0 -DONNX_ML=1 -DONNX_NAMESPACE=onnx -DONNX_USE_LITE_PROTO=1 -DORT_ENABLE_GQA_VALUE_LAYOUT -DORT_ENABLE_STREAM -DORT_PLUGIN_EP_MIN_ORT_VERSION=\"1.24.4\" -DORT_PLUGIN_EP_SKIP_API_MANUAL_INIT=1 -DORT_PLUGIN_EP_STATICALLY_LINKED=1 -DORT_PLUGIN_EP_VERSION=\"1.33.0-dev\" -DORT_USE_EP_API_ADAPTERS=1 -DORT_WEBGPU_STATIC_PLUGIN=1 -DPLATFORM_POSIX -DUSE_1DS_TELEMETRY -DUSE_DX_INTEROP=0 -DUSE_WEBGPU=1 -D_GNU_SOURCE -D__ONNX_DISABLE_STATIC_REGISTRATION -I/onnxruntime_src/include/onnxruntime -I/onnxruntime_src/include/onnxruntime/core/session -I/onnxruntime_src/build/Release/Release -I/onnxruntime_src/onnxruntime -I/onnxruntime_src/build/Release/Release/_deps/dawn-src/include -I/onnxruntime_src/build/Release/Release/_deps/dawn-build/gen/include -I/onnxruntime_src/build/Release/Release/wgsl_generated -I/onnxruntime_src/build/Release/Release/_deps/dawn-src/src/dawn/partition_alloc -I/onnxruntime_src/build/Release/Release/_deps/dawn-src/third_party/vulkan-headers/src/include -I/onnxruntime_src/build/Release/Release/_deps/dawn-src/third_party/vulkan-utility-libraries/src/include -isystem /onnxruntime_src/build/Release/Release/vcpkg_installed/x64-linux/include -DNDEBUG -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=2 -Wp,-D_GLIBCXX_ASSERTIONS -fstack-protector-strong -O3 -pipe -fstack-clash-protection -fcf-protection -ffunction-sections -fdata-sections -O3 -DNDEBUG -std=gnu++20 -fPIC -Wall -Wextra -Wno-deprecated-copy -Wno-nonnull-compare -Wno-interference-size -Wno-maybe-uninitialized -Wno-shadow -Werror -Winvalid-pch -include /onnxruntime_src/build/Release/Release/CMakeFiles/onnxruntime_providers_webgpu.dir/cmake_pch.hxx -MD -MT CMakeFiles/onnxruntime_providers_webgpu.dir/onnxruntime_src/onnxruntime/core/providers/webgpu/math/matmul.cc.o -MF CMakeFiles/onnxruntime_providers_webgpu.dir/onnxruntime_src/onnxruntime/core/providers/webgpu/math/matmul.cc.o.d -o CMakeFiles/onnxruntime_providers_webgpu.dir/onnxruntime_src/onnxruntime/core/providers/webgpu/math/matmul.cc.o -c /onnxruntime_src/onnxruntime/core/providers/webgpu/math/matmul.cc
+2026-12-24T05:53:17.5513531Z In file included from /opt/rh/gcc-toolset-14/root/usr/include/c++/14/string:42,
+2026-12-24T05:53:17.5514576Z                  from /opt/rh/gcc-toolset-14/root/usr/include/c++/14/stdexcept:39,
+2026-12-24T05:53:17.5515142Z                  from /onnxruntime_src/include/onnxruntime/ep/api.h:9,
+2026-12-24T05:53:17.5515697Z                  from /onnxruntime_src/include/onnxruntime/ep/adapters.h:14,
+2026-12-24T05:53:17.5516425Z                  from /onnxruntime_src/build/Release/Release/CMakeFiles/onnxruntime_providers_webgpu.dir/cmake_pch.hxx:5,
+2026-12-24T05:53:17.5517092Z                  from <command-line>:
+2026-12-24T05:53:17.5518767Z In static member function ‘static constexpr std::char_traits<char>::char_type* std::char_traits<char>::copy(char_type*, const char_type*, std::size_t)’,
+2026-12-24T05:53:17.5523495Z     inlined from ‘constexpr std::__cxx11::basic_string<_CharT, _Traits, _Alloc>::basic_string(std::__cxx11::basic_string<_CharT, _Traits, _Alloc>&&) [with _CharT = char; _Traits = std::char_traits<char>; _Alloc = std::allocator<char>]’ at /opt/rh/gcc-toolset-14/root/usr/include/c++/14/bits/basic_string.h:688:23,
+2026-12-24T05:53:17.5526173Z     inlined from ‘constexpr std::__cxx11::basic_string<_CharT, _Traits, _Allocator> std::operator+(__cxx11::basic_string<_CharT, _Traits, _Allocator>&&, const _CharT*) [with _CharT = char; _Traits = char_traits<char>; _Alloc = allocator<char>]’ at /opt/rh/gcc-toolset-14/root/usr/include/c++/14/bits/basic_string.h:3735:43,
+2026-12-24T05:53:17.5528814Z     inlined from ‘virtual onnxruntime::common::Status onnxruntime::webgpu::MatMulPointwiseProgram::GenerateShaderCode(onnxruntime::webgpu::ShaderHelper&) const’ at /onnxruntime_src/onnxruntime/core/providers/webgpu/math/matmul_pointwise.h:57:59:
+2026-12-24T05:53:17.5532202Z /opt/rh/gcc-toolset-14/root/usr/include/c++/14/bits/char_traits.h:427:56: error: ‘void* __builtin_memcpy(void*, const void*, long unsigned int)’ forming offset [32, 40] is out of the bounds [0, 32] of object ‘offset’ with type ‘const std::__cxx11::basic_string<char>’ [-Werror=array-bounds=]
+2026-12-24T05:53:17.5533657Z   427 |         return static_cast<char_type*>(__builtin_memcpy(__s1, __s2, __n));
+2026-12-24T05:53:17.5534174Z       |                                        ~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~
+2026-12-24T05:53:17.5534782Z In file included from /onnxruntime_src/onnxruntime/core/providers/webgpu/math/matmul.cc:10:
+2026-12-24T05:53:17.5536568Z /onnxruntime_src/onnxruntime/core/providers/webgpu/math/matmul_pointwise.h: In member function ‘virtual onnxruntime::common::Status onnxruntime::webgpu::MatMulPointwiseProgram::GenerateShaderCode(onnxruntime::webgpu::ShaderHelper&) const’:
+2026-12-24T05:53:17.5538219Z /onnxruntime_src/onnxruntime/core/providers/webgpu/math/matmul_pointwise.h:57:20: note: ‘offset’ declared here
+2026-12-24T05:53:17.5539330Z    57 |         const auto offset = "(k + " + std::to_string(i) + "u) * columns + col";
+2026-12-24T05:53:17.5539821Z       |                    ^~~~~~
+2026-12-24T05:53:17.5540186Z cc1plus: all warnings being treated as errors
+2026-12-24T05:53:17.7325328Z [1462/2322] Building CXX object CMakeFiles/onnxruntime_providers_webgpu.dir/onnxruntime_src/onnxruntime/core/providers/webgpu/nn/conv2d_spatial_tiled.cc.o
+2026-12-24T05:53:17.9701367Z [1463/2322] Building CXX object CMakeFiles/onnxruntime_providers_webgpu.dir/onnxruntime_src/onnxruntime/core/providers/webgpu/nn/conv3d_naive.cc.o
+2026-12-24T05:53:18.5418663Z [1464/2322] Building CXX object CMakeFiles/onnxruntime_providers_webgpu.dir/onnxruntime_src/onnxruntime/core/providers/webgpu/math/subgroup_matrix_matmul.cc.o
+2026-12-24T05:53:18.7596195Z [1465/2322] Building CXX object CMakeFiles/onnxruntime_providers_webgpu.dir/onnxruntime_src/onnxruntime/core/providers/webgpu/math/einsum.cc.o
+2026-12-24T05:53:18.9395634Z [1466/2322] Building CXX object CMakeFiles/onnxruntime_providers_webgpu.dir/onnxruntime_src/onnxruntime/core/providers/webgpu/nn/conv_utils.cc.o
+2026-12-24T05:53:20.9078519Z [1467/2322] Building CXX object CMakeFiles/onnxruntime_providers_webgpu.dir/onnxruntime_src/onnxruntime/core/providers/webgpu/nn/fuse_utils.cc.o
+2026-12-24T05:53:21.0862160Z [1468/2322] Building CXX object CMakeFiles/onnxruntime_providers_webgpu.dir/onnxruntime_src/onnxruntime/core/providers/webgpu/math/unary_elementwise_ops.cc.o
+2026-12-24T05:53:21.1330248Z [1469/2322] Building CXX object CMakeFiles/onnxruntime_providers_webgpu.dir/onnxruntime_src/onnxruntime/core/providers/webgpu/nn/batch_norm.cc.o
+2026-12-24T05:53:21.2477004Z [1470/2322] Building CXX object CMakeFiles/onnxruntime_providers_webgpu.dir/onnxruntime_src/onnxruntime/core/providers/webgpu/math/top_k.cc.o
+2026-12-24T05:53:21.7443326Z [1471/2322] Building CXX object CMakeFiles/onnxruntime_providers_webgpu.dir/onnxruntime_src/onnxruntime/core/providers/webgpu/nn/conv_backprop.cc.o
+2026-12-24T05:53:21.8632118Z [1472/2322] Building CXX object CMakeFiles/onnxruntime_providers_webgpu.dir/onnxruntime_src/onnxruntime/core/providers/webgpu/nn/conv2d_mm.cc.o
+2026-12-24T05:53:22.0713053Z [1473/2322] Building CXX object CMakeFiles/onnxruntime_providers_webgpu.dir/onnxruntime_src/onnxruntime/core/providers/webgpu/nn/global_average_pool.cc.o
+2026-12-24T05:53:22.2443953Z [1474/2322] Building CXX object CMakeFiles/onnxruntime_providers_webgpu.dir/onnxruntime_src/onnxruntime/core/providers/webgpu/nn/conv_transpose_gemm.cc.o
+2026-12-24T05:53:22.7015584Z [1475/2322] Building CXX object CMakeFiles/onnxruntime_providers_webgpu.dir/onnxruntime_src/onnxruntime/core/providers/webgpu/nn/conv_transpose.cc.o
+2026-12-24T05:53:23.4507119Z [1476/2322] Building CXX object CMakeFiles/onnxruntime_providers_webgpu.dir/onnxruntime_src/onnxruntime/core/providers/webgpu/nn/conv.cc.o
+2026-12-24T05:53:23.4507688Z ninja: build stopped: subcommand failed.
+2026-12-24T05:53:23.4547284Z Traceback (most recent call last):
+2026-12-24T05:53:23.4555215Z   File "/onnxruntime_src/tools/ci_build/build.py", line 2946, in <module>
+2026-12-24T05:53:23.4566366Z Namespace(build_dir='build/Release', config=['Release'], update=False, build=True, clean=False, parallel=0, targets=None, compile_no_warning_as_error=False, build_shared_lib=True, build_apple_framework=False, enable_lto=False, use_cache=True, cache_tool='ccache', use_binskim_compliant_compile_flags=True, cmake_extra_defines=['onnxruntime_BUILD_UNIT_TESTS=ON'], cmake_path='cmake', cmake_generator='Ninja', use_vcpkg=True, use_vcpkg_ms_internal_asset_cache=True, terrapin_retrieval_tool_path=None, skip_submodule_sync=True, skip_pip_install=False, test=False, skip_tests=False, ctest_path='ctest', enable_onnx_tests=False, path_to_protoc_exe=None, cmake_deps_mirror_dir=None, fuzz_testing=False, enable_symbolic_shape_infer_tests=False, skip_onnx_tests=False, skip_winml_tests=False, skip_nodejs_tests=False, ctest_timeout='10800', test_parallel=None, enable_transformers_tool_test=False, build_micro_benchmarks=False, code_coverage=False, enable_training=False, enable_training_apis=False, enable_training_ops=False, enable_nccl=False, nccl_home=None, enable_memory_profile=False, enable_address_sanitizer=False, gen_doc=None, rv64=False, riscv_toolchain_root='', riscv_qemu_path='', android=False, android_abi='arm64-v8a', android_api=27, android_sdk_path='', android_ndk_path='', android_cpp_shared=False, android_run_emulator=False, build_wasm=False, build_wasm_static_lib=False, emsdk_version='4.0.23', enable_wasm_jspi=False, enable_wasm_simd=False, enable_wasm_relaxed_simd=False, enable_wasm_threads=False, disable_wasm_exception_catching=False, enable_wasm_api_exception_catching=False, enable_wasm_exception_throwing_override=True, wasm_run_tests_in_browser=False, enable_wasm_profiling=False, enable_wasm_debug_info=False, wasm_malloc=None, emscripten_settings=[], use_full_protobuf=False, use_mimalloc=False, external_graph_transformer_path=None, use_extensions=False, extensions_overridden_path=None, minimal_build=None, include_ops_by_config=None, enable_reduced_operator_type_support=False, disable_contrib_ops=False, disable_ml_ops=False, disable_generation_ops=False, disable_rtti=False, disable_types=[], disable_exceptions=False, client_package_build=False, enable_session_threadpool_callbacks=False, enable_pybind=False, build_wheel=True, wheel_name_suffix=None, skip_keras_test=False, build_csharp=False, build_nuget=False, msbuild_extra_options=[], build_java=False, build_nodejs=False, build_objc=False, use_cuda=False, cuda_version=None, cuda_home=None, cudnn_home=None, enable_cuda_line_info=False, enable_cuda_nhwc_ops=False, disable_cuda_nhwc_ops=False, enable_cuda_minimal_build=False, nvcc_threads=4, flash_nvcc_threads=-1, enable_nvtx_profile=False, enable_cuda_profiling=False, no_sve=False, no_kleidiai=False, enable_arm_neon_nchwc=False, enable_rvv=False, use_dnnl=False, dnnl_gpu_runtime='', dnnl_opencl_root='', dnnl_aarch64_runtime='', dnnl_acl_root='', use_openvino=None, use_tensorrt=False, use_tensorrt_builtin_parser=True, use_tensorrt_oss_parser=False, tensorrt_home=None, use_dml=False, dml_path='', dml_external_project=False, use_nnapi=False, nnapi_min_api=None, use_coreml=False, use_qnn=None, qnn_home=None, use_snpe=False, snpe_root=None, use_vitisai=False, use_qmx=False, use_rknpu=False, use_cann=False, cann_home=None, use_migraphx=False, migraphx_home=None, rocm_version=None, rocm_home=None, use_webnn=False, use_jsep=False, use_webgpu='static_plugin', use_external_dawn=False, use_dawn_agility_sdk=False, wgsl_template='static', use_xnnpack=False, use_vsinpu=False, use_azure=False, enable_dx_interop=False, enable_lazy_tensor=False, ms_experimental=False, enable_msinternal=False, use_lock_free_queue=False, enable_generic_interface=False, use_telemetry=True, use_telemetry_legacy=False, use_windows_telemetry=False, allow_running_as_root=False, enable_external_custom_op_schemas=False)
+2026-12-24T05:53:23.4576225Z     sys.exit(main())
+2026-12-24T05:53:23.4576416Z              ^^^^^^
+2026-12-24T05:53:23.4576715Z   File "/onnxruntime_src/tools/ci_build/build.py", line 2848, in main
+2026-12-24T05:53:23.4577136Z     build_targets(args, cmake_path, build_dir, configs, num_parallel_jobs, args.targets)
+2026-12-24T05:53:23.4577596Z   File "/onnxruntime_src/tools/ci_build/build.py", line 1537, in build_targets
+2026-12-24T05:53:23.4577929Z     run_subprocess(cmd_args, env=env)
+2026-12-24T05:53:23.4578260Z   File "/onnxruntime_src/tools/ci_build/build.py", line 150, in run_subprocess
+2026-12-24T05:53:23.4578662Z     return run(*args, cwd=cwd, capture_stdout=capture_stdout, shell=shell, env=my_env)
+2026-12-24T05:53:23.4579020Z            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-24T05:53:23.4579348Z   File "/onnxruntime_src/tools/python/util/run.py", line 50, in run
+2026-12-24T05:53:23.4579651Z     completed_process = subprocess.run(
+2026-12-24T05:53:23.4579891Z                         ^^^^^^^^^^^^^^^
+2026-12-24T05:53:23.4580203Z   File "/opt/python/cp311-cp311/lib/python3.11/subprocess.py", line 571, in run
+2026-12-24T05:53:23.4580825Z     raise CalledProcessError(retcode, process.args,
+2026-12-24T05:53:23.4581393Z subprocess.CalledProcessError: Command '['/usr/bin/cmake', '--build', 'build/Release/Release', '--config', 'Release', '--', '-j16']' returned non-zero exit status 1.
+2026-12-24T05:53:24.0129831Z ##[error]Process completed with exit code 1.
+2026-12-24T05:53:24.0136373Z ##[end-action id=build_step.__run;outcome=failure;conclusion=failure;duration_ms=106967]
+2026-12-24T05:53:24.0246550Z Post job cleanup.
+2026-12-24T05:53:24.0302579Z Post job cleanup.
+2026-12-24T05:53:24.0993665Z [command]/usr/bin/git version
+2026-12-24T05:53:24.1032994Z git version 2.43.0
+2026-12-24T05:53:24.1058471Z Temporarily overriding HOME='/usr/local/vss-agent/2.339.1/_work/_temp/f5879670-820c-440e-aa7e-07ccfc1331c2' before making global git config changes
+2026-12-24T05:53:24.1059170Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-24T05:53:24.1062020Z [command]/usr/bin/git config --global --add safe.directory /usr/local/vss-agent/2.339.1/_work/onnxruntime/onnxruntime
+2026-12-24T05:53:24.1091551Z Removing SSH command configuration
+2026-12-24T05:53:24.1095316Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-24T05:53:24.1124900Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-24T05:53:24.1373981Z Removing HTTP extra header
+2026-12-24T05:53:24.1377370Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-24T05:53:24.1717271Z [command]/usr/bin/git config --local --unset includeif.gitdir:/usr/local/vss-agent/2.339.1/_work/onnxruntime/onnxruntime/.git.path \/usr\/local\/vss\-agent\/2\.339\.1\/_work\/_temp\/git\-credentials\-9b5a2f1d\-d36b\-416b\-9b76\-22900440e441\.config
+2026-12-24T05:53:24.1748823Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/usr/local/vss-agent/2.339.1/_work/onnxruntime/onnxruntime/.git/worktrees/*.path
+2026-12-24T05:53:24.1770967Z /usr/local/vss-agent/2.339.1/_work/_temp/git-credentials-9b5a2f1d-d36b-416b-9b76-22900440e441.config
+2026-12-24T05:53:24.1777397Z [command]/usr/bin/git config --local --unset includeif.gitdir:/usr/local/vss-agent/2.339.1/_work/onnxruntime/onnxruntime/.git/worktrees/*.path \/usr\/local\/vss\-agent\/2\.339\.1\/_work\/_temp\/git\-credentials\-9b5a2f1d\-d36b\-416b\-9b76\-22900440e441\.config
+2026-12-24T05:53:24.1806661Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+2026-12-24T05:53:24.1834023Z /github/runner_temp/git-credentials-9b5a2f1d-d36b-416b-9b76-22900440e441.config
+2026-12-24T05:53:24.1839781Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-9b5a2f1d\-d36b\-416b\-9b76\-22900440e441\.config
+2026-12-24T05:53:24.1869762Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-24T05:53:24.1890797Z /github/runner_temp/git-credentials-9b5a2f1d-d36b-416b-9b76-22900440e441.config
+2026-12-24T05:53:24.1896015Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-9b5a2f1d\-d36b\-416b\-9b76\-22900440e441\.config
+2026-12-24T05:53:24.1926225Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-24T05:53:24.2171784Z Removing credentials config '/usr/local/vss-agent/2.339.1/_work/_temp/git-credentials-9b5a2f1d-d36b-416b-9b76-22900440e441.config'
+2026-12-24T05:53:24.2316060Z Cleaning up orphan processes

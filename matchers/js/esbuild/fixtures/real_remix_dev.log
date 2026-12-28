@@ -1,0 +1,65 @@
+valbaca@maxbook hello-grunge % pn dev
+
+> hello-grunge-b2cc@ dev /Users/user/Code/js/hello-grunge
+> remix dev --manual -c "arc sandbox -e testing"
+
+
+ 💿  remix dev
+
+⚠️  Test routes enabled.
+ info  building...
+✘ [ERROR] Build failed with 4 errors:
+node_modules/.pnpm/@architect+functions@8.1.6/node_modules/@architect/functions/src/tables/legacy.js:16:25: ERROR: Could not resolve "@aws-sdk/client-dynamodb"
+node_modules/.pnpm/@architect+functions@8.1.6/node_modules/@architect/functions/src/tables/legacy.js:18:28: ERROR: Could not resolve "@aws-sdk/lib-dynamodb"
+node_modules/.pnpm/@architect+functions@8.1.6/node_modules/@architect/functions/src/tables/legacy.js:24:25: ERROR: Could not resolve "aws-sdk/clients/dynamodb"
+node_modules/.pnpm/@architect+functions@8.1.6/node_modules/@architect/functions/src/tables/legacy.js:57:40: ERROR: Could not resolve "@smithy/node-http-handler" [plugin css-bundle-plugin]
+
+    app/root.tsx:20:30:
+      20 │ import { cssBundleHref } from "@remix-run/css-bundle";
+         ╵                               ~~~~~~~~~~~~~~~~~~~~~~~
+
+  This error came from the "onLoad" callback registered here:
+
+    node_modules/.pnpm/@remix-run+dev@2.12.1_@remix-run+react@2.12.1_react-dom@18.3.1_react@18.3.1__react@18.3.1_typ_roc5sjsp5ppwfghrzndgv6kr4u/node_modules/@remix-run/dev/dist/compiler/plugins/cssBundlePlugin.js:35:12:
+      35 │       build.onLoad({
+         ╵             ~~~~~~
+
+    at setup (/Users/user/Code/js/hello-grunge/node_modules/.pnpm/@remix-run+dev@2.12.1_@remix-run+react@2.12.1_react-dom@18.3.1_react@18.3.1__react@18.3.1_typ_roc5sjsp5ppwfghrzndgv6kr4u/node_modules/@remix-run/dev/dist/compiler/plugins/cssBundlePlugin.js:35:13)
+    at handlePlugins (/Users/user/Code/js/hello-grunge/node_modules/.pnpm/esbuild@0.17.6/node_modules/esbuild/lib/main.js:1279:21)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+
+
+✘ [ERROR] Could not resolve "@aws-sdk/client-dynamodb"
+
+    node_modules/.pnpm/@architect+functions@8.1.6/node_modules/@architect/functions/src/tables/legacy.js:16:25:
+      16 │     let dynamo = require('@aws-sdk/client-dynamodb')
+         ╵                          ~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+  You can mark the path "@aws-sdk/client-dynamodb" as external to exclude it from the bundle, which will remove this error. You can also surround this "require" call with a try/catch block to handle this failure at run-time instead of bundle-time.
+
+
+✘ [ERROR] Could not resolve "@aws-sdk/lib-dynamodb"
+
+    node_modules/.pnpm/@architect+functions@8.1.6/node_modules/@architect/functions/src/tables/legacy.js:18:28:
+      18 │     let docclient = require('@aws-sdk/lib-dynamodb')
+         ╵                             ~~~~~~~~~~~~~~~~~~~~~~~
+
+  You can mark the path "@aws-sdk/lib-dynamodb" as external to exclude it from the bundle, which will remove this error. You can also surround this "require" call with a try/catch block to handle this failure at run-time instead of bundle-time.
+
+
+✘ [ERROR] Could not resolve "aws-sdk/clients/dynamodb"
+
+    node_modules/.pnpm/@architect+functions@8.1.6/node_modules/@architect/functions/src/tables/legacy.js:24:25:
+      24 │     let dynamo = require('aws-sdk/clients/dynamodb')
+         ╵                          ~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+  You can mark the path "aws-sdk/clients/dynamodb" as external to exclude it from the bundle, which will remove this error. You can also surround this "require" call with a try/catch block to handle this failure at run-time instead of bundle-time.
+
+
+✘ [ERROR] Could not resolve "@smithy/node-http-handler"
+
+    node_modules/.pnpm/@architect+functions@8.1.6/node_modules/@architect/functions/src/tables/legacy.js:57:40:
+      57 │       let { NodeHttpHandler } = require('@smithy/node-http-handler')
+         ╵                                         ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+  You can mark the path "@smithy/node-http-handler" as external to exclude it from the bundle, which will remove this error. You can also surround this "require" call with a try/catch block to handle this failure at run-time instead of bundle-time.

@@ -1,0 +1,152 @@
+﻿2026-12-24T07:19:57.0288437Z Current runner version: '2.338.0'
+2026-12-24T07:19:57.0372824Z Runner name: 'depot-snj9v0xm4j'
+2026-12-24T07:19:57.0373704Z Runner group name: 'default'
+2026-12-24T07:19:57.0374374Z Machine name: 'depot-machine'
+2026-12-24T07:19:57.0376039Z ##[group]GITHUB_TOKEN Permissions
+2026-12-24T07:19:57.0377458Z Contents: read
+2026-12-24T07:19:57.0378063Z Metadata: read
+2026-12-24T07:19:57.0378706Z ##[endgroup]
+2026-12-24T07:19:57.0379246Z Secret source: Actions
+2026-12-24T07:19:57.0379870Z Cache mode: write
+2026-12-24T07:19:57.0381876Z Prepare workflow directory
+2026-12-24T07:19:57.0580312Z Prepare all required actions
+2026-12-24T07:19:57.0623516Z Getting action download info
+2026-12-24T07:19:57.1614979Z Download action repository 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+2026-12-24T07:19:57.6526754Z Download action repository 'actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9' (SHA:55cc8345863c7cc4c66a329aec7e433d2d1c52a9)
+2026-12-24T07:19:58.1582530Z Complete job name: lint
+2026-12-24T07:19:58.2583564Z ##[group]Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+2026-12-24T07:19:58.2585474Z with:
+2026-12-24T07:19:58.2586225Z   fetch-depth: 2
+2026-12-24T07:19:58.2586993Z   persist-credentials: false
+2026-12-24T07:19:58.2587817Z   repository: coder/coder
+2026-12-24T07:19:58.2593272Z   token: ***
+2026-12-24T07:19:58.2593987Z   ssh-strict: true
+2026-12-24T07:19:58.2594715Z   ssh-user: git
+2026-12-24T07:19:58.2595416Z   clean: true
+2026-12-24T07:19:58.2596152Z   sparse-checkout-cone-mode: true
+2026-12-24T07:19:58.2596997Z   fetch-tags: false
+2026-12-24T07:19:58.2597727Z   show-progress: true
+2026-12-24T07:19:58.2598585Z   lfs: false
+2026-12-24T07:19:58.2599297Z   submodules: false
+2026-12-24T07:19:58.2600034Z   set-safe-directory: true
+2026-12-24T07:19:58.2600852Z   allow-unsafe-pr-checkout: false
+2026-12-24T07:19:58.2601803Z ##[endgroup]
+2026-12-24T07:20:02.4463260Z Syncing repository: coder/coder
+2026-12-24T07:20:02.4466001Z ##[group]Getting Git version info
+2026-12-24T07:20:02.4466742Z Working directory is '/home/runner/work/coder/coder'
+2026-12-24T07:20:02.4467522Z [command]/usr/bin/git version
+2026-12-24T07:20:02.7583185Z git version 2.55.0
+2026-12-24T07:20:02.7600381Z ##[endgroup]
+2026-12-24T07:20:02.7607536Z Temporarily overriding HOME='/home/runner/work/_temp/6c9cad73-2c68-4b8a-b1f0-ea2fd0c35437' before making global git config changes
+2026-12-24T07:20:02.7609024Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-24T07:20:02.7611615Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/coder/coder
+2026-12-24T07:20:02.7631391Z Deleting the contents of '/home/runner/work/coder/coder'
+2026-12-24T07:20:02.7633018Z ##[group]Determining repository object format
+2026-12-24T07:20:02.7633748Z ##[endgroup]
+2026-12-24T07:20:09.0264962Z ##[group]Run ./.github/actions/setup-mise
+2026-12-24T07:20:09.0329392Z ##[group]Run set -euo pipefail
+2026-12-24T07:20:09.0499131Z ##[group]Run set -euo pipefail
+2026-12-24T07:20:09.0586106Z ##[group]Run set -euo pipefail
+2026-12-24T07:20:09.0961349Z ##[group]Run actions/cache/restore@27d5ce7f107fe9357f9df03efb73ab90386fccae
+2026-12-24T07:20:10.9574468Z ##[group]Run jdx/mise-action@3277a0f272901982804abc53abd93520db809be4
+2026-12-24T07:20:11.3074511Z ##[group]Running mise --version
+2026-12-24T07:20:11.3201388Z ##[group]Running mise install --locked go node pnpm helm aqua:crate-ci/typos
+2026-12-24T07:20:11.4655696Z ##[group]Running mise ls
+2026-12-24T07:20:11.6857360Z ##[group]Run ./.github/actions/pnpm-install
+2026-12-24T07:20:11.6869669Z ##[group]Run set -euo pipefail
+2026-12-24T07:20:11.7171827Z ##[group]Run actions/cache/restore@27d5ce7f107fe9357f9df03efb73ab90386fccae
+2026-12-24T07:20:13.0703555Z ##[group]Run ./scripts/pnpm_install.sh
+2026-12-24T07:20:13.3432054Z ##[group]Run ${GITHUB_WORKSPACE}/scripts/pnpm_install.sh
+2026-12-24T07:20:14.9220652Z ##[group]Run ./.github/scripts/retry.sh -- mise install --locked go:github.com/golangci/golangci-lint/v2/cmd/golangci-lint go:github.com/rhysd/actionlint/cmd/actionlint
+2026-12-24T07:20:15.3535496Z ##[group]Run dir=$(golangci-lint cache status | awk '/Dir/ { print $2 }')
+2026-12-24T07:20:17.1938642Z ##[group]Run actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+2026-12-24T07:20:17.3360291Z ##[group]Run typos --config .github/workflows/typos.toml
+2026-12-24T07:20:17.5727727Z ##[group]Run helm version --short
+2026-12-24T07:20:17.6096615Z ##[group]Run ./.github/scripts/retry.sh --timeout 120 -- go mod download
+2026-12-24T07:20:23.6615845Z ##[group]Run make --output-sync=line -j"$(nproc)" lint
+2026-12-24T07:20:23.6616496Z [36;1mmake --output-sync=line -j"$(nproc)" lint[0m
+2026-12-24T07:20:23.6631611Z shell: /usr/bin/bash -e {0}
+2026-12-24T07:20:23.6631815Z env:
+2026-12-24T07:20:23.6631997Z   MISE_DATA_DIR: /home/runner/work/_temp/mise-data
+2026-12-24T07:20:23.6632191Z   MISE_LOG_LEVEL: info
+2026-12-24T07:20:23.6632372Z   MISE_TRUSTED_CONFIG_PATHS: /home/runner/work/coder/coder
+2026-12-24T07:20:23.6632568Z   MISE_YES: 1
+2026-12-24T07:20:23.6632728Z   LINT_CACHE_DIR: /home/runner/.cache/golangci-lint
+2026-12-24T07:20:23.6632995Z   GO_LINT_NEW_CODE_BASE: HEAD^1
+2026-12-24T07:20:23.6633158Z ##[endgroup]
+2026-12-24T07:20:23.9449381Z 
+2026-12-24T07:20:23.9450315Z INFO(version.sh): It appears you've checked out a fork or shallow clone of Coder.
+2026-12-24T07:20:23.9450666Z INFO(version.sh): By default GitHub does not include tags when forking.
+2026-12-24T07:20:23.9450976Z INFO(version.sh): We will use the default version 2.0.0 for this build.
+2026-12-24T07:20:23.9451297Z INFO(version.sh): To pull tags from upstream, use the following commands:
+2026-12-24T07:20:23.9451606Z INFO(version.sh):   - git remote add upstream https://github.com/coder/coder.git
+2026-12-24T07:20:23.9451853Z INFO(version.sh):   - git fetch upstream
+2026-12-24T07:20:23.9451984Z 
+2026-12-24T07:20:24.3441227Z make[1]: warning: jobserver unavailable: using -j1.  Add '+' to parent make rule.
+2026-12-24T07:20:24.3442350Z make[1]: Entering directory '/home/runner/work/coder/coder/helm'
+2026-12-24T07:20:24.3444225Z make[1]: Leaving directory '/home/runner/work/coder/coder/helm'
+2026-12-24T07:20:24.3444738Z make[1]: Entering directory '/home/runner/work/coder/coder/helm'
+2026-12-24T07:20:24.3445066Z helm dependency update --skip-refresh coder/
+2026-12-24T07:20:24.3445373Z helm lint --strict --set coder.image.tag=v0.0.1 coder/
+2026-12-24T07:20:24.3445673Z Saving 1 charts
+2026-12-24T07:20:24.3445895Z Deleting outdated charts
+2026-12-24T07:20:24.3446136Z ==> Linting coder/
+2026-12-24T07:20:24.3446311Z 
+2026-12-24T07:20:24.3446476Z 1 chart(s) linted, 0 chart(s) failed
+2026-12-24T07:20:24.3461326Z helm dependency update --skip-refresh provisioner/
+2026-12-24T07:20:24.3461773Z helm lint --strict --set coder.image.tag=v0.0.1 provisioner/
+2026-12-24T07:20:24.3462072Z Saving 1 charts
+2026-12-24T07:20:24.3462300Z Deleting outdated charts
+2026-12-24T07:20:24.3462536Z ==> Linting provisioner/
+2026-12-24T07:20:24.3462734Z 
+2026-12-24T07:20:24.3462895Z 1 chart(s) linted, 0 chart(s) failed
+2026-12-24T07:20:24.3463163Z helm dependency update --skip-refresh ai-gateway/
+2026-12-24T07:20:24.3463437Z helm lint --strict \
+2026-12-24T07:20:24.3463706Z 	--set coder.image.tag=v0.0.1 \
+2026-12-24T07:20:34.4577483Z OK: no emdash or endash characters found.
+2026-12-24T07:20:37.2389423Z --- check documented experiment keys
+2026-12-24T07:20:38.2464365Z # still waiting for GOCACHEPROG /usr/local/bin/depot ...
+2026-12-24T07:21:34.8701458Z $ pnpm run lint:check && pnpm run lint:types && pnpm run lint:circular-deps && pnpm run lint:compiler && pnpm run lint:sentence-case && knip
+2026-12-24T07:21:34.8702654Z $ biome lint --error-on-warnings . && pnpm run lint:oxlint
+2026-12-24T07:21:34.8702967Z Checked 193 files in 41ms. No fixes applied.
+2026-12-24T07:21:34.8703167Z $ oxlint --deny-warnings
+2026-12-24T07:21:34.8703346Z $ tsc -p .
+2026-12-24T07:21:34.8703510Z $ dpdm --no-tree --no-warning -T ./src/App.tsx
+2026-12-24T07:21:34.8703834Z - Start analyzing dependencies...
+2026-12-24T07:21:34.8704258Z ✔ [1405/1405] Analyze done!
+2026-12-24T07:21:34.8704437Z $ node scripts/check-compiler.mjs
+2026-12-24T07:21:34.8704622Z $ node scripts/check-sentence-case.mjs
+2026-12-24T07:21:34.8704807Z Found 0 warnings and 0 errors.
+2026-12-24T07:21:34.8768355Z Finished in 1.6s on 2521 files with 243 rules using 8 threads.
+2026-12-24T07:21:34.8784065Z • Circular Dependencies
+2026-12-24T07:21:34.8793608Z   ✅ Congratulations, no circular dependency was found in your project.
+2026-12-24T07:21:34.8827850Z 
+2026-12-24T07:21:34.8857724Z 
+2026-12-24T07:21:34.8877883Z Total: 752 functions compiled across 467 files
+2026-12-24T07:21:34.8902844Z Files with diagnostics: 0
+2026-12-24T07:21:34.8932755Z 
+2026-12-24T07:21:34.8933968Z ✓ All files compile cleanly.
+2026-12-24T07:23:08.7033870Z 0 issues.
+2026-12-24T07:23:09.1704486Z 0 issues.
+2026-12-24T07:23:09.1723138Z ##[error]Process completed with exit code 2.
+2026-12-24T07:23:09.1801637Z Post job cleanup.
+2026-12-24T07:23:09.1859344Z Post job cleanup.
+2026-12-24T07:23:09.1861358Z ##[start-action display=Install mise tools;id=__3d1501cd-6244-4208-b574-0f254189d9fe.__jdx_mise-action]
+2026-12-24T07:23:09.1907000Z Post job cleanup.
+2026-12-24T07:23:09.2913171Z ##[end-action id=__3d1501cd-6244-4208-b574-0f254189d9fe.__jdx_mise-action;outcome=success;conclusion=success;duration_ms=105]
+2026-12-24T07:23:09.2947635Z Post job cleanup.
+2026-12-24T07:23:09.3453463Z [command]/usr/bin/git version
+2026-12-24T07:23:09.3472640Z git version 2.55.0
+2026-12-24T07:23:09.3488823Z Temporarily overriding HOME='/home/runner/work/_temp/352af7ec-8c44-40e2-93ab-1285b7893c74' before making global git config changes
+2026-12-24T07:23:09.3489511Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-24T07:23:09.3491660Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/coder/coder
+2026-12-24T07:23:09.3504818Z Removing SSH command configuration
+2026-12-24T07:23:09.3507957Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-24T07:23:09.3522069Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-24T07:23:09.3624060Z Removing HTTP extra header
+2026-12-24T07:23:09.3626452Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-24T07:23:09.3640071Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-24T07:23:09.3735199Z Removing includeIf entries pointing to credentials config files
+2026-12-24T07:23:09.3738488Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-24T07:23:09.3755337Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-24T07:23:09.3927204Z Cleaning up orphan processes

@@ -1,0 +1,110 @@
+﻿2026-12-24T05:17:11.2174457Z Current runner version: '2.338.2'
+2026-12-24T05:17:11.2193161Z ##[group]Runner Image Provisioner
+2026-12-24T05:17:11.2193830Z Hosted Compute Agent
+2026-12-24T05:17:11.2194236Z Version: 20261207.648
+2026-12-24T05:17:11.2194661Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+2026-12-24T05:17:11.2195181Z Build Date: 2026-12-07T12:11:09Z
+2026-12-24T05:17:11.2195720Z Worker ID: {046f157b-8aa6-4131-9ba0-e8c9ce1fbb85}
+2026-12-24T05:17:11.2196271Z Region: eastus
+2026-12-24T05:17:11.2196684Z Cloud: Azure
+2026-12-24T05:17:11.2197069Z ##[endgroup]
+2026-12-24T05:17:11.2198041Z ##[group]Operating System
+2026-12-24T05:17:11.2198460Z Ubuntu
+2026-12-24T05:17:11.9340354Z ##[group]Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+2026-12-24T05:17:11.9353354Z ##[endgroup]
+2026-12-24T05:17:14.5574263Z ##[group]Run actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+2026-12-24T05:17:14.5578974Z ##[endgroup]
+2026-12-24T05:17:27.2955085Z ##[group]Run yarn install --frozen-lockfile
+2026-12-24T05:17:27.2955514Z [36;1myarn install --frozen-lockfile[0m
+2026-12-24T05:17:27.3395033Z shell: /usr/bin/bash -e {0}
+2026-12-24T05:17:27.3395445Z env:
+2026-12-24T05:17:27.3395739Z   TZ: /usr/share/zoneinfo/America/Los_Angeles
+2026-12-24T05:17:27.3396032Z   SEGMENT_DOWNLOAD_TIMEOUT_MINS: 1
+2026-12-24T05:17:27.3396330Z   ELECTRON_SKIP_BINARY_DOWNLOAD: 1
+2026-12-24T05:17:27.3396615Z ##[endgroup]
+2026-12-24T05:17:48.1749363Z ##[group]Run yarn test --ci --release-channel=experimental --env=development
+2026-12-24T05:17:48.1750014Z [36;1myarn test --ci --release-channel=experimental --env=development[0m
+2026-12-24T05:17:48.1768980Z shell: /usr/bin/bash -e {0}
+2026-12-24T05:17:48.1769234Z env:
+2026-12-24T05:17:48.1769555Z   TZ: /usr/share/zoneinfo/America/Los_Angeles
+2026-12-24T05:17:48.1769877Z   SEGMENT_DOWNLOAD_TIMEOUT_MINS: 1
+2026-12-24T05:17:48.1770147Z ##[endgroup]
+2026-12-24T05:17:48.2789952Z yarn run v1.22.22
+2026-12-24T05:17:48.2951111Z $ node ./scripts/jest/jest-cli.js --ci --release-channel=experimental --env=development
+2026-12-24T05:17:58.8372288Z PASS packages/react-reconciler/src/__tests__/ReactHooksWithNoopRenderer-test.js (9.307 s)
+2026-12-24T05:18:04.2534392Z PASS packages/react-client/src/__tests__/ReactFlight-test.js (5.408 s)
+2026-12-24T05:18:11.4105802Z PASS packages/react-refresh/src/__tests__/ReactFresh-test.js (6.861 s)
+2026-12-24T05:18:15.5954326Z PASS packages/react-dom/src/__tests__/ReactDOMServerPartialHydration-test.internal.js
+2026-12-24T05:18:22.7831922Z PASS packages/react-dom/src/__tests__/ReactDOMComponent-test.js (7.142 s)
+2026-12-24T05:18:27.3120705Z PASS packages/react-dom/src/__tests__/ReactDOMFragmentRefs-test.js
+2026-12-24T05:18:28.7137360Z PASS packages/react-dom/src/__tests__/ReactDOMFloat-test.js (38.495 s)
+2026-12-24T05:18:33.4548451Z PASS packages/react-reconciler/src/__tests__/ReactSuspenseWithNoopRenderer-test.js
+2026-12-24T05:18:36.4039985Z PASS packages/react-dom/src/events/__tests__/DOMPluginEventSystem-test.internal.js (9.079 s)
+2026-12-24T05:18:38.4444026Z PASS packages/react-dom/src/__tests__/ReactDOMFizzServer-test.js (48.284 s)
+2026-12-24T05:18:42.5013654Z FAIL packages/react-server/src/__tests__/ReactFlightAsyncDebugInfo-test.js (9.036 s)
+2026-12-24T05:18:42.5043713Z   ● ReactFlightAsyncDebugInfo › does not lose I/O debug info when intermediate promises are garbage collected
+2026-12-24T05:18:42.5072447Z 
+2026-12-24T05:18:42.5103105Z     thrown: "Exceeded timeout of 5000 ms for a test.
+2026-12-24T05:18:42.5133644Z     Add a timeout value to this test to increase the timeout, if this is a long-running test. See https://jestjs.io/docs/api#testname-fn-timeout."
+2026-12-24T05:18:42.5142422Z 
+2026-12-24T05:18:42.5144845Z     [0m [90m 3832 |[39m   })[33m;[39m
+2026-12-24T05:18:42.5145526Z      [90m 3833 |[39m
+2026-12-24T05:18:42.5146623Z     [31m[1m>[22m[39m[90m 3834 |[39m   it([32m'does not lose I/O debug info when intermediate promises are garbage collected'[39m[33m,[39m [36masync[39m () [33m=>[39m {
+2026-12-24T05:18:42.5147594Z      [90m      |[39m   [31m[1m^[22m[39m
+2026-12-24T05:18:42.5148498Z      [90m 3835 |[39m     [90m// Get a handle on the garbage collector without running the test with --expose-gc.[39m
+2026-12-24T05:18:42.5150511Z      [90m 3836 |[39m     [36mconst[39m v8 [33m=[39m require([32m'v8'[39m)[33m;[39m
+2026-12-24T05:18:42.5151417Z      [90m 3837 |[39m     [36mconst[39m vm [33m=[39m require([32m'vm'[39m)[33m;[39m[0m
+2026-12-24T05:20:53.5813754Z PASS packages/react-native-renderer/src/__tests__/ReactNativeError-test.internal.js
+2026-12-24T05:20:53.5907464Z PASS packages/react/src/__tests__/React-hooks-arity.js
+2026-12-24T05:20:53.6646454Z PASS scripts/babel/__tests__/transform-lazy-jsx-import-test.js
+2026-12-24T05:20:53.7117675Z PASS packages/react-dom/src/client/__tests__/dangerouslySetInnerHTML-test.js
+2026-12-24T05:20:53.7613552Z PASS packages/shared/__tests__/ReactSymbols-test.internal.js
+2026-12-24T05:20:53.7962969Z PASS packages/react-dom/src/__tests__/findDOMNodeFB-test.js
+2026-12-24T05:20:53.8272811Z PASS packages/shared/__tests__/ReactDOMFrameScheduling-test.js
+2026-12-24T05:20:53.8803682Z PASS packages/react-dom/src/__tests__/ReactDOMInReactServer-test.js
+2026-12-24T05:20:53.8804355Z PASS packages/react-test-renderer/__tests__/shallow-test.js
+2026-12-24T05:20:57.3405718Z PASS packages/react/src/__tests__/ReactClassEquivalence-test.js (6.575 s)
+2026-12-24T05:20:57.8077262Z 
+2026-12-24T05:20:57.8078249Z Summary of all failing tests
+2026-12-24T05:20:57.8083007Z FAIL packages/react-server/src/__tests__/ReactFlightAsyncDebugInfo-test.js (9.036 s)
+2026-12-24T05:20:57.8090099Z   ● ReactFlightAsyncDebugInfo › does not lose I/O debug info when intermediate promises are garbage collected
+2026-12-24T05:20:57.8090464Z 
+2026-12-24T05:20:57.8090859Z     thrown: "Exceeded timeout of 5000 ms for a test.
+2026-12-24T05:20:57.8091467Z     Add a timeout value to this test to increase the timeout, if this is a long-running test. See https://jestjs.io/docs/api#testname-fn-timeout."
+2026-12-24T05:20:57.8091863Z 
+2026-12-24T05:20:57.8092171Z     [0m [90m 3832 |[39m   })[33m;[39m
+2026-12-24T05:20:57.8092659Z      [90m 3833 |[39m
+2026-12-24T05:20:57.8093483Z     [31m[1m>[22m[39m[90m 3834 |[39m   it([32m'does not lose I/O debug info when intermediate promises are garbage collected'[39m[33m,[39m [36masync[39m () [33m=>[39m {
+2026-12-24T05:20:57.8094388Z      [90m      |[39m   [31m[1m^[22m[39m
+2026-12-24T05:20:57.8095118Z      [90m 3835 |[39m     [90m// Get a handle on the garbage collector without running the test with --expose-gc.[39m
+2026-12-24T05:20:57.8095833Z      [90m 3836 |[39m     [36mconst[39m v8 [33m=[39m require([32m'v8'[39m)[33m;[39m
+2026-12-24T05:20:57.8096505Z      [90m 3837 |[39m     [36mconst[39m vm [33m=[39m require([32m'vm'[39m)[33m;[39m[0m
+2026-12-24T05:20:57.8096927Z 
+2026-12-24T05:20:57.8098377Z       at packages/react-server/src/__tests__/ReactFlightAsyncDebugInfo-test.js:3834:3
+2026-12-24T05:20:57.8099655Z       at Object.<anonymous> (packages/react-server/src/__tests__/ReactFlightAsyncDebugInfo-test.js:36:1)
+2026-12-24T05:20:57.8100493Z 
+2026-12-24T05:20:57.8100620Z 
+2026-12-24T05:20:57.8100974Z Test Suites: 1 failed, 332 passed, 333 total
+2026-12-24T05:20:57.8101553Z Tests:       1 failed, 35 skipped, 7388 passed, 7424 total
+2026-12-24T05:20:57.8102357Z Snapshots:   301 passed, 301 total
+2026-12-24T05:20:57.8102851Z Time:        188.733 s
+2026-12-24T05:20:57.8103413Z Ran all test suites.
+2026-12-24T05:20:57.8345973Z error Command failed with exit code 1.
+2026-12-24T05:20:57.8346660Z info Visit https://yarnpkg.com/en/docs/cli/run for documentation about this command.
+2026-12-24T05:20:57.8438752Z ##[error]Process completed with exit code 1.
+2026-12-24T05:20:57.8554958Z Post job cleanup.
+2026-12-24T05:20:57.9165982Z [command]/usr/bin/git version
+2026-12-24T05:20:57.9193174Z git version 2.56.1
+2026-12-24T05:20:57.9216119Z Temporarily overriding HOME='/home/runner/work/_temp/c47f543b-153a-4e7f-aa45-3b3318bf863c' before making global git config changes
+2026-12-24T05:20:57.9217402Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-24T05:20:57.9220004Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/react/react
+2026-12-24T05:20:57.9240859Z Removing SSH command configuration
+2026-12-24T05:20:57.9245573Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-24T05:20:57.9269431Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-24T05:20:57.9465287Z Removing HTTP extra header
+2026-12-24T05:20:57.9469407Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-24T05:20:57.9492897Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-24T05:20:57.9668180Z Removing includeIf entries pointing to credentials config files
+2026-12-24T05:20:57.9672756Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-24T05:20:57.9692995Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-24T05:20:57.9980551Z Cleaning up orphan processes

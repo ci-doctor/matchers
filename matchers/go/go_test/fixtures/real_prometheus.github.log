@@ -1,0 +1,109 @@
+﻿2026-12-23T05:47:53.0473470Z Current runner version: '2.338.2'
+2026-12-23T05:47:53.0498868Z ##[group]Runner Image Provisioner
+2026-12-23T05:47:53.0499831Z Hosted Compute Agent
+2026-12-23T05:47:53.0500627Z Version: 20261207.648
+2026-12-23T05:47:53.0501309Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+2026-12-23T05:47:53.0502063Z Build Date: 2026-12-07T12:11:09Z
+2026-12-23T05:47:53.0502718Z Worker ID: {589f82f2-a29d-4c35-9fa4-92e31d7a363a}
+2026-12-23T05:47:53.0503476Z Region: westus
+2026-12-23T05:47:53.0504004Z Cloud: Azure
+2026-12-23T05:47:53.0504555Z ##[endgroup]
+2026-12-23T05:47:53.0506067Z ##[group]Operating System
+2026-12-23T05:47:53.0506719Z Ubuntu
+2026-12-23T05:48:13.5258669Z ##[group]Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+2026-12-23T05:48:13.5266039Z ##[endgroup]
+2026-12-23T05:48:15.5684713Z ##[group]Run prometheus/promci-setup@55bd31fe92710532260eb57c554f2697363285c5
+2026-12-23T05:48:15.5686756Z ##[endgroup]
+2026-12-23T05:48:15.5808935Z ##[group]Run echo "build=$(go env GOCACHE)" >> "$GITHUB_OUTPUT"
+2026-12-23T05:48:15.5814413Z ##[endgroup]
+2026-12-23T05:48:15.8615473Z ##[group]Run actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+2026-12-23T05:48:15.8618245Z ##[endgroup]
+2026-12-23T05:49:20.3033586Z ##[group]Run ratio=0.8
+2026-12-23T05:49:20.3037945Z ##[endgroup]
+2026-12-23T05:49:20.3709919Z ##[group]Run echo "GOMEMLIMIT=${GOMEMLIMIT}"
+2026-12-23T05:49:20.3711906Z ##[endgroup]
+2026-12-23T05:49:20.4344920Z ##[group]Run make promu
+2026-12-23T05:49:20.4345321Z [36;1mmake promu[0m
+2026-12-23T05:49:20.4345849Z shell: bash --noprofile --norc -e -o pipefail {0}
+2026-12-23T05:49:20.4346274Z env:
+2026-12-23T05:49:20.4346627Z   GOMEMLIMIT: 13093277KiB
+2026-12-23T05:49:20.4346944Z ##[endgroup]
+2026-12-23T05:49:20.9362862Z ##[group]Run go test --tags=dedupelabels ./...
+2026-12-23T05:49:20.9363274Z [36;1mgo test --tags=dedupelabels ./...[0m
+2026-12-23T05:49:20.9364411Z shell: sh -e {0}
+2026-12-23T05:49:20.9364632Z env:
+2026-12-23T05:49:20.9364835Z   GOMEMLIMIT: 13093277KiB
+2026-12-23T05:49:20.9365084Z ##[endgroup]
+2026-12-23T05:51:03.3835313Z ok  	github.com/prometheus/prometheus/discovery/targetgroup	(cached)
+2026-12-23T05:51:03.3836080Z ok  	github.com/prometheus/prometheus/discovery/triton	(cached)
+2026-12-23T05:51:03.3836825Z ok  	github.com/prometheus/prometheus/discovery/uyuni	(cached)
+2026-12-23T05:51:03.3837347Z ok  	github.com/prometheus/prometheus/discovery/vultr	(cached)
+2026-12-23T05:51:03.3838017Z ok  	github.com/prometheus/prometheus/discovery/xds	(cached)
+2026-12-23T05:51:03.3839004Z ok  	github.com/prometheus/prometheus/discovery/zookeeper	(cached)
+2026-12-23T05:51:03.3839845Z ok  	github.com/prometheus/prometheus/documentation/examples/custom-sd/adapter	(cached)
+2026-12-23T05:51:03.3842265Z ?   	github.com/prometheus/prometheus/documentation/examples/custom-sd/adapter-usage	[no test files]
+2026-12-23T05:51:03.3843233Z ?   	github.com/prometheus/prometheus/model/exemplar	[no test files]
+2026-12-23T05:51:03.3844061Z ok  	github.com/prometheus/prometheus/model/histogram	(cached)
+2026-12-23T05:51:03.3844856Z ok  	github.com/prometheus/prometheus/model/labels	(cached)
+2026-12-23T05:51:03.3846040Z ok  	github.com/prometheus/prometheus/model/metadata	(cached)
+2026-12-23T05:51:03.3846547Z ok  	github.com/prometheus/prometheus/model/relabel	(cached)
+2026-12-23T05:51:03.3847093Z ok  	github.com/prometheus/prometheus/model/rulefmt	0.045s
+2026-12-23T05:51:03.3847594Z --- FAIL: TestOpenMetricsParse_StartTimestampReuseAndAllocs (0.00s)
+2026-12-23T05:51:03.3848320Z     openmetricsparse_test.go:1421: 
+2026-12-23T05:51:03.3849150Z         	Error Trace:	/__w/prometheus/prometheus/model/textparse/openmetricsparse_test.go:1421
+2026-12-23T05:51:03.3849782Z         	Error:      	Should be zero, but was 1
+2026-12-23T05:51:03.3850574Z         	Test:       	TestOpenMetricsParse_StartTimestampReuseAndAllocs
+2026-12-23T05:51:03.3850928Z FAIL
+2026-12-23T05:51:03.3851344Z FAIL	github.com/prometheus/prometheus/model/textparse	0.508s
+2026-12-23T05:51:03.3852032Z ?   	github.com/prometheus/prometheus/model/timestamp	[no test files]
+2026-12-23T05:51:03.3852565Z ?   	github.com/prometheus/prometheus/model/value	[no test files]
+2026-12-23T05:51:03.3853083Z ok  	github.com/prometheus/prometheus/notifier	(cached)
+2026-12-23T05:51:03.3853486Z ?   	github.com/prometheus/prometheus/plugins	[no test files]
+2026-12-23T05:51:03.3854131Z ?   	github.com/prometheus/prometheus/prompb	[no test files]
+2026-12-23T05:51:03.3854996Z ok  	github.com/prometheus/prometheus/prompb/io/prometheus/client	(cached)
+2026-12-23T05:51:03.3855979Z ok  	github.com/prometheus/prometheus/prompb/io/prometheus/write/v2	(cached)
+2026-12-23T05:51:03.3856861Z ok  	github.com/prometheus/prometheus/prompb/rwcommon	(cached)
+2026-12-23T05:51:03.3857530Z ok  	github.com/prometheus/prometheus/promql	(cached)
+2026-12-23T05:51:03.3858163Z ok  	github.com/prometheus/prometheus/promql/parser	(cached)
+2026-12-23T05:51:03.3858926Z ?   	github.com/prometheus/prometheus/promql/parser/posrange	[no test files]
+2026-12-23T05:51:03.3859755Z ok  	github.com/prometheus/prometheus/promql/promqltest	(cached)
+2026-12-23T05:51:03.3860797Z ?   	github.com/prometheus/prometheus/promql/promqltest/cmd/migrate	[no test files]
+2026-12-23T05:51:03.3861716Z ok  	github.com/prometheus/prometheus/rules	26.421s
+2026-12-23T05:51:03.3862312Z ok  	github.com/prometheus/prometheus/schema	(cached)
+2026-12-23T05:51:03.3862974Z ok  	github.com/prometheus/prometheus/scrape	32.158s
+2026-12-23T05:51:03.3863604Z ok  	github.com/prometheus/prometheus/storage	(cached)
+2026-12-23T05:51:03.3864262Z ok  	github.com/prometheus/prometheus/storage/remote	38.088s
+2026-12-23T05:51:03.3865014Z ok  	github.com/prometheus/prometheus/storage/remote/azuread	4.021s
+2026-12-23T05:51:03.3865902Z ok  	github.com/prometheus/prometheus/storage/remote/googleiam	(cached)
+2026-12-23T05:51:03.3867040Z ok  	github.com/prometheus/prometheus/storage/remote/otlptranslator/prometheusremotewrite	(cached)
+2026-12-23T05:51:36.6281093Z ok  	github.com/prometheus/prometheus/util/stats	(cached)
+2026-12-23T05:51:36.6281660Z ok  	github.com/prometheus/prometheus/util/strutil	(cached)
+2026-12-23T05:51:36.6282448Z ?   	github.com/prometheus/prometheus/util/testrecord	[no test files]
+2026-12-23T05:51:36.6282963Z ok  	github.com/prometheus/prometheus/util/teststorage	(cached)
+2026-12-23T05:51:36.6283421Z ?   	github.com/prometheus/prometheus/util/testutil	[no test files]
+2026-12-23T05:51:36.6283967Z ok  	github.com/prometheus/prometheus/util/testwal	(cached)
+2026-12-23T05:51:36.6284721Z ?   	github.com/prometheus/prometheus/util/treecache	[no test files]
+2026-12-23T05:51:36.6285489Z ok  	github.com/prometheus/prometheus/util/zeropool	(cached)
+2026-12-23T05:51:36.6286156Z ok  	github.com/prometheus/prometheus/web	3.046s
+2026-12-23T05:51:36.6287039Z ?   	github.com/prometheus/prometheus/web/api/testhelpers	[no test files]
+2026-12-23T05:51:36.6287752Z ok  	github.com/prometheus/prometheus/web/api/v1	10.166s
+2026-12-23T05:51:36.6288260Z ?   	github.com/prometheus/prometheus/web/ui	[no test files]
+2026-12-23T05:51:36.6288760Z FAIL
+2026-12-23T05:51:37.0376405Z ##[error]Process completed with exit code 1.
+2026-12-23T05:51:37.0533436Z Post job cleanup.
+2026-12-23T05:51:37.0537767Z ##[start-action display=Run actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9;id=__017b561e-aa59-409a-91ca-f24d04ebc25b.__actions_cache]
+2026-12-23T05:51:37.0540519Z ##[end-action id=__017b561e-aa59-409a-91ca-f24d04ebc25b.__actions_cache;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-12-23T05:51:37.0605811Z Post job cleanup.
+2026-12-23T05:51:37.0613527Z ##[command]/usr/bin/docker exec  72b7e3ef856548673521989726707379001b9f45cdbbad0afb20086c31ae2974 sh -c "cat /etc/*release | grep ^ID"
+2026-12-23T05:51:37.4026097Z [command]/usr/bin/git version
+2026-12-23T05:51:37.4078004Z git version 2.39.5
+2026-12-23T05:51:37.4120874Z Temporarily overriding HOME='/__w/_temp/118c0901-5c6f-489c-95f8-07d2c198f28a' before making global git config changes
+2026-12-23T05:51:37.4121905Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-23T05:51:37.4126088Z [command]/usr/bin/git config --global --add safe.directory /__w/prometheus/prometheus
+2026-12-23T05:51:37.4162794Z Removing SSH command configuration
+2026-12-23T05:51:37.4164966Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-23T05:51:46.7034753Z 72b7e3ef856548673521989726707379001b9f45cdbbad0afb20086c31ae2974
+2026-12-23T05:51:46.7069359Z Remove container network: github_network_2045d472924147bbb2b75415690be0ef
+2026-12-23T05:51:46.7074789Z ##[command]/usr/bin/docker network rm github_network_2045d472924147bbb2b75415690be0ef
+2026-12-23T05:51:46.7754163Z github_network_2045d472924147bbb2b75415690be0ef
+2026-12-23T05:51:46.7849470Z Cleaning up orphan processes

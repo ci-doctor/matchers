@@ -1,0 +1,206 @@
+﻿2026-12-22T10:53:55.3341245Z Current runner version: '2.338.2'
+2026-12-22T10:53:55.3362148Z ##[group]Runner Image Provisioner
+2026-12-22T10:53:55.3362986Z Hosted Compute Agent
+2026-12-22T10:53:55.3363647Z Version: 20261207.648
+2026-12-22T10:53:55.3364255Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+2026-12-22T10:53:55.3365019Z Build Date: 2026-12-07T12:11:09Z
+2026-12-22T10:53:55.3365608Z Worker ID: {6035a9fb-2db3-4448-b02d-c95781a699b4}
+2026-12-22T10:53:55.3366401Z Region: westus2
+2026-12-22T10:54:28.7016252Z [36;1m    tunnel_error "The SSM session exited before the Redshift tunnel opened."[0m
+2026-12-22T10:54:28.7016586Z [36;1m  fi[0m
+2026-12-22T10:54:28.7016834Z [36;1m  if nc -z *** ***; then[0m
+2026-12-22T10:54:28.7017084Z [36;1m    echo "Redshift tunnel ready."[0m
+2026-12-22T10:54:28.7017321Z [36;1m    exit 0[0m
+2026-12-22T10:54:28.7017526Z [36;1m  fi[0m
+2026-12-22T10:54:28.7017708Z [36;1m  sleep 2[0m
+2026-12-22T10:54:28.7017899Z [36;1mdone[0m
+2026-12-22T10:54:28.7018101Z [36;1mkill "$pid" 2>/dev/null || true[0m
+2026-12-22T10:54:28.7018450Z [36;1mtunnel_error "Timed out waiting for the Redshift tunnel after 60 seconds."[0m
+2026-12-22T10:54:28.7051738Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-22T10:54:28.7052045Z env:
+2026-12-22T10:54:28.7052240Z   DBT_PROFILES_DIR: ./ci
+2026-12-22T10:54:28.7052653Z   REDSHIFT_TEST_HOST: ***
+2026-12-22T10:54:28.7052879Z   REDSHIFT_TEST_USER: ***
+2026-12-22T10:54:28.7053314Z   REDSHIFT_TEST_PASS: ***
+2026-12-22T10:54:28.7053531Z   REDSHIFT_TEST_DBNAME: ***
+2026-12-22T10:54:28.7053754Z   REDSHIFT_TEST_PORT: ***
+2026-12-22T10:54:28.7053950Z   SCHEMA_SUFFIX: 1
+2026-12-22T10:54:28.7054142Z   DEFAULT_TARGET: redshift
+2026-12-22T10:54:28.7054400Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-22T10:54:28.7054763Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-12-22T10:54:28.7055123Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-22T10:54:28.7055446Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-22T10:54:28.7055765Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-22T10:54:28.7056088Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-12-22T10:54:28.7056393Z   AWS_ACCESS_KEY_ID: ***
+2026-12-22T10:54:28.7056673Z   AWS_SECRET_ACCESS_KEY: ***
+2026-12-22T10:54:28.7060472Z   AWS_SESSION_TOKEN: ***
+2026-12-22T10:54:28.7060691Z ##[endgroup]
+2026-12-22T10:54:32.7218963Z Connection to *** (127.0.0.1) *** port [tcp/*] succeeded!
+2026-12-22T10:54:32.7220413Z Redshift tunnel ready.
+2026-12-22T10:54:32.7229112Z ##[end-action id=__snowplow_dbt-snowplow-utils.__run_3;outcome=success;conclusion=success;duration_ms=4023]
+2026-12-22T10:54:32.7262998Z ##[group]Run dbt run-operation cleanup_redshift_ci --target redshift
+2026-12-22T10:54:32.7263587Z [36;1mdbt run-operation cleanup_redshift_ci --target redshift[0m
+2026-12-22T10:54:32.7297234Z shell: /usr/bin/bash -e {0}
+2026-12-22T10:54:32.7297471Z env:
+2026-12-22T10:54:32.7297654Z   DBT_PROFILES_DIR: ./ci
+2026-12-22T10:54:32.7297921Z   REDSHIFT_TEST_HOST: ***
+2026-12-22T10:54:32.7298163Z   REDSHIFT_TEST_USER: ***
+2026-12-22T10:54:32.7298452Z   REDSHIFT_TEST_PASS: ***
+2026-12-22T10:54:32.7298680Z   REDSHIFT_TEST_DBNAME: ***
+2026-12-22T10:54:32.7298909Z   REDSHIFT_TEST_PORT: ***
+2026-12-22T10:54:32.7299133Z   SCHEMA_SUFFIX: 1
+2026-12-22T10:54:32.7299328Z   DEFAULT_TARGET: redshift
+2026-12-22T10:54:32.7299594Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-22T10:54:32.7299968Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-12-22T10:54:32.7300326Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-22T10:54:32.7300700Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-22T10:54:32.7301019Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-22T10:54:32.7301351Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-12-22T10:54:32.7301644Z ##[endgroup]
+2026-12-22T10:54:33.9614355Z [0m10:54:33  Running with dbt=1.12.8
+2026-12-22T10:54:34.4628088Z [0m10:54:34  Registered adapter: redshift=1.11.2
+2026-12-22T10:54:34.5697209Z [0m10:54:34  Unable to do partial parsing because saved manifest not found. Starting full parse.
+2026-12-22T10:54:36.3439159Z [0m10:54:36  [[33mWARNING[0m]: Snowplow Warning: Context or SDE ( com_snowplowanalytics_snowplow_client_session_1 ) used for session_identifier is being included, using alias and prefix from session_identifier ( {'schema': 'com_snowplowanalytics_snowplow_client_session_1', 'field': 'session_id', 'prefix': 'session_'} ).
+2026-12-22T10:54:37.2579102Z [0m10:54:37  [[33mWARNING[0m]: The number of arguments in the yaml for macro get_value_by_target_type does not match the jinja definition.
+2026-12-22T10:54:37.2599154Z [0m10:54:37  [[33mWARNING[0m]: The number of arguments in the yaml for macro is_run_with_new_events does not match the jinja definition.
+2026-12-22T10:54:37.2736958Z [0m10:54:37  [[33mWARNING[0m]: The number of arguments in the yaml for macro get_field does not match the jinja definition.
+2026-12-22T10:54:37.8493596Z [0m10:54:37  Found 27 models, 16 seeds, 5 operations, 40 data tests, 1 source, 925 macros
+2026-12-22T10:55:04.5301002Z [0m10:55:04  Dropping Redshift integration schema: gh_sp_ecom_dbt_1
+2026-12-22T10:55:06.2955909Z [0m10:55:06  Dropping Redshift integration schema: gh_sp_ecom_dbt_1_snplw_ecommerce_int_tests
+2026-12-22T10:55:07.6069801Z [0m10:55:07  Dropping Redshift integration schema: gh_sp_ecom_dbt_1_snowplow_manifest
+2026-12-22T10:55:08.9913459Z [0m10:55:08  Dropping Redshift integration schema: gh_sp_ecom_dbt_1_scratch
+2026-12-22T10:55:09.9520304Z [0m10:55:09  Dropping Redshift integration schema: gh_sp_ecom_dbt_1_derived
+2026-12-22T10:55:10.9468866Z [0m10:55:10  Dropping Redshift integration schema: gh_sp_ecom_dbt_1_dbt_test__audit
+2026-12-22T10:55:12.4615273Z ##[group]Run ./.scripts/integration_test.sh -d redshift
+2026-12-22T10:55:12.4615653Z [36;1m./.scripts/integration_test.sh -d redshift[0m
+2026-12-22T10:55:12.4648535Z shell: /usr/bin/bash -e {0}
+2026-12-22T10:55:12.4648788Z env:
+2026-12-22T10:55:12.4648982Z   DBT_PROFILES_DIR: ./ci
+2026-12-22T10:55:12.4649249Z   REDSHIFT_TEST_HOST: ***
+2026-12-22T10:55:12.4649490Z   REDSHIFT_TEST_USER: ***
+2026-12-22T10:55:12.4649782Z   REDSHIFT_TEST_PASS: ***
+2026-12-22T10:55:12.4650021Z   REDSHIFT_TEST_DBNAME: ***
+2026-12-22T10:55:12.4650244Z   REDSHIFT_TEST_PORT: ***
+2026-12-22T10:55:12.4650453Z   SCHEMA_SUFFIX: 1
+2026-12-22T10:55:12.4650649Z   DEFAULT_TARGET: redshift
+2026-12-22T10:55:12.4650916Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-22T10:55:12.4651296Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-12-22T10:55:12.4651656Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-22T10:55:12.4652028Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-22T10:55:12.4652358Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-22T10:55:12.4652689Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-12-22T10:55:12.4652977Z ##[endgroup]
+2026-12-22T10:55:12.4747370Z Snowplow e-commerce integration tests: Seeding data
+2026-12-22T10:55:13.6975631Z [0m10:55:13  Running with dbt=1.12.8
+2026-12-22T10:55:14.1815148Z [0m10:55:14  Registered adapter: redshift=1.11.2
+2026-12-22T10:55:14.7637759Z [0m10:55:14  Found 27 models, 16 seeds, 5 operations, 40 data tests, 1 source, 925 macros
+2026-12-22T10:55:14.7665733Z [0m10:55:14  
+2026-12-22T10:55:14.7669177Z [0m10:55:14  Concurrency: 4 threads (target='redshift')
+2026-12-22T10:55:14.7672776Z [0m10:55:14  
+2026-12-22T10:55:24.0931050Z [0m10:55:24  1 of 3 START hook: snowplow_ecommerce.on-run-start.0 ........................... [RUN]
+2026-12-22T10:55:24.0934601Z [0m10:55:24  1 of 3 OK hook: snowplow_ecommerce.on-run-start.0 .............................. [[32mOK[0m in 0.01s]
+2026-12-22T10:55:24.1226578Z [0m10:55:24  2 of 3 START hook: snowplow_ecommerce.on-run-start.1 ........................... [RUN]
+2026-12-22T10:55:24.1230343Z [0m10:55:24  2 of 3 OK hook: snowplow_ecommerce.on-run-start.1 .............................. [[32mOK[0m in 0.03s]
+2026-12-22T10:55:24.1312931Z [0m10:55:24  3 of 3 START hook: snowplow_ecommerce.on-run-start.2 ........................... [RUN]
+2026-12-22T10:55:24.1316898Z [0m10:55:24  3 of 3 OK hook: snowplow_ecommerce.on-run-start.2 .............................. [[32mOK[0m in 0.01s]
+2026-12-22T10:55:24.1319701Z [0m10:55:24  
+2026-12-22T10:55:24.1392247Z [0m10:55:24  1 of 16 START seed file gh_sp_ecom_dbt_1_snplw_ecommerce_int_tests.com_snowplowanalytics_mobile_screen_1  [RUN]
+2026-12-22T10:55:24.1405541Z [0m10:55:24  2 of 16 START seed file gh_sp_ecom_dbt_1_snplw_ecommerce_int_tests.com_snowplowanalytics_snowplow_client_session_1  [RUN]
+2026-12-22T10:55:24.1410455Z [0m10:55:24  3 of 16 START seed file gh_sp_ecom_dbt_1_snplw_ecommerce_int_tests.com_snowplowanalytics_snowplow_ecommerce_action_1  [RUN]
+2026-12-22T10:55:24.1419827Z [0m10:55:24  4 of 16 START seed file gh_sp_ecom_dbt_1_snplw_ecommerce_int_tests.com_snowplowanalytics_snowplow_ecommerce_cart_1  [RUN]
+2026-12-22T10:55:24.1704683Z [0m10:55:24  [[33mWARNING[0m]: Column types specified for non-existent columns in seed 'com_snowplowanalytics_mobile_screen_1' (file: /home/runner/work/dbt-snowplow-ecommerce/dbt-snowplow-ecommerce/integration_tests/./data/source/com_snowplowanalytics_mobile_screen_1.csv): previous_id, previous_name, previous_type, transition_type, type. These column type overrides will be ignored.
+2026-12-22T10:55:27.6561575Z [0m10:55:27  2 of 16 OK loaded seed file gh_sp_ecom_dbt_1_snplw_ecommerce_int_tests.com_snowplowanalytics_snowplow_client_session_1  [[32mCREATE 10[0m in 3.51s]
+2026-12-22T10:55:27.6576832Z [0m10:55:27  5 of 16 START seed file gh_sp_ecom_dbt_1_snplw_ecommerce_int_tests.com_snowplowanalytics_snowplow_ecommerce_checkout_step_1  [RUN]
+2026-12-22T10:55:28.1195808Z [0m10:55:28  1 of 16 OK loaded seed file gh_sp_ecom_dbt_1_snplw_ecommerce_int_tests.com_snowplowanalytics_mobile_screen_1  [[32mCREATE 10[0m in 3.98s]
+2026-12-22T10:55:28.1210147Z [0m10:55:28  6 of 16 START seed file gh_sp_ecom_dbt_1_snplw_ecommerce_int_tests.com_snowplowanalytics_snowplow_ecommerce_page_1  [RUN]
+2026-12-22T10:55:28.9191965Z [0m10:55:28  4 of 16 OK loaded seed file gh_sp_ecom_dbt_1_snplw_ecommerce_int_tests.com_snowplowanalytics_snowplow_ecommerce_cart_1  [[32mCREATE 115[0m in 4.78s]
+2026-12-22T10:55:28.9206726Z [0m10:55:28  7 of 16 START seed file gh_sp_ecom_dbt_1_snplw_ecommerce_int_tests.com_snowplowanalytics_snowplow_ecommerce_product_1  [RUN]
+2026-12-22T10:55:31.1758640Z [0m10:55:31  5 of 16 OK loaded seed file gh_sp_ecom_dbt_1_snplw_ecommerce_int_tests.com_snowplowanalytics_snowplow_ecommerce_checkout_step_1  [[32mCREATE 79[0m in 3.52s]
+2026-12-22T10:55:31.1772835Z [0m10:55:31  8 of 16 START seed file gh_sp_ecom_dbt_1_snplw_ecommerce_int_tests.com_snowplowanalytics_snowplow_ecommerce_transaction_1  [RUN]
+2026-12-22T10:55:32.0345341Z [0m10:55:32  6 of 16 OK loaded seed file gh_sp_ecom_dbt_1_snplw_ecommerce_int_tests.com_snowplowanalytics_snowplow_ecommerce_page_1  [[32mCREATE 158[0m in 3.91s]
+2026-12-22T10:55:32.0359103Z [0m10:55:32  9 of 16 START seed file gh_sp_ecom_dbt_1_snplw_ecommerce_int_tests.com_snowplowanalytics_snowplow_ecommerce_user_1  [RUN]
+2026-12-22T10:55:32.8524083Z [0m10:55:32  3 of 16 OK loaded seed file gh_sp_ecom_dbt_1_snplw_ecommerce_int_tests.com_snowplowanalytics_snowplow_ecommerce_action_1  [[32mCREATE 833[0m in 8.71s]
+2026-12-22T10:55:32.8537288Z [0m10:55:32  10 of 16 START seed file gh_sp_ecom_dbt_1_snplw_ecommerce_int_tests.com_snowplowanalytics_snowplow_web_page_1  [RUN]
+2026-12-22T10:55:32.8583975Z /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/agate/utils.py:288: DuplicateColumnWarning: Column name "schema_name" already exists in Table. Column will be renamed to "schema_name_2".
+2026-12-22T10:55:32.8585528Z   warn_duplicate_column(new_value, final_value)
+2026-12-22T10:55:34.4325885Z [0m10:55:34  8 of 16 OK loaded seed file gh_sp_ecom_dbt_1_snplw_ecommerce_int_tests.com_snowplowanalytics_snowplow_ecommerce_transaction_1  [[32mCREATE 29[0m in 3.25s]
+2026-12-22T10:55:34.4338972Z [0m10:55:34  11 of 16 START seed file gh_sp_ecom_dbt_1_snplw_ecommerce_int_tests.snowplow_ecommerce_cart_interactions_expected  [RUN]
+2026-12-22T10:55:35.8794966Z [0m10:55:35  9 of 16 OK loaded seed file gh_sp_ecom_dbt_1_snplw_ecommerce_int_tests.com_snowplowanalytics_snowplow_ecommerce_user_1  [[32mCREATE 139[0m in 3.84s]
+2026-12-22T10:55:35.8819644Z [0m10:55:35  12 of 16 START seed file gh_sp_ecom_dbt_1_snplw_ecommerce_int_tests.snowplow_ecommerce_checkout_interactions_expected  [RUN]
+2026-12-22T10:55:35.8847498Z [0m10:55:35  [[33mWARNING[0m]: Column types specified for non-existent columns in seed 'snowplow_ecommerce_checkout_interactions_expected' (file: /home/runner/work/dbt-snowplow-ecommerce/dbt-snowplow-ecommerce/integration_tests/./data/expected/snowplow_ecommerce_checkout_interactions_expected.csv): app_id. These column type overrides will be ignored.
+2026-12-22T10:55:37.9350067Z [0m10:55:37  11 of 16 OK loaded seed file gh_sp_ecom_dbt_1_snplw_ecommerce_int_tests.snowplow_ecommerce_cart_interactions_expected  [[32mCREATE 67[0m in 3.50s]
+2026-12-22T10:55:37.9363430Z [0m10:55:37  13 of 16 START seed file gh_sp_ecom_dbt_1_snplw_ecommerce_int_tests.snowplow_ecommerce_events  [RUN]
+2026-12-22T10:55:38.2658354Z [0m10:55:38  7 of 16 OK loaded seed file gh_sp_ecom_dbt_1_snplw_ecommerce_int_tests.com_snowplowanalytics_snowplow_ecommerce_product_1  [[32mCREATE 929[0m in 9.34s]
+2026-12-22T10:55:38.2672763Z [0m10:55:38  14 of 16 START seed file gh_sp_ecom_dbt_1_snplw_ecommerce_int_tests.snowplow_ecommerce_product_interactions_expected_default  [RUN]
+2026-12-22T10:55:39.3527500Z [0m10:55:39  12 of 16 OK loaded seed file gh_sp_ecom_dbt_1_snplw_ecommerce_int_tests.snowplow_ecommerce_checkout_interactions_expected  [[32mCREATE 52[0m in 3.47s]
+2026-12-22T10:55:39.3540880Z [0m10:55:39  15 of 16 START seed file gh_sp_ecom_dbt_1_snplw_ecommerce_int_tests.snowplow_ecommerce_sessions_expected  [RUN]
+2026-12-22T10:55:40.1796787Z [0m10:55:40  10 of 16 OK loaded seed file gh_sp_ecom_dbt_1_snplw_ecommerce_int_tests.com_snowplowanalytics_snowplow_web_page_1  [[32mCREATE 823[0m in 7.33s]
+2026-12-22T10:55:40.2270685Z [0m10:55:40  16 of 16 START seed file gh_sp_ecom_dbt_1_snplw_ecommerce_int_tests.snowplow_ecommerce_transaction_interactions_expected  [RUN]
+2026-12-22T10:55:43.4361176Z [0m10:55:43  15 of 16 OK loaded seed file gh_sp_ecom_dbt_1_snplw_ecommerce_int_tests.snowplow_ecommerce_sessions_expected  [[32mCREATE 63[0m in 4.08s]
+2026-12-22T10:55:45.3687486Z [0m10:55:45  16 of 16 OK loaded seed file gh_sp_ecom_dbt_1_snplw_ecommerce_int_tests.snowplow_ecommerce_transaction_interactions_expected  [[32mCREATE 14[0m in 5.12s]
+2026-12-22T10:55:50.4899833Z [0m10:55:50  14 of 16 ERROR loading seed file gh_sp_ecom_dbt_1_snplw_ecommerce_int_tests.snowplow_ecommerce_product_interactions_expected_default  [[31mERROR[0m in 12.22s]
+2026-12-22T10:55:50.7300134Z [0m10:55:50  13 of 16 ERROR loading seed file gh_sp_ecom_dbt_1_snplw_ecommerce_int_tests.snowplow_ecommerce_events  [[31mERROR[0m in 12.79s]
+2026-12-22T10:55:50.7322718Z [0m10:55:50  
+2026-12-22T10:55:51.9964747Z [0m10:55:51  
+2026-12-22T10:55:51.9968001Z [0m10:55:51  [33mExited because of keyboard interrupt[0m
+2026-12-22T10:55:51.9971474Z [0m10:55:51  
+2026-12-22T10:55:51.9976266Z [0m10:55:51  [[31mERROR[0m]: in seed snowplow_ecommerce_product_interactions_expected_default (data/expected/default/snowplow_ecommerce_product_interactions_expected_default.csv)
+2026-12-22T10:55:51.9980169Z [0m10:55:51    Database Error in seed snowplow_ecommerce_product_interactions_expected_default (data/expected/default/snowplow_ecommerce_product_interactions_expected_default.csv)
+2026-12-22T10:55:51.9980992Z   Query reached usage limit
+2026-12-22T10:55:51.9984252Z [0m10:55:51  
+2026-12-22T10:55:51.9988820Z [0m10:55:51  [[31mERROR[0m]: in seed snowplow_ecommerce_events (data/source/snowplow_ecommerce_events.csv)
+2026-12-22T10:55:51.9992981Z [0m10:55:51    Database Error in seed snowplow_ecommerce_events (data/source/snowplow_ecommerce_events.csv)
+2026-12-22T10:55:51.9994092Z   Query reached usage limit
+2026-12-22T10:55:51.9996918Z [0m10:55:51  
+2026-12-22T10:55:52.0001217Z [0m10:55:51  Done. PASS=17 WARN=0 ERROR=2 SKIP=0 NO-OP=0 REUSED=0 TOTAL=19
+2026-12-22T10:55:52.0023250Z [0m10:55:52  
+2026-12-22T10:55:52.0027346Z [0m10:55:52  Finished running 3 project hooks, 16 seeds in 0 hours 0 minutes and 37.23 seconds (37.23s).
+2026-12-22T10:55:52.0032244Z [0m10:55:52  [[31mERROR[0m]: Encountered an error:
+2026-12-22T10:55:52.0032976Z Database Error
+2026-12-22T10:55:52.0033525Z   Query reached usage limit
+2026-12-22T10:55:52.3598485Z ##[error]Process completed with exit code 1.
+2026-12-22T10:55:52.3649709Z ##[group]Run dbt run-operation cleanup_redshift_ci --target redshift
+2026-12-22T10:55:52.3650181Z [36;1mdbt run-operation cleanup_redshift_ci --target redshift[0m
+2026-12-22T10:55:52.3682825Z shell: /usr/bin/bash -e {0}
+2026-12-22T10:55:52.3683055Z env:
+2026-12-22T10:55:52.3683393Z   DBT_PROFILES_DIR: ./ci
+2026-12-22T10:55:52.3683657Z   REDSHIFT_TEST_HOST: ***
+2026-12-22T10:55:52.3683893Z   REDSHIFT_TEST_USER: ***
+2026-12-22T10:55:52.3684183Z   REDSHIFT_TEST_PASS: ***
+2026-12-22T10:55:52.3684398Z   REDSHIFT_TEST_DBNAME: ***
+2026-12-22T10:55:52.3684798Z   REDSHIFT_TEST_PORT: ***
+2026-12-22T10:55:52.3685008Z   SCHEMA_SUFFIX: 1
+2026-12-22T10:55:52.3685209Z   DEFAULT_TARGET: redshift
+2026-12-22T10:55:52.3685481Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-22T10:55:52.3685852Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-12-22T10:55:52.3686212Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-22T10:55:52.3686586Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-22T10:55:52.3686906Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-22T10:55:52.3687237Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-12-22T10:55:52.3687519Z ##[endgroup]
+2026-12-22T10:55:53.5913782Z [0m10:55:53  Running with dbt=1.12.8
+2026-12-22T10:55:54.0771626Z [0m10:55:54  Registered adapter: redshift=1.11.2
+2026-12-22T10:55:54.6758543Z [0m10:55:54  Found 27 models, 16 seeds, 5 operations, 40 data tests, 1 source, 925 macros
+2026-12-22T10:55:55.9486470Z [0m10:55:55  [[31mERROR[0m]: Encountered an error while running operation: Database Error
+2026-12-22T10:55:55.9487130Z   Query reached usage limit
+2026-12-22T10:55:56.2955648Z ##[error]Process completed with exit code 1.
+2026-12-22T10:55:56.3049834Z Post job cleanup.
+2026-12-22T10:55:56.3052754Z ##[start-action display=Assume the Redshift CI role;id=__bc3b4a75-5fd4-468a-b0f3-92712c317807.aws]
+2026-12-22T10:55:56.3113051Z Post job cleanup.
+2026-12-22T10:55:56.3742054Z ##[end-action id=__bc3b4a75-5fd4-468a-b0f3-92712c317807.aws;outcome=success;conclusion=success;duration_ms=68]
+2026-12-22T10:55:56.3806022Z Post job cleanup.
+2026-12-22T10:55:56.4510534Z [command]/usr/bin/git version
+2026-12-22T10:55:56.4545275Z git version 2.56.1
+2026-12-22T10:55:56.4576041Z Temporarily overriding HOME='/home/runner/work/_temp/459a23c6-5148-4c8d-9b98-e84d3a5e5268' before making global git config changes
+2026-12-22T10:55:56.4576877Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-22T10:55:56.4580901Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/dbt-snowplow-ecommerce/dbt-snowplow-ecommerce
+2026-12-22T10:55:56.4617085Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-22T10:55:56.4647628Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-22T10:55:56.4894938Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-22T10:55:56.4928886Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-22T10:55:56.5174813Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-22T10:55:56.5207218Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-22T10:55:56.5580358Z Cleaning up orphan processes
+2026-12-22T10:55:56.5991009Z Terminate orphan process: pid (2352) (aws)
+2026-12-22T10:55:56.6161551Z Terminate orphan process: pid (2379) (session-manager-plugin)

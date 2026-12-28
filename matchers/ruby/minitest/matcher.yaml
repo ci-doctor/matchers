@@ -1,7 +1,22 @@
 schema: 1
 id: minitest
 role: tool
-description: Minitest's numbered `1) Failure:` entries and the assertion beneath each one.
+description: >-
+  Minitest's failures, numbered `1) Failure:` or as Rails prints them - Failure: then
+  Class#test_name [file:line] - with the assertion beneath each one.
 tags: [ruby, test]
-match: {regex: '^\s*\d+\) (Failure|Error):'}
-window: {after: 10}
+variants:
+  numbered:
+    match: {regex: '^\s*\d+\) (Failure|Error):'}
+    window:
+      until: {regex: '^\d+ (runs|tests), \d+ assertions'}
+      max_lines: 300
+      condense: {regex: '^\s*(\d+\) (Failure|Error):|\S.*#test_|Expected|Actual|([A-Z]\w*::)*\w*(Error|Exception): )|^\d+ (runs|tests), '}
+  rails:
+    match:
+      all:
+        - regex: '^(Failure|Error):$'
+        - followed_by: {regex: '^\S.*#test_', within: 1}
+    window:
+      until: {regex: '^\S*(rails|rake) test |^\d+ (runs|tests), \d+ assertions'}
+      max_lines: 30

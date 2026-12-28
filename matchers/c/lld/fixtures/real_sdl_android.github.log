@@ -1,0 +1,261 @@
+﻿2026-12-18T18:08:43.1969376Z Current runner version: '2.338.2'
+2026-12-18T18:08:43.2006547Z ##[group]Runner Image Provisioner
+2026-12-18T18:08:43.2008071Z Hosted Compute Agent
+2026-12-18T18:08:43.2009241Z Version: 20261207.648
+2026-12-18T18:08:43.2010341Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+2026-12-18T18:08:43.2011683Z Build Date: 2026-12-07T12:11:09Z
+2026-12-18T18:08:43.2012911Z Worker ID: {1f2fdc13-edbd-491c-82e8-8813a0ffb7de}
+2026-12-18T18:08:43.2014130Z Region: eastus
+2026-12-18T18:08:43.2015199Z Cloud: Azure
+2026-12-18T18:08:43.2016139Z ##[endgroup]
+2026-12-18T18:08:43.2018806Z ##[group]Operating System
+2026-12-18T18:08:43.2019927Z Ubuntu
+2026-12-18T18:08:46.0787607Z ##[group]Run echo "key=android-cmake-lean"
+2026-12-18T18:08:46.0852241Z ##[endgroup]
+2026-12-18T18:08:46.1387407Z ##[group]Run actions/checkout@v7
+2026-12-18T18:08:46.1420230Z ##[endgroup]
+2026-12-18T18:08:47.3477195Z ##[group]Run nttld/setup-ndk@v1
+2026-12-18T18:08:47.3479328Z ##[endgroup]
+2026-12-18T18:09:14.0364765Z ##[group]Run # We cannot use GitHub expressions in the controller job
+2026-12-18T18:09:14.0420754Z ##[endgroup]
+2026-12-18T18:09:14.0706734Z ##[group]Run actions/setup-java@v5
+2026-12-18T18:09:14.0716750Z ##[endgroup]
+2026-12-18T18:09:14.3137174Z ##[group]Run sudo apt-get update
+2026-12-18T18:09:14.3188419Z ##[endgroup]
+2026-12-18T18:09:23.3906049Z ##[group]Run echo "timestamp=$(date -u "+%Y%m%d%H%M_%S")" >> "$GITHUB_OUTPUT"
+2026-12-18T18:09:23.3957155Z ##[endgroup]
+2026-12-18T18:09:23.4101980Z ##[group]Run actions/cache/restore@v5
+2026-12-18T18:09:23.4105878Z ##[endgroup]
+2026-12-18T18:09:23.6435954Z ##[group]Run echo 'CCACHE_DIR=/home/runner/work/_temp/ccache' >>${GITHUB_ENV}
+2026-12-18T18:09:23.6505176Z ##[endgroup]
+2026-12-18T18:09:23.6618110Z ##[group]Run cmake -S . -B build -G "Ninja" \
+2026-12-18T18:09:23.6674073Z ##[endgroup]
+2026-12-18T18:09:40.6874579Z ##[group]Run cmake --build build --config RelWithDebInfo --verbose -- 
+2026-12-18T18:09:40.6924916Z ##[endgroup]
+2026-12-18T18:11:56.4042783Z ##[group]Run echo "This should show us the SDL_REVISION"
+2026-12-18T18:11:56.4094480Z ##[endgroup]
+2026-12-18T18:11:56.6425875Z ##[group]Run cmake --build build --config RelWithDebInfo \
+2026-12-18T18:11:56.6480626Z ##[endgroup]
+2026-12-18T18:12:22.0239822Z ##[group]Run cmake --install build --config RelWithDebInfo
+2026-12-18T18:12:22.0290221Z ##[endgroup]
+2026-12-18T18:12:22.5899930Z ##[group]Run # DMG creation on macOS occasionally fails, so try multiple times
+2026-12-18T18:12:22.5900218Z [36;1m# DMG creation on macOS occasionally fails, so try multiple times[0m
+2026-12-18T18:12:22.5900511Z [36;1m# https://gitlab.kitware.com/cmake/cmake/-/issues/25671[0m
+2026-12-18T18:12:22.5900595Z [36;1msuccess=0[0m
+2026-12-18T18:12:22.5900683Z [36;1mmax_tries=10[0m
+2026-12-18T18:12:22.5900782Z [36;1mfor i in $(seq $max_tries); do[0m
+2026-12-18T18:12:22.5901031Z [36;1m cmake --build build/ --config RelWithDebInfo --target package --  && success=1[0m
+2026-12-18T18:12:22.5901131Z [36;1m if test $success = 1; then[0m
+2026-12-18T18:12:22.5901215Z [36;1m  break[0m
+2026-12-18T18:12:22.5901296Z [36;1m fi[0m
+2026-12-18T18:12:22.5901480Z [36;1m echo "Package creation failed. Sleep 1 second and try again."[0m
+2026-12-18T18:12:22.5901566Z [36;1m sleep 1[0m
+2026-12-18T18:12:22.5901644Z [36;1mdone[0m
+2026-12-18T18:12:22.5901771Z [36;1mif test $success = 0; then[0m
+2026-12-18T18:12:22.5901939Z [36;1m echo "Package creation failed after $max_tries attempts."[0m
+2026-12-18T18:12:22.5902023Z [36;1m exit 1[0m
+2026-12-18T18:12:22.5902100Z [36;1mfi[0m
+2026-12-18T18:12:22.5948705Z shell: /usr/bin/sh -e {0}
+2026-12-18T18:12:22.5948790Z env:
+2026-12-18T18:12:22.5948946Z   ANDROID_NDK_HOME: /opt/hostedtoolcache/ndk/r28c/x64
+2026-12-18T18:12:22.5949167Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-18T18:12:22.5949399Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-18T18:12:22.5949501Z   MAVEN_ARGS: -ntp
+2026-12-18T18:12:22.5949619Z   CCACHE_DIR: /home/runner/work/_temp/ccache
+2026-12-18T18:12:22.5949709Z ##[endgroup]
+2026-12-18T18:12:27.2964333Z ##[group]Run cmake -S cmake/test -B cmake_test_build -GNinja \
+2026-12-18T18:12:27.2964753Z [36;1m[0m
+2026-12-18T18:12:27.2965028Z [36;1m cmake -S cmake/test -B cmake_test_build -GNinja \[0m
+2026-12-18T18:12:27.2965540Z [36;1m  -DCMAKE_TOOLCHAIN_FILE=${ANDROID_NDK_HOME}/build/cmake/android.toolchain.cmake \[0m
+2026-12-18T18:12:27.2966130Z [36;1m  -DTEST_SHARED=true \[0m
+2026-12-18T18:12:27.2966606Z [36;1m  -DTEST_STATIC=true \[0m
+2026-12-18T18:12:27.2967465Z [36;1m  -DSDL_LEAN_AND_MEAN=TRUE -DANDROID_PLATFORM=23 -DANDROID_ABI=arm64-v8a -DCMAKE_C_COMPILER_LAUNCHER=ccache -DCMAKE_CXX_COMPILER_LAUNCHER=ccache -DCMAKE_C_FLAGS="-fPIC" -DCMAKE_CXX_FLAGS="-fPIC" \[0m
+2026-12-18T18:12:27.2968387Z [36;1m  -DCMAKE_BUILD_TYPE=RelWithDebInfo \[0m
+2026-12-18T18:12:27.2968757Z [36;1m  -DCMAKE_PREFIX_PATH="/home/runner/work/SDL/SDL/prefix"[0m
+2026-12-18T18:12:27.2969228Z [36;1mcmake --build cmake_test_build --verbose --config RelWithDebInfo -- [0m
+2026-12-18T18:12:27.3016523Z shell: /usr/bin/sh -e {0}
+2026-12-18T18:12:27.3016946Z env:
+2026-12-18T18:12:27.3017362Z   ANDROID_NDK_HOME: /opt/hostedtoolcache/ndk/r28c/x64
+2026-12-18T18:12:27.3018109Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-18T18:12:27.3018987Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-18T18:12:27.3019509Z   MAVEN_ARGS: -ntp
+2026-12-18T18:12:27.3019759Z   CCACHE_DIR: /home/runner/work/_temp/ccache
+2026-12-18T18:12:27.3020053Z ##[endgroup]
+2026-12-18T18:12:27.9068424Z [4/17] ccache /opt/hostedtoolcache/ndk/r28c/x64/toolchains/llvm/prebuilt/linux-x86_64/bin/clang --target=aarch64-none-linux-android23 --sysroot=/opt/hostedtoolcache/ndk/r28c/x64/toolchains/llvm/prebuilt/linux-x86_64/sysroot -Dgui_shared_EXPORTS -isystem /home/runner/work/SDL/SDL/prefix/include -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security -fPIC -O2 -g -DNDEBUG -fPIC -MD -MT CMakeFiles/gui-shared.dir/main_gui.c.o -MF CMakeFiles/gui-shared.dir/main_gui.c.o.d -o CMakeFiles/gui-shared.dir/main_gui.c.o -c /home/runner/work/SDL/SDL/cmake/test/main_gui.c
+2026-12-18T18:12:27.9077584Z [5/17] ccache /opt/hostedtoolcache/ndk/r28c/x64/toolchains/llvm/prebuilt/linux-x86_64/bin/clang --target=aarch64-none-linux-android23 --sysroot=/opt/hostedtoolcache/ndk/r28c/x64/toolchains/llvm/prebuilt/linux-x86_64/sysroot -Dsdltest_static_EXPORTS -isystem /home/runner/work/SDL/SDL/prefix/include -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security -fPIC -O2 -g -DNDEBUG -fPIC -MD -MT CMakeFiles/sdltest-static.dir/sdltest.c.o -MF CMakeFiles/sdltest-static.dir/sdltest.c.o.d -o CMakeFiles/sdltest-static.dir/sdltest.c.o -c /home/runner/work/SDL/SDL/cmake/test/sdltest.c
+2026-12-18T18:12:27.9101825Z [6/17] ccache /opt/hostedtoolcache/ndk/r28c/x64/toolchains/llvm/prebuilt/linux-x86_64/bin/clang --target=aarch64-none-linux-android23 --sysroot=/opt/hostedtoolcache/ndk/r28c/x64/toolchains/llvm/prebuilt/linux-x86_64/sysroot -Dcli_shared_EXPORTS -isystem /home/runner/work/SDL/SDL/prefix/include -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security -fPIC -O2 -g -DNDEBUG -fPIC -MD -MT CMakeFiles/cli-shared.dir/main_cli.c.o -MF CMakeFiles/cli-shared.dir/main_cli.c.o.d -o CMakeFiles/cli-shared.dir/main_cli.c.o -c /home/runner/work/SDL/SDL/cmake/test/main_cli.c
+2026-12-18T18:12:27.9309090Z [7/17] : && /opt/hostedtoolcache/ndk/r28c/x64/toolchains/llvm/prebuilt/linux-x86_64/bin/clang --target=aarch64-none-linux-android23 --sysroot=/opt/hostedtoolcache/ndk/r28c/x64/toolchains/llvm/prebuilt/linux-x86_64/sysroot -fPIC -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security -fPIC -O2 -g -DNDEBUG  -shared -static-libstdc++ -Wl,--build-id=sha1 -Wl,--no-rosegment -Wl,--no-undefined-version -Wl,--fatal-warnings -Wl,--no-undefined -Qunused-arguments  -Wl,--gc-sections  -Xlinker --dependency-file=CMakeFiles/sharedlib-shared.dir/link.d -Wl,-soname,libsharedlib-shared.so -o libsharedlib-shared.so CMakeFiles/sharedlib-shared.dir/main_lib.c.o  /home/runner/work/SDL/SDL/prefix/lib/libSDL3.so  -latomic -lm && :
+2026-12-18T18:12:27.9346134Z [8/17] ccache /opt/hostedtoolcache/ndk/r28c/x64/toolchains/llvm/prebuilt/linux-x86_64/bin/clang --target=aarch64-none-linux-android23 --sysroot=/opt/hostedtoolcache/ndk/r28c/x64/toolchains/llvm/prebuilt/linux-x86_64/sysroot -Dgui_static_EXPORTS -isystem /home/runner/work/SDL/SDL/prefix/include -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security -fPIC -O2 -g -DNDEBUG -fPIC -MD -MT CMakeFiles/gui-static.dir/main_gui.c.o -MF CMakeFiles/gui-static.dir/main_gui.c.o.d -o CMakeFiles/gui-static.dir/main_gui.c.o -c /home/runner/work/SDL/SDL/cmake/test/main_gui.c
+2026-12-18T18:12:27.9380236Z [9/17] : && /opt/hostedtoolcache/ndk/r28c/x64/toolchains/llvm/prebuilt/linux-x86_64/bin/clang --target=aarch64-none-linux-android23 --sysroot=/opt/hostedtoolcache/ndk/r28c/x64/toolchains/llvm/prebuilt/linux-x86_64/sysroot -fPIC -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security -fPIC -O2 -g -DNDEBUG  -shared -static-libstdc++ -Wl,--build-id=sha1 -Wl,--no-rosegment -Wl,--no-undefined-version -Wl,--fatal-warnings -Wl,--no-undefined -Qunused-arguments  -Wl,--gc-sections  -Xlinker --dependency-file=CMakeFiles/cli-shared.dir/link.d -Wl,-soname,libcli-shared.so -o libcli-shared.so CMakeFiles/cli-shared.dir/main_cli.c.o  /home/runner/work/SDL/SDL/prefix/lib/libSDL3.so  -latomic -lm && :
+2026-12-18T18:12:27.9450828Z [10/17] : && /opt/hostedtoolcache/ndk/r28c/x64/toolchains/llvm/prebuilt/linux-x86_64/bin/clang --target=aarch64-none-linux-android23 --sysroot=/opt/hostedtoolcache/ndk/r28c/x64/toolchains/llvm/prebuilt/linux-x86_64/sysroot -fPIC -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security -fPIC -O2 -g -DNDEBUG  -shared -static-libstdc++ -Wl,--build-id=sha1 -Wl,--no-rosegment -Wl,--no-undefined-version -Wl,--fatal-warnings -Wl,--no-undefined -Qunused-arguments  -Wl,--gc-sections  -Xlinker --dependency-file=CMakeFiles/gui-shared.dir/link.d -Wl,-soname,libgui-shared.so -o libgui-shared.so CMakeFiles/gui-shared.dir/main_gui.c.o  /home/runner/work/SDL/SDL/prefix/lib/libSDL3.so  -latomic -lm && :
+2026-12-18T18:12:27.9599029Z [11/17] : && /opt/hostedtoolcache/ndk/r28c/x64/toolchains/llvm/prebuilt/linux-x86_64/bin/clang --target=aarch64-none-linux-android23 --sysroot=/opt/hostedtoolcache/ndk/r28c/x64/toolchains/llvm/prebuilt/linux-x86_64/sysroot -fPIC -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security -fPIC -O2 -g -DNDEBUG  -shared -static-libstdc++ -Wl,--build-id=sha1 -Wl,--no-rosegment -Wl,--no-undefined-version -Wl,--fatal-warnings -Wl,--no-undefined -Qunused-arguments  -Wl,--gc-sections  -Xlinker --dependency-file=CMakeFiles/sdltest-shared.dir/link.d -Wl,-soname,libsdltest-shared.so -o libsdltest-shared.so CMakeFiles/sdltest-shared.dir/sdltest.c.o  /home/runner/work/SDL/SDL/prefix/lib/libSDL3_test.a  /home/runner/work/SDL/SDL/prefix/lib/libSDL3.so  -latomic -lm && :
+2026-12-18T18:12:27.9661871Z [12/17] ccache /opt/hostedtoolcache/ndk/r28c/x64/toolchains/llvm/prebuilt/linux-x86_64/bin/clang --target=aarch64-none-linux-android23 --sysroot=/opt/hostedtoolcache/ndk/r28c/x64/toolchains/llvm/prebuilt/linux-x86_64/sysroot -Dgui_whatever_EXPORTS -isystem /home/runner/work/SDL/SDL/prefix/include -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security -fPIC -O2 -g -DNDEBUG -fPIC -MD -MT CMakeFiles/gui-whatever.dir/main_gui.c.o -MF CMakeFiles/gui-whatever.dir/main_gui.c.o.d -o CMakeFiles/gui-whatever.dir/main_gui.c.o -c /home/runner/work/SDL/SDL/cmake/test/main_gui.c
+2026-12-18T18:12:28.0053045Z [13/17] : && /opt/hostedtoolcache/ndk/r28c/x64/toolchains/llvm/prebuilt/linux-x86_64/bin/clang --target=aarch64-none-linux-android23 --sysroot=/opt/hostedtoolcache/ndk/r28c/x64/toolchains/llvm/prebuilt/linux-x86_64/sysroot -fPIC -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security -fPIC -O2 -g -DNDEBUG  -shared -static-libstdc++ -Wl,--build-id=sha1 -Wl,--no-rosegment -Wl,--no-undefined-version -Wl,--fatal-warnings -Wl,--no-undefined -Qunused-arguments  -Wl,--gc-sections  -Wl,-u,JNI_OnLoad -Xlinker --dependency-file=CMakeFiles/sharedlib-static.dir/link.d -Wl,-soname,libsharedlib-static.so -o libsharedlib-static.so CMakeFiles/sharedlib-static.dir/main_lib.c.o  /home/runner/work/SDL/SDL/prefix/lib/libSDL3.a  -lm  -ldl  -llog  -landroid  -lOpenSLES  -lGLESv1_CM  -lGLESv2  -latomic -lm && :
+2026-12-18T18:12:28.0077242Z FAILED: [code=1] libsharedlib-static.so 
+2026-12-18T18:12:28.0109600Z : && /opt/hostedtoolcache/ndk/r28c/x64/toolchains/llvm/prebuilt/linux-x86_64/bin/clang --target=aarch64-none-linux-android23 --sysroot=/opt/hostedtoolcache/ndk/r28c/x64/toolchains/llvm/prebuilt/linux-x86_64/sysroot -fPIC -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security -fPIC -O2 -g -DNDEBUG  -shared -static-libstdc++ -Wl,--build-id=sha1 -Wl,--no-rosegment -Wl,--no-undefined-version -Wl,--fatal-warnings -Wl,--no-undefined -Qunused-arguments  -Wl,--gc-sections  -Wl,-u,JNI_OnLoad -Xlinker --dependency-file=CMakeFiles/sharedlib-static.dir/link.d -Wl,-soname,libsharedlib-static.so -o libsharedlib-static.so CMakeFiles/sharedlib-static.dir/main_lib.c.o  /home/runner/work/SDL/SDL/prefix/lib/libSDL3.a  -lm  -ldl  -llog  -landroid  -lOpenSLES  -lGLESv1_CM  -lGLESv2  -latomic -lm && :
+2026-12-18T18:12:28.0114164Z ld.lld: error: undefined symbol: operator new(unsigned long)
+2026-12-18T18:12:28.0114684Z >>> referenced by hid.cpp:919 (/home/runner/work/SDL/SDL/src/hidapi/android/hid.cpp:919)
+2026-12-18T18:12:28.0115518Z >>>               hid.cpp.o:(Java_org_libsdl_app_HIDDeviceManager_HIDDeviceConnected) in archive /home/runner/work/SDL/SDL/prefix/lib/libSDL3.a
+2026-12-18T18:12:28.0116539Z >>> referenced by hid.cpp:941 (/home/runner/work/SDL/SDL/src/hidapi/android/hid.cpp:941)
+2026-12-18T18:12:28.0117473Z >>>               hid.cpp.o:(Java_org_libsdl_app_HIDDeviceManager_HIDDeviceConnected) in archive /home/runner/work/SDL/SDL/prefix/lib/libSDL3.a
+2026-12-18T18:12:28.0118245Z >>> referenced by hid.cpp:372 (/home/runner/work/SDL/SDL/src/hidapi/android/hid.cpp:372)
+2026-12-18T18:12:28.0119140Z >>>               hid.cpp.o:(PLATFORM_hid_enumerate) in archive /home/runner/work/SDL/SDL/prefix/lib/libSDL3.a
+2026-12-18T18:12:28.0119661Z >>> referenced 2 more times
+2026-12-18T18:12:28.0119827Z 
+2026-12-18T18:12:28.0119987Z ld.lld: error: undefined symbol: operator delete[](void*)
+2026-12-18T18:12:28.0120449Z >>> referenced by hid.cpp:199 (/home/runner/work/SDL/SDL/src/hidapi/android/hid.cpp:199)
+2026-12-18T18:12:28.0121306Z >>>               hid.cpp.o:(Java_org_libsdl_app_HIDDeviceManager_HIDDeviceConnected) in archive /home/runner/work/SDL/SDL/prefix/lib/libSDL3.a
+2026-12-18T18:12:28.0122069Z >>> referenced by hid.cpp:206 (/home/runner/work/SDL/SDL/src/hidapi/android/hid.cpp:206)
+2026-12-18T18:12:28.0122933Z >>>               hid.cpp.o:(CHIDDevice::ProcessReportResponse(unsigned char const*, unsigned long)) in archive /home/runner/work/SDL/SDL/prefix/lib/libSDL3.a
+2026-12-18T18:12:28.0123743Z >>> referenced by hid.cpp:199 (/home/runner/work/SDL/SDL/src/hidapi/android/hid.cpp:199)
+2026-12-18T18:12:28.0124415Z >>>               hid.cpp.o:(hid_buffer_pool::~hid_buffer_pool()) in archive /home/runner/work/SDL/SDL/prefix/lib/libSDL3.a
+2026-12-18T18:12:28.0124977Z >>> referenced 3 more times
+2026-12-18T18:12:28.0125132Z 
+2026-12-18T18:12:28.0125289Z ld.lld: error: undefined symbol: operator delete(void*)
+2026-12-18T18:12:28.0125754Z >>> referenced by hid.cpp:941 (/home/runner/work/SDL/SDL/src/hidapi/android/hid.cpp:941)
+2026-12-18T18:12:28.0137107Z >>>               hid.cpp.o:(Java_org_libsdl_app_HIDDeviceManager_HIDDeviceConnected) in archive /home/runner/work/SDL/SDL/prefix/lib/libSDL3.a
+2026-12-18T18:12:28.0138542Z >>> referenced by hid.cpp:776 (/home/runner/work/SDL/SDL/src/hidapi/android/hid.cpp:776)
+2026-12-18T18:12:28.0139265Z >>>               hid.cpp.o:(CHIDDevice::Close(bool)) in archive /home/runner/work/SDL/SDL/prefix/lib/libSDL3.a
+2026-12-18T18:12:28.0140273Z >>> referenced by hid.cpp:387 (/home/runner/work/SDL/SDL/src/hidapi/android/hid.cpp:387)
+2026-12-18T18:12:28.0141351Z >>>               hid.cpp.o:(PLATFORM_hid_free_enumeration) in archive /home/runner/work/SDL/SDL/prefix/lib/libSDL3.a
+2026-12-18T18:12:28.0142044Z >>> referenced 5 more times
+2026-12-18T18:12:28.0142208Z 
+2026-12-18T18:12:28.0142376Z ld.lld: error: undefined symbol: operator new[](unsigned long)
+2026-12-18T18:12:28.0142864Z >>> referenced by hid.cpp:207 (/home/runner/work/SDL/SDL/src/hidapi/android/hid.cpp:207)
+2026-12-18T18:12:28.0143869Z >>>               hid.cpp.o:(CHIDDevice::ProcessReportResponse(unsigned char const*, unsigned long)) in archive /home/runner/work/SDL/SDL/prefix/lib/libSDL3.a
+2026-12-18T18:12:28.0144715Z >>> referenced by hid.cpp:207 (/home/runner/work/SDL/SDL/src/hidapi/android/hid.cpp:207)
+2026-12-18T18:12:28.0145501Z >>>               hid.cpp.o:(hid_buffer_pool::emplace_back(unsigned char const*, unsigned long)) in archive /home/runner/work/SDL/SDL/prefix/lib/libSDL3.a
+2026-12-18T18:12:28.0146055Z 
+2026-12-18T18:12:28.0146196Z ld.lld: error: undefined symbol: __cxa_begin_catch
+2026-12-18T18:12:28.0146833Z >>> referenced by hid.cpp
+2026-12-18T18:12:28.0147307Z >>>               hid.cpp.o:(__clang_call_terminate) in archive /home/runner/work/SDL/SDL/prefix/lib/libSDL3.a
+2026-12-18T18:12:28.0147717Z 
+2026-12-18T18:12:28.0147852Z ld.lld: error: undefined symbol: std::terminate()
+2026-12-18T18:12:28.0148183Z >>> referenced by hid.cpp
+2026-12-18T18:12:28.0148619Z >>>               hid.cpp.o:(__clang_call_terminate) in archive /home/runner/work/SDL/SDL/prefix/lib/libSDL3.a
+2026-12-18T18:12:28.0149017Z 
+2026-12-18T18:12:28.0149164Z ld.lld: error: undefined symbol: __gxx_personality_v0
+2026-12-18T18:12:28.0149475Z >>> referenced by hid.cpp
+2026-12-18T18:12:28.0149918Z >>>               hid.cpp.o:(DW.ref.__gxx_personality_v0) in archive /home/runner/work/SDL/SDL/prefix/lib/libSDL3.a
+2026-12-18T18:12:28.0150539Z clang: error: linker command failed with exit code 1 (use -v to see invocation)
+2026-12-18T18:12:28.0154226Z [14/17] : && /opt/hostedtoolcache/ndk/r28c/x64/toolchains/llvm/prebuilt/linux-x86_64/bin/clang --target=aarch64-none-linux-android23 --sysroot=/opt/hostedtoolcache/ndk/r28c/x64/toolchains/llvm/prebuilt/linux-x86_64/sysroot -fPIC -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security -fPIC -O2 -g -DNDEBUG  -shared -static-libstdc++ -Wl,--build-id=sha1 -Wl,--no-rosegment -Wl,--no-undefined-version -Wl,--fatal-warnings -Wl,--no-undefined -Qunused-arguments  -Wl,--gc-sections  -Xlinker --dependency-file=CMakeFiles/gui-whatever.dir/link.d -Wl,-soname,libgui-whatever.so -o libgui-whatever.so CMakeFiles/gui-whatever.dir/main_gui.c.o  /home/runner/work/SDL/SDL/prefix/lib/libSDL3.so  -latomic -lm && :
+2026-12-18T18:12:28.0161648Z [15/17] : && /opt/hostedtoolcache/ndk/r28c/x64/toolchains/llvm/prebuilt/linux-x86_64/bin/clang --target=aarch64-none-linux-android23 --sysroot=/opt/hostedtoolcache/ndk/r28c/x64/toolchains/llvm/prebuilt/linux-x86_64/sysroot -fPIC -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security -fPIC -O2 -g -DNDEBUG  -shared -static-libstdc++ -Wl,--build-id=sha1 -Wl,--no-rosegment -Wl,--no-undefined-version -Wl,--fatal-warnings -Wl,--no-undefined -Qunused-arguments  -Wl,--gc-sections  -Wl,-u,JNI_OnLoad -Xlinker --dependency-file=CMakeFiles/gui-static.dir/link.d -Wl,-soname,libgui-static.so -o libgui-static.so CMakeFiles/gui-static.dir/main_gui.c.o  /home/runner/work/SDL/SDL/prefix/lib/libSDL3.a  -lm  -ldl  -llog  -landroid  -lOpenSLES  -lGLESv1_CM  -lGLESv2  -latomic -lm && :
+2026-12-18T18:12:28.0165275Z FAILED: [code=1] libgui-static.so 
+2026-12-18T18:12:28.0169114Z : && /opt/hostedtoolcache/ndk/r28c/x64/toolchains/llvm/prebuilt/linux-x86_64/bin/clang --target=aarch64-none-linux-android23 --sysroot=/opt/hostedtoolcache/ndk/r28c/x64/toolchains/llvm/prebuilt/linux-x86_64/sysroot -fPIC -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security -fPIC -O2 -g -DNDEBUG  -shared -static-libstdc++ -Wl,--build-id=sha1 -Wl,--no-rosegment -Wl,--no-undefined-version -Wl,--fatal-warnings -Wl,--no-undefined -Qunused-arguments  -Wl,--gc-sections  -Wl,-u,JNI_OnLoad -Xlinker --dependency-file=CMakeFiles/gui-static.dir/link.d -Wl,-soname,libgui-static.so -o libgui-static.so CMakeFiles/gui-static.dir/main_gui.c.o  /home/runner/work/SDL/SDL/prefix/lib/libSDL3.a  -lm  -ldl  -llog  -landroid  -lOpenSLES  -lGLESv1_CM  -lGLESv2  -latomic -lm && :
+2026-12-18T18:12:28.0172915Z ld.lld: error: undefined symbol: operator new(unsigned long)
+2026-12-18T18:12:28.0173396Z >>> referenced by hid.cpp:919 (/home/runner/work/SDL/SDL/src/hidapi/android/hid.cpp:919)
+2026-12-18T18:12:28.0174173Z >>>               hid.cpp.o:(Java_org_libsdl_app_HIDDeviceManager_HIDDeviceConnected) in archive /home/runner/work/SDL/SDL/prefix/lib/libSDL3.a
+2026-12-18T18:12:28.0174932Z >>> referenced by hid.cpp:941 (/home/runner/work/SDL/SDL/src/hidapi/android/hid.cpp:941)
+2026-12-18T18:12:28.0175699Z >>>               hid.cpp.o:(Java_org_libsdl_app_HIDDeviceManager_HIDDeviceConnected) in archive /home/runner/work/SDL/SDL/prefix/lib/libSDL3.a
+2026-12-18T18:12:28.0176976Z >>> referenced by hid.cpp:372 (/home/runner/work/SDL/SDL/src/hidapi/android/hid.cpp:372)
+2026-12-18T18:12:28.0177640Z >>>               hid.cpp.o:(PLATFORM_hid_enumerate) in archive /home/runner/work/SDL/SDL/prefix/lib/libSDL3.a
+2026-12-18T18:12:28.0178137Z >>> referenced 2 more times
+2026-12-18T18:12:28.0178290Z 
+2026-12-18T18:12:28.0178443Z ld.lld: error: undefined symbol: operator delete[](void*)
+2026-12-18T18:12:28.0178899Z >>> referenced by hid.cpp:199 (/home/runner/work/SDL/SDL/src/hidapi/android/hid.cpp:199)
+2026-12-18T18:12:28.0179667Z >>>               hid.cpp.o:(Java_org_libsdl_app_HIDDeviceManager_HIDDeviceConnected) in archive /home/runner/work/SDL/SDL/prefix/lib/libSDL3.a
+2026-12-18T18:12:28.0180423Z >>> referenced by hid.cpp:206 (/home/runner/work/SDL/SDL/src/hidapi/android/hid.cpp:206)
+2026-12-18T18:12:28.0181393Z >>>               hid.cpp.o:(CHIDDevice::ProcessReportResponse(unsigned char const*, unsigned long)) in archive /home/runner/work/SDL/SDL/prefix/lib/libSDL3.a
+2026-12-18T18:12:28.0182218Z >>> referenced by hid.cpp:199 (/home/runner/work/SDL/SDL/src/hidapi/android/hid.cpp:199)
+2026-12-18T18:12:28.0182887Z >>>               hid.cpp.o:(hid_buffer_pool::~hid_buffer_pool()) in archive /home/runner/work/SDL/SDL/prefix/lib/libSDL3.a
+2026-12-18T18:12:28.0183479Z >>> referenced 3 more times
+2026-12-18T18:12:28.0183636Z 
+2026-12-18T18:12:28.0183777Z ld.lld: error: undefined symbol: operator delete(void*)
+2026-12-18T18:12:28.0184228Z >>> referenced by hid.cpp:941 (/home/runner/work/SDL/SDL/src/hidapi/android/hid.cpp:941)
+2026-12-18T18:12:28.0184987Z >>>               hid.cpp.o:(Java_org_libsdl_app_HIDDeviceManager_HIDDeviceConnected) in archive /home/runner/work/SDL/SDL/prefix/lib/libSDL3.a
+2026-12-18T18:12:28.0185759Z >>> referenced by hid.cpp:776 (/home/runner/work/SDL/SDL/src/hidapi/android/hid.cpp:776)
+2026-12-18T18:12:28.0186594Z >>>               hid.cpp.o:(CHIDDevice::Close(bool)) in archive /home/runner/work/SDL/SDL/prefix/lib/libSDL3.a
+2026-12-18T18:12:28.0187253Z >>> referenced by hid.cpp:387 (/home/runner/work/SDL/SDL/src/hidapi/android/hid.cpp:387)
+2026-12-18T18:12:28.0187909Z >>>               hid.cpp.o:(PLATFORM_hid_free_enumeration) in archive /home/runner/work/SDL/SDL/prefix/lib/libSDL3.a
+2026-12-18T18:12:28.0188432Z >>> referenced 5 more times
+2026-12-18T18:12:28.0188585Z 
+2026-12-18T18:12:28.0188749Z ld.lld: error: undefined symbol: operator new[](unsigned long)
+2026-12-18T18:12:28.0189233Z >>> referenced by hid.cpp:207 (/home/runner/work/SDL/SDL/src/hidapi/android/hid.cpp:207)
+2026-12-18T18:12:28.0190052Z >>>               hid.cpp.o:(CHIDDevice::ProcessReportResponse(unsigned char const*, unsigned long)) in archive /home/runner/work/SDL/SDL/prefix/lib/libSDL3.a
+2026-12-18T18:12:28.0190856Z >>> referenced by hid.cpp:207 (/home/runner/work/SDL/SDL/src/hidapi/android/hid.cpp:207)
+2026-12-18T18:12:28.0191720Z >>>               hid.cpp.o:(hid_buffer_pool::emplace_back(unsigned char const*, unsigned long)) in archive /home/runner/work/SDL/SDL/prefix/lib/libSDL3.a
+2026-12-18T18:12:28.0192273Z 
+2026-12-18T18:12:28.0192402Z ld.lld: error: undefined symbol: __cxa_begin_catch
+2026-12-18T18:12:28.0192711Z >>> referenced by hid.cpp
+2026-12-18T18:12:28.0193140Z >>>               hid.cpp.o:(__clang_call_terminate) in archive /home/runner/work/SDL/SDL/prefix/lib/libSDL3.a
+2026-12-18T18:12:28.0193541Z 
+2026-12-18T18:12:28.0193673Z ld.lld: error: undefined symbol: std::terminate()
+2026-12-18T18:12:28.0193973Z >>> referenced by hid.cpp
+2026-12-18T18:12:28.0194389Z >>>               hid.cpp.o:(__clang_call_terminate) in archive /home/runner/work/SDL/SDL/prefix/lib/libSDL3.a
+2026-12-18T18:12:28.0194791Z 
+2026-12-18T18:12:28.0194930Z ld.lld: error: undefined symbol: __gxx_personality_v0
+2026-12-18T18:12:28.0195248Z >>> referenced by hid.cpp
+2026-12-18T18:12:28.0195695Z >>>               hid.cpp.o:(DW.ref.__gxx_personality_v0) in archive /home/runner/work/SDL/SDL/prefix/lib/libSDL3.a
+2026-12-18T18:12:28.0196496Z clang: error: linker command failed with exit code 1 (use -v to see invocation)
+2026-12-18T18:12:28.0200741Z [16/17] : && /opt/hostedtoolcache/ndk/r28c/x64/toolchains/llvm/prebuilt/linux-x86_64/bin/clang --target=aarch64-none-linux-android23 --sysroot=/opt/hostedtoolcache/ndk/r28c/x64/toolchains/llvm/prebuilt/linux-x86_64/sysroot -fPIC -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security -fPIC -O2 -g -DNDEBUG  -shared -static-libstdc++ -Wl,--build-id=sha1 -Wl,--no-rosegment -Wl,--no-undefined-version -Wl,--fatal-warnings -Wl,--no-undefined -Qunused-arguments  -Wl,--gc-sections  -Wl,-u,JNI_OnLoad -Xlinker --dependency-file=CMakeFiles/sdltest-static.dir/link.d -Wl,-soname,libsdltest-static.so -o libsdltest-static.so CMakeFiles/sdltest-static.dir/sdltest.c.o  /home/runner/work/SDL/SDL/prefix/lib/libSDL3_test.a  /home/runner/work/SDL/SDL/prefix/lib/libSDL3.a  -lm  -ldl  -llog  -landroid  -lOpenSLES  -lGLESv1_CM  -lGLESv2  -latomic -lm && :
+2026-12-18T18:12:28.0204676Z FAILED: [code=1] libsdltest-static.so 
+2026-12-18T18:12:28.0208672Z : && /opt/hostedtoolcache/ndk/r28c/x64/toolchains/llvm/prebuilt/linux-x86_64/bin/clang --target=aarch64-none-linux-android23 --sysroot=/opt/hostedtoolcache/ndk/r28c/x64/toolchains/llvm/prebuilt/linux-x86_64/sysroot -fPIC -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security -fPIC -O2 -g -DNDEBUG  -shared -static-libstdc++ -Wl,--build-id=sha1 -Wl,--no-rosegment -Wl,--no-undefined-version -Wl,--fatal-warnings -Wl,--no-undefined -Qunused-arguments  -Wl,--gc-sections  -Wl,-u,JNI_OnLoad -Xlinker --dependency-file=CMakeFiles/sdltest-static.dir/link.d -Wl,-soname,libsdltest-static.so -o libsdltest-static.so CMakeFiles/sdltest-static.dir/sdltest.c.o  /home/runner/work/SDL/SDL/prefix/lib/libSDL3_test.a  /home/runner/work/SDL/SDL/prefix/lib/libSDL3.a  -lm  -ldl  -llog  -landroid  -lOpenSLES  -lGLESv1_CM  -lGLESv2  -latomic -lm && :
+2026-12-18T18:12:28.0212690Z ld.lld: error: undefined symbol: operator new(unsigned long)
+2026-12-18T18:12:28.0213180Z >>> referenced by hid.cpp:919 (/home/runner/work/SDL/SDL/src/hidapi/android/hid.cpp:919)
+2026-12-18T18:12:28.0213955Z >>>               hid.cpp.o:(Java_org_libsdl_app_HIDDeviceManager_HIDDeviceConnected) in archive /home/runner/work/SDL/SDL/prefix/lib/libSDL3.a
+2026-12-18T18:12:28.0214719Z >>> referenced by hid.cpp:941 (/home/runner/work/SDL/SDL/src/hidapi/android/hid.cpp:941)
+2026-12-18T18:12:28.0215478Z >>>               hid.cpp.o:(Java_org_libsdl_app_HIDDeviceManager_HIDDeviceConnected) in archive /home/runner/work/SDL/SDL/prefix/lib/libSDL3.a
+2026-12-18T18:12:28.0216228Z >>> referenced by hid.cpp:372 (/home/runner/work/SDL/SDL/src/hidapi/android/hid.cpp:372)
+2026-12-18T18:12:28.0217077Z >>>               hid.cpp.o:(PLATFORM_hid_enumerate) in archive /home/runner/work/SDL/SDL/prefix/lib/libSDL3.a
+2026-12-18T18:12:28.0217654Z >>> referenced 2 more times
+2026-12-18T18:12:28.0217807Z 
+2026-12-18T18:12:28.0217961Z ld.lld: error: undefined symbol: operator delete[](void*)
+2026-12-18T18:12:28.0218420Z >>> referenced by hid.cpp:199 (/home/runner/work/SDL/SDL/src/hidapi/android/hid.cpp:199)
+2026-12-18T18:12:28.0219181Z >>>               hid.cpp.o:(Java_org_libsdl_app_HIDDeviceManager_HIDDeviceConnected) in archive /home/runner/work/SDL/SDL/prefix/lib/libSDL3.a
+2026-12-18T18:12:28.0219934Z >>> referenced by hid.cpp:206 (/home/runner/work/SDL/SDL/src/hidapi/android/hid.cpp:206)
+2026-12-18T18:12:28.0220756Z >>>               hid.cpp.o:(CHIDDevice::ProcessReportResponse(unsigned char const*, unsigned long)) in archive /home/runner/work/SDL/SDL/prefix/lib/libSDL3.a
+2026-12-18T18:12:28.0221569Z >>> referenced by hid.cpp:199 (/home/runner/work/SDL/SDL/src/hidapi/android/hid.cpp:199)
+2026-12-18T18:12:28.0222242Z >>>               hid.cpp.o:(hid_buffer_pool::~hid_buffer_pool()) in archive /home/runner/work/SDL/SDL/prefix/lib/libSDL3.a
+2026-12-18T18:12:28.0222785Z >>> referenced 3 more times
+2026-12-18T18:12:28.0222932Z 
+2026-12-18T18:12:28.0223080Z ld.lld: error: undefined symbol: operator delete(void*)
+2026-12-18T18:12:28.0223533Z >>> referenced by hid.cpp:941 (/home/runner/work/SDL/SDL/src/hidapi/android/hid.cpp:941)
+2026-12-18T18:12:28.0224300Z >>>               hid.cpp.o:(Java_org_libsdl_app_HIDDeviceManager_HIDDeviceConnected) in archive /home/runner/work/SDL/SDL/prefix/lib/libSDL3.a
+2026-12-18T18:12:28.0225047Z >>> referenced by hid.cpp:776 (/home/runner/work/SDL/SDL/src/hidapi/android/hid.cpp:776)
+2026-12-18T18:12:28.0225668Z >>>               hid.cpp.o:(CHIDDevice::Close(bool)) in archive /home/runner/work/SDL/SDL/prefix/lib/libSDL3.a
+2026-12-18T18:12:28.0226278Z >>> referenced by hid.cpp:387 (/home/runner/work/SDL/SDL/src/hidapi/android/hid.cpp:387)
+2026-12-18T18:12:28.0227360Z >>>               hid.cpp.o:(PLATFORM_hid_free_enumeration) in archive /home/runner/work/SDL/SDL/prefix/lib/libSDL3.a
+2026-12-18T18:12:28.0227886Z >>> referenced 5 more times
+2026-12-18T18:12:28.0228037Z 
+2026-12-18T18:12:28.0228198Z ld.lld: error: undefined symbol: operator new[](unsigned long)
+2026-12-18T18:12:28.0228671Z >>> referenced by hid.cpp:207 (/home/runner/work/SDL/SDL/src/hidapi/android/hid.cpp:207)
+2026-12-18T18:12:28.0229489Z >>>               hid.cpp.o:(CHIDDevice::ProcessReportResponse(unsigned char const*, unsigned long)) in archive /home/runner/work/SDL/SDL/prefix/lib/libSDL3.a
+2026-12-18T18:12:28.0230355Z >>> referenced by hid.cpp:207 (/home/runner/work/SDL/SDL/src/hidapi/android/hid.cpp:207)
+2026-12-18T18:12:28.0231129Z >>>               hid.cpp.o:(hid_buffer_pool::emplace_back(unsigned char const*, unsigned long)) in archive /home/runner/work/SDL/SDL/prefix/lib/libSDL3.a
+2026-12-18T18:12:28.0231717Z 
+2026-12-18T18:12:28.0231850Z ld.lld: error: undefined symbol: __cxa_begin_catch
+2026-12-18T18:12:28.0232156Z >>> referenced by hid.cpp
+2026-12-18T18:12:28.0232586Z >>>               hid.cpp.o:(__clang_call_terminate) in archive /home/runner/work/SDL/SDL/prefix/lib/libSDL3.a
+2026-12-18T18:12:28.0232988Z 
+2026-12-18T18:12:28.0233113Z ld.lld: error: undefined symbol: std::terminate()
+2026-12-18T18:12:28.0233418Z >>> referenced by hid.cpp
+2026-12-18T18:12:28.0233831Z >>>               hid.cpp.o:(__clang_call_terminate) in archive /home/runner/work/SDL/SDL/prefix/lib/libSDL3.a
+2026-12-18T18:12:28.0234220Z 
+2026-12-18T18:12:28.0234361Z ld.lld: error: undefined symbol: __gxx_personality_v0
+2026-12-18T18:12:28.0234666Z >>> referenced by hid.cpp
+2026-12-18T18:12:28.0235097Z >>>               hid.cpp.o:(DW.ref.__gxx_personality_v0) in archive /home/runner/work/SDL/SDL/prefix/lib/libSDL3.a
+2026-12-18T18:12:28.0235719Z clang: error: linker command failed with exit code 1 (use -v to see invocation)
+2026-12-18T18:12:28.0352145Z [17/17] ccache /opt/hostedtoolcache/ndk/r28c/x64/toolchains/llvm/prebuilt/linux-x86_64/bin/clang --target=aarch64-none-linux-android23 --sysroot=/opt/hostedtoolcache/ndk/r28c/x64/toolchains/llvm/prebuilt/linux-x86_64/sysroot  -isystem /home/runner/work/SDL/SDL/prefix/include -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security -fPIC -O2 -g -DNDEBUG -fPIC -MD -MT CMakeFiles/headers_test_slash.dir/inc_sdl_slash.c.o -MF CMakeFiles/headers_test_slash.dir/inc_sdl_slash.c.o.d -o CMakeFiles/headers_test_slash.dir/inc_sdl_slash.c.o -c /home/runner/work/SDL/SDL/cmake/test/inc_sdl_slash.c
+2026-12-18T18:12:28.0356091Z ninja: build stopped: subcommand failed.
+2026-12-18T18:12:28.0356528Z 
+2026-12-18T18:12:28.0368782Z ##[error]Process completed with exit code 1.
+2026-12-18T18:12:28.0496473Z ##[group]Run actions/upload-artifact@v7
+2026-12-18T18:12:28.0496786Z with:
+2026-12-18T18:12:28.0497013Z   if-no-files-found: error
+2026-12-18T18:12:28.0497271Z   name: SDL-lean-android-arm64
+2026-12-18T18:12:28.0497665Z   path: build/dist/SDL3*
+build/include*
+build/CMakeFiles/CMakeConfigureLog.yaml
+
+2026-12-18T18:12:28.0498107Z   compression-level: 6
+2026-12-18T18:12:28.0498329Z   overwrite: false
+2026-12-18T18:12:28.0498549Z   include-hidden-files: false
+2026-12-18T18:12:28.0498791Z   archive: true
+2026-12-18T18:12:28.0501323Z ##[endgroup]
+2026-12-18T18:12:29.7375332Z ##[group]Run actions/upload-artifact@v7
+2026-12-18T18:12:29.7380204Z ##[endgroup]
+2026-12-18T18:12:31.9657276Z /github/runner_temp/git-credentials-c931452b-3f99-4708-a27b-3be797bc190b.config
+2026-12-18T18:12:31.9666621Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-c931452b\-3f99\-4708\-a27b\-3be797bc190b\.config
+2026-12-18T18:12:31.9702905Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-18T18:12:31.9989852Z Removing credentials config '/home/runner/work/_temp/git-credentials-c931452b-3f99-4708-a27b-3be797bc190b.config'
+2026-12-18T18:12:32.0141520Z Cleaning up orphan processes

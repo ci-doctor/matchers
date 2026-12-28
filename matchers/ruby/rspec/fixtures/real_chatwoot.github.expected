@@ -1,0 +1,11 @@
+… [42 lines elided] …
+Failures:
+  1) Rack::Attack auth throttles mfa_login/user shares one key across alternate encodings of the same token
+     Failure/Error: expect(Mfa::TokenService.new(token: padded_token).verify_token).to eq(user)
+       expected: #<User id: 104, provider: "email", uid: "user@example.com", name: "Sid H...tp_required_for_login: false, otp_backup_codes: [FILTERED], device_trust_version: 0, confirmed: nil>
+            got: nil
+       (compared using ==)
+     # ./spec/initializers/rack_attack_spec.rb:230:in 'block (3 levels) in <main>'
+Finished in 1 minute 26.92 seconds (files took 4.85 seconds to load)
+575 examples, 1 failure, 3 pending
+… [2 lines elided] …

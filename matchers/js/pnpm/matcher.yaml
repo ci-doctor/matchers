@@ -10,12 +10,12 @@ outputs:
     match:
       all:
         - regex: 'ERR_PNPM_[A-Z_]+'
-        - not: {regex: 'ERR_PNPM_RECURSIVE_RUN_FIRST_FAIL'}
+        - not: {regex: 'ERR_PNPM_(RECURSIVE_(RUN_FIRST_)?FAIL|RUN_FAILED)'}
     window: {before: 1, after: 10}
   run:
     role: wrapper
     description: >-
       pnpm reporting that a script exited non-zero (`ELIFECYCLE`, `ERR_PNPM_RECURSIVE_RUN_FIRST_FAIL`).
       A wrapper - the script's own output above it is the cause.
-    match: {regex: '^\s*ELIFECYCLE\b|ERR_PNPM_RECURSIVE_RUN_FIRST_FAIL'}
+    match: {regex: '^(\S+:\S+: )?[\s\x{2009}]*\[?ELIFECYCLE\b|ERR_PNPM_(RECURSIVE_(RUN_FIRST_)?FAIL|RUN_FAILED)'}
     window: {before: 1, after: 2}

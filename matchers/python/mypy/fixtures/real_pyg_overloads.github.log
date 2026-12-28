@@ -1,0 +1,92 @@
+﻿2026-12-18T19:33:02.4909646Z Current runner version: '2.338.2'
+2026-12-18T19:33:02.4926042Z ##[group]Runner Image Provisioner
+2026-12-18T19:33:02.4926711Z Hosted Compute Agent
+2026-12-18T19:33:02.4927120Z Version: 20261207.648
+2026-12-18T19:33:02.4927588Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+2026-12-18T19:33:02.4928127Z Build Date: 2026-12-07T12:11:09Z
+2026-12-18T19:33:02.4928615Z Worker ID: {b16cd97c-d237-476c-b998-f3d3c3401056}
+2026-12-18T19:33:02.4929425Z Region: us-west-2
+2026-12-18T19:33:02.4929805Z Cloud: AWS
+2026-12-18T19:33:02.4930159Z ##[endgroup]
+2026-12-18T19:33:02.4931146Z ##[group]Operating System
+2026-12-18T19:33:02.4931567Z Ubuntu
+2026-12-18T19:33:02.4931930Z 26.04.1
+2026-12-18T19:33:02.4932297Z LTS
+2026-12-18T19:33:29.7246197Z  + rdflib==7.6.0
+2026-12-18T19:33:29.7246380Z  + rdkit==2026.9.3
+2026-12-18T19:33:29.7246576Z  + requests==2.34.2
+2026-12-18T19:33:29.7246790Z  + scikit-image==0.26.0
+2026-12-18T19:33:29.7247001Z  + scikit-learn==1.9.1
+2026-12-18T19:33:29.7247216Z  + statsmodels==0.15.0
+2026-12-18T19:33:29.7247427Z  + tabulate==0.10.0
+2026-12-18T19:33:29.7247627Z  + threadpoolctl==3.8.0
+2026-12-18T19:33:29.7247833Z  + tifffile==2026.3.3
+2026-12-18T19:33:29.7248226Z  + torch-geometric==2.9.0 (from file:///home/runner/work/pytorch_geometric/pytorch_geometric)
+2026-12-18T19:33:29.7248868Z  + torchmetrics==1.9.0
+2026-12-18T19:33:29.7249094Z  + tqdm==4.70.1
+2026-12-18T19:33:29.7249288Z  + trimesh==5.2.4
+2026-12-18T19:33:29.7249477Z  + truststore==0.10.5
+2026-12-18T19:33:29.7249702Z  + types-requests==2.33.0.20261030
+2026-12-18T19:33:29.7249940Z  + tzdata==2026.6
+2026-12-18T19:33:29.7250141Z  + urllib3==2.8.0
+2026-12-18T19:33:29.7250346Z  + wrapt==2.5.2
+2026-12-18T19:33:29.7250544Z  + xxhash==4.1.0
+2026-12-18T19:33:29.7250760Z  + yacs==0.1.8
+2026-12-18T19:33:29.7250955Z  + yarl==1.25.1
+2026-12-18T19:33:29.7376194Z ##[group]Run mypy --cache-dir="${RUNNER_TEMP}/mypy_cache"
+2026-12-18T19:33:29.7376673Z [36;1mmypy --cache-dir="${RUNNER_TEMP}/mypy_cache"[0m
+2026-12-18T19:33:29.7409901Z shell: /usr/bin/bash -e {0}
+2026-12-18T19:33:29.7410215Z env:
+2026-12-18T19:33:29.7410522Z   UV_PYTHON_INSTALL_DIR: /home/runner/work/_temp/uv-python-dir
+2026-12-18T19:33:29.7410909Z   UV_PYTHON: 3.11
+2026-12-18T19:33:29.7411261Z   VIRTUAL_ENV: /home/runner/work/pytorch_geometric/pytorch_geometric/.venv
+2026-12-18T19:33:29.7411732Z   UV_CACHE_DIR: /home/runner/work/_temp/setup-uv-cache
+2026-12-18T19:33:29.7412066Z ##[endgroup]
+2026-12-18T19:33:44.3953733Z torch_geometric/transforms/gcn_norm.py:27: error: No overload variant matches argument types "Tensor | None", "Tensor | None", "int | None", "bool"  [call-overload]
+2026-12-18T19:33:44.3954605Z Found 5 errors in 2 files (checked 656 source files)
+2026-12-18T19:33:44.3955517Z torch_geometric/transforms/gcn_norm.py:27: note: Possible overload variants:
+2026-12-18T19:33:44.3956520Z torch_geometric/transforms/gcn_norm.py:27: note:     def gcn_norm(edge_index: Tensor, edge_weight: Tensor | None, num_nodes: int | None, improved: bool, add_self_loops: bool, flow: str, dtype: int | None) -> tuple[Tensor, Tensor | None]
+2026-12-18T19:33:44.3957667Z torch_geometric/transforms/gcn_norm.py:27: note:     def gcn_norm(edge_index: Any, edge_weight: Tensor | None, num_nodes: int | None, improved: bool, add_self_loops: bool, flow: str, dtype: int | None) -> Any
+2026-12-18T19:33:44.3958536Z torch_geometric/transforms/gcn_norm.py:31: error: No overload variant matches argument types "Any", "bool"  [call-overload]
+2026-12-18T19:33:44.3959454Z torch_geometric/transforms/gcn_norm.py:31: note: Possible overload variants:
+2026-12-18T19:33:44.3960319Z torch_geometric/transforms/gcn_norm.py:31: note:     def gcn_norm(edge_index: Tensor, edge_weight: Tensor | None, num_nodes: int | None, improved: bool, add_self_loops: bool, flow: str, dtype: int | None) -> tuple[Tensor, Tensor | None]
+2026-12-18T19:33:44.3961360Z torch_geometric/transforms/gcn_norm.py:31: note:     def gcn_norm(edge_index: Any, edge_weight: Tensor | None, num_nodes: int | None, improved: bool, add_self_loops: bool, flow: str, dtype: int | None) -> Any
+2026-12-18T19:33:44.3962385Z torch_geometric/transforms/feature_propagation.py:62: error: No overload variant matches argument types "Tensor", "bool"  [call-overload]
+2026-12-18T19:33:44.3962987Z torch_geometric/transforms/feature_propagation.py:62: note: Possible overload variants:
+2026-12-18T19:33:44.3963949Z torch_geometric/transforms/feature_propagation.py:62: note:     def gcn_norm(edge_index: Tensor, edge_weight: Tensor | None, num_nodes: int | None, improved: bool, add_self_loops: bool, flow: str, dtype: int | None) -> tuple[Tensor, Tensor | None]
+2026-12-18T19:33:44.3964990Z torch_geometric/transforms/feature_propagation.py:62: note:     def gcn_norm(edge_index: Any, edge_weight: Tensor | None, num_nodes: int | None, improved: bool, add_self_loops: bool, flow: str, dtype: int | None) -> Any
+2026-12-18T19:33:44.3965880Z torch_geometric/transforms/feature_propagation.py:64: error: No overload variant matches argument types "Any", "bool"  [call-overload]
+2026-12-18T19:33:44.3966451Z torch_geometric/transforms/feature_propagation.py:64: note: Possible overload variants:
+2026-12-18T19:33:44.3967234Z torch_geometric/transforms/feature_propagation.py:64: note:     def gcn_norm(edge_index: Tensor, edge_weight: Tensor | None, num_nodes: int | None, improved: bool, add_self_loops: bool, flow: str, dtype: int | None) -> tuple[Tensor, Tensor | None]
+2026-12-18T19:33:44.3968333Z torch_geometric/transforms/feature_propagation.py:64: note:     def gcn_norm(edge_index: Any, edge_weight: Tensor | None, num_nodes: int | None, improved: bool, add_self_loops: bool, flow: str, dtype: int | None) -> Any
+2026-12-18T19:33:44.3969296Z torch_geometric/transforms/feature_propagation.py:66: error: No overload variant matches argument types "Any", "bool"  [call-overload]
+2026-12-18T19:33:44.3970013Z torch_geometric/transforms/feature_propagation.py:66: note: Possible overload variants:
+2026-12-18T19:33:44.3970813Z torch_geometric/transforms/feature_propagation.py:66: note:     def gcn_norm(edge_index: Tensor, edge_weight: Tensor | None, num_nodes: int | None, improved: bool, add_self_loops: bool, flow: str, dtype: int | None) -> tuple[Tensor, Tensor | None]
+2026-12-18T19:33:44.3971849Z torch_geometric/transforms/feature_propagation.py:66: note:     def gcn_norm(edge_index: Any, edge_weight: Tensor | None, num_nodes: int | None, improved: bool, add_self_loops: bool, flow: str, dtype: int | None) -> Any
+2026-12-18T19:33:44.4335211Z ##[error]Process completed with exit code 1.
+2026-12-18T19:33:44.4463959Z Post job cleanup.
+2026-12-18T19:33:44.4467328Z ##[start-action display=Install uv;id=__62499c7a-78a4-4bae-89d2-bbd46e67f24e.__astral-sh_setup-uv]
+2026-12-18T19:33:44.4469978Z ##[end-action id=__62499c7a-78a4-4bae-89d2-bbd46e67f24e.__astral-sh_setup-uv;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-12-18T19:33:44.4539488Z Post job cleanup.
+2026-12-18T19:33:44.5233701Z [command]/usr/bin/git version
+2026-12-18T19:33:44.5262777Z git version 2.56.1
+2026-12-18T19:33:44.5284820Z Temporarily overriding HOME='/home/runner/work/_temp/70ab89e8-c08d-4bf6-b081-2c15b0168f10' before making global git config changes
+2026-12-18T19:33:44.5285671Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-18T19:33:44.5287714Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/pytorch_geometric/pytorch_geometric
+2026-12-18T19:33:44.5311372Z Removing SSH command configuration
+2026-12-18T19:33:44.5315459Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-18T19:33:44.5339630Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-18T19:33:44.5530221Z Removing HTTP extra header
+2026-12-18T19:33:44.5777079Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/pytorch_geometric/pytorch_geometric/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-fd839d08\-5b50\-4818\-9fdf\-fa9248221a18\.config
+2026-12-18T19:33:44.5807373Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/pytorch_geometric/pytorch_geometric/.git/worktrees/*.path
+2026-12-18T19:33:44.5823357Z /home/runner/work/_temp/git-credentials-fd839d08-5b50-4818-9fdf-fa9248221a18.config
+2026-12-18T19:33:44.5828985Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/pytorch_geometric/pytorch_geometric/.git/worktrees/*.path \/home\/runner\/work\/_temp\/git\-credentials\-fd839d08\-5b50\-4818\-9fdf\-fa9248221a18\.config
+2026-12-18T19:33:44.5852378Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+2026-12-18T19:33:44.5869063Z /github/runner_temp/git-credentials-fd839d08-5b50-4818-9fdf-fa9248221a18.config
+2026-12-18T19:33:44.5873017Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-fd839d08\-5b50\-4818\-9fdf\-fa9248221a18\.config
+2026-12-18T19:33:44.5894060Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-18T19:33:44.5909729Z /github/runner_temp/git-credentials-fd839d08-5b50-4818-9fdf-fa9248221a18.config
+2026-12-18T19:33:44.5914164Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-fd839d08\-5b50\-4818\-9fdf\-fa9248221a18\.config
+2026-12-18T19:33:44.5935930Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-18T19:33:44.6107240Z Removing credentials config '/home/runner/work/_temp/git-credentials-fd839d08-5b50-4818-9fdf-fa9248221a18.config'
+2026-12-18T19:33:44.6227726Z Cleaning up orphan processes

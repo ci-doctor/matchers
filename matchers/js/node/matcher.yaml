@@ -7,8 +7,15 @@ outputs:
     description: >-
       An uncaught Node error. The message above the stack is the cause; ERR_MODULE_NOT_FOUND or
       ERR_REQUIRE_ESM means a missing or mis-declared module.
-    match: {regex: '^\s*at .+\(node:internal|^Node\.js v\d+\.|ERR_MODULE_NOT_FOUND|ERR_REQUIRE_ESM|UnhandledPromiseRejection'}
     window: {before: 12, after: 6}
+    variants:
+      uncaught:
+        match: {regex: '^Node\.js v\d+\.|ERR_MODULE_NOT_FOUND|ERR_REQUIRE_ESM|UnhandledPromiseRejection'}
+      stack:
+        match:
+          all:
+            - regex: '^( {4}| {8})at .+\(node:internal'
+            - not: {followed_by: {regex: '^\s*(✔|✓|PASS\b)', within: 500}}
   oom:
     description: >-
       Node out of heap - `FATAL ERROR: ... JavaScript heap out of memory`. Raise
@@ -23,9 +30,15 @@ outputs:
       spec:
         match:
           all:
-            - regex: '^\s*✖ .+ \(\d+(\.\d+)?ms\)$'
-            - followed_by: {regex: '^ℹ fail [1-9]', within: 300}
+            - regex: '^(\S+:\S+: )?\s*✖ .+ \(\d+(\.\d+)?ms\)$'
+            - followed_by: {regex: '^(\S+:\S+: )?ℹ fail [1-9]', within: 300}
         window: {after: 5}
+      failing:
+        match: {regex: '^(\S+:\S+: )?✖ failing tests:$'}
+        window:
+          until: {regex: '^##\[|ELIFECYCLE|^(\S+:\S+: )?ℹ |^npm (ERR!|error) '}
+          max_lines: 200
+          condense: {regex: '✖ |^(\S+:\S+: )?\s*(test at |[\w.]*Error\b.*: |.*:\d+:\d+\)?$)'}
       tap:
         match:
           all:

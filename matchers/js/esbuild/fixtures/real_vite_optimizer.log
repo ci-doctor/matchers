@@ -1,0 +1,89 @@
+Using vars defined in process.env
+3:21:50 PM [vite] (client) Re-optimizing dependencies because lockfile has changed
+
+  VITE v7.0.0  ready in 1097 ms
+
+  ➜  Local:   http://localhost:5173/
+  ➜  Network: use --host to expose
+  ➜  Debug:   http://localhost:5173/__debug
+  ➜  press h + enter to show help
+[updating]  web Updating Resource...
+[skipped]   web > url Skipped Resource (no changes)
+[updated]   web Updated Resource
+Web    -> http://localhost:5173/
+✘ [ERROR] Could not resolve "#tanstack-router-entry"
+
+    ../../node_modules/.bun/@tanstack+start-server-core@1.134.15+b0d3c3aaff3e390a/node_modules/@tanstack/start-server-core/dist/esm/createStartHandler.js:29:33:
+      29 │       routerEntry = await import("#tanstack-router-entry");
+         ╵                                  ~~~~~~~~~~~~~~~~~~~~~~~~
+
+  The package import "#tanstack-router-entry" is not defined in this "imports" map:
+
+    ../../node_modules/.bun/@tanstack+start-server-core@1.134.15+b0d3c3aaff3e390a/node_modules/@tanstack/start-server-core/package.json:49:13:
+      49 │   "imports": {
+         ╵              ^
+
+  You can mark the path "#tanstack-router-entry" as external to exclude it from the bundle, which will remove this error and leave the unresolved path in the bundle. You can also add ".catch()" here to handle this failure at run-time instead of bundle-time.
+
+✘ [ERROR] Could not resolve "#tanstack-start-entry"
+
+    ../../node_modules/.bun/@tanstack+start-server-core@1.134.15+b0d3c3aaff3e390a/node_modules/@tanstack/start-server-core/dist/esm/createStartHandler.js:32:32:
+      32 │       startEntry = await import("#tanstack-start-entry");
+         ╵                                 ~~~~~~~~~~~~~~~~~~~~~~~
+
+  The package import "#tanstack-start-entry" is not defined in this "imports" map:
+
+    ../../node_modules/.bun/@tanstack+start-server-core@1.134.15+b0d3c3aaff3e390a/node_modules/@tanstack/start-server-core/package.json:49:13:
+      49 │   "imports": {
+         ╵              ^
+
+  You can mark the path "#tanstack-start-entry" as external to exclude it from the bundle, which will remove this error and leave the unresolved path in the bundle. You can also add ".catch()" here to handle this failure at run-time instead of bundle-time.
+
+✘ [ERROR] Could not resolve "tanstack-start-manifest:v"
+
+    ../../node_modules/.bun/@tanstack+start-server-core@1.134.15+b0d3c3aaff3e390a/node_modules/@tanstack/start-server-core/dist/esm/router-manifest.js:3:44:
+      3 │ ...t { tsrStartManifest } = await import("tanstack-start-manifest:v");
+        ╵                                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+  You can mark the path "tanstack-start-manifest:v" as external to exclude it from the bundle, which will remove this error and leave the unresolved path in the bundle. You can also add ".catch()" here to handle this failure at run-time instead of bundle-time.
+
+✘ [ERROR] Could not resolve "tanstack-start-injected-head-scripts:v"
+
+    ../../node_modules/.bun/@tanstack+start-server-core@1.134.15+b0d3c3aaff3e390a/node_modules/@tanstack/start-server-core/dist/esm/router-manifest.js:9:49:
+      9 │ ...Scripts } = await import("tanstack-start-injected-head-scripts:v");
+        ╵                             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+  You can mark the path "tanstack-start-injected-head-scripts:v" as external to exclude it from the bundle, which will remove this error and leave the unresolved path in the bundle. You can also add ".catch()" here to handle this failure at run-time instead of bundle-time.
+
+3:22:06 PM [vite] (ssr) error while updating dependencies:
+Error: Build failed with 4 errors:
+../../node_modules/.bun/@tanstack+start-server-core@1.134.15+b0d3c3aaff3e390a/node_modules/@tanstack/start-server-core/dist/esm/createStartHandler.js:29:33: ERROR: Could not resolve "#tanstack-router-entry"
+../../node_modules/.bun/@tanstack+start-server-core@1.134.15+b0d3c3aaff3e390a/node_modules/@tanstack/start-server-core/dist/esm/createStartHandler.js:32:32: ERROR: Could not resolve "#tanstack-start-entry"
+../../node_modules/.bun/@tanstack+start-server-core@1.134.15+b0d3c3aaff3e390a/node_modules/@tanstack/start-server-core/dist/esm/router-manifest.js:3:44: ERROR: Could not resolve "tanstack-start-manifest:v"
+../../node_modules/.bun/@tanstack+start-server-core@1.134.15+b0d3c3aaff3e390a/node_modules/@tanstack/start-server-core/dist/esm/router-manifest.js:9:49: ERROR: Could not resolve "tanstack-start-injected-head-scripts:v"
+    at failureErrorWithLog (/Users/user/Coding/redacted-projects/redacted/node_modules/.bun/esbuild@0.25.12/node_modules/esbuild/lib/main.js:1467:15)
+    at /Users/user/Coding/redacted-projects/redacted/node_modules/.bun/esbuild@0.25.12/node_modules/esbuild/lib/main.js:926:25
+    at /Users/user/Coding/redacted-projects/redacted/node_modules/.bun/esbuild@0.25.12/node_modules/esbuild/lib/main.js:1345:9
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+3:22:06 PM [vite] Internal server error: There is a new version of the pre-bundle for "/Users/user/Coding/redacted-projects/redacted/apps/web/node_modules/.vite/deps_ssr/better-auth.js?v=93306dc9", a page reload is going to ask for it.
+      at CustomModuleRunner.cachedModule (workers/runner-worker.js:1236:20)
+      at request (workers/runner-worker.js:1154:83)
+      at null.<anonymous> (/Users/user/Coding/redacted-projects/redacted/packages/core/src/auth/setup.ts:4:1)
+      at Object.runInlinedModule (workers/runner-worker.js:1337:4)
+      at CustomModuleRunner.directRequest (workers/runner-worker.js:1208:59)
+      at CustomModuleRunner.cachedRequest (workers/runner-worker.js:1115:73)
+      at null.<anonymous> (/Users/user/Coding/redacted-projects/redacted/packages/core/src/auth/handler.ts:2:1)
+      at Object.runInlinedModule (workers/runner-worker.js:1337:4)
+      at CustomModuleRunner.directRequest (workers/runner-worker.js:1208:59)
+      at CustomModuleRunner.cachedRequest (workers/runner-worker.js:1115:73)
+3:22:06 PM [vite] Internal server error: There is a new version of the pre-bundle for "/Users/user/Coding/redacted-projects/redacted/apps/web/node_modules/.vite/deps_ssr/better-auth.js?v=93306dc9", a page reload is going to ask for it.
+      at CustomModuleRunner.cachedModule (workers/runner-worker.js:1236:20)
+      at request (workers/runner-worker.js:1154:83)
+      at null.<anonymous> (/Users/user/Coding/redacted-projects/redacted/packages/core/src/auth/setup.ts:4:1)
+      at Object.runInlinedModule (workers/runner-worker.js:1337:4)
+      at CustomModuleRunner.directRequest (workers/runner-worker.js:1208:59)
+      at CustomModuleRunner.cachedRequest (workers/runner-worker.js:1115:73)
+      at null.<anonymous> (/Users/user/Coding/redacted-projects/redacted/packages/core/src/auth/handler.ts:2:1)
+      at Object.runInlinedModule (workers/runner-worker.js:1337:4)
+      at CustomModuleRunner.directRequest (workers/runner-worker.js:1208:59)
+      at CustomModuleRunner.cachedRequest (workers/runner-worker.js:1115:73)

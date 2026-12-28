@@ -1,0 +1,129 @@
+﻿2026-12-23T13:00:24.9251720Z Current runner version: '2.338.2'
+2026-12-23T13:00:24.9295350Z ##[group]Runner Image Provisioner
+2026-12-23T13:00:24.9296080Z Hosted Compute Agent
+2026-12-23T13:00:24.9296570Z Version: 20261207.648
+2026-12-23T13:00:24.9297100Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+2026-12-23T13:00:24.9297610Z Build Date: 2026-12-07T12:11:09Z
+2026-12-23T13:00:24.9298250Z Worker ID: {5f3ede28-5244-44fc-8192-791093f52cf3}
+2026-12-23T13:00:24.9298740Z Region: westus
+2026-12-23T13:00:24.9299190Z Cloud: MacCloud
+2026-12-23T13:00:24.9299710Z ##[endgroup]
+2026-12-23T13:00:24.9300760Z ##[group]Operating System
+2026-12-23T13:00:24.9301280Z macOS
+2026-12-23T13:00:27.8005930Z ##[group]Run actions/checkout@v7
+2026-12-23T13:00:27.8033680Z ##[endgroup]
+2026-12-23T13:00:31.3922670Z ##[group]Run dtolnay/rust-toolchain@stable
+2026-12-23T13:00:31.3924150Z ##[endgroup]
+2026-12-23T13:00:31.4011650Z ##[group]Run if [[ -z $toolchain ]]; then
+2026-12-23T13:00:31.4062730Z ##[endgroup]
+2026-12-23T13:00:31.4606480Z ##[group]Run echo CARGO_HOME=${CARGO_HOME:-"$HOME/.cargo"} >> $GITHUB_ENV
+2026-12-23T13:00:31.4640750Z ##[endgroup]
+2026-12-23T13:00:31.5079380Z ##[group]Run if ! command -v rustup &>/dev/null; then
+2026-12-23T13:00:31.5114120Z ##[endgroup]
+2026-12-23T13:00:31.5483770Z ##[group]Run set -f  # split targets and components on commas and whitespace, without glob expansion
+2026-12-23T13:00:31.5525420Z ##[endgroup]
+2026-12-23T13:00:32.1190560Z ##[group]Run rustup default "$toolchain" --force-non-host
+2026-12-23T13:00:32.1229340Z ##[endgroup]
+2026-12-23T13:00:32.2093240Z ##[group]Run DATE=$(rustc +"$toolchain" --version --verbose | sed -ne 's/^commit-date: \(20[0-9][0-9]\)-\([01][0-9]\)-\([0-3][0-9]\)$/\1\2\3/p')
+2026-12-23T13:00:32.2132240Z ##[endgroup]
+2026-12-23T13:00:32.3326290Z ##[group]Run if [ -z "${CARGO_INCREMENTAL+set}" ]; then
+2026-12-23T13:00:32.3359440Z ##[endgroup]
+2026-12-23T13:00:32.3695690Z ##[group]Run if [ -z "${CARGO_TERM_COLOR+set}" ]; then
+2026-12-23T13:00:32.3728390Z ##[endgroup]
+2026-12-23T13:00:32.4056610Z ##[group]Run # implemented in 1.66, stabilized in 1.68, made default in 1.70
+2026-12-23T13:00:32.4093020Z ##[endgroup]
+2026-12-23T13:00:32.5162230Z ##[group]Run # https://rust-lang.zulipchat.com/#narrow/stream/246057-t-cargo/topic/timeout.20investigation
+2026-12-23T13:00:32.5197610Z ##[endgroup]
+2026-12-23T13:00:32.5886340Z ##[group]Run rustc +"$toolchain" --version --verbose
+2026-12-23T13:00:32.5917830Z ##[endgroup]
+2026-12-23T13:00:32.6637980Z ##[group]Run Swatinem/rust-cache@v2
+2026-12-23T13:00:32.6638220Z with:
+2026-12-23T13:00:32.6638380Z   key: aarch64-apple-darwin
+2026-12-23T13:00:32.6638550Z   save-if: false
+2026-12-23T13:00:32.6638720Z   prefix-key: v0-rust
+2026-12-23T13:00:32.6638890Z   add-job-id-key: true
+2026-12-23T13:00:32.6639130Z   add-rust-environment-hash-key: true
+2026-12-23T13:00:32.6639390Z   cache-targets: true
+2026-12-23T13:00:32.6639620Z   cache-all-crates: false
+2026-12-23T13:00:32.6639830Z   cache-workspace-crates: false
+2026-12-23T13:00:32.6640030Z   cache-provider: github
+2026-12-23T13:00:32.6640210Z   cache-bin: true
+2026-12-23T13:00:32.6640360Z   lookup-only: false
+2026-12-23T13:00:32.6640530Z   cmd-format: {0}
+2026-12-23T13:00:32.6640670Z env:
+2026-12-23T13:00:32.6640810Z   RUST_BACKTRACE: 1
+2026-12-23T13:00:32.6640970Z   CARGO_PROFILE_DEV_DEBUG: 0
+2026-12-23T13:00:32.6641170Z   CARGO_HOME: /Users/runner/.cargo
+2026-12-23T13:00:32.6641370Z   CARGO_INCREMENTAL: 0
+2026-12-23T13:00:32.6641620Z   CARGO_TERM_COLOR: always
+2026-12-23T13:00:32.6641800Z ##[endgroup]
+2026-12-23T13:00:45.1016220Z ##[group]Run cargo clippy --target aarch64-apple-darwin --all-targets --all-features -- -D warnings
+2026-12-23T13:00:45.1017080Z [36;1mcargo clippy --target aarch64-apple-darwin --all-targets --all-features -- -D warnings[0m
+2026-12-23T13:00:45.1071080Z shell: /bin/bash -e {0}
+2026-12-23T13:00:45.1071360Z env:
+2026-12-23T13:00:45.1071680Z   RUST_BACKTRACE: 1
+2026-12-23T13:00:45.1072010Z   CARGO_PROFILE_DEV_DEBUG: 0
+2026-12-23T13:00:45.1072300Z   CARGO_HOME: /Users/runner/.cargo
+2026-12-23T13:00:45.1072670Z   CARGO_INCREMENTAL: 0
+2026-12-23T13:00:45.1073100Z   CARGO_TERM_COLOR: always
+2026-12-23T13:00:45.1073470Z   CACHE_ON_FAILURE: false
+2026-12-23T13:00:45.1073770Z ##[endgroup]
+2026-12-23T13:01:04.0965160Z [1m[92m   Compiling[0m phf_codegen v0.8.0
+2026-12-23T13:01:04.1585280Z [1m[92m   Compiling[0m phf_macros v0.10.0
+2026-12-23T13:01:04.2864270Z [1m[92m   Compiling[0m markup5ever v0.14.1
+2026-12-23T13:01:04.7731850Z [1m[92m    Checking[0m phf v0.10.1
+2026-12-23T13:01:05.1614110Z [1m[92m   Compiling[0m selectors v0.24.0
+2026-12-23T13:01:05.1719860Z [1m[92m    Checking[0m plist v1.10.0
+2026-12-23T13:01:05.4855460Z [1m[92m    Checking[0m string_cache v0.8.7
+2026-12-23T13:01:05.8860410Z [1m[92m    Checking[0m cssparser v0.29.6
+2026-12-23T13:01:05.9653930Z [1m[92m    Checking[0m mio v1.2.4
+2026-12-23T13:01:06.1558570Z [1m[92m    Checking[0m socket2 v0.6.5
+2026-12-23T13:01:06.3102070Z [1m[92m    Checking[0m tokio v1.53.3
+2026-12-23T13:01:06.5164660Z [1m[92m    Checking[0m html5ever v0.29.1
+2026-12-23T13:01:08.0241420Z [1m[91merror[0m[1m: large size difference between variants[0m
+2026-12-23T13:01:08.0242510Z    [1m[94m--> [0mcrates/tauri-utils/src/resources.rs:147:1
+2026-12-23T13:01:08.0372260Z     [1m[94m|[0m
+2026-12-23T13:01:08.0483420Z [1m[94m147[0m [1m[94m|[0m [1m[91m/[0m   enum ResourcePathsInnerIter {
+2026-12-23T13:01:08.0566120Z [1m[94m148[0m [1m[94m|[0m [1m[91m|[0m [1m[94m/[0m   Walk {
+2026-12-23T13:01:08.0583190Z [1m[94m149[0m [1m[94m|[0m [1m[91m|[0m [1m[94m|[0m     iter: walkdir::IntoIter,
+2026-12-23T13:01:08.0619600Z [1m[94m150[0m [1m[94m|[0m [1m[91m|[0m [1m[94m|[0m     /// The key of map when [`ResourcePathsIter::pattern_iter`] is a [`PatternIter::Map`],
+2026-12-23T13:01:08.0725810Z [1m[94m151[0m [1m[94m|[0m [1m[91m|[0m [1m[94m|[0m     /// used for determining [`Resource::target`]
+2026-12-23T13:01:08.0726670Z [1m[94m152[0m [1m[94m|[0m [1m[91m|[0m [1m[94m|[0m     current_pattern: Option<PathBuf>,
+2026-12-23T13:01:08.0785100Z [1m[94m153[0m [1m[94m|[0m [1m[91m|[0m [1m[94m|[0m   },
+2026-12-23T13:01:08.0785930Z     [1m[94m|[0m [1m[91m|[0m [1m[94m|___-[0m [1m[94mthe largest variant contains at least 408 bytes[0m
+2026-12-23T13:01:08.0786610Z [1m[94m154[0m [1m[94m|[0m [1m[91m|[0m [1m[94m/[0m   Glob {
+2026-12-23T13:01:08.0788080Z [1m[94m155[0m [1m[94m|[0m [1m[91m|[0m [1m[94m|[0m     iter: glob::Paths,
+2026-12-23T13:01:08.0788830Z [1m[94m156[0m [1m[94m|[0m [1m[91m|[0m [1m[94m|[0m   },
+2026-12-23T13:01:08.0789590Z     [1m[94m|[0m [1m[91m|[0m [1m[94m|___-[0m [1m[94mthe second-largest variant contains at least 88 bytes[0m
+2026-12-23T13:01:08.0790180Z [1m[94m157[0m [1m[94m|[0m [1m[91m|[0m   }
+2026-12-23T13:01:08.0791680Z     [1m[94m|[0m [1m[91m|___^[0m [1m[91mthe entire enum is at least 408 bytes[0m
+2026-12-23T13:01:08.0792260Z     [1m[94m|[0m
+2026-12-23T13:01:08.0793060Z     [1m[94m= [0m[1mhelp[0m: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.100.0/index.html#large_enum_variant
+2026-12-23T13:01:08.0794170Z     [1m[94m= [0m[1mnote[0m: `-D clippy::large-enum-variant` implied by `-D warnings`
+2026-12-23T13:01:08.0795330Z     [1m[94m= [0m[1mhelp[0m: to override `-D warnings` add `#[allow(clippy::large_enum_variant)]`
+2026-12-23T13:01:08.0796180Z [1m[96mhelp[0m: consider boxing the large fields or introducing indirection in some other way to reduce the total size of the enum
+2026-12-23T13:01:08.0797390Z     [1m[94m|[0m
+2026-12-23T13:01:08.0797930Z [1m[94m149[0m [91m- [0m    iter: [91mwalkdir::IntoIter[0m,
+2026-12-23T13:01:08.0798530Z [1m[94m149[0m [92m+ [0m    iter: [92mBox<walkdir::IntoIter>[0m,
+2026-12-23T13:01:08.0799050Z     [1m[94m|[0m
+2026-12-23T13:01:08.0799290Z 
+2026-12-23T13:01:08.1195840Z [1m[91merror[0m: could not compile `tauri-utils` (lib) due to 1 previous error
+2026-12-23T13:01:08.1222020Z [1m[33mwarning[0m: build failed, waiting for other jobs to finish...
+2026-12-23T13:01:08.4600840Z ##[error]Process completed with exit code 101.
+2026-12-23T13:01:08.4730330Z Post job cleanup.
+2026-12-23T13:01:08.5977050Z [command]/opt/homebrew/bin/git version
+2026-12-23T13:01:08.6179960Z git version 2.56.1
+2026-12-23T13:01:08.6197090Z Copying '/Users/runner/.gitconfig' to '/Users/runner/work/_temp/223834be-1b50-4274-bc17-a8a9c8a2e3fd/.gitconfig'
+2026-12-23T13:01:08.6204530Z Temporarily overriding HOME='/Users/runner/work/_temp/223834be-1b50-4274-bc17-a8a9c8a2e3fd' before making global git config changes
+2026-12-23T13:01:08.6205300Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-23T13:01:08.6207110Z [command]/opt/homebrew/bin/git config --global --add safe.directory /Users/runner/work/tauri/tauri
+2026-12-23T13:01:08.6302260Z Removing SSH command configuration
+2026-12-23T13:01:08.6308000Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-23T13:01:08.6368480Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-23T13:01:08.7242390Z Removing HTTP extra header
+2026-12-23T13:01:08.7246580Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-23T13:01:08.8851330Z /github/runner_temp/git-credentials-83757f45-7b75-4b0a-9ba2-4218a9dac6bf.config
+2026-12-23T13:01:08.8856350Z [command]/opt/homebrew/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-83757f45\-7b75\-4b0a\-9ba2\-4218a9dac6bf\.config
+2026-12-23T13:01:08.8923350Z [command]/opt/homebrew/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-23T13:01:08.9666930Z Removing credentials config '/Users/runner/work/_temp/git-credentials-83757f45-7b75-4b0a-9ba2-4218a9dac6bf.config'
+2026-12-23T13:01:08.9760920Z Cleaning up orphan processes

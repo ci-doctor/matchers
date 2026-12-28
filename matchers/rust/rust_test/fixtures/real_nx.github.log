@@ -1,0 +1,197 @@
+﻿2026-12-24T06:03:36.7239180Z Current runner version: '2.338.2'
+2026-12-24T06:03:36.7263139Z ##[group]Runner Image Provisioner
+2026-12-24T06:03:36.7264172Z Hosted Compute Agent
+2026-12-24T06:03:36.7264962Z Version: 20261207.648
+2026-12-24T06:03:36.7265667Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+2026-12-24T06:03:36.7266393Z Build Date: 2026-12-07T12:11:09Z
+2026-12-24T06:03:36.7267074Z Worker ID: {fa0d0c9d-0878-4cf7-a243-200973855d25}
+2026-12-24T06:03:36.7267826Z Region: southcentralus
+2026-12-24T06:03:36.7268427Z Cloud: Azure
+2026-12-24T06:03:36.7269000Z ##[endgroup]
+2026-12-24T06:03:36.7270366Z ##[group]Operating System
+2026-12-24T06:03:36.7270971Z Ubuntu
+2026-12-24T06:03:40.7153482Z ##[group]Run actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8
+2026-12-24T06:03:40.7172325Z ##[endgroup]
+2026-12-24T06:03:49.2059318Z ##[group]Run git fetch origin master:master
+2026-12-24T06:03:49.2093884Z ##[endgroup]
+2026-12-24T06:03:49.5757890Z ##[group]Run nrwl/nx-set-shas@310288c04d90696f9f1bc27c5e3caea6642b53d4
+2026-12-24T06:03:49.5770062Z ##[endgroup]
+2026-12-24T06:03:49.6791288Z ##[group]Run npx nx-cloud@next start-workers
+2026-12-24T06:03:49.6823539Z ##[endgroup]
+2026-12-24T06:03:56.5491121Z ##[group]Run jdx/mise-action@138657d3802327733c2c415677eb495ff96a46ca
+2026-12-24T06:03:56.5507533Z ##[endgroup]
+2026-12-24T06:04:16.8310180Z ##[group]Run corepack enable
+2026-12-24T06:04:16.8352360Z ##[endgroup]
+2026-12-24T06:04:17.3460953Z ##[group]Run echo "STORE_PATH=$(pnpm store path)" >> $GITHUB_OUTPUT
+2026-12-24T06:04:17.3500568Z ##[endgroup]
+2026-12-24T06:04:19.9308448Z ##[group]Run actions/cache@0400d5f644dc74513175e3cd8d07132dd4860809
+2026-12-24T06:04:19.9322958Z ##[endgroup]
+2026-12-24T06:04:49.1649590Z ##[group]Run gradle/actions/setup-gradle@48b5f213c81028ace310571dc5ec0fbbca0b2947
+2026-12-24T06:04:49.1671794Z ##[endgroup]
+2026-12-24T06:04:52.7144614Z ##[group]Run ./.github/actions/maven-cache
+2026-12-24T06:04:52.7171359Z ##[endgroup]
+2026-12-24T06:04:54.1983921Z ##[group]Run bash "$GITHUB_ACTION_PATH/cache.sh" keys
+2026-12-24T06:04:54.2034195Z ##[endgroup]
+2026-12-24T06:04:54.2192212Z ##[group]Run actions/cache/restore@0400d5f644dc74513175e3cd8d07132dd4860809
+2026-12-24T06:04:54.2214537Z ##[endgroup]
+2026-12-24T06:04:55.3094049Z ##[group]Run bash "$GITHUB_ACTION_PATH/cache.sh" prepare-repository
+2026-12-24T06:04:55.3160759Z ##[endgroup]
+2026-12-24T06:04:55.3361690Z ##[group]Run actions/cache/restore@0400d5f644dc74513175e3cd8d07132dd4860809
+2026-12-24T06:04:55.3384681Z ##[endgroup]
+2026-12-24T06:04:56.4419901Z ##[group]Run bash "$GITHUB_ACTION_PATH/cache.sh" install-wrapper
+2026-12-24T06:04:56.4466492Z ##[endgroup]
+2026-12-24T06:04:56.4718323Z ##[group]Run pnpm install --frozen-lockfile
+2026-12-24T06:04:56.4763790Z ##[endgroup]
+2026-12-24T06:05:23.6955923Z ##[group]Run dotnet restore nx.sln
+2026-12-24T06:05:23.7002451Z ##[endgroup]
+2026-12-24T06:05:24.6503246Z ##[group]Run pnpm nx report
+2026-12-24T06:05:24.6503661Z [36;1mpnpm nx report[0m
+2026-12-24T06:05:24.6530252Z shell: /usr/bin/bash -e {0}
+2026-12-24T06:05:24.6530631Z env:
+2026-12-24T06:05:24.6530936Z   NX_E2E_PORT_POOL: 10000-32767
+2026-12-24T06:05:24.6531746Z   NX_CLOUD_ACCESS_TOKEN: ***
+2026-12-24T06:05:24.6532136Z   NX_CLOUD_ENABLE_METRICS_COLLECTION: true
+2026-12-24T06:05:24.6532523Z   CARGO_INCREMENTAL: 0
+2026-12-24T06:05:24.6532858Z   COREPACK_DEFAULT_TO_LATEST: 0
+2026-12-24T06:05:24.6533209Z   NX_CLOUD_USE_ULTRACACHE: true
+2026-12-24T06:05:24.6533545Z   NX_BATCH_MODE: true
+2026-12-24T06:05:24.6533879Z   NX_E2E_CI_CACHE_KEY: e2e-github-linux
+2026-12-24T06:05:24.6534242Z   SELECTED_PM: pnpm
+2026-12-24T06:05:24.6534547Z   NX_DAEMON: true
+2026-12-24T06:05:24.6534945Z   NX_PERF_LOGGING: false
+2026-12-24T06:05:24.6535287Z   NX_VERBOSE_LOGGING: false
+2026-12-24T06:05:24.6535622Z   NX_NATIVE_LOGGING: false
+2026-12-24T06:05:24.6535968Z   NX_E2E_RUN_E2E: true
+2026-12-24T06:05:24.6536348Z   NX_CI_EXECUTION_ENV: linux
+2026-12-24T06:05:24.6536685Z   NX_CLOUD_NO_TIMEOUTS: true
+2026-12-24T06:05:24.6537024Z   NX_ALLOW_NON_CACHEABLE_DTE: true
+2026-12-24T06:05:24.6537399Z   NX_CLOUD_EXPERIMENTAL_POLLING: true
+2026-12-24T06:05:24.6537805Z   NX_FIX_CI_EXPERIMENTAL: true
+2026-12-24T06:05:24.6538140Z   NX_FIX_CI_TRACING: true
+2026-12-24T06:05:24.6538479Z   NX_FIX_CI_STABLE_OUTPUT_SCHEMA: true
+2026-12-24T06:05:24.6538844Z   NX_CLOUD_VERBOSE_LOGGING: true
+2026-12-24T06:05:24.6539223Z   NX_CLOUD_DISABLE_BUFFER_TASK_COMPLETIONS: true
+2026-12-24T06:05:24.6539613Z   NX_CLOUD_TASK_CLUSTERING: true
+2026-12-24T06:05:24.6539990Z   NX_BASE: fbc53888a626d641187e99c110bb045eb7b3165d
+2026-12-24T06:05:24.6540412Z   NX_HEAD: 72d0ae67bae62945c822f3c33d318246c7a7e8d5
+2026-12-24T06:05:24.6540794Z   MISE_LOG_LEVEL: info
+2026-12-24T06:05:24.6541154Z   MISE_TRUSTED_CONFIG_PATHS: /home/runner/work/nx/nx
+2026-12-24T06:05:24.6541536Z   MISE_YES: 1
+2026-12-24T06:05:24.6541856Z   CARGO_HOME: /home/runner/.cargo
+2026-12-24T06:05:24.6542246Z   DOTNET_MULTILEVEL_LOOKUP: 0
+2026-12-24T06:05:24.6542653Z   DOTNET_ROOT: /home/runner/.local/share/mise/dotnet-root
+2026-12-24T06:05:24.6543224Z   JAVA17_HOME: /home/runner/.local/share/mise/installs/java/temurin-17.0.21.1+2
+2026-12-24T06:05:24.6543800Z   JAVA_HOME: /home/runner/.local/share/mise/installs/java/24.0.2+12
+2026-12-24T06:05:24.6544419Z   MAVEN_HOME: /home/runner/.local/share/mise/installs/asdf-mise-plugins-mise-maven/4.0.0-rc-5
+2026-12-24T06:05:24.6545081Z   RUSTUP_HOME: /home/runner/.rustup
+2026-12-24T06:05:24.6545453Z   RUSTUP_TOOLCHAIN: 1.97.0
+2026-12-24T06:05:24.6548878Z ##[endgroup]
+2026-12-24T06:05:51.8830609Z ##[group]Run pids=()
+2026-12-24T06:05:51.8831115Z [36;1mpids=()[0m
+2026-12-24T06:05:51.8831532Z [36;1m[0m
+2026-12-24T06:05:51.8831965Z [36;1mpnpm nx record -- nx format:check &[0m
+2026-12-24T06:05:51.8832495Z [36;1mpids+=($!)[0m
+2026-12-24T06:05:51.8832880Z [36;1m[0m
+2026-12-24T06:05:51.8833275Z [36;1mpnpm nx record -- nx sync:check &[0m
+2026-12-24T06:05:51.8833778Z [36;1mpids+=($!)[0m
+2026-12-24T06:05:51.8834155Z [36;1m[0m
+2026-12-24T06:05:51.8834905Z [36;1mpnpm nx build workspace-plugin && pnpm nx record -- pnpm nx-cloud conformance:check &[0m
+2026-12-24T06:05:51.8835600Z [36;1mpids+=($!)[0m
+2026-12-24T06:05:51.8835983Z [36;1m[0m
+2026-12-24T06:05:51.8836663Z [36;1mpnpm nx run-many -t check-imports check-lock-files check-codeowners --parallel=1 --no-dte &[0m
+2026-12-24T06:05:51.8837436Z [36;1mpids+=($!)[0m
+2026-12-24T06:05:51.8837824Z [36;1m[0m
+2026-12-24T06:05:51.8839078Z [36;1mpnpm nx affected --targets=lint,oxlint,test,build,e2e,e2e-ci,format-native,lint-native,check-native-wasm,gradle:build-ci,vale,validate-links,format,run,validate-example &[0m
+2026-12-24T06:05:51.8840332Z [36;1mpids+=($!)[0m
+2026-12-24T06:05:51.8840708Z [36;1m[0m
+2026-12-24T06:05:51.8841297Z [36;1m# astro-docs has no graph dependency on packages/, so `affected` would skip this[0m
+2026-12-24T06:05:51.8842085Z [36;1mpnpm nx run astro-docs:validate-package-links &[0m
+2026-12-24T06:05:51.8842631Z [36;1mpids+=($!)[0m
+2026-12-24T06:05:51.8843002Z [36;1m[0m
+2026-12-24T06:05:51.8843355Z [36;1mfor pid in "${pids[@]}"; do[0m
+2026-12-24T06:05:51.8843805Z [36;1m  wait "$pid"[0m
+2026-12-24T06:05:51.8844197Z [36;1mdone[0m
+2026-12-24T06:05:51.8877768Z shell: /usr/bin/bash -e {0}
+2026-12-24T06:05:51.8878175Z env:
+2026-12-24T06:05:51.8878484Z   NX_E2E_PORT_POOL: 10000-32767
+2026-12-24T06:05:51.8879212Z   NX_CLOUD_ACCESS_TOKEN: ***
+2026-12-24T06:05:51.8879604Z   NX_CLOUD_ENABLE_METRICS_COLLECTION: true
+2026-12-24T06:05:51.8879997Z   CARGO_INCREMENTAL: 0
+2026-12-24T06:05:51.8880356Z   COREPACK_DEFAULT_TO_LATEST: 0
+2026-12-24T06:05:51.8880746Z   NX_CLOUD_USE_ULTRACACHE: true
+2026-12-24T06:05:51.8881111Z   NX_BATCH_MODE: true
+2026-12-24T06:05:51.8881479Z   NX_E2E_CI_CACHE_KEY: e2e-github-linux
+2026-12-24T06:05:51.8881858Z   SELECTED_PM: pnpm
+2026-12-24T06:05:51.8882159Z   NX_DAEMON: true
+2026-12-24T06:05:51.8882463Z   NX_PERF_LOGGING: false
+2026-12-24T06:05:51.8882785Z   NX_VERBOSE_LOGGING: false
+2026-12-24T06:05:51.8883112Z   NX_NATIVE_LOGGING: false
+2026-12-24T06:05:51.8883584Z   NX_E2E_RUN_E2E: true
+2026-12-24T06:05:51.8897422Z ##[endgroup]
+2026-12-24T06:10:00.4010832Z test workspace::outputs_tracking::tests::a_rescan_keeps_records_for_unchanged_outputs ... ok
+2026-12-24T06:10:00.4011146Z test workspace::outputs_tracking::tests::an_escaped_output_is_read_where_its_escapes_resolve ... ok
+2026-12-24T06:10:00.4011402Z test watch::watcher::tests::run_coalesces_a_sustained_storm_into_one_rescan ... ok
+2026-12-24T06:10:00.4011754Z test workspace::ignored_index::tests::an_untrusted_entry_is_served_by_stamp_but_not_inside_its_own_second ... ok
+2026-12-24T06:10:00.4012099Z test workspace::outputs_tracking::tests::an_output_holding_node_modules_is_checked_as_the_cache_copied_it ... ok
+2026-12-24T06:10:00.4012336Z test worktree::tests::caches_each_workspace_root_separately ... ok
+2026-12-24T06:10:00.4012632Z test workspace::outputs_tracking::tests::a_negated_output_is_read_as_the_cache_reads_it ... ok
+2026-12-24T06:10:00.4012848Z test worktree::tests::returns_none_when_not_in_a_worktree ... ok
+2026-12-24T06:10:00.4013141Z test workspace::context::tests::settle_answers_with_a_write_made_just_before_the_call ... ok
+2026-12-24T06:10:00.4013362Z test worktree::tests::resolves_main_repo_root_from_a_worktree ... ok
+2026-12-24T06:10:00.4013632Z test terminal::tests::a_flush_waits_on_a_reader_that_pauses_past_the_exit_limit ... ok
+2026-12-24T06:10:00.4013644Z 
+2026-12-24T06:10:00.4013774Z failures:
+2026-12-24T06:10:00.4013779Z 
+2026-12-24T06:10:00.4014038Z ---- watch::watcher::tests::a_flush_captures_in_flight_writes stdout ----
+2026-12-24T06:10:00.4014078Z 
+2026-12-24T06:10:00.4014505Z thread 'watch::watcher::tests::a_flush_captures_in_flight_writes' (109594) panicked at packages/nx/src/native/watch/watcher.rs:1862:13:
+2026-12-24T06:10:00.4015006Z iteration 17: missed nx.json event — got []
+2026-12-24T06:10:00.4015014Z 
+2026-12-24T06:10:00.4015018Z 
+2026-12-24T06:10:00.4015161Z failures:
+2026-12-24T06:10:00.4015371Z     watch::watcher::tests::a_flush_captures_in_flight_writes
+2026-12-24T06:10:00.4015376Z 
+2026-12-24T06:10:00.4015820Z test result: FAILED. 2446 passed; 1 failed; 5 ignored; 0 measured; 0 filtered out; finished in 29.80s
+2026-12-24T06:10:00.4015827Z 
+2026-12-24T06:10:00.4016109Z [1m[91merror[0m: test failed, to rerun pass `-p nx_core --lib`
+2026-12-24T06:10:00.4016113Z 
+2026-12-24T06:10:00.4016457Z [7m[1m[31m NX [39m[22m[27m  [31mCommand failed: cargo --color always test -p nx_core[39m
+2026-12-24T06:10:00.4016461Z 
+2026-12-24T06:10:00.4016660Z Pass --verbose to see the stacktrace.
+2026-12-24T06:10:00.4016665Z 
+2026-12-24T06:10:00.4017198Z ##[endgroup]
+2026-12-24T06:10:00.4017296Z 
+2026-12-24T06:10:00.4017617Z [7m[1m[38;5;214m NX [39m[22m[27m  [38;5;214mNx Cloud: Downloaded 6656543019651009708[39m
+2026-12-24T06:10:00.4017626Z 
+2026-12-24T06:10:00.4017632Z 
+2026-12-24T06:38:05.4108282Z [Nx Cloud Debug]: Ultracache rehash: New hash e2e-plugin:e2e-ci--src/nx-plugin.test.ts -> 12119750538525217184
+2026-12-24T06:38:05.4109074Z [Nx Cloud Debug]: Ultracache rehash: New hash e2e-js:e2e-ci--src/js-strip-types.test.ts -> 14544753394338158747
+2026-12-24T06:38:05.4109830Z [Nx Cloud Debug]: Ultracache rehash: New hash e2e-nx:e2e-ci--src/cache-no-daemon.test.ts -> 2554648806388402740
+2026-12-24T06:38:05.4110567Z [Nx Cloud Debug]: Ultracache rehash: New hash e2e-js:e2e-ci--src/js-ts-solution.test.ts -> 16430328588157623466
+2026-12-24T06:38:05.4878772Z 
+2026-12-24T06:38:05.4880043Z [7m[1m[38;5;214m NX [39m[22m[27m  [38;5;214mUltracache cache registration[39m
+2026-12-24T06:38:05.4880429Z 
+2026-12-24T06:38:05.4880761Z Submitted 7 task results for registration under updated hashes.
+2026-12-24T06:38:05.4881161Z 
+2026-12-24T06:38:05.5572938Z 
+2026-12-24T06:38:05.5574599Z [7m[1m[38;5;214m NX [39m[22m[27m  [38;5;214mRunning post tasks execution hook...[39m
+2026-12-24T06:38:05.5575327Z 
+2026-12-24T06:38:05.6763739Z ##[error]Process completed with exit code 1.
+2026-12-24T06:38:05.6836078Z ##[group]Run pnpm nx fix-ci
+2026-12-24T06:38:05.6836475Z [36;1mpnpm nx fix-ci[0m
+2026-12-24T06:38:05.7146232Z shell: /usr/bin/bash -e {0}
+2026-12-24T06:38:05.7146657Z env:
+2026-12-24T06:38:05.7146966Z   NX_E2E_PORT_POOL: 10000-32767
+2026-12-24T06:38:05.7147650Z   NX_CLOUD_ACCESS_TOKEN: ***
+2026-12-24T06:38:05.7148012Z   NX_CLOUD_ENABLE_METRICS_COLLECTION: true
+2026-12-24T06:38:05.7148391Z   CARGO_INCREMENTAL: 0
+2026-12-24T06:38:05.7148721Z   COREPACK_DEFAULT_TO_LATEST: 0
+2026-12-24T06:38:05.7149068Z   NX_CLOUD_USE_ULTRACACHE: true
+2026-12-24T06:38:05.7149400Z   NX_BATCH_MODE: true
+2026-12-24T06:38:05.7149845Z   NX_E2E_CI_CACHE_KEY: e2e-github-linux
+2026-12-24T06:38:05.7164898Z ##[endgroup]
+2026-12-24T06:38:07.3836486Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-24T06:38:07.3871797Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-24T06:38:07.4250651Z Cleaning up orphan processes
+2026-12-24T06:38:07.4635330Z Terminate orphan process: pid (5104) (node-MainThread)
+2026-12-24T06:38:07.4776078Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/cache/restore@0400d5f644dc74513175e3cd8d07132dd4860809, actions/cache@0400d5f644dc74513175e3cd8d07132dd4860809, gradle/actions/setup-gradle@48b5f213c81028ace310571dc5ec0fbbca0b2947. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

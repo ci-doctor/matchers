@@ -1,0 +1,261 @@
+2026-12-24T07:04:59.7749993Z Current runner version: '2.338.2'
+2026-12-24T07:04:59.7775069Z ##[group]Runner Image Provisioner
+2026-12-24T07:04:59.7776003Z Hosted Compute Agent
+2026-12-24T07:04:59.7776696Z Version: 20261207.648
+2026-12-24T07:04:59.7777346Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+2026-12-24T07:04:59.7778054Z Build Date: 2026-12-07T12:11:09Z
+2026-12-24T07:04:59.7778680Z Worker ID: {1f91c618-5f36-4609-b46e-c1f19996e13c}
+2026-12-24T07:04:59.7779358Z Region: westus3
+2026-12-24T07:04:59.7779855Z Cloud: Azure
+2026-12-24T07:04:59.7780394Z ##[endgroup]
+2026-12-24T07:04:59.7781827Z ##[group]Operating System
+2026-12-24T07:04:59.7782424Z Ubuntu
+2026-12-24T07:04:59.7782971Z 26.04.1
+2026-12-24T07:04:59.7783559Z LTS
+2026-12-24T07:04:59.7784074Z ##[endgroup]
+2026-12-24T07:04:59.7784638Z ##[group]Runner Image
+2026-12-24T07:04:59.7785217Z Image: ubuntu-26.04
+2026-12-24T07:04:59.7786203Z Version: 20261214.36.1
+2026-12-24T07:04:59.7787826Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261214.36/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-24T07:04:59.7789286Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261214.36
+2026-12-24T07:04:59.7790163Z ##[endgroup]
+2026-12-24T07:04:59.7791254Z ##[group]GITHUB_TOKEN Permissions
+2026-12-24T07:04:59.7793276Z Contents: read
+2026-12-24T07:04:59.7793927Z Metadata: read
+2026-12-24T07:04:59.7794471Z ##[endgroup]
+2026-12-24T07:05:01.0172949Z Complete job name: publish
+2026-12-24T07:05:01.0894198Z ##[group]Run sha="$(git ls-remote "https://github.com/${PYTORCH_REPO}.git" "refs/heads/${PYTORCH_BRANCH}" | awk '{print $1}')"
+2026-12-24T07:05:01.0944189Z ##[endgroup]
+2026-12-24T07:05:01.9616859Z ##[group]Run cat > Dockerfile <<'EOF'
+2026-12-24T07:05:01.9907656Z ##[endgroup]
+2026-12-24T07:05:02.0069858Z ##[group]Run date="$(date -u +%Y%m%d)"
+2026-12-24T07:05:02.0114757Z ##[endgroup]
+2026-12-24T07:05:02.0279284Z ##[group]Run primary="${REGISTRY}/${IMAGE_NAME}:latest"
+2026-12-24T07:05:02.0370648Z ##[endgroup]
+2026-12-24T07:08:42.7592034Z #8 0.576 Looking in indexes: https://download.pytorch.org/whl/nightly/***10.0/
+2026-12-24T07:08:43.0205639Z #8 0.838 Collecting torch
+2026-12-24T07:08:43.1722947Z #8 0.989   Downloading https://download-r2.pytorch.org/whl/nightly/***10.0/torch-2.16.0.dev20261119%2B***10.0-cp312-cp312-manylinux_2_28_x86_64.whl.metadata (29 kB)
+2026-12-24T07:08:43.3068582Z #8 1.124 Collecting torchvision
+2026-12-24T07:08:43.4317906Z #8 1.249   Downloading https://download-r2.pytorch.org/whl/nightly/***10.0/torchvision-0.30.0.dev20261130%2B***10.0-py3-none-manylinux_2_28_x86_64.whl.metadata (5.7 kB)
+2026-12-24T07:08:43.5670017Z #8 1.384 Collecting torchaudio
+2026-12-24T07:08:43.6871172Z #8 1.504   Downloading https://download-r2.pytorch.org/whl/nightly/***10.0/torchaudio-2.11.0.dev20261130%2B***10.0-py3-none-manylinux_2_28_x86_64.whl.metadata (7.6 kB)
+2026-12-24T07:08:43.9364153Z #8 1.753 Collecting filelock (from torch)
+2026-12-24T07:08:44.1381343Z #8 1.805   Downloading filelock-4.4.1-py3-none-any.whl.metadata (2.3 kB)
+2026-12-24T07:08:44.1382530Z #8 1.955 Collecting typing-extensions>=4.15.0 (from torch)
+2026-12-24T07:08:44.3877154Z #8 1.966   Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+2026-12-24T07:08:44.3878264Z #8 2.050 Collecting setuptools>=77.0.3 (from torch)
+2026-12-24T07:08:44.3879370Z #8 2.054   Downloading https://download.pytorch.org/whl/nightly/setuptools-78.1.0-py3-none-any.whl.metadata (6.6 kB)
+2026-12-24T07:08:44.3942451Z #8 2.211 Collecting sympy>=1.13.3 (from torch)
+2026-12-24T07:08:44.5547817Z #8 2.221   Downloading sympy-1.14.0-py3-none-any.whl.metadata (12 kB)
+2026-12-24T07:08:44.6250971Z #8 2.442 Collecting networkx>=2.5.1 (from torch)
+2026-12-24T07:08:44.7294819Z #8 2.452   Downloading networkx-3.7-py3-none-any.whl.metadata (6.7 kB)
+2026-12-24T07:08:44.7295577Z #8 2.546 Collecting jinja2 (from torch)
+2026-12-24T07:08:44.8852794Z #8 2.552   Downloading https://download.pytorch.org/whl/nightly/jinja2-3.1.6-py3-none-any.whl.metadata (2.9 kB)
+2026-12-24T07:08:44.8978418Z #8 2.715 Collecting fsspec>=0.8.5 (from torch)
+2026-12-24T07:08:45.0620375Z #8 2.725   Downloading fsspec-2026.9.0-py3-none-any.whl.metadata (10 kB)
+2026-12-24T07:08:45.0621638Z #8 2.729 Requirement already satisfied: ***==10.0.* in /opt/venv/lib/python3.12/site-packages (from ***[device-all,libraries]==10.0.*->torch) (10.0.0)
+2026-12-24T07:08:45.1290230Z #8 2.946 Collecting triton-***==3.9.0+gitb7ddcf86 (from torch)
+2026-12-24T07:08:45.2486971Z #8 3.032   Downloading https://download-r2.pytorch.org/whl/nightly/triton_***-3.9.0%2Bgitb7ddcf86-cp312-abi3-linux_x86_64.whl.metadata (995 bytes)
+2026-12-24T07:08:45.2488293Z #8 3.066 Requirement already satisfied: ***-sdk-core==10.0.0 in /opt/venv/lib/python3.12/site-packages (from ***==10.0.*->***[device-all,libraries]==10.0.*->torch) (10.0.0)
+2026-12-24T07:08:45.4952341Z #8 3.112 Requirement already satisfied: ***-sdk-libraries==10.0.0 in /opt/venv/lib/python3.12/site-packages (from ***[device-all,libraries]==10.0.*->torch) (10.0.0)
+2026-12-24T07:08:45.4953662Z #8 3.113 Requirement already satisfied: ***-sdk-device-gfx1010==10.0.0 in /opt/venv/lib/python3.12/site-packages (from ***[device-all,libraries]==10.0.*->torch) (10.0.0)
+2026-12-24T07:08:45.4954935Z #8 3.115 Requirement already satisfied: ***-sdk-device-gfx1011==10.0.0 in /opt/venv/lib/python3.12/site-packages (from ***[device-all,libraries]==10.0.*->torch) (10.0.0)
+2026-12-24T07:08:45.4956189Z #8 3.116 Requirement already satisfied: ***-sdk-device-gfx1012==10.0.0 in /opt/venv/lib/python3.12/site-packages (from ***[device-all,libraries]==10.0.*->torch) (10.0.0)
+2026-12-24T07:08:45.4957682Z #8 3.117 Requirement already satisfied: ***-sdk-device-gfx1030==10.0.0 in /opt/venv/lib/python3.12/site-packages (from ***[device-all,libraries]==10.0.*->torch) (10.0.0)
+2026-12-24T07:08:45.4958907Z #8 3.119 Requirement already satisfied: ***-sdk-device-gfx1031==10.0.0 in /opt/venv/lib/python3.12/site-packages (from ***[device-all,libraries]==10.0.*->torch) (10.0.0)
+2026-12-24T07:08:45.4960138Z #8 3.120 Requirement already satisfied: ***-sdk-device-gfx1032==10.0.0 in /opt/venv/lib/python3.12/site-packages (from ***[device-all,libraries]==10.0.*->torch) (10.0.0)
+2026-12-24T07:08:45.4961370Z #8 3.121 Requirement already satisfied: ***-sdk-device-gfx1033==10.0.0 in /opt/venv/lib/python3.12/site-packages (from ***[device-all,libraries]==10.0.*->torch) (10.0.0)
+2026-12-24T07:08:45.4962911Z #8 3.123 Requirement already satisfied: ***-sdk-device-gfx1034==10.0.0 in /opt/venv/lib/python3.12/site-packages (from ***[device-all,libraries]==10.0.*->torch) (10.0.0)
+2026-12-24T07:08:45.4964151Z #8 3.124 Requirement already satisfied: ***-sdk-device-gfx1035==10.0.0 in /opt/venv/lib/python3.12/site-packages (from ***[device-all,libraries]==10.0.*->torch) (10.0.0)
+2026-12-24T07:08:45.4965382Z #8 3.125 Requirement already satisfied: ***-sdk-device-gfx1036==10.0.0 in /opt/venv/lib/python3.12/site-packages (from ***[device-all,libraries]==10.0.*->torch) (10.0.0)
+2026-12-24T07:08:45.4966724Z #8 3.127 Requirement already satisfied: ***-sdk-device-gfx1100==10.0.0 in /opt/venv/lib/python3.12/site-packages (from ***[device-all,libraries]==10.0.*->torch) (10.0.0)
+2026-12-24T07:08:45.4967955Z #8 3.128 Requirement already satisfied: ***-sdk-device-gfx1101==10.0.0 in /opt/venv/lib/python3.12/site-packages (from ***[device-all,libraries]==10.0.*->torch) (10.0.0)
+2026-12-24T07:08:45.4969181Z #8 3.129 Requirement already satisfied: ***-sdk-device-gfx1102==10.0.0 in /opt/venv/lib/python3.12/site-packages (from ***[device-all,libraries]==10.0.*->torch) (10.0.0)
+2026-12-24T07:08:45.4970425Z #8 3.131 Requirement already satisfied: ***-sdk-device-gfx1103==10.0.0 in /opt/venv/lib/python3.12/site-packages (from ***[device-all,libraries]==10.0.*->torch) (10.0.0)
+2026-12-24T07:08:45.4971641Z #8 3.132 Requirement already satisfied: ***-sdk-device-gfx1150==10.0.0 in /opt/venv/lib/python3.12/site-packages (from ***[device-all,libraries]==10.0.*->torch) (10.0.0)
+2026-12-24T07:08:45.4972870Z #8 3.133 Requirement already satisfied: ***-sdk-device-gfx1151==10.0.0 in /opt/venv/lib/python3.12/site-packages (from ***[device-all,libraries]==10.0.*->torch) (10.0.0)
+2026-12-24T07:08:45.4974099Z #8 3.135 Requirement already satisfied: ***-sdk-device-gfx1152==10.0.0 in /opt/venv/lib/python3.12/site-packages (from ***[device-all,libraries]==10.0.*->torch) (10.0.0)
+2026-12-24T07:08:45.4975419Z #8 3.136 Requirement already satisfied: ***-sdk-device-gfx1153==10.0.0 in /opt/venv/lib/python3.12/site-packages (from ***[device-all,libraries]==10.0.*->torch) (10.0.0)
+2026-12-24T07:08:45.4976729Z #8 3.138 Requirement already satisfied: ***-sdk-device-gfx1200==10.0.0 in /opt/venv/lib/python3.12/site-packages (from ***[device-all,libraries]==10.0.*->torch) (10.0.0)
+2026-12-24T07:08:45.4977975Z #8 3.139 Requirement already satisfied: ***-sdk-device-gfx1201==10.0.0 in /opt/venv/lib/python3.12/site-packages (from ***[device-all,libraries]==10.0.*->torch) (10.0.0)
+2026-12-24T07:08:45.4979193Z #8 3.140 Requirement already satisfied: ***-sdk-device-gfx1250==10.0.0 in /opt/venv/lib/python3.12/site-packages (from ***[device-all,libraries]==10.0.*->torch) (10.0.0)
+2026-12-24T07:08:45.4980441Z #8 3.142 Requirement already satisfied: ***-sdk-device-gfx908==10.0.0 in /opt/venv/lib/python3.12/site-packages (from ***[device-all,libraries]==10.0.*->torch) (10.0.0)
+2026-12-24T07:08:45.4981679Z #8 3.159 Requirement already satisfied: ***-sdk-device-gfx90a==10.0.0 in /opt/venv/lib/python3.12/site-packages (from ***[device-all,libraries]==10.0.*->torch) (10.0.0)
+2026-12-24T07:08:45.4982906Z #8 3.160 Requirement already satisfied: ***-sdk-device-gfx942==10.0.0 in /opt/venv/lib/python3.12/site-packages (from ***[device-all,libraries]==10.0.*->torch) (10.0.0)
+2026-12-24T07:08:45.4984135Z #8 3.162 Requirement already satisfied: ***-sdk-device-gfx950==10.0.0 in /opt/venv/lib/python3.12/site-packages (from ***[device-all,libraries]==10.0.*->torch) (10.0.0)
+2026-12-24T07:08:46.1514136Z #8 3.968 Collecting numpy (from torchvision)
+2026-12-24T07:08:46.2808789Z #8 3.978   Downloading numpy-2.5.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (6.6 kB)
+2026-12-24T07:08:46.2810542Z #8 3.981 INFO: pip is looking at multiple versions of torchvision to determine which version is compatible with other requirements. This could take a while.
+2026-12-24T07:08:46.2811884Z #8 3.985 Collecting torchvision
+2026-12-24T07:08:46.2813519Z #8 4.098   Downloading https://download-r2.pytorch.org/whl/nightly/***10.0/torchvision-0.30.0.dev20261129%2B***10.0-py3-none-manylinux_2_28_x86_64.whl.metadata (5.7 kB)
+2026-12-24T07:08:46.4019299Z #8 4.219   Downloading https://download-r2.pytorch.org/whl/nightly/***10.0/torchvision-0.30.0.dev20261128%2B***10.0-py3-none-manylinux_2_28_x86_64.whl.metadata (5.7 kB)
+2026-12-24T07:08:46.5597994Z #8 4.377   Downloading https://download-r2.pytorch.org/whl/nightly/***10.0/torchvision-0.30.0.dev20261127%2B***10.0-py3-none-manylinux_2_28_x86_64.whl.metadata (5.7 kB)
+2026-12-24T07:08:46.6867158Z #8 4.504   Downloading https://download-r2.pytorch.org/whl/nightly/***10.0/torchvision-0.30.0.dev20261126%2B***10.0-py3-none-manylinux_2_28_x86_64.whl.metadata (5.7 kB)
+2026-12-24T07:08:46.8049919Z #8 4.622   Downloading https://download-r2.pytorch.org/whl/nightly/***10.0/torchvision-0.30.0.dev20261125%2B***10.0-py3-none-manylinux_2_28_x86_64.whl.metadata (5.7 kB)
+2026-12-24T07:08:46.9477769Z #8 4.765   Downloading https://download-r2.pytorch.org/whl/nightly/***10.0/torchvision-0.30.0.dev20261124%2B***10.0-py3-none-manylinux_2_28_x86_64.whl.metadata (5.7 kB)
+2026-12-24T07:08:47.0741097Z #8 4.891   Downloading https://download-r2.pytorch.org/whl/nightly/***10.0/torchvision-0.30.0.dev20261123%2B***10.0-py3-none-manylinux_2_28_x86_64.whl.metadata (5.7 kB)
+2026-12-24T07:08:47.2070734Z #8 4.896 INFO: pip is still looking at multiple versions of torchvision to determine which version is compatible with other requirements. This could take a while.
+2026-12-24T07:08:47.2073540Z #8 5.024   Downloading https://download-r2.pytorch.org/whl/nightly/***10.0/torchvision-0.30.0.dev20261122%2B***10.0-py3-none-manylinux_2_28_x86_64.whl.metadata (5.7 kB)
+2026-12-24T07:08:47.3431938Z #8 5.160   Downloading https://download-r2.pytorch.org/whl/nightly/***10.0/torchvision-0.30.0.dev20261121%2B***10.0-py3-none-manylinux_2_28_x86_64.whl.metadata (5.7 kB)
+2026-12-24T07:08:47.4631022Z #8 5.280   Downloading https://download-r2.pytorch.org/whl/nightly/***10.0/torchvision-0.30.0.dev20261120%2B***10.0-py3-none-manylinux_2_28_x86_64.whl.metadata (5.7 kB)
+2026-12-24T07:08:47.6060802Z #8 5.423   Downloading https://download-r2.pytorch.org/whl/nightly/***10.0/torchvision-0.30.0.dev20261119%2B***10.0-py3-none-manylinux_2_28_x86_64.whl.metadata (5.7 kB)
+2026-12-24T07:08:47.7343840Z #8 5.551   Downloading https://download-r2.pytorch.org/whl/nightly/***10.0/torchvision-0.30.0.dev20261118%2B***10.0-py3-none-manylinux_2_28_x86_64.whl.metadata (5.7 kB)
+2026-12-24T07:08:47.8891342Z #8 5.555 INFO: This is taking longer than usual. You might need to provide the dependency resolver with stricter constraints to reduce runtime. See https://pip.pypa.io/warnings/backtracking for guidance. If you want to abort this run, press Ctrl + C.
+2026-12-24T07:08:47.9401472Z #8 5.757   Downloading https://download-r2.pytorch.org/whl/nightly/***10.0/torchvision-0.30.0.dev20261117%2B***10.0-py3-none-manylinux_2_28_x86_64.whl.metadata (5.7 kB)
+2026-12-24T07:08:48.0670533Z #8 5.884   Downloading https://download-r2.pytorch.org/whl/nightly/***10.0/torchvision-0.30.0.dev20261116%2B***10.0-py3-none-manylinux_2_28_x86_64.whl.metadata (5.7 kB)
+2026-12-24T07:08:48.1878205Z #8 6.005   Downloading https://download-r2.pytorch.org/whl/nightly/***10.0/torchvision-0.30.0.dev20261115%2B***10.0-py3-none-manylinux_2_28_x86_64.whl.metadata (5.7 kB)
+2026-12-24T07:08:48.3163245Z #8 6.133   Downloading https://download-r2.pytorch.org/whl/nightly/***10.0/torchvision-0.30.0.dev20261114%2B***10.0-py3-none-manylinux_2_28_x86_64.whl.metadata (5.7 kB)
+2026-12-24T07:08:48.4535427Z #8 6.271   Downloading https://download-r2.pytorch.org/whl/nightly/***10.0/torchvision-0.30.0.dev20261113%2B***10.0-py3-none-manylinux_2_28_x86_64.whl.metadata (5.7 kB)
+2026-12-24T07:08:48.5753654Z #8 6.392   Downloading https://download-r2.pytorch.org/whl/nightly/***10.0/torchvision-0.30.0.dev20261112%2B***10.0-py3-none-manylinux_2_28_x86_64.whl.metadata (5.7 kB)
+2026-12-24T07:08:48.7153808Z #8 6.532   Downloading https://download-r2.pytorch.org/whl/nightly/***10.0/torchvision-0.30.0.dev20261111%2B***10.0-py3-none-manylinux_2_28_x86_64.whl.metadata (5.7 kB)
+2026-12-24T07:08:48.8560953Z #8 6.673   Downloading https://download-r2.pytorch.org/whl/nightly/***10.0/torchvision-0.30.0.dev20261110%2B***10.0-py3-none-manylinux_2_28_x86_64.whl.metadata (5.7 kB)
+2026-12-24T07:08:48.9791213Z #8 6.796   Downloading https://download-r2.pytorch.org/whl/nightly/***10.0/torchvision-0.30.0.dev20261109%2B***10.0-py3-none-manylinux_2_28_x86_64.whl.metadata (5.7 kB)
+2026-12-24T07:08:49.1062189Z #8 6.923   Downloading https://download-r2.pytorch.org/whl/nightly/***10.0/torchvision-0.30.0.dev20261108%2B***10.0-py3-none-manylinux_2_28_x86_64.whl.metadata (5.7 kB)
+2026-12-24T07:08:49.2261053Z #8 7.043   Downloading https://download-r2.pytorch.org/whl/nightly/***10.0/torchvision-0.30.0.dev20261107%2B***10.0-py3-none-manylinux_2_28_x86_64.whl.metadata (5.7 kB)
+2026-12-24T07:08:49.3641365Z #8 7.181   Downloading https://download-r2.pytorch.org/whl/nightly/***10.0/torchvision-0.30.0.dev20261106%2B***10.0-py3-none-manylinux_2_28_x86_64.whl.metadata (5.7 kB)
+2026-12-24T07:08:49.4855872Z #8 7.303   Downloading https://download-r2.pytorch.org/whl/nightly/***10.0/torchvision-0.30.0.dev20261105%2B***10.0-py3-none-manylinux_2_28_x86_64.whl.metadata (5.7 kB)
+2026-12-24T07:08:49.6121701Z #8 7.429   Downloading https://download-r2.pytorch.org/whl/nightly/***10.0/torchvision-0.30.0.dev20261104%2B***10.0-py3-none-manylinux_2_28_x86_64.whl.metadata (5.7 kB)
+2026-12-24T07:08:49.7351664Z #8 7.552   Downloading https://download-r2.pytorch.org/whl/nightly/***10.0/torchvision-0.30.0.dev20261103%2B***10.0-py3-none-manylinux_2_28_x86_64.whl.metadata (5.7 kB)
+2026-12-24T07:08:49.8570021Z #8 7.674   Downloading https://download-r2.pytorch.org/whl/nightly/***10.0/torchvision-0.30.0.dev20261102%2B***10.0-py3-none-manylinux_2_28_x86_64.whl.metadata (5.7 kB)
+2026-12-24T07:08:50.0057261Z #8 7.823   Downloading https://download-r2.pytorch.org/whl/nightly/***10.0/torchvision-0.30.0.dev20261101%2B***10.0-py3-none-manylinux_2_28_x86_64.whl.metadata (5.7 kB)
+2026-12-24T07:08:50.1253103Z #8 7.942   Downloading https://download-r2.pytorch.org/whl/nightly/***10.0/torchvision-0.30.0.dev20261031%2B***10.0-py3-none-manylinux_2_28_x86_64.whl.metadata (5.7 kB)
+2026-12-24T07:08:50.2478286Z #8 8.065   Downloading https://download-r2.pytorch.org/whl/nightly/***10.0/torchvision-0.30.0.dev20261030%2B***10.0-py3-none-manylinux_2_28_x86_64.whl.metadata (5.7 kB)
+2026-12-24T07:08:50.4036700Z #8 8.221   Downloading https://download-r2.pytorch.org/whl/nightly/***10.0/torchvision-0.30.0.dev20261029%2B***10.0-py3-none-manylinux_2_28_x86_64.whl.metadata (5.7 kB)
+2026-12-24T07:08:50.5232175Z #8 8.340   Downloading https://download-r2.pytorch.org/whl/nightly/***10.0/torchvision-0.30.0.dev20261028%2B***10.0-py3-none-manylinux_2_28_x86_64.whl.metadata (5.7 kB)
+2026-12-24T07:08:50.6569494Z #8 8.474   Downloading https://download-r2.pytorch.org/whl/nightly/***10.0/torchvision-0.30.0.dev20261027%2B***10.0-py3-none-manylinux_2_28_x86_64.whl.metadata (5.7 kB)
+2026-12-24T07:08:50.7800118Z #8 8.597   Downloading https://download-r2.pytorch.org/whl/nightly/***10.0/torchvision-0.30.0.dev20261026%2B***10.0-py3-none-manylinux_2_28_x86_64.whl.metadata (5.7 kB)
+2026-12-24T07:08:50.9966154Z #8 8.679 ERROR: Cannot install torch, torchvision==0.30.0.dev20261026+***10.0, torchvision==0.30.0.dev20261027+***10.0, torchvision==0.30.0.dev20261028+***10.0, torchvision==0.30.0.dev20261029+***10.0, torchvision==0.30.0.dev20261030+***10.0, torchvision==0.30.0.dev20261031+***10.0, torchvision==0.30.0.dev20261101+***10.0, torchvision==0.30.0.dev20261102+***10.0, torchvision==0.30.0.dev20261103+***10.0, torchvision==0.30.0.dev20261104+***10.0, torchvision==0.30.0.dev20261105+***10.0, torchvision==0.30.0.dev20261106+***10.0, torchvision==0.30.0.dev20261107+***10.0, torchvision==0.30.0.dev20261108+***10.0, torchvision==0.30.0.dev20261109+***10.0, torchvision==0.30.0.dev20261110+***10.0, torchvision==0.30.0.dev20261111+***10.0, torchvision==0.30.0.dev20261112+***10.0, torchvision==0.30.0.dev20261113+***10.0, torchvision==0.30.0.dev20261114+***10.0, torchvision==0.30.0.dev20261115+***10.0, torchvision==0.30.0.dev20261116+***10.0, torchvision==0.30.0.dev20261117+***10.0, torchvision==0.30.0.dev20261118+***10.0, torchvision==0.30.0.dev20261119+***10.0, torchvision==0.30.0.dev20261120+***10.0, torchvision==0.30.0.dev20261121+***10.0, torchvision==0.30.0.dev20261122+***10.0, torchvision==0.30.0.dev20261123+***10.0, torchvision==0.30.0.dev20261124+***10.0, torchvision==0.30.0.dev20261125+***10.0, torchvision==0.30.0.dev20261126+***10.0, torchvision==0.30.0.dev20261127+***10.0, torchvision==0.30.0.dev20261128+***10.0, torchvision==0.30.0.dev20261129+***10.0 and torchvision==0.30.0.dev20261130+***10.0 because these package versions have conflicting dependencies.
+2026-12-24T07:08:50.9974791Z #8 8.680 
+2026-12-24T07:08:50.9975267Z #8 8.680 The conflict is caused by:
+2026-12-24T07:08:50.9975889Z #8 8.680     The user requested torch
+2026-12-24T07:08:50.9976835Z #8 8.680     torchvision 0.30.0.dev20261130+***10.0 depends on torch>=2.14.0
+2026-12-24T07:08:50.9977626Z #8 8.680     The user requested torch
+2026-12-24T07:08:50.9978401Z #8 8.680     torchvision 0.30.0.dev20261129+***10.0 depends on torch>=2.14.0
+2026-12-24T07:08:50.9979193Z #8 8.680     The user requested torch
+2026-12-24T07:08:50.9979950Z #8 8.680     torchvision 0.30.0.dev20261128+***10.0 depends on torch>=2.14.0
+2026-12-24T07:08:50.9980740Z #8 8.680     The user requested torch
+2026-12-24T07:08:50.9981453Z #8 8.680     torchvision 0.30.0.dev20261127+***10.0 depends on torch>=2.14.0
+2026-12-24T07:08:50.9982133Z #8 8.680     The user requested torch
+2026-12-24T07:08:50.9982852Z #8 8.680     torchvision 0.30.0.dev20261126+***10.0 depends on torch>=2.14.0
+2026-12-24T07:08:50.9983513Z #8 8.680     The user requested torch
+2026-12-24T07:08:50.9990065Z #8 8.680     torchvision 0.30.0.dev20261125+***10.0 depends on torch>=2.14.0
+2026-12-24T07:08:50.9999128Z #8 8.680     The user requested torch
+2026-12-24T07:08:51.0000511Z #8 8.680     torchvision 0.30.0.dev20261124+***10.0 depends on torch>=2.14.0
+2026-12-24T07:08:51.0002193Z #8 8.680     The user requested torch
+2026-12-24T07:08:51.0017644Z #8 8.680     torchvision 0.30.0.dev20261123+***10.0 depends on torch>=2.14.0
+2026-12-24T07:08:51.0018807Z #8 8.680     The user requested torch
+2026-12-24T07:08:51.0020034Z #8 8.680     torchvision 0.30.0.dev20261122+***10.0 depends on torch>=2.14.0
+2026-12-24T07:08:51.0021047Z #8 8.680     The user requested torch
+2026-12-24T07:08:51.0021957Z #8 8.680     torchvision 0.30.0.dev20261121+***10.0 depends on torch>=2.14.0
+2026-12-24T07:08:51.0022700Z #8 8.680     The user requested torch
+2026-12-24T07:08:51.0023606Z #8 8.680     torchvision 0.30.0.dev20261120+***10.0 depends on torch>=2.14.0
+2026-12-24T07:08:51.0024465Z #8 8.680     The user requested torch
+2026-12-24T07:08:51.0025331Z #8 8.680     torchvision 0.30.0.dev20261119+***10.0 depends on torch>=2.14.0
+2026-12-24T07:08:51.0026324Z #8 8.680     The user requested torch
+2026-12-24T07:08:51.0028445Z #8 8.680     torchvision 0.30.0.dev20261118+***10.0 depends on torch>=2.14.0
+2026-12-24T07:08:51.0029322Z #8 8.680     The user requested torch
+2026-12-24T07:08:51.0030147Z #8 8.680     torchvision 0.30.0.dev20261117+***10.0 depends on torch>=2.14.0
+2026-12-24T07:08:51.0031039Z #8 8.680     The user requested torch
+2026-12-24T07:08:51.0031865Z #8 8.680     torchvision 0.30.0.dev20261116+***10.0 depends on torch>=2.14.0
+2026-12-24T07:08:51.0033018Z #8 8.680     The user requested torch
+2026-12-24T07:08:51.0033924Z #8 8.680     torchvision 0.30.0.dev20261115+***10.0 depends on torch>=2.14.0
+2026-12-24T07:08:51.0034763Z #8 8.680     The user requested torch
+2026-12-24T07:08:51.0035593Z #8 8.680     torchvision 0.30.0.dev20261114+***10.0 depends on torch>=2.14.0
+2026-12-24T07:08:51.0036438Z #8 8.680     The user requested torch
+2026-12-24T07:08:51.0037424Z #8 8.680     torchvision 0.30.0.dev20261113+***10.0 depends on torch>=2.14.0
+2026-12-24T07:08:51.0038300Z #8 8.680     The user requested torch
+2026-12-24T07:08:51.0038975Z #8 8.680     torchvision 0.30.0.dev20261112+***10.0 depends on torch>=2.14.0
+2026-12-24T07:08:51.0039702Z #8 8.680     The user requested torch
+2026-12-24T07:08:51.0040648Z #8 8.680     torchvision 0.30.0.dev20261111+***10.0 depends on torch>=2.14.0
+2026-12-24T07:08:51.0042040Z #8 8.680     The user requested torch
+2026-12-24T07:08:51.0042802Z #8 8.680     torchvision 0.30.0.dev20261110+***10.0 depends on torch>=2.14.0
+2026-12-24T07:08:51.0043569Z #8 8.680     The user requested torch
+2026-12-24T07:08:51.0044450Z #8 8.680     torchvision 0.30.0.dev20261109+***10.0 depends on torch>=2.14.0
+2026-12-24T07:08:51.0045630Z #8 8.680     The user requested torch
+2026-12-24T07:08:51.0046456Z #8 8.680     torchvision 0.30.0.dev20261108+***10.0 depends on torch>=2.14.0
+2026-12-24T07:08:51.0047402Z #8 8.680     The user requested torch
+2026-12-24T07:08:51.0048137Z #8 8.680     torchvision 0.30.0.dev20261107+***10.0 depends on torch>=2.14.0
+2026-12-24T07:08:51.0049167Z #8 8.680     The user requested torch
+2026-12-24T07:08:51.0049919Z #8 8.680     torchvision 0.30.0.dev20261106+***10.0 depends on torch>=2.14.0
+2026-12-24T07:08:51.0050673Z #8 8.680     The user requested torch
+2026-12-24T07:08:51.0051615Z #8 8.680     torchvision 0.30.0.dev20261105+***10.0 depends on torch>=2.14.0
+2026-12-24T07:08:51.0052368Z #8 8.680     The user requested torch
+2026-12-24T07:08:51.0053098Z #8 8.680     torchvision 0.30.0.dev20261104+***10.0 depends on torch>=2.14.0
+2026-12-24T07:08:51.0053907Z #8 8.680     The user requested torch
+2026-12-24T07:08:51.0054655Z #8 8.680     torchvision 0.30.0.dev20261103+***10.0 depends on torch>=2.14.0
+2026-12-24T07:08:51.0055481Z #8 8.680     The user requested torch
+2026-12-24T07:08:51.0056281Z #8 8.680     torchvision 0.30.0.dev20261102+***10.0 depends on torch>=2.14.0
+2026-12-24T07:08:51.0057175Z #8 8.680     The user requested torch
+2026-12-24T07:08:51.0057931Z #8 8.680     torchvision 0.30.0.dev20261101+***10.0 depends on torch>=2.14.0
+2026-12-24T07:08:51.0059001Z #8 8.680     The user requested torch
+2026-12-24T07:08:51.0059775Z #8 8.680     torchvision 0.30.0.dev20261031+***10.0 depends on torch>=2.14.0
+2026-12-24T07:08:51.0060576Z #8 8.680     The user requested torch
+2026-12-24T07:08:51.0061421Z #8 8.680     torchvision 0.30.0.dev20261030+***10.0 depends on torch>=2.14.0
+2026-12-24T07:08:51.0062308Z #8 8.680     The user requested torch
+2026-12-24T07:08:51.0063130Z #8 8.680     torchvision 0.30.0.dev20261029+***10.0 depends on torch>=2.14.0
+2026-12-24T07:08:51.0063932Z #8 8.680     The user requested torch
+2026-12-24T07:08:51.0064719Z #8 8.680     torchvision 0.30.0.dev20261028+***10.0 depends on torch>=2.14.0
+2026-12-24T07:08:51.0065510Z #8 8.680     The user requested torch
+2026-12-24T07:08:51.0066341Z #8 8.680     torchvision 0.30.0.dev20261027+***10.0 depends on torch>=2.14.0
+2026-12-24T07:08:51.0068213Z #8 8.680     The user requested torch
+2026-12-24T07:08:51.0069229Z #8 8.680     torchvision 0.30.0.dev20261026+***10.0 depends on torch>=2.14.0
+2026-12-24T07:08:51.0069943Z #8 8.680 
+2026-12-24T07:08:51.0070423Z #8 8.680 To fix this you could try to:
+2026-12-24T07:08:51.0071122Z #8 8.680 1. loosen the range of package versions you've specified
+2026-12-24T07:08:51.0072088Z #8 8.680 2. remove package versions to allow pip attempt to solve the dependency conflict
+2026-12-24T07:08:51.0073065Z #8 8.680 
+2026-12-24T07:08:51.0074124Z #8 8.681 ERROR: ResolutionImpossible: for help visit https://pip.pypa.io/en/latest/topics/dependency-resolution/#dealing-with-dependency-conflicts
+2026-12-24T07:08:51.0075241Z #8 ERROR: process "/bin/bash -c python -m pip install --no-cache-dir       --index-url \"${TORCH_PACKAGE_INDEX_URL}\"       torch torchvision torchaudio" did not complete successfully: exit code: 1
+2026-12-24T07:08:51.0253078Z ------
+2026-12-24T07:08:51.0254126Z  > [4/7] RUN python -m pip install --no-cache-dir       --index-url "https://download.pytorch.org/whl/nightly/***10.0/"       torch torchvision torchaudio:
+2026-12-24T07:08:51.0254787Z 8.680     The user requested torch
+2026-12-24T07:08:51.0255179Z 8.680     torchvision 0.30.0.dev20261027+***10.0 depends on torch>=2.14.0
+2026-12-24T07:08:51.0255547Z 8.680     The user requested torch
+2026-12-24T07:08:51.0256103Z 8.680     torchvision 0.30.0.dev20261026+***10.0 depends on torch>=2.14.0
+2026-12-24T07:08:51.0256454Z 8.680 
+2026-12-24T07:08:51.0256935Z 8.680 To fix this you could try to:
+2026-12-24T07:08:51.0257379Z 8.680 1. loosen the range of package versions you've specified
+2026-12-24T07:08:51.0258094Z 8.680 2. remove package versions to allow pip attempt to solve the dependency conflict
+2026-12-24T07:08:51.0258630Z 8.680 
+2026-12-24T07:08:51.0259286Z 8.681 ERROR: ResolutionImpossible: for help visit https://pip.pypa.io/en/latest/topics/dependency-resolution/#dealing-with-dependency-conflicts
+2026-12-24T07:08:51.0260116Z ------
+2026-12-24T07:08:51.0264958Z Dockerfile:41
+2026-12-24T07:08:51.0265360Z --------------------
+2026-12-24T07:08:51.0265723Z   40 |     # Install PyTorch packages from download.pytorch.org.
+2026-12-24T07:08:51.0266171Z   41 | >>> RUN python -m pip install --no-cache-dir \
+2026-12-24T07:08:51.0266753Z   42 | >>>       --index-url "${TORCH_PACKAGE_INDEX_URL}" \
+2026-12-24T07:08:51.0267091Z   43 | >>>       torch torchvision torchaudio
+2026-12-24T07:08:51.0267380Z   44 |     
+2026-12-24T07:08:51.0267607Z --------------------
+2026-12-24T07:08:51.0268403Z ERROR: failed to build: failed to solve: process "/bin/bash -c python -m pip install --no-cache-dir       --index-url \"${TORCH_PACKAGE_INDEX_URL}\"       torch torchvision torchaudio" did not complete successfully: exit code: 1
+2026-12-24T07:08:51.0317041Z ##[error]Process completed with exit code 1.
+2026-12-24T07:08:51.0399551Z ##[group]Run {
+2026-12-24T07:08:51.0399821Z [36;1m{[0m
+2026-12-24T07:08:51.0400110Z [36;1m  echo "## pytorch-nightly multi-arch publish"[0m
+2026-12-24T07:08:51.0400436Z [36;1m  echo ""[0m
+2026-12-24T07:08:51.0400673Z [36;1m  echo "| field | value |"[0m
+2026-12-24T07:08:51.0401096Z [36;1m  echo "|---|---|"[0m
+2026-12-24T07:08:51.0401449Z [36;1m  echo "| pytorch source | \`${PYTORCH_REPO}:${PYTORCH_BRANCH}\` |"[0m
+2026-12-24T07:08:51.0401936Z [36;1m  echo "| source commit | \`101b53ec4aa3146d91cd53e67222bd6419f20aba\` |"[0m
+2026-12-24T07:08:51.0402373Z [36;1m  echo "| ROCm version | \`${ROCM_VERSION}\` |"[0m
+2026-12-24T07:08:51.0402778Z [36;1m  echo "| torch package index | \`${TORCH_PACKAGE_INDEX_URL}\` |"[0m
+2026-12-24T07:08:51.0403211Z [36;1m  echo "| ROCm package index | \`${ROCM_PACKAGE_INDEX_URL}\` |"[0m
+2026-12-24T07:08:51.0403586Z [36;1m  if [[ "schedule" == "schedule" ]]; then[0m
+2026-12-24T07:08:51.0404000Z [36;1m    echo "| pushed tags | \`latest\`, \`20261224-101b53e\` |"[0m
+2026-12-24T07:08:51.0404339Z [36;1m  else[0m
+2026-12-24T07:08:51.0404620Z [36;1m    echo "| pushed tags | not pushed for manual runs |"[0m
+2026-12-24T07:08:51.0404956Z [36;1m  fi[0m
+2026-12-24T07:08:51.0405196Z [36;1m} >> "$GITHUB_STEP_SUMMARY"[0m
+2026-12-24T07:08:51.0461763Z shell: /usr/bin/bash -e {0}
+2026-12-24T07:08:51.0462045Z env:
+2026-12-24T07:08:51.0462260Z   REGISTRY: docker.io
+2026-12-24T07:08:51.0462579Z   IMAGE_NAME: ***/pytorch-nightly
+2026-12-24T07:08:51.0462873Z   PYTORCH_REPO: pytorch/pytorch
+2026-12-24T07:08:51.0463142Z   PYTORCH_BRANCH: nightly
+2026-12-24T07:08:51.0463389Z   ROCM_VERSION: 10.0
+2026-12-24T07:08:51.0463819Z   TORCH_PACKAGE_INDEX_URL: https://download.pytorch.org/whl/nightly/***10.0/
+2026-12-24T07:08:51.0464405Z   ROCM_PACKAGE_INDEX_URL: https://stable.repo.amd.com/***/whl-next/
+2026-12-24T07:08:51.0464770Z   PUSH_TAG: latest
+2026-12-24T07:08:51.0465002Z   BASE_IMAGE: ubuntu:24.04
+2026-12-24T07:08:51.0465248Z ##[endgroup]
+2026-12-24T07:08:51.0603935Z Cleaning up orphan processes

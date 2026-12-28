@@ -1,0 +1,113 @@
+$ npm run test:run
+>  nyc --nycrc-path ".nycrc.unit.json" node ./tsc-out/test/unit/specs.js
+
+Transformation error for app/service/api-deployment/lib/api-deployment.library.js ; return original code
+Expected opts.sync to be a function.
+Transformation error for app/service/api-deployment/lib/api-deployment.library.js ; return original code
+Expected opts.sync to be a function.
+Transformation error for app/service/backup/module-backup.js ; return original code
+Expected opts.sync to be a function.
+Started
+
+Executing 44 defined specs...
+
+Test Suites & Specs:
+
+1. Customer Api Deployment Script
+.   ✔ should run provisioning (75ms)
+.   ✔ should handle the try catch (16ms)
+
+2. Internal Api Deployment Script
+.   ✔ should run provisioning (49ms)
+.   ✔ should handle the try catch (11ms)
+
+3. Customer Api Deployment Class
+.   ✔ should get the original directory (1ms)
+.   ✔ should run provisioning (14ms)
+
+   4. errors
+.      ✔ should handle finding no migrations (5ms)
+.      ✔ should throw an error while provisioning (3ms)
+.      ✔ should run provisioning without any active customers (2ms)
+
+5. Internal Api Deployment Class
+.   ✔ should get the original directory (1ms)
+.   ✔ should run provisioning (4ms)
+
+   6. errors
+.      ✔ should handle finding no migrations (4ms)
+.      ✔ should throw an error while provisioning (2ms)
+
+7. module backup
+.   ✔ should get all the accounts (4ms)
+.   ✔ should throw an error (3ms)
+.   ✔ should display all the transactions via dryrun (3ms)
+
+8. Deployment Queue Service
+.   ✔ should queue and execute a deployment request (4ms)
+
+   9. errors
+.      ✔ should throw an error without a guid (1ms)
+.      ✔ should throw an error with an invalid (1ms)
+.      ✔ should throw an error without a type (1ms)
+.      ✔ should throw an error with an unhandled type (1ms)
+.      ✔ should throw an error with received status error (1ms)
+.      ✔ should throw an error with an unhandled method - failed error (1ms)
+.      ✔ should handle an export data service error - no deployment request error (2ms)
+.      ✔ should handle an export data service error - deployment request error (1ms)
+.      ✔ should handle an export http error (2ms)
+
+10. Web Configuration Service
+.   ✔ should handle a run event when - live (1ms)
+.   ✔ should handle a run event - test (1ms)
+
+   11. errors
+.      ✔ should throw an error without a cid (<1ms)
+
+12. Web Deployment Library - deprecated
+.   ✔ should run install the latest web deployment (115ms)
+.   ✔ should not run install the latest web deployment - no force (16ms)
+.   ✔ should not run install the latest web deployment - force = false (16ms)
+.   ✔ should not run install the latest web deployment -- force (16ms)
+.   ✔ should run install without any files (16ms)
+.   ✔ should handle the try catch (15ms)
+
+13. Web Deployment Library
+.   ✔ should run install the latest web deployment - git updates (127ms)
+.   ✔ should run install the latest web deployment - no git updates (35ms)
+.   ✔ should run install without any files (38ms)
+.   ✔ should handle the try catch (34ms)
+.   ✔ should throw an error with an undefined customerInstances (42ms)
+.   ✔ should throw an error with an empty customerInstances (34ms)
+.   ✔ should throw an error with an non object customerInstance (35ms)
+
+14. Prism Web Deployment Script
+.   ✔ should handle a run event (48ms)
+.   ✔ should handle the try catch (10ms)
+
+
+44 specs, 0 failures
+Finished in 0.856 seconds
+
+
+>> Done!
+
+
+Summary:
+
+👊  Passed
+Suites:  14 of 14
+Specs:   44 of 44
+Expects: 280 (0 failures)
+Finished in 0.855 seconds
+
+
+> npm run  coverage:unit
+> nyc --nycrc-path ".nycrc.unit.json" check-coverage
+
+ERROR: Coverage for lines (55.94%) does not meet global threshold (100%)
+ERROR: Coverage for functions (50.97%) does not meet global threshold (100%)
+ERROR: Coverage for branches (50%) does not meet global threshold (100%)
+ERROR: Coverage for statements (54.62%) does not meet global threshold (100%)
+ERROR: "coverage:unit" exited with 1.
+

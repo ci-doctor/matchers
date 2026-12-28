@@ -1,0 +1,72 @@
+﻿2026-12-24T02:03:33.5681887Z Current runner version: '2.338.2'
+2026-12-24T02:03:33.5705219Z ##[group]Runner Image Provisioner
+2026-12-24T02:03:33.5706134Z Hosted Compute Agent
+2026-12-24T02:03:33.5706827Z Version: 20261207.648
+2026-12-24T02:03:33.5707466Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+2026-12-24T02:03:33.5708175Z Build Date: 2026-12-07T12:11:09Z
+2026-12-24T02:03:33.5708840Z Worker ID: {2f85f0fe-5487-4816-88ec-a4b65840e378}
+2026-12-24T02:03:33.5709883Z Region: northcentralus
+2026-12-24T02:03:33.5710541Z Cloud: Azure
+2026-12-24T02:03:33.5711069Z ##[endgroup]
+2026-12-24T02:03:33.5712410Z ##[group]Operating System
+2026-12-24T02:03:33.5713021Z Ubuntu
+2026-12-24T02:03:45.6976781Z ##[group]Run actions/checkout@v6
+2026-12-24T02:03:45.6986381Z ##[endgroup]
+2026-12-24T02:03:46.9681964Z ##[group]Run sudo apt update -y && sudo apt install -y googletest libgtest-dev libnghttp2-dev libboost-stacktrace-dev libbrotli-dev redis-server nodejs npm nghttp2-client
+2026-12-24T02:03:46.9713168Z ##[endgroup]
+2026-12-24T02:04:25.9246892Z ##[group]Run sudo bash ./scripts/install-liburing.sh
+2026-12-24T02:04:25.9273729Z ##[endgroup]
+2026-12-24T02:04:29.2028478Z ##[group]Run phpize && ./configure --enable-sockets --enable-mysqlnd --enable-iouring
+2026-12-24T02:04:29.2029184Z [36;1mphpize && ./configure --enable-sockets --enable-mysqlnd --enable-iouring[0m
+2026-12-24T02:04:29.2052737Z shell: /usr/bin/bash -e {0}
+2026-12-24T02:04:29.2053006Z env:
+2026-12-24T02:04:29.2053389Z   CODECOV_TOKEN: ***
+2026-12-24T02:04:29.2053616Z ##[endgroup]
+2026-12-24T02:04:36.8733999Z ##[group]Run cmake . -D CODE_COVERAGE=ON -D enable_thread=1 -D verbose=1 -D async_io=1 || exit 1
+2026-12-24T02:04:36.8734604Z [36;1mcmake . -D CODE_COVERAGE=ON -D enable_thread=1 -D verbose=1 -D async_io=1 || exit 1[0m
+2026-12-24T02:04:36.8735063Z [36;1mmake VERBOSE=1 -j $(nproc) core-tests || exit 1[0m
+2026-12-24T02:04:36.8758880Z shell: /usr/bin/bash -e {0}
+2026-12-24T02:04:36.8759356Z env:
+2026-12-24T02:04:36.8759774Z   CODECOV_TOKEN: ***
+2026-12-24T02:04:36.8760015Z ##[endgroup]
+2026-12-24T02:05:43.1070672Z [ 94%] Building CXX object CMakeFiles/core-tests.dir/core-tests/src/server/multipart_parser.cpp.o
+2026-12-24T02:05:43.1104635Z /usr/bin/c++ -DHAVE_CONFIG_H -DSW_THREAD -DSW_USE_ASYNC -DSW_VERBOSE -I/home/runner/work/swoole-src/swoole-src/thirdparty/llhttp -I/home/runner/work/swoole-src/swoole-src/thirdparty/hiredis -I/home/runner/work/swoole-src/swoole-src/thirdparty -I/home/runner/work/swoole-src/swoole-src/core-tests/include -I/home/runner/work/swoole-src/swoole-src/. -I/home/runner/work/swoole-src/swoole-src/ext-src -I/home/runner/work/swoole-src/swoole-src/./include/wrapper -I/home/runner/work/swoole-src/swoole-src/./include -Wall -g -I/usr/include/php/20250925 -I/usr/include/php/20250925/main -I/usr/include/php/20250925/TSRM -I/usr/include/php/20250925/Zend -I/usr/include/php/20250925/ext -I/usr/include/php/20250925/ext/date/lib -g -std=gnu++17 -DGTEST_HAS_PTHREAD=1 -MD -MT CMakeFiles/core-tests.dir/core-tests/src/server/multipart_parser.cpp.o -MF CMakeFiles/core-tests.dir/core-tests/src/server/multipart_parser.cpp.o.d -o CMakeFiles/core-tests.dir/core-tests/src/server/multipart_parser.cpp.o -c /home/runner/work/swoole-src/swoole-src/core-tests/src/server/multipart_parser.cpp
+2026-12-24T02:05:43.6340515Z [ 95%] Building CXX object CMakeFiles/core-tests.dir/core-tests/src/server/port.cpp.o
+2026-12-24T02:05:43.6365312Z /usr/bin/c++ -DHAVE_CONFIG_H -DSW_THREAD -DSW_USE_ASYNC -DSW_VERBOSE -I/home/runner/work/swoole-src/swoole-src/thirdparty/llhttp -I/home/runner/work/swoole-src/swoole-src/thirdparty/hiredis -I/home/runner/work/swoole-src/swoole-src/thirdparty -I/home/runner/work/swoole-src/swoole-src/core-tests/include -I/home/runner/work/swoole-src/swoole-src/. -I/home/runner/work/swoole-src/swoole-src/ext-src -I/home/runner/work/swoole-src/swoole-src/./include/wrapper -I/home/runner/work/swoole-src/swoole-src/./include -Wall -g -I/usr/include/php/20250925 -I/usr/include/php/20250925/main -I/usr/include/php/20250925/TSRM -I/usr/include/php/20250925/Zend -I/usr/include/php/20250925/ext -I/usr/include/php/20250925/ext/date/lib -g -std=gnu++17 -DGTEST_HAS_PTHREAD=1 -MD -MT CMakeFiles/core-tests.dir/core-tests/src/server/port.cpp.o -MF CMakeFiles/core-tests.dir/core-tests/src/server/port.cpp.o.d -o CMakeFiles/core-tests.dir/core-tests/src/server/port.cpp.o -c /home/runner/work/swoole-src/swoole-src/core-tests/src/server/port.cpp
+2026-12-24T02:05:44.3550526Z In file included from /usr/include/gtest/gtest-printers.h:122,
+2026-12-24T02:05:44.3580302Z                  from /usr/include/gtest/gtest-matchers.h:49,
+2026-12-24T02:05:44.3610053Z                  from /usr/include/gtest/internal/gtest-death-test-internal.h:47,
+2026-12-24T02:05:44.3619944Z                  from /usr/include/gtest/gtest-death-test.h:43,
+2026-12-24T02:05:44.3649889Z                  from /usr/include/gtest/gtest.h:64,
+2026-12-24T02:05:44.3669873Z                  from /home/runner/work/swoole-src/swoole-src/core-tests/include/test_core.h:6,
+2026-12-24T02:05:44.3680045Z                  from /home/runner/work/swoole-src/swoole-src/core-tests/src/server/multipart_parser.cpp:19:
+2026-12-24T02:05:44.3711086Z /home/runner/work/swoole-src/swoole-src/core-tests/src/server/multipart_parser.cpp: In member function ‘virtual void multipart_parser_long_boundary_length_Test::TestBody()’:
+2026-12-24T02:05:44.3740809Z /home/runner/work/swoole-src/swoole-src/core-tests/src/server/multipart_parser.cpp:271:21: error: ‘multipart_parser_is_complete’ was not declared in this scope; did you mean ‘multipart_parser_state’?
+2026-12-24T02:05:44.3759831Z   271 |         ASSERT_TRUE(multipart_parser_is_complete(parser));
+2026-12-24T02:05:44.3789694Z       |                     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+2026-12-24T02:05:44.7200923Z make[3]: *** [CMakeFiles/core-tests.dir/build.make:975: CMakeFiles/core-tests.dir/core-tests/src/server/multipart_parser.cpp.o] Error 1
+2026-12-24T02:05:44.7202168Z make[3]: *** Waiting for unfinished jobs....
+2026-12-24T02:05:46.3764388Z make[3]: Leaving directory '/home/runner/work/swoole-src/swoole-src'
+2026-12-24T02:05:46.3766281Z make[2]: *** [CMakeFiles/Makefile2:227: CMakeFiles/core-tests.dir/all] Error 2
+2026-12-24T02:05:46.3767054Z make[2]: Leaving directory '/home/runner/work/swoole-src/swoole-src'
+2026-12-24T02:05:46.3769321Z make[1]: *** [CMakeFiles/Makefile2:234: CMakeFiles/core-tests.dir/rule] Error 2
+2026-12-24T02:05:46.3770763Z make[1]: Leaving directory '/home/runner/work/swoole-src/swoole-src'
+2026-12-24T02:05:46.3771298Z make: *** [Makefile:221: core-tests] Error 2
+2026-12-24T02:05:46.3787882Z ##[error]Process completed with exit code 1.
+2026-12-24T02:05:46.3906668Z Post job cleanup.
+2026-12-24T02:05:46.4716218Z [command]/usr/bin/git version
+2026-12-24T02:05:46.4752757Z git version 2.56.1
+2026-12-24T02:05:46.4786044Z Temporarily overriding HOME='/home/runner/work/_temp/a9a46af0-1efc-4330-9179-2706082bd5c5' before making global git config changes
+2026-12-24T02:05:46.4787223Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-24T02:05:46.4791097Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/swoole-src/swoole-src
+2026-12-24T02:05:46.4820580Z Removing SSH command configuration
+2026-12-24T02:05:46.4826853Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-24T02:05:46.4858141Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-24T02:05:46.5099511Z Removing HTTP extra header
+2026-12-24T02:05:46.5100251Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-24T02:05:46.5131077Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-24T02:05:47.7012581Z fc20c1fb17120148b12894103240af9197e86cc881ce8b658b018bdcfc54c1ae
+2026-12-24T02:05:47.7034652Z Remove container network: github_network_c6546688023f421cb32a86322f7a69fe
+2026-12-24T02:05:47.7038285Z ##[command]/usr/bin/docker network rm github_network_c6546688023f421cb32a86322f7a69fe
+2026-12-24T02:05:47.7781298Z github_network_c6546688023f421cb32a86322f7a69fe
+2026-12-24T02:05:47.7856222Z Cleaning up orphan processes

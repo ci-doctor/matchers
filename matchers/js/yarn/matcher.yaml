@@ -12,8 +12,8 @@ outputs:
       classic:
         match:
           all:
-            - regex: '^error [A-Z]'
-            - not: {regex: '^error Command failed with exit code'}
+            - regex: '^(#\d+ [\d.]+ )?error [A-Z]'
+            - not: {regex: '^(#\d+ [\d.]+ )?error Command failed with exit code'}
       berry:
         match: {regex: '➤ YN(0001|0018|0028|0035|0082): '}
   run:
@@ -21,5 +21,5 @@ outputs:
     description: >-
       Yarn Classic reporting that a package.json script exited non-zero (`error Command failed
       with exit code N.`). A wrapper - the script's output above it is the cause.
-    match: {regex: '^error Command failed with exit code \d+'}
+    match: {regex: '^(#\d+ [\d.]+ )?error Command failed with exit code \d+'}
     window: {before: 1, after: 1}

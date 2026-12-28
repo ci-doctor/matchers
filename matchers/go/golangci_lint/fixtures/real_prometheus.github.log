@@ -1,0 +1,324 @@
+﻿2026-12-23T19:16:50.2538743Z Current runner version: '2.338.2'
+2026-12-23T19:16:50.2563321Z ##[group]Runner Image Provisioner
+2026-12-23T19:16:50.2564110Z Hosted Compute Agent
+2026-12-23T19:16:50.2564628Z Version: 20261207.648
+2026-12-23T19:16:50.2565227Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+2026-12-23T19:16:50.2565872Z Build Date: 2026-12-07T12:11:09Z
+2026-12-23T19:16:50.2566519Z Worker ID: {2e29096a-82bd-440e-9bd1-930039a2732c}
+2026-12-23T19:16:50.2567190Z Region: westus
+2026-12-23T19:16:50.2567656Z Cloud: Azure
+2026-12-23T19:16:50.2568537Z ##[endgroup]
+2026-12-23T19:16:50.2569982Z ##[group]Operating System
+2026-12-23T19:16:50.2570573Z Ubuntu
+2026-12-23T19:16:50.2571054Z 26.04.1
+2026-12-23T19:16:50.2571510Z LTS
+2026-12-23T19:16:50.2571982Z ##[endgroup]
+2026-12-23T19:16:50.2572476Z ##[group]Runner Image
+2026-12-23T19:16:50.2573010Z Image: ubuntu-26.04
+2026-12-23T19:16:50.2573639Z Version: 20261214.36.1
+2026-12-23T19:16:50.2574701Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261214.36/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-23T19:16:50.2576152Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261214.36
+2026-12-23T19:16:50.2577026Z ##[endgroup]
+2026-12-23T19:16:50.2578237Z ##[group]GITHUB_TOKEN Permissions
+2026-12-23T19:16:50.2580233Z Contents: read
+2026-12-23T19:16:50.2580762Z Metadata: read
+2026-12-23T19:16:50.2581282Z ##[endgroup]
+2026-12-23T19:16:50.2583399Z Secret source: None
+2026-12-23T19:16:50.2584180Z Cache mode: write
+2026-12-23T19:16:50.2584872Z Prepare workflow directory
+2026-12-23T19:16:50.2943824Z Prepare all required actions
+2026-12-23T19:16:50.3031000Z Getting action download info
+2026-12-23T19:16:50.6494990Z Download action repository 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+2026-12-23T19:16:50.7500549Z Download action repository 'actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5' (SHA:d8cbb8045d7f43706b9177cceb36c1f91a6644d5)
+2026-12-23T19:16:51.0924035Z Download action repository 'golangci/golangci-lint-action@ba0d7d2ec06a0ea1cb5fa41b2e4a3ab91d21278a' (SHA:ba0d7d2ec06a0ea1cb5fa41b2e4a3ab91d21278a)
+2026-12-23T19:16:51.5637877Z Complete job name: golangci-lint
+2026-12-23T19:16:51.6502389Z ##[group]Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+2026-12-23T19:16:51.6503757Z with:
+2026-12-23T19:16:51.6504311Z   persist-credentials: false
+2026-12-23T19:16:51.6504990Z   repository: prometheus/prometheus
+2026-12-23T19:16:51.6509784Z   token: ***
+2026-12-23T19:16:51.6510318Z   ssh-strict: true
+2026-12-23T19:16:51.6510911Z   ssh-user: git
+2026-12-23T19:16:51.6511432Z   clean: true
+2026-12-23T19:16:51.6512021Z   sparse-checkout-cone-mode: true
+2026-12-23T19:16:51.6512672Z   fetch-depth: 1
+2026-12-23T19:16:51.6513250Z   fetch-tags: false
+2026-12-23T19:16:51.6513836Z   show-progress: true
+2026-12-23T19:16:51.6514374Z   lfs: false
+2026-12-23T19:16:51.6514885Z   submodules: false
+2026-12-23T19:16:51.6515652Z   set-safe-directory: true
+2026-12-23T19:16:51.6516283Z   allow-unsafe-pr-checkout: false
+2026-12-23T19:16:51.6517357Z ##[endgroup]
+2026-12-23T19:16:51.7532419Z Syncing repository: prometheus/prometheus
+2026-12-23T19:16:51.7535654Z ##[group]Getting Git version info
+2026-12-23T19:16:51.7536620Z Working directory is '/home/runner/work/prometheus/prometheus'
+2026-12-23T19:16:51.7538309Z [command]/usr/bin/git version
+2026-12-23T19:16:51.7539011Z git version 2.56.1
+2026-12-23T19:16:51.7553518Z ##[endgroup]
+2026-12-23T19:16:51.7563968Z Temporarily overriding HOME='/home/runner/work/_temp/572695c7-b5d8-4628-bbf3-89ba39c29dc5' before making global git config changes
+2026-12-23T19:16:51.7565756Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-23T19:16:51.7569141Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/prometheus/prometheus
+2026-12-23T19:16:51.7650747Z Deleting the contents of '/home/runner/work/prometheus/prometheus'
+2026-12-23T19:16:51.7655248Z ##[group]Determining repository object format
+2026-12-23T19:16:51.7658055Z ##[endgroup]
+2026-12-23T19:16:51.7659623Z ##[group]Initializing the repository
+2026-12-23T19:16:51.7662185Z [command]/usr/bin/git init /home/runner/work/prometheus/prometheus
+2026-12-23T19:16:51.7783081Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-23T19:16:51.7784486Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-23T19:16:51.7785938Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-23T19:16:51.7786884Z hint: call:
+2026-12-23T19:16:51.7787430Z hint:
+2026-12-23T19:16:51.7788455Z hint: 	git config --global init.defaultBranch <name>
+2026-12-23T19:16:51.7789209Z hint:
+2026-12-23T19:16:51.7789950Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-23T19:16:51.7791785Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-23T19:16:51.7793457Z hint:
+2026-12-23T19:16:51.7794249Z hint: 	git branch -m <name>
+2026-12-23T19:16:51.7794873Z hint:
+2026-12-23T19:16:51.7795688Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-23T19:16:51.7796961Z Initialized empty Git repository in /home/runner/work/prometheus/prometheus/.git/
+2026-12-23T19:16:51.7803574Z [command]/usr/bin/git remote add origin https://github.com/prometheus/prometheus
+2026-12-23T19:16:51.7851583Z ##[endgroup]
+2026-12-23T19:16:51.7852549Z ##[group]Disabling automatic garbage collection
+2026-12-23T19:16:51.7854424Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-23T19:16:51.7883526Z ##[endgroup]
+2026-12-23T19:16:51.7885207Z ##[group]Setting up auth
+2026-12-23T19:16:51.7886542Z Removing SSH command configuration
+2026-12-23T19:16:51.7890564Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-23T19:16:51.7919001Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-23T19:16:51.8290280Z Removing HTTP extra header
+2026-12-23T19:16:51.8296383Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-23T19:16:51.8327388Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-23T19:16:51.8538594Z Removing includeIf entries pointing to credentials config files
+2026-12-23T19:16:51.8543187Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-23T19:16:51.8570201Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-23T19:16:51.8779637Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-6db1c3e1-a0b6-4305-9851-a7e8cf86f568.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-23T19:16:51.8813617Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/prometheus/prometheus/.git.path /home/runner/work/_temp/git-credentials-6db1c3e1-a0b6-4305-9851-a7e8cf86f568.config
+2026-12-23T19:16:51.8841794Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/prometheus/prometheus/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-6db1c3e1-a0b6-4305-9851-a7e8cf86f568.config
+2026-12-23T19:16:51.8871941Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-6db1c3e1-a0b6-4305-9851-a7e8cf86f568.config
+2026-12-23T19:16:51.8899227Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-6db1c3e1-a0b6-4305-9851-a7e8cf86f568.config
+2026-12-23T19:16:51.8924386Z ##[endgroup]
+2026-12-23T19:16:51.8926122Z ##[group]Fetching the repository
+2026-12-23T19:16:51.8932887Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +fd2d763048afe9d7a6aae54acb7c7bf04f7b2eb8:refs/remotes/pull/21012/merge
+2026-12-23T19:16:53.0571526Z From https://github.com/prometheus/prometheus
+2026-12-23T19:16:53.0575135Z  * [new ref]         fd2d763048afe9d7a6aae54acb7c7bf04f7b2eb8 -> pull/21012/merge
+2026-12-23T19:16:53.0580730Z ##[endgroup]
+2026-12-23T19:16:53.0582757Z ##[group]Determining the checkout info
+2026-12-23T19:16:53.0585043Z ##[endgroup]
+2026-12-23T19:16:53.0586903Z [command]/usr/bin/git sparse-checkout disable
+2026-12-23T19:16:53.1614169Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-23T19:16:53.1648034Z ##[group]Checking out the ref
+2026-12-23T19:16:53.1650274Z [command]/usr/bin/git checkout --progress --force refs/remotes/pull/21012/merge
+2026-12-23T19:16:53.3407226Z Note: switching to 'refs/remotes/pull/21012/merge'.
+2026-12-23T19:16:53.3409119Z 
+2026-12-23T19:16:53.3410515Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-23T19:16:53.3413763Z changes and commit them, and you can discard any commits you make in this
+2026-12-23T19:16:53.3416173Z state without impacting any branches by switching back to a branch.
+2026-12-23T19:16:53.3417574Z 
+2026-12-23T19:16:53.3419053Z If you want to create a new branch to retain commits you create, you may
+2026-12-23T19:16:53.3421293Z do so (now or later) by using -c with the switch command. Example:
+2026-12-23T19:16:53.3422472Z 
+2026-12-23T19:16:53.3422997Z   git switch -c <new-branch-name>
+2026-12-23T19:16:53.3424004Z 
+2026-12-23T19:16:53.3424491Z Or undo this operation with:
+2026-12-23T19:16:53.3425289Z 
+2026-12-23T19:16:53.3425728Z   git switch -
+2026-12-23T19:16:53.3426326Z 
+2026-12-23T19:16:53.3427282Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-23T19:16:53.3429046Z 
+2026-12-23T19:16:53.3430834Z HEAD is now at fd2d763 Merge 0f20635d126f36317ac5843006a98bbc5970a4eb into 3633f9285bfd15eb22404b45e8875e5a92dae9fa
+2026-12-23T19:16:53.3435576Z ##[endgroup]
+2026-12-23T19:16:53.3468145Z [command]/usr/bin/git log -1 --format=%H
+2026-12-23T19:16:53.3492156Z fd2d763048afe9d7a6aae54acb7c7bf04f7b2eb8
+2026-12-23T19:16:53.3500836Z ##[group]Removing auth
+2026-12-23T19:16:53.3502241Z Removing SSH command configuration
+2026-12-23T19:16:53.3504516Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-23T19:16:53.3531240Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-23T19:16:53.3756199Z Removing HTTP extra header
+2026-12-23T19:16:53.3759896Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-23T19:16:53.3790467Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-23T19:16:53.4005062Z Removing includeIf entries pointing to credentials config files
+2026-12-23T19:16:53.4007952Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-23T19:16:53.4028392Z includeif.gitdir:/home/runner/work/prometheus/prometheus/.git.path
+2026-12-23T19:16:53.4031112Z includeif.gitdir:/home/runner/work/prometheus/prometheus/.git/worktrees/*.path
+2026-12-23T19:16:53.4033097Z includeif.gitdir:/github/workspace/.git.path
+2026-12-23T19:16:53.4034900Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-23T19:16:53.4039323Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/prometheus/prometheus/.git.path
+2026-12-23T19:16:53.4055465Z /home/runner/work/_temp/git-credentials-6db1c3e1-a0b6-4305-9851-a7e8cf86f568.config
+2026-12-23T19:16:53.4071295Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/prometheus/prometheus/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-6db1c3e1\-a0b6\-4305\-9851\-a7e8cf86f568\.config
+2026-12-23T19:16:53.4110814Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/prometheus/prometheus/.git/worktrees/*.path
+2026-12-23T19:16:53.4130894Z /home/runner/work/_temp/git-credentials-6db1c3e1-a0b6-4305-9851-a7e8cf86f568.config
+2026-12-23T19:16:53.4141893Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/prometheus/prometheus/.git/worktrees/*.path \/home\/runner\/work\/_temp\/git\-credentials\-6db1c3e1\-a0b6\-4305\-9851\-a7e8cf86f568\.config
+2026-12-23T19:16:53.4175876Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+2026-12-23T19:16:53.4193798Z /github/runner_temp/git-credentials-6db1c3e1-a0b6-4305-9851-a7e8cf86f568.config
+2026-12-23T19:16:53.4203423Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-6db1c3e1\-a0b6\-4305\-9851\-a7e8cf86f568\.config
+2026-12-23T19:16:53.4236702Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-23T19:16:53.4256496Z /github/runner_temp/git-credentials-6db1c3e1-a0b6-4305-9851-a7e8cf86f568.config
+2026-12-23T19:16:53.4265561Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-6db1c3e1\-a0b6\-4305\-9851\-a7e8cf86f568\.config
+2026-12-23T19:16:53.4293986Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-23T19:16:53.4506612Z Removing credentials config '/home/runner/work/_temp/git-credentials-6db1c3e1-a0b6-4305-9851-a7e8cf86f568.config'
+2026-12-23T19:16:53.4518546Z ##[endgroup]
+2026-12-23T19:16:53.4931407Z ##[group]Run actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5
+2026-12-23T19:16:53.4932736Z with:
+2026-12-23T19:16:53.4933457Z   go-version: 1.27.x
+2026-12-23T19:16:53.4934228Z   cache: false
+2026-12-23T19:16:53.4934966Z   check-latest: false
+2026-12-23T19:16:53.4943077Z   token: ***
+2026-12-23T19:16:53.4943788Z ##[endgroup]
+2026-12-23T19:16:53.6052725Z ##[group]Installed version
+2026-12-23T19:16:53.6054366Z Setup go version spec 1.27.x
+2026-12-23T19:16:53.6103416Z Found in cache @ /opt/hostedtoolcache/go/1.27.5/x64
+2026-12-23T19:16:53.6105380Z Added go to the path
+2026-12-23T19:16:53.6106780Z Successfully set up Go version 1.27.x
+2026-12-23T19:16:53.6109504Z ##[endgroup]
+2026-12-23T19:16:55.1405668Z go version go1.27.5 linux/amd64
+2026-12-23T19:16:55.1405933Z 
+2026-12-23T19:16:55.1406298Z ##[group]go env
+2026-12-23T19:16:55.1458303Z AR='ar'
+2026-12-23T19:16:55.1458843Z CC='gcc'
+2026-12-23T19:16:55.1459180Z CGO_CFLAGS='-O2 -g'
+2026-12-23T19:16:55.1459550Z CGO_CPPFLAGS=''
+2026-12-23T19:16:55.1459981Z CGO_CXXFLAGS='-O2 -g'
+2026-12-23T19:16:55.1460400Z CGO_ENABLED='1'
+2026-12-23T19:16:55.1460744Z CGO_FFLAGS='-O2 -g'
+2026-12-23T19:16:55.1461097Z CGO_LDFLAGS='-O2 -g'
+2026-12-23T19:16:55.1461437Z CXX='g++'
+2026-12-23T19:16:55.1461836Z GCCGO='gccgo'
+2026-12-23T19:16:55.1462219Z GO111MODULE=''
+2026-12-23T19:16:55.1462624Z GOAMD64='v1'
+2026-12-23T19:16:55.1463020Z GOARCH='amd64'
+2026-12-23T19:16:55.1463467Z GOAUTH='netrc'
+2026-12-23T19:16:55.1463895Z GOBIN='/home/runner/go/bin'
+2026-12-23T19:16:55.1464419Z GOCACHE='/home/runner/.cache/go-build'
+2026-12-23T19:16:55.1464946Z GOCACHEPROG=''
+2026-12-23T19:16:55.1465339Z GODEBUG=''
+2026-12-23T19:16:55.1465756Z GOENV='/home/runner/.config/go/env'
+2026-12-23T19:16:55.1466189Z GOEXE=''
+2026-12-23T19:16:55.1466542Z GOEXPERIMENT=''
+2026-12-23T19:16:55.1466885Z GOFIPS140='off'
+2026-12-23T19:16:55.1467266Z GOFLAGS=''
+2026-12-23T19:16:55.1468529Z GOGCCFLAGS='-fPIC -m64 -pthread -Wl,--no-gc-sections -fmessage-length=0 -ffile-prefix-map=/tmp/go-build4281645008=/tmp/go-build -gno-record-gcc-switches'
+2026-12-23T19:16:55.1469797Z GOHOSTARCH='amd64'
+2026-12-23T19:16:55.1470164Z GOHOSTOS='linux'
+2026-12-23T19:16:55.1470578Z GOINSECURE=''
+2026-12-23T19:16:55.1471168Z GOMOD='/home/runner/work/prometheus/prometheus/go.mod'
+2026-12-23T19:16:55.1472192Z GOMODCACHE='/home/runner/go/pkg/mod'
+2026-12-23T19:16:55.1472768Z GONOPROXY=''
+2026-12-23T19:16:55.1473175Z GONOSUMDB=''
+2026-12-23T19:16:55.1473543Z GOOS='linux'
+2026-12-23T19:16:55.1473964Z GOPACKAGESDRIVER=''
+2026-12-23T19:16:55.1474491Z GOPATH='/home/runner/go'
+2026-12-23T19:16:55.1475048Z GOPRIVATE=''
+2026-12-23T19:16:55.1475787Z GOPROXY='https://proxy.golang.org,direct'
+2026-12-23T19:16:55.1476440Z GOROOT='/opt/hostedtoolcache/go/1.27.5/x64'
+2026-12-23T19:16:55.1477106Z GOSUMDB='sum.golang.org'
+2026-12-23T19:16:55.1477621Z GOTELEMETRY='local'
+2026-12-23T19:16:55.1478409Z GOTELEMETRYDIR='/home/runner/.config/go/telemetry'
+2026-12-23T19:16:55.1479045Z GOTMPDIR=''
+2026-12-23T19:16:55.1479457Z GOTOOLCHAIN='local'
+2026-12-23T19:16:55.1480140Z GOTOOLDIR='/opt/hostedtoolcache/go/1.27.5/x64/pkg/tool/linux_amd64'
+2026-12-23T19:16:55.1480862Z GOVCS=''
+2026-12-23T19:16:55.1481296Z GOVERSION='go1.27.5'
+2026-12-23T19:16:55.1481933Z GOWORK='/home/runner/work/prometheus/prometheus/go.work'
+2026-12-23T19:16:55.1482633Z PKG_CONFIG='pkg-config'
+2026-12-23T19:16:55.1482930Z 
+2026-12-23T19:16:55.1483568Z ##[endgroup]
+2026-12-23T19:16:55.1596267Z ##[group]Run echo "version=$(make print-golangci-lint-version)" >> $GITHUB_OUTPUT
+2026-12-23T19:16:55.1597021Z [36;1mecho "version=$(make print-golangci-lint-version)" >> $GITHUB_OUTPUT[0m
+2026-12-23T19:16:55.1626995Z shell: /usr/bin/bash -e {0}
+2026-12-23T19:16:55.1627299Z env:
+2026-12-23T19:16:55.1627508Z   GOTOOLCHAIN: local
+2026-12-23T19:16:55.1627743Z ##[endgroup]
+2026-12-23T19:16:55.2287598Z ##[group]Run golangci/golangci-lint-action@ba0d7d2ec06a0ea1cb5fa41b2e4a3ab91d21278a
+2026-12-23T19:16:55.2288265Z with:
+2026-12-23T19:16:55.2288507Z   args: --verbose
+2026-12-23T19:16:55.2288709Z   version: v2.16.0
+2026-12-23T19:16:55.2288926Z   install-mode: binary
+2026-12-23T19:16:55.2289147Z   install-only: false
+2026-12-23T19:16:55.2291638Z   github-token: ***
+2026-12-23T19:16:55.2291858Z   verify: true
+2026-12-23T19:16:55.2292092Z   only-new-issues: false
+2026-12-23T19:16:55.2292339Z   skip-cache: false
+2026-12-23T19:16:55.2292592Z   skip-save-cache: false
+2026-12-23T19:16:55.2292839Z   cache-invalidation-interval: 7
+2026-12-23T19:16:55.2293099Z   problem-matchers: false
+2026-12-23T19:16:55.2293324Z env:
+2026-12-23T19:16:55.2293515Z   GOTOOLCHAIN: local
+2026-12-23T19:16:55.2293729Z ##[endgroup]
+2026-12-23T19:16:55.3664082Z ##[group]Restore cache
+2026-12-23T19:16:55.3667750Z Checking for go.mod: go.mod
+2026-12-23T19:16:55.6471315Z Cache hit for: golangci-lint.cache-Linux-2972-1521c4349ee7db45a3dfe86da77c4d26a880010f
+2026-12-23T19:16:56.8931789Z Received 15874890 of 15874890 (100.0%), 15.7 MBs/sec
+2026-12-23T19:16:56.8932471Z Cache Size: ~15 MB (15874890 B)
+2026-12-23T19:16:56.8964727Z [command]/usr/bin/tar -xf /home/runner/work/_temp/c7b13aac-c6fe-44e9-8122-d365fad23e32/cache.tzst -P -C /home/runner/work/prometheus/prometheus --use-compress-program unzstd
+2026-12-23T19:16:58.8423248Z Cache restored successfully
+2026-12-23T19:16:58.8449185Z Restored cache for golangci-lint from key 'golangci-lint.cache-Linux-2972-1521c4349ee7db45a3dfe86da77c4d26a880010f' in 3477ms
+2026-12-23T19:16:58.8450421Z ##[endgroup]
+2026-12-23T19:16:58.8450809Z ##[group]Install
+2026-12-23T19:16:58.8451067Z Finding needed golangci-lint version...
+2026-12-23T19:16:58.8451369Z Installation mode: binary
+2026-12-23T19:16:58.8451635Z Installing golangci-lint binary v2.16.0...
+2026-12-23T19:16:58.8452294Z Downloading binary https://github.com/golangci/golangci-lint/releases/download/v2.16.0/golangci-lint-2.16.0-linux-amd64.tar.gz ...
+2026-12-23T19:16:59.0400070Z [command]/usr/bin/tar xz --overwrite --warning=no-unknown-keyword --overwrite -C /home/runner -f /home/runner/work/_temp/42a1a7be-d6ab-40b3-811c-c313f141607e
+2026-12-23T19:16:59.2091986Z Installed golangci-lint into /home/runner/golangci-lint-2.16.0-linux-amd64/golangci-lint in 365ms
+2026-12-23T19:16:59.2095803Z ##[endgroup]
+2026-12-23T19:16:59.2099135Z ##[group]run golangci-lint
+2026-12-23T19:16:59.2103692Z Running [/home/runner/golangci-lint-2.16.0-linux-amd64/golangci-lint config path] in [/home/runner/work/prometheus/prometheus] ...
+2026-12-23T19:16:59.2898086Z Running [/home/runner/golangci-lint-2.16.0-linux-amd64/golangci-lint config verify] in [/home/runner/work/prometheus/prometheus] ...
+2026-12-23T19:16:59.3868804Z Running [/home/runner/golangci-lint-2.16.0-linux-amd64/golangci-lint run  --verbose] in [/home/runner/work/prometheus/prometheus] ...
+2026-12-23T19:23:01.2550787Z ##[error]model/textparse/nhcbparse_test.go:1684:7: unused-receiver: method receiver 's' is not referenced in method's body, consider removing or renaming it as _ (revive)
+2026-12-23T19:23:01.2560397Z func (s *stubParser) Help() ([]byte, []byte) { return nil, nil }
+2026-12-23T19:23:01.2561104Z       ^
+2026-12-23T19:23:01.2563433Z ##[error]model/textparse/nhcbparse_test.go:1688:7: unused-receiver: method receiver 's' is not referenced in method's body, consider removing or renaming it as _ (revive)
+2026-12-23T19:23:01.2565601Z func (s *stubParser) Unit() ([]byte, []byte)  { return nil, nil }
+2026-12-23T19:23:01.2566225Z       ^
+2026-12-23T19:23:01.2568654Z ##[error]model/textparse/nhcbparse_test.go:1689:7: unused-receiver: method receiver 's' is not referenced in method's body, consider removing or renaming it as _ (revive)
+2026-12-23T19:23:01.2570730Z func (s *stubParser) Comment() []byte         { return nil }
+2026-12-23T19:23:01.2571234Z       ^
+2026-12-23T19:23:01.2571409Z 
+2026-12-23T19:23:01.2572379Z level=info msg="golangci-lint has version 2.16.0 built with go1.27.4 from 4142a21e on 2026-12-09T12:11:09Z"
+2026-12-23T19:23:01.2573924Z level=info msg="[config_reader] Config search paths: [./ /home/runner/work/prometheus/prometheus /home/runner/work/prometheus /home/runner/work /home/runner /home /]"
+2026-12-23T19:23:01.2575246Z level=info msg="[config_reader] Used config file .golangci.yml"
+2026-12-23T19:23:01.2576134Z level=info msg="[config_reader] Module name \"github.com/prometheus/prometheus\""
+2026-12-23T19:23:01.2577623Z level=info msg="[goenv] Read go env for 2.845141ms: map[string]string{\"GOCACHE\":\"/home/runner/.cache/go-build\", \"GOROOT\":\"/opt/hostedtoolcache/go/1.27.5/x64\"}"
+2026-12-23T19:23:01.2580619Z level=info msg="[lintersdb] Active 26 linters: [depguard errcheck errorlint exptostd fatcontext gci gocritic godot gofumpt goimports govet ineffassign loggercheck misspell modernize nilnesserr perfsprint predeclared revive sloglint staticcheck testifylint unconvert unused usestdlibvars whitespace]"
+2026-12-23T19:23:01.2583447Z level=info msg="[loader] Go packages loading at mode 8767 (compiled_files|exports_file|files|name|types_sizes|deps|imports) took 5m45.768345773s"
+2026-12-23T19:23:01.2584871Z level=info msg="[runner/filename_unadjuster] Pre-built 0 adjustments in 280.646441ms"
+2026-12-23T19:23:01.2587407Z level=info msg="[linters_context/goanalysis] analyzers took 4m7.30402854s with top 10 stages: revive: 30.102692591s, gocritic: 27.972186826s, goimports: 23.451853402s, gofumpt: 19.16162834s, gci: 18.88089453s, buildir: 12.04752464s, unused: 11.259086557s, S1038: 9.153556354s, errorlint: 8.996263167s, whitespace: 8.733146691s"
+2026-12-23T19:23:01.2590054Z level=info msg="[runner/exclusion_paths] Skipped 803 issues by pattern \"^.*\\\\.(l|pb|y)\\\\.go$\""
+2026-12-23T19:23:01.2591395Z level=info msg="[runner/exclusion_rules] Skipped 269 issues by rules: [Path: \"_test.go\", Linters: \"errcheck\"]"
+2026-12-23T19:23:01.2592836Z level=info msg="[runner/exclusion_rules] Skipped 2 issues by rules: [Path: \"tsdb/head_wal.go\", Linters: \"errorlint\"]"
+2026-12-23T19:23:01.2594122Z level=info msg="[runner/exclusion_rules] Skipped 59 issues by rules: [Source: \"^// ===\", Linters: \"godot\"]"
+2026-12-23T19:23:01.2595904Z level=info msg="[runner/exclusion_rules] Skipped 140 issues by rules: [Text: \"(labels.MetricName|v1\\\\.(Endpoints|EndpointSubset|EndpointPort|EndpointAddress)) is deprecated: .*\", Linters: \"staticcheck\"]"
+2026-12-23T19:23:01.2598231Z level=info msg="[runner/exclusion_rules] Skipped 455 issues by rules: [Text: \"Error return value of .((os\\\\.)?std(out|err)\\\\..*|.*Close|.*Flush|os\\\\.Remove(All)?|.*print(f|ln)?|os\\\\.(Un)?Setenv). is not checked\", Linters: \"errcheck\"]"
+2026-12-23T19:23:01.2599738Z level=info msg="[runner/exclusion_rules] Skipped 29 issues by rules: [Text: \"stdmethods: method Seek.* should have signature Seek\", Linters: \"govet\"]"
+2026-12-23T19:23:01.2600799Z level=info msg="[runner/exclusion_rules] Skipped 672 issues by rules: [Text: \"exported (.+) should have comment( \\\\(or a comment on this block\\\\))? or be unexported\", Linters: \"revive\"]"
+2026-12-23T19:23:01.2601605Z level=info msg="[runner] Issues before processing: 2549, after processing: 3"
+2026-12-23T19:23:01.2603396Z level=info msg="[runner] Processors filtering stat (in/out): severity-rules: 3/3, sort_results: 3/3, cgo: 2549/2549, generated_file_filter: 1746/1746, fixer: 3/3, uniq_by_line: 3/3, path_prettifier: 3/3, exclusion_paths: 2549/1746, nolint_filter: 120/3, source_code: 3/3, path_shortener: 3/3, path_absoluter: 2549/2549, path_relativity: 2549/2549, diff: 3/3, max_from_linter: 3/3, filename_unadjuster: 2549/2549, invalid_issue: 2549/2549, exclusion_rules: 1746/120, max_per_file_from_linter: 3/3, max_same_issues: 3/3"
+2026-12-23T19:23:01.2607335Z level=info msg="[runner] processing took 131.285216ms with stages: nolint_filter: 102.718787ms, exclusion_rules: 12.219806ms, generated_file_filter: 9.138486ms, path_relativity: 3.758571ms, exclusion_paths: 2.914028ms, cgo: 136.163µs, invalid_issue: 127.648µs, path_absoluter: 103.422µs, source_code: 95.585µs, filename_unadjuster: 62.361µs, uniq_by_line: 3.193µs, sort_results: 2.313µs, path_shortener: 1.534µs, max_same_issues: 1.31µs, diff: 530ns, fixer: 419ns, max_per_file_from_linter: 409ns, max_from_linter: 260ns, path_prettifier: 219ns, severity-rules: 172ns"
+2026-12-23T19:23:01.2609476Z level=info msg="[runner] linters took 15.572584046s with stages: goanalysis_metalinter: 15.441150308s"
+2026-12-23T19:23:01.2610023Z level=info msg="File cache stats: 3 entries of total size 188.3KiB"
+2026-12-23T19:23:01.2610468Z level=info msg="Memory: 3597 samples, avg is 86.2MB, max is 2001.9MB"
+2026-12-23T19:23:01.2610845Z level=info msg="Execution took 6m1.6291571s"
+2026-12-23T19:23:01.2611045Z 
+2026-12-23T19:23:01.2620459Z ##[error]issues found
+2026-12-23T19:23:01.2621464Z Ran golangci-lint in 361864ms
+2026-12-23T19:23:01.2621966Z ##[endgroup]
+2026-12-23T19:23:01.2734995Z Post job cleanup.
+2026-12-23T19:23:01.4247009Z Cache hit occurred on the primary key golangci-lint.cache-Linux-2972-1521c4349ee7db45a3dfe86da77c4d26a880010f, not saving cache.
+2026-12-23T19:23:01.4391761Z Post job cleanup.
+2026-12-23T19:23:01.5233400Z [command]/usr/bin/git version
+2026-12-23T19:23:01.5270519Z git version 2.56.1
+2026-12-23T19:23:01.5303769Z Temporarily overriding HOME='/home/runner/work/_temp/51a16022-61ae-48cd-875d-d7d1bd7a6b70' before making global git config changes
+2026-12-23T19:23:01.5305149Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-23T19:23:01.5309810Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/prometheus/prometheus
+2026-12-23T19:23:01.5336902Z Removing SSH command configuration
+2026-12-23T19:23:01.5342702Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-23T19:23:01.5370760Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-23T19:23:01.5588526Z Removing HTTP extra header
+2026-12-23T19:23:01.5593352Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-23T19:23:01.5622588Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-23T19:23:01.5834603Z Removing includeIf entries pointing to credentials config files
+2026-12-23T19:23:01.5841666Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-23T19:23:01.5870616Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-23T19:23:01.6228457Z Cleaning up orphan processes

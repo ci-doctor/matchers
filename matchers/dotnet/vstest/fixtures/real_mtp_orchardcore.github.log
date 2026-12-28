@@ -1,0 +1,147 @@
+﻿2026-12-23T06:20:31.2740495Z Current runner version: '2.338.2'
+2026-12-23T06:20:31.2760765Z ##[group]Runner Image Provisioner
+2026-12-23T06:20:31.2761457Z Hosted Compute Agent
+2026-12-23T06:20:31.2761936Z Version: 20261111.635
+2026-12-23T06:20:31.2762536Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-23T06:20:31.2763184Z Build Date: 2026-11-11T01:49:01Z
+2026-12-23T06:20:31.2763770Z Worker ID: {6fd9fa5b-a68e-4f06-8c42-18e3f0e9cd95}
+2026-12-23T06:20:31.2764506Z Region: westus3
+2026-12-23T06:20:31.2764997Z Cloud: Azure
+2026-12-23T06:20:31.2765541Z ##[endgroup]
+2026-12-23T06:20:31.2766673Z ##[group]Operating System
+2026-12-23T06:20:31.2767228Z Ubuntu
+2026-12-23T06:20:31.2767689Z 24.04.5
+2026-12-23T06:20:31.2768130Z LTS
+2026-12-23T06:20:31.2768611Z ##[endgroup]
+2026-12-23T06:20:31.2769104Z ##[group]Runner Image
+2026-12-23T06:20:31.2769582Z Image: ubuntu-24.04
+2026-12-23T06:20:31.2770122Z Version: 20261129.29.1
+2026-12-23T06:20:31.2771156Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+2026-12-23T06:20:31.2772474Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+2026-12-23T06:20:31.2773247Z ##[endgroup]
+2026-12-23T06:20:31.2774230Z ##[group]GITHUB_TOKEN Permissions
+2026-12-23T06:20:31.2775934Z Contents: read
+2026-12-23T06:20:31.2776487Z Metadata: read
+2026-12-23T06:20:31.2776959Z ##[endgroup]
+2026-12-23T06:20:31.2778669Z Secret source: Actions
+2026-12-23T06:20:31.2779436Z Cache mode: write
+2026-12-23T06:20:31.2780204Z Prepare workflow directory
+2026-12-23T06:20:31.3083061Z Prepare all required actions
+2026-12-23T06:20:31.3122688Z Getting action download info
+2026-12-23T06:20:32.2417111Z ##[group]Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+2026-12-23T06:20:32.2429889Z ##[endgroup]
+2026-12-23T06:20:32.4869277Z ##[endgroup]
+2026-12-23T06:20:32.4924290Z ##[endgroup]
+2026-12-23T06:20:32.5094179Z ##[endgroup]
+2026-12-23T06:20:32.5126121Z ##[endgroup]
+2026-12-23T06:20:32.6077889Z ##[endgroup]
+2026-12-23T06:20:37.5647439Z ##[endgroup]
+2026-12-23T06:20:37.5649794Z ##[endgroup]
+2026-12-23T06:20:38.6341625Z ##[endgroup]
+2026-12-23T06:20:38.6611270Z ##[group]Run $globalJson = Get-Content global.json -Raw | ConvertFrom-Json
+2026-12-23T06:20:38.6649525Z ##[endgroup]
+2026-12-23T06:20:43.6623466Z ##[group]Run ./.github/actions/setup-dotnet
+2026-12-23T06:20:43.6624823Z ##[endgroup]
+2026-12-23T06:20:43.6724064Z ##[group]Run actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73
+2026-12-23T06:20:43.6725996Z ##[endgroup]
+2026-12-23T06:20:45.6024767Z ##[group]Run $expected = (Get-Content global.json | ConvertFrom-Json).sdk.version
+2026-12-23T06:20:45.6059276Z ##[endgroup]
+2026-12-23T06:20:46.8064046Z ##[group]Run dotnet build -c Release -p:TreatWarningsAsErrors=true --warnaserror -p:RunAnalyzers=true -p:NuGetAudit=false
+2026-12-23T06:20:46.8102982Z ##[endgroup]
+2026-12-23T06:24:55.0609644Z ##[group]Run dotnet test --project ./test/OrchardCore.Tests/OrchardCore.Tests.csproj -c Release --no-build
+2026-12-23T06:24:55.0809053Z ##[endgroup]
+2026-12-23T06:26:07.2336032Z          at System.ArgumentException.ThrowIfNullOrEmpty(String argument, String paramName)
+2026-12-23T06:26:07.2364050Z          at OrchardCore.Autoroute.Core.Services.AutorouteEntries.TryGetEntryByContentItemIdAsync(String contentItemId) in /home/runner/work/OrchardCore/OrchardCore/src/OrchardCore/OrchardCore.Autoroute.Core/Services/AutorouteEntries.cs:line 46
+2026-12-23T06:26:07.2396087Z          at OrchardCore.Autoroute.Handlers.AutorouteContentHandler.<>c__DisplayClass2_0.<<GetContentItemAspectAsync>b__0>d.MoveNext() in /home/runner/work/OrchardCore/OrchardCore/src/OrchardCore.Modules/OrchardCore.Autoroute/Handlers/AutorouteContentHandler.cs:line 22
+2026-12-23T06:26:07.2424216Z       --- End of stack trace from previous location ---
+2026-12-23T06:26:07.2426520Z          at OrchardCore.ContentManagement.Handlers.ContentItemAspectContext.ForAsync[TAspect](Func`2 action) in /home/runner/work/OrchardCore/OrchardCore/src/OrchardCore/OrchardCore.ContentManagement.Abstractions/Handlers/ContentItemAspectContext.cs:line 17
+2026-12-23T06:26:07.2429616Z          at OrchardCore.Modules.InvokeExtensions.<InvokeListAsyncCore>g__InvokeListAsyncAwaited|15_0[TEvents,TState](IList`1 events, Int32 index, Task task, TState state, Func`3 dispatch, ILogger logger) in /home/runner/work/OrchardCore/OrchardCore/src/OrchardCore/OrchardCore.Abstractions/Modules/Extensions/InvokeExtensions.cs:line 296
+2026-12-23T06:26:07.2945523Z fail: OrchardCore.ContentManagement.DefaultContentManager[0]
+2026-12-23T06:26:07.2965277Z       ArgumentNullException thrown from IContentHandler by OrchardCore.Autoroute.Handlers.AutorouteContentHandler
+2026-12-23T06:26:07.2995012Z       System.ArgumentNullException: Value cannot be null. (Parameter 'contentItemId')
+2026-12-23T06:26:07.2995752Z          at System.ArgumentNullException.Throw(String paramName)
+2026-12-23T06:26:07.3025110Z          at System.ArgumentNullException.ThrowIfNull(Object argument, String paramName)
+2026-12-23T06:26:07.3026102Z          at System.ArgumentException.ThrowNullOrEmptyException(String argument, String paramName)
+2026-12-23T06:26:07.3027046Z          at System.ArgumentException.ThrowIfNullOrEmpty(String argument, String paramName)
+2026-12-23T06:26:07.3028905Z          at OrchardCore.Autoroute.Core.Services.AutorouteEntries.TryGetEntryByContentItemIdAsync(String contentItemId) in /home/runner/work/OrchardCore/OrchardCore/src/OrchardCore/OrchardCore.Autoroute.Core/Services/AutorouteEntries.cs:line 46
+2026-12-23T06:26:07.3031715Z          at OrchardCore.Autoroute.Handlers.AutorouteContentHandler.<>c__DisplayClass2_0.<<GetContentItemAspectAsync>b__0>d.MoveNext() in /home/runner/work/OrchardCore/OrchardCore/src/OrchardCore.Modules/OrchardCore.Autoroute/Handlers/AutorouteContentHandler.cs:line 22
+2026-12-23T06:26:07.3033325Z       --- End of stack trace from previous location ---
+2026-12-23T06:26:07.3035194Z          at OrchardCore.ContentManagement.Handlers.ContentItemAspectContext.ForAsync[TAspect](Func`2 action) in /home/runner/work/OrchardCore/OrchardCore/src/OrchardCore/OrchardCore.ContentManagement.Abstractions/Handlers/ContentItemAspectContext.cs:line 17
+2026-12-23T06:26:07.3038373Z          at OrchardCore.Modules.InvokeExtensions.<InvokeListAsyncCore>g__InvokeListAsyncAwaited|15_0[TEvents,TState](IList`1 events, Int32 index, Task task, TState state, Func`3 dispatch, ILogger logger) in /home/runner/work/OrchardCore/OrchardCore/src/OrchardCore/OrchardCore.Abstractions/Modules/Extensions/InvokeExtensions.cs:line 296
+2026-12-23T06:26:07.3157610Z fail: OrchardCore.ContentManagement.DefaultContentManager[0]
+2026-12-23T06:26:07.3166377Z       ArgumentNullException thrown from IContentHandler by OrchardCore.Autoroute.Handlers.AutorouteContentHandler
+2026-12-23T06:26:07.3191710Z       System.ArgumentNullException: Value cannot be null. (Parameter 'contentItemId')
+2026-12-23T06:26:07.3215058Z          at System.ArgumentNullException.Throw(String paramName)
+2026-12-23T06:26:07.3245122Z          at System.ArgumentNullException.ThrowIfNull(Object argument, String paramName)
+2026-12-23T06:26:07.3255613Z          at System.ArgumentException.ThrowNullOrEmptyException(String argument, String paramName)
+2026-12-23T06:26:07.3256704Z          at System.ArgumentException.ThrowIfNullOrEmpty(String argument, String paramName)
+2026-12-23T06:26:07.3258563Z          at OrchardCore.Autoroute.Core.Services.AutorouteEntries.TryGetEntryByContentItemIdAsync(String contentItemId) in /home/runner/work/OrchardCore/OrchardCore/src/OrchardCore/OrchardCore.Autoroute.Core/Services/AutorouteEntries.cs:line 46
+2026-12-23T06:26:07.3261507Z          at OrchardCore.Autoroute.Handlers.AutorouteContentHandler.<>c__DisplayClass2_0.<<GetContentItemAspectAsync>b__0>d.MoveNext() in /home/runner/work/OrchardCore/OrchardCore/src/OrchardCore.Modules/OrchardCore.Autoroute/Handlers/AutorouteContentHandler.cs:line 22
+2026-12-23T06:26:07.3267773Z       --- End of stack trace from previous location ---
+2026-12-23T06:26:07.3269489Z          at OrchardCore.ContentManagement.Handlers.ContentItemAspectContext.ForAsync[TAspect](Func`2 action) in /home/runner/work/OrchardCore/OrchardCore/src/OrchardCore/OrchardCore.ContentManagement.Abstractions/Handlers/ContentItemAspectContext.cs:line 17
+2026-12-23T06:26:07.3272403Z          at OrchardCore.Modules.InvokeExtensions.<InvokeListAsyncCore>g__InvokeListAsyncAwaited|15_0[TEvents,TState](IList`1 events, Int32 index, Task task, TState state, Func`3 dispatch, ILogger logger) in /home/runner/work/OrchardCore/OrchardCore/src/OrchardCore/OrchardCore.Abstractions/Modules/Extensions/InvokeExtensions.cs:line 296
+2026-12-23T06:26:09.4045786Z fail: OrchardCore.Environment.Shell.Builders.CompositionStrategy[0]
+2026-12-23T06:26:09.4046739Z       Skipping feature 'OrchardCore.Tenants' as it is allowed on the default tenant only.
+2026-12-23T06:26:26.1513127Z fail: OrchardCore.Email.Services.DefaultEmailService[0]
+2026-12-23T06:26:26.1514218Z       Email settings must be configured before an email message can be sent.
+2026-12-23T06:27:00.3085160Z fail: OrchardCore.Environment.Shell.Builders.CompositionStrategy[0]
+2026-12-23T06:27:00.3090366Z       Skipping feature 'OrchardCore.Tenants' as it is allowed on the default tenant only.
+2026-12-23T06:27:00.3580855Z fail: OrchardCore.Environment.Shell.Builders.CompositionStrategy[0]
+2026-12-23T06:27:00.3585403Z       Skipping feature 'OrchardCore.Tenants' as it is allowed on the default tenant only.
+2026-12-23T06:27:00.4005604Z fail: OrchardCore.Environment.Shell.Builders.CompositionStrategy[0]
+2026-12-23T06:27:00.4014073Z       Skipping feature 'OrchardCore.Tenants' as it is allowed on the default tenant only.
+2026-12-23T06:27:24.7598177Z [31mfailed[m OrchardCore.Tests.Localization.PluralRuleDescriptorTests.Docs_PluralRules_MatchDescriptors [90m(26ms)[m
+2026-12-23T06:27:24.7599670Z   from /home/runner/work/OrchardCore/OrchardCore/test/OrchardCore.Tests/bin/Release/net11.0/OrchardCore.Tests.dll (net11.0|x64)
+2026-12-23T06:27:24.7609715Z [31m  The plural rules of '/home/runner/work/OrchardCore/OrchardCore/src/docs/reference/modules/Localize/README.md' are outdated. Run this test with the ORCHARDCORE_UPDATE_DOCS=1 environment variable to update them.
+2026-12-23T06:27:24.7612325Z [m[90m    at OrchardCore.Tests.Localization.PluralRuleDescriptorTests.Docs_PluralRules_MatchDescriptors() in /home/runner/work/OrchardCore/OrchardCore/test/OrchardCore.Tests/Localization/PluralRuleDescriptorTests.cs:233[90m
+2026-12-23T06:27:24.7614651Z     at System.RuntimeMethodHandle.InvokeMethod(ObjectHandleOnStack target, Void** arguments, ObjectHandleOnStack sig, BOOL isConstructor, ObjectHandleOnStack result)
+2026-12-23T06:27:24.7616521Z     at System.RuntimeMethodHandle.InvokeMethod(ObjectHandleOnStack target, Void** arguments, ObjectHandleOnStack sig, BOOL isConstructor, ObjectHandleOnStack result)
+2026-12-23T06:27:24.7617956Z     at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+2026-12-23T06:27:24.7619366Z     at System.Reflection.RuntimeMethodInfo.Invoke(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+2026-12-23T06:27:37.4069953Z [mwarn: OpenIddict.Server.OpenIddictServerDispatcher[6198]
+2026-12-23T06:27:37.4116864Z       The end session request was rejected because the identity token used as a hint was issued to a different client.
+2026-12-23T06:27:50.4186681Z warn: OpenIddict.Server.OpenIddictServerDispatcher[6304]
+2026-12-23T06:27:50.4215769Z       The authorization '1aec01eb633d4409a649a876e4169ce5' was revoked to prevent a potential token replay attack.
+2026-12-23T06:27:50.4245327Z warn: OpenIddict.Server.OpenIddictServerDispatcher[6228]
+2026-12-23T06:27:50.4252988Z       4 tokens associated with the authorization '1aec01eb633d4409a649a876e4169ce5' were revoked to prevent a potential token replay attack.
+2026-12-23T06:27:50.5705757Z warn: OpenIddict.Server.OpenIddictServerDispatcher[6304]
+2026-12-23T06:27:50.5706982Z       The authorization '1aec01eb633d4409a649a876e4169ce5' was revoked to prevent a potential token replay attack.
+2026-12-23T06:27:50.5755306Z warn: OpenIddict.Server.OpenIddictServerDispatcher[6228]
+2026-12-23T06:27:50.5785432Z       4 tokens associated with the authorization '1aec01eb633d4409a649a876e4169ce5' were revoked to prevent a potential token replay attack.
+2026-12-23T06:27:50.8509803Z fail: OrchardCore.DisplayManagement.Implementation.DefaultHtmlDisplay[0]
+2026-12-23T06:27:50.8512110Z       NullReferenceException thrown from Func`2 by System.Func`2[[OrchardCore.DisplayManagement.Implementation.ShapeDisplayContext, OrchardCore.DisplayManagement, Version=4.0.0.0, Culture=neutral, PublicKeyToken=null],[System.Threading.Tasks.Task, System.Private.CoreLib, Version=11.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]
+2026-12-23T06:27:50.8514818Z       System.NullReferenceException: Object reference not set to an instance of an object.
+2026-12-23T06:27:50.8517643Z          at OrchardCore.DisplayManagement.IShapeExtensions.GetProperty[T](IShape shape, String key, T value) in /home/runner/work/OrchardCore/OrchardCore/src/OrchardCore/OrchardCore.DisplayManagement/IShape.cs:line 135
+2026-12-23T06:27:50.8520505Z          at OrchardCore.DisplayManagement.IShapeExtensions.GetProperty[T](IShape shape, String key) in /home/runner/work/OrchardCore/OrchardCore/src/OrchardCore/OrchardCore.DisplayManagement/IShape.cs:line 122
+2026-12-23T06:30:01.3429249Z ##[error]Process completed with exit code 2.
+2026-12-23T06:30:01.3553727Z ##[group]Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+2026-12-23T06:30:01.3557517Z ##[endgroup]
+2026-12-23T06:30:01.6165159Z Removing HTTP extra header
+2026-12-23T06:30:01.6170365Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-23T06:30:01.6203704Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-23T06:30:01.6432434Z Removing includeIf entries pointing to credentials config files
+2026-12-23T06:30:01.6437820Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-23T06:30:01.6472239Z includeif.gitdir:/home/runner/work/OrchardCore/OrchardCore/.git.path
+2026-12-23T06:30:01.6473337Z includeif.gitdir:/home/runner/work/OrchardCore/OrchardCore/.git/worktrees/*.path
+2026-12-23T06:30:01.6474129Z includeif.gitdir:/github/workspace/.git.path
+2026-12-23T06:30:01.6475152Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-23T06:30:01.6497797Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/OrchardCore/OrchardCore/.git.path
+2026-12-23T06:30:01.6527841Z /home/runner/work/_temp/git-credentials-2a845ce6-eb75-4db4-bf8a-2b545482562c.config
+2026-12-23T06:30:01.6536834Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/OrchardCore/OrchardCore/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-2a845ce6\-eb75\-4db4\-bf8a\-2b545482562c\.config
+2026-12-23T06:30:01.6591699Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/OrchardCore/OrchardCore/.git/worktrees/*.path
+2026-12-23T06:30:01.6614245Z /home/runner/work/_temp/git-credentials-2a845ce6-eb75-4db4-bf8a-2b545482562c.config
+2026-12-23T06:30:01.6620348Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/OrchardCore/OrchardCore/.git/worktrees/*.path \/home\/runner\/work\/_temp\/git\-credentials\-2a845ce6\-eb75\-4db4\-bf8a\-2b545482562c\.config
+2026-12-23T06:30:01.6650510Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+2026-12-23T06:30:01.6671000Z /github/runner_temp/git-credentials-2a845ce6-eb75-4db4-bf8a-2b545482562c.config
+2026-12-23T06:30:01.6678079Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-2a845ce6\-eb75\-4db4\-bf8a\-2b545482562c\.config
+2026-12-23T06:30:01.6707371Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-23T06:30:01.6728704Z /github/runner_temp/git-credentials-2a845ce6-eb75-4db4-bf8a-2b545482562c.config
+2026-12-23T06:30:01.6733349Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-2a845ce6\-eb75\-4db4\-bf8a\-2b545482562c\.config
+2026-12-23T06:30:01.6762672Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-23T06:30:01.6988731Z Removing credentials config '/home/runner/work/_temp/git-credentials-2a845ce6-eb75-4db4-bf8a-2b545482562c.config'
+2026-12-23T06:30:01.7140610Z Cleaning up orphan processes
+2026-12-23T06:30:01.7474952Z Terminate orphan process: pid (2528) (MSBuild)
+2026-12-23T06:30:01.7500816Z Terminate orphan process: pid (2553) (MSBuild)
+2026-12-23T06:30:01.7518459Z Terminate orphan process: pid (2554) (MSBuild)
+2026-12-23T06:30:01.7535599Z Terminate orphan process: pid (2555) (MSBuild)
+2026-12-23T06:30:01.7563643Z Terminate orphan process: pid (2712) (VBCSCompiler)

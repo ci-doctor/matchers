@@ -1,0 +1,79 @@
+﻿2026-12-22T22:18:46.7393706Z Current runner version: '2.338.2'
+2026-12-22T22:18:46.7432783Z ##[group]Runner Image Provisioner
+2026-12-22T22:18:46.7434208Z Hosted Compute Agent
+2026-12-22T22:18:46.7435353Z Version: 20261207.648
+2026-12-22T22:18:46.7436587Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+2026-12-22T22:18:46.7437935Z Build Date: 2026-12-07T12:11:09Z
+2026-12-22T22:18:46.7439179Z Worker ID: {b3af5670-9f3d-496a-89d3-51a235783a55}
+2026-12-22T22:18:46.7440430Z Region: eastus
+2026-12-22T22:18:46.7441487Z Cloud: Azure
+2026-12-22T22:18:46.7442651Z ##[endgroup]
+2026-12-22T22:18:46.7445310Z ##[group]Operating System
+2026-12-22T22:18:46.7446410Z Ubuntu
+2026-12-22T22:18:52.1574860Z ##[group]Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+2026-12-22T22:18:52.1584789Z ##[endgroup]
+2026-12-22T22:18:54.7914980Z ##[group]Run actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+2026-12-22T22:18:54.7920127Z ##[endgroup]
+2026-12-22T22:19:03.8561391Z ##[group]Run bevyengine/bevy/.github/actions/install-rust@5c2638ebaad2417e48d1c78c8cc5aa0a0ddf436f
+2026-12-22T22:19:03.8564755Z ##[endgroup]
+2026-12-22T22:19:03.9015283Z ##[group]Run case "$CHANNEL" in
+2026-12-22T22:19:03.9065937Z ##[endgroup]
+2026-12-22T22:19:13.0038203Z ##[group]Run bevyengine/bevy/.github/actions/install-linux-deps@5c2638ebaad2417e48d1c78c8cc5aa0a0ddf436f
+2026-12-22T22:19:13.0041602Z ##[endgroup]
+2026-12-22T22:19:13.0092933Z ##[group]Run sudo apt-get update
+2026-12-22T22:19:13.0093254Z [36;1msudo apt-get update[0m
+2026-12-22T22:19:13.0093939Z [36;1msudo apt-get install --no-install-recommends libasound2-dev libudev-dev libwayland-dev libxkbcommon-dev libx264-dev libfontconfig1-dev[0m
+2026-12-22T22:19:13.0130429Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-22T22:19:13.0130791Z env:
+2026-12-22T22:19:13.0130997Z   CARGO_TERM_COLOR: always
+2026-12-22T22:19:13.0131255Z   CARGO_INCREMENTAL: 0
+2026-12-22T22:19:13.0131489Z   CARGO_PROFILE_TEST_DEBUG: 0
+2026-12-22T22:19:13.0131740Z   CARGO_PROFILE_DEV_DEBUG: 0
+2026-12-22T22:19:13.0132233Z   RUSTFLAGS: -C debuginfo=0 -D warnings
+2026-12-22T22:19:13.0132516Z ##[endgroup]
+2026-12-22T22:19:21.9985027Z ##[group]Run cargo run -p ci -- doc
+2026-12-22T22:19:21.9985641Z [36;1mcargo run -p ci -- doc[0m
+2026-12-22T22:19:22.0023634Z shell: /usr/bin/bash -e {0}
+2026-12-22T22:19:22.0023905Z env:
+2026-12-22T22:19:22.0024109Z   CARGO_TERM_COLOR: always
+2026-12-22T22:19:22.0024383Z   CARGO_INCREMENTAL: 0
+2026-12-22T22:19:22.0024623Z   CARGO_PROFILE_TEST_DEBUG: 0
+2026-12-22T22:19:22.0024894Z   CARGO_PROFILE_DEV_DEBUG: 0
+2026-12-22T22:19:22.0025167Z   RUSTFLAGS: -C debuginfo=0 -D warnings
+2026-12-22T22:19:22.0025446Z ##[endgroup]
+2026-12-22T22:21:13.1740032Z [1m[91merror[0m[1m: unused import: `tracing::warn`[0m
+2026-12-22T22:21:13.1762808Z  [1m[94m--> [0mcrates/bevy_ui/src/layout/convert.rs:7:5
+2026-12-22T22:21:13.1792916Z   [1m[94m|[0m
+2026-12-22T22:21:13.1822565Z [1m[94m7[0m [1m[94m|[0m use tracing::warn;
+2026-12-22T22:21:13.1852424Z   [1m[94m|[0m     [1m[91m^^^^^^^^^^^^^[0m
+2026-12-22T22:21:13.1882282Z   [1m[94m|[0m
+2026-12-22T22:21:13.1912584Z   [1m[94m= [0m[1mnote[0m: `-D unused-imports` implied by `-D warnings`
+2026-12-22T22:21:13.1942587Z   [1m[94m= [0m[1mhelp[0m: to override `-D warnings` add `#[allow(unused_imports)]`
+2026-12-22T22:21:13.1972038Z 
+2026-12-22T22:21:14.1924443Z [1m[92m   Compiling[0m bevy_core_pipeline v0.20.0-dev (/home/runner/work/bevy/bevy/crates/bevy_core_pipeline)
+2026-12-22T22:21:15.1473488Z [1m[92m   Compiling[0m cpal v0.18.2
+2026-12-22T22:21:15.9529206Z [1m[92m   Compiling[0m bevy_scene v0.20.0-dev (/home/runner/work/bevy/bevy/crates/bevy_scene)
+2026-12-22T22:21:17.3711603Z [1m[91merror[0m: could not compile `bevy_ui` (lib) due to 2 previous errors
+2026-12-22T22:21:17.3743211Z [1m[33mwarning[0m: build failed, waiting for other jobs to finish...
+2026-12-22T22:21:22.3027848Z 
+2026-12-22T22:21:22.3028420Z thread 'main' (2894) panicked at tools/ci/src/ci.rs:62:13:
+2026-12-22T22:21:22.3028939Z One or more CI commands failed:
+2026-12-22T22:21:22.3029332Z doc-test: Please fix failing doc tests in output above.
+2026-12-22T22:21:22.3030586Z note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+2026-12-22T22:21:22.3047843Z ##[error]Process completed with exit code 101.
+2026-12-22T22:21:22.3167159Z Post job cleanup.
+2026-12-22T22:21:22.4028239Z [command]/usr/bin/git version
+2026-12-22T22:21:22.4072319Z git version 2.56.1
+2026-12-22T22:21:22.4108990Z Temporarily overriding HOME='/home/runner/work/_temp/9dd2ac0d-a3cb-4583-bc82-78da75d78d62' before making global git config changes
+2026-12-22T22:21:22.4110854Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-22T22:21:22.4114163Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/bevy/bevy
+2026-12-22T22:21:22.4149516Z Removing SSH command configuration
+2026-12-22T22:21:22.4155383Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-22T22:21:22.4194265Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-22T22:21:22.4507463Z Removing HTTP extra header
+2026-12-22T22:21:22.4513552Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-22T22:21:22.4556029Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-22T22:21:22.4840890Z Removing includeIf entries pointing to credentials config files
+2026-12-22T22:21:22.4848197Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-22T22:21:22.4883316Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-22T22:21:22.5351606Z Cleaning up orphan processes

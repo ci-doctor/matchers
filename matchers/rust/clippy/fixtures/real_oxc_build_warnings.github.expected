@@ -1,0 +1,154 @@
+… [430 lines elided] …
+warning: these match arms have identical bodies
+   --> crates/oxc_ast/src/generated/derive_get_node_id.rs:226:13
+    |
+226 |             Self::StaticStringLiteral(row) => rows.read(row).node_id(),
+    |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+...
+235 |             Self::StringLiteral(row) => rows.read(row).node_id(),
+    |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = help: if this is unintentional make the arms return different values
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.100.0/index.html#match_same_arms
+    = note: `-W clippy::match-same-arms` implied by `-W clippy::pedantic`
+    = help: to override `-W clippy::pedantic` add `#[allow(clippy::match_same_arms)]`
+help: otherwise merge the patterns into a single arm
+    |
+226 ~             Self::StaticStringLiteral(row) | Self::StringLiteral(row) => rows.read(row).node_id(),
+227 |             Self::StaticNumericLiteral(row) => rows.read(row).node_id(),
+...
+234 |             Self::RegExpLiteral(row) => rows.read(row).node_id(),
+235 ~             Self::TemplateLiteral(row) => rows.read(row).node_id(),
+    |
+warning: these match arms have identical bodies
+   --> crates/oxc_ast/src/generated/derive_get_node_id.rs:227:13
+    |
+227 |             Self::StaticNumericLiteral(row) => rows.read(row).node_id(),
+    |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+...
+232 |             Self::NumericLiteral(row) => rows.read(row).node_id(),
+    |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = help: if this is unintentional make the arms return different values
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.100.0/index.html#match_same_arms
+help: otherwise merge the patterns into a single arm
+    |
+227 ~             Self::StaticNumericLiteral(row) | Self::NumericLiteral(row) => rows.read(row).node_id(),
+228 |             Self::StaticBigIntLiteral(row) => rows.read(row).node_id(),
+...
+231 |             Self::NullLiteral(row) => rows.read(row).node_id(),
+232 ~             Self::BigIntLiteral(row) => rows.read(row).node_id(),
+    |
+warning: these match arms have identical bodies
+   --> crates/oxc_ast/src/generated/derive_get_node_id.rs:228:13
+    |
+228 |             Self::StaticBigIntLiteral(row) => rows.read(row).node_id(),
+    |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+...
+233 |             Self::BigIntLiteral(row) => rows.read(row).node_id(),
+    |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = help: if this is unintentional make the arms return different values
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.100.0/index.html#match_same_arms
+help: otherwise merge the patterns into a single arm
+    |
+228 ~             Self::StaticBigIntLiteral(row) | Self::BigIntLiteral(row) => rows.read(row).node_id(),
+229 |             Self::PrivateIdentifier(row) => rows.read(row).node_id(),
+...
+232 |             Self::NumericLiteral(row) => rows.read(row).node_id(),
+233 ~             Self::RegExpLiteral(row) => rows.read(row).node_id(),
+    |
+warning: these match arms have identical bodies
+    --> crates/oxc_ast/src/generated/derive_get_node_id.rs:1393:13
+     |
+1393 |             Self::FunctionDeclaration(row) => rows.read(row).node_id(),
+     |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+...
+1414 |             Self::FunctionExpression(row) => rows.read(row).node_id(),
+     |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+     |
+     = help: if this is unintentional make the arms return different values
+     = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.100.0/index.html#match_same_arms
+help: otherwise merge the patterns into a single arm
+     |
+1393 ~             Self::ClassDeclaration(row) => rows.read(row).node_id(),
+1394 |             Self::TSInterfaceDeclaration(row) => rows.read(row).node_id(),
+ ...
+1412 |             Self::ConditionalExpression(row) => rows.read(row).node_id(),
+1413 ~             Self::FunctionDeclaration(row) | Self::FunctionExpression(row) => rows.read(row).node_id(),
+     |
+warning: these match arms have identical bodies
+    --> crates/oxc_ast/src/generated/derive_get_node_id.rs:1394:13
+     |
+1394 |             Self::ClassDeclaration(row) => rows.read(row).node_id(),
+     |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+...
+1412 |             Self::ClassExpression(row) => rows.read(row).node_id(),
+     |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+     |
+     = help: if this is unintentional make the arms return different values
+     = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.100.0/index.html#match_same_arms
+help: otherwise merge the patterns into a single arm
+     |
+1394 ~             Self::ClassDeclaration(row) | Self::ClassExpression(row) => rows.read(row).node_id(),
+1395 |             Self::TSInterfaceDeclaration(row) => rows.read(row).node_id(),
+ ...
+1411 |             Self::ChainExpression(row) => rows.read(row).node_id(),
+1412 ~             Self::ConditionalExpression(row) => rows.read(row).node_id(),
+     |
+warning: these match arms have identical bodies
+    --> crates/oxc_ast/src/generated/derive_get_node_id.rs:1792:13
+     |
+1792 |             Self::String(row) => rows.read(row).node_id(),
+     |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+1793 |             Self::ComputedString(row) => rows.read(row).node_id(),
+     |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+     |
+     = help: if this is unintentional make the arms return different values
+     = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.100.0/index.html#match_same_arms
+help: otherwise merge the patterns into a single arm
+     |
+1792 ~             Self::String(row) | Self::ComputedString(row) => rows.read(row).node_id(),
+1793 ~             Self::ComputedTemplateString(row) => rows.read(row).node_id(),
+     |
+warning: this lint expectation is unfulfilled
+   --> crates/oxc_ast/src/ast_impl/js.rs:185:14
+    |
+185 |     #[expect(clippy::needless_pass_by_value)]
+    |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: `#[warn(unfulfilled_lint_expectations)]` on by default
+ℹ dist/cli.js                          6.84 kB │ gzip:   2.60 kB
+ℹ dist/index.js                        1.25 kB │ gzip:   0.61 kB
+ℹ dist/cli-worker.js                   0.10 kB │ gzip:   0.11 kB
+ℹ dist/jiti-D-zwvB-L-C3ICMNAU.js       2.19 MB
+ℹ dist/flow--iYTAT3A.js                1.89 MB
+ℹ dist/typescript-B8Q9cYQS.js          1.05 MB
+ℹ dist/prettier-DJrlb6k6.js          633.13 kB │ gzip: 149.10 kB
+ℹ dist/v3-DB68zi9w-Cy9aRCvi.js       588.61 kB │ gzip: 121.86 kB
+ℹ dist/v4-C_Jgigaj-DKFG6TYh.js       433.17 kB │ gzip:  99.28 kB
+ℹ dist/babel-CfGmECLL.js             387.74 kB │ gzip:  88.62 kB
+ℹ dist/markdown-Ck8zN4wV.js          369.54 kB │ gzip: 105.42 kB
+ℹ dist/estree-Drkz9ZSV.js            271.76 kB │ gzip:  69.78 kB
+ℹ dist/postcss-CtGjMorg.js           221.52 kB │ gzip:  54.46 kB
+ℹ dist/sorter-iwtK6ym2.js            212.46 kB │ gzip:  40.98 kB
+ℹ dist/html-CdtRgDAy.js              206.68 kB │ gzip:  56.02 kB
+ℹ dist/acorn-CW2LoTWg.js             187.93 kB │ gzip:  50.26 kB
+ℹ dist/yaml-BX6GJyAZ.js              185.50 kB │ gzip:  50.29 kB
+ℹ dist/meriyah-C32ybnDL.js           185.24 kB │ gzip:  43.69 kB
+ℹ dist/angular-DPwk2bjS.js           171.50 kB │ gzip:  40.23 kB
+ℹ dist/glimmer-DGcObLOz.js           133.81 kB │ gzip:  33.37 kB
+ℹ dist/plugin-5_Bj03W3.js             82.47 kB │ gzip:  20.30 kB
+ℹ dist/graphql-cqGZfDZK.js            59.25 kB │ gzip:  14.48 kB
+ℹ dist/dist-DWS0WtrG.js               47.44 kB │ gzip:  12.41 kB
+ℹ dist/dist-ZuKCL7Va.js               41.58 kB │ gzip:   9.64 kB
+ℹ dist/bindings-DzOyW5xj.js           25.96 kB │ gzip:   3.01 kB
+ℹ dist/migrate-prettier-CpuXO0et.js   11.36 kB │ gzip:   3.70 kB
+ℹ dist/migrate-biome-BKAQq7eC.js       7.19 kB │ gzip:   1.84 kB
+ℹ dist/apis-VZWT3SVu.js                4.11 kB │ gzip:   1.52 kB
+ℹ dist/rolldown-runtime-1p2KPIdQ.js    1.94 kB │ gzip:   0.87 kB
+ℹ dist/chunk-DYuqS7OD-C5PkkATd.js      1.79 kB │ gzip:   0.87 kB
+ℹ dist/shared-C9Jv6iOu.js              1.24 kB │ gzip:   0.58 kB
+ℹ dist/init-CTTZ4bpb.js                0.72 kB │ gzip:   0.42 kB
+ℹ dist/napi-callbacks-aHVL3iBf.js      0.64 kB │ gzip:   0.37 kB
+… [8 lines elided] …

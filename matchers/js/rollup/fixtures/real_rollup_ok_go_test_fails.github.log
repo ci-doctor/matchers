@@ -1,0 +1,153 @@
+﻿2026-12-23T05:47:51.2942890Z Current runner version: '2.338.2'
+2026-12-23T05:47:51.2977811Z ##[group]Runner Image Provisioner
+2026-12-23T05:47:51.2979123Z Hosted Compute Agent
+2026-12-23T05:47:51.2980233Z Version: 20261207.648
+2026-12-23T05:47:51.2981654Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+2026-12-23T05:47:51.2982980Z Build Date: 2026-12-07T12:11:09Z
+2026-12-23T05:47:51.2984159Z Worker ID: {9bc5a743-84e1-4913-89e9-16e9d8320900}
+2026-12-23T05:47:51.2985433Z Region: eastus
+2026-12-23T05:47:51.2986377Z Cloud: Azure
+2026-12-23T05:47:51.2987310Z ##[endgroup]
+2026-12-23T05:47:51.2989781Z ##[group]Operating System
+2026-12-23T05:47:51.2991038Z Ubuntu
+2026-12-23T05:47:51.2992018Z 26.04.1
+2026-12-23T05:47:51.2992888Z LTS
+2026-12-23T05:47:51.2993932Z ##[endgroup]
+2026-12-23T05:47:51.2994916Z ##[group]Runner Image
+2026-12-23T05:47:51.2995929Z Image: ubuntu-26.04
+2026-12-23T05:47:51.2996983Z Version: 20261214.36.1
+2026-12-23T05:47:51.2999194Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261214.36/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-23T05:47:51.3002154Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261214.36
+2026-12-23T05:47:51.3003951Z ##[endgroup]
+2026-12-23T05:47:51.3005854Z ##[group]GITHUB_TOKEN Permissions
+2026-12-23T05:47:51.3008906Z Contents: read
+2026-12-23T05:47:51.3009867Z Metadata: read
+2026-12-23T05:47:51.3011228Z ##[endgroup]
+2026-12-23T05:47:51.3014191Z Secret source: None
+2026-12-23T05:47:51.3015680Z Cache mode: write
+2026-12-23T05:47:51.3017152Z Prepare workflow directory
+2026-12-23T05:47:51.3643264Z Prepare all required actions
+2026-12-23T05:47:51.3746131Z Getting action download info
+2026-12-23T05:47:51.6301555Z Download action repository 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+2026-12-23T05:47:51.7432758Z Download action repository 'prometheus/promci-setup@55bd31fe92710532260eb57c554f2697363285c5' (SHA:55bd31fe92710532260eb57c554f2697363285c5)
+2026-12-23T05:47:51.9438505Z Getting action download info
+2026-12-23T05:47:52.0105619Z Download action repository 'actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9' (SHA:55cc8345863c7cc4c66a329aec7e433d2d1c52a9)
+2026-12-23T05:47:52.0874224Z Download action repository 'docker/setup-qemu-action@96fe6ef7f33517b61c61be40b68a1882f3264fb8' (SHA:96fe6ef7f33517b61c61be40b68a1882f3264fb8)
+2026-12-23T05:47:52.2527848Z Download action repository 'docker/setup-buildx-action@bb05f3f5519dd87d3ba754cc423b652a5edd6d2c' (SHA:bb05f3f5519dd87d3ba754cc423b652a5edd6d2c)
+2026-12-23T05:47:52.4493378Z Complete job name: Go tests
+2026-12-23T05:47:52.5118610Z ##[group]Checking docker version
+2026-12-23T05:47:52.5132002Z ##[command]/usr/bin/docker version --format '{{.Server.APIVersion}}'
+2026-12-23T05:47:52.6398784Z '1.54'
+2026-12-23T05:47:52.6419002Z Docker daemon API version: '1.54'
+2026-12-23T05:47:52.6420116Z ##[command]/usr/bin/docker version --format '{{.Client.APIVersion}}'
+2026-12-23T05:47:52.6605127Z '1.54'
+2026-12-23T05:47:52.6622476Z Docker client API version: '1.54'
+2026-12-23T05:47:52.6627829Z ##[endgroup]
+2026-12-23T05:48:09.7161242Z ##[group]Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+2026-12-23T05:48:10.8326754Z ##[group]Run prometheus/promci-setup@55bd31fe92710532260eb57c554f2697363285c5
+2026-12-23T05:48:10.8474838Z ##[group]Run echo "build=$(go env GOCACHE)" >> "$GITHUB_OUTPUT"
+2026-12-23T05:48:11.1234160Z ##[group]Run actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+2026-12-23T05:49:03.3504228Z ##[group]Run actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+2026-12-23T05:49:03.6406056Z ##[group]Run ratio=0.8
+2026-12-23T05:49:03.7055963Z ##[group]Run echo "GOMEMLIMIT=${GOMEMLIMIT}"
+2026-12-23T05:49:03.7683748Z ##[group]Run make promu
+2026-12-23T05:49:04.0847410Z ##[group]Run make GO_ONLY=1 SKIP_GOLANGCI_LINT=1
+2026-12-23T05:49:04.0847829Z [36;1mmake GO_ONLY=1 SKIP_GOLANGCI_LINT=1[0m
+2026-12-23T05:49:04.0849137Z shell: sh -e {0}
+2026-12-23T05:49:04.0849376Z env:
+2026-12-23T05:49:04.0849589Z   GOMEMLIMIT: 13093280KiB
+2026-12-23T05:49:04.0849855Z ##[endgroup]
+2026-12-23T05:49:04.1884828Z >> checking code style
+2026-12-23T05:49:05.0074169Z >> checking license header
+2026-12-23T05:49:05.8350047Z >> checking for copyright years 2026 or later
+2026-12-23T05:49:05.8484405Z >> running yamllint on all YAML files in the repository
+2026-12-23T05:49:05.8485289Z yamllint .
+2026-12-23T05:49:15.0179077Z >> running check for unused/missing packages in go.mod
+2026-12-23T05:49:15.0179589Z go mod tidy
+2026-12-23T05:49:15.1979462Z [0;33mWarning:[0m: Node.js version mismatch! Required minimum: 24.21.0 Installed version: 22.24.0
+2026-12-23T05:49:15.1980036Z cd web/ui && pnpm install
+2026-12-23T05:49:15.2171595Z Scope: all 4 workspace projects
+2026-12-23T05:49:15.2523979Z ? Verifying lockfile against supply-chain policies (719 entries)...
+2026-12-23T05:49:15.4433369Z Packages are hard linked from the content-addressable store to the virtual store.
+2026-12-23T05:49:15.4445360Z   Content-addressable store is at: /__w/.pnpm-store/v11
+2026-12-23T05:49:15.4446104Z   Virtual store is at:             node_modules/.pnpm
+2026-12-23T05:49:15.5618863Z Downloading @rolldown/binding-linux-x64-gnu@1.2.12: 0.00 B/8.07 MB
+2026-12-23T05:49:16.5712978Z Progress: resolved 614, reused 0, downloaded 295, added 288
+2026-12-23T05:49:16.5838283Z Downloading @typescript/typescript-linux-x64@7.0.2: 0.00 B/9.66 MB
+2026-12-23T05:49:16.9245877Z ✓ Lockfile passes supply-chain policies (719 entries in 1.7s)
+2026-12-23T05:49:16.9247176Z Lockfile is up to date, resolution step is skipped
+2026-12-23T05:49:17.9351806Z Progress: resolved 614, reused 0, downloaded 608, added 576
+2026-12-23T05:49:18.6201135Z Packages: +614
+2026-12-23T05:49:18.6201730Z ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+2026-12-23T05:49:18.6888934Z Progress: resolved 614, reused 0, downloaded 614, added 614, done
+2026-12-23T05:49:18.6957263Z .../node_modules/unrs-resolver postinstall$ node postinstall.js
+2026-12-23T05:49:18.7624584Z .../node_modules/unrs-resolver postinstall: Done
+2026-12-23T05:49:18.8365829Z 
+2026-12-23T05:49:18.8366728Z devDependencies:
+2026-12-23T05:49:18.8367311Z + @types/jest 30.0.0
+2026-12-23T05:49:18.8367895Z + @typescript-eslint/eslint-plugin 8.71.2
+2026-12-23T05:49:18.8368629Z + @typescript-eslint/parser 8.71.2
+2026-12-23T05:49:18.8369183Z + @typescript/native <- typescript 7.0.2
+2026-12-23T05:49:18.8369692Z + eslint-config-prettier 10.1.8
+2026-12-23T05:49:18.8370138Z + prettier 3.9.10
+2026-12-23T05:49:18.8370684Z + ts-jest 29.4.15
+2026-12-23T05:49:24.2242991Z + indexFile=./dist/index.d.ts
+2026-12-23T05:49:24.2243831Z + [[ -f ./dist/index.d.ts ]]
+2026-12-23T05:49:24.2244460Z + cat
+2026-12-23T05:49:24.2248969Z ++ sed -E 's/ = [0-9]+/: number/' src/parser.terms.js
+2026-12-23T05:49:24.2270364Z + pnpm exec rollup -c
+2026-12-23T05:49:24.3342625Z [36m
+2026-12-23T05:49:24.3343579Z [1m./src/parser.js[22m → [1m./dist/index.cjs, ./dist/index.es.js[22m...[39m
+2026-12-23T05:49:24.4078168Z [32mcreated [1m./dist/index.cjs, ./dist/index.es.js[22m in [1m74ms[22m[39m
+2026-12-23T05:49:24.4179064Z build codemirror-promql
+2026-12-23T05:49:24.4326998Z $ pnpm run build:lib
+2026-12-23T05:58:02.7872263Z ok  	github.com/prometheus/prometheus/util/junitxml	(cached)
+2026-12-23T05:58:02.7872965Z ok  	github.com/prometheus/prometheus/util/kahansum	(cached)
+2026-12-23T05:58:02.7873665Z ok  	github.com/prometheus/prometheus/util/logging	(cached)
+2026-12-23T05:58:02.7874423Z ok  	github.com/prometheus/prometheus/util/namevalidationutil	(cached)
+2026-12-23T05:58:02.7875221Z ok  	github.com/prometheus/prometheus/util/netconnlimit	(cached)
+2026-12-23T05:58:02.7875990Z ok  	github.com/prometheus/prometheus/util/notifications	(cached)
+2026-12-23T05:58:02.7876751Z ?   	github.com/prometheus/prometheus/util/osutil	[no test files]
+2026-12-23T05:58:02.7877454Z ok  	github.com/prometheus/prometheus/util/pool	(cached)
+2026-12-23T05:58:02.7878125Z ok  	github.com/prometheus/prometheus/util/runtime	(cached)
+2026-12-23T05:58:02.7878854Z ?   	github.com/prometheus/prometheus/util/runutil	[no test files]
+2026-12-23T05:58:02.7879610Z ok  	github.com/prometheus/prometheus/util/searchexpr	1.121s
+2026-12-23T05:58:02.7880312Z ok  	github.com/prometheus/prometheus/util/stats	(cached)
+2026-12-23T05:58:02.7881964Z ok  	github.com/prometheus/prometheus/util/strutil	(cached)
+2026-12-23T05:58:02.7882726Z ?   	github.com/prometheus/prometheus/util/testrecord	[no test files]
+2026-12-23T05:58:02.7883517Z ok  	github.com/prometheus/prometheus/util/teststorage	(cached)
+2026-12-23T05:58:02.7884289Z ?   	github.com/prometheus/prometheus/util/testutil	[no test files]
+2026-12-23T05:58:02.7885026Z ok  	github.com/prometheus/prometheus/util/testwal	(cached)
+2026-12-23T05:58:02.7885757Z ?   	github.com/prometheus/prometheus/util/treecache	[no test files]
+2026-12-23T05:58:02.7886519Z ok  	github.com/prometheus/prometheus/util/zeropool	(cached)
+2026-12-23T05:58:02.7887178Z ok  	github.com/prometheus/prometheus/web	25.479s
+2026-12-23T05:58:02.7887921Z ?   	github.com/prometheus/prometheus/web/api/testhelpers	[no test files]
+2026-12-23T05:58:02.7888704Z ok  	github.com/prometheus/prometheus/web/api/v1	89.797s
+2026-12-23T05:58:02.7889370Z ?   	github.com/prometheus/prometheus/web/ui	[no test files]
+2026-12-23T05:58:02.7889932Z FAIL
+2026-12-23T05:58:02.9521302Z make: *** [Makefile.common:182: common-test] Error 1
+2026-12-23T05:58:02.9579263Z ##[error]Process completed with exit code 2.
+2026-12-23T05:58:02.9738033Z Post job cleanup.
+2026-12-23T05:58:02.9743181Z ##[start-action display=Run actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9;id=__27ac00c8-c74f-4bcc-8384-30a3b52eb2fc.__actions_cache_2]
+2026-12-23T05:58:02.9745621Z ##[end-action id=__27ac00c8-c74f-4bcc-8384-30a3b52eb2fc.__actions_cache_2;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-12-23T05:58:02.9747811Z ##[start-action display=Run actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9;id=__27ac00c8-c74f-4bcc-8384-30a3b52eb2fc.__actions_cache]
+2026-12-23T05:58:02.9750106Z ##[end-action id=__27ac00c8-c74f-4bcc-8384-30a3b52eb2fc.__actions_cache;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-12-23T05:58:02.9819570Z Post job cleanup.
+2026-12-23T05:58:02.9827727Z ##[command]/usr/bin/docker exec  9c719b03d4427b562c1cac51320df43794e161f1afcb25b94b704248ff8d1e31 sh -c "cat /etc/*release | grep ^ID"
+2026-12-23T05:58:03.1935959Z [command]/usr/bin/git version
+2026-12-23T05:58:03.2001595Z git version 2.39.5
+2026-12-23T05:58:03.2051646Z Temporarily overriding HOME='/__w/_temp/7d75d11e-2afe-4164-85e7-1c6d2edfc682' before making global git config changes
+2026-12-23T05:58:03.2053247Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-23T05:58:03.2058049Z [command]/usr/bin/git config --global --add safe.directory /__w/prometheus/prometheus
+2026-12-23T05:58:03.2113523Z Removing SSH command configuration
+2026-12-23T05:58:03.2114980Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-23T05:58:03.2147693Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-23T05:58:03.2429982Z Removing HTTP extra header
+2026-12-23T05:58:03.2435889Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-23T05:58:03.2474122Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-23T05:58:03.2732935Z Removing includeIf entries pointing to credentials config files
+2026-12-23T05:58:03.2742221Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-23T05:58:03.2794303Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-23T05:58:03.3253622Z Stop and remove container: 903c4aa9047a4b61be8caf299629e68b_quayioprometheusgolangbuilder127base_2d1c40
+2026-12-23T05:58:03.3258452Z ##[command]/usr/bin/docker rm --force 9c719b03d4427b562c1cac51320df43794e161f1afcb25b94b704248ff8d1e31
+2026-12-23T05:58:11.5755274Z 9c719b03d4427b562c1cac51320df43794e161f1afcb25b94b704248ff8d1e31

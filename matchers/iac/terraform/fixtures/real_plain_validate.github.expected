@@ -1,0 +1,18 @@
+… [17 lines elided] …
+Error: Invalid value for input variable
+  on s3-bucket.tf line 35, in module "replication_buckets":
+  35:   lifecycle_rule = [
+  36:     {
+  37:       enabled = true
+  38:       id      = "${each.value.source_bucket_name}_lifecycle_configuration"
+  39:       transition = {
+  40:         days          = 0
+  41:         storage_class = "INTELLIGENT_TIERING"
+  42:       }
+  43:     }
+  44:   ]
+The given value is not suitable for
+module.replication_buckets.var.lifecycle_rule declared at
+.terraform/modules/replication_buckets/variables.tf:247,1-26: element 0:
+attribute "transition": list of object required.
+… [1 lines elided] …

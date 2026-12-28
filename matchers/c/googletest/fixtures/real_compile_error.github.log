@@ -1,0 +1,149 @@
+﻿2026-12-19T03:22:34.9116792Z Current runner version: '2.338.2'
+2026-12-19T03:22:34.9132568Z ##[group]Runner Image Provisioner
+2026-12-19T03:22:34.9133224Z Hosted Compute Agent
+2026-12-19T03:22:34.9133758Z Version: 20261111.635
+2026-12-19T03:22:34.9134298Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-19T03:22:34.9135161Z Build Date: 2026-11-11T01:49:01Z
+2026-12-19T03:22:34.9135827Z Worker ID: ***eb0bbfb6-ac33-4cca-9776-a0d2001c35d7***
+2026-12-19T03:22:34.9136450Z Region: eastus
+2026-12-19T03:22:34.9136961Z Cloud: Azure
+2026-12-19T03:22:34.9137410Z ##[endgroup]
+2026-12-19T03:22:34.9138570Z ##[group]Operating System
+2026-12-19T03:22:34.9139054Z Ubuntu
+2026-12-19T03:22:41.2457696Z ##[group]Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0
+2026-12-19T03:22:41.2462076Z ##[endgroup]
+2026-12-19T03:22:42.1281659Z ##[group]Run bazel-contrib/setup-bazel@c5acdfb288317d0b5c0bbd7a396a3dc868bb0f86
+2026-12-19T03:22:42.1290158Z ##[endgroup]
+2026-12-19T03:22:52.0715916Z ##[group]Run bazel fetch //... --define=absl=1
+2026-12-19T03:22:52.0716197Z [36;1mbazel fetch //... --define=absl=1[0m
+2026-12-19T03:22:52.0718936Z shell: bash --noprofile --norc -e -o pipefail ***0***
+2026-12-19T03:22:52.0719162Z env:
+2026-12-19T03:22:52.0719312Z   MSYS2_ARG_CONV_EXCL: *
+2026-12-19T03:22:52.0719479Z   USE_BAZEL_VERSION: 9.x
+2026-12-19T03:22:52.0720805Z   BAZELISK_GITHUB_TOKEN: ***
+2026-12-19T03:22:52.0720981Z ##[endgroup]
+2026-12-19T03:23:00.3124036Z ##[group]Run bazel test ... "--config=$***BAZEL_TOOLCHAIN***" "--cxxopt=$***CXXOPT_STD***" "--host_cxxopt=$***CXXOPT_STD***" "--compilation_mode=$***COMPILATION_MODE***" "--define=absl=$***ABSL_ENABLED***" $***EXTRA_BAZEL_ARGS*** $***SCHEDULE_BAZEL_ARGS***
+2026-12-19T03:23:00.3125740Z [36;1mbazel test ... "--config=$***BAZEL_TOOLCHAIN***" "--cxxopt=$***CXXOPT_STD***" "--host_cxxopt=$***CXXOPT_STD***" "--compilation_mode=$***COMPILATION_MODE***" "--define=absl=$***ABSL_ENABLED***" $***EXTRA_BAZEL_ARGS*** $***SCHEDULE_BAZEL_ARGS***[0m
+2026-12-19T03:23:00.3126802Z shell: bash --noprofile --norc -e -o pipefail ***0***
+2026-12-19T03:23:00.3127144Z env:
+2026-12-19T03:23:00.3127374Z   MSYS2_ARG_CONV_EXCL: *
+2026-12-19T03:23:00.3127639Z   USE_BAZEL_VERSION: 9.x
+2026-12-19T03:23:00.3130133Z   BAZELISK_GITHUB_TOKEN: ***
+2026-12-19T03:23:00.3130425Z   BAZEL_TOOLCHAIN: gcc-floor
+2026-12-19T03:23:00.3130704Z   CXXOPT_STD: -std=c++17
+2026-12-19T03:23:00.3130978Z   COMPILATION_MODE: fastbuild
+2026-12-19T03:23:00.3131275Z   ABSL_ENABLED: 0
+2026-12-19T03:23:00.3131516Z   EXTRA_BAZEL_ARGS: 
+2026-12-19T03:23:00.3131765Z ##[endgroup]
+2026-12-19T03:23:10.5743644Z (03:23:10) [641 / 650] 40 / 44 tests; Testing //googletest/test:googletest-env-var-test; 1s remote, remote-cache ... (7 actions, 4 running)
+2026-12-19T03:23:10.6085018Z (03:23:10) ERROR: /__w/googletest/googletest/googlemock/test/BUILD.bazel:39:8: Compiling googlemock/test/gmock-more-actions_test.cc failed: (Exit 1): gcc failed: error executing CppCompile command (from cc_test rule target //googlemock/test:gmock_all_test) /usr/local/bin/gcc -MD -MF bazel-out/k8-fastbuild/bin/googlemock/test/_objs/gmock_all_test/gmock-more-actions_test.pic.d ... (remaining 36 arguments skipped)
+2026-12-19T03:23:10.6086633Z In file included from googletest/include/gtest/gtest-printers.h:128,
+2026-12-19T03:23:10.6087064Z                  from googletest/include/gtest/gtest-matchers.h:51,
+2026-12-19T03:23:10.6087532Z                  from googletest/include/gtest/internal/gtest-death-test-internal.h:48,
+2026-12-19T03:23:10.6088007Z                  from googletest/include/gtest/gtest-death-test.h:43,
+2026-12-19T03:23:10.6088380Z                  from googletest/include/gtest/gtest.h:65,
+2026-12-19T03:23:10.6088802Z                  from googlemock/include/gmock/internal/gmock-internal-utils.h:52,
+2026-12-19T03:23:10.6089236Z                  from googlemock/include/gmock/gmock-actions.h:146,
+2026-12-19T03:23:10.6089647Z                  from googlemock/include/gmock/gmock-more-actions.h:43,
+2026-12-19T03:23:10.6090045Z                  from googlemock/test/gmock-more-actions_test.cc:34:
+2026-12-19T03:23:10.6095973Z googlemock/test/gmock-more-actions_test.cc: In member function 'virtual void testing::gmock_more_actions_test::InvokeArgumentTest_ByExplicitConstReferenceFunction_Test::TestBody()':
+2026-12-19T03:23:10.6096834Z googlemock/test/gmock-more-actions_test.cc:853:40: error: cannot convert 'tuple<bool (*)(double)>' to 'tuple<bool (*)(const double&)>'
+2026-12-19T03:23:10.6097252Z   853 |   EXPECT_TRUE(a.Perform(std::make_tuple(&ReferencesGlobalDouble)));
+2026-12-19T03:23:10.6097518Z       |                         ~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~
+2026-12-19T03:23:10.6097732Z       |                                        |
+2026-12-19T03:23:10.6097939Z       |                                        tuple<bool (*)(double)>
+2026-12-19T03:23:10.6098271Z googletest/include/gtest/internal/gtest-internal.h:1493:38: note: in definition of macro 'GTEST_TEST_BOOLEAN_'
+2026-12-19T03:23:10.6098750Z  1493 |           ::testing::AssertionResult(expression), expected***)               \
+2026-12-19T03:23:10.6099014Z       |                                      ^~~~~~~~~~
+2026-12-19T03:23:10.6099292Z googletest/include/gtest/gtest.h:1837:32: note: in expansion of macro 'GTEST_EXPECT_TRUE'
+2026-12-19T03:23:10.6099610Z  1837 | #define EXPECT_TRUE(condition) GTEST_EXPECT_TRUE(condition)
+2026-12-19T03:23:10.6099852Z       |                                ^~~~~~~~~~~~~~~~~
+2026-12-19T03:23:10.6100139Z googlemock/test/gmock-more-actions_test.cc:853:3: note: in expansion of macro 'EXPECT_TRUE'
+2026-12-19T03:23:10.6100473Z   853 |   EXPECT_TRUE(a.Perform(std::make_tuple(&ReferencesGlobalDouble)));
+2026-12-19T03:23:10.6101988Z googlemock/include/gmock/gmock-actions.h:793:32: note:   initializing argument 1 of 'testing::Action<R(Args ...)>::Result testing::Action<R(Args ...)>::Perform(testing::Action<R(Args ...)>::ArgumentTuple) const [with R = bool; Args = ***bool (*)(const double&)***; testing::Action<R(Args ...)>::Result = bool; testing::Action<R(Args ...)>::ArgumentTuple = std::tuple<bool (*)(const double&)>]'
+2026-12-19T03:23:10.6102746Z   793 |   Result Perform(ArgumentTuple args) const ***
+2026-12-19T03:23:10.6102958Z       |                  ~~~~~~~~~~~~~~^~~~
+2026-12-19T03:23:10.6103194Z In file included from googletest/include/gtest/gtest-printers.h:128,
+2026-12-19T03:23:10.6103460Z                  from googletest/include/gtest/gtest-matchers.h:51,
+2026-12-19T03:23:10.6103745Z                  from googletest/include/gtest/internal/gtest-death-test-internal.h:48,
+2026-12-19T03:23:10.6104037Z                  from googletest/include/gtest/gtest-death-test.h:43,
+2026-12-19T03:23:10.6104384Z                  from googletest/include/gtest/gtest.h:65,
+2026-12-19T03:23:10.6104774Z                  from googlemock/include/gmock/internal/gmock-internal-utils.h:52,
+2026-12-19T03:23:10.6105048Z                  from googlemock/include/gmock/gmock-actions.h:146,
+2026-12-19T03:23:10.6105303Z                  from googlemock/include/gmock/gmock-more-actions.h:43,
+2026-12-19T03:23:10.6105556Z                  from googlemock/test/gmock-more-actions_test.cc:34:
+2026-12-19T03:23:10.6105928Z googlemock/test/gmock-more-actions_test.cc:857:41: error: cannot convert 'tuple<bool (*)(double)>' to 'tuple<bool (*)(const double&)>'
+2026-12-19T03:23:10.6106333Z   857 |   EXPECT_FALSE(a.Perform(std::make_tuple(&ReferencesGlobalDouble)));
+2026-12-19T03:23:10.6106596Z       |                          ~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~
+2026-12-19T03:23:10.6106809Z       |                                         |
+2026-12-19T03:23:10.6107015Z       |                                         tuple<bool (*)(double)>
+2026-12-19T03:23:10.6107346Z googletest/include/gtest/internal/gtest-internal.h:1493:38: note: in definition of macro 'GTEST_TEST_BOOLEAN_'
+2026-12-19T03:23:10.6107719Z  1493 |           ::testing::AssertionResult(expression), expected***)               \
+2026-12-19T03:23:10.6107975Z       |                                      ^~~~~~~~~~
+2026-12-19T03:23:10.6108336Z googletest/include/gtest/gtest.h:1841:33: note: in expansion of macro 'GTEST_EXPECT_FALSE'
+2026-12-19T03:23:10.6108652Z  1841 | #define EXPECT_FALSE(condition) GTEST_EXPECT_FALSE(condition)
+2026-12-19T03:23:10.6108895Z       |                                 ^~~~~~~~~~~~~~~~~~
+2026-12-19T03:23:10.6109180Z googlemock/test/gmock-more-actions_test.cc:857:3: note: in expansion of macro 'EXPECT_FALSE'
+2026-12-19T03:23:10.6109518Z   857 |   EXPECT_FALSE(a.Perform(std::make_tuple(&ReferencesGlobalDouble)));
+2026-12-19T03:23:10.6110241Z                  from googlemock/test/gmock-more-actions_test.cc:34:
+2026-12-19T03:23:10.6110997Z googlemock/include/gmock/gmock-actions.h:793:32: note:   initializing argument 1 of 'testing::Action<R(Args ...)>::Result testing::Action<R(Args ...)>::Perform(testing::Action<R(Args ...)>::ArgumentTuple) const [with R = bool; Args = ***bool (*)(const double&)***; testing::Action<R(Args ...)>::Result = bool; testing::Action<R(Args ...)>::ArgumentTuple = std::tuple<bool (*)(const double&)>]'
+2026-12-19T03:23:10.6111743Z   793 |   Result Perform(ArgumentTuple args) const ***
+2026-12-19T03:23:10.6111953Z       |                  ~~~~~~~~~~~~~~^~~~
+2026-12-19T03:23:11.6911212Z (03:23:11) [645 / 650] 43 / 44 tests; [Sched] Compiling googlemock/test/gmock-matchers-arithmetic_test.cc; 9s ... (3 actions, 0 running)
+2026-12-19T03:23:16.3936564Z (03:23:16) [645 / 650] 43 / 44 tests; Compiling googlemock/test/gmock-matchers-arithmetic_test.cc; 0s remote, remote-cache ... (3 actions, 1 running)
+2026-12-19T03:23:17.6918177Z (03:23:17) [646 / 650] 43 / 44 tests; [Sched] Compiling googlemock/test/gmock-matchers-containers_test.cc; 15s ... (2 actions, 0 running)
+2026-12-19T03:23:24.6709650Z (03:23:24) [646 / 650] 43 / 44 tests; Compiling googlemock/test/gmock-matchers-comparisons_test.cc; 0s remote, remote-cache ... (2 actions, 1 running)
+2026-12-19T03:23:25.6928600Z (03:23:25) [647 / 650] 43 / 44 tests; [Sched] Compiling googlemock/test/gmock-matchers-containers_test.cc; 23s
+2026-12-19T03:23:31.1666655Z (03:23:31) [647 / 650] 43 / 44 tests; Compiling googlemock/test/gmock-matchers-containers_test.cc; 0s remote, remote-cache
+2026-12-19T03:23:31.1982073Z (03:23:31) ERROR: /__w/googletest/googletest/googlemock/test/BUILD.bazel:39:8: Compiling googlemock/test/gmock-matchers-containers_test.cc failed: (Exit 1): gcc failed: error executing CppCompile command (from cc_test rule target //googlemock/test:gmock_all_test) /usr/local/bin/gcc -MD -MF bazel-out/k8-fastbuild/bin/googlemock/test/_objs/gmock_all_test/gmock-matchers-containers_test.pic.d ... (remaining 36 arguments skipped)
+2026-12-19T03:23:31.1983342Z googlemock/test/gmock-matchers-containers_test.cc: In function 'const int* testing::gmock_matchers_test::***anonymous***::ReferencingFunction(int)':
+2026-12-19T03:23:31.1983932Z googlemock/test/gmock-matchers-containers_test.cc:1187:54: error: address of local variable 'n' returned [-Werror=return-local-addr]
+2026-12-19T03:23:31.1984354Z  1187 | const int* ReferencingFunction(const int n) *** return &n; ***
+2026-12-19T03:23:31.1984755Z       |                                                      ^~
+2026-12-19T03:23:31.1985053Z googlemock/test/gmock-matchers-containers_test.cc:1187:42: note: declared here
+2026-12-19T03:23:31.1985362Z  1187 | const int* ReferencingFunction(const int n) *** return &n; ***
+2026-12-19T03:23:31.1985602Z       |                                ~~~~~~~~~~^
+2026-12-19T03:23:31.1986027Z googlemock/test/gmock-matchers-containers_test.cc: In member function 'const int* testing::gmock_matchers_test::***anonymous***::ReferencingFunctor::operator()(int)':
+2026-12-19T03:23:31.1986592Z googlemock/test/gmock-matchers-containers_test.cc:1191:48: error: address of local variable 'n' returned [-Werror=return-local-addr]
+2026-12-19T03:23:31.1986973Z  1191 |   result_type operator()(const int n) *** return &n; ***
+2026-12-19T03:23:31.1989037Z       |                                                ^~
+2026-12-19T03:23:31.1989437Z googlemock/test/gmock-matchers-containers_test.cc:1191:36: note: declared here
+2026-12-19T03:23:31.1989887Z  1191 |   result_type operator()(const int n) *** return &n; ***
+2026-12-19T03:23:31.1990213Z       |                          ~~~~~~~~~~^
+2026-12-19T03:23:31.1990511Z cc1plus: all warnings being treated as errors
+2026-12-19T03:23:31.2094578Z (03:23:31) INFO: Build succeeded for only 77 of 78 top-level targets
+2026-12-19T03:23:31.2116069Z (03:23:31) INFO: Found 34 targets and 44 test targets...
+2026-12-19T03:23:31.2345617Z (03:23:31) INFO: Elapsed time: 30.684s, Critical Path: 29.36s
+2026-12-19T03:23:31.2346183Z (03:23:31) INFO: 648 processes: 139 remote cache hit, 467 internal, 51 remote.
+2026-12-19T03:23:31.2346632Z (03:23:31) ERROR: Build did NOT complete successfully
+2026-12-19T03:23:31.2403246Z //googlemock/test:gmock_all_test                                FAILED TO BUILD
+2026-12-19T03:23:31.2487921Z //googletest/test:gtest_skip_environment_check_output_test               PASSED in 0.7s
+2026-12-19T03:23:31.2488488Z //googletest/test:gtest_skip_in_environment_setup_test                   PASSED in 0.3s
+2026-12-19T03:23:31.2489029Z //googletest/test:gtest_skip_test                                        PASSED in 0.4s
+2026-12-19T03:23:31.2489541Z //googletest/test:gtest_test_macro_stack_footprint_test                  PASSED in 0.4s
+2026-12-19T03:23:31.2490089Z //googletest/test:gtest_testbridge_test                                  PASSED in 0.9s
+2026-12-19T03:23:31.2490633Z //googletest/test:gtest_xml_outfiles_test                                PASSED in 0.8s
+2026-12-19T03:23:31.2491173Z //googletest/test:gtest_xml_output_unittest                              PASSED in 0.8s
+2026-12-19T03:23:31.2491694Z //googletest/test:gtest_unittest                                         PASSED in 1.2s
+2026-12-19T03:23:31.2492171Z   Stats over 2 runs: max = 1.2s, min = 0.9s, avg = 1.1s, dev = 0.1s
+2026-12-19T03:23:31.2492445Z 
+2026-12-19T03:23:31.2492637Z Executed 43 out of 44 tests: 43 tests pass and 1 fails to build.
+2026-12-19T03:23:31.2493319Z There were tests whose specified size is too big. Use the --test_verbose_timeout_warnings command line option to see which ones these are.
+2026-12-19T03:23:31.2593855Z ##[error]Process completed with exit code 1.
+2026-12-19T03:23:31.2704211Z Post job cleanup.
+2026-12-19T03:23:31.2713341Z ##[command]/usr/bin/docker exec  622c0030c6b3ebda122a593e3066ad754deac4ea85b94991f31908d7bcfd61cb sh -c "cat /etc/*release | grep ^ID"
+2026-12-19T03:23:31.4562761Z Post job cleanup.
+2026-12-19T03:23:31.4567634Z ##[command]/usr/bin/docker exec  622c0030c6b3ebda122a593e3066ad754deac4ea85b94991f31908d7bcfd61cb sh -c "cat /etc/*release | grep ^ID"
+2026-12-19T03:23:31.5712461Z [command]/usr/bin/git version
+2026-12-19T03:23:31.5741779Z git version 2.47.3
+2026-12-19T03:23:31.5763655Z Temporarily overriding HOME='/__w/_temp/8f9a1030-b1b3-4f3d-8a90-c817ce390adc' before making global git config changes
+2026-12-19T03:23:31.5764386Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-19T03:23:31.5767116Z [command]/usr/bin/git config --global --add safe.directory /__w/googletest/googletest
+2026-12-19T03:23:31.5789957Z Removing SSH command configuration
+2026-12-19T03:23:31.5793365Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-19T03:23:31.5822263Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-19T03:23:34.1978303Z 622c0030c6b3ebda122a593e3066ad754deac4ea85b94991f31908d7bcfd61cb
+2026-12-19T03:23:34.2003308Z Remove container network: github_network_dd3ac70be0b4402787a37a60bc18ea1b
+2026-12-19T03:23:34.2006088Z ##[command]/usr/bin/docker network rm github_network_dd3ac70be0b4402787a37a60bc18ea1b
+2026-12-19T03:23:34.2719714Z github_network_dd3ac70be0b4402787a37a60bc18ea1b
+2026-12-19T03:23:34.2777378Z Cleaning up orphan processes

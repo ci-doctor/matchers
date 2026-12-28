@@ -1,0 +1,19 @@
+… [26 lines elided] …
+        FAIL [   0.328s] (2383/9058) dbt-artifact-download tests::retries_s3_download_up_to_three_attempts
+  stdout ───
+    running 1 test
+    test tests::retries_s3_download_up_to_three_attempts ... FAILED
+    failures:  (×2)
+        tests::retries_s3_download_up_to_three_attempts
+    test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 19 filtered out; finished in 0.32s
+  stderr ───
+    thread 'tests::retries_s3_download_up_to_three_attempts' (41317) panicked at crates/dbt-artifact-download/src/lib.rs:1552:13:
+    assertion `left == right` failed
+      left: Err(DownloadError("request"))
+     right: Err(DownloadError("checksum_mismatch"))
+    note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+  Cancelling due to test failure: 31 tests still running
+… [24 lines elided] …
+        FAIL [   0.328s] (2383/9058) dbt-artifact-download tests::retries_s3_download_up_to_three_attempts
+warning: 6644/9058 tests were not run due to test failure (run with --no-fail-fast to run all tests, or run with --max-fail)
+… [1 lines elided] …

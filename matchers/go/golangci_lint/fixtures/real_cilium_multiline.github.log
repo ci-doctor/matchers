@@ -1,0 +1,119 @@
+﻿2026-12-24T03:02:10.8994242Z Current runner version: '2.338.2'
+2026-12-24T03:02:10.9030490Z ##[group]Runner Image Provisioner
+2026-12-24T03:02:10.9031083Z Hosted Compute Agent
+2026-12-24T03:02:10.9031444Z Version: 20261207.648
+2026-12-24T03:02:10.9032028Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+2026-12-24T03:02:10.9032465Z Build Date: 2026-12-07T12:11:09Z
+2026-12-24T03:02:10.9032870Z Worker ID: {13b17ac1-6c49-4759-ab77-ab6da851e3dd}
+2026-12-24T03:02:10.9033307Z Region: centralus
+2026-12-24T03:02:10.9033640Z Cloud: Azure
+2026-12-24T03:02:10.9033986Z ##[endgroup]
+2026-12-24T03:02:10.9034799Z ##[group]Operating System
+2026-12-24T03:02:10.9035153Z Ubuntu
+2026-12-24T03:02:12.7479482Z ##[group]Run cilium/workflow-telemetry-action@b1a318f80a08acede58027afe1455d037379966f
+2026-12-24T03:02:12.7486755Z ##[endgroup]
+2026-12-24T03:02:12.8199530Z ##[group]Run echo "GOTMPDIR=${RUNNER_TEMP}" >> "${GITHUB_ENV}"
+2026-12-24T03:02:12.8234318Z ##[endgroup]
+2026-12-24T03:02:12.8410501Z ##[group]Run actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5
+2026-12-24T03:02:12.8418753Z ##[endgroup]
+2026-12-24T03:02:13.1733063Z ##[group]Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+2026-12-24T03:02:13.1749994Z ##[endgroup]
+2026-12-24T03:02:20.0995736Z ##[group]Run ./.github/actions/disk-cleanup
+2026-12-24T03:02:20.0996408Z ##[endgroup]
+2026-12-24T03:02:20.1064161Z ##[group]Run # ubuntu-26.04 mounts /tmp as a tmpfs sized to half the RAM.
+2026-12-24T03:02:20.1099084Z ##[endgroup]
+2026-12-24T03:02:20.1407065Z ##[group]Run echo "# Overview"
+2026-12-24T03:02:20.1460452Z ##[endgroup]
+2026-12-24T03:02:20.2249837Z ##[group]Run if [ -z "${MIN_FREE_GB}" ]; then
+2026-12-24T03:02:20.2286786Z ##[endgroup]
+2026-12-24T03:02:20.2387620Z ##[group]Run echo "Removing unnecessary files to free up disk space..."
+2026-12-24T03:02:20.2429115Z ##[endgroup]
+2026-12-24T03:03:14.1460837Z ##[group]Run echo "# Overview"
+2026-12-24T03:03:14.1492571Z ##[endgroup]
+2026-12-24T03:03:14.1753772Z ##[group]Run # The trailing slash makes the second entry a retry of proxy.golang.org with its own error cache.
+2026-12-24T03:03:14.1783976Z ##[endgroup]
+2026-12-24T03:03:14.1849390Z ##[group]Run contrib/scripts/builder.sh make --quiet -C bpf all -j "$(nproc)"
+2026-12-24T03:03:14.1849706Z [36;1mcontrib/scripts/builder.sh make --quiet -C bpf all -j "$(nproc)"[0m
+2026-12-24T03:03:14.1874146Z shell: /usr/bin/bash -e {0}
+2026-12-24T03:03:14.1874287Z env:
+2026-12-24T03:03:14.1874413Z   GOTMPDIR: /home/runner/work/_temp
+2026-12-24T03:03:14.1874562Z   GOTOOLCHAIN: local
+2026-12-24T03:03:14.1874687Z   TMPDIR: /var/tmp
+2026-12-24T03:03:14.1874882Z   GOPROXY: https://proxy.golang.org|https://proxy.golang.org/|direct
+2026-12-24T03:03:14.1875093Z ##[endgroup]
+2026-12-24T03:04:04.3704227Z ##[group]Run golangci/golangci-lint-action@ba0d7d2ec06a0ea1cb5fa41b2e4a3ab91d21278a
+2026-12-24T03:04:04.3704474Z with:
+2026-12-24T03:04:04.3704591Z   version: v2.16.0
+2026-12-24T03:04:04.3704712Z   skip-cache: true
+2026-12-24T03:04:04.3704882Z   args: --verbose --modules-download-mode=vendor
+2026-12-24T03:04:04.3705056Z   install-mode: binary
+2026-12-24T03:04:04.3705181Z   install-only: false
+2026-12-24T03:04:04.3706415Z   github-token: ***
+2026-12-24T03:04:04.3706534Z   verify: true
+2026-12-24T03:04:04.3706656Z   only-new-issues: false
+2026-12-24T03:04:04.3706789Z   skip-save-cache: false
+2026-12-24T03:04:04.3706930Z   cache-invalidation-interval: 7
+2026-12-24T03:04:04.3707094Z   problem-matchers: false
+2026-12-24T03:04:04.3707221Z env:
+2026-12-24T03:04:04.3707342Z   GOTMPDIR: /home/runner/work/_temp
+2026-12-24T03:04:04.3707490Z   GOTOOLCHAIN: local
+2026-12-24T03:04:04.3707611Z   TMPDIR: /var/tmp
+2026-12-24T03:04:04.3707827Z   GOPROXY: https://proxy.golang.org|https://proxy.golang.org/|direct
+2026-12-24T03:04:04.3708032Z ##[endgroup]
+2026-12-24T03:04:04.4643369Z Downloading binary https://github.com/golangci/golangci-lint/releases/download/v2.16.0/golangci-lint-2.16.0-linux-amd64.tar.gz ...
+2026-12-24T03:04:04.7730449Z [command]/usr/bin/tar xz --overwrite --warning=no-unknown-keyword --overwrite -C /home/runner -f /home/runner/work/_temp/b9044047-7e7b-4f95-818a-8ed2f2005584
+2026-12-24T03:04:04.9048421Z Installed golangci-lint into /home/runner/golangci-lint-2.16.0-linux-amd64/golangci-lint in 440ms
+2026-12-24T03:04:04.9051628Z Found configuration for the plugin module system : /home/runner/work/cilium/cilium/.custom-gcl.yaml
+2026-12-24T03:04:04.9052105Z Building and installing custom golangci-lint binary...
+2026-12-24T03:04:04.9092884Z Running [/home/runner/golangci-lint-2.16.0-linux-amd64/golangci-lint custom] in [/home/runner/work/cilium/cilium] ...
+2026-12-24T03:04:57.4665352Z Built custom golangci-lint binary in 52561ms
+2026-12-24T03:04:57.4666160Z ##[endgroup]
+2026-12-24T03:04:57.4669302Z ##[group]run golangci-lint
+2026-12-24T03:04:57.4674583Z Running [/home/runner/work/cilium/cilium/tools/golangci-lint-kubeapi/golangci-lint-kubeapi config path] in [/home/runner/work/cilium/cilium] ...
+2026-12-24T03:04:57.5218731Z Running [/home/runner/work/cilium/cilium/tools/golangci-lint-kubeapi/golangci-lint-kubeapi config verify] in [/home/runner/work/cilium/cilium] ...
+2026-12-24T03:04:57.5869789Z Running [/home/runner/work/cilium/cilium/tools/golangci-lint-kubeapi/golangci-lint-kubeapi run  --verbose --modules-download-mode=vendor] in [/home/runner/work/cilium/cilium] ...
+2026-12-24T03:12:25.4495773Z ##[error]operator/pkg/gateway-api/loading/loading_services_test.go:2:31: Unexpected string: 
+2026-12-24T03:12:25.4500523Z This file was not reviewed by a human before submission (goheader)
+2026-12-24T03:12:25.4500767Z // Copyright Authors of Cilium
+2026-12-24T03:12:25.4500975Z                               ^
+2026-12-24T03:12:25.4501180Z 1 issues:
+2026-12-24T03:12:25.4501294Z * goheader: 1
+2026-12-24T03:12:25.4501377Z 
+2026-12-24T03:12:25.4501965Z level=info msg="golangci-lint has version v2.16.0-custom-gcl-eWnTOAECbn88lXqcm3b5jLLBbEtumZN0eidHQQ6vx4 built with go1.27.5 from ? on 2026-12-24 03:04:15.497785253 +0000 UTC"
+2026-12-24T03:12:25.4502547Z level=info msg="[config_reader] Config search paths: [./ /home/runner/work/cilium/cilium /home/runner/work/cilium /home/runner/work /home/runner /home /]"
+2026-12-24T03:12:25.4503300Z level=info msg="[config_reader] Used config file .golangci.yaml"
+2026-12-24T03:12:25.4503548Z level=info msg="[config_reader] Module name \"github.com/cilium/cilium\""
+2026-12-24T03:12:25.4504209Z level=info msg="[goenv] Read go env for 2.979239ms: map[string]string{\"GOCACHE\":\"/home/runner/.cache/go-build\", \"GOROOT\":\"/opt/hostedtoolcache/go/1.27.5/x64\"}"
+2026-12-24T03:12:25.4504880Z level=info msg="[lintersdb] Active 18 linters: [copyloopvar depguard err113 errorlint forbidigo gofmt goheader goimports gomodguard_v2 gosec govet ineffassign misspell modernize sloglint staticcheck testifylint unused]"
+2026-12-24T03:12:25.4505546Z level=info msg="[loader] Go packages loading at mode 8767 (files|name|compiled_files|deps|exports_file|imports|types_sizes) took 6m2.497944732s"
+2026-12-24T03:12:25.4505948Z level=info msg="[runner/filename_unadjuster] Pre-built 0 adjustments in 351.61741ms"
+2026-12-24T03:12:25.4513826Z level=info msg="[runner/exclusion_rules] Skipped 5 issues by rules: [Text: \"SA9003: empty branch\", Linters: \"staticcheck\"]"
+2026-12-24T03:12:25.4514258Z level=info msg="[runner/exclusion_rules] Skipped 8 issues by rules: [Path: \"pkg/ipam/(cidrset|service)/.+\\\\.go\", Linters: \"goheader\"]"
+2026-12-24T03:12:25.4514740Z level=info msg="[runner/exclusion_rules] Skipped 14 issues by rules: [Text: \"sync\\\\.\", Path: \"(pkg|cilium-cli/utils)/lock/.+\\\\.go\", Linters: \"forbidigo\"]"
+2026-12-24T03:12:25.4515351Z level=info msg="[runner/exclusion_rules] Skipped 16 issues by rules: [Text: \"reflect\\\\.DeepEqual\", Path Except: \"_test\\\\.go$\", Linters: \"forbidigo\"]"
+2026-12-24T03:12:25.4515736Z level=info msg="[runner] Issues before processing: 5304, after processing: 1"
+2026-12-24T03:12:25.4516794Z level=info msg="[runner] Processors filtering stat (in/out): invalid_issue: 5304/5304, nolint_filter: 133/1, fixer: 1/1, uniq_by_line: 1/1, max_same_issues: 1/1, path_shortener: 1/1, path_prettifier: 1/1, sort_results: 1/1, cgo: 5304/5304, path_relativity: 5304/5304, exclusion_paths: 5304/5304, exclusion_rules: 3424/133, max_from_linter: 1/1, source_code: 1/1, path_absoluter: 5304/5304, filename_unadjuster: 5304/5304, generated_file_filter: 5304/3424, severity-rules: 1/1, diff: 1/1, max_per_file_from_linter: 1/1"
+2026-12-24T03:12:25.4519173Z level=info msg="[runner] processing took 35.757724ms with stages: generated_file_filter: 18.749878ms, nolint_filter: 10.251934ms, exclusion_rules: 4.026191ms, path_relativity: 1.760039ms, exclusion_paths: 522.169µs, cgo: 155.335µs, invalid_issue: 143.216µs, path_absoluter: 64.537µs, filename_unadjuster: 45.809µs, source_code: 28.072µs, uniq_by_line: 3.185µs, sort_results: 2.073µs, max_same_issues: 1.542µs, fixer: 1.192µs, path_shortener: 780ns, diff: 491ns, max_per_file_from_linter: 490ns, path_prettifier: 360ns, max_from_linter: 241ns, severity-rules: 190ns"
+2026-12-24T03:12:25.4520301Z level=info msg="[runner] linters took 1m24.471695256s with stages: goanalysis_metalinter: 1m24.435871712s"
+2026-12-24T03:12:25.4520611Z level=info msg="File cache stats: 1 entries of total size 8.4KiB"
+2026-12-24T03:12:25.4520871Z level=info msg="Memory: 4428 samples, avg is 764.6MB, max is 5736.9MB"
+2026-12-24T03:12:25.4521129Z level=info msg="Execution took 7m27.328000463s"
+2026-12-24T03:12:25.4521255Z 
+2026-12-24T03:12:25.4527491Z ##[error]issues found
+2026-12-24T03:12:25.4528002Z Ran golangci-lint in 447861ms
+2026-12-24T03:12:25.4528271Z ##[endgroup]
+2026-12-24T03:12:25.4698010Z Post job cleanup.
+2026-12-24T03:12:25.5645035Z Skipping cache saving
+2026-12-24T03:12:25.5773952Z Post job cleanup.
+2026-12-24T03:12:25.6430906Z [command]/usr/bin/git version
+2026-12-24T03:12:25.6468413Z git version 2.56.1
+2026-12-24T03:12:25.6505625Z Temporarily overriding HOME='/home/runner/work/_temp/0fd4cbe6-45a5-40be-8f7c-9f326571bb26' before making global git config changes
+2026-12-24T03:12:25.6506504Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-24T03:12:25.6509544Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/cilium/cilium
+2026-12-24T03:12:25.6547858Z Removing SSH command configuration
+2026-12-24T03:12:25.6556764Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-24T03:12:26.2601061Z [Workflow Telemetry] Reported step tracer result
+2026-12-24T03:12:26.2602745Z [Workflow Telemetry] Reporting all content ...
+2026-12-24T03:12:26.2613486Z [Workflow Telemetry] Reporting all content completed
+2026-12-24T03:12:26.2613779Z [Workflow Telemetry] Finish completed
+2026-12-24T03:12:26.3076379Z Cleaning up orphan processes

@@ -2,7 +2,7 @@ schema: 1
 id: go_mod
 description: >-
   The go command refusing on modules - go.mod needs tidying, a go.sum entry is missing or does
-  not match (checksum mismatch), a version does not exist, or go.mod needs a newer Go.
+  not match (checksum mismatch), a package or version does not exist, or go.mod needs a newer Go.
 tags: [go, deps]
-match: {regex: '^(go: )?(updates to go\.mod needed|go\.mod requires go >= |errors parsing go\.mod)|missing go\.sum entry for module|^verifying \S+: checksum mismatch|^go: \S+@\S+: (invalid version|unknown revision)'}
+match: {regex: '^(go: )?(updates to go\.mod needed|go\.mod requires go >= |errors parsing go\.mod)|requires go >= \S+ \(running go |missing go\.sum entry( for |;)|no required module provides package |\bverifying \S+: checksum mismatch|^go: \S+@\S+: (invalid version|unknown revision)'}
 window: {after: 3}

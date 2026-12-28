@@ -1,0 +1,193 @@
+﻿2026-12-24T11:44:51.1227470Z Current runner version: '2.338.2'
+2026-12-24T11:44:51.1248100Z ##[group]Runner Image Provisioner
+2026-12-24T11:44:51.1248890Z Hosted Compute Agent
+2026-12-24T11:44:51.1249390Z Version: 20261207.648
+2026-12-24T11:44:51.1250810Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+2026-12-24T11:44:51.1251450Z Build Date: 2026-12-07T12:11:09Z
+2026-12-24T11:44:51.1252080Z Worker ID: {18380092-fd5c-4261-a140-95d308b6b228}
+2026-12-24T11:44:51.1252600Z Region: westus
+2026-12-24T11:45:28.7562680Z [36;1m  bail 'bash function injection via BASH_FUNC_ environment variable is not allowed for security reasons'[0m
+2026-12-24T11:45:28.7563210Z [36;1mfi[0m
+2026-12-24T11:45:28.7563570Z [36;1mif ! command -v bash >/dev/null; then[0m
+2026-12-24T11:45:28.7564050Z [36;1m  if grep -Eq '^ID=alpine' /etc/os-release; then[0m
+2026-12-24T11:45:28.7564480Z [36;1m    printf '::group::Install packages required for install-action (bash)\n'[0m
+2026-12-24T11:45:28.7565000Z [36;1m    # NB: sync with apk_install in main.sh[0m
+2026-12-24T11:45:28.7565400Z [36;1m    if command -v sudo >/dev/null; then[0m
+2026-12-24T11:45:28.7565770Z [36;1m      sudo apk --no-cache add bash[0m
+2026-12-24T11:45:28.7566100Z [36;1m    elif command -v doas >/dev/null; then[0m
+2026-12-24T11:45:28.7566530Z [36;1m      doas apk --no-cache add bash[0m
+2026-12-24T11:45:28.7566930Z [36;1m    else[0m
+2026-12-24T11:45:28.7567130Z [36;1m      apk --no-cache add bash[0m
+2026-12-24T11:45:28.7567460Z [36;1m    fi[0m
+2026-12-24T11:45:28.7567660Z [36;1m    printf '::endgroup::\n'[0m
+2026-12-24T11:45:28.7568000Z [36;1m  else[0m
+2026-12-24T11:45:28.7568300Z [36;1m    bail 'this action requires bash'[0m
+2026-12-24T11:45:28.7568520Z [36;1m  fi[0m
+2026-12-24T11:45:28.7568750Z [36;1mfi[0m
+2026-12-24T11:45:28.7569290Z [36;1mbash --noprofile --norc "${GITHUB_ACTION_PATH:?}/main.sh"[0m
+2026-12-24T11:45:28.7579330Z shell: /usr/bin/env -u ENV -u BASH_ENV -u CDPATH -u SHELLOPTS -u BASHOPTS /bin/sh -eu {0}
+2026-12-24T11:45:28.7579810Z env:
+2026-12-24T11:45:28.7579970Z   CARGO_PROFILE_DEV_DEBUG: line-tables-only
+2026-12-24T11:45:28.7580290Z   CACHE_ON_FAILURE: false
+2026-12-24T11:45:28.7580470Z   CARGO_INCREMENTAL: 0
+2026-12-24T11:45:28.7580640Z   INPUT_TOOL: nextest@0.9.152
+2026-12-24T11:45:28.7580820Z   INPUT_CHECKSUM: true
+2026-12-24T11:45:28.7581000Z   INPUT_FALLBACK: cargo-binstall
+2026-12-24T11:45:28.7583340Z   DEFAULT_GITHUB_TOKEN: ***
+2026-12-24T11:45:28.7583600Z   ACTION_USER_AGENT: taiki-e/install-action (v2)
+2026-12-24T11:45:28.7584290Z   RUNNER_OS: macOS
+2026-12-24T11:45:28.7584490Z   RUNNER_ARCH: ARM64
+2026-12-24T11:45:28.7584690Z ##[endgroup]
+2026-12-24T11:45:28.8371680Z info: host platform: aarch64_macos
+2026-12-24T11:45:28.8462000Z info: cargo is located at /opt/homebrew/opt/rustup/bin/cargo
+2026-12-24T11:45:28.8928880Z info: installing cargo-nextest@0.9.152
+2026-12-24T11:45:28.9296050Z info: adding '/Users/runner/.install-action/bin' to PATH
+2026-12-24T11:45:28.9388760Z info: downloading https://github.com/nextest-rs/nextest/releases/download/cargo-nextest-0.9.152/cargo-nextest-0.9.152-universal-apple-darwin.tar.gz
+2026-12-24T11:45:29.2487520Z info: verifying sha256 checksum for cargo-nextest-0.9.152-universal-apple-darwin.tar.gz
+2026-12-24T11:45:29.4635480Z info: cargo-nextest installed at /Users/runner/.install-action/bin/cargo-nextest
+2026-12-24T11:45:29.4659700Z + cargo-nextest nextest --version
+2026-12-24T11:45:29.4825020Z cargo-nextest 0.9.152 (26ebeda79 2026-11-13)
+2026-12-24T11:45:29.4826810Z release: 0.9.152
+2026-12-24T11:45:29.4827370Z commit-hash: 26ebeda79b9ae1d008cf64ddb01984bcaa6e1239
+2026-12-24T11:45:29.4828420Z commit-date: 2026-11-13
+2026-12-24T11:45:29.4828780Z host: aarch64-apple-darwin
+2026-12-24T11:45:29.4829920Z 
+2026-12-24T11:45:29.4877610Z ##[end-action id=__taiki-e_install-action.__run;outcome=success;conclusion=success;duration_ms=735]
+2026-12-24T11:45:29.4882620Z ##[start-action display=Run Set-StrictMode -Version Latest;id=__taiki-e_install-action.__run_2]
+2026-12-24T11:45:29.4887230Z ##[end-action id=__taiki-e_install-action.__run_2;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-12-24T11:45:29.4963280Z ##[group]Run pnpm/action-setup@v6
+2026-12-24T11:45:29.4963530Z with:
+2026-12-24T11:45:29.4963670Z   dest: ~/setup-pnpm
+2026-12-24T11:45:29.4963860Z   run_install: null
+2026-12-24T11:45:29.4964040Z   cache: false
+2026-12-24T11:45:29.4964220Z   cache_dependency_path: pnpm-lock.yaml
+2026-12-24T11:45:29.4964460Z   package_json_file: package.json
+2026-12-24T11:45:29.4964730Z   standalone: false
+2026-12-24T11:45:29.4964940Z env:
+2026-12-24T11:45:29.4965140Z   CARGO_PROFILE_DEV_DEBUG: line-tables-only
+2026-12-24T11:45:29.4965410Z   CACHE_ON_FAILURE: false
+2026-12-24T11:45:29.4965600Z   CARGO_INCREMENTAL: 0
+2026-12-24T11:45:29.4965780Z ##[endgroup]
+2026-12-24T11:45:29.6815460Z ##[group]Running self-installer...
+2026-12-24T11:45:31.9608470Z 
+2026-12-24T11:45:31.9609730Z added 2 packages, and audited 3 packages in 2s
+2026-12-24T11:45:31.9613280Z 
+2026-12-24T11:45:31.9613650Z found 0 vulnerabilities
+2026-12-24T11:45:32.1722880Z Checking for updates...
+2026-12-24T11:45:32.3866880Z Switching pnpm from v12.17.0 to v12.6.0...
+2026-12-24T11:45:33.3203510Z Downloading @pnpm/exe.darwin-arm64@12.6.0: 0.00 B/21.75 MB
+2026-12-24T11:45:33.4028160Z Packages are cloned from the content-addressable store to the virtual store.
+2026-12-24T11:45:33.4185800Z   Content-addressable store is at: /Users/runner/setup-pnpm/node_modules/.bin/store/v11
+2026-12-24T11:45:33.4301420Z   Virtual store is at:             node_modules/.bin/global/v11/664-18f42e010b68f780-0/node_modules/.pnpm
+2026-12-24T11:45:33.6960010Z .../global/v11/664-18f42e010b68f780-0    | Progress: resolved 2, reused 0, downloaded 2, added 2, done
+2026-12-24T11:45:33.7731780Z Successfully updated pnpm to v12.6.0
+2026-12-24T11:45:33.7766930Z ##[endgroup]
+2026-12-24T11:45:33.7767530Z Installation Completed!
+2026-12-24T11:45:33.7889770Z ##[group]Run actions/setup-node@v7
+2026-12-24T11:45:33.7900750Z with:
+2026-12-24T11:45:33.7900990Z   node-version: 24
+2026-12-24T11:45:33.7901180Z   cache: pnpm
+2026-12-24T11:45:33.7901380Z   check-latest: false
+2026-12-24T11:45:33.7901560Z   allow-alpha: false
+2026-12-24T11:45:33.7904190Z   token: ***
+2026-12-24T11:45:33.7904370Z   package-manager-cache: true
+2026-12-24T11:45:33.7904580Z env:
+2026-12-24T11:45:33.7904760Z   CARGO_PROFILE_DEV_DEBUG: line-tables-only
+2026-12-24T11:45:33.7904990Z   CACHE_ON_FAILURE: false
+2026-12-24T11:45:33.7905230Z   CARGO_INCREMENTAL: 0
+2026-12-24T11:45:33.7905520Z   PNPM_HOME: /Users/runner/setup-pnpm/node_modules/.bin
+2026-12-24T11:45:33.7905790Z ##[endgroup]
+2026-12-24T11:45:33.9210930Z Found in cache @ /Users/runner/hostedtoolcache/node/24.24.0/arm64
+2026-12-24T11:45:34.0501840Z ##[group]Environment details
+2026-12-24T11:45:34.4603030Z node: v24.24.0
+2026-12-24T11:45:34.4628300Z npm: 11.21.3
+2026-12-24T11:45:34.4628910Z yarn: 1.22.22
+2026-12-24T11:45:34.4629740Z ##[endgroup]
+2026-12-24T11:45:34.4630280Z [command]/Users/runner/setup-pnpm/node_modules/.bin/bin/pnpm store path --silent
+2026-12-24T11:45:34.5017010Z /Users/runner/setup-pnpm/node_modules/.bin/store/v11
+2026-12-24T11:45:34.7652130Z pnpm cache is not found
+2026-12-24T11:45:34.7747510Z ##[group]Run pnpm install --frozen-lockfile
+2026-12-24T11:45:34.7747880Z [36;1mpnpm install --frozen-lockfile[0m
+2026-12-24T11:45:34.7808000Z shell: /bin/bash -e {0}
+2026-12-24T11:45:34.7808230Z env:
+2026-12-24T11:45:34.7808440Z   CARGO_PROFILE_DEV_DEBUG: line-tables-only
+2026-12-24T11:45:34.7808690Z   CACHE_ON_FAILURE: false
+2026-12-24T11:45:34.7809670Z   CARGO_INCREMENTAL: 0
+2026-12-24T11:45:34.7809940Z   PNPM_HOME: /Users/runner/setup-pnpm/node_modules/.bin
+2026-12-24T11:45:34.7810200Z ##[endgroup]
+2026-12-24T11:45:34.8529180Z Scope: all 3 workspace projects
+2026-12-24T11:45:34.8846070Z ? Verifying lockfile against supply-chain policies (248 entries)...
+2026-12-24T11:45:35.3110950Z Packages are cloned from the content-addressable store to the virtual store.
+2026-12-24T11:45:35.3114510Z   Content-addressable store is at: /Users/runner/setup-pnpm/node_modules/.bin/store/v11
+2026-12-24T11:45:35.3233760Z   Virtual store is at:             node_modules/.pnpm
+2026-12-24T11:45:35.4397170Z Downloading @rolldown/binding-darwin-arm64@1.5.1: 0.00 B/9.78 MB
+2026-12-24T11:45:35.7464500Z Downloading @typescript/typescript-darwin-arm64@7.1.2: 0.00 B/10.65 MB
+2026-12-24T11:45:35.7567270Z Downloading @tauri-apps/cli-darwin-arm64@2.13.1: 0.00 B/8.54 MB
+2026-12-24T11:45:36.7567460Z Downloading @tauri-apps/cli-darwin-arm64@2.13.1: 6.17 MB/8.54 MB
+2026-12-24T11:45:37.1700060Z ✓ Lockfile passes supply-chain policies (248 entries in 2.3s)
+2026-12-24T11:45:37.1701390Z Lockfile is up to date, resolution step is skipped
+2026-12-24T11:45:37.8039060Z Packages: +192
+2026-12-24T11:45:37.8062450Z ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+2026-12-24T11:45:37.8422370Z Progress: resolved 192, reused 0, downloaded 192, added 192, done
+2026-12-24T11:45:37.9139770Z Done in 3.1s using pnpm v12.6.0
+2026-12-24T11:45:37.9361300Z ##[group]Run pnpm --dir apps/desktop build
+2026-12-24T11:45:37.9361620Z [36;1mpnpm --dir apps/desktop build[0m
+2026-12-24T11:45:37.9361910Z [36;1mtools/bundle-budget.sh[0m
+2026-12-24T11:45:37.9362160Z [36;1mtools/doc-numbers.sh[0m
+2026-12-24T11:45:37.9400340Z shell: /bin/bash -e {0}
+2026-12-24T11:45:37.9400550Z env:
+2026-12-24T11:45:37.9400720Z   CARGO_PROFILE_DEV_DEBUG: line-tables-only
+2026-12-24T11:45:37.9400970Z   CACHE_ON_FAILURE: false
+2026-12-24T11:45:37.9401170Z   CARGO_INCREMENTAL: 0
+2026-12-24T11:45:37.9401460Z   PNPM_HOME: /Users/runner/setup-pnpm/node_modules/.bin
+2026-12-24T11:45:37.9401770Z ##[endgroup]
+2026-12-24T11:45:38.0074820Z $ vite build
+2026-12-24T11:45:38.5374980Z [36mvite v8.4.5 [32mbuilding client environment for production...[36m[39m
+2026-12-24T11:45:38.5450970Z transforming...
+2026-12-24T11:45:38.6262090Z ✓ 3 modules transformed.
+2026-12-24T11:45:38.6289030Z [31m✗[39m Build failed in 90ms
+2026-12-24T11:45:38.6291400Z [31merror during build:
+2026-12-24T11:45:38.6291920Z   [31mBuild failed with 1 error:
+2026-12-24T11:45:38.6292170Z   
+2026-12-24T11:45:38.6292470Z   [rolldown:vite-resolve] plugin `rolldown:vite-resolve` threw an error
+2026-12-24T11:45:38.6292810Z   
+2026-12-24T11:45:38.6292990Z   Caused by:
+2026-12-24T11:45:38.6294430Z       "./web" is not exported under the conditions ["solid", "module", "browser", "production", "import"] from package /Users/runner/work/tower/tower/apps/desktop/node_modules/solid-js (see exports field in /Users/runner/work/tower/tower/apps/desktop/node_modules/solid-js/package.json)
+2026-12-24T11:45:38.6295490Z   [31m
+2026-12-24T11:45:38.6296220Z       at aggregateBindingErrorsIntoJsError (file:///Users/runner/work/tower/tower/node_modules/.pnpm/rolldown@1.5.1/node_modules/rolldown/dist/shared/error-CU4ae_tH.mjs:142:18)
+2026-12-24T11:45:38.6297390Z       at unwrapBindingResult (file:///Users/runner/work/tower/tower/node_modules/.pnpm/rolldown@1.5.1/node_modules/rolldown/dist/shared/error-CU4ae_tH.mjs:110:128)
+2026-12-24T11:45:38.6298370Z       at #build (file:///Users/runner/work/tower/tower/node_modules/.pnpm/rolldown@1.5.1/node_modules/rolldown/dist/shared/rolldown-B338efnl.mjs:120:26)
+2026-12-24T11:45:38.6299420Z       at async buildEnvironment (file:///Users/runner/work/tower/tower/node_modules/.pnpm/vite@8.4.5/node_modules/vite/dist/node/chunks/node.js:36132:66)
+2026-12-24T11:45:38.6300460Z       at async Object.build (file:///Users/runner/work/tower/tower/node_modules/.pnpm/vite@8.4.5/node_modules/vite/dist/node/chunks/node.js:36594:19)
+2026-12-24T11:45:38.6302090Z       at async Object.buildApp (file:///Users/runner/work/tower/tower/node_modules/.pnpm/vite@8.4.5/node_modules/vite/dist/node/chunks/node.js:36591:153)
+2026-12-24T11:45:38.6303100Z       at async CAC.<anonymous> (file:///Users/runner/work/tower/tower/node_modules/.pnpm/vite@8.4.5/node_modules/vite/dist/node/cli.js:1045:3) {
+2026-12-24T11:45:38.6303660Z     errors: [Getter/Setter]
+2026-12-24T11:45:38.6303920Z   }[39m
+2026-12-24T11:45:38.6933800Z [ELIFECYCLE] Command failed with exit code 1.
+2026-12-24T11:45:38.6958560Z ##[error]Process completed with exit code 1.
+2026-12-24T11:45:38.7038990Z ##[group]Run log show --last 30m --style compact --predicate 'eventMessage CONTAINS "deny"' 2>/dev/null \
+2026-12-24T11:45:38.7039640Z [36;1mlog show --last 30m --style compact --predicate 'eventMessage CONTAINS "deny"' 2>/dev/null \[0m
+2026-12-24T11:45:38.7040280Z [36;1m  | grep -iE "chrome|chromium|crashpad|helper|curl|trust" | sed -E 's/^[^ ]+ [^ ]+ //' | sort | uniq -c | sort -rn | head -80 || true[0m
+2026-12-24T11:45:38.7111300Z shell: /bin/bash -e {0}
+2026-12-24T11:45:38.7111530Z env:
+2026-12-24T11:45:38.7111710Z   CARGO_PROFILE_DEV_DEBUG: line-tables-only
+2026-12-24T11:45:38.7112030Z   CACHE_ON_FAILURE: false
+2026-12-24T11:45:38.7112220Z   CARGO_INCREMENTAL: 0
+2026-12-24T11:45:38.7112450Z   PNPM_HOME: /Users/runner/setup-pnpm/node_modules/.bin
+2026-12-24T11:45:38.7112780Z ##[endgroup]
+2026-12-24T11:45:41.9703480Z    6 E  kernel[0:e44] [com.apple.sandbox.reporting:violation] Sandbox: communicationtrustd(396) deny(1) user-preference-read kcfpreferencesanyapplication
+2026-12-24T11:45:41.9704930Z    3 E  kernel[0:803] [com.apple.sandbox.reporting:violation] Sandbox: communicationtrustd(396) deny(1) user-preference-read kcfpreferencesanyapplication
+2026-12-24T11:45:41.9705980Z    2 E  kernel[0:b1c] [com.apple.sandbox.reporting:violation] Sandbox: communicationtrustd(396) deny(1) user-preference-read kcfpreferencesanyapplication
+2026-12-24T11:45:41.9707600Z    2 E  kernel[0:1e8] [com.apple.sandbox.reporting:violation] 3 duplicate reports for Sandbox: communicationtrustd(396) deny(1) user-preference-read kcfpreferencesanyapplication
+2026-12-24T11:45:41.9718860Z    1 E  kernel[0:e6e] [com.apple.sandbox.reporting:violation] 43 duplicate reports for Sandbox: communicationtrustd(396) deny(1) user-preference-read kcfpreferencesanyapplication
+2026-12-24T11:45:41.9720330Z    1 E  kernel[0:c2c] [com.apple.sandbox.reporting:violation] 3 duplicate reports for Sandbox: trustd(791) deny(1) file-write-create /private/var/empty/Library
+2026-12-24T11:45:41.9721460Z    1 E  kernel[0:a3a] [com.apple.sandbox.reporting:violation] Sandbox: communicationtrustd(396) deny(1) user-preference-read kcfpreferencesanyapplication
+2026-12-24T11:45:41.9722430Z    1 E  kernel[0:8b4] [com.apple.sandbox.reporting:violation] Sandbox: trustd(374) deny(1) iokit-get-properties iokit-class:IOService property:osenvironment
+2026-12-24T11:45:41.9723480Z    1 E  kernel[0:8b4] [com.apple.sandbox.reporting:violation] Sandbox: trustd(374) deny(1) iokit-get-properties iokit-class:IOPlatformDevice property:boot-ios-diagnostics
+2026-12-24T11:45:41.9724630Z    1 E  kernel[0:765] [com.apple.sandbox.reporting:violation] 7 duplicate reports for Sandbox: communicationtrustd(396) deny(1) user-preference-read kcfpreferencesanyapplication
+2026-12-24T11:45:42.6014430Z [command]/opt/homebrew/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-24T11:45:42.6074260Z /github/runner_temp/git-credentials-1809313f-bc61-4b34-9f30-43715e451c47.config
+2026-12-24T11:45:42.6086520Z [command]/opt/homebrew/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-1809313f\-bc61\-4b34\-9f30\-43715e451c47\.config
+2026-12-24T11:45:42.6173600Z [command]/opt/homebrew/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-24T11:45:42.7469060Z Removing credentials config '/Users/runner/work/_temp/git-credentials-1809313f-bc61-4b34-9f30-43715e451c47.config'
+2026-12-24T11:45:42.7787240Z Cleaning up orphan processes

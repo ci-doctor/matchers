@@ -1,0 +1,99 @@
+﻿2026-12-22T05:50:21.2036056Z Current runner version: '2.338.2'
+2026-12-22T05:50:21.2060252Z ##[group]Runner Image Provisioner
+2026-12-22T05:50:21.2061115Z Hosted Compute Agent
+2026-12-22T05:50:21.2061693Z Version: 20261207.648
+2026-12-22T05:50:21.2062294Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+2026-12-22T05:50:21.2063007Z Build Date: 2026-12-07T12:11:09Z
+2026-12-22T05:50:21.2063654Z Worker ID: {8e65ce1c-b2b7-4b29-af2b-873762772522}
+2026-12-22T05:50:21.2064330Z Region: westus3
+2026-12-22T05:50:21.2064842Z Cloud: Azure
+2026-12-22T05:50:21.2065337Z ##[endgroup]
+2026-12-22T05:50:21.2066728Z ##[group]Operating System
+2026-12-22T05:50:21.2067291Z Ubuntu
+2026-12-22T05:50:23.4578499Z ##[group]Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+2026-12-22T05:50:23.4604193Z ##[endgroup]
+2026-12-22T05:50:25.4292303Z ##[group]Run dtolnay/rust-toolchain@683b588c487a69d01f6c6ddf40f036ff682cc2c8
+2026-12-22T05:50:25.4394899Z ##[endgroup]
+2026-12-22T05:50:25.4542860Z ##[group]Run if [[ -z $toolchain ]]; then
+2026-12-22T05:50:25.4587568Z ##[endgroup]
+2026-12-22T05:50:25.4753314Z ##[group]Run echo CARGO_HOME=${CARGO_HOME:-"$HOME/.cargo"} >> $GITHUB_ENV
+2026-12-22T05:50:25.4783129Z ##[endgroup]
+2026-12-22T05:50:25.4878378Z ##[group]Run if ! command -v rustup &>/dev/null; then
+2026-12-22T05:50:25.4905824Z ##[endgroup]
+2026-12-22T05:50:25.5018092Z ##[group]Run set -f  # split targets and components on commas and whitespace, without glob expansion
+2026-12-22T05:50:25.5076365Z ##[endgroup]
+2026-12-22T05:50:25.8983182Z ##[group]Run rustup default "$toolchain" --force-non-host
+2026-12-22T05:50:25.9013825Z ##[endgroup]
+2026-12-22T05:50:25.9251499Z ##[group]Run DATE=$(rustc +"$toolchain" --version --verbose | sed -ne 's/^commit-date: \(20[0-9][0-9]\)-\([01][0-9]\)-\([0-3][0-9]\)$/\1\2\3/p')
+2026-12-22T05:50:25.9301470Z ##[endgroup]
+2026-12-22T05:50:25.9705339Z ##[group]Run if [ -z "${CARGO_INCREMENTAL+set}" ]; then
+2026-12-22T05:50:25.9733455Z ##[endgroup]
+2026-12-22T05:50:25.9816054Z ##[group]Run if [ -z "${CARGO_TERM_COLOR+set}" ]; then
+2026-12-22T05:50:25.9843145Z ##[endgroup]
+2026-12-22T05:50:25.9923877Z ##[group]Run # implemented in 1.66, stabilized in 1.68, made default in 1.70
+2026-12-22T05:50:25.9954688Z ##[endgroup]
+2026-12-22T05:50:26.0240990Z ##[group]Run # https://rust-lang.zulipchat.com/#narrow/stream/246057-t-cargo/topic/timeout.20investigation
+2026-12-22T05:50:26.0271469Z ##[endgroup]
+2026-12-22T05:50:26.0456382Z ##[group]Run rustc +"$toolchain" --version --verbose
+2026-12-22T05:50:26.0483834Z ##[endgroup]
+2026-12-22T05:50:26.0783616Z ##[group]Run Swatinem/rust-cache@6323deb102c322ba6fcbdcafc7e3dddab59af2b6
+2026-12-22T05:50:26.0784060Z with:
+2026-12-22T05:50:26.0784314Z   save-if: false
+2026-12-22T05:50:26.0784573Z   prefix-key: v0-rust
+2026-12-22T05:50:26.0784839Z   add-job-id-key: true
+2026-12-22T05:50:26.0785124Z   add-rust-environment-hash-key: true
+2026-12-22T05:50:26.0785439Z   cache-targets: true
+2026-12-22T05:50:26.0785702Z   cache-all-crates: false
+2026-12-22T05:50:26.0785989Z   cache-workspace-crates: false
+2026-12-22T05:50:26.0786281Z   cache-provider: github
+2026-12-22T05:50:26.0786550Z   cache-bin: true
+2026-12-22T05:50:26.0786799Z   lookup-only: false
+2026-12-22T05:50:26.0787055Z   cmd-format: {0}
+2026-12-22T05:50:26.0787302Z env:
+2026-12-22T05:50:26.0787547Z   RUSTFLAGS: -D warnings
+2026-12-22T05:50:26.0787820Z   CARGO_TERM_COLOR: always
+2026-12-22T05:50:26.0788122Z   CARGO_HOME: /home/runner/.cargo
+2026-12-22T05:50:26.0788417Z   CARGO_INCREMENTAL: 0
+2026-12-22T05:50:26.0788841Z ##[endgroup]
+2026-12-22T05:50:40.5630378Z ##[group]Run cargo clippy --all-features --all-targets
+2026-12-22T05:50:40.5631017Z [36;1mcargo clippy --all-features --all-targets[0m
+2026-12-22T05:50:40.5656704Z shell: /usr/bin/bash -e {0}
+2026-12-22T05:50:40.5657134Z env:
+2026-12-22T05:50:40.5657478Z   RUSTFLAGS: -D warnings
+2026-12-22T05:50:40.5657874Z   CARGO_TERM_COLOR: always
+2026-12-22T05:50:40.5658284Z   CARGO_HOME: /home/runner/.cargo
+2026-12-22T05:50:40.5658845Z   CARGO_INCREMENTAL: 0
+2026-12-22T05:50:40.5659241Z   CACHE_ON_FAILURE: false
+2026-12-22T05:50:40.5659602Z ##[endgroup]
+2026-12-22T05:50:58.6688414Z [1m[91merror[E0277][0m[1m: the trait bound `sha2::Sha256: std::io::Write` is not satisfied[0m
+2026-12-22T05:50:58.6689482Z    [1m[94m--> [0mnextest-runner/src/update.rs:534:36
+2026-12-22T05:50:58.6689872Z     [1m[94m|[0m
+2026-12-22T05:50:58.6690545Z [1m[94m534[0m [1m[94m|[0m         io::copy(&mut tmp_archive, &mut hasher).map_err(|error| UpdateError::TempArchiveRead {
+2026-12-22T05:50:58.6691584Z     [1m[94m|[0m         [1m[94m--------[0m                   [1m[91m^^^^^^^^^^^[0m [1m[91mthe trait `std::io::Write` is not implemented for `sha2::Sha256`[0m
+2026-12-22T05:50:58.6692629Z     [1m[94m|[0m         [1m[94m|[0m
+2026-12-22T05:50:58.6693123Z     [1m[94m|[0m         [1m[94mrequired by a bound introduced by this call[0m
+2026-12-22T05:50:58.6693552Z     [1m[94m|[0m
+2026-12-22T05:50:58.6695847Z [1m[92mnote[0m: required by a bound in `std::io::copy`
+2026-12-22T05:50:58.6696874Z    [1m[94m--> [0m/rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/alloc/src/io/copy.rs:79:0
+2026-12-22T05:50:58.6697227Z 
+2026-12-22T05:51:01.4161440Z [1mFor more information about this error, try `rustc --explain E0277`.[0m
+2026-12-22T05:51:01.4479926Z [1m[91merror[0m: could not compile `nextest-runner` (lib) due to 1 previous error
+2026-12-22T05:51:01.4480508Z [1m[33mwarning[0m: build failed, waiting for other jobs to finish...
+2026-12-22T05:51:03.8468653Z [1m[91merror[0m: could not compile `nextest-runner` (lib test) due to 1 previous error
+2026-12-22T05:51:03.8839971Z ##[error]Process completed with exit code 101.
+2026-12-22T05:51:03.8993764Z Post job cleanup.
+2026-12-22T05:51:03.9814574Z [command]/usr/bin/git version
+2026-12-22T05:51:03.9856036Z git version 2.56.1
+2026-12-22T05:51:03.9893415Z Temporarily overriding HOME='/home/runner/work/_temp/84c46b87-ac80-42fd-892d-9523c5d8616e' before making global git config changes
+2026-12-22T05:51:03.9894800Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-22T05:51:03.9897445Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/nextest/nextest
+2026-12-22T05:51:03.9927830Z Removing SSH command configuration
+2026-12-22T05:51:03.9933710Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-22T05:51:03.9965409Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-22T05:51:04.0210015Z Removing HTTP extra header
+2026-12-22T05:51:04.0210793Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-22T05:51:04.0247524Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-22T05:51:04.0496916Z Removing includeIf entries pointing to credentials config files
+2026-12-22T05:51:04.0506206Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-22T05:51:04.0539214Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-22T05:51:04.0955348Z Cleaning up orphan processes

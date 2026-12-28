@@ -1,0 +1,109 @@
+﻿2026-12-24T06:42:54.7005290Z Current runner version: '2.338.2'
+2026-12-24T06:42:54.7013620Z Runner name: 'windows-2022-8-core-1081627081'
+2026-12-24T06:42:54.7015002Z Runner group name: 'default'
+2026-12-24T06:42:54.7036483Z ##[group]Runner Image Provisioner
+2026-12-24T06:42:54.7037540Z Hosted Compute Agent
+2026-12-24T06:42:54.7038324Z Version: 20261207.648
+2026-12-24T06:42:54.7039212Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+2026-12-24T06:42:54.7040053Z Build Date: 2026-12-07T12:11:09Z
+2026-12-24T06:42:54.7040990Z Worker ID: ***80ae5200-ce3b-4c2f-8ad5-585fafad87ca***
+2026-12-24T06:42:54.7041862Z Region: eastus
+2026-12-24T06:42:54.7042630Z Cloud: Azure
+2026-12-24T06:42:54.7043272Z ##[endgroup]
+2026-12-24T06:42:56.4322703Z ##[group]Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0
+2026-12-24T06:42:56.4357345Z ##[endgroup]
+2026-12-24T06:43:05.2333152Z ##[group]Run echo "EXTRA_BAZEL_ARGS=--cache_test_results=no" >> $GITHUB_ENV
+2026-12-24T06:43:05.2353537Z ##[endgroup]
+2026-12-24T06:43:05.5312778Z ##[group]Run bazel-contrib/setup-bazel@c5acdfb288317d0b5c0bbd7a396a3dc868bb0f86
+2026-12-24T06:43:05.5329150Z ##[endgroup]
+2026-12-24T06:43:27.9309621Z ##[group]Run bazel fetch //...
+2026-12-24T06:43:27.9310072Z [36;1mbazel fetch //...[0m
+2026-12-24T06:43:27.9322968Z shell: C:\Program Files\Git\bin\bash.EXE --noprofile --norc -e -o pipefail ***0***
+2026-12-24T06:43:27.9323473Z env:
+2026-12-24T06:43:27.9323738Z   BAZEL_LLVM: C:\Program Files\LLVM
+2026-12-24T06:43:27.9324071Z   MSYS2_ARG_CONV_EXCL: *
+2026-12-24T06:43:27.9324360Z   USE_BAZEL_VERSION: 9.3.3
+2026-12-24T06:43:27.9324677Z   EXTRA_BAZEL_ARGS: --cache_test_results=no
+2026-12-24T06:43:27.9327390Z   BAZELISK_GITHUB_TOKEN: ***
+2026-12-24T06:43:27.9327696Z ##[endgroup]
+2026-12-24T06:44:19.2239876Z ##[group]Run bazel test ... --config=windows-msvc --cxxopt=/std:c++20 --host_cxxopt=/std:c++20 --compilation_mode=opt --cache_test_results=no
+2026-12-24T06:44:19.2241045Z [36;1mbazel test ... --config=windows-msvc --cxxopt=/std:c++20 --host_cxxopt=/std:c++20 --compilation_mode=opt --cache_test_results=no[0m
+2026-12-24T06:44:19.2255650Z shell: C:\Program Files\Git\bin\bash.EXE --noprofile --norc -e -o pipefail ***0***
+2026-12-24T06:44:19.2256160Z env:
+2026-12-24T06:44:19.2256424Z   BAZEL_LLVM: C:\Program Files\LLVM
+2026-12-24T06:44:19.2256769Z   MSYS2_ARG_CONV_EXCL: *
+2026-12-24T06:44:19.2257065Z   USE_BAZEL_VERSION: 9.3.3
+2026-12-24T06:44:19.2257386Z   EXTRA_BAZEL_ARGS: --cache_test_results=no
+2026-12-24T06:44:19.2260546Z   BAZELISK_GITHUB_TOKEN: ***
+2026-12-24T06:44:19.2260880Z ##[endgroup]
+2026-12-24T06:44:53.1859461Z Uninteresting mock function call - taking default action specified at:
+2026-12-24T06:44:53.1860281Z absl/random/mocking_bit_gen_test.cc(109):
+2026-12-24T06:44:53.1860988Z     Function call: Call(1000000, 2, 1)
+2026-12-24T06:44:53.1861578Z           Returns: 1221
+2026-12-24T06:44:53.1864174Z NOTE: You can safely ignore the above warning unless this call should not happen.  Do not suppress it by adding an EXPECT_CALL() if you don't mean to enforce the call.  See https://github.com/google/googletest/blob/main/docs/gmock_cook_book.md#knowing-when-to-expect-useoncall for details.
+2026-12-24T06:44:53.1868674Z 
+2026-12-24T06:44:53.1868882Z GMOCK WARNING:
+2026-12-24T06:44:53.1869547Z Uninteresting mock function call - taking default action specified at:
+2026-12-24T06:44:53.1870562Z absl/random/mocking_bit_gen_test.cc(114):
+2026-12-24T06:44:53.1871324Z     Function call: Call(0, 1)
+2026-12-24T06:44:53.1871824Z           Returns: 0.001
+2026-12-24T06:44:53.1874029Z NOTE: You can safely ignore the above warning unless this call should not happen.  Do not suppress it by adding an EXPECT_CALL() if you don't mean to enforce the call.  See https://github.com/google/googletest/blob/main/docs/gmock_cook_book.md#knowing-when-to-expect-useoncall for details.
+2026-12-24T06:44:53.1884680Z absl/random/mocking_bit_gen_test.cc(118): error: Expected: (absl::LogUniform<int>(gen, 0, 1000000, 2)) != (2040), actual: 2040 vs 2040
+2026-12-24T06:44:53.1886642Z Stack trace:
+2026-12-24T06:44:53.1887087Z   00007FF78AC85C62: (unknown)
+2026-12-24T06:44:53.1887605Z   00007FF78AC9C1A8: (unknown)
+2026-12-24T06:44:53.1888099Z   00007FF78AC9C2DB: (unknown)
+2026-12-24T06:44:53.1888595Z   00007FF78AC9C472: (unknown)
+2026-12-24T06:44:53.1889117Z   00007FF78AC9CC32: (unknown)
+2026-12-24T06:44:53.1889640Z ... Google Test internal frames ...
+2026-12-24T06:44:53.1890015Z 
+2026-12-24T06:44:53.1890022Z 
+2026-12-24T06:44:53.1890213Z GMOCK WARNING:
+2026-12-24T06:44:53.1890891Z Uninteresting mock function call - taking default action specified at:
+2026-12-24T06:44:53.1891741Z absl/random/mocking_bit_gen_test.cc(119):
+2026-12-24T06:44:53.1892597Z     Function call: Call(0, 1000000, 2)
+2026-12-24T06:44:53.1893136Z           Returns: 2040
+2026-12-24T06:44:53.1895696Z NOTE: You can safely ignore the above warning unless this call should not happen.  Do not suppress it by adding an EXPECT_CALL() if you don't mean to enforce the call.  See https://github.com/google/googletest/blob/main/docs/gmock_cook_book.md#knowing-when-to-expect-useoncall for details.
+2026-12-24T06:44:53.1897930Z [  FAILED  ] BasicMocking.OnDistribution (1 ms)
+2026-12-24T06:44:53.1898593Z [ RUN      ] BasicMocking.GMockMatchers
+2026-12-24T06:44:53.1898962Z 
+2026-12-24T06:44:53.1899142Z GMOCK WARNING:
+2026-12-24T06:44:53.1899803Z Uninteresting mock function call - taking default action specified at:
+2026-12-24T06:44:53.1900671Z absl/random/mocking_bit_gen_test.cc(128):
+2026-12-24T06:44:53.1901299Z     Function call: Call(1000000, 2, 1)
+2026-12-24T06:44:53.1901857Z           Returns: 1221
+2026-12-24T06:44:53.1904192Z NOTE: You can safely ignore the above warning unless this call should not happen.  Do not suppress it by adding an EXPECT_CALL() if you don't mean to enforce the call.  See https://github.com/google/googletest/blob/main/docs/gmock_cook_book.md#knowing-when-to-expect-useoncall for details.
+2026-12-24T06:44:53.1906470Z [       OK ] BasicMocking.GMockMatchers (0 ms)
+2026-12-24T06:44:53.1907262Z [ RUN      ] BasicMocking.OverridesWithMultipleGMockExpectations
+2026-12-24T06:44:53.1908213Z [       OK ] BasicMocking.OverridesWithMultipleGMockExpectations (0 ms)
+2026-12-24T06:44:53.1909042Z [ RUN      ] BasicMocking.DefaultArgument
+2026-12-24T06:45:52.5863039Z   Stats over 4 runs: max = 0.5s, min = 0.1s, avg = 0.3s, dev = 0.2s
+2026-12-24T06:45:52.5864150Z //absl/container:btree_instantiate_test                                  PASSED in 1.1s
+2026-12-24T06:45:52.5865159Z   Stats over 10 runs: max = 1.1s, min = 0.2s, avg = 0.6s, dev = 0.3s
+2026-12-24T06:45:52.5866093Z //absl/container:btree_test                                              PASSED in 2.1s
+2026-12-24T06:45:52.5867045Z   Stats over 10 runs: max = 2.1s, min = 0.1s, avg = 0.5s, dev = 0.7s
+2026-12-24T06:45:52.5868003Z //absl/synchronization:mutex_test                                        PASSED in 13.7s
+2026-12-24T06:45:52.5869372Z   Stats over 25 runs: max = 13.7s, min = 1.0s, avg = 4.0s, dev = 3.8s
+2026-12-24T06:45:52.5871229Z //absl/flags:sequence_lock_test                                          PASSED in 15.9s
+2026-12-24T06:45:52.5872246Z   Stats over 31 runs: max = 15.9s, min = 0.1s, avg = 5.9s, dev = 5.7s
+2026-12-24T06:45:52.5872634Z 
+2026-12-24T06:45:52.5872867Z Executed 252 out of 252 tests: 251 tests pass and 1 fails locally.
+2026-12-24T06:45:52.5874349Z There were tests whose specified size is too big. Use the --test_verbose_timeout_warnings command line option to see which ones these are.
+2026-12-24T06:45:52.6273794Z ##[error]Process completed with exit code 3.
+2026-12-24T06:45:52.6509445Z Post job cleanup.
+2026-12-24T06:45:52.9431491Z Post job cleanup.
+2026-12-24T06:45:53.1409991Z [command]"C:\Program Files\Git\bin\git.exe" version
+2026-12-24T06:45:53.1671066Z git version 2.56.1.windows.2
+2026-12-24T06:45:53.1731104Z Temporarily overriding HOME='C:\a\_temp\65e4e5fe-b92f-414d-bfa4-ea7cfd2f5111' before making global git config changes
+2026-12-24T06:45:53.1732144Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-24T06:45:53.1742186Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory C:\a\abseil-cpp\abseil-cpp
+2026-12-24T06:45:53.2035595Z Removing SSH command configuration
+2026-12-24T06:45:53.2046932Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-24T06:45:53.2344346Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-24T06:45:53.6237431Z Removing HTTP extra header
+2026-12-24T06:45:53.6247748Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-24T06:45:54.2773412Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-03b22e96-4131-4e92-830c-d19f4ef20a58.config
+2026-12-24T06:45:54.3072075Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-24T06:45:54.6864909Z Removing credentials config 'C:\a\_temp\git-credentials-03b22e96-4131-4e92-830c-d19f4ef20a58.config'
+2026-12-24T06:45:54.7060243Z Cleaning up orphan processes
+2026-12-24T06:45:54.7272726Z Terminate orphan process: pid (5436) (java)

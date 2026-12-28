@@ -1,0 +1,174 @@
+﻿2026-12-21T22:17:02.6331477Z Current runner version: '2.338.2'
+2026-12-21T22:17:02.6351803Z ##[group]Runner Image Provisioner
+2026-12-21T22:17:02.6352343Z Hosted Compute Agent
+2026-12-21T22:17:02.6352647Z Version: 20261207.648
+2026-12-21T22:17:02.6352974Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+2026-12-21T22:17:02.6353364Z Build Date: 2026-12-07T12:11:09Z
+2026-12-21T22:17:02.6353721Z Worker ID: {c849c532-743e-4877-9449-883c953a5d46}
+2026-12-21T22:17:02.6354092Z Region: westus3
+2026-12-21T22:17:03.9322021Z [command]"C:\Program Files\Git\bin\git.exe" config --local gc.auto 0
+2026-12-21T22:17:03.9603017Z ##[endgroup]
+2026-12-21T22:17:03.9603522Z ##[group]Setting up auth
+2026-12-21T22:17:03.9604080Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-21T22:17:03.9866125Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-21T22:17:05.4870580Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-21T22:17:05.5136885Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-21T22:17:05.9243168Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-21T22:17:05.9520771Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-21T22:17:06.4481310Z [command]"C:\Program Files\Git\bin\git.exe" config --local http.https://github.com/.extraheader "AUTHORIZATION: basic ***"
+2026-12-21T22:17:06.4770319Z ##[endgroup]
+2026-12-21T22:17:06.4770830Z ##[group]Fetching the repository
+2026-12-21T22:17:06.4779304Z [command]"C:\Program Files\Git\bin\git.exe" -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +40c9c92c5fd4f71baba3166a12316dbff17b3191:refs/remotes/pull/27/merge
+2026-12-21T22:17:07.8180378Z From https://github.com/Abir-Ghosh-sudo/NEXORA
+2026-12-21T22:17:07.8210957Z  * [new ref]         40c9c92c5fd4f71baba3166a12316dbff17b3191 -> pull/27/merge
+2026-12-21T22:17:07.8212129Z ##[endgroup]
+2026-12-21T22:17:07.8212329Z ##[group]Determining the checkout info
+2026-12-21T22:17:07.8213520Z ##[endgroup]
+2026-12-21T22:17:07.8220820Z [command]"C:\Program Files\Git\bin\git.exe" sparse-checkout disable
+2026-12-21T22:17:07.8624888Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset-all extensions.worktreeConfig
+2026-12-21T22:17:07.8881153Z ##[group]Checking out the ref
+2026-12-21T22:17:07.8888360Z [command]"C:\Program Files\Git\bin\git.exe" checkout --progress --force refs/remotes/pull/27/merge
+2026-12-21T22:17:07.9971177Z Note: switching to 'refs/remotes/pull/27/merge'.
+2026-12-21T22:17:07.9971419Z 
+2026-12-21T22:17:07.9971575Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-21T22:17:07.9971894Z changes and commit them, and you can discard any commits you make in this
+2026-12-21T22:17:07.9972224Z state without impacting any branches by switching back to a branch.
+2026-12-21T22:17:07.9972374Z 
+2026-12-21T22:17:07.9972479Z If you want to create a new branch to retain commits you create, you may
+2026-12-21T22:17:07.9972839Z do so (now or later) by using -c with the switch command. Example:
+2026-12-21T22:17:07.9973060Z 
+2026-12-21T22:17:07.9973180Z   git switch -c <new-branch-name>
+2026-12-21T22:17:07.9973343Z 
+2026-12-21T22:17:07.9973401Z Or undo this operation with:
+2026-12-21T22:17:07.9973490Z 
+2026-12-21T22:17:07.9973543Z   git switch -
+2026-12-21T22:17:07.9973614Z 
+2026-12-21T22:17:07.9973726Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-21T22:17:07.9973885Z 
+2026-12-21T22:17:07.9974106Z HEAD is now at 40c9c92 Merge e0a3c47685db3d72e26c7c7378c236adae4deebe into 6e6268fbc49d87b3f5610cec928b21105f26d338
+2026-12-21T22:17:08.0063738Z ##[endgroup]
+2026-12-21T22:17:08.0419044Z [command]"C:\Program Files\Git\bin\git.exe" log -1 --format=%H
+2026-12-21T22:17:08.0645437Z 40c9c92c5fd4f71baba3166a12316dbff17b3191
+2026-12-21T22:17:08.0969948Z ##[group]Run cmake --version
+2026-12-21T22:17:08.0970248Z [36;1mcmake --version[0m
+2026-12-21T22:17:08.0970392Z [36;1mctest --version[0m
+2026-12-21T22:17:08.1444876Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-21T22:17:08.1445130Z ##[endgroup]
+2026-12-21T22:17:09.0517789Z cmake version 4.5.0
+2026-12-21T22:17:09.0517940Z 
+2026-12-21T22:17:09.0518069Z CMake suite maintained and supported by Kitware (kitware.com/cmake).
+2026-12-21T22:17:09.6183912Z ctest version 4.5.0
+2026-12-21T22:17:09.6184093Z 
+2026-12-21T22:17:09.6184228Z CMake suite maintained and supported by Kitware (kitware.com/cmake).
+2026-12-21T22:17:09.7415886Z ##[group]Run cmake -S NEXORA -B NEXORA/build -DCMAKE_BUILD_TYPE=Debug
+2026-12-21T22:17:09.7416239Z [36;1mcmake -S NEXORA -B NEXORA/build -DCMAKE_BUILD_TYPE=Debug[0m
+2026-12-21T22:17:09.7465823Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-21T22:17:09.7466044Z ##[endgroup]
+2026-12-21T22:17:23.9588950Z -- Building for: Visual Studio 18 2026
+2026-12-21T22:17:23.9589390Z -- The C compiler identification is MSVC 19.52.37032.0
+2026-12-21T22:17:25.7131994Z -- The CXX compiler identification is MSVC 19.52.37032.0
+2026-12-21T22:17:25.8222198Z -- Detecting C compiler ABI info
+2026-12-21T22:17:26.8594868Z -- Detecting C compiler ABI info - done
+2026-12-21T22:17:26.8876197Z -- Check for working C compiler: C:/Program Files/Microsoft Visual Studio/18/Enterprise/VC/Tools/MSVC/14.52.37025/bin/Hostx64/x64/cl.exe - skipped
+2026-12-21T22:17:26.8927307Z -- Detecting C compile features
+2026-12-21T22:17:26.8983617Z -- Detecting C compile features - done
+2026-12-21T22:17:26.9563909Z -- Detecting CXX compiler ABI info
+2026-12-21T22:17:27.5477709Z -- Detecting CXX compiler ABI info - done
+2026-12-21T22:17:27.5615532Z -- Check for working CXX compiler: C:/Program Files/Microsoft Visual Studio/18/Enterprise/VC/Tools/MSVC/14.52.37025/bin/Hostx64/x64/cl.exe - skipped
+2026-12-21T22:17:27.5619151Z -- Detecting CXX compile features
+2026-12-21T22:17:27.5625049Z -- Detecting CXX compile features - done
+2026-12-21T22:17:27.5659379Z -- Multi-configuration generator detected
+2026-12-21T22:17:27.6636443Z -- NEXORA testing enabled (assertions enabled per test target)
+2026-12-21T22:17:27.6636814Z -- ======================================
+2026-12-21T22:17:27.6637316Z --           NEXORA BUILD SYSTEM         
+2026-12-21T22:17:27.6637571Z -- ======================================
+2026-12-21T22:17:27.6637788Z -- Version       : 0.1.0
+2026-12-21T22:17:27.6637966Z -- C Standard    : C17
+2026-12-21T22:17:27.6638142Z -- C++ Standard  : C++20
+2026-12-21T22:17:27.6638404Z -- Build Type    : Debug
+2026-12-21T22:17:27.6638614Z -- Generator     : Visual Studio 18 2026
+2026-12-21T22:17:27.6638845Z -- C Compiler    : MSVC 19.52.37032.0
+2026-12-21T22:17:27.6639051Z -- C++ Compiler  : MSVC 19.52.37032.0
+2026-12-21T22:17:27.6639243Z -- Tests         : ON
+2026-12-21T22:17:27.6639440Z -- Sanitizers    : OFF
+2026-12-21T22:17:27.6639649Z -- ======================================
+2026-12-21T22:17:27.6659653Z -- NEXORA C Foundation configuration loaded
+2026-12-21T22:17:27.6668224Z -- NEXORA C Platform configuration loaded
+2026-12-21T22:17:27.6677922Z -- NEXORA C Filesystem configuration loaded
+2026-12-21T22:17:27.6697338Z -- NEXORA Diagnostics System configured
+2026-12-21T22:17:27.6726613Z -- NEXORA Runtime configuration loaded
+2026-12-21T22:17:27.6734560Z -- Configuring NEXORA Configuration tests
+2026-12-21T22:17:27.6749305Z -- Configuration tests configured: 20
+2026-12-21T22:17:27.6757957Z -- NEXORA Event System configuration loaded
+2026-12-21T22:17:27.7042336Z -- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+2026-12-21T22:17:28.5642905Z -- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Failed
+2026-12-21T22:17:28.5643476Z -- Looking for pthread_create in pthreads
+2026-12-21T22:17:29.0815194Z -- Looking for pthread_create in pthreads - not found
+2026-12-21T22:17:29.0816065Z -- Looking for pthread_create in pthread
+2026-12-21T22:17:29.5769585Z -- Looking for pthread_create in pthread - not found
+2026-12-21T22:17:29.6022174Z -- Found Threads: TRUE
+2026-12-21T22:17:29.6025049Z -- NEXORA Threading System configuration loaded
+2026-12-21T22:17:29.6036746Z -- NEXORA Task Scheduler configuration loaded
+2026-12-21T22:17:29.6063612Z -- NEXORA Memory Management configuration loaded
+2026-12-21T22:17:29.6090117Z -- NEXORA IPC configuration loaded
+2026-12-21T22:17:29.6099855Z -- NEXORA C++ Platform bridge configuration loaded
+2026-12-21T22:17:29.6109259Z -- NEXORA C++ Filesystem bridge configuration loaded
+2026-12-21T22:17:29.6138354Z -- NEXORA Cryptography foundation configuration loaded
+2026-12-21T22:17:31.3113613Z -- NEXORA CPython native bindings configured
+2026-12-21T22:17:31.3117607Z -- Configuring done (21.3s)
+2026-12-21T22:17:31.6723219Z -- Generating done (0.4s)
+2026-12-21T22:17:31.6731123Z -- Build files have been written to: D:/a/NEXORA/NEXORA/NEXORA/build
+2026-12-21T22:17:31.7680236Z ##[group]Run cmake --build NEXORA/build --config Debug --parallel
+2026-12-21T22:17:31.7680536Z [36;1mcmake --build NEXORA/build --config Debug --parallel[0m
+2026-12-21T22:17:31.7727753Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-21T22:17:31.7727957Z ##[endgroup]
+2026-12-21T22:17:32.0888077Z MSBuild version 18.13.1-1.26561.2+ed0dd0e9b for .NET Framework
+2026-12-21T22:17:32.1201261Z 
+2026-12-21T22:17:32.3858531Z   1>Checking Build System
+2026-12-21T22:17:32.6486206Z   Building Custom Rule D:/a/NEXORA/NEXORA/NEXORA/core/c/foundation/CMakeLists.txt
+2026-12-21T22:17:32.7471742Z   allocator.c
+2026-12-21T22:17:32.8894250Z   byte_buffer.c
+2026-12-21T22:17:32.9429890Z   string.c
+2026-12-21T22:17:32.9584908Z   utf8.c
+2026-12-21T22:17:32.9690450Z   path.c
+2026-12-21T22:17:32.9844858Z   Generating Code...
+2026-12-21T22:17:33.0953093Z   nexora_c_foundation.vcxproj -> D:\a\NEXORA\NEXORA\NEXORA\build\core\c\foundation\Debug\nexora_c_foundation.lib
+2026-12-21T22:17:33.1866205Z   Building Custom Rule D:/a/NEXORA/NEXORA/NEXORA/core/cpp/runtime/CMakeLists.txt
+2026-12-21T22:17:33.1866774Z   Building Custom Rule D:/a/NEXORA/NEXORA/NEXORA/core/c/filesystem/CMakeLists.txt
+2026-12-21T22:17:33.2980049Z   filesystem.c
+2026-12-21T22:17:33.3307719Z   runtime.cpp
+2026-12-21T22:17:33.4713517Z D:\a\NEXORA\NEXORA\NEXORA\core\c\filesystem\src\filesystem.c(67,12): warning C4996: 'fopen': This function or variable may be unsafe. Consider using fopen_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details. [D:\a\NEXORA\NEXORA\NEXORA\build\core\c\filesystem\nexora_c_filesystem.vcxproj]
+2026-12-21T22:17:33.4725776Z D:\a\NEXORA\NEXORA\NEXORA\core\c\filesystem\src\filesystem.c(128,12): warning C4996: 'fopen': This function or variable may be unsafe. Consider using fopen_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details. [D:\a\NEXORA\NEXORA\NEXORA\build\core\c\filesystem\nexora_c_filesystem.vcxproj]
+2026-12-21T22:17:33.5422162Z   nexora_c_filesystem.vcxproj -> D:\a\NEXORA\NEXORA\NEXORA\build\core\c\filesystem\Debug\nexora_c_filesystem.lib
+2026-12-21T22:17:36.1256212Z   c_api.cpp
+2026-12-21T22:17:37.4469009Z   Generating Code...
+2026-12-21T22:17:37.6279333Z   nexora_runtime.vcxproj -> D:\a\NEXORA\NEXORA\NEXORA\build\core\cpp\runtime\Debug\nexora_runtime.lib
+2026-12-21T22:17:37.6941763Z   Building Custom Rule D:/a/NEXORA/NEXORA/NEXORA/core/python/CMakeLists.txt
+2026-12-21T22:17:37.7936242Z   nexora_native.c
+2026-12-21T22:17:38.2839557Z      Creating library D:/a/NEXORA/NEXORA/NEXORA/build/core/python/Debug/_native.lib and object D:/a/NEXORA/NEXORA/NEXORA/build/core/python/Debug/_native.exp
+2026-12-21T22:17:38.3265814Z nexora_native.obj : error LNK2019: unresolved external symbol __imp__Py_NegativeRefcount referenced in function Py_DECREF [D:\a\NEXORA\NEXORA\NEXORA\build\core\python\nexora_python_native.vcxproj]
+2026-12-21T22:17:38.3266586Z nexora_native.obj : error LNK2019: unresolved external symbol __imp__Py_INCREF_IncRefTotal referenced in function Py_INCREF [D:\a\NEXORA\NEXORA\NEXORA\build\core\python\nexora_python_native.vcxproj]
+2026-12-21T22:17:38.3267479Z nexora_native.obj : error LNK2019: unresolved external symbol __imp__Py_DECREF_DecRefTotal referenced in function Py_DECREF [D:\a\NEXORA\NEXORA\NEXORA\build\core\python\nexora_python_native.vcxproj]
+2026-12-21T22:17:38.3366381Z D:\a\NEXORA\NEXORA\NEXORA\build\core\python\python\nexora\Debug\_native.cp315-win_amd64.pyd : fatal error LNK1120: 3 unresolved externals [D:\a\NEXORA\NEXORA\NEXORA\build\core\python\nexora_python_native.vcxproj]
+2026-12-21T22:17:38.5053404Z ##[error]Process completed with exit code 1.
+2026-12-21T22:17:38.5229117Z Post job cleanup.
+2026-12-21T22:17:38.6343953Z [command]"C:\Program Files\Git\bin\git.exe" version
+2026-12-21T22:17:38.6592985Z git version 2.56.1.windows.2
+2026-12-21T22:17:38.6644168Z Temporarily overriding HOME='D:\a\_temp\d2d9f25f-4575-4104-ae76-4ebfbcfc4efc' before making global git config changes
+2026-12-21T22:17:38.6644713Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-21T22:17:38.6651882Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\NEXORA\NEXORA
+2026-12-21T22:17:38.6935105Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-21T22:17:38.7262593Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-21T22:17:39.1679124Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-21T22:17:39.1917827Z http.https://github.com/.extraheader
+2026-12-21T22:17:39.1957860Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset-all http.https://github.com/.extraheader
+2026-12-21T22:17:39.2242214Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-21T22:17:39.6627898Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-21T22:17:39.6903574Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-21T22:17:40.1336227Z Cleaning up orphan processes
+2026-12-21T22:17:40.1563696Z Terminate orphan process: pid (7972) (vctip)
+2026-12-21T22:17:40.1622288Z Terminate orphan process: pid (3128) (MSBuild)
+2026-12-21T22:17:40.1666561Z Terminate orphan process: pid (5268) (conhost)
+2026-12-21T22:17:40.1699502Z Terminate orphan process: pid (1224) (MSBuild)
+2026-12-21T22:17:40.1742275Z Terminate orphan process: pid (8736) (conhost)
+2026-12-21T22:17:40.1797792Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

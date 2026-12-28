@@ -1,0 +1,15 @@
+… [26 lines elided] …
+"C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\bin\Hostx64\x64\cl.exe"  /nologo /TP -DCPUINFO_SUPPORTED_PLATFORM=1 -DCRT_SECURE_NO_DEPRECATE -DENABLE_OPENGL -DENABLE_VULKAN -DRYML_MACRO -DUNICODE -D_CRT_NONSTDC_NO_WARNINGS -D_CRT_SECURE_NO_WARNINGS -D_HAS_EXCEPTIONS=0 -D_ITERATOR_DEBUG_LEVEL=0 -D_M_X86=1 -D_SCL_SECURE_NO_WARNINGS -D_UNICODE -D__SSE4_1__=1 -ID:\a\pcsx2\pcsx2\common\..\3rdparty\include -ID:\a\pcsx2\pcsx2\common\.. -ID:\a\pcsx2\pcsx2\3rdparty\winwil\include -ID:\a\pcsx2\pcsx2\3rdparty\cpuinfo\include -ID:\a\pcsx2\pcsx2\3rdparty\fmt\include -ID:\a\pcsx2\pcsx2\3rdparty\fast_float\include -external:ID:\a\pcsx2\pcsx2\deps\include -external:W0 /DWIN32 /D_WINDOWS  -DFMT_USE_EXCEPTIONS=0 -DFMT_USE_RTTI=0 /O2 /Ob2 /DNDEBUG -std:c++20 -MD /GL /Zc:externConstexpr /Zc:__cplusplus /permissive- /Zc:preprocessor /Zo /utf-8 /Zi /YuD:/a/pcsx2/pcsx2/build/common/CMakeFiles/common.dir/cmake_pch.hxx /FpD:/a/pcsx2/pcsx2/build/common/CMakeFiles/common.dir/.//cmake_pch.cxx.pch /FID:/a/pcsx2/pcsx2/build/common/CMakeFiles/common.dir/cmake_pch.hxx /showIncludes /Focommon\CMakeFiles\common.dir\HTTPDownloaderWinHTTP.cpp.obj /Fdcommon\CMakeFiles\common.dir\common.pdb /FS -c D:\a\pcsx2\pcsx2\common\HTTPDownloaderWinHTTP.cpp
+D:\a\pcsx2\pcsx2\common/HTTPDownloaderWinHTTP.h(20): error C2555: 'HTTPDownloaderWinHttp::WaitForEvent': overriding virtual function return type differs and is not covariant from 'HTTPDownloader::WaitForEvent'
+D:\a\pcsx2\pcsx2\common/HTTPDownloader.h(80): note: see declaration of 'HTTPDownloader::WaitForEvent'
+D:\a\pcsx2\pcsx2\common\HTTPDownloaderWinHTTP.cpp(32): error C2672: 'std::make_unique': no matching overloaded function found
+C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\include\memory(3680): note: could be 'void std::make_unique(_Types ...)'
+… [9 lines elided] …
+D:\a\pcsx2\pcsx2\common\HTTPDownloaderWinHTTP.cpp(32): note: '__formal=0'
+D:\a\pcsx2\pcsx2\common\HTTPDownloaderWinHTTP.cpp(32): error C2512: 'std::unique_ptr<HTTPDownloaderWinHttp,std::default_delete<HTTPDownloaderWinHttp>>::unique_ptr': no appropriate default constructor available
+C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\include\memory(3427): note: could be 'std::unique_ptr<HTTPDownloaderWinHttp,std::default_delete<HTTPDownloaderWinHttp>>::unique_ptr(std::unique_ptr<_Ux,_Dx> &&) noexcept'
+… [24 lines elided] …
+D:\a\pcsx2\pcsx2\common\HTTPDownloaderWinHTTP.cpp(32): note: while trying to match the argument list '()'
+D:\a\pcsx2\pcsx2\common\HTTPDownloaderWinHTTP.cpp(36): error C2440: 'return': cannot convert from 'std::unique_ptr<HTTPDownloaderWinHttp,std::default_delete<HTTPDownloaderWinHttp>>' to 'std::unique_ptr<HTTPDownloader,std::default_delete<HTTPDownloader>>'
+D:\a\pcsx2\pcsx2\common\HTTPDownloaderWinHTTP.cpp(36): note: No user-defined-conversion operator available that can perform this conversion, or the operator cannot be called
+… [7 lines elided] …

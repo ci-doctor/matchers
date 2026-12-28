@@ -1,0 +1,163 @@
+﻿2026-12-23T09:05:09.1943898Z Current runner version: '2.338.2'
+2026-12-23T09:05:09.1976891Z ##[group]Runner Image Provisioner
+2026-12-23T09:05:09.1977921Z Hosted Compute Agent
+2026-12-23T09:05:09.1978516Z Version: 20261207.648
+2026-12-23T09:05:09.1979132Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+2026-12-23T09:05:09.1979948Z Build Date: 2026-12-07T12:11:09Z
+2026-12-23T09:05:09.1981059Z Worker ID: {bd293469-3079-4eb4-a345-7f5d3663b176}
+2026-12-23T09:05:09.1981801Z Region: eastus2
+2026-12-23T09:05:09.1982349Z Cloud: Azure
+2026-12-23T09:05:09.1982875Z ##[endgroup]
+2026-12-23T09:05:09.1984301Z ##[group]Operating System
+2026-12-23T09:05:09.1984901Z Ubuntu
+2026-12-23T09:05:09.1985474Z 26.04.1
+2026-12-23T09:05:09.1985994Z LTS
+2026-12-23T09:05:16.7949626Z ##[group]Run set -euo pipefail
+2026-12-23T09:05:16.7950105Z [36;1mset -euo pipefail[0m
+2026-12-23T09:05:16.7950683Z [36;1mread -ra arguments <<<"$ARGS"[0m
+2026-12-23T09:05:16.7951261Z [36;1m"$GITHUB_ACTION_PATH/../tools/cooled_prek.py" ${arguments[@]+"${arguments[@]}"}[0m
+2026-12-23T09:05:16.7976152Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-23T09:05:16.7976675Z env:
+2026-12-23T09:05:16.7977241Z   UV_PYTHON_INSTALL_DIR: /home/runner/work/_temp/uv-python-dir
+2026-12-23T09:05:16.7977711Z   UV_PYTHON: 3.15
+2026-12-23T09:05:16.7978119Z   ARGS: run --all-files --show-diff-on-failure
+2026-12-23T09:05:16.7978528Z ##[endgroup]
+2026-12-23T09:05:44.4373508Z   100 +     if len(entry_types) == 2 and entry_types[1] is Ellipsis:
+2026-12-23T09:05:44.4373966Z   101 |         for item in val:
+2026-12-23T09:05:44.4374454Z   --------------------------------------------------------------------------------
+2026-12-23T09:05:44.4375028Z   149 |     return f"{_describe(val)} is not of type {of_type.__name__!r}" if fail else ""
+2026-12-23T09:05:44.4375578Z       -
+2026-12-23T09:05:44.4375879Z       -
+2026-12-23T09:05:44.4376236Z       - _VARIADIC_TUPLE_ARGS_LEN = 2
+2026-12-23T09:05:44.4376615Z   150 |
+2026-12-23T09:05:44.4376914Z       |
+2026-12-23T09:05:44.4377319Z   note: This is an unsafe fix and may change runtime behavior
+2026-12-23T09:05:44.4377620Z 
+2026-12-23T09:05:44.4377882Z   missing-final: `_VARIADIC_TUPLE_ARGS_LEN` is never reassigned; annotate it `Final`
+2026-12-23T09:05:44.4378527Z      --> src/tox/config/loader/toml/_validate.py:152:1
+2026-12-23T09:05:44.4378923Z       |
+2026-12-23T09:05:44.4379232Z   152 | _VARIADIC_TUPLE_ARGS_LEN = 2
+2026-12-23T09:05:44.4379640Z       | ^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-23T09:05:44.4380085Z   help: Annotate `_VARIADIC_TUPLE_ARGS_LEN` with `Final`
+2026-12-23T09:05:44.4380723Z       |
+2026-12-23T09:05:44.4381040Z   14  |     Any,
+2026-12-23T09:05:44.4381348Z       -     Literal,
+2026-12-23T09:05:44.4381737Z   15  +     Final, Literal,
+2026-12-23T09:05:44.4382153Z   16  |     TypeVar,
+2026-12-23T09:05:44.4382582Z   --------------------------------------------------------------------------------
+2026-12-23T09:05:44.4383016Z   151 |
+2026-12-23T09:05:44.4383498Z       - _VARIADIC_TUPLE_ARGS_LEN = 2
+2026-12-23T09:05:44.4383917Z   152 + _VARIADIC_TUPLE_ARGS_LEN: Final[int] = 2
+2026-12-23T09:05:44.4384325Z   153 |
+2026-12-23T09:05:44.4384638Z       |
+2026-12-23T09:05:44.4384998Z   note: This is an unsafe fix and may change runtime behavior
+2026-12-23T09:05:44.4385304Z 
+2026-12-23T09:05:44.4385647Z   suppression-without-reason: Suppression comment gives no reason; add one after the codes
+2026-12-23T09:05:44.4386235Z    --> tests/config/loader/toml/test__validate.py:8:56
+2026-12-23T09:05:44.4386663Z     |
+2026-12-23T09:05:44.4387042Z   6 | import pytest
+2026-12-23T09:05:44.4387361Z   7 |
+2026-12-23T09:05:44.4387847Z   8 | from tox.config.loader.toml._validate import validate  # ruff: ignore[import-private-name]
+2026-12-23T09:05:44.4388452Z     |                                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-23T09:05:44.4388777Z 
+2026-12-23T09:05:44.4389085Z   suppression-without-reason: Suppression comment gives no reason; add one after the codes
+2026-12-23T09:05:44.4389690Z     --> tests/config/loader/toml/test__validate.py:12:58
+2026-12-23T09:05:44.4390192Z      |
+2026-12-23T09:05:44.4390721Z   11 | def test_validate_set_and_frozenset() -> None:
+2026-12-23T09:05:44.4391274Z   12 |     assert validate({"a", "b"}, set[str]) == {"a", "b"}  # type: ignore[arg-type]
+2026-12-23T09:05:44.4391778Z      |                                                          ^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-23T09:05:44.4392446Z   13 |     assert validate(frozenset({"a"}), frozenset[str]) == frozenset({"a"})  # type: ignore[arg-type]
+2026-12-23T09:05:44.4392968Z      |
+2026-12-23T09:05:44.4393160Z 
+2026-12-23T09:05:44.4393466Z   suppression-without-reason: Suppression comment gives no reason; add one after the codes
+2026-12-23T09:05:44.4394064Z     --> tests/config/loader/toml/test__validate.py:13:76
+2026-12-23T09:05:44.4394503Z      |
+2026-12-23T09:05:44.4394866Z   11 | def test_validate_set_and_frozenset() -> None:
+2026-12-23T09:05:44.4395370Z   12 |     assert validate({"a", "b"}, set[str]) == {"a", "b"}  # type: ignore[arg-type]
+2026-12-23T09:05:44.4396089Z   13 |     assert validate(frozenset({"a"}), frozenset[str]) == frozenset({"a"})  # type: ignore[arg-type]
+2026-12-23T09:05:44.4396687Z      |                                                                            ^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-23T09:05:44.4397235Z   14 |
+2026-12-23T09:05:44.4397610Z   15 |     with pytest.raises(TypeError, match="is not set"):
+2026-12-23T09:05:44.4398043Z      |
+2026-12-23T09:05:44.4398213Z 
+2026-12-23T09:05:44.4402777Z     --> tests/config/loader/toml/test__validate.py:22:65
+2026-12-23T09:05:44.4403154Z      |
+2026-12-23T09:05:44.4403624Z   21 | def test_validate_tuple() -> None:
+2026-12-23T09:05:44.4404138Z   22 |     assert validate(("a", "b"), tuple[str, ...]) == ("a", "b")  # type: ignore[arg-type]
+2026-12-23T09:05:44.4404710Z      |                                                                 ^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-23T09:05:44.4405235Z   23 |     assert validate((1, "a"), tuple[int, str]) == (1, "a")  # type: ignore[arg-type]
+2026-12-23T09:05:44.4405779Z      |
+2026-12-23T09:05:44.4405936Z 
+2026-12-23T09:05:44.4406351Z   suppression-without-reason: Suppression comment gives no reason; add one after the codes
+2026-12-23T09:05:44.4406920Z     --> tests/config/loader/toml/test__validate.py:23:61
+2026-12-23T09:05:44.4407364Z      |
+2026-12-23T09:05:44.4407690Z   21 | def test_validate_tuple() -> None:
+2026-12-23T09:05:44.4408215Z   22 |     assert validate(("a", "b"), tuple[str, ...]) == ("a", "b")  # type: ignore[arg-type]
+2026-12-23T09:05:44.4408825Z   23 |     assert validate((1, "a"), tuple[int, str]) == (1, "a")  # type: ignore[arg-type]
+2026-12-23T09:05:44.4409366Z      |                                                             ^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-23T09:05:44.4409816Z   24 |
+2026-12-23T09:05:44.4410209Z   25 |     with pytest.raises(TypeError, match="is not tuple"):
+2026-12-23T09:05:44.4410762Z      |
+2026-12-23T09:05:44.4410957Z 
+2026-12-23T09:05:44.4411270Z   suppression-without-reason: Suppression comment gives no reason; add one after the codes
+2026-12-23T09:05:44.4411827Z     --> tests/config/loader/toml/test__validate.py:28:42
+2026-12-23T09:05:44.4412256Z      |
+2026-12-23T09:05:44.4412658Z   26 |         validate(["a"], tuple[str, ...])
+2026-12-23T09:05:44.4413145Z   27 |     with pytest.raises(TypeError, match="does not have length 2"):
+2026-12-23T09:05:44.4413659Z   28 |         validate((1,), tuple[int, str])  # type: ignore[arg-type]
+2026-12-23T09:05:44.4414230Z      |                                          ^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-23T09:05:44.4414822Z   29 |     with pytest.raises(TypeError, match="is not of type 'str'"):
+2026-12-23T09:05:44.4415370Z   30 |         validate((1, 2), tuple[int, str])  # type: ignore[arg-type]
+2026-12-23T09:05:44.4415858Z      |
+2026-12-23T09:05:44.4415998Z 
+2026-12-23T09:05:44.4416324Z   suppression-without-reason: Suppression comment gives no reason; add one after the codes
+2026-12-23T09:05:44.4416898Z     --> tests/config/loader/toml/test__validate.py:30:44
+2026-12-23T09:05:44.4417375Z      |
+2026-12-23T09:05:44.4417725Z   28 |         validate((1,), tuple[int, str])  # type: ignore[arg-type]
+2026-12-23T09:05:44.4418277Z   29 |     with pytest.raises(TypeError, match="is not of type 'str'"):
+2026-12-23T09:05:44.4418785Z   30 |         validate((1, 2), tuple[int, str])  # type: ignore[arg-type]
+2026-12-23T09:05:44.4419306Z      |                                            ^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-23T09:05:44.4419909Z 
+2026-12-23T09:05:44.4420275Z   imprecise-annotation: `Any` accepts any value and turns off type checking for it; use a precise type
+2026-12-23T09:05:44.4421071Z     --> tests/config/loader/toml/test__validate.py:34:13
+2026-12-23T09:05:44.4421568Z      |
+2026-12-23T09:05:44.4421946Z   33 | def test_validate_other_parameterized_generic() -> None:
+2026-12-23T09:05:44.4422514Z   34 |     result: Any = validate(["a"], Sequence[str])  # type: ignore[type-abstract]
+2026-12-23T09:05:44.4423032Z      |             ^^^
+2026-12-23T09:05:44.4423427Z   35 |     assert result == ["a"]
+2026-12-23T09:05:44.4423793Z      |
+2026-12-23T09:05:44.4423934Z 
+2026-12-23T09:05:44.4424273Z   suppression-without-reason: Suppression comment gives no reason; add one after the codes
+2026-12-23T09:05:44.4424918Z     --> tests/config/loader/toml/test__validate.py:34:51
+2026-12-23T09:05:44.4425355Z      |
+2026-12-23T09:05:44.4425727Z   33 | def test_validate_other_parameterized_generic() -> None:
+2026-12-23T09:05:44.4426268Z   34 |     result: Any = validate(["a"], Sequence[str])  # type: ignore[type-abstract]
+2026-12-23T09:05:44.4426791Z      |                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-23T09:05:44.4427395Z   35 |     assert result == ["a"]
+2026-12-23T09:05:44.4427749Z      |
+2026-12-23T09:05:44.4427911Z 
+2026-12-23T09:05:44.4428219Z   suppression-without-reason: Suppression comment gives no reason; add one after the codes
+2026-12-23T09:05:44.4428911Z     --> tests/config/loader/toml/test__validate.py:38:39
+2026-12-23T09:05:44.4429378Z      |
+2026-12-23T09:05:44.4429968Z   37 |     with pytest.raises(TypeError, match="is not of type 'Sequence'"):
+2026-12-23T09:05:44.4431292Z   38 |         validate(123, Sequence[str])  # type: ignore[type-abstract]
+2026-12-23T09:05:44.4432039Z      |                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-23T09:05:44.4432388Z 
+2026-12-23T09:05:44.4432601Z   Found 17 errors.
+2026-12-23T09:05:44.4433183Z   2 unsafe fixes available with `--fix --unsafe-fixes`.
+2026-12-23T09:05:44.5112470Z ruff format..............................................................Passed
+2026-12-23T09:05:45.1544613Z Validate GitHub Workflows................................................Passed
+2026-12-23T09:05:45.1639165Z ##[error]Process completed with exit code 1.
+2026-12-23T09:05:45.2811328Z Temporarily overriding HOME='/home/runner/work/_temp/b6281527-9c96-4032-920b-d3d01d3050bf' before making global git config changes
+2026-12-23T09:05:45.2812895Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-23T09:05:45.2816432Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/tox/tox
+2026-12-23T09:05:45.2857793Z Removing SSH command configuration
+2026-12-23T09:05:45.2863657Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-23T09:05:45.2905929Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-23T09:05:45.3199150Z Removing HTTP extra header
+2026-12-23T09:05:45.3205910Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-23T09:05:45.3273054Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-23T09:05:45.3557539Z Removing includeIf entries pointing to credentials config files
+2026-12-23T09:05:45.3564314Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-23T09:05:45.3605770Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-23T09:05:45.4053809Z Cleaning up orphan processes

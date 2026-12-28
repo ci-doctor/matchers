@@ -1,8 +1,18 @@
 schema: 1
 id: terraform
 description: >-
-  Terraform's (or OpenTofu's) boxed `Error:` and the `on main.tf line 12` it points at - a
+  Terraform's (or OpenTofu's) `Error:` (boxed, or plain with -no-color under setup-terraform) and the `on main.tf line 12` it points at - a
   provider refusing a change, or invalid configuration.
 tags: [iac]
-match: {regex: '^\s*│\s*Error: '}
-window: {after: 12}
+variants:
+  boxed:
+    match: {regex: '^\s*│ Error: '}
+    window: {until: {regex: '^\s*╵'}, max_lines: 40}
+  plain:
+    match:
+      all:
+        - regex: '^Error: '
+        - followed_by: {regex: '^(##\[error\])?Terraform exited with code \d', within: 100}
+    window:
+      while: {not: {regex: '^(##\[error\]|Error: |Warning: |─)'}}
+      max_lines: 20

@@ -1,0 +1,456 @@
+2026-12-23T23:02:22.4032332Z Current runner version: '2.338.2'
+2026-12-23T23:02:22.4291531Z ##[group]Runner Image Provisioner
+2026-12-23T23:02:22.4292494Z Hosted Compute Agent
+2026-12-23T23:02:22.4293143Z Version: 20261207.648
+2026-12-23T23:02:22.4293792Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+2026-12-23T23:02:22.4294541Z Build Date: 2026-12-07T12:11:09Z
+2026-12-23T23:02:22.4295158Z Worker ID: {5890cfa2-664a-46c7-b498-1f21b0d691e7}
+2026-12-23T23:02:22.4295828Z Region: eastus2
+2026-12-23T23:02:22.4296322Z Cloud: Azure
+2026-12-23T23:02:22.4296804Z ##[endgroup]
+2026-12-23T23:02:22.4298144Z ##[group]Operating System
+2026-12-23T23:02:22.4298759Z Microsoft Windows Server 2025
+2026-12-23T23:02:22.4299347Z 10.0.26100
+2026-12-23T23:02:22.4299874Z Datacenter
+2026-12-23T23:02:22.4300346Z ##[endgroup]
+2026-12-23T23:02:22.4300880Z ##[group]Runner Image
+2026-12-23T23:02:22.4301416Z Image: windows-2025-vs2026
+2026-12-23T23:02:22.4301980Z Version: 20261213.340.1
+2026-12-23T23:02:22.4303463Z Included Software: https://github.com/actions/runner-images/blob/win25-vs2026/20261213.340/images/windows/Windows2025-VS2026-Readme.md
+2026-12-23T23:02:22.4305377Z Image Release: https://github.com/actions/runner-images/releases/tag/win25-vs2026%2F20261213.340
+2026-12-23T23:02:22.4306586Z ##[endgroup]
+2026-12-23T23:02:22.4307669Z ##[group]GITHUB_TOKEN Permissions
+2026-12-23T23:02:22.4309518Z Contents: read
+2026-12-23T23:02:22.4310101Z Metadata: read
+2026-12-23T23:02:22.4310603Z ##[endgroup]
+2026-12-23T23:02:25.3472634Z ##[endgroup]
+2026-12-23T23:02:25.3473869Z Complete job name: run (graphdriver, external) / integration-test (graphdriver, containerd, ./...)
+2026-12-23T23:02:25.7672083Z ##[group]Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+2026-12-23T23:02:25.7697314Z ##[endgroup]
+2026-12-23T23:02:26.7256188Z ##[endgroup]
+2026-12-23T23:02:26.8309251Z ##[endgroup]
+2026-12-23T23:02:27.2039804Z ##[endgroup]
+2026-12-23T23:02:27.2416818Z ##[endgroup]
+2026-12-23T23:02:30.8675173Z ##[endgroup]
+2026-12-23T23:02:32.4563271Z ##[endgroup]
+2026-12-23T23:02:32.4566076Z ##[endgroup]
+2026-12-23T23:02:37.0954081Z ##[endgroup]
+2026-12-23T23:02:37.2362204Z ##[group]Run actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5
+2026-12-23T23:02:37.2371713Z ##[endgroup]
+2026-12-23T23:02:37.3957145Z ##[endgroup]
+2026-12-23T23:02:43.0255258Z ##[endgroup]
+2026-12-23T23:02:43.0548445Z ##[group]Run New-Item -ItemType Directory -Force -Path bundles -ErrorAction Continue
+2026-12-23T23:02:43.1374681Z ##[endgroup]
+2026-12-23T23:02:48.9678741Z ##[group]Run Get-ChildItem Env: | Out-String
+2026-12-23T23:02:48.9756063Z ##[endgroup]
+2026-12-23T23:02:49.4872296Z ##[group]Run actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+2026-12-23T23:02:49.4878406Z ##[endgroup]
+2026-12-23T23:02:53.6140451Z ##[group]Run New-Item -ItemType "directory" -Path "bundles" -ErrorAction SilentlyContinue
+2026-12-23T23:02:53.6226153Z ##[endgroup]
+2026-12-23T23:02:54.2078060Z ##[group]Run ./.github/actions/setup-windows-test-daemon
+2026-12-23T23:02:54.2084123Z ##[endgroup]
+2026-12-23T23:02:54.2292495Z ##[group]Run if (Get-Service docker -ErrorAction SilentlyContinue) {
+2026-12-23T23:02:54.2377012Z ##[endgroup]
+2026-12-23T23:02:56.9930712Z ##[group]Run Write-Host "Creating service"
+2026-12-23T23:02:57.0108134Z ##[endgroup]
+2026-12-23T23:02:58.8332413Z ##[group]Run $tries=20
+2026-12-23T23:02:58.8419340Z ##[endgroup]
+2026-12-23T23:02:59.3896821Z ##[group]Run & "D:\a\moby\moby\out\docker" info
+2026-12-23T23:02:59.4041365Z ##[endgroup]
+2026-12-23T23:03:05.3706560Z ##[group]Run $maxRetries = 5
+2026-12-23T23:03:05.3797422Z ##[endgroup]
+2026-12-23T23:09:28.1621718Z ##[group]Run & "D:\a\moby\moby\out\docker" images
+2026-12-23T23:09:28.1713636Z ##[endgroup]
+2026-12-23T23:09:28.6398421Z ##[group]Run .\hack\make.ps1 -TestIntegration
+2026-12-23T23:09:28.6485647Z ##[endgroup]
+2026-12-23T23:10:50.5622754Z ##[endgroup]
+2026-12-23T23:13:48.2385940Z ##[endgroup]
+2026-12-23T23:13:51.4376401Z ##[endgroup]
+2026-12-23T23:13:55.2650990Z ##[endgroup]
+2026-12-23T23:13:59.8059791Z ##[endgroup]
+2026-12-23T23:14:04.9070956Z ##[endgroup]
+2026-12-23T23:14:13.6145739Z ##[endgroup]
+2026-12-23T23:14:13.6147760Z ##[endgroup]
+2026-12-23T23:14:16.4853574Z ##[endgroup]
+2026-12-23T23:15:00.9125026Z ##[endgroup]
+2026-12-23T23:15:16.7713343Z ##[endgroup]
+2026-12-23T23:15:16.7715368Z ##[endgroup]
+2026-12-23T23:15:16.7718205Z ##[endgroup]
+2026-12-23T23:15:17.4500375Z ##[endgroup]
+2026-12-23T23:15:17.4516654Z ##[endgroup]
+2026-12-23T23:15:17.5100348Z ##[endgroup]
+2026-12-23T23:15:18.7391727Z ##[endgroup]
+2026-12-23T23:15:59.1422071Z ##[endgroup]
+2026-12-23T23:15:59.1437464Z ##[endgroup]
+2026-12-23T23:16:00.5288340Z ##[endgroup]
+2026-12-23T23:16:00.5296222Z ##[endgroup]
+2026-12-23T23:16:04.9190742Z ##[endgroup]
+2026-12-23T23:16:04.9197837Z ##[endgroup]
+2026-12-23T23:16:04.9207653Z ##[endgroup]
+2026-12-23T23:16:04.9216263Z ##[endgroup]
+2026-12-23T23:16:04.9224784Z ##[endgroup]
+2026-12-23T23:16:04.9234690Z ##[endgroup]
+2026-12-23T23:16:10.9779682Z ##[endgroup]
+2026-12-23T23:16:10.9782641Z ##[endgroup]
+2026-12-23T23:16:10.9789325Z ##[endgroup]
+2026-12-23T23:16:10.9799200Z ##[endgroup]
+2026-12-23T23:16:10.9806034Z ##[endgroup]
+2026-12-23T23:16:10.9811334Z ##[endgroup]
+2026-12-23T23:16:10.9931875Z ##[endgroup]
+2026-12-23T23:16:57.1812777Z ##[endgroup]
+2026-12-23T23:16:58.9246926Z ##[endgroup]
+2026-12-23T23:16:59.5593981Z ##[endgroup]
+2026-12-23T23:16:59.5605715Z ##[endgroup]
+2026-12-23T23:16:59.5618444Z ##[endgroup]
+2026-12-23T23:17:00.9545256Z ##[endgroup]
+2026-12-23T23:17:00.9672290Z ##[endgroup]
+2026-12-23T23:17:00.9683732Z ##[endgroup]
+2026-12-23T23:17:00.9695160Z ##[endgroup]
+2026-12-23T23:17:00.9871133Z ##[endgroup]
+2026-12-23T23:17:01.0255412Z ##[endgroup]
+2026-12-23T23:17:01.0270228Z ##[endgroup]
+2026-12-23T23:17:01.0317254Z ##[endgroup]
+2026-12-23T23:17:01.9482283Z ##[endgroup]
+2026-12-23T23:17:06.5823984Z ##[endgroup]
+2026-12-23T23:17:06.5826642Z ##[endgroup]
+2026-12-23T23:17:06.5829587Z ##[endgroup]
+2026-12-23T23:17:07.2180210Z ##[endgroup]
+2026-12-23T23:17:07.3636768Z ##[endgroup]
+2026-12-23T23:17:07.8028569Z ##[endgroup]
+2026-12-23T23:17:18.9530878Z ##[endgroup]
+2026-12-23T23:17:18.9534693Z ##[endgroup]
+2026-12-23T23:17:18.9537294Z ##[endgroup]
+2026-12-23T23:17:18.9544506Z ##[endgroup]
+2026-12-23T23:17:26.4876686Z ##[endgroup]
+2026-12-23T23:17:28.1389053Z ##[endgroup]
+2026-12-23T23:17:28.1397526Z ##[endgroup]
+2026-12-23T23:17:28.1398516Z ##[group][33mSKIP[0m integration/container.TestExportContainerAndImportImage (0.00s)
+2026-12-23T23:17:28.1399530Z     export_test.go:21: testEnv.DaemonInfo.OSType == "windows"
+2026-12-23T23:17:28.1399985Z 
+2026-12-23T23:17:28.1400362Z ##[endgroup]
+2026-12-23T23:17:28.1402880Z ##[group][33mSKIP[0m integration/container.TestExportContainerAfterDaemonRestart (0.00s)
+2026-12-23T23:17:28.1403987Z     export_test.go:59: testEnv.DaemonInfo.OSType == "windows"
+2026-12-23T23:17:28.1404441Z 
+2026-12-23T23:17:28.1404803Z ##[endgroup]
+2026-12-23T23:17:28.1410201Z ##[group][33mSKIP[0m integration/container.TestHealthCheckWorkdir (0.00s)
+2026-12-23T23:17:28.1411228Z     health_test.go:21: testEnv.DaemonInfo.OSType == "windows": FIXME
+2026-12-23T23:17:28.1411717Z 
+2026-12-23T23:17:28.1412075Z ##[endgroup]
+2026-12-23T23:17:28.1416539Z ##[group][33mSKIP[0m integration/container.TestHealthKillContainer (0.00s)
+2026-12-23T23:17:28.1418031Z     health_test.go:39: testEnv.DaemonInfo.OSType == "windows": Windows only supports SIGKILL and SIGTERM? See https://github.com/moby/moby/issues/39574
+2026-12-23T23:17:28.1418669Z 
+2026-12-23T23:17:28.1419439Z ##[endgroup]
+2026-12-23T23:17:33.0240792Z   [32mPASS[0m integration/container.TestHealthCheckProcessKilled (4.88s)
+2026-12-23T23:17:33.0259258Z ##[group][33mSKIP[0m integration/container.TestHealthStartInterval (0.00s)
+2026-12-23T23:17:33.0260815Z     health_test.go:125: testEnv.DaemonInfo.OSType == "windows": The shell commands used in the test healthcheck do not work on Windows
+2026-12-23T23:17:33.0261706Z 
+2026-12-23T23:17:33.0262083Z ##[endgroup]
+2026-12-23T23:17:33.0268321Z ##[group][33mSKIP[0m integration/container.TestHealthCheckUmask (0.00s)
+2026-12-23T23:17:33.0270031Z     health_test.go:221: testEnv.DaemonInfo.OSType == "windows": Windows does not support umask
+2026-12-23T23:17:33.0271282Z 
+2026-12-23T23:17:33.0272312Z ##[endgroup]
+2026-12-23T23:17:33.5044306Z   [32mPASS[0m integration/container.TestInspectAnnotations (0.48s)
+2026-12-23T23:17:34.0004566Z   [32mPASS[0m integration/container.TestNetworkAliasesAreEmpty/nat (0.49s)
+2026-12-23T23:17:34.5030909Z ##[endgroup]
+2026-12-23T23:17:35.0097279Z ##[endgroup]
+2026-12-23T23:18:47.2469299Z   [32mPASS[0m integration/container.TestWindowsProcessIsolationResourceConstraints/CPU_limit_(NanoCPUs)_constraint (4.73s)
+2026-12-23T23:18:51.9760279Z   [32mPASS[0m integration/container.TestWindowsProcessIsolationResourceConstraints/Memory_limit_constraint (4.73s)
+2026-12-23T23:18:56.7200704Z   [32mPASS[0m integration/container.TestWindowsProcessIsolationResourceConstraints/CPU_count_constraint (4.74s)
+2026-12-23T23:18:56.7263493Z   [32mPASS[0m integration/container.TestWindowsProcessIsolationResourceConstraints (18.82s)
+2026-12-23T23:19:01.4248241Z   [32mPASS[0m integration/container.TestWindowsProcessIsolationVolumeMount (4.70s)
+2026-12-23T23:19:09.1241836Z   [32mPASS[0m integration/container.TestWindowsHyperVIsolationResourceLimits (7.70s)
+2026-12-23T23:19:13.7336156Z   [32mPASS[0m integration/container.TestKillContainerInvalidSignal (4.61s)
+2026-12-23T23:19:17.3702669Z   [32mPASS[0m integration/container.TestKillContainer/no_signal (3.63s)
+2026-12-23T23:19:17.3708304Z ##[group][33mSKIP[0m integration/container.TestKillContainer/non_killing_signal (0.00s)
+2026-12-23T23:19:17.3711288Z     kill_test.go:84: testEnv.DaemonInfo.OSType == tc.skipOs: Windows does not support SIGWINCH
+2026-12-23T23:19:17.3711976Z 
+2026-12-23T23:19:17.3712870Z ##[endgroup]
+2026-12-23T23:19:22.0033732Z   [32mPASS[0m integration/container.TestKillContainer/killing_signal (4.63s)
+2026-12-23T23:19:26.5481878Z   [32mPASS[0m integration/container.TestKillContainer/SIGKILL (4.54s)
+2026-12-23T23:19:26.6090710Z   [32mPASS[0m integration/container.TestKillContainer (12.88s)
+2026-12-23T23:19:30.2258606Z   [32mPASS[0m integration/container.TestKillWithStopSignalAndRestartPolicies/same-signal-disables-restart-policy (3.61s)
+2026-12-23T23:19:33.1252925Z   [32mPASS[0m integration/container.TestKillWithStopSignalAndRestartPolicies/different-signal-keep-restart-policy (2.76s)
+2026-12-23T23:19:38.0202206Z   [32mPASS[0m integration/container.TestKillWithStopSignalAndRestartPolicies/default-signal-disables-restart-policy (5.03s)
+2026-12-23T23:19:39.0114340Z   [32mPASS[0m integration/container.TestKillWithStopSignalAndRestartPolicies (12.40s)
+2026-12-23T23:19:39.4895677Z   [32mPASS[0m integration/container.TestKillStoppedContainer (0.48s)
+2026-12-23T23:19:39.4898940Z ##[group][33mSKIP[0m integration/container.TestKillDifferentUserContainer (0.00s)
+2026-12-23T23:19:39.4900017Z     kill_test.go:167: testEnv.DaemonInfo.OSType == "windows": User containers (container.Config.User) are not yet supported on "windows" platform
+2026-12-23T23:19:39.4900579Z 
+2026-12-23T23:19:39.4901899Z ##[endgroup]
+2026-12-23T23:19:39.4905082Z ##[group][33mSKIP[0m integration/container.TestInspectOomKilledTrue (0.00s)
+2026-12-23T23:19:39.4906189Z     kill_test.go:182: testEnv.DaemonInfo.OSType == "windows"
+2026-12-23T23:19:39.4906687Z 
+2026-12-23T23:19:39.4907176Z ##[endgroup]
+2026-12-23T23:19:39.4915772Z ##[endgroup]
+2026-12-23T23:20:13.3864635Z ##[endgroup]
+2026-12-23T23:20:13.3871823Z ##[endgroup]
+2026-12-23T23:20:24.5181047Z ##[endgroup]
+2026-12-23T23:20:25.2900800Z ##[endgroup]
+2026-12-23T23:20:29.5892280Z ##[endgroup]
+2026-12-23T23:20:36.3239292Z ##[endgroup]
+2026-12-23T23:20:36.7047228Z ##[endgroup]
+2026-12-23T23:20:39.6528622Z ##[endgroup]
+2026-12-23T23:20:39.6534792Z ##[endgroup]
+2026-12-23T23:20:44.3251320Z ##[endgroup]
+2026-12-23T23:20:44.3256159Z ##[endgroup]
+2026-12-23T23:20:48.9698830Z ##[endgroup]
+2026-12-23T23:21:06.4600533Z ##[endgroup]
+2026-12-23T23:21:06.4611101Z ##[endgroup]
+2026-12-23T23:21:42.8286309Z ##[endgroup]
+2026-12-23T23:21:57.3131991Z ##[endgroup]
+2026-12-23T23:22:37.8323895Z ##[endgroup]
+2026-12-23T23:22:37.8338046Z ##[endgroup]
+2026-12-23T23:23:11.0163867Z ##[endgroup]
+2026-12-23T23:23:11.0166547Z ##[endgroup]
+2026-12-23T23:23:45.3561570Z ##[endgroup]
+2026-12-23T23:24:53.2725288Z ##[endgroup]
+2026-12-23T23:24:53.2729447Z ##[endgroup]
+2026-12-23T23:24:56.8375641Z ##[endgroup]
+2026-12-23T23:25:00.4285477Z ##[endgroup]
+2026-12-23T23:25:04.0340793Z ##[endgroup]
+2026-12-23T23:25:07.7085736Z ##[endgroup]
+2026-12-23T23:25:30.3782139Z === [33mSKIP[0m: integration/container TestExecWithGroupAdd (0.00s)
+2026-12-23T23:25:30.3783488Z     exec_test.go:421: testEnv.DaemonInfo.OSType == "windows": FIXME. Probably needs to wait for container to be in running state.
+2026-12-23T23:25:30.3784330Z 
+2026-12-23T23:25:30.3784899Z === [33mSKIP[0m: integration/container TestExportContainerAndImportImage (0.00s)
+2026-12-23T23:25:30.3786146Z     export_test.go:21: testEnv.DaemonInfo.OSType == "windows"
+2026-12-23T23:25:30.3786624Z 
+2026-12-23T23:25:30.3787299Z === [33mSKIP[0m: integration/container TestExportContainerAfterDaemonRestart (0.00s)
+2026-12-23T23:25:30.3787934Z     export_test.go:59: testEnv.DaemonInfo.OSType == "windows"
+2026-12-23T23:25:30.3788602Z 
+2026-12-23T23:25:30.3789017Z === [33mSKIP[0m: integration/container TestHealthCheckWorkdir (0.00s)
+2026-12-23T23:25:30.3789629Z     health_test.go:21: testEnv.DaemonInfo.OSType == "windows": FIXME
+2026-12-23T23:25:30.3789912Z 
+2026-12-23T23:25:30.3790201Z === [33mSKIP[0m: integration/container TestHealthKillContainer (0.00s)
+2026-12-23T23:25:30.3791113Z     health_test.go:39: testEnv.DaemonInfo.OSType == "windows": Windows only supports SIGKILL and SIGTERM? See https://github.com/moby/moby/issues/39574
+2026-12-23T23:25:30.3792131Z 
+2026-12-23T23:25:30.3792613Z === [33mSKIP[0m: integration/container TestHealthStartInterval (0.00s)
+2026-12-23T23:25:30.3794072Z     health_test.go:125: testEnv.DaemonInfo.OSType == "windows": The shell commands used in the test healthcheck do not work on Windows
+2026-12-23T23:25:30.3794956Z 
+2026-12-23T23:25:30.3795450Z === [33mSKIP[0m: integration/container TestHealthCheckUmask (0.00s)
+2026-12-23T23:25:30.3796542Z     health_test.go:221: testEnv.DaemonInfo.OSType == "windows": Windows does not support umask
+2026-12-23T23:25:30.3797232Z 
+2026-12-23T23:25:30.3797830Z === [33mSKIP[0m: integration/container TestInspectImageManifestPlatform (0.00s)
+2026-12-23T23:25:30.3798862Z     inspect_test.go:74: testEnv.DaemonInfo.OSType != "linux"
+2026-12-23T23:25:30.3799422Z 
+2026-12-23T23:25:30.3799992Z === [33mSKIP[0m: integration/container TestKillContainer/non_killing_signal (0.00s)
+2026-12-23T23:25:30.3801575Z     kill_test.go:84: testEnv.DaemonInfo.OSType == tc.skipOs: Windows does not support SIGWINCH
+2026-12-23T23:25:30.3802301Z 
+2026-12-23T23:25:33.5663758Z ##[endgroup]
+2026-12-23T23:25:33.5675296Z ##[endgroup]
+2026-12-23T23:25:33.5686661Z ##[endgroup]
+2026-12-23T23:25:33.5700640Z ##[endgroup]
+2026-12-23T23:25:33.5727846Z ##[endgroup]
+2026-12-23T23:25:33.5735082Z ##[endgroup]
+2026-12-23T23:25:33.5742011Z ##[endgroup]
+2026-12-23T23:25:33.5749701Z ##[endgroup]
+2026-12-23T23:25:33.5752674Z ##[endgroup]
+2026-12-23T23:25:33.5757686Z ##[endgroup]
+2026-12-23T23:25:33.5764017Z ##[endgroup]
+2026-12-23T23:25:43.0201901Z ##[endgroup]
+2026-12-23T23:25:43.0210271Z ##[endgroup]
+2026-12-23T23:25:43.0218984Z ##[endgroup]
+2026-12-23T23:25:43.0228550Z ##[endgroup]
+2026-12-23T23:25:52.0349218Z ##[endgroup]
+2026-12-23T23:25:52.0352873Z ##[endgroup]
+2026-12-23T23:25:56.4441736Z ##[endgroup]
+2026-12-23T23:26:00.2814140Z ##[endgroup]
+2026-12-23T23:26:00.2816300Z ##[endgroup]
+2026-12-23T23:26:00.2821914Z ##[endgroup]
+2026-12-23T23:26:01.3750578Z ##[endgroup]
+2026-12-23T23:26:01.3753741Z ##[endgroup]
+2026-12-23T23:26:01.3925870Z ##[endgroup]
+2026-12-23T23:26:01.4217159Z ##[endgroup]
+2026-12-23T23:26:01.4382902Z ##[endgroup]
+2026-12-23T23:26:01.4388632Z ##[endgroup]
+2026-12-23T23:26:01.4395539Z ##[endgroup]
+2026-12-23T23:26:01.4403262Z ##[endgroup]
+2026-12-23T23:26:01.4607638Z ##[endgroup]
+2026-12-23T23:26:01.5410870Z ##[endgroup]
+2026-12-23T23:26:01.5420872Z ##[endgroup]
+2026-12-23T23:26:04.8298245Z ##[endgroup]
+2026-12-23T23:26:08.9980799Z ##[endgroup]
+2026-12-23T23:26:08.9991362Z ##[endgroup]
+2026-12-23T23:26:46.6541785Z ##[endgroup]
+2026-12-23T23:26:47.7401328Z ##[endgroup]
+2026-12-23T23:26:47.7411267Z ##[endgroup]
+2026-12-23T23:26:47.7419599Z ##[endgroup]
+2026-12-23T23:26:47.7428560Z ##[endgroup]
+2026-12-23T23:26:47.7437569Z ##[endgroup]
+2026-12-23T23:26:47.7446855Z ##[endgroup]
+2026-12-23T23:26:47.7455681Z ##[endgroup]
+2026-12-23T23:26:47.7611897Z ##[endgroup]
+2026-12-23T23:26:48.0328002Z ##[endgroup]
+2026-12-23T23:26:50.0355803Z ##[endgroup]
+2026-12-23T23:26:50.0360756Z ##[endgroup]
+2026-12-23T23:26:51.0987708Z ##[endgroup]
+2026-12-23T23:31:39.1910856Z ##[endgroup]
+2026-12-23T23:33:04.6665235Z ##[endgroup]
+2026-12-23T23:34:19.0275393Z ##[endgroup]
+2026-12-23T23:34:19.0279583Z ##[endgroup]
+2026-12-23T23:34:19.0283279Z ##[endgroup]
+2026-12-23T23:34:22.1715350Z ##[endgroup]
+2026-12-23T23:34:22.1720268Z ##[endgroup]
+2026-12-23T23:34:22.1722619Z ##[endgroup]
+2026-12-23T23:34:22.1725176Z ##[endgroup]
+2026-12-23T23:34:22.1727710Z ##[endgroup]
+2026-12-23T23:34:22.1729980Z ##[endgroup]
+2026-12-23T23:34:22.1732071Z ##[endgroup]
+2026-12-23T23:34:22.2668287Z ##[endgroup]
+2026-12-23T23:34:22.2866212Z ##[endgroup]
+2026-12-23T23:34:22.2877709Z ##[endgroup]
+2026-12-23T23:34:22.2903838Z ##[endgroup]
+2026-12-23T23:34:22.2914566Z ##[endgroup]
+2026-12-23T23:34:22.2928941Z ##[endgroup]
+2026-12-23T23:34:22.2939253Z ##[endgroup]
+2026-12-23T23:34:22.2951966Z ##[endgroup]
+2026-12-23T23:34:22.2953783Z ##[endgroup]
+2026-12-23T23:34:22.2963612Z ##[endgroup]
+2026-12-23T23:34:22.2990170Z ##[endgroup]
+2026-12-23T23:34:22.3004274Z ##[endgroup]
+2026-12-23T23:34:22.3017470Z ##[endgroup]
+2026-12-23T23:34:22.3032173Z ##[endgroup]
+2026-12-23T23:34:36.4181381Z ##[endgroup]
+2026-12-23T23:35:08.3996324Z ##[endgroup]
+2026-12-23T23:35:47.5326337Z ##[endgroup]
+2026-12-23T23:35:47.5388368Z ##[endgroup]
+2026-12-23T23:35:47.5392713Z ##[endgroup]
+2026-12-23T23:35:47.5395323Z ##[endgroup]
+2026-12-23T23:35:47.5398809Z ##[endgroup]
+2026-12-23T23:35:47.5402559Z ##[endgroup]
+2026-12-23T23:35:47.5405914Z ##[endgroup]
+2026-12-23T23:36:21.0308352Z ##[endgroup]
+2026-12-23T23:36:21.0313006Z ##[endgroup]
+2026-12-23T23:36:21.0321753Z ##[endgroup]
+2026-12-23T23:36:31.7713635Z ##[endgroup]
+2026-12-23T23:36:31.7720536Z ##[endgroup]
+2026-12-23T23:36:31.7738402Z ##[endgroup]
+2026-12-23T23:36:35.0259389Z ##[endgroup]
+2026-12-23T23:36:39.1091749Z ##[endgroup]
+2026-12-23T23:36:42.0089780Z ##[endgroup]
+2026-12-23T23:36:42.0096823Z ##[endgroup]
+2026-12-23T23:36:42.0106340Z ##[endgroup]
+2026-12-23T23:36:42.0115784Z ##[endgroup]
+2026-12-23T23:36:42.0125333Z ##[endgroup]
+2026-12-23T23:36:42.0134069Z ##[endgroup]
+2026-12-23T23:36:54.2281862Z ##[endgroup]
+2026-12-23T23:36:54.2285854Z ##[endgroup]
+2026-12-23T23:36:54.2289521Z ##[endgroup]
+2026-12-23T23:36:54.2292663Z ##[endgroup]
+2026-12-23T23:36:54.2295811Z ##[endgroup]
+2026-12-23T23:36:54.2298762Z ##[endgroup]
+2026-12-23T23:36:54.2301771Z ##[endgroup]
+2026-12-23T23:36:54.2311055Z ##[endgroup]
+2026-12-23T23:36:54.2320830Z ##[endgroup]
+2026-12-23T23:36:54.2324144Z ##[endgroup]
+2026-12-23T23:36:54.2327345Z ##[endgroup]
+2026-12-23T23:36:54.2331019Z ##[endgroup]
+2026-12-23T23:36:54.2334892Z ##[endgroup]
+2026-12-23T23:36:54.2338226Z ##[endgroup]
+2026-12-23T23:36:54.2341507Z ##[endgroup]
+2026-12-23T23:36:54.2344683Z ##[endgroup]
+2026-12-23T23:36:54.2348224Z ##[endgroup]
+2026-12-23T23:36:54.2351875Z ##[endgroup]
+2026-12-23T23:36:54.2355041Z ##[endgroup]
+2026-12-23T23:36:54.2358256Z ##[endgroup]
+2026-12-23T23:36:54.2361369Z ##[endgroup]
+2026-12-23T23:36:54.2364252Z ##[endgroup]
+2026-12-23T23:36:54.2367641Z ##[endgroup]
+2026-12-23T23:36:58.2788957Z ##[endgroup]
+2026-12-23T23:36:58.2855776Z ##[endgroup]
+2026-12-23T23:36:58.2861615Z ##[endgroup]
+2026-12-23T23:36:58.2940811Z ##[endgroup]
+2026-12-23T23:36:58.2952051Z ##[endgroup]
+2026-12-23T23:36:58.3063413Z ##[endgroup]
+2026-12-23T23:36:58.3074297Z ##[endgroup]
+2026-12-23T23:36:58.3086366Z ##[endgroup]
+2026-12-23T23:36:58.3197976Z ##[endgroup]
+2026-12-23T23:36:58.3306902Z ##[endgroup]
+2026-12-23T23:36:58.3414093Z ##[endgroup]
+2026-12-23T23:36:58.3535052Z ##[endgroup]
+2026-12-23T23:36:58.3537542Z ##[endgroup]
+2026-12-23T23:36:58.3541301Z ##[endgroup]
+2026-12-23T23:36:58.3546299Z ##[endgroup]
+2026-12-23T23:36:58.3549926Z ##[endgroup]
+2026-12-23T23:36:58.3554524Z ##[endgroup]
+2026-12-23T23:36:58.3559661Z ##[endgroup]
+2026-12-23T23:36:58.3666586Z ##[endgroup]
+2026-12-23T23:36:58.3676576Z ##[endgroup]
+2026-12-23T23:36:58.3690610Z ##[endgroup]
+2026-12-23T23:36:58.3706895Z ##[endgroup]
+2026-12-23T23:36:58.3717174Z ##[endgroup]
+2026-12-23T23:36:58.3726301Z ##[endgroup]
+2026-12-23T23:37:00.3376662Z ##[endgroup]
+2026-12-23T23:37:00.3378290Z ##[endgroup]
+2026-12-23T23:37:03.3268926Z ##[endgroup]
+2026-12-23T23:37:03.3280475Z ##[endgroup]
+2026-12-23T23:37:03.3283768Z ##[endgroup]
+2026-12-23T23:37:03.3287023Z ##[endgroup]
+2026-12-23T23:37:03.3402326Z ##[endgroup]
+2026-12-23T23:37:03.3519253Z ##[endgroup]
+2026-12-23T23:37:03.3526918Z ##[endgroup]
+2026-12-23T23:37:03.3537444Z ##[endgroup]
+2026-12-23T23:37:03.3550607Z ##[endgroup]
+2026-12-23T23:37:03.6239423Z ##[endgroup]
+2026-12-23T23:37:03.6242309Z ##[endgroup]
+2026-12-23T23:37:18.5135134Z ##[endgroup]
+2026-12-23T23:37:18.5139097Z ##[endgroup]
+2026-12-23T23:37:18.5144238Z ##[endgroup]
+2026-12-23T23:37:20.8892251Z ##[endgroup]
+2026-12-23T23:37:20.8903936Z ##[endgroup]
+2026-12-23T23:37:20.8916002Z ##[endgroup]
+2026-12-23T23:37:21.4268260Z ##[endgroup]
+2026-12-23T23:37:23.1114370Z ##[endgroup]
+2026-12-23T23:37:23.6030186Z ##[error]Process completed with exit code 1.
+2026-12-23T23:37:23.6811407Z ##[group]Run $ErrorActionPreference = "SilentlyContinue"
+2026-12-23T23:37:23.7011462Z ##[endgroup]
+2026-12-23T23:37:25.3657523Z ##[group]Run New-Item -ItemType Directory -Force -Path ".\bundles" | Out-Null
+2026-12-23T23:37:25.3743993Z ##[endgroup]
+2026-12-23T23:37:29.6372719Z 2026-12-23T23:19:22.5928427Z [Information] debug: f9bc5f2c8688a3893fb4018c6a210fea8193743c38ee8455aee8ab5e0c2cdbf7 (924fcaa).addSvcRecords(a43bb1981e0a, 172.21.50.247, <nil>, false) updateSvcRecord sid:f9bc5f2c8688a3893fb4018c6a210fea8193743c38ee8455aee8ab5e0c2cdbf7
+2026-12-23T23:37:29.6373727Z 2026-12-23T23:19:22.5929644Z [Information] sbJoin: gwep4 ''->'f9bc5f2c8688', gwep6 ''->'' [nid=924fcaa51e50 net=nat eid=f9bc5f2c8688 ep=hopeful_cohen traceID=f5b02faaa2a3dfcbe736b5ec1eb50c72 spanID=00b4496122bbf789]
+2026-12-23T23:37:29.6374239Z 2026-12-23T23:19:22.6028295Z [Information] debug: EnableService START [container=a43bb1981e0aea848daa9556ceeeb7c81cf72303a4c562d1d79f4a2c1cbb4993]
+2026-12-23T23:37:29.6374848Z 2026-12-23T23:19:22.6029838Z [Information] debug: EnableService DONE [container=a43bb1981e0aea848daa9556ceeeb7c81cf72303a4c562d1d79f4a2c1cbb4993]
+2026-12-23T23:37:29.6376365Z 2026-12-23T23:19:22.6205374Z [Information] debug: bundle dir created [module=libcontainerd namespace=moby bundle=C:\Users\RUNNER~1\AppData\Local\Temp\moby-exec\containerd\a43bb1981e0aea848daa9556ceeeb7c81cf72303a4c562d1d79f4a2c1cbb4993 root=\\?\Volume{65c0e371-f6a3-4266-91df-4c68883c6562}\]
+2026-12-23T23:37:29.6377342Z 2026-12-23T23:19:22.6561760Z [Information] debug: listen [module=libcontainerd namespace=moby stdout=\\.\pipe\containerd-a43bb1981e0aea848daa9556ceeeb7c81cf72303a4c562d1d79f4a2c1cbb4993-a43bb1981e0aea848daa9556ceeeb7c81cf72303a4c562d1d79f4a2c1cbb4993-stdout]
+2026-12-23T23:37:29.6378717Z 2026-12-23T23:19:22.6564288Z [Information] debug: listen [module=libcontainerd namespace=moby stderr=\\.\pipe\containerd-a43bb1981e0aea848daa9556ceeeb7c81cf72303a4c562d1d79f4a2c1cbb4993-a43bb1981e0aea848daa9556ceeeb7c81cf72303a4c562d1d79f4a2c1cbb4993-stderr]
+2026-12-23T23:37:29.6379981Z 2026-12-23T23:19:22.6564498Z [Information] debug: accept [module=libcontainerd namespace=moby stdout=\\.\pipe\containerd-a43bb1981e0aea848daa9556ceeeb7c81cf72303a4c562d1d79f4a2c1cbb4993-a43bb1981e0aea848daa9556ceeeb7c81cf72303a4c562d1d79f4a2c1cbb4993-stdout]
+2026-12-23T23:37:29.6381846Z 2026-12-23T23:19:22.6567903Z [Information] debug: accept [module=libcontainerd namespace=moby stderr=\\.\pipe\containerd-a43bb1981e0aea848daa9556ceeeb7c81cf72303a4c562d1d79f4a2c1cbb4993-a43bb1981e0aea848daa9556ceeeb7c81cf72303a4c562d1d79f4a2c1cbb4993-stderr]
+2026-12-23T23:37:29.6383172Z 2026-12-23T23:19:22.7143244Z [Information] debug: connected [module=libcontainerd namespace=moby stdout=\\.\pipe\containerd-a43bb1981e0aea848daa9556ceeeb7c81cf72303a4c562d1d79f4a2c1cbb4993-a43bb1981e0aea848daa9556ceeeb7c81cf72303a4c562d1d79f4a2c1cbb4993-stdout]
+2026-12-23T23:37:29.6384387Z 2026-12-23T23:19:22.7143687Z [Information] debug: connected [module=libcontainerd namespace=moby stderr=\\.\pipe\containerd-a43bb1981e0aea848daa9556ceeeb7c81cf72303a4c562d1d79f4a2c1cbb4993-a43bb1981e0aea848daa9556ceeeb7c81cf72303a4c562d1d79f4a2c1cbb4993-stderr]
+2026-12-23T23:37:29.6384822Z 2026-12-23T23:19:23.1547538Z [Information] debug: event [namespace=moby topic=/tasks/create module=libcontainerd]
+2026-12-23T23:37:29.6385161Z 2026-12-23T23:19:24.6175298Z [Information] debug: event [module=libcontainerd namespace=moby topic=/tasks/start]
+2026-12-23T23:37:29.6386767Z 2026-12-23T23:19:24.6429191Z [Information] debug: handling POST request [vars=map[name:a43bb1981e0aea848daa9556ceeeb7c81cf72303a4c562d1d79f4a2c1cbb4993 version:1.58] traceID=f5b02faaa2a3dfcbe736b5ec1eb50c72 spanID=149b67d7b73e2833 module=api method=POST request-url=/v1.58/containers/a43bb1981e0aea848daa9556ceeeb7c81cf72303a4c562d1d79f4a2c1cbb4993/kill?signal=SIGKILL]
+2026-12-23T23:37:29.6387582Z 2026-12-23T23:19:24.6438039Z [Information] debug: sending signal 9 (killed) to container [spanID=149b67d7b73e2833 signal=9 container=a43bb1981e0aea848daa9556ceeeb7c81cf72303a4c562d1d79f4a2c1cbb4993 traceID=f5b02faaa2a3dfcbe736b5ec1eb50c72]
+2026-12-23T23:37:29.6388502Z 2026-12-23T23:19:24.8321725Z [Information] debug: [resolver] forwarding query [traceID=b824f875a3820777523ef8c14054e974 dns-server=udp:192.0.2.10:53 client-addr=udp:10.1.0.115:59054 question=;wpad.	IN	 A spanID=ceab3db434f49c22]
+2026-12-23T23:37:29.6389007Z 2026-12-23T23:19:24.8393308Z [Information] debug: [resolver] external DNS udp:192.0.2.10 returned response with no answers:
+2026-12-23T23:37:29.6389120Z ;; opcode: QUERY, status: NXDOMAIN, id: 2122
+2026-12-23T23:37:29.6389288Z ;; flags: qr rd ra; QUERY: 1, ANSWER: 0, AUTHORITY: 1, ADDITIONAL: 0
+2026-12-23T23:37:29.6389295Z 
+2026-12-23T23:37:29.6389385Z ;; QUESTION SECTION:
+2026-12-23T23:37:29.6389458Z ;wpad.	IN	 A
+2026-12-23T23:37:29.6389463Z 
+2026-12-23T23:37:29.6389544Z ;; AUTHORITY SECTION:
+2026-12-23T23:37:29.6389779Z .	12	IN	SOA	a.root-servers.net. nstld.verisign-grs.com. 2026122302 1800 900 604800 86400
+2026-12-23T23:37:29.6389980Z  [traceID=b824f875a3820777523ef8c14054e974 spanID=7132f271f25e3771]
+2026-12-23T23:37:29.6391299Z 2026-12-23T23:19:24.8470728Z [Information] debug: [resolver] forwarding query [traceID=a3cff19c497ea7b76a7d48f110e8cfe0 spanID=9baa59f6cc59daf9 dns-server=udp:192.0.2.10:53 client-addr=udp:10.1.0.115:59055 question=;wpad.11dryirk5lmebpxlec4nehy1zf.cx.internal.cloudapp.net.	IN	 A]
+2026-12-23T23:37:29.6391714Z 2026-12-23T23:19:24.8522011Z [Information] debug: [resolver] external DNS udp:192.0.2.10 returned response with no answers:
+2026-12-23T23:37:31.4335073Z ##[group]Run $svc = Get-Service -DisplayName "OpenTelemetry Collector" -ErrorAction SilentlyContinue
+2026-12-23T23:37:31.4423238Z ##[endgroup]
+2026-12-23T23:37:32.1611181Z ##[group]Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+2026-12-23T23:37:32.1619981Z ##[endgroup]
+2026-12-23T23:37:34.1353333Z Post job cleanup.
+2026-12-23T23:37:35.8449378Z [command]"C:\Program Files\Git\bin\git.exe" config --local --get-all includeif.gitdir:D:/a/moby/moby/.git.path
+2026-12-23T23:37:35.8774622Z D:\a\_temp\git-credentials-d6e06348-8f1d-4289-b485-f7a36afe34cc.config
+2026-12-23T23:37:35.8817693Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset includeif.gitdir:D:/a/moby/moby/.git.path D\:\\a\\_temp\\git\-credentials\-d6e06348\-8f1d\-4289\-b485\-f7a36afe34cc\.config
+2026-12-23T23:37:35.9237131Z [command]"C:\Program Files\Git\bin\git.exe" config --local --get-all includeif.gitdir:D:/a/moby/moby/.git/worktrees/*.path
+2026-12-23T23:37:35.9563963Z D:\a\_temp\git-credentials-d6e06348-8f1d-4289-b485-f7a36afe34cc.config
+2026-12-23T23:37:35.9606443Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset includeif.gitdir:D:/a/moby/moby/.git/worktrees/*.path D\:\\a\\_temp\\git\-credentials\-d6e06348\-8f1d\-4289\-b485\-f7a36afe34cc\.config
+2026-12-23T23:37:35.9991315Z [command]"C:\Program Files\Git\bin\git.exe" config --local --get-all includeif.gitdir:/github/workspace/.git.path
+2026-12-23T23:37:36.0325365Z /github/runner_temp/git-credentials-d6e06348-8f1d-4289-b485-f7a36afe34cc.config
+2026-12-23T23:37:36.0366576Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-d6e06348\-8f1d\-4289\-b485\-f7a36afe34cc\.config
+2026-12-23T23:37:36.0737345Z [command]"C:\Program Files\Git\bin\git.exe" config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-23T23:37:36.1055221Z /github/runner_temp/git-credentials-d6e06348-8f1d-4289-b485-f7a36afe34cc.config
+2026-12-23T23:37:36.1095908Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-d6e06348\-8f1d\-4289\-b485\-f7a36afe34cc\.config
+2026-12-23T23:37:36.1471088Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-23T23:37:36.7117769Z Removing credentials config 'D:\a\_temp\git-credentials-d6e06348-8f1d-4289-b485-f7a36afe34cc.config'
+2026-12-23T23:37:36.7327749Z Cleaning up orphan processes

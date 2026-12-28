@@ -1,0 +1,82 @@
+﻿2026-12-23T14:17:49.0423190Z Current runner version: '2.338.2'
+2026-12-23T14:17:49.0460492Z ##[group]Runner Image Provisioner
+2026-12-23T14:17:49.0461694Z Hosted Compute Agent
+2026-12-23T14:17:49.0462558Z Version: 20261207.648
+2026-12-23T14:17:49.0463536Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+2026-12-23T14:17:49.0464779Z Build Date: 2026-12-07T12:11:09Z
+2026-12-23T14:17:49.0465916Z Worker ID: {0389f097-5ea9-4960-9720-b4a9f02d23ab}
+2026-12-23T14:17:49.0467176Z Region: centralus
+2026-12-23T14:17:49.0468062Z Cloud: Azure
+2026-12-23T14:17:49.0468935Z ##[endgroup]
+2026-12-23T14:17:49.0470933Z ##[group]Operating System
+2026-12-23T14:17:49.0471949Z Microsoft Windows Server 2025
+2026-12-23T14:17:50.2694020Z ##[group]Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+2026-12-23T14:17:50.2707792Z ##[endgroup]
+2026-12-23T14:17:58.6605768Z ##[group]Run actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5
+2026-12-23T14:17:58.6606277Z with:
+2026-12-23T14:17:58.6606499Z   go-version: 1.27.x
+2026-12-23T14:17:58.6606741Z   cache: false
+2026-12-23T14:17:58.6606974Z   check-latest: false
+2026-12-23T14:17:58.6609968Z   token: ***
+2026-12-23T14:17:58.6610590Z ##[endgroup]
+2026-12-23T14:18:04.1076770Z ##[group]Run $TestTargets = go list ./... | Where-Object { $_ -NotMatch "(github.com/prometheus/prometheus/config|github.com/prometheus/prometheus/web)"}
+2026-12-23T14:18:04.1077962Z [36;1m$TestTargets = go list ./... | Where-Object { $_ -NotMatch "(github.com/prometheus/prometheus/config|github.com/prometheus/prometheus/web)"}[0m
+2026-12-23T14:18:04.1078621Z [36;1mgo test $TestTargets -vet=off -v[0m
+2026-12-23T14:18:04.1482817Z shell: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.EXE -command ". '{0}'"
+2026-12-23T14:18:04.1483439Z env:
+2026-12-23T14:18:04.1483684Z   GOTOOLCHAIN: local
+2026-12-23T14:18:04.1483967Z ##[endgroup]
+2026-12-23T14:25:24.2043504Z     --- PASS: TestParseHistogramSeries/'gauge'_counter_reset_hint_value (0.00s)
+2026-12-23T14:25:24.2043701Z === RUN   TestHistogramTestExpression
+2026-12-23T14:25:24.2044079Z === RUN   TestHistogramTestExpression/single_positive_and_negative_span
+2026-12-23T14:25:24.2044466Z === RUN   TestHistogramTestExpression/multiple_positive_and_negative_spans
+2026-12-23T14:25:24.2044774Z === RUN   TestHistogramTestExpression/known_counter_reset_hint
+2026-12-23T14:25:24.2044995Z --- PASS: TestHistogramTestExpression (0.00s)
+2026-12-23T14:25:24.2045557Z     --- PASS: TestHistogramTestExpression/single_positive_and_negative_span (0.00s)
+2026-12-23T14:25:24.2046132Z     --- PASS: TestHistogramTestExpression/multiple_positive_and_negative_spans (0.00s)
+2026-12-23T14:25:24.2046599Z     --- PASS: TestHistogramTestExpression/known_counter_reset_hint (0.00s)
+2026-12-23T14:25:24.2046764Z === RUN   TestParseSeries
+2026-12-23T14:25:24.2046936Z --- PASS: TestParseSeries (0.00s)
+2026-12-23T14:25:24.2047118Z === RUN   TestRecoverParserRuntime
+2026-12-23T14:25:24.2047448Z parser panic: runtime error: index out of range [123] with length 0
+2026-12-23T14:25:24.2047604Z goroutine 1101 [running]:
+2026-12-23T14:25:24.2048248Z github.com/prometheus/prometheus/promql/parser.(*parser).recover(0xf0dd59583c0?, 0xf0dd579ff10)
+2026-12-23T14:25:24.2048619Z 	D:/a/prometheus/prometheus/promql/parser/parse.go:369 +0x8e
+2026-12-23T14:25:24.2048807Z panic({0x7ff7f6e80e00?, 0xf0dd53f4f00?})
+2026-12-23T14:25:24.2049217Z 	C:/hostedtoolcache/windows/go/1.27.5/x64/src/runtime/panic.go:859 +0x125
+2026-12-23T14:25:24.2049805Z github.com/prometheus/prometheus/promql/parser.TestRecoverParserRuntime(0xf0dd5640400)
+2026-12-23T14:25:24.2050362Z 	D:/a/prometheus/prometheus/promql/parser/parse_test.go:6642 +0xa5
+2026-12-23T14:25:24.2050573Z testing.tRunner(0xf0dd5640400, 0x7ff7f6ea9218)
+2026-12-23T14:25:24.2050996Z 	C:/hostedtoolcache/windows/go/1.27.5/x64/src/testing/testing.go:2195 +0xc3
+2026-12-23T14:25:24.2051186Z created by testing.(*T).Run in goroutine 1
+2026-12-23T14:25:24.2051622Z 	C:/hostedtoolcache/windows/go/1.27.5/x64/src/testing/testing.go:2260 +0x4b4
+2026-12-23T14:25:24.2051827Z --- PASS: TestRecoverParserRuntime (0.00s)
+2026-12-23T14:29:29.5670336Z === RUN   TestPool/is_not_racy
+2026-12-23T14:29:29.5670516Z     pool_test.go:79: Done 1000000 iterations
+2026-12-23T14:29:29.5670609Z === RUN   TestPool/does_not_allocate
+2026-12-23T14:29:29.5670709Z === RUN   TestPool/zero_value_is_valid
+2026-12-23T14:29:29.5670804Z --- PASS: TestPool (0.09s)
+2026-12-23T14:29:29.5670972Z     --- PASS: TestPool/provides_correct_values (0.00s)
+2026-12-23T14:29:29.5671109Z     --- PASS: TestPool/is_not_racy (0.09s)
+2026-12-23T14:29:29.5671257Z     --- PASS: TestPool/does_not_allocate (0.00s)
+2026-12-23T14:29:29.5671411Z     --- PASS: TestPool/zero_value_is_valid (0.00s)
+2026-12-23T14:29:29.5671472Z PASS
+2026-12-23T14:29:29.5671636Z ok  	github.com/prometheus/prometheus/util/zeropool	0.114s
+2026-12-23T14:29:29.5671704Z FAIL
+2026-12-23T14:29:31.5795583Z ##[error]Process completed with exit code 1.
+2026-12-23T14:29:31.6207209Z Post job cleanup.
+2026-12-23T14:29:31.8335739Z [command]"C:\Program Files\Git\bin\git.exe" version
+2026-12-23T14:29:31.8864683Z git version 2.56.1.windows.2
+2026-12-23T14:29:31.8940977Z Temporarily overriding HOME='D:\a\_temp\1dcf6517-ab54-471a-9ba0-90410111bfae' before making global git config changes
+2026-12-23T14:29:31.8942327Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-23T14:29:31.8954349Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\prometheus\prometheus
+2026-12-23T14:29:31.9374310Z Removing SSH command configuration
+2026-12-23T14:29:31.9386205Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-23T14:29:31.9766631Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-23T14:29:32.5189405Z Removing HTTP extra header
+2026-12-23T14:29:32.5199737Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-23T14:29:32.5554685Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-23T14:29:33.1013726Z Removing includeIf entries pointing to credentials config files
+2026-12-23T14:29:33.1024415Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-23T14:29:33.1399230Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-23T14:29:33.7188516Z Cleaning up orphan processes

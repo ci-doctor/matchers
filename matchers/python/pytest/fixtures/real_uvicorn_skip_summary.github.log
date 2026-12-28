@@ -1,0 +1,236 @@
+﻿2026-12-16T09:59:39.7649780Z Current runner version: '2.338.2'
+2026-12-16T09:59:39.7669120Z ##[group]Runner Image Provisioner
+2026-12-16T09:59:39.7669750Z Hosted Compute Agent
+2026-12-16T09:59:39.7670160Z Version: 20261111.635
+2026-12-16T09:59:39.7671620Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-16T09:59:39.7672540Z Build Date: 2026-11-11T01:49:01Z
+2026-12-16T09:59:39.7673080Z Worker ID: {026a1f79-2c73-4b50-ace2-4b65a9cdfcec}
+2026-12-16T09:59:39.7673550Z Region: westus
+2026-12-16T09:59:39.7674900Z Cloud: MacCloud
+2026-12-16T09:59:39.7675940Z ##[endgroup]
+2026-12-16T09:59:39.7679780Z ##[group]Operating System
+2026-12-16T09:59:39.7680840Z macOS
+2026-12-16T09:59:39.7681650Z 26.7.3
+2026-12-16T09:59:39.7682470Z 25G342
+2026-12-16T10:00:03.4038980Z ##[group]Run scripts/test
+2026-12-16T10:00:03.4039380Z [36;1mscripts/test[0m
+2026-12-16T10:00:03.4094990Z shell: /bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-16T10:00:03.4095370Z env:
+2026-12-16T10:00:03.4095670Z   UV_PYTHON_INSTALL_DIR: /Users/runner/work/_temp/uv-python-dir
+2026-12-16T10:00:03.4096060Z   UV_PYTHON: 3.11
+2026-12-16T10:00:03.4096380Z   UV_CACHE_DIR: /Users/runner/work/_temp/setup-uv-cache
+2026-12-16T10:00:03.4096680Z ##[endgroup]
+2026-12-16T10:00:10.5842290Z ============================= test session starts ==============================
+2026-12-16T10:00:10.5946900Z platform darwin -- Python 3.11.9, pytest-9.1.1, pluggy-1.6.0
+2026-12-16T10:00:10.6048550Z codspeed: 5.0.3 (disabled, mode: walltime, callgraph: not supported, timer_resolution: 41.7ns)
+2026-12-16T10:00:10.6154260Z rootdir: /Users/runner/work/uvicorn/uvicorn
+2026-12-16T10:00:10.6250950Z configfile: pyproject.toml
+2026-12-16T10:00:10.6352550Z plugins: xdist-3.8.0, codspeed-5.0.3, anyio-4.14.2, mock-3.17.0
+2026-12-16T10:00:10.6453980Z created: 8/8 workers
+2026-12-16T10:00:10.6556870Z 8 workers [1466 items]
+2026-12-16T10:00:10.6657550Z 
+2026-12-16T10:00:10.7295820Z ........................................................................ [  4%]
+2026-12-16T10:00:10.8412380Z ........................................................................ [  9%]
+2026-12-16T10:00:10.9751660Z ........................................................................ [ 14%]
+2026-12-16T10:00:11.1888490Z ........................................................................ [ 19%]
+2026-12-16T10:00:11.4762540Z .....................................................s..s............... [ 24%]
+2026-12-16T10:00:11.7900390Z .............................s.......................................... [ 29%]
+2026-12-16T10:00:11.9969830Z ........................................................................ [ 34%]
+2026-12-16T10:00:12.2552910Z ........................................................................ [ 39%]
+2026-12-16T10:00:13.0366770Z ........................................................................ [ 44%]
+2026-12-16T10:00:13.6868180Z ...................................s.................................... [ 49%]
+2026-12-16T10:00:14.7313210Z ........................................................................ [ 54%]
+2026-12-16T10:00:16.1876030Z ........................................................................ [ 58%]
+2026-12-16T10:00:17.6624610Z ..........................................sss.......................sss. [ 63%]
+2026-12-16T10:00:18.9905350Z ....................sss................................................. [ 68%]
+2026-12-16T10:00:19.5024150Z ........................................................................ [ 73%]
+2026-12-16T10:00:21.3176620Z ........................................................................ [ 78%]
+2026-12-16T10:00:22.3035010Z ........................................................................ [ 83%]
+2026-12-16T10:00:22.7511910Z ........................................................................ [ 88%]
+2026-12-16T10:00:23.4793300Z ........................................................................ [ 93%]
+2026-12-16T10:00:26.0022960Z ...............................................s..F..................... [ 98%]
+2026-12-16T10:00:35.0273690Z ......ss.........s..s.sss.                                               [100%]
+2026-12-16T10:00:35.0274520Z =================================== FAILURES ===================================
+2026-12-16T10:00:35.0275110Z _____________________ test_limit_max_requests_jitter[h11] ______________________
+2026-12-16T10:00:35.0276270Z [gw6] darwin -- Python 3.11.9 /Users/runner/work/uvicorn/uvicorn/.venv/bin/python
+2026-12-16T10:00:35.0276740Z 
+2026-12-16T10:00:35.0279020Z     @contextlib.contextmanager
+2026-12-16T10:00:35.0285830Z     def map_httpcore_exceptions() -> Generator[None]:
+2026-12-16T10:00:35.0286540Z         global HTTPCORE_EXC_MAP
+2026-12-16T10:00:35.0287760Z         if len(HTTPCORE_EXC_MAP) == 0:
+2026-12-16T10:00:35.0288370Z             HTTPCORE_EXC_MAP = _load_httpcore_exceptions()
+2026-12-16T10:00:35.0290340Z         try:
+2026-12-16T10:00:35.0291320Z >           yield
+2026-12-16T10:00:35.0293620Z 
+2026-12-16T10:00:35.0293790Z .venv/lib/python3.11/site-packages/httpx2/_transports/default.py:98: 
+2026-12-16T10:00:35.0296280Z _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+2026-12-16T10:00:35.0297870Z .venv/lib/python3.11/site-packages/httpx2/_transports/default.py:388: in handle_async_request
+2026-12-16T10:00:35.0298710Z     resp = await self._pool.handle_async_request(req)
+2026-12-16T10:00:35.0305750Z            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-16T10:00:35.0322200Z .venv/lib/python3.11/site-packages/httpcore2/_async/connection_pool.py:242: in handle_async_request
+2026-12-16T10:00:35.0323100Z     raise exc from None
+2026-12-16T10:00:35.0324540Z .venv/lib/python3.11/site-packages/httpcore2/_async/connection_pool.py:224: in handle_async_request
+2026-12-16T10:00:35.0327030Z     response = await connection.handle_async_request(pool_request.request)
+2026-12-16T10:00:35.0328270Z                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-16T10:00:35.0330650Z .venv/lib/python3.11/site-packages/httpcore2/_async/connection.py:96: in handle_async_request
+2026-12-16T10:00:35.0334490Z     return await self._connection.handle_async_request(request)
+2026-12-16T10:00:35.0334940Z            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-16T10:00:35.0335450Z .venv/lib/python3.11/site-packages/httpcore2/_async/http11.py:125: in handle_async_request
+2026-12-16T10:00:35.0335970Z     raise exc
+2026-12-16T10:00:35.0336470Z .venv/lib/python3.11/site-packages/httpcore2/_async/http11.py:97: in handle_async_request
+2026-12-16T10:00:35.0337470Z     ) = await self._receive_response_headers(**kwargs)
+2026-12-16T10:00:35.0339020Z         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-16T10:00:35.0340270Z .venv/lib/python3.11/site-packages/httpcore2/_async/http11.py:167: in _receive_response_headers
+2026-12-16T10:00:35.0342420Z     event = await self._receive_event(timeout=timeout)
+2026-12-16T10:00:35.0342960Z             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-16T10:00:35.0343420Z .venv/lib/python3.11/site-packages/httpcore2/_async/http11.py:200: in _receive_event
+2026-12-16T10:00:35.0344020Z     data = await self._network_stream.read(self.READ_NUM_BYTES, timeout=timeout)
+2026-12-16T10:00:35.0344550Z            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-16T10:00:35.0345010Z .venv/lib/python3.11/site-packages/httpcore2/_backends/anyio.py:34: in read
+2026-12-16T10:00:35.0345530Z     with map_exceptions(exc_map):
+2026-12-16T10:00:35.0346090Z /Library/Frameworks/Python.framework/Versions/3.11/lib/python3.11/contextlib.py:158: in __exit__
+2026-12-16T10:00:35.0346740Z     self.gen.throw(typ, value, traceback)
+2026-12-16T10:00:35.0347200Z _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+2026-12-16T10:00:35.0347490Z 
+2026-12-16T10:00:35.0348140Z map = {<class 'TimeoutError'>: <class 'httpcore2.ReadTimeout'>, <class 'anyio.BrokenResourceError'>: <class 'httpcore2.ReadE...anyio.ClosedResourceError'>: <class 'httpcore2.ReadError'>, <class 'anyio.EndOfStream'>: <class 'httpcore2.ReadError'>}
+2026-12-16T10:00:35.0349040Z 
+2026-12-16T10:00:35.0349200Z     @contextlib.contextmanager
+2026-12-16T10:00:35.0349580Z     def map_exceptions(map: ExceptionMapping) -> Generator[None]:
+2026-12-16T10:00:35.0349990Z         try:
+2026-12-16T10:00:35.0350400Z             yield
+2026-12-16T10:00:35.0350740Z         except Exception as exc:  # noqa: PIE786
+2026-12-16T10:00:35.0351050Z             for from_exc, to_exc in map.items():
+2026-12-16T10:00:35.0351400Z                 if isinstance(exc, from_exc):
+2026-12-16T10:00:35.0351740Z >                   raise to_exc(exc) from exc
+2026-12-16T10:00:35.0352020Z E                   httpcore2.ReadError
+2026-12-16T10:00:35.0352230Z 
+2026-12-16T10:00:35.0352470Z .venv/lib/python3.11/site-packages/httpcore2/_exceptions.py:17: ReadError
+2026-12-16T10:00:35.0352770Z 
+2026-12-16T10:00:35.0352960Z The above exception was the direct cause of the following exception:
+2026-12-16T10:00:35.0353190Z 
+2026-12-16T10:00:35.0353320Z unused_tcp_port = 50110
+2026-12-16T10:00:35.0353680Z http_protocol_cls = <class 'uvicorn.protocols.http.h11_impl.H11Protocol'>
+2026-12-16T10:00:35.0354140Z caplog = <_pytest.logging.LogCaptureFixture object at 0x109066d50>
+2026-12-16T10:00:35.0354410Z 
+2026-12-16T10:00:35.0354570Z     async def test_limit_max_requests_jitter(
+2026-12-16T10:00:35.0355450Z         unused_tcp_port: int, http_protocol_cls: type[H11Protocol | HttpToolsProtocol], caplog: pytest.LogCaptureFixture
+2026-12-16T10:00:35.0355910Z     ):
+2026-12-16T10:00:35.0356420Z         caplog.set_level(logging.INFO, logger="uvicorn.error")
+2026-12-16T10:00:35.0356830Z         config = Config(
+2026-12-16T10:00:35.0357290Z             app=app, limit_max_requests=1, limit_max_requests_jitter=2, port=unused_tcp_port, http=http_protocol_cls
+2026-12-16T10:00:35.0357850Z         )
+2026-12-16T10:00:35.0358090Z         async with run_server(config) as server:
+2026-12-16T10:00:35.0358450Z             limit = server.limit_max_requests
+2026-12-16T10:00:35.0358790Z             assert limit is not None
+2026-12-16T10:00:35.0359030Z             assert 1 <= limit <= 3
+2026-12-16T10:00:35.0359250Z             async with httpx2.AsyncClient() as client:
+2026-12-16T10:00:35.0359930Z                 tasks = [client.get(f"http://127.0.0.1:{unused_tcp_port}") for _ in range(limit + 1)]
+2026-12-16T10:00:35.0360460Z >               await asyncio.gather(*tasks)
+2026-12-16T10:00:35.0360610Z 
+2026-12-16T10:00:35.0360720Z tests/test_server.py:166: 
+2026-12-16T10:00:35.0361030Z _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+2026-12-16T10:00:35.0361490Z .venv/lib/python3.11/site-packages/httpx2/_client.py:1950: in get
+2026-12-16T10:00:35.0361810Z     return await self.request(
+2026-12-16T10:00:35.0362160Z .venv/lib/python3.11/site-packages/httpx2/_client.py:1634: in request
+2026-12-16T10:00:35.0362600Z     return await self.send(request, auth=auth, follow_redirects=follow_redirects)
+2026-12-16T10:00:35.0363040Z            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-16T10:00:35.0363440Z .venv/lib/python3.11/site-packages/httpx2/_client.py:1817: in send
+2026-12-16T10:00:35.0363810Z     response = await self._send_handling_auth(
+2026-12-16T10:00:35.0364200Z .venv/lib/python3.11/site-packages/httpx2/_client.py:1845: in _send_handling_auth
+2026-12-16T10:00:35.0364700Z     response = await self._send_handling_redirects(
+2026-12-16T10:00:35.0365100Z .venv/lib/python3.11/site-packages/httpx2/_client.py:1880: in _send_handling_redirects
+2026-12-16T10:00:35.0365590Z     response = await self._send_single_request(request)
+2026-12-16T10:00:35.0365940Z                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-16T10:00:35.0366320Z .venv/lib/python3.11/site-packages/httpx2/_client.py:1914: in _send_single_request
+2026-12-16T10:00:35.0366780Z     response = await transport.handle_async_request(request)
+2026-12-16T10:00:35.0367150Z                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-16T10:00:35.0367550Z .venv/lib/python3.11/site-packages/httpx2/_transports/default.py:387: in handle_async_request
+2026-12-16T10:00:35.0368010Z     with map_httpcore_exceptions():
+2026-12-16T10:00:35.0368420Z /Library/Frameworks/Python.framework/Versions/3.11/lib/python3.11/contextlib.py:158: in __exit__
+2026-12-16T10:00:35.0368880Z     self.gen.throw(typ, value, traceback)
+2026-12-16T10:00:35.0369230Z _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+2026-12-16T10:00:35.0369480Z 
+2026-12-16T10:00:35.0369550Z     @contextlib.contextmanager
+2026-12-16T10:00:35.0369880Z     def map_httpcore_exceptions() -> Generator[None]:
+2026-12-16T10:00:35.0370270Z         global HTTPCORE_EXC_MAP
+2026-12-16T10:00:35.0370530Z         if len(HTTPCORE_EXC_MAP) == 0:
+2026-12-16T10:00:35.0370890Z             HTTPCORE_EXC_MAP = _load_httpcore_exceptions()
+2026-12-16T10:00:35.0371160Z         try:
+2026-12-16T10:00:35.0371380Z             yield
+2026-12-16T10:00:35.0371650Z         except Exception as exc:
+2026-12-16T10:00:35.0371890Z             mapped_exc = None
+2026-12-16T10:00:35.0372260Z     
+2026-12-16T10:00:35.0372670Z             for from_exc, to_exc in HTTPCORE_EXC_MAP.items():
+2026-12-16T10:00:35.0374720Z                 if not isinstance(exc, from_exc):
+2026-12-16T10:00:35.0375540Z                     continue
+2026-12-16T10:00:35.0376390Z                 # We want to map to the most specific exception we can find.
+2026-12-16T10:00:35.0379430Z                 # Eg if `exc` is an `httpcore2.ReadTimeout`, we want to map to
+2026-12-16T10:00:35.0381760Z                 # `httpx2.ReadTimeout`, not just `httpx2.TimeoutException`.
+2026-12-16T10:00:35.0383160Z                 if mapped_exc is None or issubclass(to_exc, mapped_exc):
+2026-12-16T10:00:35.0384150Z                     mapped_exc = to_exc
+2026-12-16T10:00:35.0385070Z     
+2026-12-16T10:00:35.0385900Z             if mapped_exc is None:  # pragma: no cover
+2026-12-16T10:00:35.0386740Z                 raise
+2026-12-16T10:00:35.0387400Z     
+2026-12-16T10:00:35.0387980Z             message = str(exc)
+2026-12-16T10:00:35.0388600Z >           raise mapped_exc(message) from exc
+2026-12-16T10:00:35.0389330Z E           httpx2.ReadError
+2026-12-16T10:00:35.0389710Z 
+2026-12-16T10:00:35.0390180Z .venv/lib/python3.11/site-packages/httpx2/_transports/default.py:115: ReadError
+2026-12-16T10:00:35.0391390Z ----------------------------- Captured stdout call -----------------------------
+2026-12-16T10:00:35.0392390Z INFO:     127.0.0.1:50117 - "GET / HTTP/1.1" 200 OK
+2026-12-16T10:00:35.0393130Z INFO:     127.0.0.1:50118 - "GET / HTTP/1.1" 200 OK
+2026-12-16T10:00:35.0394080Z ----------------------------- Captured stderr call -----------------------------
+2026-12-16T10:00:35.0395100Z INFO:     Started server process [1583]
+2026-12-16T10:00:35.0395870Z INFO:     Waiting for application startup.
+2026-12-16T10:00:35.0397080Z INFO:     ASGI 'lifespan' protocol appears unsupported.
+2026-12-16T10:00:35.0397470Z INFO:     Application startup complete.
+2026-12-16T10:00:35.0397920Z INFO:     Uvicorn running on http://127.0.0.1:50110 (Press CTRL+C to quit)
+2026-12-16T10:00:35.0398420Z INFO:     Maximum request limit of 2 exceeded. Terminating process.
+2026-12-16T10:00:35.0398760Z INFO:     Shutting down
+2026-12-16T10:00:35.0399010Z INFO:     Shutting down
+2026-12-16T10:00:35.0399750Z INFO:     Finished server process [1583]
+2026-12-16T10:00:35.0400170Z ------------------------------ Captured log call -------------------------------
+2026-12-16T10:00:35.0400670Z INFO     uvicorn.error:server.py:104 Started server process [1583]
+2026-12-16T10:00:35.0401150Z INFO     uvicorn.error:on.py:48 Waiting for application startup.
+2026-12-16T10:00:35.0401590Z INFO     uvicorn.error:on.py:94 ASGI 'lifespan' protocol appears unsupported.
+2026-12-16T10:00:35.0402070Z INFO     uvicorn.error:on.py:62 Application startup complete.
+2026-12-16T10:00:35.0402640Z INFO     uvicorn.error:server.py:235 Uvicorn running on http://127.0.0.1:50110 (Press CTRL+C to quit)
+2026-12-16T10:00:35.0403320Z INFO     uvicorn.error:server.py:261 Maximum request limit of 2 exceeded. Terminating process.
+2026-12-16T10:00:35.0403820Z INFO     uvicorn.error:server.py:286 Shutting down
+2026-12-16T10:00:35.0404190Z INFO     uvicorn.error:server.py:286 Shutting down
+2026-12-16T10:00:35.0404570Z INFO     uvicorn.error:server.py:114 Finished server process [1583]
+2026-12-16T10:00:35.0405020Z =========================== short test summary info ============================
+2026-12-16T10:00:35.0405540Z SKIPPED [2] tests/protocols/test_http.py:502: httptools never upgrades with the keep-alive timer armed
+2026-12-16T10:00:35.0406190Z SKIPPED [1] tests/protocols/test_http.py:392: zttp rejects quotes in the request target
+2026-12-16T10:00:35.0406830Z SKIPPED [1] tests/protocols/test_http2.py:1114: asyncio.eager_task_factory was added in Python 3.12
+2026-12-16T10:00:35.0407520Z SKIPPED [3] tests/protocols/test_websocket.py:1104: WebSocketsSansIOProtocol sends both start and body messages in one message.
+2026-12-16T10:00:35.0408330Z SKIPPED [3] tests/protocols/test_websocket.py:1138: WebSocketsSansIOProtocol sends both start and body messages in one message.
+2026-12-16T10:00:35.0409140Z SKIPPED [3] tests/protocols/test_websocket.py:1176: WebSocketsSansIOProtocol sends both start and body messages in one message.
+2026-12-16T10:00:35.0409780Z SKIPPED [1] tests/supervisors/test_multiprocess.py:140: platform unsupports SIGBREAK
+2026-12-16T10:00:35.0412070Z SKIPPED [1] tests/supervisors/test_reload.py:154: Flaky on Windows and MacOS
+2026-12-16T10:00:35.0412880Z SKIPPED [1] tests/supervisors/test_reload.py:170: Flaky on Windows and MacOS
+2026-12-16T10:00:35.0413360Z SKIPPED [1] tests/supervisors/test_reload.py:112: Flaky on Windows and MacOS
+2026-12-16T10:00:35.0414070Z SKIPPED [1] tests/supervisors/test_reload.py:205: Flaky on Windows and MacOS
+2026-12-16T10:00:35.0414580Z SKIPPED [1] tests/supervisors/test_reload.py:227: Flaky on Windows and MacOS
+2026-12-16T10:00:35.0415080Z SKIPPED [1] tests/supervisors/test_reload.py:250: Flaky on Windows and MacOS
+2026-12-16T10:00:35.0415590Z SKIPPED [1] tests/supervisors/test_reload.py:272: Flaky on Windows and MacOS
+2026-12-16T10:00:35.0416020Z ================= 1 failed, 1444 passed, 21 skipped in 29.55s ==================
+2026-12-16T10:00:35.2170620Z ##[error]Process completed with exit code 1.
+2026-12-16T10:00:35.2443550Z Post job cleanup.
+2026-12-16T10:00:35.8149050Z [command]/opt/homebrew/bin/git version
+2026-12-16T10:00:35.8464190Z git version 2.56.1
+2026-12-16T10:00:35.8531540Z Copying '/Users/runner/.gitconfig' to '/Users/runner/work/_temp/004b3816-b960-4c4c-9603-378872aab85c/.gitconfig'
+2026-12-16T10:00:35.8548680Z Temporarily overriding HOME='/Users/runner/work/_temp/004b3816-b960-4c4c-9603-378872aab85c' before making global git config changes
+2026-12-16T10:00:35.8551630Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-16T10:00:35.8554610Z [command]/opt/homebrew/bin/git config --global --add safe.directory /Users/runner/work/uvicorn/uvicorn
+2026-12-16T10:00:35.8777330Z Removing SSH command configuration
+2026-12-16T10:00:35.8780310Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-16T10:00:35.8895620Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-16T10:00:36.0576460Z Removing HTTP extra header
+2026-12-16T10:00:36.0580960Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-16T10:00:36.0665760Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-16T10:00:36.2107290Z Removing includeIf entries pointing to credentials config files
+2026-12-16T10:00:36.2113700Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-16T10:00:36.2201650Z [command]/opt/homebrew/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-16T10:00:36.3922640Z Cleaning up orphan processes

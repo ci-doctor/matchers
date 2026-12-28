@@ -1,0 +1,21 @@
+> rollup -c
+
+src/index.js → dist/index.cjs...
+(!) Circular dependencies
+node_modules/eslint-plugin-n/node_modules/semver/classes/comparator.js -> node_modules/eslint-plugin-n/node_modules/semver/classes/range.js -> node_modules/eslint-plugin-n/node_modules/semver/classes/comparator.js
+node_modules/eslint-plugin-es-x/lib/index.js -> node_modules/eslint-plugin-es-x/lib/configs/flat/no-new-in-es5.js -> node_modules/eslint-plugin-es-x/lib/index.js
+node_modules/eslint-plugin-es-x/lib/index.js -> node_modules/eslint-plugin-es-x/lib/configs/flat/no-new-in-es2015.js -> node_modules/eslint-plugin-es-x/lib/index.js
+...and 39 more
+[!] RollupError: node_modules/neostandard/node_modules/find-up/index.js (4:8): "toPath" is not exported by "node_modules/unicorn-magic/default.js", imported by "node_modules/neostandard/node_modules/find-up/index.js".
+https://rollupjs.org/troubleshooting/#error-name-is-not-exported-by-module
+node_modules/neostandard/node_modules/find-up/index.js (4:8)
+2: import fs from 'node:fs';
+3: import {locatePath, locatePathSync} from 'locate-path';
+4: import {toPath} from 'unicorn-magic';
+           ^
+5:
+6: export const findUpStop = Symbol('findUpStop');
+    at getRollupError (/Users/user/Sources/gitlab/eslint-plugin-checks/node_modules/rollup/dist/shared/parseAst.js:318:41)
+    at Object.error (/Users/user/Sources/gitlab/eslint-plugin-checks/node_modules/rollup/dist/shared/parseAst.js:314:42)
+    at Module.error (/Users/user/Sources/gitlab/eslint-plugin-checks/node_modules/rollup/dist/shared/rollup.js:19530:28)
+    at Module.traceVariable (/Users/user/Sources/gitlab/eslint-plugin-checks/node_modules/rollup/dist/shared/rollup.js:19967:29)

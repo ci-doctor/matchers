@@ -1,0 +1,145 @@
+﻿2026-12-23T15:50:39.2828086Z Current runner version: '2.338.2'
+2026-12-23T15:50:39.2834663Z Runner name: '32-core-ubuntu-1083658020'
+2026-12-23T15:50:39.2835442Z Runner group name: 'default'
+2026-12-23T15:50:39.2852528Z ##[group]Runner Image Provisioner
+2026-12-23T15:50:39.2853270Z Hosted Compute Agent
+2026-12-23T15:50:39.2853867Z Version: 20261207.648
+2026-12-23T15:50:39.2854546Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+2026-12-23T15:50:39.2855226Z Build Date: 2026-12-07T12:11:09Z
+2026-12-23T15:50:39.2855854Z ##[endgroup]
+2026-12-23T15:50:39.2857258Z ##[group]Operating System
+2026-12-23T15:50:39.2857878Z Ubuntu
+2026-12-23T15:50:39.2858448Z 26.04.1
+2026-12-23T15:51:11.6650794Z ##[group]Run actions/checkout@v4.1.0
+2026-12-23T15:51:11.6656447Z ##[endgroup]
+2026-12-23T15:51:13.0787843Z ##[group]Run ./.github/actions/pre-steps
+2026-12-23T15:51:13.0788504Z ##[endgroup]
+2026-12-23T15:51:13.0880599Z ##[group]Run echo "=== ulimits (soft) ==="
+2026-12-23T15:51:13.0888153Z ##[endgroup]
+2026-12-23T15:51:13.1456532Z ##[group]Run apt-get update -y && apt-get install -y lld 2>/dev/null || true
+2026-12-23T15:51:13.1458191Z ##[endgroup]
+2026-12-23T15:51:20.4310956Z ##[group]Run echo "GTEST_THROW_ON_FAILURE=0" >> "$GITHUB_ENV"
+2026-12-23T15:51:20.4319969Z ##[endgroup]
+2026-12-23T15:51:20.4716799Z ##[group]Run cat /proc/sys/vm/mmap_rnd_bits
+2026-12-23T15:51:20.4723704Z ##[endgroup]
+2026-12-23T15:51:20.7761321Z ##[group]Run ./.github/actions/setup-ccache
+2026-12-23T15:51:20.7766854Z ##[endgroup]
+2026-12-23T15:51:20.7808821Z ##[group]Run echo "CCACHE_DIR=/home/runner/work/rocksdb/rocksdb/.ccache" >> $GITHUB_ENV
+2026-12-23T15:51:20.7818388Z ##[endgroup]
+2026-12-23T15:51:20.8240282Z ##[group]Run actions/cache@v4
+2026-12-23T15:51:20.8250041Z ##[endgroup]
+2026-12-23T15:51:25.5130015Z ##[group]Run if [ "$RUNNER_OS" = "macOS" ]; then
+2026-12-23T15:51:25.5139671Z ##[endgroup]
+2026-12-23T15:51:25.5546936Z ##[group]Run if [ "$RUNNER_OS" = "macOS" ]; then
+2026-12-23T15:51:25.5555791Z ##[endgroup]
+2026-12-23T15:51:25.5917112Z ##[group]Run ccache -z
+2026-12-23T15:51:25.5917355Z [36;1mccache -z[0m
+2026-12-23T15:51:25.5917576Z [36;1mtouch "$CCACHE_DIR/.build_marker"[0m
+2026-12-23T15:51:25.5918416Z shell: bash --noprofile --norc -e -o pipefail {0}
+2026-12-23T15:51:25.5918709Z env:
+2026-12-23T15:51:25.5918890Z   ONLY_JOB: 
+2026-12-23T15:51:25.5919089Z   GTEST_THROW_ON_FAILURE: 0
+2026-12-23T15:51:25.5919322Z   SKIP_FORMAT_BUCK_CHECKS: 1
+2026-12-23T15:51:25.5919553Z   GTEST_COLOR: 1
+2026-12-23T15:51:25.5919764Z   CTEST_OUTPUT_ON_FAILURE: 1
+2026-12-23T15:51:25.5920187Z   ZLIB_DOWNLOAD_PREFIX: https://github.com/meta/rocksdb/releases/download/third-party-deps/zlib-
+2026-12-23T15:51:25.5920768Z   BZIP2_DOWNLOAD_PREFIX: https://github.com/meta/rocksdb/releases/download/third-party-deps/bzip2-
+2026-12-23T15:51:25.5921357Z   SNAPPY_DOWNLOAD_PREFIX: https://github.com/meta/rocksdb/releases/download/third-party-deps/snappy-
+2026-12-23T15:51:25.5921932Z   LZ4_DOWNLOAD_PREFIX: https://github.com/meta/rocksdb/releases/download/third-party-deps/lz4-
+2026-12-23T15:51:25.5922483Z   ZSTD_DOWNLOAD_PREFIX: https://github.com/meta/rocksdb/releases/download/third-party-deps/zstd-
+2026-12-23T15:51:25.5922944Z   CCACHE_DIR: /home/runner/work/rocksdb/rocksdb/.ccache
+2026-12-23T15:51:25.5923272Z   CCACHE_BASEDIR: /home/runner/work/rocksdb/rocksdb
+2026-12-23T15:51:25.5923557Z   CCACHE_NOHASHDIR: true
+2026-12-23T15:51:25.5923788Z   CCACHE_COMPILERCHECK: content
+2026-12-23T15:51:25.5924369Z   CCACHE_SLOPPINESS: clang_index_store,file_stat_matches,include_file_ctime,include_file_mtime,ivfsoverlay,pch_defines,modules,system_headers,time_macros
+2026-12-23T15:51:25.5924942Z   CCACHE_MAXSIZE: 4G
+2026-12-23T15:51:25.5925150Z   PORTABLE: 1
+2026-12-23T15:51:25.5925344Z ##[endgroup]
+2026-12-23T15:51:25.6782466Z ##[group]Run COMPILE_WITH_TSAN=1 CC=clang-21 CXX=clang++-21 ROCKSDB_DISABLE_ALIGNED_NEW=1 USE_CLANG=1 make V=1 -j32 check
+2026-12-23T15:51:25.6783183Z [36;1mCOMPILE_WITH_TSAN=1 CC=clang-21 CXX=clang++-21 ROCKSDB_DISABLE_ALIGNED_NEW=1 USE_CLANG=1 make V=1 -j32 check[0m
+2026-12-23T15:51:25.6783707Z shell: sh -e {0}
+2026-12-23T15:51:25.6783906Z env:
+2026-12-23T15:51:25.6784082Z   ONLY_JOB: 
+2026-12-23T15:51:25.6784291Z   GTEST_THROW_ON_FAILURE: 0
+2026-12-23T15:51:25.6784518Z   SKIP_FORMAT_BUCK_CHECKS: 1
+2026-12-23T15:51:25.6784736Z   GTEST_COLOR: 1
+2026-12-23T15:51:25.6784927Z   CTEST_OUTPUT_ON_FAILURE: 1
+2026-12-23T15:51:25.6785339Z   ZLIB_DOWNLOAD_PREFIX: https://github.com/meta/rocksdb/releases/download/third-party-deps/zlib-
+2026-12-23T15:51:25.6785903Z   BZIP2_DOWNLOAD_PREFIX: https://github.com/meta/rocksdb/releases/download/third-party-deps/bzip2-
+2026-12-23T15:51:25.6786802Z   SNAPPY_DOWNLOAD_PREFIX: https://github.com/meta/rocksdb/releases/download/third-party-deps/snappy-
+2026-12-23T15:51:25.6787554Z   LZ4_DOWNLOAD_PREFIX: https://github.com/meta/rocksdb/releases/download/third-party-deps/lz4-
+2026-12-23T15:51:25.6788103Z   ZSTD_DOWNLOAD_PREFIX: https://github.com/meta/rocksdb/releases/download/third-party-deps/zstd-
+2026-12-23T15:51:25.6788553Z   CCACHE_DIR: /home/runner/work/rocksdb/rocksdb/.ccache
+2026-12-23T15:51:25.6788870Z   CCACHE_BASEDIR: /home/runner/work/rocksdb/rocksdb
+2026-12-23T15:51:25.6789151Z   CCACHE_NOHASHDIR: true
+2026-12-23T15:51:25.6789371Z   CCACHE_COMPILERCHECK: content
+2026-12-23T15:51:25.6789935Z   CCACHE_SLOPPINESS: clang_index_store,file_stat_matches,include_file_ctime,include_file_mtime,ivfsoverlay,pch_defines,modules,system_headers,time_macros
+2026-12-23T15:51:25.6790486Z   CCACHE_MAXSIZE: 4G
+2026-12-23T15:51:25.6790681Z   PORTABLE: 1
+2026-12-23T15:51:25.6790865Z   CI_SHARD_INDEX: 1
+2026-12-23T15:51:25.6791064Z   CI_TOTAL_SHARDS: 3
+2026-12-23T15:51:25.6791254Z ##[endgroup]
+2026-12-23T15:57:35.3087173Z [m[0;32m[==========] [mRunning 10 tests from 4 test cases.
+2026-12-23T15:57:35.3088463Z [0;32m[----------] [mGlobal test environment set-up.
+2026-12-23T15:57:35.3090626Z [0;32m[----------] [m6 tests from DBErrorHandlingFSTest
+2026-12-23T15:57:35.3091963Z [0;32m[ RUN      ] [mDBErrorHandlingFSTest.RetryableFlushErrorWithWriterStalledOnFlush
+2026-12-23T15:57:35.3093642Z [0;32m[       OK ] [mDBErrorHandlingFSTest.RetryableFlushErrorWithWriterStalledOnFlush (2204 ms)
+2026-12-23T15:57:35.3095088Z [0;32m[ RUN      ] [mDBErrorHandlingFSTest.CompactionWriteError
+2026-12-23T15:57:35.3096483Z [0;32m[       OK ] [mDBErrorHandlingFSTest.CompactionWriteError (2142 ms)
+2026-12-23T15:57:35.3097752Z [0;32m[ RUN      ] [mDBErrorHandlingFSTest.AutoRecoveryEscalationSwitchesWAL
+2026-12-23T15:57:35.3099120Z [0;32m[       OK ] [mDBErrorHandlingFSTest.AutoRecoveryEscalationSwitchesWAL (1191 ms)
+2026-12-23T15:57:35.3100494Z [0;32m[ RUN      ] [mDBErrorHandlingFSTest.WALWriteRetryableErrorAutoRecover2
+2026-12-23T15:57:35.3102667Z [0;32m[       OK ] [mDBErrorHandlingFSTest.WALWriteRetryableErrorAutoRecover2 (333 ms)
+2026-12-23T15:57:35.3104131Z [0;32m[ RUN      ] [mDBErrorHandlingFSTest.FileScopedErrorOnOlderWALSkipsExactWriter
+2026-12-23T15:57:35.3105791Z [0;32m[       OK ] [mDBErrorHandlingFSTest.FileScopedErrorOnOlderWALSkipsExactWriter (1172 ms)
+2026-12-23T15:57:35.3107702Z [0;32m[ RUN      ] [mDBErrorHandlingFSTest.FatalRecoveryErrorClearedByListenerAllowsRetryAndRecovery
+2026-12-23T15:57:35.3108788Z db/error_handler_fs_test.cc:8853: Failure
+2026-12-23T15:57:35.3109387Z Value of: listener->HandledFatalError()
+2026-12-23T15:57:35.3109962Z   Actual: false
+2026-12-23T15:57:35.3110380Z Expected: true
+2026-12-23T15:57:35.3111658Z [0;31m[  FAILED  ] [mDBErrorHandlingFSTest.FatalRecoveryErrorClearedByListenerAllowsRetryAndRecovery (1110 ms)
+2026-12-23T15:57:35.3113247Z [0;32m[----------] [m6 tests from DBErrorHandlingFSTest (8153 ms total)
+2026-12-23T15:57:35.3113874Z 
+2026-12-23T15:57:35.3114321Z [0;32m[----------] [m2 tests from DBManifestErrorQuarantineTest
+2026-12-23T15:57:35.3115596Z [0;32m[ RUN      ] [mDBManifestErrorQuarantineTest.DirectClearStopsOnFatalManifestError
+2026-12-23T15:57:35.3117408Z [0;32m[       OK ] [mDBManifestErrorQuarantineTest.DirectClearStopsOnFatalManifestError (160 ms)
+2026-12-23T15:57:35.3118910Z [0;32m[ RUN      ] [mDBManifestErrorQuarantineTest.CompactFilesCommitReportsOwnError
+2026-12-23T15:57:35.3120558Z [0;32m[       OK ] [mDBManifestErrorQuarantineTest.CompactFilesCommitReportsOwnError (329 ms)
+2026-12-23T15:57:35.3121930Z [0;32m[----------] [m2 tests from DBManifestErrorQuarantineTest (490 ms total)
+2026-12-23T15:57:35.3122539Z 
+2026-12-23T15:57:35.3123109Z [0;32m[----------] [m1 test from DBErrorHandlingManualWALFlushTest
+2026-12-23T15:57:35.3124353Z [0;32m[ RUN      ] [mDBErrorHandlingManualWALFlushTest.SoftErrorHardWALErrorInWindow
+2026-12-23T15:57:35.3125899Z [0;32m[       OK ] [mDBErrorHandlingManualWALFlushTest.SoftErrorHardWALErrorInWindow (11548 ms)
+2026-12-23T15:59:34.2671948Z ETA: 92s Left: 345 AVG: 0.28s  local:32/737/100%/0.3s 
+2026-12-23T16:00:04.0457889Z ETA: 54s Left: 200 AVG: 0.27s  local:32/882/100%/0.3s 
+2026-12-23T16:00:34.0426799Z ETA: 37s Left: 133 AVG: 0.28s  local:32/949/100%/0.3s 
+2026-12-23T16:01:04.1708060Z ETA: 1s Left: 6 AVG: 0.28s  local:6/1076/100%/0.3s 
+2026-12-23T16:01:34.3651791Z ETA: 0s Left: 3 AVG: 0.31s  local:3/1079/100%/0.3s 
+2026-12-23T16:02:04.4131907Z ETA: 0s Left: 1 AVG: 0.33s  local:1/1081/100%/0.4s 
+2026-12-23T16:02:28.0081892Z ETA: 0s Left: 0 AVG: 0.35s  local:0/1082/100%/0.4s 
+2026-12-23T16:02:28.0137545Z Seq	Host	Starttime	JobRuntime	Send	Receive	Exitval	Signal	Command
+2026-12-23T16:02:28.0138327Z 424	:	1798041433.805	    21.501	0	0	1	0	t/run-error_handler_fs_test-shard-4 >& t/log-run-error_handler_fs_test-shard-4 || bash -c "cat t/log-run-error_handler_fs_test-shard-4; exit $?"
+2026-12-23T16:02:28.0142032Z make[1]: *** [Makefile:1098: check_0] Error 1
+2026-12-23T16:02:28.0142329Z make[1]: Leaving directory '/__w/rocksdb/rocksdb'
+2026-12-23T16:02:28.0164302Z make: *** [Makefile:1166: check] Error 2
+2026-12-23T16:02:28.0257649Z ##[error]Process completed with exit code 2.
+2026-12-23T16:02:28.0310857Z Prepare all required actions
+2026-12-23T16:02:28.0337819Z ##[group]Run ./.github/actions/teardown-ccache
+2026-12-23T16:02:28.0338096Z env:
+2026-12-23T16:02:28.0338279Z   ONLY_JOB: 
+2026-12-23T16:02:28.0338486Z   GTEST_THROW_ON_FAILURE: 0
+2026-12-23T16:02:28.0338722Z   SKIP_FORMAT_BUCK_CHECKS: 1
+2026-12-23T16:02:28.0338941Z   GTEST_COLOR: 1
+2026-12-23T16:02:28.0339159Z   CTEST_OUTPUT_ON_FAILURE: 1
+2026-12-23T16:02:28.0339580Z   ZLIB_DOWNLOAD_PREFIX: https://github.com/meta/rocksdb/releases/download/third-party-deps/zlib-
+2026-12-23T16:02:28.0340172Z   BZIP2_DOWNLOAD_PREFIX: https://github.com/meta/rocksdb/releases/download/third-party-deps/bzip2-
+2026-12-23T16:02:28.0340755Z   SNAPPY_DOWNLOAD_PREFIX: https://github.com/meta/rocksdb/releases/download/third-party-deps/snappy-
+2026-12-23T16:02:28.0341350Z   LZ4_DOWNLOAD_PREFIX: https://github.com/meta/rocksdb/releases/download/third-party-deps/lz4-
+2026-12-23T16:02:28.0344768Z ##[endgroup]
+2026-12-23T16:02:28.0363694Z ##[group]Run if [ -z "$CCACHE_DIR" ]; then
+2026-12-23T16:02:28.0373236Z ##[endgroup]
+2026-12-23T16:02:28.6192732Z Remove container network: github_network_ecfa579377a84505a2161cf78e3c2c68
+2026-12-23T16:02:28.6197399Z ##[command]/usr/bin/docker network rm github_network_ecfa579377a84505a2161cf78e3c2c68
+2026-12-23T16:02:28.7400440Z github_network_ecfa579377a84505a2161cf78e3c2c68
+2026-12-23T16:02:28.7505607Z Cleaning up orphan processes
+2026-12-23T16:02:28.8468841Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/cache@v4, actions/checkout@v4.1.0. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

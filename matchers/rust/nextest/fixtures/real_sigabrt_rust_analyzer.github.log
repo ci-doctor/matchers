@@ -1,0 +1,140 @@
+﻿2026-12-21T17:36:44.0696250Z Current runner version: '2.338.2'
+2026-12-21T17:36:44.0723420Z ##[group]Runner Image Provisioner
+2026-12-21T17:36:44.0724180Z Hosted Compute Agent
+2026-12-21T17:36:44.0724760Z Version: 20261207.648
+2026-12-21T17:36:44.0725340Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+2026-12-21T17:36:44.0725850Z Build Date: 2026-12-07T12:11:09Z
+2026-12-21T17:36:44.0726630Z Worker ID: {987e3eea-531a-4753-b56b-a49f69c539b9}
+2026-12-21T17:36:44.0727150Z Region: westus
+2026-12-21T17:36:44.0727630Z Cloud: MacCloud
+2026-12-21T17:36:44.0728140Z ##[endgroup]
+2026-12-21T17:36:44.0729240Z ##[group]Operating System
+2026-12-21T17:36:44.0729710Z macOS
+2026-12-21T17:36:47.1205340Z ##[group]Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+2026-12-21T17:36:47.1219550Z ##[endgroup]
+2026-12-21T17:36:52.8039420Z ##[group]Run rustup update --no-self-update stable
+2026-12-21T17:36:52.8169430Z ##[endgroup]
+2026-12-21T17:37:06.0427670Z ##[group]Run echo "::add-matcher::.github/rust.json"
+2026-12-21T17:37:06.0577180Z ##[endgroup]
+2026-12-21T17:37:06.4149190Z ##[group]Run taiki-e/install-action@f7e5d7c961414b23f5b25b2da9294395d08513ad
+2026-12-21T17:37:06.4151810Z ##[endgroup]
+2026-12-21T17:37:06.5540570Z ##[group]Run bail() {
+2026-12-21T17:37:06.5541200Z [36;1mbail() {[0m
+2026-12-21T17:37:06.5541940Z [36;1m  printf '::error::install-action: %s\n' "$*"[0m
+2026-12-21T17:37:06.5542710Z [36;1m  exit 1[0m
+2026-12-21T17:37:06.5543200Z [36;1m}[0m
+2026-12-21T17:37:06.5544120Z [36;1m# If /bin/sh is dash, environment variable containing % is not imported, but is fine[0m
+2026-12-21T17:37:06.5546120Z [36;1m# because it also means that it will not be exposed to subprocess.[0m
+2026-12-21T17:37:06.5548180Z [36;1mif /usr/bin/env | grep -Eq '^BASH_FUNC_'; then[0m
+2026-12-21T17:37:06.5548760Z [36;1m  bail 'bash function injection via BASH_FUNC_ environment variable is not allowed for security reasons'[0m
+2026-12-21T17:37:06.5549260Z [36;1mfi[0m
+2026-12-21T17:37:06.5549470Z [36;1mif ! command -v bash >/dev/null; then[0m
+2026-12-21T17:37:06.5549800Z [36;1m  if grep -Eq '^ID=alpine' /etc/os-release; then[0m
+2026-12-21T17:37:06.5550640Z [36;1m    printf '::group::Install packages required for install-action (bash)\n'[0m
+2026-12-21T17:37:06.5551210Z [36;1m    # NB: sync with apk_install in main.sh[0m
+2026-12-21T17:37:06.5551600Z [36;1m    if command -v sudo >/dev/null; then[0m
+2026-12-21T17:37:06.5551890Z [36;1m      sudo apk --no-cache add bash[0m
+2026-12-21T17:37:06.5553560Z [36;1m    elif command -v doas >/dev/null; then[0m
+2026-12-21T17:37:06.5556770Z [36;1m      doas apk --no-cache add bash[0m
+2026-12-21T17:37:06.5557040Z [36;1m    else[0m
+2026-12-21T17:37:06.5558270Z [36;1m      apk --no-cache add bash[0m
+2026-12-21T17:37:06.5558570Z [36;1m    fi[0m
+2026-12-21T17:37:06.5558780Z [36;1m    printf '::endgroup::\n'[0m
+2026-12-21T17:37:06.5559200Z [36;1m  else[0m
+2026-12-21T17:37:06.5559420Z [36;1m    bail 'this action requires bash'[0m
+2026-12-21T17:37:06.5559850Z [36;1m  fi[0m
+2026-12-21T17:37:06.5560020Z [36;1mfi[0m
+2026-12-21T17:37:06.5560270Z [36;1mbash --noprofile --norc "${GITHUB_ACTION_PATH:?}/main.sh"[0m
+2026-12-21T17:37:06.5563780Z shell: /usr/bin/env -u ENV -u BASH_ENV -u CDPATH -u SHELLOPTS -u BASHOPTS /bin/sh -eu {0}
+2026-12-21T17:37:06.5564170Z env:
+2026-12-21T17:37:06.5564350Z   CARGO_INCREMENTAL: 0
+2026-12-21T17:37:06.5564560Z   CARGO_NET_RETRY: 10
+2026-12-21T17:37:06.5564840Z   CI: 1
+2026-12-21T17:37:06.5565020Z   RUST_BACKTRACE: short
+2026-12-21T17:37:06.5565540Z   RUSTUP_MAX_RETRIES: 10
+2026-12-21T17:37:06.5565870Z   RUSTFLAGS: -D warnings -W unreachable-pub --cfg no_salsa_async_drops
+2026-12-21T17:37:06.5566430Z   CC: deny_c
+2026-12-21T17:37:06.5566600Z   INPUT_TOOL: nextest
+2026-12-21T17:37:06.5566830Z   INPUT_CHECKSUM: true
+2026-12-21T17:37:06.5567060Z   INPUT_FALLBACK: cargo-binstall
+2026-12-21T17:37:06.5573500Z   DEFAULT_GITHUB_TOKEN: ***
+2026-12-21T17:37:06.5573960Z   ACTION_USER_AGENT: taiki-e/install-action (f7e5d7c961414b23f5b25b2da9294395d08513ad)
+2026-12-21T17:37:06.5574840Z ##[endgroup]
+2026-12-21T17:37:07.6278280Z ##[group]Run cargo nextest run --no-fail-fast --hide-progress-bar
+2026-12-21T17:37:07.6278710Z [36;1mcargo nextest run --no-fail-fast --hide-progress-bar[0m
+2026-12-21T17:37:07.6361440Z shell: /bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-21T17:37:07.6361970Z env:
+2026-12-21T17:37:07.6362180Z   CARGO_INCREMENTAL: 0
+2026-12-21T17:37:07.6362400Z   CARGO_NET_RETRY: 10
+2026-12-21T17:37:07.6362620Z   CI: 1
+2026-12-21T17:37:07.6362790Z   RUST_BACKTRACE: short
+2026-12-21T17:37:07.6363000Z   RUSTUP_MAX_RETRIES: 10
+2026-12-21T17:37:07.6363290Z   RUSTFLAGS: -D warnings -W unreachable-pub --cfg no_salsa_async_drops
+2026-12-21T17:37:07.6363740Z   CC: deny_c
+2026-12-21T17:37:07.6363930Z ##[endgroup]
+2026-12-21T17:42:10.7857010Z         PASS [   0.033s] ide hover::tests::const_generic_char_literal
+2026-12-21T17:42:10.7971500Z         PASS [   0.028s] ide hover::tests::const_generic_default_value
+2026-12-21T17:42:10.8267370Z         PASS [   0.042s] ide hover::tests::const_generic_default_value_2
+2026-12-21T17:42:10.8374150Z         PASS [   0.035s] ide hover::tests::const_generic_negative_i8_literal
+2026-12-21T17:42:10.8496740Z         PASS [   0.027s] ide hover::tests::const_generic_order
+2026-12-21T17:42:10.8597020Z         PASS [   0.032s] ide hover::tests::const_generic_negative_literal_macro_expansion
+2026-12-21T17:42:10.8877980Z         PASS [   0.031s] ide hover::tests::const_generic_zero_i8_literal
+2026-12-21T17:42:10.8980580Z         PASS [   0.035s] ide hover::tests::const_generic_positive_i8_literal
+2026-12-21T17:42:10.9185200Z         PASS [   0.028s] ide hover::tests::cstring_literal
+2026-12-21T17:42:10.9287580Z         PASS [   0.033s] ide hover::tests::doc_attr_macro
+2026-12-21T17:42:10.9430870Z         PASS [   0.027s] ide hover::tests::doc_link_enum_self_variant
+2026-12-21T17:42:10.9533100Z         PASS [   0.034s] ide hover::tests::doc_link_trait_self
+2026-12-21T17:42:11.0039470Z      SIGABRT [   0.041s] ide hover::tests::drop_glue_normalization_overflow
+2026-12-21T17:42:11.0160280Z   stdout ───
+2026-12-21T17:42:11.0301060Z 
+2026-12-21T17:42:11.0402330Z     running 1 test
+2026-12-21T17:42:11.0515700Z   stderr ───
+2026-12-21T17:42:11.0616940Z 
+2026-12-21T17:42:11.0718490Z     thread 'hover::tests::drop_glue_normalization_overflow' (37232) has overflowed its stack
+2026-12-21T17:42:11.0820050Z     fatal runtime error: stack overflow, aborting
+2026-12-21T17:42:11.0921750Z 
+2026-12-21T17:42:11.1022770Z     (test aborted with signal 6: SIGABRT)
+2026-12-21T17:42:11.1123510Z 
+2026-12-21T17:42:11.1227490Z         PASS [   0.040s] ide hover::tests::dyn_compat
+2026-12-21T17:42:11.1331110Z         PASS [   0.028s] ide hover::tests::extern_c_fn_ptr_display
+2026-12-21T17:42:11.1432440Z         PASS [   0.142s] ide hover::tests::drop_glue
+2026-12-21T17:42:11.1535160Z         PASS [   0.031s] ide hover::tests::extern_items
+2026-12-21T17:42:11.1670050Z         PASS [   0.037s] ide hover::tests::extra_lifetime_param_on_trait_method_subst
+2026-12-21T17:42:11.1777030Z         PASS [   0.033s] ide hover::tests::field_as_method_call_fallback
+2026-12-21T17:42:11.1879010Z         PASS [   0.060s] ide hover::tests::float_literal
+2026-12-21T17:42:11.2092840Z         PASS [   0.071s] ide hover::tests::format_args_arg
+2026-12-21T17:42:11.2416280Z         PASS [   0.061s] ide hover::tests::format_args_implicit
+2026-12-21T17:42:11.2753410Z         PASS [   0.059s] ide hover::tests::format_args_implicit2
+2026-12-21T17:42:11.3285310Z         PASS [   0.079s] ide hover::tests::format_args_implicit_nested
+2026-12-21T17:45:03.8920550Z         PASS [   0.017s] xtask::bin/xtask publish::notes::tests::inline_macro_processing_for_macro_in_line_end
+2026-12-21T17:45:03.9022310Z         PASS [   0.011s] xtask::bin/xtask publish::notes::tests::inline_macro_processing_for_macro_in_line_start
+2026-12-21T17:45:03.9227480Z         PASS [   0.020s] xtask::bin/xtask publish::notes::tests::inline_macro_processing_for_macro_in_the_middle_of_line
+2026-12-21T17:45:03.9362250Z         PASS [   0.016s] xtask::bin/xtask publish::notes::tests::inline_macro_processing_for_several_macros
+2026-12-21T17:45:03.9535450Z         PASS [   0.014s] xtask::bin/xtask publish::notes::tests::inline_macro_processing_for_several_macros_without_text_in_between
+2026-12-21T17:45:03.9673930Z         PASS [   0.018s] xtask::bin/xtask publish::notes::tests::test_asciidoc_to_markdown_conversion
+2026-12-21T17:45:03.9778600Z         PASS [   0.010s] xtask::bin/xtask publish::tests::original_changelog_url_creation
+2026-12-21T17:45:07.8162400Z         PASS [   6.162s] syntax tests::self_hosting_parsing
+2026-12-21T17:45:09.1468420Z         PASS [   5.162s] xtask::bin/xtask tidy::test
+2026-12-21T17:45:10.5045740Z         PASS [  40.775s] rust-analyzer::slow-tests resolve_proc_macro
+2026-12-21T17:45:10.5159410Z ────────────
+2026-12-21T17:45:10.5202520Z      Summary [ 216.810s] 8348 tests run: 8347 passed (1 slow), 1 failed, 10 skipped
+2026-12-21T17:45:10.5203580Z      SIGABRT [   0.041s] ide hover::tests::drop_glue_normalization_overflow
+2026-12-21T17:45:10.5316140Z error: test run failed
+2026-12-21T17:45:10.5375880Z ##[error]Process completed with exit code 100.
+2026-12-21T17:45:10.7467990Z Post job cleanup.
+2026-12-21T17:45:11.3814540Z [command]/opt/homebrew/bin/git version
+2026-12-21T17:45:11.4222380Z git version 2.56.1
+2026-12-21T17:45:11.4236780Z Copying '/Users/runner/.gitconfig' to '/Users/runner/work/_temp/7e87a98e-48cc-47d9-a6b6-2c92c96c2d4f/.gitconfig'
+2026-12-21T17:45:11.4254830Z Temporarily overriding HOME='/Users/runner/work/_temp/7e87a98e-48cc-47d9-a6b6-2c92c96c2d4f' before making global git config changes
+2026-12-21T17:45:11.4256130Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-21T17:45:11.4257100Z [command]/opt/homebrew/bin/git config --global --add safe.directory /Users/runner/work/rust-analyzer/rust-analyzer
+2026-12-21T17:45:11.4409430Z Removing SSH command configuration
+2026-12-21T17:45:11.4415380Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-21T17:45:11.4496860Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-21T17:45:11.5946250Z Removing HTTP extra header
+2026-12-21T17:45:11.5951430Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-21T17:45:11.6044900Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-21T17:45:11.7100990Z Removing includeIf entries pointing to credentials config files
+2026-12-21T17:45:11.7117750Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-21T17:45:11.7245140Z [command]/opt/homebrew/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-21T17:45:11.8803860Z Cleaning up orphan processes

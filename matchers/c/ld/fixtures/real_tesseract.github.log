@@ -1,0 +1,67 @@
+﻿2026-12-23T00:06:50.2414544Z Current runner version: '2.338.2'
+2026-12-23T00:06:50.2431253Z ##[group]Runner Image Provisioner
+2026-12-23T00:06:50.2431763Z Hosted Compute Agent
+2026-12-23T00:06:50.2432077Z Version: 20261207.648
+2026-12-23T00:06:50.2432462Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+2026-12-23T00:06:50.2433159Z Build Date: 2026-12-07T12:11:09Z
+2026-12-23T00:06:50.2433548Z Worker ID: {e4028fb2-ebd9-4d61-bf5c-e8e498c1fd3e}
+2026-12-23T00:06:50.2433954Z Region: westus
+2026-12-23T00:06:50.2434255Z Cloud: Azure
+2026-12-23T00:06:50.2434577Z ##[endgroup]
+2026-12-23T00:06:50.2435355Z ##[group]Operating System
+2026-12-23T00:06:50.2435726Z Ubuntu
+2026-12-23T00:07:00.3716822Z ##[group]Run sudo dnf -y install cmake gcc lld which flex bison clang clang-tools-extra git
+2026-12-23T00:07:00.3719355Z ##[endgroup]
+2026-12-23T00:08:13.7956898Z ##[group]Run actions/checkout@v7
+2026-12-23T00:08:13.7959964Z ##[endgroup]
+2026-12-23T00:08:17.4965561Z ##[group]Run egorpugin/sw-action@master
+2026-12-23T00:08:17.4965719Z with:
+2026-12-23T00:08:17.4965834Z ##[endgroup]
+2026-12-23T00:08:19.3243187Z ##[group]Run ./sw -static -shared -config d,r build -Dwith-tests=1
+2026-12-23T00:08:19.3243524Z [36;1m./sw -static -shared -config d,r build -Dwith-tests=1[0m
+2026-12-23T00:08:19.3243984Z shell: sh -e {0}
+2026-12-23T00:08:19.3255695Z ##[endgroup]
+2026-12-23T00:37:56.0630915Z [12966/13094] [google.tesseract.test.unichar-main]
+2026-12-23T00:37:56.0631524Z [12967/13094] [google.tesseract.test.commandlineflags-main]
+2026-12-23T00:37:56.0632108Z [12968/13094] [google.tesseract.test.shapetable-main]
+2026-12-23T00:37:56.1690882Z [12969/13094] [google.tesseract.test.tabvector-main]
+2026-12-23T00:37:56.2923472Z [12970/13094] [google.tesseract.test.validate_khmer-main]
+2026-12-23T00:37:56.3504387Z [12971/13094] [google.tesseract.test.osd-main]
+2026-12-23T00:37:56.3505013Z [12972/13094] [google.tesseract.test.fileio-main]
+2026-12-23T00:37:56.4112180Z [12973/13094] [google.tesseract.test.ligature_table-main]
+2026-12-23T00:37:56.4782360Z [12974/13094] [google.tesseract.test.pagesegmode-main]
+2026-12-23T00:37:59.7887301Z Exception in file /home/user/dev/sw/src/sw/builder/command.cpp:926, function execute1: When executing: [google.tesseract.test.osd-main]
+2026-12-23T00:37:59.7895605Z ld.lld: error: undefined symbol: tesseract::ScriptDetector::ScriptDetector(std::vector<int, std::allocator<int>> const*, tesseract::OSResults*, tesseract::Tesseract*)
+2026-12-23T00:37:59.7896607Z >>> referenced by osd_test.cc:128 (/__w/tesseract/tesseract/unittest/osd_test.cc:128)
+2026-12-23T00:37:59.7897323Z >>>               /__w/tesseract/tesseract/.sw/t/918343/2b31dc/obj/osd_test.cc.4f52126c.o:(tesseract::ScriptDetectorTest_IgnoresPseudoScriptsWithoutScore_Test::TestBody())
+2026-12-23T00:37:59.7897832Z 
+2026-12-23T00:37:59.7898203Z ld.lld: error: undefined symbol: tesseract::BLOB_CHOICE::BLOB_CHOICE(int, float, float, int, float, float, float, tesseract::BlobChoiceClassifier)
+2026-12-23T00:37:59.7898829Z >>> referenced by osd_test.cc:133 (/__w/tesseract/tesseract/unittest/osd_test.cc:133)
+2026-12-23T00:37:59.7899519Z >>>               /__w/tesseract/tesseract/.sw/t/918343/2b31dc/obj/osd_test.cc.4f52126c.o:(tesseract::ScriptDetectorTest_IgnoresPseudoScriptsWithoutScore_Test::TestBody())
+2026-12-23T00:37:59.7900013Z 
+2026-12-23T00:37:59.7900280Z ld.lld: error: undefined symbol: tesseract::ScriptDetector::detect_blob(tesseract::BLOB_CHOICE_LIST*)
+2026-12-23T00:37:59.7900786Z >>> referenced by osd_test.cc:135 (/__w/tesseract/tesseract/unittest/osd_test.cc:135)
+2026-12-23T00:37:59.7901464Z >>>               /__w/tesseract/tesseract/.sw/t/918343/2b31dc/obj/osd_test.cc.4f52126c.o:(tesseract::ScriptDetectorTest_IgnoresPseudoScriptsWithoutScore_Test::TestBody())
+2026-12-23T00:37:59.7902046Z collect2: error: ld returned 1 exit status
+2026-12-23T00:37:59.7902295Z command failed: exit code = 1
+2026-12-23T00:37:59.7902501Z Total errors: 1
+2026-12-23T00:37:59.9742738Z ##[error]Process completed with exit code 1.
+2026-12-23T00:37:59.9810621Z ##[group]Run actions/upload-artifact@v7
+2026-12-23T00:37:59.9810785Z with:
+2026-12-23T00:37:59.9810914Z   name: Test Results (ubuntu-22.04)
+2026-12-23T00:37:59.9811073Z   path: .sw/test/results.xml
+2026-12-23T00:37:59.9811218Z   if-no-files-found: warn
+2026-12-23T00:37:59.9811354Z   compression-level: 6
+2026-12-23T00:37:59.9811495Z   overwrite: false
+2026-12-23T00:37:59.9811625Z   include-hidden-files: false
+2026-12-23T00:37:59.9811764Z   archive: true
+2026-12-23T00:37:59.9811885Z ##[endgroup]
+2026-12-23T00:37:59.9814309Z ##[command]/usr/bin/docker exec  0a053f9a38596fbcd7f95c3a02f60e96c289c494c92f1e11cc707a836323162f sh -c "cat /etc/*release | grep ^ID"
+2026-12-23T00:38:00.3544163Z ##[warning]No files were found with the provided path: .sw/test/results.xml. No artifacts will be uploaded.
+2026-12-23T00:38:00.3695800Z ##[group]Run mikepenz/action-junit-report@v6
+2026-12-23T00:38:00.3703291Z ##[endgroup]
+2026-12-23T00:39:45.2041414Z 0a053f9a38596fbcd7f95c3a02f60e96c289c494c92f1e11cc707a836323162f
+2026-12-23T00:39:45.2065491Z Remove container network: github_network_3f3af14912d34338b0cb9170cc63ca7c
+2026-12-23T00:39:45.2068503Z ##[command]/usr/bin/docker network rm github_network_3f3af14912d34338b0cb9170cc63ca7c
+2026-12-23T00:39:45.2938155Z github_network_3f3af14912d34338b0cb9170cc63ca7c
+2026-12-23T00:39:45.3001474Z Cleaning up orphan processes

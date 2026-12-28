@@ -1,0 +1,300 @@
+﻿2026-10-09T17:00:52.0810738Z Current runner version: '2.337.0'
+2026-10-09T17:00:52.0845634Z ##[group]Runner Image Provisioner
+2026-10-09T17:00:52.0847017Z Hosted Compute Agent
+2026-10-09T17:00:52.0848160Z Version: 20261002.596
+2026-10-09T17:00:52.0849489Z Commit: c3d12f3313a95f25162a1503be624f3b0617f8c0
+2026-10-09T17:00:52.0850922Z Build Date: 2026-10-02T22:28:27Z
+2026-10-09T17:00:52.0852083Z Worker ID: {bd346ebc-9db6-4655-8fed-9594b3d10fed}
+2026-10-09T17:00:52.0853263Z Region: eastus
+2026-10-09T17:00:52.0900198Z VulnerabilityAlerts: read
+2026-10-09T17:00:52.0901260Z ##[endgroup]
+2026-10-09T17:00:52.0904184Z Secret source: Actions
+2026-10-09T17:00:52.0905868Z Cache mode: write
+2026-10-09T17:00:52.0907000Z Prepare workflow directory
+2026-10-09T17:00:52.1515052Z Prepare all required actions
+2026-10-09T17:00:52.1584096Z Getting action download info
+2026-10-09T17:00:52.3593100Z Download action repository 'shivammathur/setup-php@v2' (SHA:eb7c497e18156a6bbabfef1d3a82760b9eda3962)
+2026-10-09T17:00:52.5722399Z Download action repository 'actions/checkout@v7' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+2026-10-09T17:00:52.6092419Z Download action repository 'actions/cache@v6' (SHA:55cc8345863c7cc4c66a329aec7e433d2d1c52a9)
+2026-10-09T17:00:52.8294475Z Complete job name: PHP 8.3 + mysql
+2026-10-09T17:00:52.8835724Z ##[group]Checking docker version
+2026-10-09T17:00:52.8848490Z ##[command]/usr/bin/docker version --format '{{.Server.APIVersion}}'
+2026-10-09T17:00:52.9889849Z '1.48'
+2026-10-09T17:00:52.9905138Z Docker daemon API version: '1.48'
+2026-10-09T17:00:52.9905918Z ##[command]/usr/bin/docker version --format '{{.Client.APIVersion}}'
+2026-10-09T17:00:53.0075844Z '1.48'
+2026-10-09T17:00:53.0087867Z Docker client API version: '1.48'
+2026-10-09T17:00:53.0094277Z ##[endgroup]
+2026-10-09T17:00:53.0097353Z ##[group]Clean up resources from previous jobs
+2026-10-09T17:00:53.0103463Z ##[command]/usr/bin/docker ps --all --quiet --no-trunc --filter "label=59d366"
+2026-10-09T17:00:53.0245188Z ##[command]/usr/bin/docker network prune --force --filter "label=59d366"
+2026-10-09T17:00:53.0365272Z ##[endgroup]
+2026-10-09T17:00:53.0365798Z ##[group]Create local container network
+2026-10-09T17:00:53.0376312Z ##[command]/usr/bin/docker network create --label 59d366 github_network_bd73971b87ae4e72849995f3105831be
+2026-10-09T17:00:53.0922150Z a3fe1f38f7ec061aeb5f4ed32cec94c65e2141dd92a6b8bd8ccdef7e5964ea06
+2026-10-09T17:00:53.0957447Z ##[endgroup]
+2026-10-09T17:00:53.0981854Z ##[group]Starting mysql service container
+2026-10-09T17:00:53.1005293Z ##[command]/usr/bin/docker pull mysql:8
+2026-10-09T17:00:53.3810251Z 8: Pulling from library/mysql
+2026-10-09T17:00:53.4843742Z 0da02031b810: Pulling fs layer
+2026-10-09T17:00:53.4845244Z e49eff447cf4: Pulling fs layer
+2026-10-09T17:00:53.4846555Z b23c4a59849a: Pulling fs layer
+2026-10-09T17:00:53.4849972Z 442cf3908783: Pulling fs layer
+2026-10-09T17:00:53.4850895Z 9056f6ecb394: Pulling fs layer
+2026-10-09T17:00:53.4851591Z ff557ec8ac73: Pulling fs layer
+2026-10-09T17:00:53.4852220Z 1c8d0b814939: Pulling fs layer
+2026-10-09T17:00:53.4852829Z 3a129719b3ee: Pulling fs layer
+2026-10-09T17:00:53.4853411Z ea066d40f8be: Pulling fs layer
+2026-10-09T17:00:53.4854081Z 1be21a6c94a6: Pulling fs layer
+2026-10-09T17:00:53.4854742Z 1c8d0b814939: Waiting
+2026-10-09T17:00:53.4855247Z 3a129719b3ee: Waiting
+2026-10-09T17:00:53.4855830Z 442cf3908783: Waiting
+2026-10-09T17:00:53.4856345Z ff557ec8ac73: Waiting
+2026-10-09T17:00:53.4856791Z ea066d40f8be: Waiting
+2026-10-09T17:00:53.4857383Z 9056f6ecb394: Waiting
+2026-10-09T17:00:53.4857818Z 1be21a6c94a6: Waiting
+2026-10-09T17:00:53.5348025Z e49eff447cf4: Verifying Checksum
+2026-10-09T17:00:53.5349665Z e49eff447cf4: Download complete
+2026-10-09T17:00:53.5459355Z b23c4a59849a: Download complete
+2026-10-09T17:00:53.5758348Z 9056f6ecb394: Download complete
+2026-10-09T17:00:53.6058002Z ff557ec8ac73: Verifying Checksum
+2026-10-09T17:00:53.6060380Z ff557ec8ac73: Download complete
+2026-10-09T17:00:53.6259917Z 442cf3908783: Verifying Checksum
+2026-10-09T17:00:53.6261220Z 442cf3908783: Download complete
+2026-10-09T17:00:53.6759610Z 3a129719b3ee: Download complete
+2026-10-09T17:00:53.7045290Z 0da02031b810: Verifying Checksum
+2026-10-09T17:00:53.7047377Z 0da02031b810: Download complete
+2026-10-09T17:00:53.7302337Z 1be21a6c94a6: Verifying Checksum
+2026-10-09T17:00:53.7310198Z 1be21a6c94a6: Download complete
+2026-10-09T17:00:53.8266389Z 1c8d0b814939: Verifying Checksum
+2026-10-09T17:00:53.8268357Z 1c8d0b814939: Download complete
+2026-10-09T17:00:54.2337386Z ea066d40f8be: Verifying Checksum
+2026-10-09T17:00:54.2338662Z ea066d40f8be: Download complete
+2026-10-09T17:00:55.1017238Z 0da02031b810: Pull complete
+2026-10-09T17:00:55.6091960Z e49eff447cf4: Pull complete
+2026-10-09T17:00:55.6321974Z b23c4a59849a: Pull complete
+2026-10-09T17:00:55.8345699Z 442cf3908783: Pull complete
+2026-10-09T17:00:55.8450937Z 9056f6ecb394: Pull complete
+2026-10-09T17:00:55.8549605Z ff557ec8ac73: Pull complete
+2026-10-09T17:00:56.6154215Z 1c8d0b814939: Pull complete
+2026-10-09T17:00:56.6663555Z 3a129719b3ee: Pull complete
+2026-10-09T17:01:04.5750149Z ea066d40f8be: Pull complete
+2026-10-09T17:01:04.5846245Z 1be21a6c94a6: Pull complete
+2026-10-09T17:01:04.5883586Z Digest: sha256:00000000000000000000000000000000
+2026-10-09T17:01:04.5898420Z Status: Downloaded newer image for mysql:8
+2026-10-09T17:01:04.5907565Z docker.io/library/mysql:8
+2026-10-09T17:01:04.5970124Z ##[command]/usr/bin/docker create --name ed81aee34a9a46e59adc744dac3a6151_mysql8_716534 --label 59d366 --network github_network_bd73971b87ae4e72849995f3105831be --network-alias mysql -p 3306/tcp --health-cmd "mysqladmin ping" --health-interval 10s --health-timeout 5s --health-retries 3 -e "MYSQL_ALLOW_EMPTY_PASSWORD=yes" -e "MYSQL_DATABASE=phproject" -e GITHUB_ACTIONS=true -e CI=true mysql:8
+2026-10-09T17:01:04.6245125Z 414176d92e44b555d1afed019f1f716c4c3fccfeb02ee1e78efc08885a560af4
+2026-10-09T17:01:04.6267758Z ##[command]/usr/bin/docker start 414176d92e44b555d1afed019f1f716c4c3fccfeb02ee1e78efc08885a560af4
+2026-10-09T17:01:04.8273195Z 414176d92e44b555d1afed019f1f716c4c3fccfeb02ee1e78efc08885a560af4
+2026-10-09T17:01:04.8301664Z ##[command]/usr/bin/docker ps --all --filter id=414176d92e44b555d1afed019f1f716c4c3fccfeb02ee1e78efc08885a560af4 --filter status=running --no-trunc --format "{{.ID}} {{.Status}}"
+2026-10-09T17:01:04.8434071Z 414176d92e44b555d1afed019f1f716c4c3fccfeb02ee1e78efc08885a560af4 Up Less than a second (health: starting)
+2026-10-09T17:01:04.8461041Z ##[command]/usr/bin/docker port 414176d92e44b555d1afed019f1f716c4c3fccfeb02ee1e78efc08885a560af4
+2026-10-09T17:01:04.8597904Z 3306/tcp -> 0.0.0.0:32768
+2026-10-09T17:01:04.8598817Z 3306/tcp -> [::]:32768
+2026-10-09T17:01:04.8655233Z ##[endgroup]
+2026-10-09T17:01:04.8664916Z ##[group]Waiting for all services to be ready
+2026-10-09T17:01:04.8678207Z ##[command]/usr/bin/docker inspect --format="{{if .Config.Healthcheck}}{{print .State.Health.Status}}{{end}}" 414176d92e44b555d1afed019f1f716c4c3fccfeb02ee1e78efc08885a560af4
+2026-10-09T17:01:04.8813796Z starting
+2026-10-09T17:01:04.8845417Z mysql service is starting, waiting 2 seconds before checking again.
+2026-10-09T17:01:06.8848796Z ##[command]/usr/bin/docker inspect --format="{{if .Config.Healthcheck}}{{print .State.Health.Status}}{{end}}" 414176d92e44b555d1afed019f1f716c4c3fccfeb02ee1e78efc08885a560af4
+2026-10-09T17:01:06.8978131Z starting
+2026-10-09T17:01:06.9012768Z mysql service is starting, waiting 3 seconds before checking again.
+2026-10-09T17:01:10.6090990Z ##[command]/usr/bin/docker inspect --format="{{if .Config.Healthcheck}}{{print .State.Health.Status}}{{end}}" 414176d92e44b555d1afed019f1f716c4c3fccfeb02ee1e78efc08885a560af4
+2026-10-09T17:01:10.6225561Z starting
+2026-10-09T17:01:10.6241191Z mysql service is starting, waiting 8 seconds before checking again.
+2026-10-09T17:01:18.9356081Z ##[command]/usr/bin/docker inspect --format="{{if .Config.Healthcheck}}{{print .State.Health.Status}}{{end}}" 414176d92e44b555d1afed019f1f716c4c3fccfeb02ee1e78efc08885a560af4
+2026-10-09T17:01:18.9492686Z healthy
+2026-10-09T17:01:18.9508423Z mysql service is healthy.
+2026-10-09T17:01:18.9509448Z ##[endgroup]
+2026-10-09T17:01:18.9809527Z ##[group]Run shivammathur/setup-php@v2
+2026-10-09T17:01:18.9810191Z with:
+2026-10-09T17:01:18.9810407Z   php-version: 8.3
+2026-10-09T17:01:18.9810634Z   extensions: pdo_mysql
+2026-10-09T17:01:18.9810865Z   ini-file: production
+2026-10-09T17:01:18.9813319Z   github-token: ***
+2026-10-09T17:01:18.9813790Z ##[endgroup]
+2026-10-09T17:01:19.0271683Z [command]/usr/bin/bash /home/runner/work/_actions/shivammathur/setup-php/v2/src/scripts/run.sh
+2026-10-09T17:01:19.0676930Z 
+2026-10-09T17:01:19.0680404Z [90;1m==> [0m[37;1mSetup PHP[0m
+2026-10-09T17:01:22.3630616Z [32;1m✓ [0m[34;1mPHP [0m[90;1mUpdated to PHP 8.3.35[0m
+2026-10-09T17:01:22.3631177Z 
+2026-10-09T17:01:22.3631635Z [90;1m==> [0m[37;1mSetup Extensions[0m
+2026-10-09T17:01:22.4192827Z [32;1m✓ [0m[34;1mpdo_mysql [0m[90;1mEnabled[0m
+2026-10-09T17:01:22.4193602Z 
+2026-10-09T17:01:22.4194189Z [90;1m==> [0m[37;1mSetup Tools[0m
+2026-10-09T17:01:22.6779425Z [32;1m✓ [0m[34;1mcomposer [0m[90;1mAdded composer 2.10.3[0m
+2026-10-09T17:01:22.6780846Z 
+2026-10-09T17:01:22.6781431Z [90;1m==> [0m[37;1mSponsor setup-php[0m
+2026-10-09T17:01:22.6782400Z [32;1m✓ [0m[34;1msetup-php [0m[90;1mhttps://setup-php.com/sponsor[0m
+2026-10-09T17:01:22.7115647Z ##[group]Run actions/checkout@v7
+2026-10-09T17:01:22.7115949Z with:
+2026-10-09T17:01:22.7116165Z   repository: Alanaktion/phproject
+2026-10-09T17:01:22.7118486Z   token: ***
+2026-10-09T17:01:22.7118699Z   ssh-strict: true
+2026-10-09T17:01:22.7118902Z   ssh-user: git
+2026-10-09T17:01:22.7119460Z   persist-credentials: true
+2026-10-09T17:01:22.7119704Z   clean: true
+2026-10-09T17:01:22.7119920Z   sparse-checkout-cone-mode: true
+2026-10-09T17:01:22.7120173Z   fetch-depth: 1
+2026-10-09T17:01:22.7120401Z   fetch-tags: false
+2026-10-09T17:01:22.7120609Z   show-progress: true
+2026-10-09T17:01:22.7120814Z   lfs: false
+2026-10-09T17:01:22.7121004Z   submodules: false
+2026-10-09T17:01:22.7121213Z   set-safe-directory: true
+2026-10-09T17:01:22.7121464Z   allow-unsafe-pr-checkout: false
+2026-10-09T17:01:22.7121708Z env:
+2026-10-09T17:01:22.7121902Z   COMPOSER_PROCESS_TIMEOUT: 0
+2026-10-09T17:01:22.7122146Z   COMPOSER_NO_INTERACTION: 1
+2026-10-09T17:01:22.7122376Z   COMPOSER_NO_AUDIT: 1
+2026-10-09T17:01:22.7122624Z ##[endgroup]
+2026-10-09T17:01:22.8070516Z Syncing repository: Alanaktion/phproject
+2026-10-09T17:01:22.8072678Z ##[group]Getting Git version info
+2026-10-09T17:01:22.8073314Z Working directory is '/home/runner/work/phproject/phproject'
+2026-10-09T17:01:22.8074229Z [command]/usr/bin/git version
+2026-10-09T17:01:22.8145109Z git version 2.55.0
+2026-10-09T17:01:22.8167206Z ##[endgroup]
+2026-10-09T17:01:22.8179517Z Temporarily overriding HOME='/home/runner/work/_temp/166f7c11-3bc6-4d5a-8076-e346e344eaa7' before making global git config changes
+2026-10-09T17:01:22.8181005Z Adding repository directory to the temporary git global config as a safe directory
+2026-10-09T17:01:22.8194061Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/phproject/phproject
+2026-10-09T17:01:22.8246060Z Deleting the contents of '/home/runner/work/phproject/phproject'
+2026-10-09T17:01:22.8249514Z ##[group]Determining repository object format
+2026-10-09T17:01:22.8251286Z ##[endgroup]
+2026-10-09T17:01:22.8252114Z ##[group]Initializing the repository
+2026-10-09T17:01:22.8255556Z [command]/usr/bin/git init /home/runner/work/phproject/phproject
+2026-10-09T17:01:22.8379829Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-10-09T17:01:22.8380432Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-10-09T17:01:22.8380953Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-10-09T17:01:22.8381340Z hint: call:
+2026-10-09T17:01:22.8381526Z hint:
+2026-10-09T17:01:22.8381986Z hint: 	git config --global init.defaultBranch <name>
+2026-10-09T17:01:22.8382379Z hint:
+2026-10-09T17:01:22.8382689Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-10-09T17:01:22.8383237Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-10-09T17:01:22.8383618Z hint:
+2026-10-09T17:01:22.8383824Z hint: 	git branch -m <name>
+2026-10-09T17:01:22.8384056Z hint:
+2026-10-09T17:01:22.8384394Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-10-09T17:01:22.8385463Z Initialized empty Git repository in /home/runner/work/phproject/phproject/.git/
+2026-10-09T17:01:22.8391627Z [command]/usr/bin/git remote add origin https://github.com/Alanaktion/phproject
+2026-10-09T17:01:22.8444589Z ##[endgroup]
+2026-10-09T17:01:22.8445017Z ##[group]Disabling automatic garbage collection
+2026-10-09T17:01:22.8448279Z [command]/usr/bin/git config --local gc.auto 0
+2026-10-09T17:01:22.8488679Z ##[endgroup]
+2026-10-09T17:01:22.8489637Z ##[group]Setting up auth
+2026-10-09T17:01:22.8490111Z Removing SSH command configuration
+2026-10-09T17:01:22.8497002Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-10-09T17:01:22.8533261Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-10-09T17:01:22.8910694Z Removing HTTP extra header
+2026-10-09T17:01:22.8916795Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-10-09T17:01:22.8955291Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-10-09T17:01:22.9178015Z Removing includeIf entries pointing to credentials config files
+2026-10-09T17:01:22.9183361Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-10-09T17:01:22.9217998Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-10-09T17:01:22.9445176Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-4cd7405c-3e72-40e5-9961-0377d54d9e90.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-10-09T17:01:22.9486131Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/phproject/phproject/.git.path /home/runner/work/_temp/git-credentials-4cd7405c-3e72-40e5-9961-0377d54d9e90.config
+2026-10-09T17:01:22.9521925Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/phproject/phproject/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-4cd7405c-3e72-40e5-9961-0377d54d9e90.config
+2026-10-09T17:01:22.9560464Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-4cd7405c-3e72-40e5-9961-0377d54d9e90.config
+2026-10-09T17:01:22.9595606Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-4cd7405c-3e72-40e5-9961-0377d54d9e90.config
+2026-10-09T17:01:22.9627314Z ##[endgroup]
+2026-10-09T17:01:22.9627891Z ##[group]Fetching the repository
+2026-10-09T17:01:22.9634193Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +a5b7e9807348dab26691da2f53da5e9d41959785:refs/remotes/pull/443/merge
+2026-10-09T17:01:23.3041383Z From https://github.com/Alanaktion/phproject
+2026-10-09T17:01:23.3042533Z  * [new ref]         a5b7e9807348dab26691da2f53da5e9d41959785 -> pull/443/merge
+2026-10-09T17:01:23.3048090Z ##[endgroup]
+2026-10-09T17:01:23.3048707Z ##[group]Determining the checkout info
+2026-10-09T17:01:23.3049893Z ##[endgroup]
+2026-10-09T17:01:23.3054941Z [command]/usr/bin/git sparse-checkout disable
+2026-10-09T17:01:23.3112842Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-10-09T17:01:23.3149933Z ##[group]Checking out the ref
+2026-10-09T17:01:23.3153992Z [command]/usr/bin/git checkout --progress --force refs/remotes/pull/443/merge
+2026-10-09T17:01:23.3569914Z Note: switching to 'refs/remotes/pull/443/merge'.
+2026-10-09T17:01:23.3570436Z 
+2026-10-09T17:01:23.3570924Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-10-09T17:01:23.3571966Z changes and commit them, and you can discard any commits you make in this
+2026-10-09T17:01:23.3572596Z state without impacting any branches by switching back to a branch.
+2026-10-09T17:01:23.3572978Z 
+2026-10-09T17:01:23.3573452Z If you want to create a new branch to retain commits you create, you may
+2026-10-09T17:01:23.3574367Z do so (now or later) by using -c with the switch command. Example:
+2026-10-09T17:01:23.3574897Z 
+2026-10-09T17:01:23.3575108Z   git switch -c <new-branch-name>
+2026-10-09T17:01:23.3575353Z 
+2026-10-09T17:01:23.3575482Z Or undo this operation with:
+2026-10-09T17:01:23.3575687Z 
+2026-10-09T17:01:23.3575799Z   git switch -
+2026-10-09T17:01:23.3576095Z 
+2026-10-09T17:01:23.3576527Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-10-09T17:01:23.3577223Z 
+2026-10-09T17:01:23.3577965Z HEAD is now at a5b7e98 Merge 8f2080e4045fad38e5b0e5e239e92d8e08eda587 into f3a5f277264b0ea05ede496b8e00d763de61bd53
+2026-10-09T17:01:23.3582875Z ##[endgroup]
+2026-10-09T17:01:23.3635200Z [command]/usr/bin/git log -1 --format=%H
+2026-10-09T17:01:23.3664516Z a5b7e9807348dab26691da2f53da5e9d41959785
+2026-10-09T17:01:23.4800654Z ##[group]Run actions/cache@v6
+2026-10-09T17:01:23.4800923Z with:
+2026-10-09T17:01:23.4801113Z   path: ~/.composer
+2026-10-09T17:01:23.4801557Z   key: Linux-ci-cache-composer-00000000000000000000000000000000
+2026-10-09T17:01:23.4802137Z   restore-keys: Linux-ci-cache-composer-
+Linux-ci-
+Linux-
+
+2026-10-09T17:01:23.4802485Z   enableCrossOsArchive: false
+2026-10-09T17:01:23.4802743Z   fail-on-cache-miss: false
+2026-10-09T17:01:23.4802973Z   lookup-only: false
+2026-10-09T17:01:23.4803177Z   save-always: false
+2026-10-09T17:01:23.4803368Z env:
+2026-10-09T17:01:23.4803555Z   COMPOSER_PROCESS_TIMEOUT: 0
+2026-10-09T17:01:23.4803794Z   COMPOSER_NO_INTERACTION: 1
+2026-10-09T17:01:23.4804019Z   COMPOSER_NO_AUDIT: 1
+2026-10-09T17:01:23.4804258Z   cache-name: cache-composer
+2026-10-09T17:01:23.4804479Z ##[endgroup]
+2026-10-09T17:01:23.6934721Z Cache hit for: Linux-ci-cache-composer-8e5f5f7bc40800ed0089fee60287dea084da26480dbb4df6d9e704e1a98715bf
+2026-10-09T17:01:23.8061366Z Received 780 of 780 (100.0%), 0.0 MBs/sec
+2026-10-09T17:01:23.8061973Z Cache Size: ~0 MB (780 B)
+2026-10-09T17:01:23.8095795Z [command]/usr/bin/tar -xf /home/runner/work/_temp/54b686c8-83fb-4898-9471-5d1fb40d2804/cache.tzst -P -C /home/runner/work/phproject/phproject --use-compress-program unzstd
+2026-10-09T17:01:23.8152284Z Cache restored successfully
+2026-10-09T17:01:23.8291236Z Cache restored from key: Linux-ci-cache-composer-00000000000000000000000000000000
+2026-10-09T17:01:23.8400378Z ##[group]Run if find . -name "*.php" ! -path "./vendor/*" -exec php -l {} 2>&1 \; | grep "syntax error, unexpected"; then exit 1; fi
+2026-10-09T17:01:23.8401297Z [36;1mif find . -name "*.php" ! -path "./vendor/*" -exec php -l {} 2>&1 \; | grep "syntax error, unexpected"; then exit 1; fi[0m
+2026-10-09T17:01:23.8606135Z shell: /usr/bin/bash -e {0}
+2026-10-09T17:01:23.8606437Z env:
+2026-10-09T17:01:23.8606672Z   COMPOSER_PROCESS_TIMEOUT: 0
+2026-10-09T17:01:23.8606975Z   COMPOSER_NO_INTERACTION: 1
+2026-10-09T17:01:23.8607268Z   COMPOSER_NO_AUDIT: 1
+2026-10-09T17:01:23.8607519Z ##[endgroup]
+2026-10-09T17:01:26.8119431Z PHP Parse error:  syntax error, unexpected token "protected" in ./app/helper/security.php on line 173
+2026-10-09T17:01:26.8146187Z ##[error]Process completed with exit code 1.
+2026-10-09T17:01:26.8297173Z Post job cleanup.
+2026-10-09T17:01:26.9171546Z [command]/usr/bin/git version
+2026-10-09T17:01:26.9218881Z git version 2.55.0
+2026-10-09T17:01:26.9262801Z Temporarily overriding HOME='/home/runner/work/_temp/7ee7e3ce-fd7c-467e-9e71-2959fd3ee95d' before making global git config changes
+2026-10-09T17:01:26.9266304Z Adding repository directory to the temporary git global config as a safe directory
+2026-10-09T17:01:26.9269490Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/phproject/phproject
+2026-10-09T17:01:26.9309730Z Removing SSH command configuration
+2026-10-09T17:01:26.9317742Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-10-09T17:01:26.9371659Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-10-09T17:01:26.9651195Z Removing HTTP extra header
+2026-10-09T17:01:26.9658131Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-10-09T17:01:26.9700200Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-10-09T17:01:26.9957617Z Removing includeIf entries pointing to credentials config files
+2026-10-09T17:01:26.9965460Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-10-09T17:01:27.0001827Z includeif.gitdir:/home/runner/work/phproject/phproject/.git.path
+2026-10-09T17:01:27.0002931Z includeif.gitdir:/home/runner/work/phproject/phproject/.git/worktrees/*.path
+2026-10-09T17:01:27.0004038Z includeif.gitdir:/github/workspace/.git.path
+2026-10-09T17:01:27.0004836Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-10-09T17:01:27.0012845Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/phproject/phproject/.git.path
+2026-10-09T17:01:27.0042033Z /home/runner/work/_temp/git-credentials-4cd7405c-3e72-40e5-9961-0377d54d9e90.config
+2026-10-09T17:01:27.0054264Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/phproject/phproject/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-4cd7405c\-3e72\-40e5\-9961\-0377d54d9e90\.config
+2026-10-09T17:01:27.0097446Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/phproject/phproject/.git/worktrees/*.path
+2026-10-09T17:01:27.0137002Z /home/runner/work/_temp/git-credentials-4cd7405c-3e72-40e5-9961-0377d54d9e90.config
+2026-10-09T17:01:27.0149367Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/phproject/phproject/.git/worktrees/*.path \/home\/runner\/work\/_temp\/git\-credentials\-4cd7405c\-3e72\-40e5\-9961\-0377d54d9e90\.config
+2026-10-09T17:01:27.0189395Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+2026-10-09T17:01:27.0215424Z /github/runner_temp/git-credentials-4cd7405c-3e72-40e5-9961-0377d54d9e90.config
+2026-10-09T17:01:27.0223854Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-4cd7405c\-3e72\-40e5\-9961\-0377d54d9e90\.config
+2026-10-09T17:01:27.0260621Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-10-09T17:01:27.0286848Z /github/runner_temp/git-credentials-4cd7405c-3e72-40e5-9961-0377d54d9e90.config
+2026-10-09T17:01:27.0887875Z ##[command]/usr/bin/docker rm --force 414176d92e44b555d1afed019f1f716c4c3fccfeb02ee1e78efc08885a560af4
+2026-10-09T17:01:27.4641167Z 414176d92e44b555d1afed019f1f716c4c3fccfeb02ee1e78efc08885a560af4
+2026-10-09T17:01:27.4667517Z Remove container network: github_network_bd73971b87ae4e72849995f3105831be
+2026-10-09T17:01:27.4672556Z ##[command]/usr/bin/docker network rm github_network_bd73971b87ae4e72849995f3105831be
+2026-10-09T17:01:27.5643464Z github_network_bd73971b87ae4e72849995f3105831be
+2026-10-09T17:01:27.5714392Z Cleaning up orphan processes

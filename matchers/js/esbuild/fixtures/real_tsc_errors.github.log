@@ -1,0 +1,162 @@
+﻿2026-12-24T06:34:50.4367845Z Current runner version: '2.338.2'
+2026-12-24T06:34:50.4390118Z ##[group]Runner Image Provisioner
+2026-12-24T06:34:50.4390891Z Hosted Compute Agent
+2026-12-24T06:34:50.4391374Z Version: 20261207.648
+2026-12-24T06:34:50.4391957Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+2026-12-24T06:34:50.4392575Z Build Date: 2026-12-07T12:11:09Z
+2026-12-24T06:34:50.4393166Z Worker ID: {218aef9a-9d83-4aaf-ad3f-94a1d9627e00}
+2026-12-24T06:34:50.4393834Z Region: westus2
+2026-12-24T06:34:50.4394287Z Cloud: Azure
+2026-12-24T06:34:50.4394793Z ##[endgroup]
+2026-12-24T06:34:50.4395977Z ##[group]Operating System
+2026-12-24T06:34:50.4396481Z Ubuntu
+2026-12-24T06:34:50.4396978Z 26.04.1
+2026-12-24T06:34:50.4397400Z LTS
+2026-12-24T06:34:50.4397868Z ##[endgroup]
+2026-12-24T06:34:50.4398357Z ##[group]Runner Image
+2026-12-24T06:34:50.4398851Z Image: ubuntu-26.04
+2026-12-24T06:34:50.4399393Z Version: 20261214.36.1
+2026-12-24T06:34:50.4400591Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261214.36/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-24T06:34:50.4401842Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261214.36
+2026-12-24T06:34:50.4402623Z ##[endgroup]
+2026-12-24T06:34:50.4403526Z ##[group]GITHUB_TOKEN Permissions
+2026-12-24T06:34:50.4405475Z Metadata: read
+2026-12-24T06:34:50.4406083Z ##[endgroup]
+2026-12-24T06:34:50.4407938Z Secret source: None
+2026-12-24T06:34:50.4408720Z Cache mode: write
+2026-12-24T06:34:50.4409341Z Prepare workflow directory
+2026-12-24T06:34:50.4752451Z Prepare all required actions
+2026-12-24T06:34:50.4813432Z Getting action download info
+2026-12-24T06:34:50.9046354Z Download action repository 'angular/dev-infra@e06a4b5d27accc1c6a1c73501d8585b17ddf9b52' (SHA:e06a4b5d27accc1c6a1c73501d8585b17ddf9b52)
+2026-12-24T06:34:56.2345232Z Download action repository 'actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9' (SHA:cf430e030ddbb5b0abf93d22962f4752f3646cd9)
+2026-12-24T06:34:56.3601876Z Getting action download info
+2026-12-24T06:34:56.6162836Z Download action repository 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+2026-12-24T06:34:56.6742487Z Download action repository 'pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115' (SHA:73e46992e05b19abd31f2f3c20e0e7370d762115)
+2026-12-24T06:34:56.8366386Z Download action repository 'actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce' (SHA:8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce)
+2026-12-24T06:34:57.0850934Z Download action repository 'actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9' (SHA:55cc8345863c7cc4c66a329aec7e433d2d1c52a9)
+2026-12-24T06:34:57.2346826Z Complete job name: build-e2e-windows-subset
+2026-12-24T06:34:57.3163366Z ##[group]Run angular/dev-infra/github-actions/npm/checkout-and-setup-node@e06a4b5d27accc1c6a1c73501d8585b17ddf9b52
+2026-12-24T06:34:57.3164079Z with:
+2026-12-24T06:34:57.3164344Z   node-version-file-path: .nvmrc
+2026-12-24T06:34:57.3164627Z   disable-package-manager-cache: false
+2026-12-24T06:34:57.3164931Z   cache-dependency-path: pnpm-lock.yaml
+2026-12-24T06:34:57.3165200Z   clean: true
+2026-12-24T06:34:57.3165424Z   skip-checkout: false
+2026-12-24T06:34:57.3165757Z ##[endgroup]
+2026-12-24T06:34:57.3276093Z ##[group]Run git config --global core.autocrlf false
+2026-12-24T06:34:57.3683599Z ##[group]Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+2026-12-24T06:34:59.5746905Z ##[group]Run PM=$(jq -r '.packageManager | match("^(npm|pnpm|yarn)@").captures[0].string' package.json || echo "")
+2026-12-24T06:34:59.5950034Z ##[group]Run pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115
+2026-12-24T06:34:59.7272944Z ##[group]Running self-installer...
+2026-12-24T06:35:10.7085235Z ##[group]Run actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+2026-12-24T06:35:11.9687186Z ##[group]Run echo "::add-matcher::$GITHUB_ACTION_PATH/matchers.json"
+2026-12-24T06:35:12.0668794Z ##[group]Run angular/dev-infra/github-actions/bazel/setup@e06a4b5d27accc1c6a1c73501d8585b17ddf9b52
+2026-12-24T06:35:12.2535603Z ##[group]Run actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+2026-12-24T06:35:14.4010321Z ##[group]Run node $GITHUB_ACTION_PATH/setup-ci-bazelrc.mjs
+2026-12-24T06:35:14.7818227Z ##[group]Run actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+2026-12-24T06:35:34.4462095Z ##[group]Run angular/dev-infra/github-actions/bazel/configure-remote@e06a4b5d27accc1c6a1c73501d8585b17ddf9b52
+2026-12-24T06:35:34.5455601Z ##[group]Run pnpm install --frozen-lockfile
+2026-12-24T06:35:41.5011082Z ##[group]Run pnpm bazel build \
+2026-12-24T06:35:41.5011377Z [36;1mpnpm bazel build \[0m
+2026-12-24T06:35:41.5011608Z [36;1m  --config=e2e \[0m
+2026-12-24T06:35:41.5011844Z [36;1m  //tests:e2e.esbuild_node24 \[0m
+2026-12-24T06:35:41.5012105Z [36;1m  --platforms=tools:windows_x64 \[0m
+2026-12-24T06:35:41.5012350Z [36;1m  --enable_runfiles[0m
+2026-12-24T06:35:41.5047852Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-24T06:35:41.5048289Z env:
+2026-12-24T06:35:41.5048656Z   PNPM_HOME: /home/runner/setup-pnpm/node_modules/.bin
+2026-12-24T06:35:41.5049162Z   GOOGLE_APPLICATION_CREDENTIALS: /home/runner/.config/gcloud/application_default_credentials.json
+2026-12-24T06:35:41.5049820Z   BAZEL_BEP_PATH: /home/runner/work/_temp/bazel-bep.jsonl
+2026-12-24T06:35:41.5050089Z ##[endgroup]
+2026-12-24T06:35:41.5294168Z $ bazelisk build --config=e2e //tests:e2e.esbuild_node24 --platforms=tools:windows_x64 --enable_runfiles
+2026-12-24T06:35:41.5614774Z Extracting Bazel installation...
+2026-12-24T06:35:44.1829127Z Starting local Bazel server (8.9.0) and connecting to it...
+2026-12-24T06:35:45.6603160Z [32mINFO: [0mInvocation ID: 57ebd1e9-3b38-4be1-8aed-aa0723305cbc
+2026-12-24T06:35:45.6828705Z [32mINFO: [0mReading 'startup' options from /home/runner/work/angular-cli/angular-cli/.bazelrc: --host_jvm_args=-DBAZEL_TRACK_SOURCE_DIRECTORIES=1
+2026-12-24T06:35:45.6844855Z [32mINFO: [0mOptions provided by the client:
+2026-12-24T06:35:45.6864434Z   Inherited 'common' options: --isatty=0 --terminal_columns=80
+2026-12-24T06:35:45.6866034Z [32mINFO: [0mReading rc options for 'build' from /home/runner/work/angular-cli/angular-cli/.bazelrc:
+2026-12-24T06:35:45.6867625Z   Inherited 'common' options: --@aspect_rules_ts//ts:skipLibCheck=always --@aspect_rules_ts//ts:default_to_tsc_transpiler --lockfile_mode=error --incompatible_allow_tags_propagation
+2026-12-24T06:35:45.6869728Z [32mINFO: [0mReading rc options for 'build' from /home/runner/work/angular-cli/angular-cli/.bazelrc.user:
+2026-12-24T06:35:45.6870477Z   Inherited 'common' options: --color=yes
+2026-12-24T06:35:45.6871426Z [32mINFO: [0mReading rc options for 'build' from /home/runner/work/angular-cli/angular-cli/.bazelrc:
+2026-12-24T06:35:45.6873546Z   'build' options: --action_env=NG_FORCE_TTY=false --strategy=TypeScriptCompile=worker --symlink_prefix=dist/ --nolegacy_external_runfiles --incompatible_strict_action_env --experimental_remote_merkle_tree_cache --experimental_inprocess_symlink_creation --modify_execution_info=NpmPackageExtract=+no-remote
+2026-12-24T06:35:45.6875817Z [32mINFO: [0mReading rc options for 'build' from /home/runner/work/angular-cli/angular-cli/.bazelrc.user:
+2026-12-24T06:35:45.6877303Z   'build' options: --announce_rc --repository_cache=/home/runner/.cache/bazel_repo_cache --verbose_failures=true --config=remote --build_event_json_file=/home/runner/work/_temp/bazel-bep.jsonl
+2026-12-24T06:35:45.6883717Z [32mINFO: [0mFound applicable config definition build:remote in file /home/runner/work/angular-cli/angular-cli/.bazelrc: --remote_instance_name=projects/internal-200822/instances/primary_instance --bes_instance_name=internal-200822 --define=EXECUTOR=remote --remote_cache=remotebuildexecution.googleapis.com --remote_executor=remotebuildexecution.googleapis.com --remote_timeout=600 --jobs=150 --extra_execution_platforms=@devinfra//bazel/remote-execution:platform_with_network --host_platform=@devinfra//bazel/remote-execution:platform_with_network --platforms=@devinfra//bazel/remote-execution:platform_with_network --remote_accept_cached=true --remote_upload_local_results=false --cpu=k8 --host_cpu=k8 --google_default_credentials
+2026-12-24T06:35:45.6889533Z [32mINFO: [0mFound applicable config definition build:e2e in file /home/runner/work/angular-cli/angular-cli/.bazelrc: --workspace_status_command=pnpm --silent ng-dev release build-env-stamp --mode=release --stamp
+2026-12-24T06:35:45.7633794Z [32mComputing main repo mapping:[0m 
+2026-12-24T06:35:46.7646254Z [32mComputing main repo mapping:[0m 
+2026-12-24T06:35:47.7651711Z [32mComputing main repo mapping:[0m 
+2026-12-24T06:35:52.1539136Z [32mComputing main repo mapping:[0m 
+2026-12-24T06:35:53.2171566Z [32mComputing main repo mapping:[0m 
+2026-12-24T06:35:53.9783306Z [32mLoading:[0m 
+2026-12-24T06:35:54.0215030Z [32mLoading:[0m 1 packages loaded
+2026-12-24T06:35:55.0803181Z [32mLoading:[0m 1 packages loaded
+2026-12-24T06:35:55.0808219Z     currently loading: tests
+2026-12-24T06:35:56.7703652Z [32mLoading:[0m 1 packages loaded
+2026-12-24T06:35:56.7710937Z     currently loading: tests
+2026-12-24T06:40:56.3614123Z [32m[7,694 / 7,698][0m Compiling TS: @@//packages/angular_devkit/build_angular:build_angular; 0s remote, remote-cache
+2026-12-24T06:40:56.4404420Z Pre-emit diagnostics:
+2026-12-24T06:40:56.4407242Z [31m[1mERROR: [0m/home/runner/work/angular-cli/angular-cli/packages/angular_devkit/build_angular/BUILD.bazel:82:11: Compiling TS: @@//packages/angular_devkit/build_angular:build_angular failed: (Exit 1): worker_vanilla_ts failed: error executing TsProject command (from target //packages/angular_devkit/build_angular:build_angular) 
+2026-12-24T06:40:56.4411073Z 
+2026-12-24T06:40:56.4413361Z [96mpackages/angular_devkit/build_angular/src/tools/webpack/configs/common.ts[0m:[93m442[0m:[93m7[0m - [91merror[0m[90m TS2353: [0mObject literal may only specify known properties, and 'topLevelAwait' does not exist in type 'Experiments'.
+2026-12-24T06:40:56.4431044Z   (cd /home/runner/.cache/bazel/_bazel_runner/f47b8283cc0f5922f9455b06771398a1/execroot/_main && \
+2026-12-24T06:40:56.4432025Z   exec env - \
+2026-12-24T06:40:56.4432706Z     NG_FORCE_TTY=false \
+2026-12-24T06:40:56.4433294Z     PATH=/bin:/usr/bin:/usr/local/bin \
+2026-12-24T06:40:56.4434873Z   bazel-out/k8-opt-exec-ST-3f96d2645abd/bin/external/rules_angular+/src/worker/worker_vanilla_ts_/worker_vanilla_ts --bazel-bindir bazel-out/k8-fastbuild/bin @bazel-out/k8-fastbuild/bin/packages/angular_devkit/build_angular/plugins/karma.js-0.params)
+2026-12-24T06:40:56.4437691Z # Execution platform: @@devinfra+//bazel/remote-execution:platform_with_network
+2026-12-24T06:40:56.4450321Z 
+2026-12-24T06:40:56.4452652Z [7m442[0m       topLevelAwait: false,
+2026-12-24T06:40:56.4453225Z [7m   [0m [91m      ~~~~~~~~~~~~~[0m
+2026-12-24T06:40:56.4453475Z 
+2026-12-24T06:40:56.4454158Z   [96mnode_modules/.aspect_rules_js/webpack@5.114.2_830691918/node_modules/webpack/types.d.ts[0m:[93m5370[0m:[93m2[0m
+2026-12-24T06:40:56.4454958Z     [7m5370[0m  experiments?: Experiments;
+2026-12-24T06:40:56.4455445Z     [7m    [0m [96m ~~~~~~~~~~~[0m
+2026-12-24T06:40:56.4456160Z     The expected type comes from property 'experiments' which is declared here on type 'Configuration'
+2026-12-24T06:40:56.4456666Z 
+2026-12-24T06:40:56.5282952Z Target //tests:e2e.esbuild_node24 failed to build
+2026-12-24T06:40:56.5285601Z [31m[1mERROR: [0m/home/runner/work/angular-cli/angular-cli/packages/angular_devkit/build_angular/BUILD.bazel:224:12 Copying files to directory packages/angular_devkit/build_angular/npm_package failed: (Exit 1): worker_vanilla_ts failed: error executing TsProject command (from target //packages/angular_devkit/build_angular:build_angular) 
+2026-12-24T06:40:56.5287490Z   (cd /home/runner/.cache/bazel/_bazel_runner/f47b8283cc0f5922f9455b06771398a1/execroot/_main && \
+2026-12-24T06:40:56.5288231Z   exec env - \
+2026-12-24T06:40:56.5288661Z     NG_FORCE_TTY=false \
+2026-12-24T06:40:56.5289047Z     PATH=/bin:/usr/bin:/usr/local/bin \
+2026-12-24T06:40:56.5290695Z   bazel-out/k8-opt-exec-ST-3f96d2645abd/bin/external/rules_angular+/src/worker/worker_vanilla_ts_/worker_vanilla_ts --bazel-bindir bazel-out/k8-fastbuild/bin @bazel-out/k8-fastbuild/bin/packages/angular_devkit/build_angular/plugins/karma.js-0.params)
+2026-12-24T06:40:56.5292040Z # Configuration: dbaf98aa0260560b802527f72041dcc59abbb80d09cc065e6b35f17dc235bea2
+2026-12-24T06:40:56.5292561Z # Execution platform: @@devinfra+//bazel/remote-execution:platform_with_network
+2026-12-24T06:40:56.5969831Z [32mINFO: [0mElapsed time: 314.954s, Critical Path: 275.33s
+2026-12-24T06:40:56.5973088Z [32mINFO: [0m5780 processes: 1359 remote cache hit, 2972 internal, 1355 processwrapper-sandbox, 94 remote.
+2026-12-24T06:40:56.5974327Z [31m[1mERROR: [0mBuild did NOT complete successfully
+2026-12-24T06:40:56.5975059Z [31m[1mFAILED:[0m 
+2026-12-24T06:40:56.9821329Z [32mINFO: [0mBuild Event Protocol files produced successfully.
+2026-12-24T06:40:57.0011804Z [0m[ELIFECYCLE] Command failed with exit code 1.
+2026-12-24T06:40:57.0057371Z ##[error]Process completed with exit code 1.
+2026-12-24T06:40:57.0169968Z Post job cleanup.
+2026-12-24T06:40:57.0561995Z ##[error]//tests:e2e.esbuild_node24 FAILED TO BUILD
+TsProject returned a non-zero exit code when running remotely
+ERROR: /home/runner/work/angular-cli/angular-cli/packages/angular_devkit/build_angular/BUILD.bazel:82:11: Compiling TS: @@//packages/angular_devkit/build_angular:build_angular failed: (Exit 1): worker_vanilla_ts failed: error executing TsProject command (from target //packages/angular_devkit/build_angular:build_angular)
+  (cd /home/runner/.cache/bazel/_bazel_runner/f47b8283cc0f5922f9455b06771398a1/execroot/_main && \
+  exec env - \
+    NG_FORCE_TTY=false \
+    PATH=/bin:/usr/bin:/usr/local/bin \
+  bazel-out/k8-opt-exec-ST-3f96d2645abd/bin/external/rules_angular+/src/worker/worker_vanilla_ts_/worker_vanilla_ts --bazel-bindir bazel-out/k8-fastbuild/bin @bazel-out/k8-fastbuild/bin/packages/angular_devkit/build_angular/plugins/karma.js-0.params)
+# Configuration: dbaf98aa0260560b802527f72041dcc59abbb80d09cc065e6b35f17dc235bea2
+# Execution platform: @@devinfra+//bazel/remote-execution:platform_with_network
+Pre-emit diagnostics:
+packages/angular_devkit/build_angular/src/tools/webpack/configs/common.ts:442:7 - error TS2353: Object literal may only specify known properties, and 'topLevelAwait' does not exist in type 'Experiments'.
+442       topLevelAwait: false,
+          ~~~~~~~~~~~~~
+  node_modules/.aspect_rules_js/webpack@5.114.2_830691918/node_modules/webpack/types.d.ts:5370:2
+    5370  experiments?: Experiments;
+          ~~~~~~~~~~~
+    The expected type comes from property 'experiments' which is declared here on type 'Configuration'
+Target //tests:e2e.esbuild_node24 failed to build
+ERROR: /home/runner/work/angular-cli/angular-cli/packages/angular_devkit/build_angular/BUILD.bazel:224:12 Copying files to directory packages/angular_devkit/build_angular/npm_package failed: (Exit 1): worker_vanilla_ts failed: error executing TsProject command (from target //packages/angular_devkit/build_angular:build_angular)
+  (cd /home/runner/.cache/bazel/_bazel_runner/f47b8283cc0f5922f9455b06771398a1/execroot/_main && \
+  exec env - \
+    NG_FORCE_TTY=false \
+2026-12-24T06:40:57.0660297Z Post job cleanup.
+2026-12-24T06:40:57.0753378Z Post job cleanup.
+2026-12-24T06:40:57.0793623Z Post job cleanup.
+2026-12-24T06:41:00.8126119Z Post job cleanup.

@@ -1,0 +1,109 @@
+… [30 lines elided] …
+FAIL part 4/8 test/unitCases/javascript/invariants.unittest.js (119.084 s, 326 MB heap size)
+  ● JavaScript syntax — invariants › javascript-printer-keeps-a-parenthesized-string-opening-an-arrow-body-out-of-the-directives › prints {"mode":"print"}
+    /home/runner/work/webpack/webpack/test/fixtures/javascript/javascript-printer-keeps-a-parenthesized-string-opening-an-arrow-body-out-of-the-directives/snapshot.md
+    "prints {"mode":"print"}: code" differs from its snapshot:
+    - Expected
+    + Received
+    - (()=>{;"use strict";return this})();(async()=>{;"use strict";x=1})();(()=>{"use strict";x=1})();
+    + throws: SourceProcessor.process(): unknown mode "print"; expected "minify", "beautify", "copy"
+      2273 | 	}
+      2274 | 	if (failures.length > 0) {
+    > 2275 | 		throw new Error(`${snapshot.file}\n\n${failures.join("\n\n")}`);
+           | 		      ^
+      2276 | 	}
+      2277 | };
+      2278 |
+      at snapshotEntries (test/helpers/fixture.js:2275:9)
+      at test/helpers/javascriptInvariants.js:523:8
+ › 1 snapshot failed.
+/home/runner/work/webpack/webpack/tooling/compare-js-tools.js:1560
+	else answer.said = WHOLE_SWEEPS[relation](corpus, add);
+	                                         ^
+TypeError: WHOLE_SWEEPS[relation] is not a function
+    at runSweepJob (/home/runner/work/webpack/webpack/tooling/compare-js-tools.js:1560:43)
+    at process.<anonymous> (/home/runner/work/webpack/webpack/tooling/compare-js-tools.js:1664:18)
+    at process.emit (node:events:514:20)
+    at emit (node:internal/child_process:1005:14)
+    at process.processTicksAndRejections (node:internal/process/task_queues:91:21)
+Node.js v26.15.0
+/home/runner/work/webpack/webpack/tooling/compare-js-tools.js:1560
+	else answer.said = WHOLE_SWEEPS[relation](corpus, add);
+	                                         ^
+TypeError: WHOLE_SWEEPS[relation] is not a function
+    at runSweepJob (/home/runner/work/webpack/webpack/tooling/compare-js-tools.js:1560:43)
+    at process.<anonymous> (/home/runner/work/webpack/webpack/tooling/compare-js-tools.js:1664:18)
+    at process.emit (node:events:514:20)
+    at emit (node:internal/child_process:1005:14)
+    at process.processTicksAndRejections (node:internal/process/task_queues:91:21)
+Node.js v26.15.0
+PASS part 1/8 test/unitCases/tooling/compare-js.unittest.js (45.725 s, 409 MB heap size)
+… [2 lines elided] …
+FAIL part 1/8 test/unitCases/css/invariants.unittest.js (123.454 s, 410 MB heap size)
+  ● CSS syntax — invariants › does work in proportion to each fixture's size
+    expect(received).toEqual(expected) // deep equality
+    - Expected  - 1
+    + Received  + 8
+    - Array []
+    + Array [
+    +   "css-syntax-minify-lowering-nesting-reads-a-block-s-order-once-for-every-rule-nested-in-it: scaling [default] a block is entered 3.3× as often for twice the input
+    +     lib/util/SourceProcessor.js lookup, line 3210: 1847 at 64, 6024 at 128",
+    +   "css-syntax-minify-lowering-nesting-reads-a-block-s-order-once-for-every-rule-nested-in-it: scaling [default] a block is entered 3.2× as often for twice the input
+    +     lib/util/SourceProcessor.js get, line 3210: 1826 at 64, 5918 at 128",
+    +   "css-syntax-minify-lowering-nesting-reads-a-block-s-order-once-for-every-rule-nested-in-it: scaling [default] a block is entered 3.0× as often for twice the input
+    +     lib/css/syntax-core.js name, line 20642: 9358 at 64, 28476 at 128",
+    + ]
+      577 | 			}, all);
+      578 | 			// A runtime without V8's inspector has nothing to count with.
+    > 579 | 			if (left !== null) expect(left).toEqual([]);
+          | 			                                ^
+      580 | 		});
+      581 | 	}
+      582 | });
+      at Object.<anonymous> (test/unitCases/css/invariants.unittest.js:579:36)
+PASS part 1/8 test/unitCases/SyntaxCopy.unittest.js (56.655 s, 429 MB heap size)
+… [59 lines elided] …
+FAIL test/unitCases/javascript/invariants.unittest.js (119.084 s, 326 MB heap size)
+  ● JavaScript syntax — invariants › javascript-printer-keeps-a-parenthesized-string-opening-an-arrow-body-out-of-the-directives › prints {"mode":"print"}
+    /home/runner/work/webpack/webpack/test/fixtures/javascript/javascript-printer-keeps-a-parenthesized-string-opening-an-arrow-body-out-of-the-directives/snapshot.md
+    "prints {"mode":"print"}: code" differs from its snapshot:
+    - Expected
+    + Received
+    - (()=>{;"use strict";return this})();(async()=>{;"use strict";x=1})();(()=>{"use strict";x=1})();
+    + throws: SourceProcessor.process(): unknown mode "print"; expected "minify", "beautify", "copy"
+      2273 | 	}
+      2274 | 	if (failures.length > 0) {
+    > 2275 | 		throw new Error(`${snapshot.file}\n\n${failures.join("\n\n")}`);
+           | 		      ^
+      2276 | 	}
+      2277 | };
+      2278 |
+      at snapshotEntries (test/helpers/fixture.js:2275:9)
+      at test/helpers/javascriptInvariants.js:523:8
+FAIL test/unitCases/css/invariants.unittest.js (123.454 s, 410 MB heap size)
+  ● CSS syntax — invariants › does work in proportion to each fixture's size
+    expect(received).toEqual(expected) // deep equality
+    - Expected  - 1
+    + Received  + 8
+    - Array []
+    + Array [
+    +   "css-syntax-minify-lowering-nesting-reads-a-block-s-order-once-for-every-rule-nested-in-it: scaling [default] a block is entered 3.3× as often for twice the input
+    +     lib/util/SourceProcessor.js lookup, line 3210: 1847 at 64, 6024 at 128",
+    +   "css-syntax-minify-lowering-nesting-reads-a-block-s-order-once-for-every-rule-nested-in-it: scaling [default] a block is entered 3.2× as often for twice the input
+    +     lib/util/SourceProcessor.js get, line 3210: 1826 at 64, 5918 at 128",
+    +   "css-syntax-minify-lowering-nesting-reads-a-block-s-order-once-for-every-rule-nested-in-it: scaling [default] a block is entered 3.0× as often for twice the input
+    +     lib/css/syntax-core.js name, line 20642: 9358 at 64, 28476 at 128",
+    + ]
+      577 | 			}, all);
+      578 | 			// A runtime without V8's inspector has nothing to count with.
+    > 579 | 			if (left !== null) expect(left).toEqual([]);
+          | 			                                ^
+      580 | 		});
+      581 | 	}
+      582 | });
+      at Object.<anonymous> (test/unitCases/css/invariants.unittest.js:579:36)
+Snapshot Summary
+ › 1 snapshot failed from 1 test suite. Inspect your code changes or run `yarn run cover:base -u` to update them.
+Test Suites: 2 failed, 275 passed, 277 total
+Tests:       2 failed, 380303 passed, 380305 total
+… [7 lines elided] …

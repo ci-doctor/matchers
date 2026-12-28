@@ -1,0 +1,496 @@
+﻿2026-12-24T01:00:37.0213628Z Current runner version: '2.338.2'
+2026-12-24T01:00:37.0238287Z ##[group]Runner Image Provisioner
+2026-12-24T01:00:37.0239148Z Hosted Compute Agent
+2026-12-24T01:00:37.0239768Z Version: 20261207.648
+2026-12-24T01:00:37.0240485Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+2026-12-24T01:00:37.0241200Z Build Date: 2026-12-07T12:11:09Z
+2026-12-24T01:00:37.0241962Z Worker ID: {008a8ad3-7cf5-409e-b0c3-a7f7c83c419d}
+2026-12-24T01:00:37.0242676Z Region: centralus
+2026-12-24T01:00:37.0243290Z Cloud: Azure
+2026-12-24T01:00:37.0243831Z ##[endgroup]
+2026-12-24T01:00:37.0245749Z ##[group]Operating System
+2026-12-24T01:00:37.0246508Z Ubuntu
+2026-12-24T01:00:37.0247046Z 26.04.1
+2026-12-24T01:00:37.0247576Z LTS
+2026-12-24T01:00:37.0248146Z ##[endgroup]
+2026-12-24T01:00:37.0248707Z ##[group]Runner Image
+2026-12-24T01:00:37.0249382Z Image: ubuntu-26.04
+2026-12-24T01:00:37.0249945Z Version: 20261214.36.1
+2026-12-24T01:00:37.0251252Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261214.36/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-24T01:00:37.0252791Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261214.36
+2026-12-24T01:00:37.0253844Z ##[endgroup]
+2026-12-24T01:00:37.0255287Z ##[group]GITHUB_TOKEN Permissions
+2026-12-24T01:00:37.0257511Z Contents: read
+2026-12-24T01:00:37.0258149Z Metadata: read
+2026-12-24T01:00:37.0258783Z ##[endgroup]
+2026-12-24T01:00:37.0260852Z Secret source: None
+2026-12-24T01:00:37.0261971Z Cache mode: write
+2026-12-24T01:00:37.0262807Z Using locked action versions from the workflow's lockfile
+2026-12-24T01:00:37.0263663Z Prepare workflow directory
+2026-12-24T01:00:37.0721465Z Prepare all required actions
+2026-12-24T01:00:37.0832441Z Getting action download info
+2026-12-24T01:00:37.3915606Z Download action repository 'actions/checkout@v7.0.1' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+2026-12-24T01:00:37.5215138Z Download action repository 'home-assistant/core@157f64f8a3d4d6b3af1d2d2e86b55f5d7dfaa4e7' (SHA:157f64f8a3d4d6b3af1d2d2e86b55f5d7dfaa4e7)
+2026-12-24T01:00:49.6368607Z Getting action download info
+2026-12-24T01:00:49.8297214Z Download action repository 'actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9' (SHA:55cc8345863c7cc4c66a329aec7e433d2d1c52a9)
+2026-12-24T01:00:49.9169274Z Getting action download info
+2026-12-24T01:00:50.1057677Z Download action repository 'astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951' (SHA:36300bab3f61b84e19f32b6bd26b7897f3c7e951)
+2026-12-24T01:00:50.2841747Z Download action repository 'awalsh128/cache-apt-pkgs-action@9b0ebd2696a96af6cadc7d8863f1facc97353a82' (SHA:9b0ebd2696a96af6cadc7d8863f1facc97353a82)
+2026-12-24T01:00:50.5508276Z Complete job name: Check pylint on tests
+2026-12-24T01:00:50.6461596Z ##[group]Run actions/checkout@v7.0.1
+2026-12-24T01:00:50.6462918Z with:
+2026-12-24T01:00:50.6463226Z   persist-credentials: false
+2026-12-24T01:00:50.6463570Z   repository: home-assistant/core
+2026-12-24T01:00:50.6466632Z   token: ***
+2026-12-24T01:00:50.6466908Z   ssh-strict: true
+2026-12-24T01:00:50.6467184Z   ssh-user: git
+2026-12-24T01:00:50.6467433Z   clean: true
+2026-12-24T01:00:50.6467706Z   sparse-checkout-cone-mode: true
+2026-12-24T01:00:50.6468031Z   fetch-depth: 1
+2026-12-24T01:00:50.6468281Z   fetch-tags: false
+2026-12-24T01:00:50.6468538Z   show-progress: true
+2026-12-24T01:00:50.6468801Z   lfs: false
+2026-12-24T01:00:50.6469040Z   submodules: false
+2026-12-24T01:00:50.6469312Z   set-safe-directory: true
+2026-12-24T01:00:50.6469624Z   allow-unsafe-pr-checkout: false
+2026-12-24T01:00:50.6470235Z env:
+2026-12-24T01:00:50.6470481Z   CACHE_VERSION: 1
+2026-12-24T01:00:50.6470744Z   MYPY_CACHE_VERSION: 1
+2026-12-24T01:00:50.6471024Z   HA_SHORT_VERSION: 2027.1
+2026-12-24T01:00:50.6471364Z   ADDITIONAL_PYTHON_VERSIONS: []
+2026-12-24T01:00:50.6471950Z   MARIADB_VERSIONS: ['mariadb:10.3.32','mariadb:10.6.10','mariadb:10.11.2','mariadb:11.4.9','mariadb:11.8.8','mariadb:12.3.3','mysql:8.0.32']
+2026-12-24T01:00:50.6472655Z   POSTGRESQL_VERSIONS: ['postgres:12.22','postgres:15.20', 'postgres:18.7']
+2026-12-24T01:00:50.6473516Z   SQLITE_VERSIONS: [{"version": "3.40.1", "year": "2022"}, {"version": "3.53.4", "year": "2026"}]
+2026-12-24T01:00:50.6474532Z   RECORDER_TEST_DIRS: tests/components/history tests/components/logbook tests/components/recorder tests/components/sensor
+2026-12-24T01:00:50.6475162Z   UV_CACHE_DIR: /tmp/uv-cache
+2026-12-24T01:00:50.6475452Z   APT_CACHE_VERSION: 2
+2026-12-24T01:00:50.6475722Z   SQLALCHEMY_WARN_20: 1
+2026-12-24T01:00:50.6475991Z   PYTHONASYNCIODEBUG: 1
+2026-12-24T01:00:50.6476253Z   HASS_CI: 1
+2026-12-24T01:00:50.6476485Z ##[endgroup]
+2026-12-24T01:00:50.7546367Z Syncing repository: home-assistant/core
+2026-12-24T01:00:50.7547893Z ##[group]Getting Git version info
+2026-12-24T01:00:50.7548342Z Working directory is '/home/runner/work/core/core'
+2026-12-24T01:00:50.7548997Z [command]/usr/bin/git version
+2026-12-24T01:00:50.7556487Z git version 2.56.1
+2026-12-24T01:00:50.7579035Z ##[endgroup]
+2026-12-24T01:00:50.7589501Z Temporarily overriding HOME='/home/runner/work/_temp/31be82dc-4e3d-4be5-badb-c12dea3fbb17' before making global git config changes
+2026-12-24T01:00:50.7590963Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-24T01:00:50.7595786Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/core/core
+2026-12-24T01:00:50.7667224Z Deleting the contents of '/home/runner/work/core/core'
+2026-12-24T01:00:50.7670360Z ##[group]Determining repository object format
+2026-12-24T01:00:50.7671791Z ##[endgroup]
+2026-12-24T01:00:50.7672566Z ##[group]Initializing the repository
+2026-12-24T01:00:50.7676321Z [command]/usr/bin/git init /home/runner/work/core/core
+2026-12-24T01:00:50.7812387Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-24T01:00:50.7813394Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-24T01:00:50.7814015Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-24T01:00:50.7814906Z hint: call:
+2026-12-24T01:00:50.7815291Z hint:
+2026-12-24T01:00:50.7815725Z hint: 	git config --global init.defaultBranch <name>
+2026-12-24T01:00:50.7816195Z hint:
+2026-12-24T01:00:50.7816666Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-24T01:00:50.7817342Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-24T01:00:50.7817875Z hint:
+2026-12-24T01:00:50.7818219Z hint: 	git branch -m <name>
+2026-12-24T01:00:50.7818600Z hint:
+2026-12-24T01:00:50.7819090Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-24T01:00:50.7825992Z Initialized empty Git repository in /home/runner/work/core/core/.git/
+2026-12-24T01:00:50.7838209Z [command]/usr/bin/git remote add origin https://github.com/home-assistant/core
+2026-12-24T01:00:50.7895037Z ##[endgroup]
+2026-12-24T01:00:50.7895616Z ##[group]Disabling automatic garbage collection
+2026-12-24T01:00:50.7898951Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-24T01:00:50.7932715Z ##[endgroup]
+2026-12-24T01:00:50.7933487Z ##[group]Setting up auth
+2026-12-24T01:00:50.7933936Z Removing SSH command configuration
+2026-12-24T01:00:50.7939479Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-24T01:00:50.7972685Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-24T01:00:50.8415663Z Removing HTTP extra header
+2026-12-24T01:00:50.8421088Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-24T01:00:50.8455770Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-24T01:00:50.8737002Z Removing includeIf entries pointing to credentials config files
+2026-12-24T01:00:50.8742739Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-24T01:00:50.8783007Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-24T01:00:50.9070519Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-cd96804c-6f79-445b-8545-900d0dd9a595.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-24T01:00:50.9115593Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/core/core/.git.path /home/runner/work/_temp/git-credentials-cd96804c-6f79-445b-8545-900d0dd9a595.config
+2026-12-24T01:00:50.9152268Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/core/core/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-cd96804c-6f79-445b-8545-900d0dd9a595.config
+2026-12-24T01:00:50.9192564Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-cd96804c-6f79-445b-8545-900d0dd9a595.config
+2026-12-24T01:00:50.9230000Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-cd96804c-6f79-445b-8545-900d0dd9a595.config
+2026-12-24T01:00:50.9262919Z ##[endgroup]
+2026-12-24T01:00:50.9263669Z ##[group]Fetching the repository
+2026-12-24T01:00:50.9271728Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +157f64f8a3d4d6b3af1d2d2e86b55f5d7dfaa4e7:refs/remotes/pull/199717/merge
+2026-12-24T01:00:57.3714134Z From https://github.com/home-assistant/core
+2026-12-24T01:00:57.3717294Z  * [new ref]           157f64f8a3d4d6b3af1d2d2e86b55f5d7dfaa4e7 -> pull/199717/merge
+2026-12-24T01:00:57.3719645Z ##[endgroup]
+2026-12-24T01:00:57.3720407Z ##[group]Determining the checkout info
+2026-12-24T01:00:57.3721535Z ##[endgroup]
+2026-12-24T01:00:57.3728098Z [command]/usr/bin/git sparse-checkout disable
+2026-12-24T01:00:57.3789868Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-24T01:00:57.3821825Z ##[group]Checking out the ref
+2026-12-24T01:00:57.3826557Z [command]/usr/bin/git checkout --progress --force refs/remotes/pull/199717/merge
+2026-12-24T01:00:58.4281068Z Updating files:  56% (17934/31979)
+2026-12-24T01:00:58.4498542Z Updating files:  57% (18229/31979)
+2026-12-24T01:00:58.4695424Z Updating files:  58% (18548/31979)
+2026-12-24T01:00:58.4883090Z Updating files:  59% (18868/31979)
+2026-12-24T01:00:58.5143526Z Updating files:  60% (19188/31979)
+2026-12-24T01:00:58.5325251Z Updating files:  61% (19508/31979)
+2026-12-24T01:00:58.5513563Z Updating files:  62% (19827/31979)
+2026-12-24T01:00:58.5790489Z Updating files:  63% (20147/31979)
+2026-12-24T01:00:58.5988559Z Updating files:  64% (20467/31979)
+2026-12-24T01:00:58.6212074Z Updating files:  65% (20787/31979)
+2026-12-24T01:00:58.6444069Z Updating files:  66% (21107/31979)
+2026-12-24T01:00:58.6634816Z Updating files:  67% (21426/31979)
+2026-12-24T01:00:58.6839195Z Updating files:  68% (21746/31979)
+2026-12-24T01:00:58.7046199Z Updating files:  69% (22066/31979)
+2026-12-24T01:00:58.7233967Z Updating files:  70% (22386/31979)
+2026-12-24T01:00:58.7429156Z Updating files:  71% (22706/31979)
+2026-12-24T01:00:58.7627923Z Updating files:  72% (23025/31979)
+2026-12-24T01:00:58.7933627Z Updating files:  73% (23345/31979)
+2026-12-24T01:00:58.8152383Z Updating files:  74% (23665/31979)
+2026-12-24T01:00:58.8390068Z Updating files:  75% (23985/31979)
+2026-12-24T01:00:58.8610149Z Updating files:  76% (24305/31979)
+2026-12-24T01:00:58.8812782Z Updating files:  77% (24624/31979)
+2026-12-24T01:00:58.9005261Z Updating files:  78% (24944/31979)
+2026-12-24T01:00:58.9248612Z Updating files:  79% (25264/31979)
+2026-12-24T01:00:58.9456518Z Updating files:  80% (25584/31979)
+2026-12-24T01:00:58.9640471Z Updating files:  81% (25903/31979)
+2026-12-24T01:00:58.9841578Z Updating files:  82% (26223/31979)
+2026-12-24T01:00:59.0030473Z Updating files:  83% (26543/31979)
+2026-12-24T01:00:59.0237313Z Updating files:  84% (26863/31979)
+2026-12-24T01:00:59.0418438Z Updating files:  85% (27183/31979)
+2026-12-24T01:00:59.0611757Z Updating files:  86% (27502/31979)
+2026-12-24T01:00:59.0797820Z Updating files:  87% (27822/31979)
+2026-12-24T01:00:59.0995206Z Updating files:  88% (28142/31979)
+2026-12-24T01:00:59.1196274Z Updating files:  89% (28462/31979)
+2026-12-24T01:00:59.1397596Z Updating files:  90% (28782/31979)
+2026-12-24T01:00:59.1567418Z Updating files:  91% (29101/31979)
+2026-12-24T01:00:59.1761630Z Updating files:  92% (29421/31979)
+2026-12-24T01:00:59.1972222Z Updating files:  93% (29741/31979)
+2026-12-24T01:00:59.2189489Z Updating files:  94% (30061/31979)
+2026-12-24T01:00:59.2373846Z Updating files:  95% (30381/31979)
+2026-12-24T01:00:59.2561227Z Updating files:  96% (30700/31979)
+2026-12-24T01:00:59.2789444Z Updating files:  97% (31020/31979)
+2026-12-24T01:00:59.3099009Z Updating files:  98% (31340/31979)
+2026-12-24T01:00:59.3298162Z Updating files:  99% (31660/31979)
+2026-12-24T01:00:59.3298725Z Updating files: 100% (31979/31979)
+2026-12-24T01:00:59.3299324Z Updating files: 100% (31979/31979), done.
+2026-12-24T01:00:59.3618264Z Note: switching to 'refs/remotes/pull/199717/merge'.
+2026-12-24T01:00:59.3618700Z 
+2026-12-24T01:00:59.3619052Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-24T01:00:59.3619727Z changes and commit them, and you can discard any commits you make in this
+2026-12-24T01:00:59.3620221Z state without impacting any branches by switching back to a branch.
+2026-12-24T01:00:59.3620502Z 
+2026-12-24T01:00:59.3620695Z If you want to create a new branch to retain commits you create, you may
+2026-12-24T01:00:59.3621187Z do so (now or later) by using -c with the switch command. Example:
+2026-12-24T01:00:59.3621460Z 
+2026-12-24T01:00:59.3621568Z   git switch -c <new-branch-name>
+2026-12-24T01:00:59.3621741Z 
+2026-12-24T01:00:59.3621842Z Or undo this operation with:
+2026-12-24T01:00:59.3622005Z 
+2026-12-24T01:00:59.3622098Z   git switch -
+2026-12-24T01:00:59.3622217Z 
+2026-12-24T01:00:59.3622445Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-24T01:00:59.3622752Z 
+2026-12-24T01:00:59.3623094Z HEAD is now at 157f64f8 Merge 4b3ae7529fd09742ab77484a157c64d74242eb51 into 405d451f6e152405178ed2769cf8e83a4a22bde7
+2026-12-24T01:00:59.3701452Z ##[endgroup]
+2026-12-24T01:00:59.3757553Z [command]/usr/bin/git log -1 --format=%H
+2026-12-24T01:00:59.3785142Z 157f64f8a3d4d6b3af1d2d2e86b55f5d7dfaa4e7
+2026-12-24T01:00:59.3794459Z ##[group]Removing auth
+2026-12-24T01:00:59.3794916Z Removing SSH command configuration
+2026-12-24T01:00:59.3799806Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-24T01:00:59.3834457Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-24T01:00:59.4159733Z Removing HTTP extra header
+2026-12-24T01:00:59.4165344Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-24T01:00:59.4201630Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-24T01:00:59.4518346Z Removing includeIf entries pointing to credentials config files
+2026-12-24T01:00:59.4522735Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-24T01:00:59.4550421Z includeif.gitdir:/home/runner/work/core/core/.git.path
+2026-12-24T01:00:59.4551210Z includeif.gitdir:/home/runner/work/core/core/.git/worktrees/*.path
+2026-12-24T01:00:59.4551716Z includeif.gitdir:/github/workspace/.git.path
+2026-12-24T01:00:59.4552093Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-24T01:00:59.4566013Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/core/core/.git.path
+2026-12-24T01:00:59.4586891Z /home/runner/work/_temp/git-credentials-cd96804c-6f79-445b-8545-900d0dd9a595.config
+2026-12-24T01:00:59.4597079Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/core/core/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-cd96804c\-6f79\-445b\-8545\-900d0dd9a595\.config
+2026-12-24T01:00:59.4633220Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/core/core/.git/worktrees/*.path
+2026-12-24T01:00:59.4658087Z /home/runner/work/_temp/git-credentials-cd96804c-6f79-445b-8545-900d0dd9a595.config
+2026-12-24T01:00:59.4666441Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/core/core/.git/worktrees/*.path \/home\/runner\/work\/_temp\/git\-credentials\-cd96804c\-6f79\-445b\-8545\-900d0dd9a595\.config
+2026-12-24T01:00:59.4704560Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+2026-12-24T01:00:59.4728412Z /github/runner_temp/git-credentials-cd96804c-6f79-445b-8545-900d0dd9a595.config
+2026-12-24T01:00:59.4736477Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-cd96804c\-6f79\-445b\-8545\-900d0dd9a595\.config
+2026-12-24T01:00:59.4770445Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-24T01:00:59.4794028Z /github/runner_temp/git-credentials-cd96804c-6f79-445b-8545-900d0dd9a595.config
+2026-12-24T01:00:59.4801923Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-cd96804c\-6f79\-445b\-8545\-900d0dd9a595\.config
+2026-12-24T01:00:59.4838334Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-24T01:00:59.5165242Z Removing credentials config '/home/runner/work/_temp/git-credentials-cd96804c-6f79-445b-8545-900d0dd9a595.config'
+2026-12-24T01:00:59.5239060Z ##[endgroup]
+2026-12-24T01:00:59.5569617Z ##[group]Run home-assistant/core/.github/actions/restore-or-build-venv@157f64f8a3d4d6b3af1d2d2e86b55f5d7dfaa4e7
+2026-12-24T01:00:59.5570194Z with:
+2026-12-24T01:00:59.5570402Z   uv-version: 0.13.14
+2026-12-24T01:00:59.5570641Z   python-version: 3.14.10
+2026-12-24T01:00:59.5572693Z   python-cache-key: venv-1-2027.1-403ee04bbc8d9534c92468e32c2957cdd73da7ef7c898aadc60809daf1559bee-973db350e4ce8c13dbcf83133d71ce9b6f4855927e7c64f8e7ce4f8318209228-c1abc1abc08c0f2b86376157c3bb7b98ee3f03ed01d96ed0db5c7dc28beda72b-07300ece83910044436705670243c9a92be658b7dacf70d89e10ab4b652432ce-87dd0bc6ed12dd10d96de9c632407e082002b9b6f93197d5cedb498429e482fa-c93177daa32a14df5aba89073de0aac2f5290bec37d4851f95ce33c2e49860ec
+2026-12-24T01:00:59.5574947Z   uv-cache-dir: /tmp/uv-cache
+2026-12-24T01:00:59.5575197Z   apt-cache-version: 2
+2026-12-24T01:00:59.5575412Z   save: false
+2026-12-24T01:00:59.5575602Z env:
+2026-12-24T01:00:59.5575782Z   CACHE_VERSION: 1
+2026-12-24T01:00:59.5575994Z   MYPY_CACHE_VERSION: 1
+2026-12-24T01:00:59.5576278Z   HA_SHORT_VERSION: 2027.1
+2026-12-24T01:00:59.5576528Z   ADDITIONAL_PYTHON_VERSIONS: []
+2026-12-24T01:00:59.5577051Z   MARIADB_VERSIONS: ['mariadb:10.3.32','mariadb:10.6.10','mariadb:10.11.2','mariadb:11.4.9','mariadb:11.8.8','mariadb:12.3.3','mysql:8.0.32']
+2026-12-24T01:00:59.5577708Z   POSTGRESQL_VERSIONS: ['postgres:12.22','postgres:15.20', 'postgres:18.7']
+2026-12-24T01:00:59.5578233Z   SQLITE_VERSIONS: [{"version": "3.40.1", "year": "2022"}, {"version": "3.53.4", "year": "2026"}]
+2026-12-24T01:00:59.5578932Z   RECORDER_TEST_DIRS: tests/components/history tests/components/logbook tests/components/recorder tests/components/sensor
+2026-12-24T01:00:59.5579487Z   UV_CACHE_DIR: /tmp/uv-cache
+2026-12-24T01:00:59.5579742Z   APT_CACHE_VERSION: 2
+2026-12-24T01:00:59.5579964Z   SQLALCHEMY_WARN_20: 1
+2026-12-24T01:00:59.5580194Z   PYTHONASYNCIODEBUG: 1
+2026-12-24T01:00:59.5580408Z   HASS_CI: 1
+2026-12-24T01:00:59.5580601Z ##[endgroup]
+2026-12-24T01:00:59.5641975Z ##[start-action display=Set up uv and managed Python;id=python.python]
+2026-12-24T01:00:59.5751032Z ##[group]Run home-assistant/core/.github/actions/setup-uv-python@157f64f8a3d4d6b3af1d2d2e86b55f5d7dfaa4e7
+2026-12-24T01:00:59.5751554Z with:
+2026-12-24T01:00:59.5751753Z   uv-version: 0.13.14
+2026-12-24T01:00:59.5751983Z   python-version: 3.14.10
+2026-12-24T01:00:59.5752219Z env:
+2026-12-24T01:00:59.5752406Z   CACHE_VERSION: 1
+2026-12-24T01:00:59.5752622Z   MYPY_CACHE_VERSION: 1
+2026-12-24T01:00:59.5752856Z   HA_SHORT_VERSION: 2027.1
+2026-12-24T01:00:59.5753096Z   ADDITIONAL_PYTHON_VERSIONS: []
+2026-12-24T01:00:59.5753629Z   MARIADB_VERSIONS: ['mariadb:10.3.32','mariadb:10.6.10','mariadb:10.11.2','mariadb:11.4.9','mariadb:11.8.8','mariadb:12.3.3','mysql:8.0.32']
+2026-12-24T01:00:59.5754495Z   POSTGRESQL_VERSIONS: ['postgres:12.22','postgres:15.20', 'postgres:18.7']
+2026-12-24T01:00:59.5755028Z   SQLITE_VERSIONS: [{"version": "3.40.1", "year": "2022"}, {"version": "3.53.4", "year": "2026"}]
+2026-12-24T01:00:59.5755735Z   RECORDER_TEST_DIRS: tests/components/history tests/components/logbook tests/components/recorder tests/components/sensor
+2026-12-24T01:00:59.5756339Z   UV_CACHE_DIR: /tmp/uv-cache
+2026-12-24T01:00:59.5756582Z   APT_CACHE_VERSION: 2
+2026-12-24T01:00:59.5756821Z   SQLALCHEMY_WARN_20: 1
+2026-12-24T01:00:59.5757047Z   PYTHONASYNCIODEBUG: 1
+2026-12-24T01:00:59.5757264Z   HASS_CI: 1
+2026-12-24T01:00:59.5757459Z ##[endgroup]
+2026-12-24T01:00:59.5761769Z ##[start-action display=Set up uv;id=python.python.uv]
+2026-12-24T01:00:59.5862954Z ##[group]Run astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951
+2026-12-24T01:00:59.5863328Z with:
+2026-12-24T01:00:59.5863516Z   version: 0.13.14
+2026-12-24T01:00:59.5863732Z   python-version: 3.14.10
+2026-12-24T01:00:59.5863962Z   cache-python: true
+2026-12-24T01:00:59.5864334Z   ignore-nothing-to-cache: true
+2026-12-24T01:00:59.5864602Z   activate-environment: false
+2026-12-24T01:00:59.5864850Z   no-project: false
+2026-12-24T01:00:59.5865357Z   working-directory: /home/runner/work/core/core
+2026-12-24T01:00:59.5865696Z   require-checksums: false
+2026-12-24T01:00:59.5868305Z   github-token: ***
+2026-12-24T01:00:59.5868527Z   enable-cache: auto
+2026-12-24T01:00:59.5869123Z   cache-dependency-glob: **/*requirements*.txt
+**/*requirements*.in
+**/*constraints*.txt
+**/*constraints*.in
+**/pyproject.toml
+**/uv.lock
+**/*.py.lock
+
+2026-12-24T01:00:59.5869746Z   restore-cache: true
+2026-12-24T01:00:59.5869967Z   save-cache: auto
+2026-12-24T01:00:59.5870173Z   prune-cache: false
+2026-12-24T01:00:59.5870399Z   ignore-empty-workdir: false
+2026-12-24T01:00:59.5870666Z   download-from-astral-mirror: true
+2026-12-24T01:00:59.5870973Z   add-problem-matchers: true
+2026-12-24T01:00:59.5871244Z   quiet: false
+2026-12-24T01:00:59.5871491Z   resolution-strategy: highest
+2026-12-24T01:00:59.5871728Z env:
+2026-12-24T01:00:59.5871907Z   CACHE_VERSION: 1
+2026-12-24T01:00:59.5872114Z   MYPY_CACHE_VERSION: 1
+2026-12-24T01:00:59.5872338Z   HA_SHORT_VERSION: 2027.1
+2026-12-24T01:00:59.5872583Z   ADDITIONAL_PYTHON_VERSIONS: []
+2026-12-24T01:00:59.5873112Z   MARIADB_VERSIONS: ['mariadb:10.3.32','mariadb:10.6.10','mariadb:10.11.2','mariadb:11.4.9','mariadb:11.8.8','mariadb:12.3.3','mysql:8.0.32']
+2026-12-24T01:00:59.5873765Z   POSTGRESQL_VERSIONS: ['postgres:12.22','postgres:15.20', 'postgres:18.7']
+2026-12-24T01:00:59.5874602Z   SQLITE_VERSIONS: [{"version": "3.40.1", "year": "2022"}, {"version": "3.53.4", "year": "2026"}]
+2026-12-24T01:00:59.5875310Z   RECORDER_TEST_DIRS: tests/components/history tests/components/logbook tests/components/recorder tests/components/sensor
+2026-12-24T01:00:59.5875863Z   UV_CACHE_DIR: /tmp/uv-cache
+2026-12-24T01:00:59.5876104Z   APT_CACHE_VERSION: 2
+2026-12-24T01:00:59.5876318Z   SQLALCHEMY_WARN_20: 1
+2026-12-24T01:00:59.5876537Z   PYTHONASYNCIODEBUG: 1
+2026-12-24T01:00:59.5876761Z   HASS_CI: 1
+2026-12-24T01:00:59.5876950Z ##[endgroup]
+2026-12-24T01:00:59.7497679Z UV_CACHE_DIR is already set to /tmp/uv-cache
+2026-12-24T01:00:59.7670964Z Fetching manifest data from https://releases.astral.sh/github/versions/main/v1/uv.ndjson ...
+2026-12-24T01:00:59.8590450Z Downloading uv from "https://releases.astral.sh/github/uv/releases/download/0.13.14/uv-x86_64-unknown-linux-gnu.tar.gz" ...
+2026-12-24T01:01:00.0675540Z [command]/usr/bin/tar xz --warning=no-unknown-keyword --overwrite -C /home/runner/work/_temp/8b36ce8c-e581-4ce4-9c45-1cdb8c1b9edf -f /home/runner/work/_temp/8977117f-f9b2-4d8f-b404-547fa5aa9bd0
+2026-12-24T01:01:00.3073836Z Added /home/runner/.local/bin to the path
+2026-12-24T01:01:00.3078063Z Added /opt/hostedtoolcache/uv/0.13.14/x86_64 to the path
+2026-12-24T01:01:00.3079757Z Set UV_PYTHON_INSTALL_DIR to /home/runner/work/_temp/uv-python-dir
+2026-12-24T01:01:00.3080560Z Added /home/runner/work/_temp/uv-python-dir to the path
+2026-12-24T01:01:00.3081165Z Set UV_PYTHON to 3.14.10
+2026-12-24T01:01:00.3105801Z Set UV_CACHE_DIR to /tmp/uv-cache
+2026-12-24T01:01:00.3106362Z Successfully installed uv version 0.13.14
+2026-12-24T01:01:00.3108802Z Searching files using cache dependency glob: /home/runner/work/core/core/**/*requirements*.txt,/home/runner/work/core/core/**/*requirements*.in,/home/runner/work/core/core/**/*constraints*.txt,/home/runner/work/core/core/**/*constraints*.in,/home/runner/work/core/core/**/pyproject.toml,/home/runner/work/core/core/**/uv.lock,/home/runner/work/core/core/**/*.py.lock
+2026-12-24T01:01:01.9344828Z /home/runner/work/core/core/homeassistant/package_constraints.txt
+2026-12-24T01:01:01.9463523Z /home/runner/work/core/core/packages/hassfest/pyproject.toml
+2026-12-24T01:01:01.9580406Z /home/runner/work/core/core/packages/pylint-homeassistant/pyproject.toml
+2026-12-24T01:01:01.9593263Z /home/runner/work/core/core/packages/pytest-homeassistant/pyproject.toml
+2026-12-24T01:01:01.9670817Z /home/runner/work/core/core/pyproject.toml
+2026-12-24T01:01:01.9678675Z /home/runner/work/core/core/requirements.txt
+2026-12-24T01:01:01.9684385Z /home/runner/work/core/core/requirements_all.txt
+2026-12-24T01:01:01.9692142Z /home/runner/work/core/core/requirements_test.txt
+2026-12-24T01:01:01.9700853Z /home/runner/work/core/core/requirements_test_pre_commit.txt
+2026-12-24T01:01:01.9730716Z /home/runner/work/core/core/script/check_requirements/requirements.txt
+2026-12-24T01:01:01.9805988Z /home/runner/work/core/core/script/quality_scale_review/requirements.txt
+2026-12-24T01:01:01.9908070Z /home/runner/work/core/core/script/sqlite3_vendor/pyproject.toml
+2026-12-24T01:01:03.4062082Z Found 12 files to hash.
+2026-12-24T01:01:03.4159842Z Trying to restore cache from GitHub Actions cache with key: setup-uv-2-x86_64-unknown-linux-gnu-ubuntu-26.04-3.14.10-py-db530fe6c6a30ffa29ad49ba93b311dc619d4dded5b3e307cc6ba3d51265b9a6
+2026-12-24T01:01:03.5329684Z Cache hit for: setup-uv-2-x86_64-unknown-linux-gnu-ubuntu-26.04-3.14.10-py-db530fe6c6a30ffa29ad49ba93b311dc619d4dded5b3e307cc6ba3d51265b9a6
+2026-12-24T01:01:04.1829066Z Received 11899916 of 11899916 (100.0%), 22.5 MBs/sec
+2026-12-24T01:01:04.1829883Z Cache Size: ~11 MB (11899916 B)
+2026-12-24T01:01:04.1853423Z [command]/usr/bin/tar -xf /home/runner/work/_temp/a10e0f16-cbde-4a50-848b-2fa0cd719fca/cache.tzst -P -C /home/runner/work/core/core --use-compress-program unzstd
+2026-12-24T01:01:04.2577201Z Cache restored successfully
+2026-12-24T01:01:04.2586907Z cache restored from GitHub Actions cache with key: setup-uv-2-x86_64-unknown-linux-gnu-ubuntu-26.04-3.14.10-py-db530fe6c6a30ffa29ad49ba93b311dc619d4dded5b3e307cc6ba3d51265b9a6
+2026-12-24T01:01:04.2589043Z Trying to restore cache from GitHub Actions cache with key: setup-uv-2-x86_64-unknown-linux-gnu-ubuntu-26.04-3.14.10-py-db530fe6c6a30ffa29ad49ba93b311dc619d4dded5b3e307cc6ba3d51265b9a6-python
+2026-12-24T01:01:04.4046765Z Cache hit for: setup-uv-2-x86_64-unknown-linux-gnu-ubuntu-26.04-3.14.10-py-db530fe6c6a30ffa29ad49ba93b311dc619d4dded5b3e307cc6ba3d51265b9a6-python
+2026-12-24T01:01:05.1109260Z Received 37003655 of 37003655 (100.0%), 61.7 MBs/sec
+2026-12-24T01:01:05.1109902Z Cache Size: ~35 MB (37003655 B)
+2026-12-24T01:01:05.1232020Z [command]/usr/bin/tar -xf /home/runner/work/_temp/797baf6e-2b99-4c82-a4fc-02cc062833e1/cache.tzst -P -C /home/runner/work/core/core --use-compress-program unzstd
+2026-12-24T01:01:05.4563424Z Cache restored successfully
+2026-12-24T01:01:05.4585325Z cache restored from GitHub Actions cache with key: setup-uv-2-x86_64-unknown-linux-gnu-ubuntu-26.04-3.14.10-py-db530fe6c6a30ffa29ad49ba93b311dc619d4dded5b3e307cc6ba3d51265b9a6-python
+2026-12-24T01:01:05.5762094Z ##[end-action id=python.python.uv;outcome=success;conclusion=success;duration_ms=5999]
+2026-12-24T01:01:05.5769445Z ##[start-action display=Install Python interpreter;id=python.python.__run]
+2026-12-24T01:01:05.5803167Z ##[group]Run uv python install "${PYTHON_VERSION}"
+2026-12-24T01:01:05.5803628Z [36;1muv python install "${PYTHON_VERSION}"[0m
+2026-12-24T01:01:05.5846539Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-24T01:01:05.5846924Z env:
+2026-12-24T01:01:05.5847134Z   CACHE_VERSION: 1
+2026-12-24T01:01:05.5847396Z   MYPY_CACHE_VERSION: 1
+2026-12-24T01:01:05.5847648Z   HA_SHORT_VERSION: 2027.1
+2026-12-24T01:01:05.5847965Z   ADDITIONAL_PYTHON_VERSIONS: []
+2026-12-24T01:01:05.5848534Z   MARIADB_VERSIONS: ['mariadb:10.3.32','mariadb:10.6.10','mariadb:10.11.2','mariadb:11.4.9','mariadb:11.8.8','mariadb:12.3.3','mysql:8.0.32']
+2026-12-24T01:01:05.5849212Z   POSTGRESQL_VERSIONS: ['postgres:12.22','postgres:15.20', 'postgres:18.7']
+2026-12-24T01:01:05.5849786Z   SQLITE_VERSIONS: [{"version": "3.40.1", "year": "2022"}, {"version": "3.53.4", "year": "2026"}]
+2026-12-24T01:01:05.5850518Z   RECORDER_TEST_DIRS: tests/components/history tests/components/logbook tests/components/recorder tests/components/sensor
+2026-12-24T01:01:05.5851102Z   UV_CACHE_DIR: /tmp/uv-cache
+2026-12-24T01:01:05.5851374Z   APT_CACHE_VERSION: 2
+2026-12-24T01:01:05.5851620Z   SQLALCHEMY_WARN_20: 1
+2026-12-24T01:01:05.5851862Z   PYTHONASYNCIODEBUG: 1
+2026-12-24T01:01:05.5852091Z   HASS_CI: 1
+2026-12-24T01:01:05.5852388Z   UV_PYTHON_INSTALL_DIR: /home/runner/work/_temp/uv-python-dir
+2026-12-24T01:01:05.5852744Z   UV_PYTHON: 3.14.10
+2026-12-24T01:01:05.5853203Z   PYTHON_VERSION: 3.14.10
+2026-12-24T01:01:05.5853477Z ##[endgroup]
+2026-12-24T01:01:05.6346749Z Installed Python 3.14.10 in 32ms
+2026-12-24T01:01:05.6347188Z  + cpython-3.14.10-linux-x86_64-gnu (python3.14)
+2026-12-24T01:01:05.6383806Z ##[end-action id=python.python.__run;outcome=success;conclusion=success;duration_ms=61]
+2026-12-24T01:01:05.6415055Z ##[end-action id=python.python;outcome=success;conclusion=success;duration_ms=6077]
+2026-12-24T01:01:05.6417505Z ##[start-action display=Restore full Python virtual environment;id=python.cache-venv]
+2026-12-24T01:01:05.6472303Z ##[group]Run actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+2026-12-24T01:01:05.6472717Z with:
+2026-12-24T01:01:05.6472916Z   path: venv
+2026-12-24T01:01:05.6475303Z   key: Linux-X64-3.14.10-venv-1-2027.1-403ee04bbc8d9534c92468e32c2957cdd73da7ef7c898aadc60809daf1559bee-973db350e4ce8c13dbcf83133d71ce9b6f4855927e7c64f8e7ce4f8318209228-c1abc1abc08c0f2b86376157c3bb7b98ee3f03ed01d96ed0db5c7dc28beda72b-07300ece83910044436705670243c9a92be658b7dacf70d89e10ab4b652432ce-87dd0bc6ed12dd10d96de9c632407e082002b9b6f93197d5cedb498429e482fa-c93177daa32a14df5aba89073de0aac2f5290bec37d4851f95ce33c2e49860ec
+2026-12-24T01:01:05.6477475Z   enableCrossOsArchive: false
+2026-12-24T01:01:05.6477753Z   fail-on-cache-miss: false
+2026-12-24T01:01:05.6478007Z   lookup-only: false
+2026-12-24T01:01:05.6478228Z env:
+2026-12-24T01:01:05.6478426Z   CACHE_VERSION: 1
+2026-12-24T01:01:05.6478642Z   MYPY_CACHE_VERSION: 1
+2026-12-24T01:01:05.6478876Z   HA_SHORT_VERSION: 2027.1
+2026-12-24T01:01:05.6479130Z   ADDITIONAL_PYTHON_VERSIONS: []
+2026-12-24T01:01:05.6479676Z   MARIADB_VERSIONS: ['mariadb:10.3.32','mariadb:10.6.10','mariadb:10.11.2','mariadb:11.4.9','mariadb:11.8.8','mariadb:12.3.3','mysql:8.0.32']
+2026-12-24T01:01:05.6480354Z   POSTGRESQL_VERSIONS: ['postgres:12.22','postgres:15.20', 'postgres:18.7']
+2026-12-24T01:01:05.6480890Z   SQLITE_VERSIONS: [{"version": "3.40.1", "year": "2022"}, {"version": "3.53.4", "year": "2026"}]
+2026-12-24T01:01:05.6481606Z   RECORDER_TEST_DIRS: tests/components/history tests/components/logbook tests/components/recorder tests/components/sensor
+2026-12-24T01:01:05.6482366Z   UV_CACHE_DIR: /tmp/uv-cache
+2026-12-24T01:01:05.6482623Z   APT_CACHE_VERSION: 2
+2026-12-24T01:01:05.6482861Z   SQLALCHEMY_WARN_20: 1
+2026-12-24T01:01:05.6483098Z   PYTHONASYNCIODEBUG: 1
+2026-12-24T01:01:05.6483321Z   HASS_CI: 1
+2026-12-24T01:01:05.6483615Z   UV_PYTHON_INSTALL_DIR: /home/runner/work/_temp/uv-python-dir
+2026-12-24T01:01:05.6483966Z   UV_PYTHON: 3.14.10
+2026-12-24T01:01:05.6484436Z ##[endgroup]
+2026-12-24T01:01:05.9137459Z Cache hit for: Linux-X64-3.14.10-venv-1-2027.1-403ee04bbc8d9534c92468e32c2957cdd73da7ef7c898aadc60809daf1559bee-973db350e4ce8c13dbcf83133d71ce9b6f4855927e7c64f8e7ce4f8318209228-c1abc1abc08c0f2b86376157c3bb7b98ee3f03ed01d96ed0db5c7dc28beda72b-07300ece83910044436705670243c9a92be658b7dacf70d89e10ab4b652432ce-87dd0bc6ed12dd10d96de9c632407e082002b9b6f93197d5cedb498429e482fa-c93177daa32a14df5aba89073de0aac2f5290bec37d4851f95ce33c2e49860ec
+2026-12-24T01:01:07.0591830Z Received 125829120 of 593551356 (21.2%), 120.2 MBs/sec
+2026-12-24T01:01:08.0597001Z Received 339738624 of 593551356 (57.2%), 162.1 MBs/sec
+2026-12-24T01:01:09.0645880Z Received 570425344 of 593551356 (96.1%), 181.2 MBs/sec
+2026-12-24T01:01:09.1455452Z Received 593551356 of 593551356 (100.0%), 183.8 MBs/sec
+2026-12-24T01:01:09.1468555Z Cache Size: ~566 MB (593551356 B)
+2026-12-24T01:01:09.1540582Z [command]/usr/bin/tar -xf /home/runner/work/_temp/19a60af9-fcbd-4b5e-aafe-62e11bc255fa/cache.tzst -P -C /home/runner/work/core/core --use-compress-program unzstd
+2026-12-24T01:01:16.2371242Z Cache restored successfully
+2026-12-24T01:01:16.2708062Z Cache restored from key: Linux-X64-3.14.10-venv-1-2027.1-403ee04bbc8d9534c92468e32c2957cdd73da7ef7c898aadc60809daf1559bee-973db350e4ce8c13dbcf83133d71ce9b6f4855927e7c64f8e7ce4f8318209228-c1abc1abc08c0f2b86376157c3bb7b98ee3f03ed01d96ed0db5c7dc28beda72b-07300ece83910044436705670243c9a92be658b7dacf70d89e10ab4b652432ce-87dd0bc6ed12dd10d96de9c632407e082002b9b6f93197d5cedb498429e482fa-c93177daa32a14df5aba89073de0aac2f5290bec37d4851f95ce33c2e49860ec
+2026-12-24T01:01:16.2885843Z ##[end-action id=python.cache-venv;outcome=success;conclusion=success;duration_ms=10646]
+2026-12-24T01:01:16.3569586Z ##[start-action display=Generate partial uv restore key;id=python.generate-uv-key]
+2026-12-24T01:01:16.3595259Z ##[end-action id=python.generate-uv-key;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-12-24T01:01:16.3625359Z ##[start-action display=Restore uv wheel cache;id=python.__actions_cache]
+2026-12-24T01:01:16.3632003Z ##[end-action id=python.__actions_cache;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-12-24T01:01:16.3634735Z ##[start-action display=Install additional OS dependencies;id=python.__selfRepository]
+2026-12-24T01:01:16.3639617Z ##[end-action id=python.__selfRepository;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-12-24T01:01:16.3642469Z ##[start-action display=Create Python virtual environment;id=python.create-venv]
+2026-12-24T01:01:16.3648028Z ##[end-action id=python.create-venv;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-12-24T01:01:16.3650039Z ##[start-action display=Prune uv cache;id=python.__run]
+2026-12-24T01:01:16.3657911Z ##[end-action id=python.__run;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-12-24T01:01:16.3660012Z ##[start-action display=Save uv wheel cache;id=python.__actions_cache_2]
+2026-12-24T01:01:16.3664083Z ##[end-action id=python.__actions_cache_2;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-12-24T01:01:16.3666548Z ##[start-action display=Save full Python virtual environment;id=python.__actions_cache_3]
+2026-12-24T01:01:16.3671644Z ##[end-action id=python.__actions_cache_3;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-12-24T01:01:16.3705896Z ##[group]Run echo "::add-matcher::.github/workflows/matchers/pylint.json"
+2026-12-24T01:01:16.3706480Z [36;1mecho "::add-matcher::.github/workflows/matchers/pylint.json"[0m
+2026-12-24T01:01:16.3744758Z shell: /usr/bin/bash -e {0}
+2026-12-24T01:01:16.3745230Z env:
+2026-12-24T01:01:16.3745445Z   CACHE_VERSION: 1
+2026-12-24T01:01:16.3745676Z   MYPY_CACHE_VERSION: 1
+2026-12-24T01:01:16.3745929Z   HA_SHORT_VERSION: 2027.1
+2026-12-24T01:01:16.3746189Z   ADDITIONAL_PYTHON_VERSIONS: []
+2026-12-24T01:01:16.3746748Z   MARIADB_VERSIONS: ['mariadb:10.3.32','mariadb:10.6.10','mariadb:10.11.2','mariadb:11.4.9','mariadb:11.8.8','mariadb:12.3.3','mysql:8.0.32']
+2026-12-24T01:01:16.3747438Z   POSTGRESQL_VERSIONS: ['postgres:12.22','postgres:15.20', 'postgres:18.7']
+2026-12-24T01:01:16.3747989Z   SQLITE_VERSIONS: [{"version": "3.40.1", "year": "2022"}, {"version": "3.53.4", "year": "2026"}]
+2026-12-24T01:01:16.3748753Z   RECORDER_TEST_DIRS: tests/components/history tests/components/logbook tests/components/recorder tests/components/sensor
+2026-12-24T01:01:16.3749341Z   UV_CACHE_DIR: /tmp/uv-cache
+2026-12-24T01:01:16.3749610Z   APT_CACHE_VERSION: 2
+2026-12-24T01:01:16.3749844Z   SQLALCHEMY_WARN_20: 1
+2026-12-24T01:01:16.3750089Z   PYTHONASYNCIODEBUG: 1
+2026-12-24T01:01:16.3750329Z   HASS_CI: 1
+2026-12-24T01:01:16.3750625Z   UV_PYTHON_INSTALL_DIR: /home/runner/work/_temp/uv-python-dir
+2026-12-24T01:01:16.3750989Z   UV_PYTHON: 3.14.10
+2026-12-24T01:01:16.3751213Z ##[endgroup]
+2026-12-24T01:01:16.3858958Z ##[group]Run . venv/bin/activate
+2026-12-24T01:01:16.3859310Z [36;1m. venv/bin/activate[0m
+2026-12-24T01:01:16.3859598Z [36;1mpython --version[0m
+2026-12-24T01:01:16.3860010Z [36;1mpylint --jobs 0 tests packages/pytest-homeassistant/pytest_homeassistant[0m
+2026-12-24T01:01:16.3895866Z shell: /usr/bin/bash -e {0}
+2026-12-24T01:01:16.3896143Z env:
+2026-12-24T01:01:16.3896351Z   CACHE_VERSION: 1
+2026-12-24T01:01:16.3896589Z   MYPY_CACHE_VERSION: 1
+2026-12-24T01:01:16.3896838Z   HA_SHORT_VERSION: 2027.1
+2026-12-24T01:01:16.3897111Z   ADDITIONAL_PYTHON_VERSIONS: []
+2026-12-24T01:01:16.3897671Z   MARIADB_VERSIONS: ['mariadb:10.3.32','mariadb:10.6.10','mariadb:10.11.2','mariadb:11.4.9','mariadb:11.8.8','mariadb:12.3.3','mysql:8.0.32']
+2026-12-24T01:01:16.3898391Z   POSTGRESQL_VERSIONS: ['postgres:12.22','postgres:15.20', 'postgres:18.7']
+2026-12-24T01:01:16.3898947Z   SQLITE_VERSIONS: [{"version": "3.40.1", "year": "2022"}, {"version": "3.53.4", "year": "2026"}]
+2026-12-24T01:01:16.3899703Z   RECORDER_TEST_DIRS: tests/components/history tests/components/logbook tests/components/recorder tests/components/sensor
+2026-12-24T01:01:16.3900295Z   UV_CACHE_DIR: /tmp/uv-cache
+2026-12-24T01:01:16.3900569Z   APT_CACHE_VERSION: 2
+2026-12-24T01:01:16.3900810Z   SQLALCHEMY_WARN_20: 1
+2026-12-24T01:01:16.3901063Z   PYTHONASYNCIODEBUG: 1
+2026-12-24T01:01:16.3901292Z   HASS_CI: 1
+2026-12-24T01:01:16.3901586Z   UV_PYTHON_INSTALL_DIR: /home/runner/work/_temp/uv-python-dir
+2026-12-24T01:01:16.3901940Z   UV_PYTHON: 3.14.10
+2026-12-24T01:01:16.3902171Z ##[endgroup]
+2026-12-24T01:01:16.4025347Z Python 3.14.10
+2026-12-24T01:10:17.0031522Z ************* Module tests.components.control4.test_switch
+2026-12-24T01:10:17.0065545Z ##[error]tests/components/control4/test_switch.py:20:0: E0611: No name 'SERVICE_TURN_OFF' in module 'homeassistant.components.switch' (no-name-in-module)
+2026-12-24T01:10:17.0075527Z ##[error]tests/components/control4/test_switch.py:20:0: E0611: No name 'SERVICE_TURN_ON' in module 'homeassistant.components.switch' (no-name-in-module)
+2026-12-24T01:10:17.1590042Z ##[error]Process completed with exit code 2.
+2026-12-24T01:10:17.1779614Z Post job cleanup.
+2026-12-24T01:10:17.1783238Z ##[start-action display=Set up uv and managed Python;id=__70320ea3-1e8e-480a-93f6-80382cc6cc15.python]
+2026-12-24T01:10:17.1833729Z Post job cleanup.
+2026-12-24T01:10:17.1836863Z ##[start-action display=Set up uv;id=__70320ea3-1e8e-480a-93f6-80382cc6cc15.python.uv]
+2026-12-24T01:10:17.1839056Z ##[end-action id=__70320ea3-1e8e-480a-93f6-80382cc6cc15.python.uv;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-12-24T01:10:17.1845583Z ##[end-action id=__70320ea3-1e8e-480a-93f6-80382cc6cc15.python;outcome=success;conclusion=success;duration_ms=6]
+2026-12-24T01:10:17.1915884Z Post job cleanup.
+2026-12-24T01:10:17.2892564Z [command]/usr/bin/git version
+2026-12-24T01:10:17.2940997Z git version 2.56.1
+2026-12-24T01:10:17.2981564Z Temporarily overriding HOME='/home/runner/work/_temp/dcda0927-ce39-4c35-9146-8c7a44840cc0' before making global git config changes
+2026-12-24T01:10:17.2983164Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-24T01:10:17.2988272Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/core/core
+2026-12-24T01:10:17.3026592Z Removing SSH command configuration
+2026-12-24T01:10:17.3032237Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-24T01:10:17.3073222Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-24T01:10:17.3488372Z Removing HTTP extra header
+2026-12-24T01:10:17.3495844Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-24T01:10:17.3539951Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-24T01:10:17.3886789Z Removing includeIf entries pointing to credentials config files
+2026-12-24T01:10:17.3895180Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-24T01:10:17.3937002Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-24T01:10:17.4489470Z Cleaning up orphan processes

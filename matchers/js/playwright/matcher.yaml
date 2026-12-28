@@ -11,7 +11,10 @@ outputs:
       all:
         - regex: '^\s*\d+\) .+ › '
         - not: {followed_by: {template: "Executable doesn't exist at ", within: 3}}
-    window: {after: 20}
+    window:
+      until: {regex: '^\s*(Error Context: |attachment #1|Retry #1|\d+ passed)'}
+      max_lines: 60
+      condense: {regex: '^\s*(\d+\) |[\w.]*Error: |Expected|Received|Locator: |> +\d+ \||at .*:\d+:\d+\)?$)'}
   install:
     description: >-
       Playwright's browser missing - `Executable doesn't exist at ...`; the job never ran `npx

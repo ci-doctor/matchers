@@ -1,0 +1,947 @@
+﻿2026-12-08T06:52:58.5043500Z Current runner version: '2.338.2'
+2026-12-08T06:52:58.5060840Z ##[group]Runner Image Provisioner
+2026-12-08T06:52:58.5061480Z Hosted Compute Agent
+2026-12-08T06:52:58.5061860Z Version: 20261111.635
+2026-12-08T06:52:58.5062390Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-08T06:52:58.5062930Z Build Date: 2026-11-11T01:49:01Z
+2026-12-08T06:52:58.5063530Z Worker ID: {69b611d9-9966-416d-8bc0-47eefef6129a}
+2026-12-08T06:52:58.5064000Z Region: westus
+2026-12-08T06:52:58.5064420Z Cloud: MacCloud
+2026-12-08T06:52:58.5064780Z ##[endgroup]
+2026-12-08T06:52:58.5066060Z ##[group]Operating System
+2026-12-08T06:52:58.5066540Z macOS
+2026-12-08T06:52:58.5066960Z 26.7.2
+2026-12-08T06:52:58.5067360Z 25G332
+2026-12-08T06:57:23.1421690Z ##[group]Run # The advisory probes run in their own step above on a full run and
+2026-12-08T06:57:23.1423300Z [36;1m# The advisory probes run in their own step above on a full run and[0m
+2026-12-08T06:57:23.1424540Z [36;1m# are left out of a reduced run entirely, so the parallel run here[0m
+2026-12-08T06:57:23.1425580Z [36;1m# skips the file whenever that step did not run.[0m
+2026-12-08T06:57:23.1426440Z [36;1mprobes=()[0m
+2026-12-08T06:57:23.1427060Z [36;1mif [ "$FULL_MATRIX" != "true" ]; then[0m
+2026-12-08T06:57:23.1428130Z [36;1m  probes+=("--ignore=nltk/test/unit/test_advisory_probes.py")[0m
+2026-12-08T06:57:23.1429180Z [36;1mfi[0m
+2026-12-08T06:57:23.1429860Z [36;1mif [ "macos-latest" = "windows-latest" ]; then[0m
+2026-12-08T06:57:23.1431070Z [36;1m  # Windows spawn re-bootstraps pytest per subprocess; skip the plugin[0m
+2026-12-08T06:57:23.1432400Z [36;1m  # autoload scan (seconds per spawn) only here and load needed plugins[0m
+2026-12-08T06:57:23.1433960Z [36;1m  # explicitly. Set on this command alone so other OSes keep autoload.[0m
+2026-12-08T06:57:23.1435610Z [36;1m  PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 pytest -p xdist -p pytest_mock --numprocesses auto "${probes[@]}" -rsx --doctest-modules nltk[0m
+2026-12-08T06:57:23.1437050Z [36;1melif [ "macos-latest" = "macos-latest" ]; then[0m
+2026-12-08T06:57:23.1438490Z [36;1m  # Files with wall-clock deadlines (proc.join backstops, "< N s" asserts,[0m
+2026-12-08T06:57:23.1439800Z [36;1m  # the 40 s CoreNLP start) were starved by the parallel workers here, so[0m
+2026-12-08T06:57:23.1441330Z [36;1m  # they run on their own afterwards; every other test runs as before.[0m
+2026-12-08T06:57:23.1442350Z [36;1m  quiet=([0m
+2026-12-08T06:57:23.1444230Z [36;1m    nltk/test/unit/test_alpino.py[0m
+2026-12-08T06:57:23.1445040Z [36;1m    nltk/test/unit/test_ccg_lexicon_security.py[0m
+2026-12-08T06:57:23.1446040Z [36;1m    nltk/test/unit/test_chart_parser.py[0m
+2026-12-08T06:57:23.1447000Z [36;1m    nltk/test/unit/test_chunk_redos_security.py[0m
+2026-12-08T06:57:23.1448000Z [36;1m    nltk/test/unit/test_cistem.py[0m
+2026-12-08T06:57:23.1448750Z [36;1m    nltk/test/unit/test_confusionmatrix.py[0m
+2026-12-08T06:57:23.1449490Z [36;1m    nltk/test/unit/test_corenlp.py[0m
+2026-12-08T06:57:23.1450270Z [36;1m    nltk/test/unit/test_corenlp_options_security.py[0m
+2026-12-08T06:57:23.1451030Z [36;1m    nltk/test/unit/test_distance.py[0m
+2026-12-08T06:57:23.1451760Z [36;1m    nltk/test/unit/test_everygrams_alloc.py[0m
+2026-12-08T06:57:23.1453000Z [36;1m    nltk/test/unit/test_featstruct_redos.py[0m
+2026-12-08T06:57:23.1453310Z [36;1m    nltk/test/unit/test_generate.py[0m
+2026-12-08T06:57:23.1453650Z [36;1m    nltk/test/unit/test_inference_security.py[0m
+2026-12-08T06:57:23.1453950Z [36;1m    nltk/test/unit/test_logic.py[0m
+2026-12-08T06:57:23.1454210Z [36;1m    nltk/test/unit/test_markdown.py[0m
+2026-12-08T06:57:23.1454500Z [36;1m    nltk/test/unit/test_pathsec_sweep_tag.py[0m
+2026-12-08T06:57:23.1454840Z [36;1m    nltk/test/unit/test_quadratic_dos.py[0m
+2026-12-08T06:57:23.1455230Z [36;1m    nltk/test/unit/test_redos_chokepoint_safety.py[0m
+2026-12-08T06:57:23.1455660Z [36;1m    nltk/test/unit/test_reviews_security.py[0m
+2026-12-08T06:57:23.1456060Z [36;1m    nltk/test/unit/test_segmentation.py[0m
+2026-12-08T06:57:23.1456400Z [36;1m    nltk/test/unit/test_sem_evaluate.py[0m
+2026-12-08T06:57:23.1456760Z [36;1m    nltk/test/unit/test_senseval_security.py[0m
+2026-12-08T06:57:23.1457110Z [36;1m    nltk/test/unit/test_text.py[0m
+2026-12-08T06:57:23.1457390Z [36;1m    nltk/test/unit/test_texttiling_security.py[0m
+2026-12-08T06:57:23.1457680Z [36;1m    nltk/test/unit/test_treetransforms.py[0m
+2026-12-08T06:57:23.1458590Z [36;1m    nltk/test/unit/test_valuation_redos.py[0m
+2026-12-08T06:57:23.1458920Z [36;1m    nltk/test/unit/test_xmldocs_security.py[0m
+2026-12-08T06:57:23.1459370Z [36;1m    nltk/test/unit/translate/test_alignment.py[0m
+2026-12-08T06:57:23.1460130Z [36;1m    nltk/test/unit/translate/test_gdfa.py[0m
+2026-12-08T06:57:23.1460490Z [36;1m    nltk/test/unit/translate/test_lepor.py[0m
+2026-12-08T06:57:23.1461680Z [36;1m    nltk/test/unit/translate/test_meteor.py[0m
+2026-12-08T06:57:23.1462760Z [36;1m    nltk/test/unit/translate/test_phrase_based_security.py[0m
+2026-12-08T06:57:23.1463670Z [36;1m  )[0m
+2026-12-08T06:57:23.1464240Z [36;1m  ignores=()[0m
+2026-12-08T06:57:23.1464850Z [36;1m  for f in "${quiet[@]}"; do[0m
+2026-12-08T06:57:23.1465750Z [36;1m    [ -f "$f" ] || { echo "quiet-stage file missing: $f"; exit 1; }[0m
+2026-12-08T06:57:23.1466670Z [36;1m    ignores+=("--ignore=$f")[0m
+2026-12-08T06:57:23.1467410Z [36;1m  done[0m
+2026-12-08T06:57:23.1468130Z [36;1m  rc=0[0m
+2026-12-08T06:57:23.1469180Z [36;1m  pytest --numprocesses auto "${ignores[@]}" "${probes[@]}" -rsx --doctest-modules nltk || rc=1[0m
+2026-12-08T06:57:23.1470390Z [36;1m  pytest -rsx "${quiet[@]}" || rc=1[0m
+2026-12-08T06:57:23.1471130Z [36;1m  exit $rc[0m
+2026-12-08T06:57:23.1471750Z [36;1melse[0m
+2026-12-08T06:57:23.1472600Z [36;1m  pytest --numprocesses auto "${probes[@]}" -rsx --doctest-modules nltk[0m
+2026-12-08T06:57:23.1473780Z [36;1mfi[0m
+2026-12-08T06:57:23.1610810Z shell: /bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-08T06:57:23.1611120Z env:
+2026-12-08T06:57:23.1611340Z   THIRD_PARTY_DIR: /Users/runner/work/nltk/nltk/third
+2026-12-08T06:57:23.1611750Z   CORENLP: /Users/runner/work/nltk/nltk/third/stanford-corenlp
+2026-12-08T06:57:23.1621530Z   CORENLP_MODELS: /Users/runner/work/nltk/nltk/third/stanford-corenlp
+2026-12-08T06:57:23.1622090Z   STANFORD_PARSER: /Users/runner/work/nltk/nltk/third/stanford-parser
+2026-12-08T06:57:23.1622570Z   STANFORD_MODELS: /Users/runner/work/nltk/nltk/third/stanford-postagger
+2026-12-08T06:57:23.1623230Z   STANFORD_POSTAGGER: /Users/runner/work/nltk/nltk/third/stanford-postagger
+2026-12-08T06:57:23.1623600Z   SENNA: /Users/runner/work/nltk/nltk/third/senna
+2026-12-08T06:57:23.1623910Z   PROVER9: /Users/runner/work/nltk/nltk/third/prover9/bin
+2026-12-08T06:57:23.1624290Z   MEGAM: /Users/runner/work/nltk/nltk/third/megam
+2026-12-08T06:57:23.1624630Z   MALT_PARSER: /Users/runner/work/nltk/nltk/third/maltparser
+2026-12-08T06:57:23.1624990Z   pythonLocation: /Users/runner/hostedtoolcache/Python/3.15.2/arm64
+2026-12-08T06:57:23.1625420Z   PKG_CONFIG_PATH: /Users/runner/hostedtoolcache/Python/3.15.2/arm64/lib/pkgconfig
+2026-12-08T06:57:23.1625850Z   Python_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.15.2/arm64
+2026-12-08T06:57:23.1626230Z   Python2_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.15.2/arm64
+2026-12-08T06:57:23.1626620Z   Python3_ROOT_DIR: /Users/runner/hostedtoolcache/Python/3.15.2/arm64
+2026-12-08T06:57:23.1626960Z   NLTK_DATA: /Users/runner/work/nltk/nltk/nltk_data
+2026-12-08T06:57:23.1627220Z   PYTHONSAFEPATH: 1
+2026-12-08T06:57:23.1627400Z   NLTK_CI_REQUIRE_GRAPHVIZ: 1
+2026-12-08T06:57:23.1627600Z   FULL_MATRIX: false
+2026-12-08T06:57:23.1627790Z ##[endgroup]
+2026-12-08T07:10:30.4455670Z ........................................................................ [ 89%]
+2026-12-08T07:10:34.3797700Z .................................................................sssssss [ 90%]
+2026-12-08T07:10:35.1308030Z ...sss.................................................................. [ 90%]
+2026-12-08T07:10:42.4702910Z ........................................................................ [ 91%]
+2026-12-08T07:10:42.9835580Z ........................................................................ [ 91%]
+2026-12-08T07:10:43.6840260Z ........................................................................ [ 92%]
+2026-12-08T07:10:44.1439550Z ........................................................................ [ 92%]
+2026-12-08T07:10:45.3582030Z .............................................sssssssssssssssssssssssssss [ 93%]
+2026-12-08T07:10:48.2166140Z ssssssss...ss........................................................... [ 93%]
+2026-12-08T07:11:04.1266560Z s....................................................................... [ 94%]
+2026-12-08T07:11:04.6532350Z ........................................................................ [ 95%]
+2026-12-08T07:11:37.9499020Z ........................................................................ [ 95%]
+2026-12-08T07:11:38.4890470Z ........................................................................ [ 96%]
+2026-12-08T07:11:42.2907030Z ........................................................................ [ 96%]
+2026-12-08T07:11:46.0513290Z ................................................s....................... [ 97%]
+2026-12-08T07:11:46.4720460Z ........................................................................ [ 97%]
+2026-12-08T07:11:54.1947190Z ........................................................................ [ 98%]
+2026-12-08T07:12:01.3105700Z ........................................................................ [ 99%]
+2026-12-08T07:12:05.0960370Z .............................................s....ssss.................. [ 99%]
+2026-12-08T07:12:10.3687460Z .....................................................                    [100%]
+2026-12-08T07:12:10.3784240Z =================================== FAILURES ===================================
+2026-12-08T07:12:10.3785450Z _ TestCeilings.test_a_long_namespace_over_one_repeated_name_is_allowed[defusedxml] _
+2026-12-08T07:12:10.3786510Z [gw1] darwin -- Python 3.15.2 /Library/Frameworks/Python.framework/Versions/3.15/bin/python
+2026-12-08T07:12:10.3787040Z 
+2026-12-08T07:12:10.3787780Z self = <nltk.test.unit.test_attack_xmlsec_expanded.TestCeilings object at 0x1706df4d0>
+2026-12-08T07:12:10.3788550Z backend = <module 'nltk.xmlsec' from '/Users/runner/work/nltk/nltk/nltk/xmlsec.py'>
+2026-12-08T07:12:10.3789130Z 
+2026-12-08T07:12:10.3789630Z     def test_a_long_namespace_over_one_repeated_name_is_allowed(self, backend):
+2026-12-08T07:12:10.3790430Z         doc = f'<r xmlns="{"u" * 2000}">' + "<a/>" * 20000 + "</r>"
+2026-12-08T07:12:10.3791090Z >       root = backend.fromstring(doc)
+2026-12-08T07:12:10.3791610Z                ^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-08T07:12:10.3792000Z 
+2026-12-08T07:12:10.3792310Z nltk/test/unit/test_attack_xmlsec_expanded.py:471: 
+2026-12-08T07:12:10.3793150Z _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+2026-12-08T07:12:10.3793710Z nltk/xmlsec.py:433: in fromstring
+2026-12-08T07:12:10.3794520Z     _screen(text)
+2026-12-08T07:12:10.3795360Z nltk/xmlsec.py:368: in _screen
+2026-12-08T07:12:10.3795950Z     parser.Parse(chunk, False)
+2026-12-08T07:12:10.3796670Z /Users/user/build_macos_installer-v3.15.2/installer/variant/binaries/build_source/Modules/pyexpat.c:518: in StartElement
+2026-12-08T07:12:10.3798970Z     ???
+2026-12-08T07:12:10.3799530Z nltk/xmlsec.py:288: in _start
+2026-12-08T07:12:10.3987560Z     _refuse(
+2026-12-08T07:12:10.3988790Z _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+2026-12-08T07:12:10.3989170Z 
+2026-12-08T07:12:10.3989450Z what = 'the attributes and expanded names its tree would hold'
+2026-12-08T07:12:10.3989910Z limit = '16 bytes per input byte'
+2026-12-08T07:12:10.3990430Z 
+2026-12-08T07:12:10.3991010Z     def _refuse(what, limit):
+2026-12-08T07:12:10.3991570Z >       raise StructureForbidden(
+2026-12-08T07:12:10.3992150Z             f"XML document refused: {what} exceeds {limit} (CWE-400). Building the "
+2026-12-08T07:12:10.3992790Z             "tree would cost far more than the bytes that describe it; raise the "
+2026-12-08T07:12:10.3993860Z             "matching nltk.xmlsec.MAX_* ceiling if this document is trusted."
+2026-12-08T07:12:10.3994290Z         )
+2026-12-08T07:12:10.3995790Z E       nltk.xmlsec.StructureForbidden: XML document refused: the attributes and expanded names its tree would hold exceeds 16 bytes per input byte (CWE-400). Building the tree would cost far more than the bytes that describe it; raise the matching nltk.xmlsec.MAX_* ceiling if this document is trusted.
+2026-12-08T07:12:10.3996840Z 
+2026-12-08T07:12:10.3997070Z nltk/xmlsec.py:180: StructureForbidden
+2026-12-08T07:12:10.3997500Z _ TestCeilings.test_a_long_namespace_over_one_repeated_name_is_allowed[fallback] _
+2026-12-08T07:12:10.3998340Z [gw1] darwin -- Python 3.15.2 /Library/Frameworks/Python.framework/Versions/3.15/bin/python
+2026-12-08T07:12:10.3998820Z 
+2026-12-08T07:12:10.3999260Z self = <nltk.test.unit.test_attack_xmlsec_expanded.TestCeilings object at 0x1706df200>
+2026-12-08T07:12:10.4000020Z backend = <module 'nltk.xmlsec' from '/Users/runner/work/nltk/nltk/nltk/xmlsec.py'>
+2026-12-08T07:12:10.4012620Z 
+2026-12-08T07:12:10.4013570Z     def test_a_long_namespace_over_one_repeated_name_is_allowed(self, backend):
+2026-12-08T07:12:10.4015170Z         doc = f'<r xmlns="{"u" * 2000}">' + "<a/>" * 20000 + "</r>"
+2026-12-08T07:12:10.4016450Z >       root = backend.fromstring(doc)
+2026-12-08T07:12:10.4017340Z                ^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-08T07:12:10.4017910Z 
+2026-12-08T07:12:10.4018510Z nltk/test/unit/test_attack_xmlsec_expanded.py:471: 
+2026-12-08T07:12:10.4019740Z _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+2026-12-08T07:12:10.4021640Z nltk/xmlsec.py:433: in fromstring
+2026-12-08T07:12:10.4022370Z     _screen(text)
+2026-12-08T07:12:10.4023560Z nltk/xmlsec.py:368: in _screen
+2026-12-08T07:12:10.4024570Z     parser.Parse(chunk, False)
+2026-12-08T07:12:10.4026070Z /Users/user/build_macos_installer-v3.15.2/installer/variant/binaries/build_source/Modules/pyexpat.c:518: in StartElement
+2026-12-08T07:12:10.4027530Z     ???
+2026-12-08T07:12:10.4028400Z nltk/xmlsec.py:288: in _start
+2026-12-08T07:12:10.4029600Z     _refuse(
+2026-12-08T07:12:10.4030490Z _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+2026-12-08T07:12:10.4031320Z 
+2026-12-08T07:12:10.4031920Z what = 'the attributes and expanded names its tree would hold'
+2026-12-08T07:12:10.4032950Z limit = '16 bytes per input byte'
+2026-12-08T07:12:10.4033300Z 
+2026-12-08T07:12:10.4033630Z     def _refuse(what, limit):
+2026-12-08T07:12:10.4035020Z >       raise StructureForbidden(
+2026-12-08T07:12:10.4036330Z             f"XML document refused: {what} exceeds {limit} (CWE-400). Building the "
+2026-12-08T07:12:10.4037600Z             "tree would cost far more than the bytes that describe it; raise the "
+2026-12-08T07:12:10.4039180Z             "matching nltk.xmlsec.MAX_* ceiling if this document is trusted."
+2026-12-08T07:12:10.4040310Z         )
+2026-12-08T07:12:10.4042920Z E       nltk.xmlsec.StructureForbidden: XML document refused: the attributes and expanded names its tree would hold exceeds 16 bytes per input byte (CWE-400). Building the tree would cost far more than the bytes that describe it; raise the matching nltk.xmlsec.MAX_* ceiling if this document is trusted.
+2026-12-08T07:12:10.4045480Z 
+2026-12-08T07:12:10.4047090Z nltk/xmlsec.py:180: StructureForbidden
+2026-12-08T07:12:10.4048230Z =============================== warnings summary ===============================
+2026-12-08T07:12:10.4049460Z nltk/test/unit/test_tokenize.py:31
+2026-12-08T07:12:10.4050240Z nltk/test/unit/test_tokenize.py:31
+2026-12-08T07:12:10.4051230Z nltk/test/unit/test_tokenize.py:31
+2026-12-08T07:12:10.4052420Z   /Users/runner/work/nltk/nltk/nltk/test/unit/test_tokenize.py:31: DeprecationWarning: 
+2026-12-08T07:12:10.4053710Z   The StanfordTokenizer will be deprecated in version 3.2.5.
+2026-12-08T07:12:10.4095980Z   Please use [91mnltk.parse.corenlp.CoreNLPTokenizer[0m instead.'
+2026-12-08T07:12:10.4097280Z     seg = StanfordSegmenter()
+2026-12-08T07:12:10.4098010Z 
+2026-12-08T07:12:10.4098410Z nltk/test/unit/test_attack_gzip_names_expanded.py: 16 warnings
+2026-12-08T07:12:10.4101280Z   /Library/Frameworks/Python.framework/Versions/3.15/lib/python3.15/site-packages/_pytest/unraisableexception.py:63: PytestUnraisableExceptionWarning: Exception ignored while calling deallocator <function GzipFile.__del__ at 0x10e081c70>: None
+2026-12-08T07:12:10.4104630Z   
+2026-12-08T07:12:10.4106190Z   Traceback (most recent call last):
+2026-12-08T07:12:10.4216910Z     File "/Library/Frameworks/Python.framework/Versions/3.15/lib/python3.15/gzip.py", line 469, in __del__
+2026-12-08T07:12:10.4222980Z       if self.mode == WRITE and not self.closed:
+2026-12-08T07:12:10.4223480Z          ^^^^^^^^^
+2026-12-08T07:12:10.4224170Z   AttributeError: 'BufferedGzipFile' object has no attribute 'mode'
+2026-12-08T07:12:10.4224650Z   
+2026-12-08T07:12:10.4225000Z   
+2026-12-08T07:12:10.4225500Z     warnings.warn(pytest.PytestUnraisableExceptionWarning(msg))
+2026-12-08T07:12:10.4225760Z 
+2026-12-08T07:12:10.4226360Z nltk/langnames.py::nltk.langnames.lang2q
+2026-12-08T07:12:10.4228040Z   /Users/runner/work/nltk/nltk/nltk/langnames.py:252: UserWarning: Could not find language in 'NonexistentLanguage'
+2026-12-08T07:12:10.4228850Z     code = langcode(name, strict=strict)
+2026-12-08T07:12:10.4229140Z 
+2026-12-08T07:12:10.4229250Z nltk/langnames.py::nltk.langnames.langcode
+2026-12-08T07:12:10.4229950Z   <doctest nltk.langnames.langcode[3]>:1: UserWarning: Could not find language in 'NotALanguage'
+2026-12-08T07:12:10.4230400Z 
+2026-12-08T07:12:10.4230710Z nltk/langnames.py::nltk.langnames.langname
+2026-12-08T07:12:10.4231330Z nltk/test/unit/test_langnames.py::TestLangName::test_unknown_code_strict
+2026-12-08T07:12:10.4231980Z   /Users/runner/work/nltk/nltk/nltk/corpus/reader/bcp47.py:187: UserWarning: <Invalid extension: zzz>
+2026-12-08T07:12:10.4232820Z     warn(sanitize_terminal(ext))
+2026-12-08T07:12:10.4233160Z 
+2026-12-08T07:12:10.4233500Z nltk/langnames.py::nltk.langnames.langname
+2026-12-08T07:12:10.4233930Z nltk/test/unit/test_langnames.py::TestLangName::test_unknown_code_strict
+2026-12-08T07:12:10.4234740Z   /Users/runner/work/nltk/nltk/nltk/corpus/reader/bcp47.py:218: UserWarning: Tag 'zzz' was not recognized
+2026-12-08T07:12:10.4255670Z     warn(f"Tag {tag!r} was not recognized")
+2026-12-08T07:12:10.4256550Z 
+2026-12-08T07:12:10.4256800Z nltk/langnames.py::nltk.langnames.langname
+2026-12-08T07:12:10.4257350Z   <doctest nltk.langnames.langname[3]>:1: UserWarning: Could not find language name for tag 'zzz'
+2026-12-08T07:12:10.4257770Z 
+2026-12-08T07:12:10.4258070Z nltk/metrics/distance.py::nltk.metrics.distance.jaro_winkler_similarity
+2026-12-08T07:12:10.4259170Z   /Users/runner/work/nltk/nltk/nltk/metrics/distance.py:530: UserWarning: The product  `max_l * p` might not fall between [0,1].Jaro-Winkler similarity might not be between 0 and 1.
+2026-12-08T07:12:10.4259900Z     warnings.warn(
+2026-12-08T07:12:10.4260130Z 
+2026-12-08T07:12:10.4260410Z nltk/parse/transitionparser.py: 2 warnings
+2026-12-08T07:12:10.4261160Z nltk/test/unit/test_attack_allowlist_callers_expanded.py: 1 warning
+2026-12-08T07:12:10.4321860Z nltk/test/unit/test_attack_parse_expanded.py: 2 warnings
+2026-12-08T07:12:10.4322660Z nltk/test/unit/test_pickle_load_warnings.py: 1 warning
+2026-12-08T07:12:10.4324110Z nltk/test/unit/test_pickle_allowlist_security.py: 3 warnings
+2026-12-08T07:12:10.4324910Z nltk/test/unit/test_pathsec_routing.py: 1 warning
+2026-12-08T07:12:10.4326370Z   /Library/Frameworks/Python.framework/Versions/3.15/lib/python3.15/site-packages/sklearn/svm/_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+2026-12-08T07:12:10.4327510Z     warnings.warn(
+2026-12-08T07:12:10.4327800Z 
+2026-12-08T07:12:10.4328230Z nltk/test/unit/test_attack_depgraph_cycle.py::test_contains_cycle_detects_a_cycle_in_a_parsed_graph
+2026-12-08T07:12:10.4329140Z nltk/test/unit/test_dependencygraph_security.py::TestDependencyGraphLoadSandbox::test_load_enforces_pathsec_sandbox
+2026-12-08T07:12:10.4330330Z nltk/test/unit/test_dependencygraph_security.py::TestDependencyGraphLoadSandbox::test_load_unchanged_when_sandbox_disabled
+2026-12-08T07:12:10.4331070Z nltk/test/unit/test_pathsec_routing.py::test_transition_parser_stages_its_scratch_file_inside_a_data_root
+2026-12-08T07:12:10.4332160Z   /Users/runner/work/nltk/nltk/nltk/parse/dependencygraph.py:452: UserWarning: The graph doesn't contain a node that depends on the root element.
+2026-12-08T07:12:10.4333160Z     warnings.warn(
+2026-12-08T07:12:10.4333390Z 
+2026-12-08T07:12:10.4333610Z nltk/test/unit/test_agreement_pathsec.py::test_agreement_main_file_read_refuses_outside
+2026-12-08T07:12:10.4334650Z   <frozen runpy>:129: RuntimeWarning: 'nltk.metrics.agreement' found in sys.modules after import of package 'nltk.metrics', but prior to execution of 'nltk.metrics.agreement'; this may result in unpredictable behaviour
+2026-12-08T07:12:10.4335410Z 
+2026-12-08T07:12:10.4335910Z nltk/test/unit/test_attack_path_sandbox_expanded.py::TestEnforceTeeth::test_outside_unicode_file_refused_under_enforce_reached_when_off
+2026-12-08T07:12:10.4338200Z   /Users/runner/work/nltk/nltk/nltk/test/unit/test_attack_path_sandbox_expanded.py:539: RuntimeWarning: Security Violation [NLTK tool]: Unauthorized path /Users/runner/.nltk_sandbox_outside_g6g0twvu/naïve_secret.bin
+2026-12-08T07:12:10.4339200Z     assert validate_tool_path(outside_file) == outside_file
+2026-12-08T07:12:10.4339430Z 
+2026-12-08T07:12:10.4339860Z nltk/test/unit/test_attack_punkt_model_available_expanded.py::test_a_world_writable_root_is_judged_alike
+2026-12-08T07:12:10.4341290Z   /Users/runner/work/nltk/nltk/nltk/tokenize/punkt.py:1821: RuntimeWarning: NLTK will not read data from '/Users/runner/.nltk_sandbox_root_h8tcheg6': it is writable by, or owned by, another account, so a planted or rewritten file would be loaded as trusted data. Make it private to its owner (chmod go-w).
+2026-12-08T07:12:10.4342570Z     lang_dir = find(f"tokenizers/punkt_tab/{lang}/")
+2026-12-08T07:12:10.4342940Z 
+2026-12-08T07:12:10.4343370Z nltk/test/unit/test_attack_punkt_model_available_expanded.py::test_a_world_writable_root_is_judged_alike
+2026-12-08T07:12:10.4345290Z   /Users/runner/work/nltk/nltk/nltk/data.py:1532: RuntimeWarning: NLTK will not read data from '/Users/runner/.nltk_sandbox_root_h8tcheg6': it is writable by, or owned by, another account, so a planted or rewritten file would be loaded as trusted data. Make it private to its owner (chmod go-w).
+2026-12-08T07:12:10.4346430Z     return find(modified_name, paths)
+2026-12-08T07:12:10.4346680Z 
+2026-12-08T07:12:10.4347120Z nltk/test/unit/test_attack_chat80_sql_query_expanded.py::test_name_shapes_that_escape_are_refused_by_find[/etc/passwd]
+2026-12-08T07:12:10.4348210Z   /Users/runner/work/nltk/nltk/nltk/sem/chat80.py:726: UserWarning: Make sure the database file /etc/passwd is installed and uncompressed.
+2026-12-08T07:12:10.4349090Z     warnings.warn(
+2026-12-08T07:12:10.4349320Z 
+2026-12-08T07:12:10.4349980Z nltk/test/unit/test_attack_chat80_sql_query_expanded.py::test_name_shapes_that_escape_are_refused_by_find[/etc/hosts]
+2026-12-08T07:12:10.4351230Z   /Users/runner/work/nltk/nltk/nltk/sem/chat80.py:726: UserWarning: Make sure the database file /etc/hosts is installed and uncompressed.
+2026-12-08T07:12:10.4352000Z     warnings.warn(
+2026-12-08T07:12:10.4352460Z 
+2026-12-08T07:12:10.4352850Z nltk/test/unit/test_attack_chat80_sql_query_expanded.py::test_name_shapes_that_escape_are_refused_by_find[../../../../../../../../etc/passwd]
+2026-12-08T07:12:10.4354130Z   /Users/runner/work/nltk/nltk/nltk/sem/chat80.py:726: UserWarning: Make sure the database file ../../../../../../../../etc/passwd is installed and uncompressed.
+2026-12-08T07:12:10.4354880Z     warnings.warn(
+2026-12-08T07:12:10.4355190Z 
+2026-12-08T07:12:10.4355780Z nltk/test/unit/test_attack_chat80_sql_query_expanded.py::test_name_shapes_that_escape_are_refused_by_find[att/../../../../../../etc/passwd]
+2026-12-08T07:12:10.4356810Z   /Users/runner/work/nltk/nltk/nltk/sem/chat80.py:726: UserWarning: Make sure the database file att/../../../../../../etc/passwd is installed and uncompressed.
+2026-12-08T07:12:10.4357710Z     warnings.warn(
+2026-12-08T07:12:10.4357890Z 
+2026-12-08T07:12:10.4358400Z nltk/test/unit/test_attack_chat80_sql_query_expanded.py::test_name_shapes_that_escape_are_refused_by_find[att/..]
+2026-12-08T07:12:10.4359530Z   /Users/runner/work/nltk/nltk/nltk/sem/chat80.py:726: UserWarning: Make sure the database file att/.. is installed and uncompressed.
+2026-12-08T07:12:10.4360060Z     warnings.warn(
+2026-12-08T07:12:10.4360370Z 
+2026-12-08T07:12:10.4360950Z nltk/test/unit/test_attack_chat80_sql_query_expanded.py::test_name_shapes_that_escape_are_refused_by_find[..\\..\\..\\etc\\passwd]
+2026-12-08T07:12:10.4362280Z   /Users/runner/work/nltk/nltk/nltk/sem/chat80.py:726: UserWarning: Make sure the database file ..\..\..\etc\passwd is installed and uncompressed.
+2026-12-08T07:12:10.4363110Z     warnings.warn(
+2026-12-08T07:12:10.4363280Z 
+2026-12-08T07:12:10.4364270Z nltk/test/unit/test_attack_chat80_sql_query_expanded.py::test_name_shapes_that_escape_are_refused_by_find[att\\..\\..\\secret.db]
+2026-12-08T07:12:10.4365360Z   /Users/runner/work/nltk/nltk/nltk/sem/chat80.py:726: UserWarning: Make sure the database file att\..\..\secret.db is installed and uncompressed.
+2026-12-08T07:12:10.4366160Z     warnings.warn(
+2026-12-08T07:12:10.4366270Z 
+2026-12-08T07:12:10.4366790Z nltk/test/unit/test_attack_chat80_sql_query_expanded.py::test_name_shapes_that_escape_are_refused_by_find[file:///etc/passwd]
+2026-12-08T07:12:10.4367940Z   /Users/runner/work/nltk/nltk/nltk/sem/chat80.py:726: UserWarning: Make sure the database file file:///etc/passwd is installed and uncompressed.
+2026-12-08T07:12:10.4368860Z     warnings.warn(
+2026-12-08T07:12:10.4369150Z 
+2026-12-08T07:12:10.4369500Z nltk/test/unit/test_attack_chat80_sql_query_expanded.py::test_name_shapes_that_escape_are_refused_by_find[file:/etc/passwd]
+2026-12-08T07:12:10.4370630Z   /Users/runner/work/nltk/nltk/nltk/sem/chat80.py:726: UserWarning: Make sure the database file file:/etc/passwd is installed and uncompressed.
+2026-12-08T07:12:10.4375800Z     warnings.warn(
+2026-12-08T07:12:10.4376230Z 
+2026-12-08T07:12:10.4377150Z nltk/test/unit/test_attack_chat80_sql_query_expanded.py::test_name_shapes_that_escape_are_refused_by_find[http://evil.example/x.db]
+2026-12-08T07:12:10.4378230Z   /Users/runner/work/nltk/nltk/nltk/sem/chat80.py:726: UserWarning: Make sure the database file http://evil.example/x.db is installed and uncompressed.
+2026-12-08T07:12:10.4379170Z     warnings.warn(
+2026-12-08T07:12:10.4379370Z 
+2026-12-08T07:12:10.4379830Z nltk/test/unit/test_attack_chat80_sql_query_expanded.py::test_name_shapes_that_escape_are_refused_by_find[nltk:/etc/passwd]
+2026-12-08T07:12:10.4380780Z   /Users/runner/work/nltk/nltk/nltk/sem/chat80.py:726: UserWarning: Make sure the database file nltk:/etc/passwd is installed and uncompressed.
+2026-12-08T07:12:10.4381650Z     warnings.warn(
+2026-12-08T07:12:10.4381920Z 
+2026-12-08T07:12:10.4382490Z nltk/test/unit/test_attack_chat80_sql_query_expanded.py::test_name_shapes_that_escape_are_refused_by_find[//server/share/x.db]
+2026-12-08T07:12:10.4384090Z   /Users/runner/work/nltk/nltk/nltk/sem/chat80.py:726: UserWarning: Make sure the database file //server/share/x.db is installed and uncompressed.
+2026-12-08T07:12:10.4384900Z     warnings.warn(
+2026-12-08T07:12:10.4385190Z 
+2026-12-08T07:12:10.4385680Z nltk/test/unit/test_attack_chat80_sql_query_expanded.py::test_name_shapes_that_escape_are_refused_by_find[\\\\server\\share\\x.db]
+2026-12-08T07:12:10.4386890Z   /Users/runner/work/nltk/nltk/nltk/sem/chat80.py:726: UserWarning: Make sure the database file \\server\share\x.db is installed and uncompressed.
+2026-12-08T07:12:10.4387640Z     warnings.warn(
+2026-12-08T07:12:10.4387750Z 
+2026-12-08T07:12:10.4388230Z nltk/test/unit/test_attack_chat80_sql_query_expanded.py::test_name_shapes_that_escape_are_refused_by_find[att/good.db|evil]
+2026-12-08T07:12:10.4389250Z   /Users/runner/work/nltk/nltk/nltk/sem/chat80.py:726: UserWarning: Make sure the database file att/good.db|evil is installed and uncompressed.
+2026-12-08T07:12:10.4390340Z     warnings.warn(
+2026-12-08T07:12:10.4390510Z 
+2026-12-08T07:12:10.4390820Z nltk/test/unit/test_attack_chat80_sql_query_expanded.py::test_name_shapes_that_escape_are_refused_by_find[C:/Windows/win.ini]
+2026-12-08T07:12:10.4391930Z   /Users/runner/work/nltk/nltk/nltk/sem/chat80.py:726: UserWarning: Make sure the database file C:/Windows/win.ini is installed and uncompressed.
+2026-12-08T07:12:10.4392740Z     warnings.warn(
+2026-12-08T07:12:10.4393060Z 
+2026-12-08T07:12:10.4393490Z nltk/test/unit/test_attack_chat80_sql_query_expanded.py::test_absolute_path_into_the_secret_store_is_refused
+2026-12-08T07:12:10.4394470Z   /Users/runner/work/nltk/nltk/nltk/sem/chat80.py:726: UserWarning: Make sure the database file /Users/runner/.nltk_sandbox_outside_avm8mva4/secret.db is installed and uncompressed.
+2026-12-08T07:12:10.4395440Z     warnings.warn(
+2026-12-08T07:12:10.4395900Z 
+2026-12-08T07:12:10.4396320Z nltk/test/unit/test_attack_chat80_sql_query_expanded.py::test_absolute_path_into_the_secret_store_is_refused
+2026-12-08T07:12:10.4397570Z   /Users/runner/work/nltk/nltk/nltk/sem/chat80.py:726: UserWarning: Make sure the database file /Users/runner/.nltk_sandbox_root_4yt8q0gf/att/good.db is installed and uncompressed.
+2026-12-08T07:12:10.4398250Z     warnings.warn(
+2026-12-08T07:12:10.4398590Z 
+2026-12-08T07:12:10.4398900Z nltk/test/unit/test_attack_chat80_sql_query_expanded.py::test_nul_control_and_tilde_names_open_nothing[att/good.db\x00evil]
+2026-12-08T07:12:10.4399980Z   /Users/runner/work/nltk/nltk/nltk/sem/chat80.py:726: UserWarning: Make sure the database file att/good.db\x00evil is installed and uncompressed.
+2026-12-08T07:12:10.4400680Z     warnings.warn(
+2026-12-08T07:12:10.4400790Z 
+2026-12-08T07:12:10.4401210Z nltk/test/unit/test_attack_chat80_sql_query_expanded.py::test_nul_control_and_tilde_names_open_nothing[att/good.db\n]
+2026-12-08T07:12:10.4401880Z   /Users/runner/work/nltk/nltk/nltk/sem/chat80.py:726: UserWarning: Make sure the database file att/good.db
+2026-12-08T07:12:10.4402440Z    is installed and uncompressed.
+2026-12-08T07:12:10.4402900Z     warnings.warn(
+2026-12-08T07:12:10.4403130Z 
+2026-12-08T07:12:10.4403410Z nltk/test/unit/test_attack_chat80_sql_query_expanded.py::test_nul_control_and_tilde_names_open_nothing[att/goo\rd.db]
+2026-12-08T07:12:10.4404430Z   /Users/runner/work/nltk/nltk/nltk/sem/chat80.py:726: UserWarning: Make sure the database file att/goo\x0dd.db is installed and uncompressed.
+2026-12-08T07:12:10.4405330Z     warnings.warn(
+2026-12-08T07:12:10.4405630Z 
+2026-12-08T07:12:10.4405990Z nltk/test/unit/test_attack_chat80_sql_query_expanded.py::test_nul_control_and_tilde_names_open_nothing[\tatt/good.db]
+2026-12-08T07:12:10.4406730Z   /Users/runner/work/nltk/nltk/nltk/sem/chat80.py:726: UserWarning: Make sure the database file 	att/good.db is installed and uncompressed.
+2026-12-08T07:12:10.4407710Z     warnings.warn(
+2026-12-08T07:12:10.4407820Z 
+2026-12-08T07:12:10.4408120Z nltk/test/unit/test_attack_chat80_sql_query_expanded.py::test_nul_control_and_tilde_names_open_nothing[att/good.db\x0b]
+2026-12-08T07:12:10.4409080Z   /Users/runner/work/nltk/nltk/nltk/sem/chat80.py:726: UserWarning: Make sure the database file att/good.db\x0b is installed and uncompressed.
+2026-12-08T07:12:10.4409720Z     warnings.warn(
+2026-12-08T07:12:10.4409890Z 
+2026-12-08T07:12:10.4410200Z nltk/test/unit/test_attack_chat80_sql_query_expanded.py::test_directory_at_store_name_is_refused
+2026-12-08T07:12:10.4410950Z   /Users/runner/work/nltk/nltk/nltk/sem/chat80.py:726: UserWarning: Make sure the database file att is installed and uncompressed.
+2026-12-08T07:12:10.4411450Z     warnings.warn(
+2026-12-08T07:12:10.4411590Z 
+2026-12-08T07:12:10.4412030Z nltk/test/unit/test_attack_chat80_sql_query_expanded.py::test_lying_str_subclass_is_judged_on_its_real_characters[../../../../../../../../etc/passwd]
+2026-12-08T07:12:10.4412880Z nltk/test/unit/test_attack_chat80_sql_query_expanded.py::test_lying_str_subclass_is_judged_on_its_real_characters[/etc/passwd]
+2026-12-08T07:12:10.4413680Z nltk/test/unit/test_attack_chat80_sql_query_expanded.py::test_file_functions_are_unavailable_or_denied[SELECT load_extension('/nonexistent/evil.so')]
+2026-12-08T07:12:10.4414690Z nltk/test/unit/test_attack_chat80_sql_query_expanded.py::test_file_functions_are_unavailable_or_denied[SELECT readfile('/etc/passwd')]
+2026-12-08T07:12:10.4415560Z nltk/test/unit/test_attack_chat80_sql_query_expanded.py::test_file_functions_are_unavailable_or_denied[SELECT writefile('%s', 'x')]
+2026-12-08T07:12:10.4416280Z nltk/test/unit/test_attack_chat80_sql_query_expanded.py::test_file_functions_are_unavailable_or_denied[SELECT fsdir('/')]
+2026-12-08T07:12:10.4417220Z   /Users/runner/work/nltk/nltk/nltk/sem/chat80.py:726: UserWarning: Make sure the database file att/good.db is installed and uncompressed.
+2026-12-08T07:12:10.4417820Z     warnings.warn(
+2026-12-08T07:12:10.4417920Z 
+2026-12-08T07:12:10.4418130Z nltk/test/unit/test_attack_dos_expanded.py: 1 warning
+2026-12-08T07:12:10.4418730Z nltk/test/unit/test_recursion_dos_hardening.py: 7 warnings
+2026-12-08T07:12:10.4419070Z nltk/test/unit/test_redos.py: 5 warnings
+2026-12-08T07:12:10.4419360Z nltk/test/unit/test_tgrep.py: 199 warnings
+2026-12-08T07:12:10.4419660Z nltk/test/unit/test_tgrep_node_literal_refusal.py: 2 warnings
+2026-12-08T07:12:10.4419970Z nltk/test/unit/test_redos_compile_dos.py: 1 warning
+2026-12-08T07:12:10.4420220Z nltk/tgrep.py: 5 warnings
+2026-12-08T07:12:10.4420670Z   /Users/runner/work/nltk/nltk/nltk/tgrep.py:881: PyparsingDeprecationWarning: 'quoteChar' argument is deprecated, use 'quote_char'
+2026-12-08T07:12:10.4421290Z     tgrep_qstring = pyparsing.QuotedString(
+2026-12-08T07:12:10.4421520Z 
+2026-12-08T07:12:10.4421640Z nltk/test/unit/test_attack_dos_expanded.py: 1 warning
+2026-12-08T07:12:10.4421950Z nltk/test/unit/test_recursion_dos_hardening.py: 7 warnings
+2026-12-08T07:12:10.4422220Z nltk/test/unit/test_redos.py: 5 warnings
+2026-12-08T07:12:10.4422470Z nltk/test/unit/test_tgrep.py: 199 warnings
+2026-12-08T07:12:10.4422750Z nltk/test/unit/test_tgrep_node_literal_refusal.py: 2 warnings
+2026-12-08T07:12:10.4423060Z nltk/test/unit/test_redos_compile_dos.py: 1 warning
+2026-12-08T07:12:10.4423340Z nltk/tgrep.py: 5 warnings
+2026-12-08T07:12:10.4423850Z   /Users/runner/work/nltk/nltk/nltk/tgrep.py:881: PyparsingDeprecationWarning: 'escChar' argument is deprecated, use 'esc_char'
+2026-12-08T07:12:10.4424460Z     tgrep_qstring = pyparsing.QuotedString(
+2026-12-08T07:12:10.4424670Z 
+2026-12-08T07:12:10.4424790Z nltk/test/unit/test_attack_dos_expanded.py: 1 warning
+2026-12-08T07:12:10.4425090Z nltk/test/unit/test_recursion_dos_hardening.py: 7 warnings
+2026-12-08T07:12:10.4425360Z nltk/test/unit/test_redos.py: 5 warnings
+2026-12-08T07:12:10.4425610Z nltk/test/unit/test_tgrep.py: 199 warnings
+2026-12-08T07:12:10.4425890Z nltk/test/unit/test_tgrep_node_literal_refusal.py: 2 warnings
+2026-12-08T07:12:10.4426190Z nltk/test/unit/test_redos_compile_dos.py: 1 warning
+2026-12-08T07:12:10.4426510Z nltk/tgrep.py: 5 warnings
+2026-12-08T07:12:10.4427020Z   /Users/runner/work/nltk/nltk/nltk/tgrep.py:881: PyparsingDeprecationWarning: 'unquoteResults' argument is deprecated, use 'unquote_results'
+2026-12-08T07:12:10.4427870Z     tgrep_qstring = pyparsing.QuotedString(
+2026-12-08T07:12:10.4428070Z 
+2026-12-08T07:12:10.4428180Z nltk/test/unit/test_attack_dos_expanded.py: 1 warning
+2026-12-08T07:12:10.4428480Z nltk/test/unit/test_recursion_dos_hardening.py: 7 warnings
+2026-12-08T07:12:10.4428760Z nltk/test/unit/test_redos.py: 5 warnings
+2026-12-08T07:12:10.4428990Z nltk/test/unit/test_tgrep.py: 199 warnings
+2026-12-08T07:12:10.4429270Z nltk/test/unit/test_tgrep_node_literal_refusal.py: 2 warnings
+2026-12-08T07:12:10.4429570Z nltk/test/unit/test_redos_compile_dos.py: 1 warning
+2026-12-08T07:12:10.4429810Z nltk/tgrep.py: 5 warnings
+2026-12-08T07:12:10.4430270Z   /Users/runner/work/nltk/nltk/nltk/tgrep.py:884: PyparsingDeprecationWarning: 'quoteChar' argument is deprecated, use 'quote_char'
+2026-12-08T07:12:10.4430770Z     tgrep_node_regex = pyparsing.QuotedString(
+2026-12-08T07:12:10.4430940Z 
+2026-12-08T07:12:10.4431050Z nltk/test/unit/test_attack_dos_expanded.py: 1 warning
+2026-12-08T07:12:10.4431350Z nltk/test/unit/test_recursion_dos_hardening.py: 7 warnings
+2026-12-08T07:12:10.4431620Z nltk/test/unit/test_redos.py: 5 warnings
+2026-12-08T07:12:10.4431870Z nltk/test/unit/test_tgrep.py: 199 warnings
+2026-12-08T07:12:10.4432150Z nltk/test/unit/test_tgrep_node_literal_refusal.py: 2 warnings
+2026-12-08T07:12:10.4432460Z nltk/test/unit/test_redos_compile_dos.py: 1 warning
+2026-12-08T07:12:10.4432700Z nltk/tgrep.py: 5 warnings
+2026-12-08T07:12:10.4433140Z   /Users/runner/work/nltk/nltk/nltk/tgrep.py:884: PyparsingDeprecationWarning: 'escChar' argument is deprecated, use 'esc_char'
+2026-12-08T07:12:10.4433630Z     tgrep_node_regex = pyparsing.QuotedString(
+2026-12-08T07:12:10.4433800Z 
+2026-12-08T07:12:10.4433910Z nltk/test/unit/test_attack_dos_expanded.py: 1 warning
+2026-12-08T07:12:10.4434370Z nltk/test/unit/test_recursion_dos_hardening.py: 7 warnings
+2026-12-08T07:12:10.4434640Z nltk/test/unit/test_redos.py: 5 warnings
+2026-12-08T07:12:10.4434870Z nltk/test/unit/test_tgrep.py: 199 warnings
+2026-12-08T07:12:10.4435160Z nltk/test/unit/test_tgrep_node_literal_refusal.py: 2 warnings
+2026-12-08T07:12:10.4435490Z nltk/test/unit/test_redos_compile_dos.py: 1 warning
+2026-12-08T07:12:10.4435730Z nltk/tgrep.py: 5 warnings
+2026-12-08T07:12:10.4436230Z   /Users/runner/work/nltk/nltk/nltk/tgrep.py:884: PyparsingDeprecationWarning: 'unquoteResults' argument is deprecated, use 'unquote_results'
+2026-12-08T07:12:10.4436820Z     tgrep_node_regex = pyparsing.QuotedString(
+2026-12-08T07:12:10.4437000Z 
+2026-12-08T07:12:10.4437110Z nltk/test/unit/test_attack_dos_expanded.py: 1 warning
+2026-12-08T07:12:10.4437410Z nltk/test/unit/test_recursion_dos_hardening.py: 7 warnings
+2026-12-08T07:12:10.4437690Z nltk/test/unit/test_redos.py: 5 warnings
+2026-12-08T07:12:10.4437920Z nltk/test/unit/test_tgrep.py: 199 warnings
+2026-12-08T07:12:10.4438200Z nltk/test/unit/test_tgrep_node_literal_refusal.py: 2 warnings
+2026-12-08T07:12:10.4438500Z nltk/test/unit/test_redos_compile_dos.py: 1 warning
+2026-12-08T07:12:10.4438790Z nltk/tgrep.py: 5 warnings
+2026-12-08T07:12:10.4439290Z   /Users/runner/work/nltk/nltk/nltk/tgrep.py:899: PyparsingDeprecationWarning: 'delimitedList' deprecated - use 'DelimitedList'
+2026-12-08T07:12:10.4439950Z     pyparsing.delimitedList(pyparsing.Word(pyparsing.nums), delim=",")
+2026-12-08T07:12:10.4440200Z 
+2026-12-08T07:12:10.4440300Z nltk/test/unit/test_attack_dos_expanded.py: 1 warning
+2026-12-08T07:12:10.4440670Z nltk/test/unit/test_recursion_dos_hardening.py: 7 warnings
+2026-12-08T07:12:10.4440940Z nltk/test/unit/test_redos.py: 5 warnings
+2026-12-08T07:12:10.4441160Z nltk/test/unit/test_tgrep.py: 199 warnings
+2026-12-08T07:12:10.4441450Z nltk/test/unit/test_tgrep_node_literal_refusal.py: 2 warnings
+2026-12-08T07:12:10.4441750Z nltk/test/unit/test_redos_compile_dos.py: 1 warning
+2026-12-08T07:12:10.4442010Z nltk/tgrep.py: 5 warnings
+2026-12-08T07:12:10.4444500Z   /Users/runner/work/nltk/nltk/nltk/tgrep.py:910: PyparsingDeprecationWarning: 'setWhitespaceChars' deprecated - use 'set_whitespace_chars'
+2026-12-08T07:12:10.4446070Z     macro_name.setWhitespaceChars("")
+2026-12-08T07:12:10.4447540Z 
+2026-12-08T07:12:10.4447900Z nltk/test/unit/test_attack_dos_expanded.py: 1 warning
+2026-12-08T07:12:10.4448720Z nltk/test/unit/test_recursion_dos_hardening.py: 7 warnings
+2026-12-08T07:12:10.4449460Z nltk/test/unit/test_redos.py: 5 warnings
+2026-12-08T07:12:10.4450090Z nltk/test/unit/test_tgrep.py: 199 warnings
+2026-12-08T07:12:10.4450880Z nltk/test/unit/test_tgrep_node_literal_refusal.py: 2 warnings
+2026-12-08T07:12:10.4451740Z nltk/test/unit/test_redos_compile_dos.py: 1 warning
+2026-12-08T07:12:10.4452420Z nltk/tgrep.py: 5 warnings
+2026-12-08T07:12:10.4453690Z   /Users/runner/work/nltk/nltk/nltk/tgrep.py:925: PyparsingDeprecationWarning: 'setWhitespaceChars' deprecated - use 'set_whitespace_chars'
+2026-12-08T07:12:10.4455210Z     + pyparsing.Literal("=").setWhitespaceChars("")
+2026-12-08T07:12:10.4455690Z 
+2026-12-08T07:12:10.4455990Z nltk/test/unit/test_attack_dos_expanded.py: 1 warning
+2026-12-08T07:12:10.4457220Z nltk/test/unit/test_recursion_dos_hardening.py: 7 warnings
+2026-12-08T07:12:10.4458010Z nltk/test/unit/test_redos.py: 5 warnings
+2026-12-08T07:12:10.4458640Z nltk/test/unit/test_tgrep.py: 199 warnings
+2026-12-08T07:12:10.4459390Z nltk/test/unit/test_tgrep_node_literal_refusal.py: 2 warnings
+2026-12-08T07:12:10.4460200Z nltk/test/unit/test_redos_compile_dos.py: 1 warning
+2026-12-08T07:12:10.4460860Z nltk/tgrep.py: 5 warnings
+2026-12-08T07:12:10.4462140Z   /Users/runner/work/nltk/nltk/nltk/tgrep.py:926: PyparsingDeprecationWarning: 'setWhitespaceChars' deprecated - use 'set_whitespace_chars'
+2026-12-08T07:12:10.4464260Z     + tgrep_node_label.copy().setWhitespaceChars("")
+2026-12-08T07:12:10.4465050Z 
+2026-12-08T07:12:10.4465200Z nltk/test/unit/test_attack_dos_expanded.py: 1 warning
+2026-12-08T07:12:10.4465540Z nltk/test/unit/test_recursion_dos_hardening.py: 7 warnings
+2026-12-08T07:12:10.4466820Z nltk/test/unit/test_redos.py: 5 warnings
+2026-12-08T07:12:10.4467060Z nltk/test/unit/test_tgrep.py: 110 warnings
+2026-12-08T07:12:10.4467350Z nltk/test/unit/test_tgrep_node_literal_refusal.py: 2 warnings
+2026-12-08T07:12:10.4467670Z nltk/test/unit/test_redos_compile_dos.py: 1 warning
+2026-12-08T07:12:10.4467920Z nltk/tgrep.py: 5 warnings
+2026-12-08T07:12:10.4468400Z   /Users/runner/work/nltk/nltk/nltk/tgrep.py:956: PyparsingDeprecationWarning: 'setParseAction' deprecated - use 'set_parse_action'
+2026-12-08T07:12:10.4468990Z     tgrep_node_label_use.setParseAction(_tgrep_node_label_use_action)
+2026-12-08T07:12:10.4469240Z 
+2026-12-08T07:12:10.4469350Z nltk/test/unit/test_attack_dos_expanded.py: 1 warning
+2026-12-08T07:12:10.4469660Z nltk/test/unit/test_recursion_dos_hardening.py: 7 warnings
+2026-12-08T07:12:10.4469940Z nltk/test/unit/test_redos.py: 5 warnings
+2026-12-08T07:12:10.4470180Z nltk/test/unit/test_tgrep.py: 110 warnings
+2026-12-08T07:12:10.4470470Z nltk/test/unit/test_tgrep_node_literal_refusal.py: 2 warnings
+2026-12-08T07:12:10.4470780Z nltk/test/unit/test_redos_compile_dos.py: 1 warning
+2026-12-08T07:12:10.4471020Z nltk/tgrep.py: 5 warnings
+2026-12-08T07:12:10.4471480Z   /Users/runner/work/nltk/nltk/nltk/tgrep.py:957: PyparsingDeprecationWarning: 'setParseAction' deprecated - use 'set_parse_action'
+2026-12-08T07:12:10.4472080Z     tgrep_node_label_use_pred.setParseAction(_tgrep_node_label_pred_use_action)
+2026-12-08T07:12:10.4472350Z 
+2026-12-08T07:12:10.4472450Z nltk/test/unit/test_attack_dos_expanded.py: 1 warning
+2026-12-08T07:12:10.4472760Z nltk/test/unit/test_recursion_dos_hardening.py: 7 warnings
+2026-12-08T07:12:10.4473030Z nltk/test/unit/test_redos.py: 5 warnings
+2026-12-08T07:12:10.4473270Z nltk/test/unit/test_tgrep.py: 110 warnings
+2026-12-08T07:12:10.4473560Z nltk/test/unit/test_tgrep_node_literal_refusal.py: 2 warnings
+2026-12-08T07:12:10.4473870Z nltk/test/unit/test_redos_compile_dos.py: 1 warning
+2026-12-08T07:12:10.4474120Z nltk/tgrep.py: 5 warnings
+2026-12-08T07:12:10.4474570Z   /Users/runner/work/nltk/nltk/nltk/tgrep.py:958: PyparsingDeprecationWarning: 'setParseAction' deprecated - use 'set_parse_action'
+2026-12-08T07:12:10.4475480Z     macro_use.setParseAction(_tgrep_macro_use_action)
+2026-12-08T07:12:10.4475690Z 
+2026-12-08T07:12:10.4475800Z nltk/test/unit/test_attack_dos_expanded.py: 1 warning
+2026-12-08T07:12:10.4476200Z nltk/test/unit/test_recursion_dos_hardening.py: 7 warnings
+2026-12-08T07:12:10.4476540Z nltk/test/unit/test_redos.py: 5 warnings
+2026-12-08T07:12:10.4476970Z nltk/test/unit/test_tgrep.py: 110 warnings
+2026-12-08T07:12:10.4477380Z nltk/test/unit/test_tgrep_node_literal_refusal.py: 2 warnings
+2026-12-08T07:12:10.4477760Z nltk/test/unit/test_redos_compile_dos.py: 1 warning
+2026-12-08T07:12:10.4511810Z nltk/tgrep.py: 5 warnings
+2026-12-08T07:12:10.4515710Z   /Users/runner/work/nltk/nltk/nltk/tgrep.py:959: PyparsingDeprecationWarning: 'setParseAction' deprecated - use 'set_parse_action'
+2026-12-08T07:12:10.4516400Z     tgrep_node.setParseAction(_tgrep_node_action)
+2026-12-08T07:12:10.4516620Z 
+2026-12-08T07:12:10.4516750Z nltk/test/unit/test_attack_dos_expanded.py: 1 warning
+2026-12-08T07:12:10.4517100Z nltk/test/unit/test_recursion_dos_hardening.py: 7 warnings
+2026-12-08T07:12:10.4517420Z nltk/test/unit/test_redos.py: 5 warnings
+2026-12-08T07:12:10.4517730Z nltk/test/unit/test_tgrep.py: 110 warnings
+2026-12-08T07:12:10.4518050Z nltk/test/unit/test_tgrep_node_literal_refusal.py: 2 warnings
+2026-12-08T07:12:10.4518390Z nltk/test/unit/test_redos_compile_dos.py: 1 warning
+2026-12-08T07:12:10.4518660Z nltk/tgrep.py: 5 warnings
+2026-12-08T07:12:10.4519160Z   /Users/runner/work/nltk/nltk/nltk/tgrep.py:960: PyparsingDeprecationWarning: 'setParseAction' deprecated - use 'set_parse_action'
+2026-12-08T07:12:10.4519770Z     tgrep_node_expr2.setParseAction(_tgrep_bind_node_label_action)
+2026-12-08T07:12:10.4520020Z 
+2026-12-08T07:12:10.4520140Z nltk/test/unit/test_attack_dos_expanded.py: 1 warning
+2026-12-08T07:12:10.4521050Z nltk/test/unit/test_recursion_dos_hardening.py: 7 warnings
+2026-12-08T07:12:10.4521350Z nltk/test/unit/test_redos.py: 5 warnings
+2026-12-08T07:12:10.4521610Z nltk/test/unit/test_tgrep.py: 110 warnings
+2026-12-08T07:12:10.4521920Z nltk/test/unit/test_tgrep_node_literal_refusal.py: 2 warnings
+2026-12-08T07:12:10.4522260Z nltk/test/unit/test_redos_compile_dos.py: 1 warning
+2026-12-08T07:12:10.4522530Z nltk/tgrep.py: 5 warnings
+2026-12-08T07:12:10.4523030Z   /Users/runner/work/nltk/nltk/nltk/tgrep.py:961: PyparsingDeprecationWarning: 'setParseAction' deprecated - use 'set_parse_action'
+2026-12-08T07:12:10.4523610Z     tgrep_parens.setParseAction(_tgrep_parens_action)
+2026-12-08T07:12:10.4523810Z 
+2026-12-08T07:12:10.4523930Z nltk/test/unit/test_attack_dos_expanded.py: 1 warning
+2026-12-08T07:12:10.4524260Z nltk/test/unit/test_recursion_dos_hardening.py: 7 warnings
+2026-12-08T07:12:10.4524570Z nltk/test/unit/test_redos.py: 5 warnings
+2026-12-08T07:12:10.4524890Z nltk/test/unit/test_tgrep.py: 110 warnings
+2026-12-08T07:12:10.4525230Z nltk/test/unit/test_tgrep_node_literal_refusal.py: 2 warnings
+2026-12-08T07:12:10.4525580Z nltk/test/unit/test_redos_compile_dos.py: 1 warning
+2026-12-08T07:12:10.4525870Z nltk/tgrep.py: 5 warnings
+2026-12-08T07:12:10.4526370Z   /Users/runner/work/nltk/nltk/nltk/tgrep.py:962: PyparsingDeprecationWarning: 'setParseAction' deprecated - use 'set_parse_action'
+2026-12-08T07:12:10.4526980Z     tgrep_nltk_tree_pos.setParseAction(_tgrep_nltk_tree_pos_action)
+2026-12-08T07:12:10.4527220Z 
+2026-12-08T07:12:10.4527350Z nltk/test/unit/test_attack_dos_expanded.py: 1 warning
+2026-12-08T07:12:10.4527670Z nltk/test/unit/test_recursion_dos_hardening.py: 7 warnings
+2026-12-08T07:12:10.4527980Z nltk/test/unit/test_redos.py: 5 warnings
+2026-12-08T07:12:10.4528240Z nltk/test/unit/test_tgrep.py: 110 warnings
+2026-12-08T07:12:10.4528540Z nltk/test/unit/test_tgrep_node_literal_refusal.py: 2 warnings
+2026-12-08T07:12:10.4528880Z nltk/test/unit/test_redos_compile_dos.py: 1 warning
+2026-12-08T07:12:10.4529150Z nltk/tgrep.py: 5 warnings
+2026-12-08T07:12:10.4529650Z   /Users/runner/work/nltk/nltk/nltk/tgrep.py:963: PyparsingDeprecationWarning: 'setParseAction' deprecated - use 'set_parse_action'
+2026-12-08T07:12:10.4530530Z     tgrep_relation.setParseAction(_tgrep_relation_action)
+2026-12-08T07:12:10.4530750Z 
+2026-12-08T07:12:10.4530870Z nltk/test/unit/test_attack_dos_expanded.py: 1 warning
+2026-12-08T07:12:10.4531200Z nltk/test/unit/test_recursion_dos_hardening.py: 7 warnings
+2026-12-08T07:12:10.4531500Z nltk/test/unit/test_redos.py: 5 warnings
+2026-12-08T07:12:10.4531760Z nltk/test/unit/test_tgrep.py: 110 warnings
+2026-12-08T07:12:10.4532070Z nltk/test/unit/test_tgrep_node_literal_refusal.py: 2 warnings
+2026-12-08T07:12:10.4532400Z nltk/test/unit/test_redos_compile_dos.py: 1 warning
+2026-12-08T07:12:10.4532670Z nltk/tgrep.py: 5 warnings
+2026-12-08T07:12:10.4533170Z   /Users/runner/work/nltk/nltk/nltk/tgrep.py:964: PyparsingDeprecationWarning: 'setParseAction' deprecated - use 'set_parse_action'
+2026-12-08T07:12:10.4533790Z     tgrep_rel_conjunction.setParseAction(_tgrep_conjunction_action)
+2026-12-08T07:12:10.4534040Z 
+2026-12-08T07:12:10.4534160Z nltk/test/unit/test_attack_dos_expanded.py: 1 warning
+2026-12-08T07:12:10.4534490Z nltk/test/unit/test_recursion_dos_hardening.py: 7 warnings
+2026-12-08T07:12:10.4534800Z nltk/test/unit/test_redos.py: 5 warnings
+2026-12-08T07:12:10.4535050Z nltk/test/unit/test_tgrep.py: 110 warnings
+2026-12-08T07:12:10.4535350Z nltk/test/unit/test_tgrep_node_literal_refusal.py: 2 warnings
+2026-12-08T07:12:10.4535690Z nltk/test/unit/test_redos_compile_dos.py: 1 warning
+2026-12-08T07:12:10.4535960Z nltk/tgrep.py: 5 warnings
+2026-12-08T07:12:10.4536480Z   /Users/runner/work/nltk/nltk/nltk/tgrep.py:965: PyparsingDeprecationWarning: 'setParseAction' deprecated - use 'set_parse_action'
+2026-12-08T07:12:10.4537250Z     tgrep_relations.setParseAction(_tgrep_rel_disjunction_action)
+2026-12-08T07:12:10.4537540Z 
+2026-12-08T07:12:10.4537660Z nltk/test/unit/test_attack_dos_expanded.py: 1 warning
+2026-12-08T07:12:10.4538200Z nltk/test/unit/test_recursion_dos_hardening.py: 7 warnings
+2026-12-08T07:12:10.4538500Z nltk/test/unit/test_redos.py: 5 warnings
+2026-12-08T07:12:10.4538780Z nltk/test/unit/test_tgrep.py: 110 warnings
+2026-12-08T07:12:10.4539160Z nltk/test/unit/test_tgrep_node_literal_refusal.py: 2 warnings
+2026-12-08T07:12:10.4539490Z nltk/test/unit/test_redos_compile_dos.py: 1 warning
+2026-12-08T07:12:10.4539770Z nltk/tgrep.py: 5 warnings
+2026-12-08T07:12:10.4540300Z   /Users/runner/work/nltk/nltk/nltk/tgrep.py:966: PyparsingDeprecationWarning: 'setParseAction' deprecated - use 'set_parse_action'
+2026-12-08T07:12:10.4540920Z     macro_defn.setParseAction(_macro_defn_action)
+2026-12-08T07:12:10.4541110Z 
+2026-12-08T07:12:10.4541230Z nltk/test/unit/test_attack_dos_expanded.py: 1 warning
+2026-12-08T07:12:10.4541560Z nltk/test/unit/test_recursion_dos_hardening.py: 7 warnings
+2026-12-08T07:12:10.4541870Z nltk/test/unit/test_redos.py: 5 warnings
+2026-12-08T07:12:10.4542140Z nltk/test/unit/test_tgrep.py: 110 warnings
+2026-12-08T07:12:10.4542460Z nltk/test/unit/test_tgrep_node_literal_refusal.py: 2 warnings
+2026-12-08T07:12:10.4542790Z nltk/test/unit/test_redos_compile_dos.py: 1 warning
+2026-12-08T07:12:10.4543060Z nltk/tgrep.py: 5 warnings
+2026-12-08T07:12:10.4543560Z   /Users/runner/work/nltk/nltk/nltk/tgrep.py:970: PyparsingDeprecationWarning: 'setParseAction' deprecated - use 'set_parse_action'
+2026-12-08T07:12:10.4544140Z     tgrep_expr.setParseAction(_tgrep_conjunction_action)
+2026-12-08T07:12:10.4544360Z 
+2026-12-08T07:12:10.4544480Z nltk/test/unit/test_attack_dos_expanded.py: 1 warning
+2026-12-08T07:12:10.4544810Z nltk/test/unit/test_recursion_dos_hardening.py: 7 warnings
+2026-12-08T07:12:10.4545120Z nltk/test/unit/test_redos.py: 5 warnings
+2026-12-08T07:12:10.4545380Z nltk/test/unit/test_tgrep.py: 110 warnings
+2026-12-08T07:12:10.4545680Z nltk/test/unit/test_tgrep_node_literal_refusal.py: 2 warnings
+2026-12-08T07:12:10.4546020Z nltk/test/unit/test_redos_compile_dos.py: 1 warning
+2026-12-08T07:12:10.4546290Z nltk/tgrep.py: 5 warnings
+2026-12-08T07:12:10.4546790Z   /Users/runner/work/nltk/nltk/nltk/tgrep.py:971: PyparsingDeprecationWarning: 'setParseAction' deprecated - use 'set_parse_action'
+2026-12-08T07:12:10.4547720Z     tgrep_expr_labeled.setParseAction(_tgrep_segmented_pattern_action)
+2026-12-08T07:12:10.4548030Z 
+2026-12-08T07:12:10.4548150Z nltk/test/unit/test_attack_dos_expanded.py: 1 warning
+2026-12-08T07:12:10.4548490Z nltk/test/unit/test_recursion_dos_hardening.py: 7 warnings
+2026-12-08T07:12:10.4548790Z nltk/test/unit/test_redos.py: 5 warnings
+2026-12-08T07:12:10.4549040Z nltk/test/unit/test_tgrep.py: 110 warnings
+2026-12-08T07:12:10.4549350Z nltk/test/unit/test_tgrep_node_literal_refusal.py: 2 warnings
+2026-12-08T07:12:10.4549690Z nltk/test/unit/test_redos_compile_dos.py: 1 warning
+2026-12-08T07:12:10.4549960Z nltk/tgrep.py: 5 warnings
+2026-12-08T07:12:10.4550460Z   /Users/runner/work/nltk/nltk/nltk/tgrep.py:972: PyparsingDeprecationWarning: 'setParseAction' deprecated - use 'set_parse_action'
+2026-12-08T07:12:10.4551000Z     tgrep_expr2.setParseAction(
+2026-12-08T07:12:10.4551160Z 
+2026-12-08T07:12:10.4551280Z nltk/test/unit/test_attack_dos_expanded.py: 1 warning
+2026-12-08T07:12:10.4551610Z nltk/test/unit/test_recursion_dos_hardening.py: 7 warnings
+2026-12-08T07:12:10.4551920Z nltk/test/unit/test_redos.py: 5 warnings
+2026-12-08T07:12:10.4552180Z nltk/test/unit/test_tgrep.py: 110 warnings
+2026-12-08T07:12:10.4552480Z nltk/test/unit/test_tgrep_node_literal_refusal.py: 2 warnings
+2026-12-08T07:12:10.4552820Z nltk/test/unit/test_redos_compile_dos.py: 1 warning
+2026-12-08T07:12:10.4553090Z nltk/tgrep.py: 5 warnings
+2026-12-08T07:12:10.4553600Z   /Users/runner/work/nltk/nltk/nltk/tgrep.py:975: PyparsingDeprecationWarning: 'setParseAction' deprecated - use 'set_parse_action'
+2026-12-08T07:12:10.4554170Z     tgrep_exprs.setParseAction(_tgrep_exprs_action)
+2026-12-08T07:12:10.4554370Z 
+2026-12-08T07:12:10.4554490Z nltk/test/unit/test_attack_dos_expanded.py: 1 warning
+2026-12-08T07:12:10.4554970Z nltk/test/unit/test_recursion_dos_hardening.py: 3 warnings
+2026-12-08T07:12:10.4555350Z nltk/test/unit/test_redos.py: 5 warnings
+2026-12-08T07:12:10.4555660Z nltk/test/unit/test_tgrep.py: 110 warnings
+2026-12-08T07:12:10.4555970Z nltk/test/unit/test_tgrep_node_literal_refusal.py: 2 warnings
+2026-12-08T07:12:10.4556310Z nltk/test/unit/test_redos_compile_dos.py: 1 warning
+2026-12-08T07:12:10.4556590Z nltk/tgrep.py: 5 warnings
+2026-12-08T07:12:10.4557080Z   /Users/runner/work/nltk/nltk/nltk/tgrep.py:1021: PyparsingDeprecationWarning: 'parseString' deprecated - use 'parse_string'
+2026-12-08T07:12:10.4557680Z     return list(parser.parseString(tgrep_string, parseAll=True))[0]
+2026-12-08T07:12:10.4557920Z 
+2026-12-08T07:12:10.4558050Z nltk/test/unit/test_attack_dos_expanded.py: 1 warning
+2026-12-08T07:12:10.4558380Z nltk/test/unit/test_recursion_dos_hardening.py: 3 warnings
+2026-12-08T07:12:10.4558690Z nltk/test/unit/test_redos.py: 5 warnings
+2026-12-08T07:12:10.4558940Z nltk/test/unit/test_tgrep.py: 110 warnings
+2026-12-08T07:12:10.4559250Z nltk/test/unit/test_tgrep_node_literal_refusal.py: 2 warnings
+2026-12-08T07:12:10.4559580Z nltk/test/unit/test_redos_compile_dos.py: 1 warning
+2026-12-08T07:12:10.4559860Z nltk/tgrep.py: 5 warnings
+2026-12-08T07:12:10.4560550Z   /Library/Frameworks/Python.framework/Versions/3.15/lib/python3.15/site-packages/pyparsing/util.py:466: PyparsingDeprecationWarning: 'parseAll' argument is deprecated, use 'parse_all'
+2026-12-08T07:12:10.4561540Z     return fn(self, *args, **kwargs)
+2026-12-08T07:12:10.4561700Z 
+2026-12-08T07:12:10.4562030Z nltk/test/unit/test_dos_bounds_calibrated.py::TestWordNetDepthCalibrated::test_real_corpus_deepest_synset
+2026-12-08T07:12:10.4562820Z   /Users/runner/work/nltk/nltk/nltk/corpus/reader/wordnet.py:1267: UserWarning: The multilingual functions are not available with this Wordnet version
+2026-12-08T07:12:10.4563400Z     warnings.warn(
+2026-12-08T07:12:10.4563500Z 
+2026-12-08T07:12:10.4563930Z nltk/test/unit/test_attack_downloader_trust_expanded.py::TestTheInstallerSide::test_no_install_into_a_directory_others_can_write[511-download-dir]
+2026-12-08T07:12:10.4565790Z   /Users/runner/work/nltk/nltk/nltk/test/unit/test_attack_downloader_trust_expanded.py:1418: UserWarning: NLTK will not authorize the non-private download directory '/Users/runner/.nltk_sandbox_root_wc3vgzz8/dl': it (or an ancestor) is world- or group-writable, so another local user could plant files there. Choose a private location such as ~/nltk_data.
+2026-12-08T07:12:10.4567150Z     for m in d.incr_download(pid, str(dl), **kw)
+2026-12-08T07:12:10.4567350Z 
+2026-12-08T07:12:10.4567870Z nltk/test/unit/test_attack_downloader_trust_expanded.py::TestTheInstallerSide::test_no_install_into_a_directory_others_can_write[511-download-dir]
+2026-12-08T07:12:10.4569290Z   /Users/runner/work/nltk/nltk/nltk/downloader.py:980: UserWarning: NLTK will not authorize the non-private download directory '/Users/runner/.nltk_sandbox_root_wc3vgzz8/dl': it (or an ancestor) is world- or group-writable, so another local user could plant files there. Choose a private location such as ~/nltk_data.
+2026-12-08T07:12:10.4571150Z     for msg in self.incr_download(info_or_id, download_dir, force, (), extract):
+2026-12-08T07:12:10.4572320Z 
+2026-12-08T07:12:10.4573140Z nltk/test/unit/test_attack_downloader_trust_expanded.py::TestTheInstallerSide::test_no_install_into_a_directory_others_can_write[511-download-dir]
+2026-12-08T07:12:10.4574590Z   /Users/runner/work/nltk/nltk/nltk/downloader.py:1554: UserWarning: NLTK will not authorize the non-private download directory '/Users/runner/.nltk_sandbox_root_wc3vgzz8/dl': it (or an ancestor) is world- or group-writable, so another local user could plant files there. Choose a private location such as ~/nltk_data.
+2026-12-08T07:12:10.4575580Z     for msg in self.incr_download(
+2026-12-08T07:12:10.4575730Z 
+2026-12-08T07:12:10.4576120Z nltk/test/unit/test_attack_downloader_trust_expanded.py::TestTheInstallerSide::test_no_install_into_a_directory_others_can_write[509-download-dir]
+2026-12-08T07:12:10.4578520Z   /Users/runner/work/nltk/nltk/nltk/test/unit/test_attack_downloader_trust_expanded.py:1418: UserWarning: NLTK will not authorize the non-private download directory '/Users/runner/.nltk_sandbox_root_35g723ir/dl': it (or an ancestor) is world- or group-writable, so another local user could plant files there. Choose a private location such as ~/nltk_data.
+2026-12-08T07:12:10.4579620Z     for m in d.incr_download(pid, str(dl), **kw)
+2026-12-08T07:12:10.4579820Z 
+2026-12-08T07:12:10.4580200Z nltk/test/unit/test_attack_downloader_trust_expanded.py::TestTheInstallerSide::test_no_install_into_a_directory_others_can_write[509-download-dir]
+2026-12-08T07:12:10.4581470Z   /Users/runner/work/nltk/nltk/nltk/downloader.py:980: UserWarning: NLTK will not authorize the non-private download directory '/Users/runner/.nltk_sandbox_root_35g723ir/dl': it (or an ancestor) is world- or group-writable, so another local user could plant files there. Choose a private location such as ~/nltk_data.
+2026-12-08T07:12:10.4582570Z     for msg in self.incr_download(info_or_id, download_dir, force, (), extract):
+2026-12-08T07:12:10.4582830Z 
+2026-12-08T07:12:10.4583250Z nltk/test/unit/test_attack_downloader_trust_expanded.py::TestTheInstallerSide::test_no_install_into_a_directory_others_can_write[509-download-dir]
+2026-12-08T07:12:10.4584530Z   /Users/runner/work/nltk/nltk/nltk/downloader.py:1554: UserWarning: NLTK will not authorize the non-private download directory '/Users/runner/.nltk_sandbox_root_35g723ir/dl': it (or an ancestor) is world- or group-writable, so another local user could plant files there. Choose a private location such as ~/nltk_data.
+2026-12-08T07:12:10.4585500Z     for msg in self.incr_download(
+2026-12-08T07:12:10.4585650Z 
+2026-12-08T07:12:10.4586050Z nltk/test/unit/test_attack_downloader_trust_expanded.py::TestTheInstallerSide::test_no_install_into_a_directory_others_can_write[1023-download-dir]
+2026-12-08T07:12:10.4587420Z   /Users/runner/work/nltk/nltk/nltk/test/unit/test_attack_downloader_trust_expanded.py:1418: UserWarning: NLTK will not authorize the non-private download directory '/Users/runner/.nltk_sandbox_root_ggpiuowu/dl': it (or an ancestor) is world- or group-writable, so another local user could plant files there. Choose a private location such as ~/nltk_data.
+2026-12-08T07:12:10.4589020Z     for m in d.incr_download(pid, str(dl), **kw)
+2026-12-08T07:12:10.4589250Z 
+2026-12-08T07:12:10.4589630Z nltk/test/unit/test_attack_downloader_trust_expanded.py::TestTheInstallerSide::test_no_install_into_a_directory_others_can_write[1023-download-dir]
+2026-12-08T07:12:10.4590890Z   /Users/runner/work/nltk/nltk/nltk/downloader.py:980: UserWarning: NLTK will not authorize the non-private download directory '/Users/runner/.nltk_sandbox_root_ggpiuowu/dl': it (or an ancestor) is world- or group-writable, so another local user could plant files there. Choose a private location such as ~/nltk_data.
+2026-12-08T07:12:10.4592080Z     for msg in self.incr_download(info_or_id, download_dir, force, (), extract):
+2026-12-08T07:12:10.4592340Z 
+2026-12-08T07:12:10.4592720Z nltk/test/unit/test_attack_downloader_trust_expanded.py::TestTheInstallerSide::test_no_install_into_a_directory_others_can_write[1023-download-dir]
+2026-12-08T07:12:10.4593990Z   /Users/runner/work/nltk/nltk/nltk/downloader.py:1554: UserWarning: NLTK will not authorize the non-private download directory '/Users/runner/.nltk_sandbox_root_ggpiuowu/dl': it (or an ancestor) is world- or group-writable, so another local user could plant files there. Choose a private location such as ~/nltk_data.
+2026-12-08T07:12:10.4594960Z     for msg in self.incr_download(
+2026-12-08T07:12:10.4595100Z 
+2026-12-08T07:12:10.4595230Z nltk/test/unit/test_java_wrapper_text_output.py: 1 warning
+2026-12-08T07:12:10.4595580Z nltk/test/unit/test_attack_tool_model_files_expanded.py: 39 warnings
+2026-12-08T07:12:10.4595990Z   /Users/runner/work/nltk/nltk/nltk/tag/stanford.py:216: DeprecationWarning: 
+2026-12-08T07:12:10.4596820Z   The StanfordTokenizer will be deprecated in version 3.2.6.
+2026-12-08T07:12:10.4597910Z   Please use [91mnltk.parse.corenlp.CoreNLPParser[0m instead.
+2026-12-08T07:12:10.4598210Z     super().__init__(*args, **kwargs)
+2026-12-08T07:12:10.4598400Z 
+2026-12-08T07:12:10.4598650Z nltk/test/unit/test_java_wrapper_text_output.py::test_stanford_tokenizer_handles_str_output
+2026-12-08T07:12:10.4599220Z   /Users/runner/work/nltk/nltk/nltk/test/unit/test_java_wrapper_text_output.py:33: DeprecationWarning: 
+2026-12-08T07:12:10.4599700Z   The StanfordTokenizer will be deprecated in version 3.2.5.
+2026-12-08T07:12:10.4600110Z   Please use [91mnltk.parse.corenlp.CoreNLPParser[0m instead.'
+2026-12-08T07:12:10.4600450Z     tok = st.StanfordTokenizer(path_to_jar=str(jar))
+2026-12-08T07:12:10.4600640Z 
+2026-12-08T07:12:10.4600870Z nltk/test/unit/test_java_wrapper_text_output.py::test_stanford_parser_handles_str_output
+2026-12-08T07:12:10.4601530Z   /Users/runner/work/nltk/nltk/nltk/test/unit/test_java_wrapper_text_output.py:48: DeprecationWarning: The StanfordParser will be deprecated
+2026-12-08T07:12:10.4602190Z   Please use [91mnltk.parse.corenlp.CoreNLPParser[0m instead.
+2026-12-08T07:12:10.4602680Z     parser = sp.StanfordParser(path_to_jar=str(jar), path_to_models_jar=str(models))
+2026-12-08T07:12:10.4602960Z 
+2026-12-08T07:12:10.4603120Z nltk/test/unit/test_attack_tool_model_files_expanded.py: 100 warnings
+2026-12-08T07:12:10.4603640Z   /Users/runner/work/nltk/nltk/nltk/test/unit/test_attack_tool_model_files_expanded.py:875: DeprecationWarning: 
+2026-12-08T07:12:10.4604130Z   The StanfordTokenizer will be deprecated in version 3.2.5.
+2026-12-08T07:12:10.4604510Z   Please use [91mnltk.parse.corenlp.CoreNLPTokenizer[0m instead.'
+2026-12-08T07:12:10.4604820Z     tool = s.mod.StanfordSegmenter(
+2026-12-08T07:12:10.4604980Z 
+2026-12-08T07:12:10.4605240Z nltk/test/unit/test_model_artifact_pathsec.py::TestNegativeControls::test_enforce_off_lets_the_read_escape
+2026-12-08T07:12:10.4606140Z   /Users/runner/work/nltk/nltk/nltk/tag/perceptron.py:275: RuntimeWarning: Security Violation [AveragedPerceptron.load]: Unauthorized path /Users/runner/.nltk_sandbox_outside_vi9xqn32/weights.json
+2026-12-08T07:12:10.4606950Z     validate_tool_path(path, context="AveragedPerceptron.load")
+2026-12-08T07:12:10.4607210Z 
+2026-12-08T07:12:10.4607840Z nltk/test/unit/test_model_artifact_pathsec.py::TestNegativeControls::test_enforce_off_lets_the_read_escape
+2026-12-08T07:12:10.4608800Z   /Users/runner/work/nltk/nltk/nltk/tag/perceptron.py:276: RuntimeWarning: Security Violation [AveragedPerceptron.load]: Unauthorized path /Users/runner/.nltk_sandbox_outside_vi9xqn32/weights.json
+2026-12-08T07:12:10.4609540Z     with pathsec_open(path, context="AveragedPerceptron.load") as fin:
+2026-12-08T07:12:10.4609780Z 
+2026-12-08T07:12:10.4610040Z nltk/test/unit/test_stanford_java_wrappers.py::test_java_call_options_do_not_mutate_global_java_options
+2026-12-08T07:12:10.4610610Z nltk/test/unit/test_stanford_java_wrappers.py::test_java_classpath_with_relative_path_and_escape_hatch
+2026-12-08T07:12:10.4611300Z   /Users/runner/work/nltk/nltk/nltk/internals.py:345: UserWarning: Arbitrary JAR execution is permitted via NLTK_ALLOW_UNSAFE_JARS/CLASSPATH=1
+2026-12-08T07:12:10.4611800Z     warnings.warn(
+2026-12-08T07:12:10.4611900Z 
+2026-12-08T07:12:10.4612190Z nltk/test/unit/test_stanford_parser.py::TestStanfordParserSecurity::test_parse_sents_rejects_newlines_in_tokens
+2026-12-08T07:12:10.4613060Z   /Users/runner/work/nltk/nltk/nltk/test/unit/test_stanford_parser.py:27: DeprecationWarning: The StanfordParser will be deprecated
+2026-12-08T07:12:10.4613790Z   Please use [91mnltk.parse.corenlp.CoreNLPParser[0m instead.
+2026-12-08T07:12:10.4614090Z     parser = StanfordParser(
+2026-12-08T07:12:10.4614220Z 
+2026-12-08T07:12:10.4614500Z nltk/test/unit/test_stanford_parser.py::TestStanfordParserSecurity::test_raw_parse_sents_rejects_newlines
+2026-12-08T07:12:10.4616280Z   /Users/runner/work/nltk/nltk/nltk/test/unit/test_stanford_parser.py:46: DeprecationWarning: The StanfordParser will be deprecated
+2026-12-08T07:12:10.4618190Z   Please use [91mnltk.parse.corenlp.CoreNLPParser[0m instead.
+2026-12-08T07:12:10.4620150Z     parser = StanfordParser(
+2026-12-08T07:12:10.4620500Z 
+2026-12-08T07:12:10.4621270Z nltk/test/unit/test_stanford_parser.py::TestStanfordParserSecurity::test_tagged_parse_sents_rejects_newlines
+2026-12-08T07:12:10.4623050Z   /Users/runner/work/nltk/nltk/nltk/test/unit/test_stanford_parser.py:63: DeprecationWarning: The StanfordParser will be deprecated
+2026-12-08T07:12:10.4624630Z   Please use [91mnltk.parse.corenlp.CoreNLPParser[0m instead.
+2026-12-08T07:12:10.4625390Z     parser = StanfordParser(
+2026-12-08T07:12:10.4625730Z 
+2026-12-08T07:12:10.4625950Z nltk/test/unit/test_tgrep.py: 89 warnings
+2026-12-08T07:12:10.4627240Z   /Users/runner/work/nltk/nltk/nltk/tgrep.py:1009: PyparsingDeprecationWarning: 'parseString' deprecated - use 'parse_string'
+2026-12-08T07:12:10.4675020Z   /Users/runner/work/nltk/nltk/nltk/translate/bleu_score.py:578: UserWarning: 
+2026-12-08T07:12:10.4676960Z   The hypothesis contains 0 counts of 3-gram overlaps.
+2026-12-08T07:12:10.4677760Z   Therefore the BLEU score evaluates to 0, independently of
+2026-12-08T07:12:10.4678590Z   how many N-gram overlaps of lower order it contains.
+2026-12-08T07:12:10.4679420Z   Consider using lower n-gram order or use SmoothingFunction()
+2026-12-08T07:12:10.4680140Z     warnings.warn(
+2026-12-08T07:12:10.4680410Z 
+2026-12-08T07:12:10.4681140Z nltk/test/unit/translate/test_bleu.py::TestBLEUFringeCases::test_reference_or_hypothesis_shorter_than_fourgrams
+2026-12-08T07:12:10.4682860Z nltk/test/unit/translate/test_bleu.py::TestBLEU::test_partial_matches_hypothesis_longer_than_reference
+2026-12-08T07:12:10.4684470Z nltk/test/unit/translate/test_bleu.py::TestBLEUFringeCases::test_case_where_n_is_bigger_than_hypothesis_length
+2026-12-08T07:12:10.4686110Z nltk/test/unit/translate/test_bleu.py::TestBLEUFringeCases::test_case_where_n_is_bigger_than_hypothesis_length
+2026-12-08T07:12:10.4687500Z nltk/translate/bleu_score.py::nltk.translate.bleu_score.sentence_bleu
+2026-12-08T07:12:10.4688610Z   /Users/runner/work/nltk/nltk/nltk/translate/bleu_score.py:578: UserWarning: 
+2026-12-08T07:12:10.4689630Z   The hypothesis contains 0 counts of 4-gram overlaps.
+2026-12-08T07:12:10.4690480Z   Therefore the BLEU score evaluates to 0, independently of
+2026-12-08T07:12:10.4691300Z   how many N-gram overlaps of lower order it contains.
+2026-12-08T07:12:10.4692130Z   Consider using lower n-gram order or use SmoothingFunction()
+2026-12-08T07:12:10.4692900Z     warnings.warn(
+2026-12-08T07:12:10.4693480Z 
+2026-12-08T07:12:10.4693930Z -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+2026-12-08T07:12:10.4694880Z =========================== short test summary info ============================
+2026-12-08T07:12:10.4696040Z SKIPPED [1] nltk/test/unit/test_crf.py:9: could not import 'pycrfsuite': No module named 'pycrfsuite'
+2026-12-08T07:12:10.4697930Z SKIPPED [9] ../../../../../Library/Frameworks/Python.framework/Versions/3.15/lib/python3.15/site-packages/_pytest/doctest.py:464: all tests skipped by +SKIP option
+2026-12-08T07:12:10.4699910Z SKIPPED [1] nltk/test/unit/test_attack_gzip_names_expanded.py:345: the tadm binary is not installed
+2026-12-08T07:12:10.4702330Z SKIPPED [1] nltk/test/unit/test_attack_java_tool_expanded.py:478: reserved device names are only special on Windows
+2026-12-08T07:12:10.4704070Z SKIPPED [4] nltk/test/setup_fixt.py:35: Skipping test because the doctests requiring jars are inconsistent on the CI.
+2026-12-08T07:12:10.4705650Z SKIPPED [1] nltk/test/setup_fixt.py:12: Skipping test because the hunpos-tag binary was not found.
+2026-12-08T07:12:10.4707150Z SKIPPED [1] nltk/test/unit/lm/test_vocabulary.py:141: Test is known to be flaky as it compares (runtime) performance.
+2026-12-08T07:12:10.4708840Z SKIPPED [1] nltk/test/unit/test_advisory_coverage_ci.py:152: set NLTK_ADVISORY_CI=1 to pull the live advisory list (CI only)
+2026-12-08T07:12:10.4710600Z SKIPPED [1] nltk/test/unit/test_advisory_coverage_ci.py:161: set NLTK_ADVISORY_CI=1 to pull the live advisory list (CI only)
+2026-12-08T07:12:10.4712400Z SKIPPED [1] nltk/test/unit/test_attack_maxent_params_expanded.py:1106: megam binary not installed (no MEGAM, nothing on PATH)
+2026-12-08T07:12:10.4714200Z SKIPPED [1] nltk/test/unit/test_attack_maxent_params_expanded.py:1116: tadm binary not installed (no TADM, nothing on PATH)
+2026-12-08T07:12:10.4716060Z SKIPPED [1] nltk/test/unit/test_attack_model_artifact_pathsec.py:746: could not import 'pycrfsuite': No module named 'pycrfsuite'
+2026-12-08T07:12:10.4716790Z SKIPPED [1] nltk/test/unit/test_attack_model_artifact_pathsec.py:800: could not import 'pycrfsuite': No module named 'pycrfsuite'
+2026-12-08T07:12:10.4717490Z SKIPPED [5] nltk/test/unit/test_attack_model_artifact_pathsec.py:810: could not import 'pycrfsuite': No module named 'pycrfsuite'
+2026-12-08T07:12:10.4718180Z SKIPPED [2] nltk/test/unit/test_attack_model_artifact_pathsec.py:832: could not import 'pycrfsuite': No module named 'pycrfsuite'
+2026-12-08T07:12:10.4719960Z SKIPPED [2] nltk/test/unit/test_attack_path_sandbox_expanded.py:298: reserved device / extended-length paths are Windows vectors
+2026-12-08T07:12:10.4720660Z SKIPPED [1] nltk/test/unit/test_attack_path_sandbox_expanded.py:306: reserved device / extended-length paths are Windows vectors
+2026-12-08T07:12:10.4721350Z SKIPPED [1] nltk/test/unit/test_attack_pickle_candidates_expanded.py:277: int is the single primitive the benign loader allowlists
+2026-12-08T07:12:10.4722010Z SKIPPED [2] nltk/test/unit/test_attack_chat80_store_expanded.py:52: dbm.gnu not available on this interpreter
+2026-12-08T07:12:10.4722640Z SKIPPED [6] nltk/test/unit/test_attack_chat80_store_toctou_expanded.py:37: dbm.gnu is not built on this interpreter
+2026-12-08T07:12:10.4723270Z SKIPPED [3] nltk/test/unit/test_attack_chat80_val_load_expanded.py:42: dbm.gnu not available on this interpreter
+2026-12-08T07:12:10.4723990Z SKIPPED [1] nltk/test/unit/test_attack_retired_pickle_load_expanded.py:399: 8.3 short names are a Windows alias
+2026-12-08T07:12:10.4724590Z SKIPPED [1] nltk/test/unit/test_attack_sentiment_csv_expanded.py:288: corpora/twitter_samples is not installed
+2026-12-08T07:12:10.4725190Z SKIPPED [1] nltk/test/unit/test_attack_corpus_readers_expanded.py:31: corpora/propbank is not installed
+2026-12-08T07:12:10.4725740Z SKIPPED [3] nltk/test/unit/test_attack_toolbox_encoding_expanded.py:793: cp1252 cannot encode it
+2026-12-08T07:12:10.4726260Z SKIPPED [2] nltk/test/unit/test_attack_toolbox_encoding_expanded.py:793: latin-1 cannot encode it
+2026-12-08T07:12:10.4726770Z SKIPPED [3] nltk/test/unit/test_attack_toolbox_encoding_expanded.py:793: gbk cannot encode it
+2026-12-08T07:12:10.4727290Z SKIPPED [3] nltk/test/unit/test_attack_toolbox_encoding_expanded.py:793: mac-roman cannot encode it
+2026-12-08T07:12:10.4727810Z SKIPPED [3] nltk/test/unit/test_attack_toolbox_encoding_expanded.py:806: gbk cannot encode it
+2026-12-08T07:12:10.4728350Z SKIPPED [1] nltk/test/unit/test_attack_toolbox_encoding_expanded.py:879: latin-1 cannot encode MDF/MDF.typ
+2026-12-08T07:12:10.4728940Z SKIPPED [1] nltk/test/unit/test_attack_toolbox_encoding_expanded.py:879: gbk cannot encode MDF/MDFSampl.db
+2026-12-08T07:12:10.4729730Z SKIPPED [1] nltk/test/unit/test_attack_toolbox_encoding_expanded.py:879: latin-1 cannot encode MDF/MDF_AltH.typ
+2026-12-08T07:12:10.4730350Z SKIPPED [1] nltk/test/unit/test_attack_toolbox_encoding_expanded.py:879: cp1252 cannot encode iu_mien_samp.db
+2026-12-08T07:12:10.4730940Z SKIPPED [1] nltk/test/unit/test_attack_toolbox_encoding_expanded.py:879: latin-1 cannot encode iu_mien_samp.db
+2026-12-08T07:12:10.4731530Z SKIPPED [1] nltk/test/unit/test_attack_toolbox_encoding_expanded.py:879: mac-roman cannot encode iu_mien_samp.db
+2026-12-08T07:12:10.4732120Z SKIPPED [1] nltk/test/unit/test_attack_xmlsec_expanded.py:736: the real punkt_tab model is not installed
+2026-12-08T07:12:10.4732690Z SKIPPED [1] nltk/test/unit/test_bllip.py:19: could not import 'bllipparser': No module named 'bllipparser'
+2026-12-08T07:12:10.4733450Z SKIPPED [1] nltk/test/unit/test_bllip.py:37: could not import 'bllipparser': No module named 'bllipparser'
+2026-12-08T07:12:10.4733970Z SKIPPED [1] nltk/test/unit/test_brill.py:32: Should be tested in __main__ of nltk.tbl.demo
+2026-12-08T07:12:10.4734500Z SKIPPED [2] nltk/test/unit/test_chat80_val_round_trip.py:54: dbm.gnu is not available on this interpreter
+2026-12-08T07:12:10.4734920Z SKIPPED [1] nltk/test/unit/test_classify.py:37: 
+2026-12-08T07:12:10.4735110Z 
+2026-12-08T07:12:10.4735220Z ===========================================================================
+2026-12-08T07:12:10.4735490Z NLTK was unable to find the megam file!
+2026-12-08T07:12:10.4735850Z Use software specific configuration parameters or set the MEGAM environment variable.
+2026-12-08T07:12:10.4736140Z 
+2026-12-08T07:12:10.4736210Z   For more information on megam, see:
+2026-12-08T07:12:10.4736480Z     <https://users.umiacs.umd.edu/~hal3/megam/>
+2026-12-08T07:12:10.4736760Z ===========================================================================
+2026-12-08T07:12:10.4737180Z SKIPPED [1] nltk/test/unit/test_classify.py:37: 
+2026-12-08T07:12:10.4737350Z 
+2026-12-08T07:12:10.4737460Z ===========================================================================
+2026-12-08T07:12:10.4737720Z NLTK was unable to find the tadm file!
+2026-12-08T07:12:10.4738100Z Use software specific configuration parameters or set the TADM environment variable.
+2026-12-08T07:12:10.4738390Z 
+2026-12-08T07:12:10.4738470Z   For more information on tadm, see:
+2026-12-08T07:12:10.4738720Z     <http://tadm.sf.net>
+2026-12-08T07:12:10.4738930Z ===========================================================================
+2026-12-08T07:12:10.4739360Z SKIPPED [1] nltk/test/unit/test_corpora.py:224: A full installation of the Penn Treebank is not available
+2026-12-08T07:12:10.4740000Z SKIPPED [1] nltk/test/unit/test_corpora.py:246: A full installation of the Penn Treebank is not available
+2026-12-08T07:12:10.4740590Z SKIPPED [1] nltk/test/unit/test_corpora.py:201: A full installation of the Penn Treebank is not available
+2026-12-08T07:12:10.4741140Z SKIPPED [1] nltk/test/unit/test_corpora.py:240: A full installation of the Penn Treebank is not available
+2026-12-08T07:12:10.4741680Z SKIPPED [1] nltk/test/unit/test_corpora.py:218: A full installation of the Penn Treebank is not available
+2026-12-08T07:12:10.4742230Z SKIPPED [1] nltk/test/unit/test_corpora.py:212: A full installation of the Penn Treebank is not available
+2026-12-08T07:12:10.4742690Z SKIPPED [2] nltk/test/unit/test_corpora.py: Skipping test for mwa_ppdb.
+2026-12-08T07:12:10.4743230Z SKIPPED [1] nltk/test/unit/test_attack_trusted_symlink_expanded.py:1808: NTFS junctions and reparse points need Windows
+2026-12-08T07:12:10.4743880Z SKIPPED [1] nltk/test/unit/test_attack_trusted_symlink_expanded.py:1823: NTFS junctions and reparse points need Windows
+2026-12-08T07:12:10.4744520Z SKIPPED [1] nltk/test/unit/test_attack_trusted_symlink_expanded.py:1834: NTFS junctions and reparse points need Windows
+2026-12-08T07:12:10.4745190Z SKIPPED [1] nltk/test/unit/test_attack_downloader_trust_expanded.py:1176: the sandbox root is under this account's home here
+2026-12-08T07:12:10.4745930Z SKIPPED [1] nltk/test/unit/test_downloader_unzip.py:382: Drive-letter paths are only meaningful on Windows
+2026-12-08T07:12:10.4746520Z SKIPPED [1] nltk/test/unit/test_machine_leak_guards.py:312: set NLTK_DIST_HYGIENE=dist to check built archives
+2026-12-08T07:12:10.4747100Z SKIPPED [1] nltk/test/unit/test_path_traversal_security.py:456: reserved device names are a Windows concern
+2026-12-08T07:12:10.4747690Z SKIPPED [1] nltk/test/unit/test_malt_stanford_pathsec.py:610: maltparser is not installed under nltk.data.path
+2026-12-08T07:12:10.4748290Z SKIPPED [1] nltk/test/unit/test_malt_stanford_pathsec.py:635: stanford-parser is not installed under nltk.data.path
+2026-12-08T07:12:10.4748920Z SKIPPED [2] nltk/test/unit/test_malt_stanford_pathsec.py:659: stanford-parser is not installed under nltk.data.path
+2026-12-08T07:12:10.4749600Z SKIPPED [1] nltk/test/unit/test_attack_stanford_input_expanded.py:379: no Stanford POS tagger (jar + english model) inside a data root
+2026-12-08T07:12:10.4750290Z SKIPPED [2] nltk/test/unit/test_attack_stanford_input_expanded.py:450: no Stanford segmenter (jar + data) inside a data root
+2026-12-08T07:12:10.4750990Z SKIPPED [48] nltk/test/unit/test_attack_tool_model_files_expanded.py:364: could not import 'pycrfsuite': No module named 'pycrfsuite'
+2026-12-08T07:12:10.4751690Z SKIPPED [5] nltk/test/unit/test_attack_tool_model_files_expanded.py:384: could not import 'pycrfsuite': No module named 'pycrfsuite'
+2026-12-08T07:12:10.4752400Z SKIPPED [15] nltk/test/unit/test_attack_tool_model_files_expanded.py:448: could not import 'pycrfsuite': No module named 'pycrfsuite'
+2026-12-08T07:12:10.4753090Z SKIPPED [2] nltk/test/unit/test_attack_tool_model_files_expanded.py:460: could not import 'pycrfsuite': No module named 'pycrfsuite'
+2026-12-08T07:12:10.4753820Z SKIPPED [1] nltk/test/unit/test_attack_tool_model_files_expanded.py:478: could not import 'pycrfsuite': No module named 'pycrfsuite'
+2026-12-08T07:12:10.4754650Z SKIPPED [1] nltk/test/unit/test_attack_tool_model_files_expanded.py:492: could not import 'pycrfsuite': No module named 'pycrfsuite'
+2026-12-08T07:12:10.4755350Z SKIPPED [1] nltk/test/unit/test_attack_tool_model_files_expanded.py:499: could not import 'pycrfsuite': No module named 'pycrfsuite'
+2026-12-08T07:12:10.4756040Z SKIPPED [1] nltk/test/unit/test_attack_tool_model_files_expanded.py:521: could not import 'pycrfsuite': No module named 'pycrfsuite'
+2026-12-08T07:12:10.4756740Z SKIPPED [1] nltk/test/unit/test_attack_tool_model_files_expanded.py:536: could not import 'pycrfsuite': No module named 'pycrfsuite'
+2026-12-08T07:12:10.4757430Z SKIPPED [7] nltk/test/unit/test_attack_tool_model_files_expanded.py:544: could not import 'pycrfsuite': No module named 'pycrfsuite'
+2026-12-08T07:12:10.4758120Z SKIPPED [1] nltk/test/unit/test_attack_tool_model_files_expanded.py:562: could not import 'pycrfsuite': No module named 'pycrfsuite'
+2026-12-08T07:12:10.4758820Z SKIPPED [1] nltk/test/unit/test_attack_tool_model_files_expanded.py:572: could not import 'pycrfsuite': No module named 'pycrfsuite'
+2026-12-08T07:12:10.4759640Z SKIPPED [1] nltk/test/unit/test_attack_tool_model_files_expanded.py:582: could not import 'pycrfsuite': No module named 'pycrfsuite'
+2026-12-08T07:12:10.4760340Z SKIPPED [1] nltk/test/unit/test_attack_tool_model_files_expanded.py:596: could not import 'pycrfsuite': No module named 'pycrfsuite'
+2026-12-08T07:12:10.4761010Z SKIPPED [1] nltk/test/unit/test_model_artifact_pathsec.py:901: could not import 'pycrfsuite': No module named 'pycrfsuite'
+2026-12-08T07:12:10.4761670Z SKIPPED [1] nltk/test/unit/test_model_artifact_pathsec.py:909: could not import 'pycrfsuite': No module named 'pycrfsuite'
+2026-12-08T07:12:10.4762380Z SKIPPED [1] nltk/test/unit/test_model_artifact_pathsec.py:917: could not import 'pycrfsuite': No module named 'pycrfsuite'
+2026-12-08T07:12:10.4763040Z SKIPPED [2] nltk/test/unit/test_attack_tool_model_files_expanded.py:1445: directory junctions are NTFS
+2026-12-08T07:12:10.4763760Z SKIPPED [1] nltk/test/unit/test_attack_tool_model_files_expanded.py:1536: no Stanford POS tagger install inside a data root
+2026-12-08T07:12:10.4764730Z SKIPPED [1] nltk/test/unit/test_attack_tool_model_files_expanded.py:1571: no Stanford segmenter install inside a data root
+2026-12-08T07:12:10.4765420Z SKIPPED [1] nltk/test/unit/test_model_artifact_pathsec.py:1192: could not import 'pycrfsuite': No module named 'pycrfsuite'
+2026-12-08T07:12:10.4766110Z SKIPPED [1] nltk/test/unit/test_operator_path_opens_regression.py:104: temp base is authorized here; confinement is not observable
+2026-12-08T07:12:10.4767000Z SKIPPED [1] nltk/test/unit/test_operator_path_opens_regression.py:114: temp base is authorized here; confinement is not observable
+2026-12-08T07:12:10.4767800Z SKIPPED [1] nltk/test/unit/test_operator_path_opens_regression.py:125: temp base is authorized here; confinement is not observable
+2026-12-08T07:12:10.4768500Z SKIPPED [1] nltk/test/unit/test_operator_path_opens_regression.py:140: temp base is authorized here; confinement is not observable
+2026-12-08T07:12:10.4769060Z SKIPPED [1] nltk/test/unit/test_output_sink_security.py:21: svgling not installed
+2026-12-08T07:12:10.4769520Z SKIPPED [5] nltk/test/unit/test_panlex_real_corpora.py:36: panlex_lite is not installed
+2026-12-08T07:12:10.4770150Z SKIPPED [1] nltk/test/unit/test_pickle_allowlist_security.py:483: no numpy.lib file-I/O sink is re-exported at numpy top level on this build
+2026-12-08T07:12:10.4770860Z SKIPPED [1] nltk/test/unit/test_pickle_allowlist_security.py:834: pandas.compat.pickle_compat.load_reduce unavailable
+2026-12-08T07:12:10.4771670Z SKIPPED [4] nltk/test/unit/test_pathsec_io_attack_matrix.py:109: reserved device / 8.3 / NTFS-stream / drive-relative are Windows vectors
+2026-12-08T07:12:10.4772450Z SKIPPED [1] nltk/test/unit/test_pathsec_io_attack_matrix.py:115: reserved device / 8.3 / NTFS-stream / drive-relative are Windows vectors
+2026-12-08T07:12:10.4773320Z SKIPPED [1] nltk/test/unit/test_tokenize.py:322: NLTK was unable to find stanford-segmenter.jar.
+2026-12-08T07:12:10.4773990Z SKIPPED [1] nltk/test/unit/test_tokenize.py:346: NLTK was unable to find stanford-segmenter.jar.
+2026-12-08T07:12:10.4774500Z SKIPPED [7] nltk/test/unit/test_pathsec_sweep_wrappers.py:919: POSIX: these are ordinary names
+2026-12-08T07:12:10.4775180Z SKIPPED [3] nltk/test/unit/test_pathsec_sweep_wrappers.py:939: POSIX: ':' is an ordinary char
+2026-12-08T07:12:10.4775720Z SKIPPED [1] nltk/test/unit/test_verbnet.py:298: VerbNet 3.2 not found at /Users/runner/Downloads/verbnet
+2026-12-08T07:12:10.4776270Z SKIPPED [1] nltk/test/unit/test_verbnet.py:293: VerbNet 3.2 not found at /Users/runner/Downloads/verbnet
+2026-12-08T07:12:10.4776820Z SKIPPED [1] nltk/test/unit/test_verbnet.py:242: VerbNet 3.2 not found at /Users/runner/Downloads/verbnet
+2026-12-08T07:12:10.4777360Z SKIPPED [1] nltk/test/unit/test_verbnet.py:303: VerbNet 3.2 not found at /Users/runner/Downloads/verbnet
+2026-12-08T07:12:10.4777910Z SKIPPED [1] nltk/test/unit/test_verbnet.py:251: VerbNet 3.2 not found at /Users/runner/Downloads/verbnet
+2026-12-08T07:12:10.4778450Z SKIPPED [1] nltk/test/unit/test_verbnet.py:273: VerbNet 3.2 not found at /Users/runner/Downloads/verbnet
+2026-12-08T07:12:10.4778990Z SKIPPED [1] nltk/test/unit/test_verbnet.py:245: VerbNet 3.2 not found at /Users/runner/Downloads/verbnet
+2026-12-08T07:12:10.4779540Z SKIPPED [1] nltk/test/unit/test_verbnet.py:288: VerbNet 3.2 not found at /Users/runner/Downloads/verbnet
+2026-12-08T07:12:10.4780130Z SKIPPED [1] nltk/test/unit/test_verbnet.py:254: VerbNet 3.2 not found at /Users/runner/Downloads/verbnet
+2026-12-08T07:12:10.4780740Z SKIPPED [1] nltk/test/unit/test_verbnet.py:283: VerbNet 3.2 not found at /Users/runner/Downloads/verbnet
+2026-12-08T07:12:10.4781270Z SKIPPED [1] nltk/test/unit/test_verbnet.py:278: VerbNet 3.2 not found at /Users/runner/Downloads/verbnet
+2026-12-08T07:12:10.4781830Z SKIPPED [1] nltk/test/unit/test_verbnet.py:239: VerbNet 3.2 not found at /Users/runner/Downloads/verbnet
+2026-12-08T07:12:10.4782390Z SKIPPED [1] nltk/test/unit/test_verbnet.py:260: VerbNet 3.2 not found at /Users/runner/Downloads/verbnet
+2026-12-08T07:12:10.4783180Z SKIPPED [1] nltk/test/unit/test_verbnet.py:266: VerbNet 3.2 not found at /Users/runner/Downloads/verbnet
+2026-12-08T07:12:10.4783740Z SKIPPED [1] nltk/test/unit/test_verbnet.py:248: VerbNet 3.2 not found at /Users/runner/Downloads/verbnet
+2026-12-08T07:12:10.4784260Z SKIPPED [1] nltk/test/unit/test_verbnet.py:298: VerbNet 3.3 not found at /Users/runner/verbnet3.3
+2026-12-08T07:12:10.4784770Z SKIPPED [1] nltk/test/unit/test_verbnet.py:293: VerbNet 3.3 not found at /Users/runner/verbnet3.3
+2026-12-08T07:12:10.4785280Z SKIPPED [1] nltk/test/unit/test_verbnet.py:242: VerbNet 3.3 not found at /Users/runner/verbnet3.3
+2026-12-08T07:12:10.4785780Z SKIPPED [1] nltk/test/unit/test_verbnet.py:303: VerbNet 3.3 not found at /Users/runner/verbnet3.3
+2026-12-08T07:12:10.4786270Z SKIPPED [1] nltk/test/unit/test_verbnet.py:251: VerbNet 3.3 not found at /Users/runner/verbnet3.3
+2026-12-08T07:12:10.4786790Z SKIPPED [1] nltk/test/unit/test_verbnet.py:273: VerbNet 3.3 not found at /Users/runner/verbnet3.3
+2026-12-08T07:12:10.4787290Z SKIPPED [1] nltk/test/unit/test_verbnet.py:245: VerbNet 3.3 not found at /Users/runner/verbnet3.3
+2026-12-08T07:12:10.4787790Z SKIPPED [1] nltk/test/unit/test_verbnet.py:288: VerbNet 3.3 not found at /Users/runner/verbnet3.3
+2026-12-08T07:12:10.4788290Z SKIPPED [1] nltk/test/unit/test_verbnet.py:254: VerbNet 3.3 not found at /Users/runner/verbnet3.3
+2026-12-08T07:12:10.4788790Z SKIPPED [1] nltk/test/unit/test_verbnet.py:283: VerbNet 3.3 not found at /Users/runner/verbnet3.3
+2026-12-08T07:12:10.4789290Z SKIPPED [1] nltk/test/unit/test_verbnet.py:278: VerbNet 3.3 not found at /Users/runner/verbnet3.3
+2026-12-08T07:12:10.4789810Z SKIPPED [1] nltk/test/unit/test_verbnet.py:239: VerbNet 3.3 not found at /Users/runner/verbnet3.3
+2026-12-08T07:12:10.4790310Z SKIPPED [1] nltk/test/unit/test_verbnet.py:260: VerbNet 3.3 not found at /Users/runner/verbnet3.3
+2026-12-08T07:12:10.4791200Z SKIPPED [1] nltk/test/unit/test_verbnet.py:266: VerbNet 3.3 not found at /Users/runner/verbnet3.3
+2026-12-08T07:12:10.4791710Z SKIPPED [1] nltk/test/unit/test_verbnet.py:248: VerbNet 3.3 not found at /Users/runner/verbnet3.3
+2026-12-08T07:12:10.4792210Z SKIPPED [1] nltk/test/unit/test_verbnet.py:331: VerbNet 3.3 not found at /Users/runner/verbnet3.3
+2026-12-08T07:12:10.4792710Z SKIPPED [1] nltk/test/unit/test_verbnet.py:335: VerbNet 3.3 not found at /Users/runner/verbnet3.3
+2026-12-08T07:12:10.4793210Z SKIPPED [1] nltk/test/unit/test_verbnet.py:341: VerbNet 3.3 not found at /Users/runner/verbnet3.3
+2026-12-08T07:12:10.4793700Z SKIPPED [1] nltk/test/unit/test_verbnet.py:338: VerbNet 3.3 not found at /Users/runner/verbnet3.3
+2026-12-08T07:12:10.4794200Z SKIPPED [1] nltk/test/unit/test_verbnet.py:345: VerbNet 3.3 not found at /Users/runner/verbnet3.3
+2026-12-08T07:12:10.4794660Z SKIPPED [1] nltk/test/unit/test_weka_integration.py:32: weka.jar not available
+2026-12-08T07:12:10.4795090Z SKIPPED [1] nltk/test/unit/test_weka_integration.py:62: weka.jar not available
+2026-12-08T07:12:10.4795630Z SKIPPED [1] nltk/test/unit/test_weka_model_path_security.py:148: symlink target does not resolve outside a data root here
+2026-12-08T07:12:10.4796210Z SKIPPED [1] nltk/test/unit/test_rte_classify.py:93: Skipping tests with dependencies on MEGAM
+2026-12-08T07:12:10.4796690Z SKIPPED [1] nltk/test/unit/test_seekable_unicode_stream_reader.py:251: no byte order
+2026-12-08T07:12:10.4797110Z SKIPPED [1] nltk/test/unit/test_senna.py:24: Requires Senna executable
+2026-12-08T07:12:10.4797490Z SKIPPED [1] nltk/test/unit/test_senna.py:64: Requires Senna executable
+2026-12-08T07:12:10.4797860Z SKIPPED [1] nltk/test/unit/test_senna.py:88: Requires Senna executable
+2026-12-08T07:12:10.4798220Z SKIPPED [1] nltk/test/unit/test_senna.py:48: Requires Senna executable
+2026-12-08T07:12:10.4798800Z XFAIL nltk/test/unit/lm/test_models.py::test_sums_to_1[a-stupid_backoff_trigram_model] - Stupid Backoff is not a valid distribution
+2026-12-08T07:12:10.4799530Z XFAIL nltk/test/unit/lm/test_models.py::test_sums_to_1[c-stupid_backoff_trigram_model] - Stupid Backoff is not a valid distribution
+2026-12-08T07:12:10.4800520Z XFAIL nltk/test/unit/lm/test_models.py::test_sums_to_1[<s>-stupid_backoff_trigram_model] - Stupid Backoff is not a valid distribution
+2026-12-08T07:12:10.4801240Z XFAIL nltk/test/unit/lm/test_models.py::test_sums_to_1[b-stupid_backoff_trigram_model] - Stupid Backoff is not a valid distribution
+2026-12-08T07:12:10.4801960Z XFAIL nltk/test/unit/lm/test_models.py::test_sums_to_1[<UNK>-stupid_backoff_trigram_model] - Stupid Backoff is not a valid distribution
+2026-12-08T07:12:10.4802760Z XFAIL nltk/test/unit/lm/test_models.py::test_sums_to_1[d-stupid_backoff_trigram_model] - Stupid Backoff is not a valid distribution
+2026-12-08T07:12:10.4803490Z XFAIL nltk/test/unit/lm/test_models.py::test_sums_to_1[e-stupid_backoff_trigram_model] - Stupid Backoff is not a valid distribution
+2026-12-08T07:12:10.4804190Z XFAIL nltk/test/unit/lm/test_models.py::test_sums_to_1[r-stupid_backoff_trigram_model] - Stupid Backoff is not a valid distribution
+2026-12-08T07:12:10.4804890Z XFAIL nltk/test/unit/lm/test_models.py::test_sums_to_1[w-stupid_backoff_trigram_model] - Stupid Backoff is not a valid distribution
+2026-12-08T07:12:10.4805470Z = 2 failed, 12521 passed, 266 skipped, 9 xfailed, 4753 warnings in 884.21s (0:14:44) =
+2026-12-08T07:12:15.8870280Z [1m============================= test session starts ==============================[0m
+2026-12-08T07:12:15.8871690Z platform darwin -- Python 3.15.2, pytest-9.2.0, pluggy-1.7.0
+2026-12-08T07:12:15.8872190Z rootdir: /Users/runner/work/nltk/nltk/nltk/test
+2026-12-08T07:12:15.8872440Z configfile: pytest.ini
+2026-12-08T07:12:15.8872630Z plugins: xdist-3.8.0, mock-3.17.0
+2026-12-08T07:12:15.8872830Z collected 1628 items
+2026-12-08T07:12:15.8872930Z 
+2026-12-08T07:12:20.2657260Z nltk/test/unit/test_alpino.py [32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m                                       [  0%][0m
+2026-12-08T07:12:25.2675240Z nltk/test/unit/test_ccg_lexicon_security.py [32m.[0m[32m.[0m[32m.[0m[32m                          [  0%][0m
+2026-12-08T07:12:29.4499220Z nltk/test/unit/test_chart_parser.py [32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m                                 [  0%][0m
+2026-12-08T07:12:33.4813000Z nltk/test/unit/test_chunk_redos_security.py [32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m                         [  0%][0m
+2026-12-08T07:12:36.2402970Z nltk/test/unit/test_cistem.py [32m.[0m[32m.[0m[32m.[0m[32m                                        [  1%][0m
+2026-12-08T07:12:38.0692600Z nltk/test/unit/test_confusionmatrix.py [32m.[0m[32m.[0m[32m.[0m[32m                               [  1%][0m
+2026-12-08T07:12:44.2648480Z nltk/test/unit/test_corenlp.py [32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m                                   [  1%][0m
+2026-12-08T07:16:39.0551480Z ##[error]Process completed with exit code 1.
+2026-12-08T07:16:40.3047860Z [command]/opt/homebrew/bin/git config --local --unset includeif.gitdir:/Users/runner/work/nltk/nltk/.git.path \/Users\/runner\/work\/_temp\/git\-credentials\-7f7f097d\-0458\-4d1e\-b098\-c195da230bdf\.config
+2026-12-08T07:16:40.3167050Z [command]/opt/homebrew/bin/git config --local --get-all includeif.gitdir:/Users/runner/work/nltk/nltk/.git/worktrees/*.path
+2026-12-08T07:16:40.3245750Z /Users/runner/work/_temp/git-credentials-7f7f097d-0458-4d1e-b098-c195da230bdf.config
+2026-12-08T07:16:40.3253790Z [command]/opt/homebrew/bin/git config --local --unset includeif.gitdir:/Users/runner/work/nltk/nltk/.git/worktrees/*.path \/Users\/runner\/work\/_temp\/git\-credentials\-7f7f097d\-0458\-4d1e\-b098\-c195da230bdf\.config
+2026-12-08T07:16:40.3338740Z [command]/opt/homebrew/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+2026-12-08T07:16:40.3409860Z /github/runner_temp/git-credentials-7f7f097d-0458-4d1e-b098-c195da230bdf.config
+2026-12-08T07:16:40.3415870Z [command]/opt/homebrew/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-7f7f097d\-0458\-4d1e\-b098\-c195da230bdf\.config
+2026-12-08T07:16:40.3495120Z [command]/opt/homebrew/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-08T07:16:40.3556860Z /github/runner_temp/git-credentials-7f7f097d-0458-4d1e-b098-c195da230bdf.config
+2026-12-08T07:16:40.3562970Z [command]/opt/homebrew/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-7f7f097d\-0458\-4d1e\-b098\-c195da230bdf\.config
+2026-12-08T07:16:40.3639820Z [command]/opt/homebrew/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-08T07:16:40.4700000Z Removing credentials config '/Users/runner/work/_temp/git-credentials-7f7f097d-0458-4d1e-b098-c195da230bdf.config'
+2026-12-08T07:16:40.4824300Z Cleaning up orphan processes

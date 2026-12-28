@@ -11,11 +11,14 @@ outputs:
     match: {regex: '^\* What went wrong:'}
     window:
       from: {regex: '^FAILURE: Build (failed|completed with)', within: 4}
-      until: {regex: '^\* (Try|Get more help)'}
+      until: {regex: '^\* (Try|Get more help)|^BUILD FAILED in '}
       max_lines: 500
   test:
     description: >-
       A failing test under Gradle's test task - Class > test() FAILED, with the assertion or
       exception under it. The cause, where the task output is the relay.
-    match: {regex: '^[\w.$]+ > .+ FAILED$'}
-    window: {after: 5}
+    match: {regex: '^[^\s>].* > .+ FAILED$'}
+    window:
+      while: {regex: '^\s'}
+      max_lines: 30
+      condense: {not: {regex: '^\s+at |^\s+\.\.\. \d+ more'}}

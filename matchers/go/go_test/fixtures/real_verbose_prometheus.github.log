@@ -1,0 +1,124 @@
+﻿2026-12-23T05:23:34.1910779Z Current runner version: '2.338.2'
+2026-12-23T05:23:34.1935810Z ##[group]Runner Image Provisioner
+2026-12-23T05:23:34.1936577Z Hosted Compute Agent
+2026-12-23T05:23:34.1937362Z Version: 20261207.648
+2026-12-23T05:23:34.1937931Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+2026-12-23T05:23:34.1938500Z Build Date: 2026-12-07T12:11:09Z
+2026-12-23T05:23:34.1939121Z Worker ID: {55374457-f2ae-4d83-9e40-1f7e1598b8cf}
+2026-12-23T05:23:34.1939694Z Region: westus2
+2026-12-23T05:23:34.1940156Z Cloud: Azure
+2026-12-23T05:23:34.1940614Z ##[endgroup]
+2026-12-23T05:23:34.1941797Z ##[group]Operating System
+2026-12-23T05:23:34.1942337Z Microsoft Windows Server 2025
+2026-12-23T05:23:35.2074935Z ##[group]Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+2026-12-23T05:23:35.2085008Z ##[endgroup]
+2026-12-23T05:23:44.2252584Z ##[group]Run actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5
+2026-12-23T05:23:44.2253041Z with:
+2026-12-23T05:23:44.2253226Z   go-version: 1.27.x
+2026-12-23T05:23:44.2253397Z   cache: false
+2026-12-23T05:23:44.2253560Z   check-latest: false
+2026-12-23T05:23:44.2255629Z   token: ***
+2026-12-23T05:23:44.2255789Z ##[endgroup]
+2026-12-23T05:23:53.7552570Z ##[group]Run $TestTargets = go list ./... | Where-Object { $_ -NotMatch "(github.com/prometheus/prometheus/config|github.com/prometheus/prometheus/web)"}
+2026-12-23T05:23:53.7553503Z [36;1m$TestTargets = go list ./... | Where-Object { $_ -NotMatch "(github.com/prometheus/prometheus/config|github.com/prometheus/prometheus/web)"}[0m
+2026-12-23T05:23:53.7554009Z [36;1mgo test $TestTargets -vet=off -v[0m
+2026-12-23T05:23:53.7907705Z shell: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.EXE -command ". '{0}'"
+2026-12-23T05:23:53.7908072Z env:
+2026-12-23T05:23:53.7908244Z   GOTOOLCHAIN: local
+2026-12-23T05:23:53.7908418Z ##[endgroup]
+2026-12-23T05:30:23.6419438Z         # EOF
+2026-12-23T05:30:23.6419736Z === RUN   TestManagerSTZeroIngestion/format=OpenMetricsText1.0.0/withST=true
+2026-12-23T05:30:23.6420129Z === RUN   TestManagerSTZeroIngestion/format=OpenMetricsText1.0.0/withST=true/stZeroIngest=false
+2026-12-23T05:30:23.6420516Z     manager_test.go:1091: produced OM text to expose: # TYPE expected_metric counter
+2026-12-23T05:30:23.6421292Z         expected_metric_total 17.0 1.798003822981e+09
+2026-12-23T05:30:23.6421525Z         expected_metric_created 1.7980037029812644e+09
+2026-12-23T05:30:23.6421643Z         # EOF
+2026-12-23T05:30:23.6422039Z === RUN   TestManagerSTZeroIngestion/format=OpenMetricsText1.0.0/withST=true/stZeroIngest=true
+2026-12-23T05:30:23.6422413Z     manager_test.go:1091: produced OM text to expose: # TYPE expected_metric counter
+2026-12-23T05:30:23.6422657Z         expected_metric_total 17.0 1.798003823221e+09
+2026-12-23T05:30:23.6422878Z         expected_metric_created 1.7980037032219627e+09
+2026-12-23T05:30:23.6422988Z         # EOF
+2026-12-23T05:30:23.6423121Z     manager_test.go:1136: 
+2026-12-23T05:30:23.6423542Z         	Error Trace:	D:/a/prometheus/prometheus/scrape/manager_test.go:1136
+2026-12-23T05:30:23.6423719Z         	Error:      	Not equal: 
+2026-12-23T05:30:23.6424109Z         	            	expected: 1798003703221
+2026-12-23T05:30:23.6424453Z         	            	actual  : 1798003703222
+2026-12-23T05:30:23.6425074Z         	Test:       	TestManagerSTZeroIngestion/format=OpenMetricsText1.0.0/withST=true/stZeroIngest=true
+2026-12-23T05:30:23.6425234Z --- FAIL: TestManagerSTZeroIngestion (1.79s)
+2026-12-23T05:30:23.6425565Z     --- PASS: TestManagerSTZeroIngestion/format=PrometheusProto (0.91s)
+2026-12-23T05:30:23.6426064Z         --- PASS: TestManagerSTZeroIngestion/format=PrometheusProto/withST=false (0.44s)
+2026-12-23T05:30:23.6426828Z             --- PASS: TestManagerSTZeroIngestion/format=PrometheusProto/withST=false/stZeroIngest=false (0.20s)
+2026-12-23T05:30:23.6427820Z             --- PASS: TestManagerSTZeroIngestion/format=PrometheusProto/withST=false/stZeroIngest=true (0.23s)
+2026-12-23T05:30:23.6428284Z         --- PASS: TestManagerSTZeroIngestion/format=PrometheusProto/withST=true (0.47s)
+2026-12-23T05:30:23.6429079Z             --- PASS: TestManagerSTZeroIngestion/format=PrometheusProto/withST=true/stZeroIngest=false (0.24s)
+2026-12-23T05:30:23.6429802Z             --- PASS: TestManagerSTZeroIngestion/format=PrometheusProto/withST=true/stZeroIngest=true (0.23s)
+2026-12-23T05:30:23.6430155Z     --- FAIL: TestManagerSTZeroIngestion/format=OpenMetricsText1.0.0 (0.88s)
+2026-12-23T05:30:23.6430648Z         --- PASS: TestManagerSTZeroIngestion/format=OpenMetricsText1.0.0/withST=false (0.43s)
+2026-12-23T05:30:23.6431362Z             --- PASS: TestManagerSTZeroIngestion/format=OpenMetricsText1.0.0/withST=false/stZeroIngest=false (0.21s)
+2026-12-23T05:30:23.6432063Z             --- PASS: TestManagerSTZeroIngestion/format=OpenMetricsText1.0.0/withST=false/stZeroIngest=true (0.23s)
+2026-12-23T05:30:23.6432566Z         --- FAIL: TestManagerSTZeroIngestion/format=OpenMetricsText1.0.0/withST=true (0.45s)
+2026-12-23T05:30:23.6433326Z             --- PASS: TestManagerSTZeroIngestion/format=OpenMetricsText1.0.0/withST=true/stZeroIngest=false (0.24s)
+2026-12-23T05:30:23.6434432Z             --- FAIL: TestManagerSTZeroIngestion/format=OpenMetricsText1.0.0/withST=true/stZeroIngest=true (0.21s)
+2026-12-23T05:30:23.6434537Z FAIL
+2026-12-23T05:30:23.6434734Z FAIL	github.com/prometheus/prometheus/scrape	39.837s
+2026-12-23T05:30:23.6434855Z === RUN   TestSampleRing
+2026-12-23T05:30:23.6434987Z --- PASS: TestSampleRing (0.00s)
+2026-12-23T05:30:23.6435121Z === RUN   TestSampleRingFloatST
+2026-12-23T05:30:23.6435272Z --- PASS: TestSampleRingFloatST (0.00s)
+2026-12-23T05:30:23.6435389Z === RUN   TestSampleRingMixed
+2026-12-23T05:30:23.6435527Z --- PASS: TestSampleRingMixed (0.00s)
+2026-12-23T05:30:23.6435668Z === RUN   TestSampleRingAtFloatHistogram
+2026-12-23T05:30:23.6435846Z --- PASS: TestSampleRingAtFloatHistogram (0.00s)
+2026-12-23T05:30:23.6435977Z === RUN   TestBufferedSeriesIterator
+2026-12-23T05:30:23.6436136Z --- PASS: TestBufferedSeriesIterator (0.00s)
+2026-12-23T05:30:23.6436291Z === RUN   TestBufferedSeriesIteratorNoBadAt
+2026-12-23T05:30:23.6436477Z --- PASS: TestBufferedSeriesIteratorNoBadAt (0.00s)
+2026-12-23T05:30:23.6436669Z === RUN   TestBufferedSeriesIteratorMixedHistograms
+2026-12-23T05:30:23.6437920Z --- PASS: TestBufferedSeriesIteratorMixedHistograms (0.00s)
+2026-12-23T05:30:23.6438165Z === RUN   TestBufferedSeriesIteratorMixedFloatsAndHistograms
+2026-12-23T05:30:23.6438443Z --- PASS: TestBufferedSeriesIteratorMixedFloatsAndHistograms (0.00s)
+2026-12-23T05:30:23.6438594Z === RUN   TestAppendPartialErrorToError
+2026-12-23T05:30:23.6438766Z --- PASS: TestAppendPartialErrorToError (0.00s)
+2026-12-23T05:30:23.6438924Z === RUN   TestErrDuplicateSampleForTimestamp
+2026-12-23T05:30:23.6439119Z --- PASS: TestErrDuplicateSampleForTimestamp (0.00s)
+2026-12-23T05:30:23.6439242Z === RUN   TestApplySearchHints
+2026-12-23T05:30:23.6439476Z === RUN   TestApplySearchHints/nil_hints_returns_all_with_score_1
+2026-12-23T05:30:23.6439656Z === RUN   TestApplySearchHints/no_filter_ascending_limit
+2026-12-23T05:30:23.6440068Z === RUN   TestApplySearchHints/no_filter_descending_limit_walks_input_in_reverse
+2026-12-23T05:30:23.6440362Z === RUN   TestApplySearchHints/filter_ascending_early_exit_at_limit
+2026-12-23T05:30:23.6440603Z === RUN   TestApplySearchHints/filter_descending_reverses_then_limits
+2026-12-23T05:30:23.6440946Z === RUN   TestApplySearchHints/filter_descending_limit_early_exits_without_scanning_all
+2026-12-23T05:30:23.6441156Z === RUN   TestApplySearchHints/score_desc_top-K_returns_best_K
+2026-12-23T05:30:23.6441379Z === RUN   TestApplySearchHints/score_desc_tie-break_on_Value_asc
+2026-12-23T05:30:23.6441664Z === RUN   TestApplySearchHints/score_desc_unlimited_keeps_all_matches_sorted
+2026-12-23T05:30:23.6441911Z === RUN   TestApplySearchHints/near-MaxInt_limit_does_not_panic_top-K
+2026-12-23T05:35:56.0370157Z === RUN   TestPool/provides_correct_values
+2026-12-23T05:35:56.0370229Z === RUN   TestPool/is_not_racy
+2026-12-23T05:35:56.0370366Z     pool_test.go:79: Done 1000000 iterations
+2026-12-23T05:35:56.0370449Z === RUN   TestPool/does_not_allocate
+2026-12-23T05:35:56.0370528Z === RUN   TestPool/zero_value_is_valid
+2026-12-23T05:35:56.0370603Z --- PASS: TestPool (0.07s)
+2026-12-23T05:35:56.0370735Z     --- PASS: TestPool/provides_correct_values (0.00s)
+2026-12-23T05:35:56.0370846Z     --- PASS: TestPool/is_not_racy (0.06s)
+2026-12-23T05:35:56.0370964Z     --- PASS: TestPool/does_not_allocate (0.00s)
+2026-12-23T05:35:56.0371093Z     --- PASS: TestPool/zero_value_is_valid (0.00s)
+2026-12-23T05:35:56.0371150Z PASS
+2026-12-23T05:35:56.0371270Z ok  	github.com/prometheus/prometheus/util/zeropool	0.088s
+2026-12-23T05:35:56.0371326Z FAIL
+2026-12-23T05:35:58.6541549Z ##[error]Process completed with exit code 1.
+2026-12-23T05:35:58.6803622Z Post job cleanup.
+2026-12-23T05:35:58.8191875Z [command]"C:\Program Files\Git\bin\git.exe" version
+2026-12-23T05:35:58.8477108Z git version 2.56.1.windows.2
+2026-12-23T05:35:58.8534959Z Temporarily overriding HOME='D:\a\_temp\4a972c2c-b3d4-4ba1-a34e-1672c4adbcb6' before making global git config changes
+2026-12-23T05:35:58.8535914Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-23T05:35:58.8543787Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\prometheus\prometheus
+2026-12-23T05:35:58.8854289Z Removing SSH command configuration
+2026-12-23T05:35:58.8864667Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-23T05:35:58.9175743Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-23T05:35:59.3788425Z Removing HTTP extra header
+2026-12-23T05:35:59.3797733Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-23T05:35:59.4096991Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-23T05:35:59.9053646Z Removing includeIf entries pointing to credentials config files
+2026-12-23T05:35:59.9063599Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-23T05:35:59.9379979Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-23T05:36:00.4604170Z Cleaning up orphan processes

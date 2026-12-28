@@ -1,0 +1,85 @@
+﻿2026-12-23T19:25:28.5923432Z Current runner version: '2.338.2'
+2026-12-23T19:25:28.5949315Z ##[group]Runner Image Provisioner
+2026-12-23T19:25:28.5950342Z Hosted Compute Agent
+2026-12-23T19:25:28.5950956Z Version: 20261207.648
+2026-12-23T19:25:28.5951581Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+2026-12-23T19:25:28.5952401Z Build Date: 2026-12-07T12:11:09Z
+2026-12-23T19:25:28.5953165Z Worker ID: {3c988a24-91d4-410f-a2db-eeefd80337bd}
+2026-12-23T19:25:28.5953969Z Region: northcentralus
+2026-12-23T19:25:28.5954967Z Cloud: Azure
+2026-12-23T19:25:28.5955529Z ##[endgroup]
+2026-12-23T19:25:28.5957035Z ##[group]Operating System
+2026-12-23T19:25:28.5957721Z Ubuntu
+2026-12-23T19:25:28.5958364Z 26.04.1
+2026-12-23T19:25:28.5958911Z LTS
+2026-12-23T19:25:31.3456830Z ##[group]Run # Even when black fails, do not close the shell
+2026-12-23T19:25:31.3458658Z [36;1m# Even when black fails, do not close the shell[0m
+2026-12-23T19:25:31.3460108Z [36;1mset +e[0m
+2026-12-23T19:25:31.3461116Z [36;1m[0m
+2026-12-23T19:25:31.3462148Z [36;1mif [ "$RUNNER_OS" == "Windows" ]; then[0m
+2026-12-23T19:25:31.3463500Z [36;1m  runner="python"[0m
+2026-12-23T19:25:31.3464868Z [36;1melse[0m
+2026-12-23T19:25:31.3465865Z [36;1m  runner="python3"[0m
+2026-12-23T19:25:31.3466975Z [36;1mfi[0m
+2026-12-23T19:25:31.3467941Z [36;1m[0m
+2026-12-23T19:25:31.3469115Z [36;1mout=$(${runner} $GITHUB_ACTION_PATH/action/main.py)[0m
+2026-12-23T19:25:31.3470585Z [36;1mexit_code=$?[0m
+2026-12-23T19:25:31.3471604Z [36;1m[0m
+2026-12-23T19:25:31.3472633Z [36;1m# Display the raw output in the step[0m
+2026-12-23T19:25:31.3473960Z [36;1mecho "${out}"[0m
+2026-12-23T19:25:31.3475200Z [36;1m[0m
+2026-12-23T19:25:31.3476240Z [36;1mif [ "${INPUT_SUMMARY}" == "true" ]; then[0m
+2026-12-23T19:25:31.3477800Z [36;1m  # Display the Markdown output in the job summary[0m
+2026-12-23T19:25:31.3479406Z [36;1m  echo "\`\`\`python" >> $GITHUB_STEP_SUMMARY[0m
+2026-12-23T19:25:31.3480896Z [36;1m  echo "${out}" >> $GITHUB_STEP_SUMMARY[0m
+2026-12-23T19:25:31.3482356Z [36;1m  echo "\`\`\`" >> $GITHUB_STEP_SUMMARY[0m
+2026-12-23T19:25:31.3483649Z [36;1mfi[0m
+2026-12-23T19:25:31.3484671Z [36;1m[0m
+2026-12-23T19:25:31.3485757Z [36;1m# Exit with the exit-code returned by Black[0m
+2026-12-23T19:25:31.3487177Z [36;1mexit ${exit_code}[0m
+2026-12-23T19:25:31.3536570Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-23T19:25:31.3538083Z env:
+2026-12-23T19:25:31.3539038Z   INPUT_OPTIONS: --check --diff
+2026-12-23T19:25:31.3540185Z   INPUT_SRC: .
+2026-12-23T19:25:31.3541166Z   INPUT_JUPYTER: false
+2026-12-23T19:25:31.3542226Z   INPUT_BLACK_ARGS: 
+2026-12-23T19:25:31.3543248Z   INPUT_VERSION: 
+2026-12-23T19:25:31.3544399Z   INPUT_USE_PYPROJECT: false
+2026-12-23T19:25:31.3545557Z   INPUT_SUMMARY: true
+2026-12-23T19:25:31.3546580Z   OUTPUT_FILE: 
+2026-12-23T19:25:31.3547591Z   pythonioencoding: utf-8
+2026-12-23T19:25:31.3548678Z ##[endgroup]
+2026-12-23T19:26:02.0848445Z Installing black[colorama]==26.12.0...
+2026-12-23T19:26:02.0849874Z --- /home/runner/work/django/django/tests/template_tests/syntax_tests/test_cycle.py	2026-12-23 19:25:31.095334+00:00
+2026-12-23T19:26:02.0851174Z +++ /home/runner/work/django/django/tests/template_tests/syntax_tests/test_cycle.py	2026-12-23 19:25:59.521087+00:00
+2026-12-23T19:26:02.0852211Z @@ -293,6 +293,6 @@
+2026-12-23T19:26:02.0852537Z  
+2026-12-23T19:26:02.0853008Z      @setup({"cycle37": "{% for v in values %}{% cycle v 'x' %}{% endfor %}"})
+2026-12-23T19:26:02.0853606Z      def test_cycle37(self):
+2026-12-23T19:26:02.0854653Z          """The cycle tag reevaluates the loop variable on each iteration."""
+2026-12-23T19:26:02.0855400Z          output = self.engine.render_to_string("cycle37", {"values": range(5)})
+2026-12-23T19:26:02.0856029Z -        self.assertEqual(output, "0x2x4")
+2026-12-23T19:26:02.0856347Z \ No newline at end of file
+2026-12-23T19:26:02.0856635Z +        self.assertEqual(output, "0x2x4")
+2026-12-23T19:26:02.0857121Z would reformat /home/runner/work/django/django/tests/template_tests/syntax_tests/test_cycle.py
+2026-12-23T19:26:02.0857521Z 
+2026-12-23T19:26:02.0857873Z Oh no! 💥 💔 💥
+2026-12-23T19:26:02.0858250Z 1 file would be reformatted, 2941 files would be left unchanged.
+2026-12-23T19:26:02.0872250Z ##[error]Process completed with exit code 1.
+2026-12-23T19:26:02.0918046Z ##[end-action id=__psf_black.black;outcome=failure;conclusion=failure;duration_ms=30753]
+2026-12-23T19:26:02.1077488Z Post job cleanup.
+2026-12-23T19:26:02.1982521Z [command]/usr/bin/git version
+2026-12-23T19:26:02.2026557Z git version 2.56.1
+2026-12-23T19:26:02.2062950Z Temporarily overriding HOME='/home/runner/work/_temp/776b2c9a-d758-4ca8-84c9-4519b3d9b904' before making global git config changes
+2026-12-23T19:26:02.2064357Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-23T19:26:02.2068423Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/django/django
+2026-12-23T19:26:02.2102632Z Removing SSH command configuration
+2026-12-23T19:26:02.2109010Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-23T19:26:02.2144908Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-23T19:26:02.2449677Z Removing HTTP extra header
+2026-12-23T19:26:02.2455674Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-23T19:26:02.2492022Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-23T19:26:02.2795567Z Removing includeIf entries pointing to credentials config files
+2026-12-23T19:26:02.2801888Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-23T19:26:02.2838044Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-23T19:26:02.3314483Z Cleaning up orphan processes

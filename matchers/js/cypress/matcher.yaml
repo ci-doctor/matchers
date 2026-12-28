@@ -1,7 +1,20 @@
 schema: 1
 id: cypress
 role: tool
-description: A `CypressError` or a retry timeout, with the command log leading up to it.
+description: >-
+  Cypress end-to-end tests - the `N failing` block naming each spec's failed tests with their
+  errors, a `CypressError`, or a retry timeout.
 tags: [js, e2e]
-match: {regex: CypressError|Timed out retrying after \d+ms}
-window: {before: 3, after: 12}
+variants:
+  error:
+    match: {regex: CypressError|Timed out retrying after \d+ms}
+    window: {before: 3, after: 12}
+  failing:
+    match:
+      all:
+        - regex: '^\s*\d+ failing$'
+        - followed_by: {regex: '^\s*\(Results\)$', within: 300}
+    window:
+      until: {regex: '^\s*\(Results\)$'}
+      max_lines: 300
+      condense: {regex: '^\s*(\d+ failing$|\d+\) |[\w.]*Error:|Timed out retrying|[+-]\S)'}

@@ -1,0 +1,144 @@
+﻿2026-12-21T16:15:27.4231801Z Current runner version: '2.338.2'
+2026-12-21T16:15:27.4261450Z ##[group]Runner Image Provisioner
+2026-12-21T16:15:27.4262414Z Hosted Compute Agent
+2026-12-21T16:15:27.4263067Z Version: 20261207.648
+2026-12-21T16:15:27.4263817Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+2026-12-21T16:15:27.4264607Z Build Date: 2026-12-07T12:11:09Z
+2026-12-21T16:15:27.4265322Z Worker ID: {3402021b-a07d-43b2-a36a-ff66c0809b78}
+2026-12-21T16:15:27.4266102Z Region: westus
+2026-12-21T16:15:27.4266661Z Cloud: Azure
+2026-12-21T16:15:27.4267210Z ##[endgroup]
+2026-12-21T16:15:27.4268642Z ##[group]Operating System
+2026-12-21T16:15:27.4269345Z Microsoft Windows Server 2025
+2026-12-21T16:15:30.1378797Z ##[group]Run mkdir -p "D:\a\_temp"
+2026-12-21T16:15:30.1416063Z ##[endgroup]
+2026-12-21T16:15:30.7838955Z ##[group]Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+2026-12-21T16:15:30.7865698Z ##[endgroup]
+2026-12-21T16:15:39.4227692Z ##[group]Run dtolnay/rust-toolchain@683b588c487a69d01f6c6ddf40f036ff682cc2c8
+2026-12-21T16:15:39.4229732Z ##[endgroup]
+2026-12-21T16:15:39.4522505Z ##[group]Run if [[ -z $toolchain ]]; then
+2026-12-21T16:15:39.4565089Z ##[endgroup]
+2026-12-21T16:15:39.5725983Z ##[group]Run echo CARGO_HOME=${CARGO_HOME:-"$USERPROFILE\.cargo"} >> $GITHUB_ENV
+2026-12-21T16:15:39.5747360Z ##[endgroup]
+2026-12-21T16:15:39.6399841Z ##[group]Run if ! command -v rustup &>/dev/null; then
+2026-12-21T16:15:39.6422184Z ##[endgroup]
+2026-12-21T16:15:39.7214372Z ##[group]Run set -f  # split targets and components on commas and whitespace, without glob expansion
+2026-12-21T16:15:39.7244452Z ##[endgroup]
+2026-12-21T16:15:51.0477523Z ##[group]Run rustup default "$toolchain" --force-non-host
+2026-12-21T16:15:51.0499294Z ##[endgroup]
+2026-12-21T16:15:51.2036337Z ##[group]Run DATE=$(rustc +"$toolchain" --version --verbose | sed -ne 's/^commit-date: \(20[0-9][0-9]\)-\([01][0-9]\)-\([0-3][0-9]\)$/\1\2\3/p')
+2026-12-21T16:15:51.2069585Z ##[endgroup]
+2026-12-21T16:15:52.0315447Z ##[group]Run if [ -z "${CARGO_INCREMENTAL+set}" ]; then
+2026-12-21T16:15:52.0335746Z ##[endgroup]
+2026-12-21T16:15:52.0966949Z ##[group]Run if [ -z "${CARGO_TERM_COLOR+set}" ]; then
+2026-12-21T16:15:52.0994961Z ##[endgroup]
+2026-12-21T16:15:52.1692272Z ##[group]Run # implemented in 1.66, stabilized in 1.68, made default in 1.70
+2026-12-21T16:15:52.1719397Z ##[endgroup]
+2026-12-21T16:15:52.4231618Z ##[group]Run # https://rust-lang.zulipchat.com/#narrow/stream/246057-t-cargo/topic/timeout.20investigation
+2026-12-21T16:15:52.4255451Z ##[endgroup]
+2026-12-21T16:15:52.5656802Z ##[group]Run rustc +"$toolchain" --version --verbose
+2026-12-21T16:15:52.5678646Z ##[endgroup]
+2026-12-21T16:15:52.7140818Z ##[group]Run Swatinem/rust-cache@6323deb102c322ba6fcbdcafc7e3dddab59af2b6
+2026-12-21T16:15:52.7149075Z ##[endgroup]
+2026-12-21T16:16:43.8887625Z ##[group]Run taiki-e/install-action@062d82859d20a0f57c83c675991076a8024f2d02
+2026-12-21T16:16:43.8890788Z ##[endgroup]
+2026-12-21T16:16:43.9057022Z ##[group]Run Set-StrictMode -Version Latest
+2026-12-21T16:16:43.9758805Z ##[endgroup]
+2026-12-21T16:16:46.8347447Z ##[group]Run cargo build --package cargo-nextest
+2026-12-21T16:16:46.8347999Z [36;1mcargo build --package cargo-nextest[0m
+2026-12-21T16:16:46.8425115Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-21T16:16:46.8425638Z env:
+2026-12-21T16:16:46.8425937Z   RUSTFLAGS: -D warnings
+2026-12-21T16:16:46.8426276Z   CARGO_TERM_COLOR: always
+2026-12-21T16:16:46.8426597Z   TEMP: D:\a\_temp
+2026-12-21T16:16:46.8426902Z   TMP: D:\a\_temp
+2026-12-21T16:16:46.8427196Z   CARGO_HOME: C:\Users\runneradmin\.cargo
+2026-12-21T16:16:46.8427543Z   CARGO_INCREMENTAL: 0
+2026-12-21T16:16:46.8427786Z   CACHE_ON_FAILURE: false
+2026-12-21T16:16:46.8428260Z ##[endgroup]
+2026-12-21T16:18:07.1061821Z ##[group]Run cargo nextest run --profile ci
+2026-12-21T16:18:07.1062269Z [36;1mcargo nextest run --profile ci[0m
+2026-12-21T16:18:07.1136343Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-21T16:18:07.1136736Z env:
+2026-12-21T16:18:07.1136958Z   RUSTFLAGS: -D warnings
+2026-12-21T16:18:07.1137213Z   CARGO_TERM_COLOR: always
+2026-12-21T16:18:07.1137464Z   TEMP: D:\a\_temp
+2026-12-21T16:18:07.1137680Z   TMP: D:\a\_temp
+2026-12-21T16:18:07.1137927Z   CARGO_HOME: C:\Users\runneradmin\.cargo
+2026-12-21T16:18:07.1138246Z   CARGO_INCREMENTAL: 0
+2026-12-21T16:18:07.1138481Z   CACHE_ON_FAILURE: false
+2026-12-21T16:18:07.1138716Z ##[endgroup]
+2026-12-21T16:22:57.5389575Z [32;1m        PASS[0m [   0.023s] ( 972/1071) [35;1mnextest-runner[0m [36mrunner::load_aware_scheduling::signals::linux_text::tests[0m[36m::[0m[34;1mpsi_files[0m
+2026-12-21T16:22:57.5591199Z [32;1m        PASS[0m [   0.024s] ( 973/1071) [35;1mnextest-runner[0m [36mrunner::load_aware_scheduling::signals::linux_text::tests[0m[36m::[0m[34;1mvmstat_lookup[0m
+2026-12-21T16:22:57.5619376Z [32;1m        PASS[0m [   0.023s] ( 974/1071) [35;1mnextest-runner[0m [36mrunner::load_aware_scheduling::signals::os::tests[0m[36m::[0m[34;1mthread_states[0m
+2026-12-21T16:22:57.5769177Z [32;1m        PASS[0m [   0.036s] ( 975/1071) [35;1mnextest-runner[0m [36mrunner::load_aware_scheduling::signals::os::tests[0m[36m::[0m[34;1ma_process_that_may_use_fewer_cpus_has_no_signals[0m
+2026-12-21T16:22:57.5855461Z [32;1m        PASS[0m [   0.022s] ( 976/1071) [35;1mnextest-runner[0m [36mrunner::load_aware_scheduling::signals::wait::tests[0m[36m::[0m[34;1mshares_are_weighted_by_runnable_threads[0m
+2026-12-21T16:22:57.5915223Z [32;1m        PASS[0m [   0.031s] ( 977/1071) [35;1mnextest-runner[0m [36mrunner::load_aware_scheduling::signals::wait::tests[0m[36m::[0m[34;1ma_reaped_process_is_not_observed[0m
+2026-12-21T16:22:57.6004488Z [32;1m        PASS[0m [   0.025s] ( 978/1071) [35;1mnextest-runner[0m [36mrunner::load_aware_scheduling::signals::wait::tests[0m[36m::[0m[34;1msnapshots_are_averaged[0m
+2026-12-21T16:22:57.6168318Z [32;1m        PASS[0m [   0.022s] ( 979/1071) [35;1mnextest-runner[0m [36mrunner::load_aware_scheduling::signals::wait::tests[0m[36m::[0m[34;1mtimes_between_two_observations[0m
+2026-12-21T16:22:57.6611165Z [32;1m        PASS[0m [   0.047s] ( 980/1071) [35;1mnextest-runner[0m [36mrustc_cli::tests[0m[36m::[0m[34;1mtest_fail_to_spawn[0m
+2026-12-21T16:22:57.7389232Z [32;1m        PASS[0m [   0.135s] ( 981/1071) [35;1mnextest-runner[0m [36mrustc_cli::tests[0m[36m::[0m[34;1mtest_execute_with_failure[0m
+2026-12-21T16:22:57.7574587Z [32;1m        PASS[0m [   0.094s] ( 982/1071) [35;1mnextest-runner[0m [36mrustc_cli::tests[0m[36m::[0m[34;1mtest_should_respect_rustc_env[0m
+2026-12-21T16:22:57.7954657Z [32;1m        PASS[0m [   0.040s] ( 983/1071) [35;1mnextest-runner[0m [36mtarget_runner::tests[0m[36m::[0m[34;1mtest_find_config[0m
+2026-12-21T16:22:57.8249871Z [31;1m        FAIL[0m [   0.238s] ( 984/1071) [35;1mnextest-runner[0m [36mrunner::load_aware_scheduling::signals::wait::tests[0m[36m::[0m[34;1mthis_platform_samples_a_spinning_child[0m
+2026-12-21T16:22:57.8262791Z [31;1m [0m [31;1mstdout[0m [31;1m───[0m
+2026-12-21T16:22:57.8308910Z 
+2026-12-21T16:22:57.8354504Z     running 1 test
+2026-12-21T16:22:57.8427139Z     test runner::load_aware_scheduling::signals::wait::tests::this_platform_samples_a_spinning_child ... FAILED
+2026-12-21T16:22:57.8429883Z 
+2026-12-21T16:22:57.8481895Z     failures:
+2026-12-21T16:22:57.8528961Z 
+2026-12-21T16:22:57.8553307Z     failures:
+2026-12-21T16:22:57.8565678Z         runner::load_aware_scheduling::signals::wait::tests::this_platform_samples_a_spinning_child
+2026-12-21T16:22:57.8567228Z 
+2026-12-21T16:22:57.8579339Z     test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 817 filtered out; finished in 0.22s
+2026-12-21T16:22:57.8605550Z     [0m
+2026-12-21T16:22:57.8701383Z [31;1m [0m [31;1mstderr[0m [31;1m───[0m
+2026-12-21T16:22:57.8705440Z 
+2026-12-21T16:22:57.8731472Z     [0m[31;1mthread 'runner::load_aware_scheduling::signals::wait::tests::this_platform_samples_a_spinning_child' (5320) panicked at nextest-runner\src\runner\load_aware_scheduling\signals\wait.rs:485:13:[0m
+2026-12-21T16:22:57.8734504Z     [31;1mthe spinning thread is running or ready: CpuWait { runnable: 0.25, waiting: 0.0 }[0m
+2026-12-21T16:22:57.8889413Z     note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace[0m
+2026-12-21T16:22:57.9034372Z 
+2026-12-21T16:22:57.9074719Z [32;1m        PASS[0m [   0.030s] ( 985/1071) [35;1mnextest-runner[0m [36mtest_command::tests[0m[36m::[0m[34;1mparse_build_script[0m
+2026-12-21T16:22:57.9212870Z [32;1m        PASS[0m [   0.096s] ( 986/1071) [35;1mnextest-runner[0m [36mrustc_cli::tests[0m[36m::[0m[34;1mtest_should_run_rustc_version[0m
+2026-12-21T16:22:57.9360525Z [32;1m        PASS[0m [   0.030s] ( 987/1071) [35;1mnextest-runner[0m [36mtest_filter::tests[0m[36m::[0m[34;1mempty_pattern_examples[0m
+2026-12-21T16:22:57.9392928Z [32;1m        PASS[0m [   0.033s] ( 988/1071) [35;1mnextest-runner[0m [36mtest_filter::tests[0m[36m::[0m[34;1mpattern_examples[0m
+2026-12-21T16:22:58.0014803Z [32;1m        PASS[0m [   0.166s] ( 989/1071) [35;1mnextest-runner[0m [36mtest_filter::tests[0m[36m::[0m[34;1mproptest_empty[0m
+2026-12-21T16:22:58.1550593Z [32;1m        PASS[0m [   0.293s] ( 990/1071) [35;1mnextest-runner[0m [36mtest_filter::tests[0m[36m::[0m[34;1mproptest_no_match[0m
+2026-12-21T16:22:58.1753529Z [32;1m        PASS[0m [   0.023s] ( 991/1071) [35;1mnextest-runner[0m [36mtest_filter::tests[0m[36m::[0m[34;1mskip_only_pattern_examples[0m
+2026-12-21T16:22:58.4908519Z [32;1m        PASS[0m [   3.760s] ( 992/1071) [35;1mnextest-runner[0m [36mreporter::displayer::status_level::tests[0m[36m::[0m[34;1mshould_load_output_consistent_with_helpers[0m
+2026-12-21T16:22:58.6153689Z [32;1m        PASS[0m [   0.762s] ( 993/1071) [35;1mnextest-runner[0m [36mtest_filter::tests[0m[36m::[0m[34;1mproptest_exact[0m
+2026-12-21T16:22:58.6735353Z [32;1m        PASS[0m [   0.676s] ( 994/1071) [35;1mnextest-runner[0m [36mtest_filter::tests[0m[36m::[0m[34;1mproptest_substring[0m
+2026-12-21T16:22:58.6921681Z [32;1m        PASS[0m [   0.019s] ( 995/1071) [35;1mnextest-runner[0m [36mupdate::tests[0m[36m::[0m[34;1mverify_sha256_compares_bytes[0m
+2026-12-21T16:22:59.3772922Z [32;1m        PASS[0m [   0.021s] (1062/1071) [35;1mnextest-runner::integration[0m [36mtarget_triple[0m[36m::[0m[34;1mparses_cargo_env[0m
+2026-12-21T16:22:59.4000381Z [32;1m        PASS[0m [   0.023s] (1063/1071) [35;1mnextest-runner::integration[0m [36mtarget_triple[0m[36m::[0m[34;1mparses_custom_target_cli[0m
+2026-12-21T16:22:59.4241162Z [32;1m        PASS[0m [   0.024s] (1064/1071) [35;1mnextest-runner::integration[0m [36mtarget_triple[0m[36m::[0m[34;1mparses_custom_target_cli_from_rust_target_path[0m
+2026-12-21T16:22:59.4940639Z [32;1m        PASS[0m [   0.199s] (1065/1071) [35;1mnextest-runner::integration[0m [36mtarget_runner[0m[36m::[0m[34;1mfalls_back_to_cargo_config[0m
+2026-12-21T16:22:59.5007763Z [32;1m        PASS[0m [   0.073s] (1066/1071) [35;1mnextest-runner::integration[0m [36mtarget_triple[0m[36m::[0m[34;1mparses_custom_target_cli_heuristic[0m
+2026-12-21T16:22:59.5196112Z [32;1m        PASS[0m [   0.026s] (1067/1071) [35;1mnextest-runner::integration[0m [36mtarget_triple[0m[36m::[0m[34;1mparses_custom_target_env[0m
+2026-12-21T16:22:59.5224910Z [32;1m        PASS[0m [   0.025s] (1068/1071) [35;1mnextest-runner::integration[0m [36mtarget_triple[0m[36m::[0m[34;1mparses_custom_target_env_from_rust_target_path[0m
+2026-12-21T16:22:59.5374175Z [32;1m        PASS[0m [   0.019s] (1069/1071) [35;1mnextest-runner::integration[0m [36mtarget_triple[0m[36m::[0m[34;1mparses_target_cli_option[0m
+2026-12-21T16:22:59.6424185Z [32;1m        PASS[0m [   0.307s] (1070/1071) [35;1mnextest-runner::integration[0m [36mtarget_runner[0m[36m::[0m[34;1mparses_cargo_env[0m
+2026-12-21T16:22:59.7043969Z [32;1m        PASS[0m [   1.531s] (1071/1071) [35;1mnextest-runner[0m [36mtime::pausable_sleep::tests[0m[36m::[0m[34;1mreset_on_sleep[0m
+2026-12-21T16:22:59.7045350Z ────────────
+2026-12-21T16:22:59.7046233Z [31;1m     Summary[0m [ 154.196s] [1m1071[0m tests run: [1m1070[0m [32;1mpassed[0m, [1m1[0m [31;1mfailed[0m, [1m2[0m [33;1mskipped[0m
+2026-12-21T16:22:59.7048928Z [31;1m        FAIL[0m [   0.238s] ( 984/1071) [35;1mnextest-runner[0m [36mrunner::load_aware_scheduling::signals::wait::tests[0m[36m::[0m[34;1mthis_platform_samples_a_spinning_child[0m
+2026-12-21T16:22:59.7410842Z [31;1merror[0m: test run failed
+2026-12-21T16:22:59.8832645Z ##[error]Process completed with exit code 1.
+2026-12-21T16:22:59.9239391Z Post job cleanup.
+2026-12-21T16:23:00.1704975Z [command]"C:\Program Files\Git\bin\git.exe" version
+2026-12-21T16:23:00.2241132Z git version 2.56.1.windows.2
+2026-12-21T16:23:00.2383012Z Temporarily overriding HOME='D:\a\_temp\0d46d5f4-a19b-410f-850f-358526adcd4f' before making global git config changes
+2026-12-21T16:23:00.2385136Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-21T16:23:00.2395134Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\nextest\nextest
+2026-12-21T16:23:00.2804851Z Removing SSH command configuration
+2026-12-21T16:23:00.2818051Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-21T16:23:00.3268885Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-21T16:23:01.0070311Z Removing HTTP extra header
+2026-12-21T16:23:01.0084628Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-21T16:23:01.0491850Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-21T16:23:01.6523881Z Removing includeIf entries pointing to credentials config files
+2026-12-21T16:23:01.6541391Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-21T16:23:01.6951030Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-21T16:23:02.3192398Z Cleaning up orphan processes
+2026-12-21T16:23:02.3413265Z Terminate orphan process: pid (6436) (vctip)

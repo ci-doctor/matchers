@@ -1,7 +1,15 @@
 schema: 1
 id: docker_build
 role: wrapper
-description: 'BuildKit giving up - `failed to solve` / `executor failed running` - around the Dockerfile step that failed. A wrapper: the `RUN` step''s own output is the cause.'
+description: 'docker build giving up - `failed to solve`, `executor failed running`, or the classic builder''s `returned a non-zero code` - around the Dockerfile step that failed. A wrapper: the `RUN` step''s own output is the cause.'
 tags: [container, build]
-match: {regex: failed to solve|executor failed running}
-window: {before: 3, after: 8}
+variants:
+  buildkit:
+    match: {regex: failed to solve|executor failed running}
+    window:
+      from: {regex: '^ > \[', within: 80}
+      after: 2
+      condense: {regex: '(?i)^ > \[|^\d+\.\d+ .*(error|fail|cannot|not found)|>>> |failed to solve'}
+  classic:
+    match: {regex: '^The command ''.*'' returned a non-zero code: \d+'}
+    window: {before: 10}

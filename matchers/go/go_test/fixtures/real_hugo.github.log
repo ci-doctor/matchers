@@ -1,0 +1,316 @@
+﻿2026-12-23T23:27:40.0705108Z Current runner version: '2.338.2'
+2026-12-23T23:27:40.0983380Z ##[group]Runner Image Provisioner
+2026-12-23T23:27:40.0984245Z Hosted Compute Agent
+2026-12-23T23:27:40.0984941Z Version: 20261207.648
+2026-12-23T23:27:40.0985564Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+2026-12-23T23:27:40.0986248Z Build Date: 2026-12-07T12:11:09Z
+2026-12-23T23:27:40.0986919Z Worker ID: {401b0f33-f4aa-4fda-98fd-27f6607852e5}
+2026-12-23T23:27:40.0987588Z Region: westus
+2026-12-23T23:27:40.0988106Z Cloud: Azure
+2026-12-23T23:27:40.0988599Z ##[endgroup]
+2026-12-23T23:27:40.0990093Z ##[group]Operating System
+2026-12-23T23:27:40.0990736Z Microsoft Windows Server 2025
+2026-12-23T23:27:44.3516674Z ##[group]Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+2026-12-23T23:27:44.3529785Z ##[endgroup]
+2026-12-23T23:27:52.6809918Z ##[group]Run Get-PSDrive -PSProvider FileSystem
+2026-12-23T23:27:52.7417992Z ##[endgroup]
+2026-12-23T23:27:53.5026878Z ##[group]Run actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5
+2026-12-23T23:27:53.5034781Z ##[endgroup]
+2026-12-23T23:27:58.5435486Z ##[group]Run actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+2026-12-23T23:27:58.5445048Z ##[endgroup]
+2026-12-23T23:28:03.2757097Z ##[group]Run ruby/setup-ruby@d04e0ade5751d863a3a446549819cebffb0a6973
+2026-12-23T23:28:03.2765278Z ##[endgroup]
+2026-12-23T23:28:34.9466339Z ##[group]Run gem install asciidoctor -v "2.0.26"
+2026-12-23T23:28:34.9572787Z ##[endgroup]
+2026-12-23T23:28:38.3311501Z ##[group]Run go install github.com/blampe/goat/cmd/goat@177de93b192b8ffae608e5d9ec421cc99bf68402
+2026-12-23T23:28:38.3570510Z ##[endgroup]
+2026-12-23T23:28:52.8825258Z ##[group]Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+2026-12-23T23:28:52.8858614Z ##[endgroup]
+2026-12-23T23:28:53.0771522Z ##[group]Run go install github.com/magefile/mage@v1.15.0
+2026-12-23T23:28:53.0918491Z ##[endgroup]
+2026-12-23T23:28:59.3807121Z ##[group]Run go install github.com/gohugoio/gotmplfmt@v0.5.0
+2026-12-23T23:28:59.3916890Z ##[endgroup]
+2026-12-23T23:29:01.1640056Z ##[group]Run pip install docutils Pygments
+2026-12-23T23:29:01.1754821Z ##[endgroup]
+2026-12-23T23:29:09.5331036Z ##[group]Run choco install pandoc
+2026-12-23T23:29:09.5445630Z ##[endgroup]
+2026-12-23T23:29:27.5188343Z ##[group]Run pandoc -v
+2026-12-23T23:29:27.5295816Z ##[endgroup]
+2026-12-23T23:29:28.0101259Z ##[group]Run echo "Install Dart Sass version ${env:SASS_VERSION} ..."
+2026-12-23T23:29:28.0102299Z [36;1mecho "Install Dart Sass version ${env:SASS_VERSION} ..."[0m
+2026-12-23T23:29:28.0102991Z [36;1mcurl -LJO "https://github.com/sass/dart-sass/releases/download/${env:SASS_VERSION}/dart-sass-${env:SASS_VERSION}-windows-x64.zip";[0m
+2026-12-23T23:29:28.0104012Z [36;1mExpand-Archive -Path "dart-sass-${env:SASS_VERSION}-windows-x64.zip" -DestinationPath .;[0m
+2026-12-23T23:29:28.0104690Z [36;1mecho  "$env:GITHUB_WORKSPACE/dart-sass/" | Out-File -FilePath $Env:GITHUB_PATH -Encoding utf-8 -Append[0m
+2026-12-23T23:29:28.0183399Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-23T23:29:28.0183736Z env:
+2026-12-23T23:29:28.0183928Z   GOPROXY: https://proxy.golang.org
+2026-12-23T23:29:28.0184184Z   GO111MODULE: on
+2026-12-23T23:29:28.0184370Z   SASS_VERSION: 1.80.3
+2026-12-23T23:29:28.0184773Z   DART_SASS_SHA_LINUX: 7c933edbad0a7d389192c5b79393485c088bd2c4398e32f5754c32af006a9ffd
+2026-12-23T23:29:28.0185325Z   DART_SASS_SHA_MACOS: 79e060b0e131c3bb3c16926bafc371dc33feab122bfa8c01aa337a072097967b
+2026-12-23T23:29:28.0185889Z   DART_SASS_SHA_WINDOWS: 0bc4708b37cd1bac4740e83ac5e3176e66b774f77fd5dd364da5b5cfc9bfb469
+2026-12-23T23:29:28.0186308Z   GOCACHE: D:\a\_temp\gocache
+2026-12-23T23:29:28.0186557Z   GOMODCACHE: D:\a\_temp\gomodcache
+2026-12-23T23:29:28.0186804Z   GOTMPDIR: D:\a\_temp\gotmp
+2026-12-23T23:29:28.0187013Z   TMP: D:\a\_temp\tmp
+2026-12-23T23:29:28.0187196Z   TEMP: D:\a\_temp\tmp
+2026-12-23T23:29:28.0187382Z   GOTOOLCHAIN: local
+2026-12-23T23:29:28.0187560Z   TMPDIR: D:\a\_temp
+2026-12-23T23:29:28.0187743Z   HOME: C:\Users\runneradmin
+2026-12-23T23:29:28.0187954Z   MSYS2_PATH_TYPE: inherit
+2026-12-23T23:29:28.0188209Z   ACLOCAL_PATH: /ucrt64/share/aclocal:/usr/share/aclocal
+2026-12-23T23:29:28.0188492Z   LANG: en_US.UTF-8
+2026-12-23T23:29:28.0188667Z   MAKE: make
+2026-12-23T23:29:28.0188837Z   MANPATH: /ucrt64/share/man
+2026-12-23T23:29:28.0189062Z   MINGW_CHOST: x86_64-w64-mingw32
+2026-12-23T23:29:28.0189305Z   MINGW_PACKAGE_PREFIX: mingw-w64-ucrt-x86_64
+2026-12-23T23:29:28.0189560Z   MINGW_PREFIX: /ucrt64
+2026-12-23T23:29:28.0189745Z   MSYSTEM: UCRT64
+2026-12-23T23:29:28.0189917Z   MSYSTEM_CARCH: x86_64
+2026-12-23T23:29:28.0190115Z   MSYSTEM_CHOST: x86_64-w64-mingw32
+2026-12-23T23:29:28.0190347Z   MSYSTEM_PREFIX: /ucrt64
+2026-12-23T23:29:28.0190663Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.15.3\x64/lib/pkgconfig
+2026-12-23T23:29:28.0191021Z   PROMPT: $P$G
+2026-12-23T23:29:28.0191243Z   RI_DEVKIT: D:\a\_temp\rubyinstaller-3.4.12-1-x64\msys64
+2026-12-23T23:29:28.0201916Z   Path: C:\hostedtoolcache\windows\node\22.24.0\x64;C:\Users\runneradmin\go\bin;C:\hostedtoolcache\windows\go\1.27.5\x64\bin;C:\Program Files\MongoDB\Server\7.0\bin;C:\vcpkg;C:\tools\zstd;C:\hostedtoolcache\windows\stack\3.11.1\x64;C:\cabal\bin;C:\\ghcup\bin;C:\mingw64\bin;C:\Program Files\dotnet;C:\Program Files\MySQL\MySQL Server 8.4\bin;C:\Program Files\R\R-4.6.2\bin\x64;C:\SeleniumWebDrivers\GeckoDriver;C:\SeleniumWebDrivers\EdgeDriver\;C:\SeleniumWebDrivers\ChromeDriver;C:\Program Files (x86)\sbt\bin;C:\Program Files (x86)\GitHub CLI;C:\Program Files\Git\bin;C:\Program Files (x86)\pipx_bin;C:\npm\prefix;C:\hostedtoolcache\windows\go\1.26.12\x64\bin;C:\hostedtoolcache\windows\Python\3.12.10\x64\Scripts;C:\hostedtoolcache\windows\Python\3.12.10\x64;C:\Program Files\OpenSSL\bin;C:\tools\kotlinc\bin;C:\hostedtoolcache\windows\Java_Temurin-Hotspot_jdk\17.0.21-100000002\x64\bin;C:\Program Files\ImageMagick-7.1.2-Q16-HDRI;C:\Program Files\Microsoft SDKs\Azure\CLI2\wbin;C:\ProgramData\kind;C:\ProgramData\Chocolatey\bin;C:\Windows\system32;C:\Windows;C:\Windows\System32\Wbem;C:\Windows\System32\WindowsPowerShell\v1.0\;C:\Windows\System32\OpenSSH\;C:\Program Files\WSL\;C:\Program Files\PowerShell\7\;C:\Program Files\Microsoft\Web Platform Installer\;C:\Program Files\Microsoft SQL Server\170\Tools\Binn\;C:\Program Files\Microsoft SQL Server\Client SDK\ODBC\170\Tools\Binn\;C:\Program Files\dotnet\;C:\Program Files (x86)\Windows Kits\10\Windows Performance Toolkit\;C:\Program Files (x86)\WiX Toolset v3.14\bin;C:\Program Files\Microsoft SQL Server\130\DTS\Binn\;C:\Program Files\Microsoft SQL Server\140\DTS\Binn\;C:\Program Files\Microsoft SQL Server\150\DTS\Binn\;C:\Program Files\Microsoft SQL Server\160\DTS\Binn\;C:\Program Files\Microsoft SQL Server\170\DTS\Binn\;C:\ProgramData\chocolatey\lib\pulumi\tools\Pulumi\bin;C:\Program Files\CMake\bin;C:\Strawberry\c\bin;C:\Strawberry\perl\site\bin;C:\Strawberry\perl\bin;C:\ProgramData\chocolatey\lib\maven\apache-maven-3.9.16\bin;C:\Program Files\Microsoft Service Fabric\bin\Fabric\Fabric.Code;C:\Program Files\Microsoft SDKs\Service Fabric\Tools\ServiceFabricLocalClusterManager;C:\Program Files\LLVM\bin;C:\Program Files (x86)\LLVM\bin;C:\Program Files\nodejs\;C:\Program Files\Git\cmd;C:\Program Files\Git\ucrt64\bin;C:\Program Files\Git\usr\bin;C:\Program Files\GitHub CLI\;c:\tools\php;C:\Program Files (x86)\sbt\bin;C:\Program Files\Amazon\AWSCLIV2\;C:\Program Files\Amazon\SessionManagerPlugin\bin\;C:\Program Files\Amazon\AWSSAMCLI\bin\;C:\Program Files\Microsoft SQL Server\130\Tools\Binn\;C:\Program Files\mongosh\;C:\Users\runneradmin\.dotnet\tools;C:\Users\runneradmin\.cargo\bin;C:\Users\runneradmin\AppData\Local\Microsoft\WindowsApps
+2026-12-23T23:29:28.0211709Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.15.3\x64
+2026-12-23T23:29:28.0212097Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.15.3\x64
+2026-12-23T23:29:28.0212493Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.15.3\x64
+2026-12-23T23:29:28.0212867Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.15.3\x64
+2026-12-23T23:29:28.0213167Z ##[endgroup]
+2026-12-23T23:29:29.1888974Z ##[group]Run mage -v test
+2026-12-23T23:29:29.1889290Z [36;1mmage -v test[0m
+2026-12-23T23:29:29.1967481Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-23T23:29:29.1967820Z env:
+2026-12-23T23:29:29.1968022Z   GOPROXY: https://proxy.golang.org
+2026-12-23T23:29:29.1968275Z   GO111MODULE: on
+2026-12-23T23:29:29.1968461Z   SASS_VERSION: 1.80.3
+2026-12-23T23:29:29.1968809Z   DART_SASS_SHA_LINUX: 7c933edbad0a7d389192c5b79393485c088bd2c4398e32f5754c32af006a9ffd
+2026-12-23T23:29:29.1969382Z   DART_SASS_SHA_MACOS: 79e060b0e131c3bb3c16926bafc371dc33feab122bfa8c01aa337a072097967b
+2026-12-23T23:29:29.1969966Z   DART_SASS_SHA_WINDOWS: 0bc4708b37cd1bac4740e83ac5e3176e66b774f77fd5dd364da5b5cfc9bfb469
+2026-12-23T23:29:29.1970385Z   GOCACHE: D:\a\_temp\gocache
+2026-12-23T23:29:29.1970612Z   GOMODCACHE: D:\a\_temp\gomodcache
+2026-12-23T23:29:29.1970851Z   GOTMPDIR: D:\a\_temp\gotmp
+2026-12-23T23:29:29.1971061Z   TMP: D:\a\_temp\tmp
+2026-12-23T23:29:29.1971275Z   TEMP: D:\a\_temp\tmp
+2026-12-23T23:29:29.1971464Z   GOTOOLCHAIN: local
+2026-12-23T23:29:29.1971646Z   TMPDIR: D:\a\_temp
+2026-12-23T23:29:29.1971825Z   HOME: C:\Users\runneradmin
+2026-12-23T23:29:29.1972032Z   MSYS2_PATH_TYPE: inherit
+2026-12-23T23:29:29.1972286Z   ACLOCAL_PATH: /ucrt64/share/aclocal:/usr/share/aclocal
+2026-12-23T23:29:29.1972570Z   LANG: en_US.UTF-8
+2026-12-23T23:29:29.1972743Z   MAKE: make
+2026-12-23T23:29:29.1972913Z   MANPATH: /ucrt64/share/man
+2026-12-23T23:29:29.1973121Z   MINGW_CHOST: x86_64-w64-mingw32
+2026-12-23T23:29:29.1973543Z   MINGW_PACKAGE_PREFIX: mingw-w64-ucrt-x86_64
+2026-12-23T23:29:29.1973808Z   MINGW_PREFIX: /ucrt64
+2026-12-23T23:29:29.1973991Z   MSYSTEM: UCRT64
+2026-12-23T23:29:29.1974164Z   MSYSTEM_CARCH: x86_64
+2026-12-23T23:29:29.1974365Z   MSYSTEM_CHOST: x86_64-w64-mingw32
+2026-12-23T23:29:29.1974820Z   MSYSTEM_PREFIX: /ucrt64
+2026-12-23T23:29:29.1975253Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.15.3\x64/lib/pkgconfig
+2026-12-23T23:29:29.1975626Z   PROMPT: $P$G
+2026-12-23T23:29:29.1975850Z   RI_DEVKIT: D:\a\_temp\rubyinstaller-3.4.12-1-x64\msys64
+2026-12-23T23:29:29.1986668Z   Path: C:\hostedtoolcache\windows\node\22.24.0\x64;C:\Users\runneradmin\go\bin;C:\hostedtoolcache\windows\go\1.27.5\x64\bin;C:\Program Files\MongoDB\Server\7.0\bin;C:\vcpkg;C:\tools\zstd;C:\hostedtoolcache\windows\stack\3.11.1\x64;C:\cabal\bin;C:\\ghcup\bin;C:\mingw64\bin;C:\Program Files\dotnet;C:\Program Files\MySQL\MySQL Server 8.4\bin;C:\Program Files\R\R-4.6.2\bin\x64;C:\SeleniumWebDrivers\GeckoDriver;C:\SeleniumWebDrivers\EdgeDriver\;C:\SeleniumWebDrivers\ChromeDriver;C:\Program Files (x86)\sbt\bin;C:\Program Files (x86)\GitHub CLI;C:\Program Files\Git\bin;C:\Program Files (x86)\pipx_bin;C:\npm\prefix;C:\hostedtoolcache\windows\go\1.26.12\x64\bin;C:\hostedtoolcache\windows\Python\3.12.10\x64\Scripts;C:\hostedtoolcache\windows\Python\3.12.10\x64;C:\Program Files\OpenSSL\bin;C:\tools\kotlinc\bin;C:\hostedtoolcache\windows\Java_Temurin-Hotspot_jdk\17.0.21-100000002\x64\bin;C:\Program Files\ImageMagick-7.1.2-Q16-HDRI;C:\Program Files\Microsoft SDKs\Azure\CLI2\wbin;C:\ProgramData\kind;C:\ProgramData\Chocolatey\bin;C:\Windows\system32;C:\Windows;C:\Windows\System32\Wbem;C:\Windows\System32\WindowsPowerShell\v1.0\;C:\Windows\System32\OpenSSH\;C:\Program Files\WSL\;C:\Program Files\PowerShell\7\;C:\Program Files\Microsoft\Web Platform Installer\;C:\Program Files\Microsoft SQL Server\170\Tools\Binn\;C:\Program Files\Microsoft SQL Server\Client SDK\ODBC\170\Tools\Binn\;C:\Program Files\dotnet\;C:\Program Files (x86)\Windows Kits\10\Windows Performance Toolkit\;C:\Program Files (x86)\WiX Toolset v3.14\bin;C:\Program Files\Microsoft SQL Server\130\DTS\Binn\;C:\Program Files\Microsoft SQL Server\140\DTS\Binn\;C:\Program Files\Microsoft SQL Server\150\DTS\Binn\;C:\Program Files\Microsoft SQL Server\160\DTS\Binn\;C:\Program Files\Microsoft SQL Server\170\DTS\Binn\;C:\ProgramData\chocolatey\lib\pulumi\tools\Pulumi\bin;C:\Program Files\CMake\bin;C:\Strawberry\c\bin;C:\Strawberry\perl\site\bin;C:\Strawberry\perl\bin;C:\ProgramData\chocolatey\lib\maven\apache-maven-3.9.16\bin;C:\Program Files\Microsoft Service Fabric\bin\Fabric\Fabric.Code;C:\Program Files\Microsoft SDKs\Service Fabric\Tools\ServiceFabricLocalClusterManager;C:\Program Files\LLVM\bin;C:\Program Files (x86)\LLVM\bin;C:\Program Files\nodejs\;C:\Program Files\Git\cmd;C:\Program Files\Git\ucrt64\bin;C:\Program Files\Git\usr\bin;C:\Program Files\GitHub CLI\;c:\tools\php;C:\Program Files (x86)\sbt\bin;C:\Program Files\Amazon\AWSCLIV2\;C:\Program Files\Amazon\SessionManagerPlugin\bin\;C:\Program Files\Amazon\AWSSAMCLI\bin\;C:\Program Files\Microsoft SQL Server\130\Tools\Binn\;C:\Program Files\mongosh\;C:\Users\runneradmin\.dotnet\tools;C:\Users\runneradmin\.cargo\bin;C:\Users\runneradmin\AppData\Local\Microsoft\WindowsApps
+2026-12-23T23:29:29.1995903Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.15.3\x64
+2026-12-23T23:29:29.1996300Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.15.3\x64
+2026-12-23T23:29:29.1996693Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.15.3\x64
+2026-12-23T23:29:29.1997066Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.15.3\x64
+2026-12-23T23:29:29.1997366Z ##[endgroup]
+2026-12-23T23:38:37.8918969Z Source changed /mysection/mysectiontext2.txt
+2026-12-23T23:38:37.8919712Z Source changed /mysection/mysectiontext2.txt
+2026-12-23T23:38:37.8920324Z Source changed /hometext.txt
+2026-12-23T23:38:37.8920865Z Source changed /hometext2.txt
+2026-12-23T23:38:37.8921397Z Source changed /hometext2.txt
+2026-12-23T23:38:37.8922064Z Source changed /mysection/mysectionbundle/_index.md
+2026-12-23T23:38:37.8922915Z Source changed /mysection/mysectionbundlerenamed/index.md
+2026-12-23T23:38:37.8924335Z Source changed /mysection/mysectionbundlerenamed/mysectionbundlecontent.md
+2026-12-23T23:38:37.8925372Z Source changed /mysection/mysectionbundlerenamed/mysectionbundletext.txt
+2026-12-23T23:38:37.8926251Z Source changed /mysection/mysectionbundlerenamed/index.md
+2026-12-23T23:38:37.8927268Z Source changed /mysection/mysectionbundlerenamed/mysectionbundlecontent.md
+2026-12-23T23:38:37.8928411Z Source changed /mysection/mysectionbundlerenamed/mysectionbundletext.txt
+2026-12-23T23:38:37.8929273Z Source changed /mysection/_index.md
+2026-12-23T23:38:37.8929906Z Source changed /mysectionrenamed/_index.md
+2026-12-23T23:38:37.8930583Z Source changed /mysectionrenamed/mysectionbundle/index.md
+2026-12-23T23:38:37.8931494Z Source changed /mysectionrenamed/mysectionbundle/mysectionbundlecontent.md
+2026-12-23T23:38:37.8932465Z Source changed /mysectionrenamed/mysectionbundle/mysectionbundletext.txt
+2026-12-23T23:38:37.8933644Z Source changed /mysectionrenamed/mysectiontext.txt
+2026-12-23T23:38:37.8934374Z Source changed /mysectionrenamed/_index.md
+2026-12-23T23:38:37.8935228Z Source changed /mysectionrenamed/mysectionbundle/index.md
+2026-12-23T23:38:37.8936239Z Source changed /mysectionrenamed/mysectionbundle/mysectionbundlecontent.md
+2026-12-23T23:38:37.8937374Z Source changed /mysectionrenamed/mysectionbundle/mysectionbundletext.txt
+2026-12-23T23:38:37.8938355Z Source changed /mysectionrenamed/mysectiontext.txt
+2026-12-23T23:38:37.8938929Z Source changed /foo/_index.md
+2026-12-23T23:38:37.8939368Z Source changed /bar/p1.md
+2026-12-23T23:38:37.8939888Z Source changed /bar/p1.md
+2026-12-23T23:38:37.8940334Z Source changed /foo/p2.md
+2026-12-23T23:38:37.8940816Z Source changed /foo/p2.md
+2026-12-23T23:38:37.8941326Z Source changed /foo/p2.fr.md
+2026-12-23T23:38:37.8941847Z Source changed /foo/p2.fr.md
+2026-12-23T23:38:37.8942367Z Source changed /foo/p2.i.md
+2026-12-23T23:38:37.8942928Z Source changed /foo/p2.i.md
+2026-12-23T23:38:37.8943843Z Source changed /mysection/_index.md
+2026-12-23T23:38:37.8944509Z Source changed /mysectionrenamed/_index.md
+2026-12-23T23:38:37.8945270Z Source changed /mysectionrenamed/mysectionbundle/index.md
+2026-12-23T23:38:37.8946280Z Source changed /mysectionrenamed/mysectionbundle/mysectionbundlecontent.md
+2026-12-23T23:38:37.8947425Z Source changed /mysectionrenamed/mysectionbundle/mysectionbundletext.txt
+2026-12-23T23:38:37.8948385Z Source changed /mysectionrenamed/mysectiontext.txt
+2026-12-23T23:38:37.8949115Z Source changed /mysectionrenamed/_index.md
+2026-12-23T23:38:37.8949895Z Source changed /mysectionrenamed/mysectionbundle/index.md
+2026-12-23T23:38:37.8950890Z Source changed /mysectionrenamed/mysectionbundle/mysectionbundlecontent.md
+2026-12-23T23:38:37.8951997Z Source changed /mysectionrenamed/mysectionbundle/mysectionbundletext.txt
+2026-12-23T23:38:37.8952966Z Source changed /mysectionrenamed/mysectiontext.txt
+2026-12-23T23:38:37.8953734Z Source changed /mysection/mysectionbundle/index.md
+2026-12-23T23:38:37.8954492Z Source changed /mysection/mysectionbundle/index.md
+2026-12-23T23:38:37.8955124Z Source changed /p2.md
+2026-12-23T23:38:37.8955603Z Source changed /p2.md
+2026-12-23T23:38:37.8956135Z Source changed /test-test/index.md
+2026-12-23T23:38:37.8956777Z Source changed /test-test/index.md
+2026-12-23T23:38:37.8957345Z Template changed /single.html
+2026-12-23T23:38:37.8958162Z Template changed /_shortcodes/myshort.html
+2026-12-23T23:38:37.8958805Z Template changed /baseof.html
+2026-12-23T23:38:37.8959339Z Template changed /baseof.html
+2026-12-23T23:38:37.8959866Z Template changed /baseof.xml
+2026-12-23T23:38:37.8960424Z Template changed /baseof.xml
+2026-12-23T23:38:37.8960925Z Template changed /home.xml
+2026-12-23T23:38:37.8961411Z Template changed /home.xml
+2026-12-23T23:38:37.8961820Z Asset changed /mytext.txt
+2026-12-23T23:38:37.8962272Z Source changed /mysect/p1/index.md
+2026-12-23T23:38:37.8962883Z Source changed /mysect/p2/index.md
+2026-12-23T23:38:37.8963839Z Source changed /mysect/p3/index.md
+2026-12-23T23:38:37.8964469Z Source changed /mysect/sub/p4/index.md
+2026-12-23T23:38:37.8965100Z Source changed /translations/p7.nn.md
+2026-12-23T23:38:37.8976575Z Template changed /tags/list.html
+2026-12-23T23:38:37.8977107Z Asset changed /out/data.json
+2026-12-23T23:38:37.8977621Z Source changed /mytext.txt
+2026-12-23T23:38:37.8978163Z Asset changed /out/data.json
+2026-12-23T23:38:37.8978677Z Asset changed /out/data.json
+2026-12-23T23:38:37.8979190Z Source changed /mytext.txt
+2026-12-23T23:38:37.8979691Z Asset changed /out/data.json
+2026-12-23T23:38:37.8980199Z Asset changed /out/data.json
+2026-12-23T23:38:37.8980700Z Asset changed /_index.md
+2026-12-23T23:38:37.8981204Z Source changed /_index.md
+2026-12-23T23:38:37.8981744Z Asset changed /p1.md
+2026-12-23T23:38:37.8982238Z Source changed /p1.md
+2026-12-23T23:38:37.8982700Z Source changed /p3.md
+2026-12-23T23:38:37.8983153Z Source changed /p3.md
+2026-12-23T23:38:37.8983599Z Source changed /p1.md
+2026-12-23T23:38:37.8984422Z Source changed /p3.md
+2026-12-23T23:38:37.8985021Z Source changed /posts/tea-pots/_index.md
+2026-12-23T23:38:37.8985657Z Source changed /posts/tea-pots/one.md
+2026-12-23T23:38:37.8986300Z Source changed /posts/tea-pots/_index.md
+2026-12-23T23:38:37.8986870Z Source changed /p1.md
+2026-12-23T23:38:37.8987351Z Source changed /_index.md
+2026-12-23T23:38:37.8987921Z Template changed /_shortcodes/myhthml.html
+2026-12-23T23:38:37.8988431Z Source changed /second/p2.md
+2026-12-23T23:38:37.8988872Z Source changed /p1.md
+2026-12-23T23:38:37.8989322Z Source changed /p2.md
+2026-12-23T23:38:37.8989777Z Source changed /p3.md
+2026-12-23T23:38:37.8990383Z --- FAIL: TestRenderShortcodesWithHTML (0.02s)
+2026-12-23T23:38:37.8997101Z     rendershortcodes_test.go:374: 
+2026-12-23T23:38:37.8997741Z         error:
+2026-12-23T23:38:37.8998325Z           no substring match found
+2026-12-23T23:38:37.8998885Z         container:
+2026-12-23T23:38:37.9002273Z           "WARN  .RenderShortcodes detected inside HTML block in \"/content/p1.md\"; this may not be what you intended, see https://gohugo.io/methods/page/rendershortcodes/#usage\nYou can suppress this warning by adding the following to your project configuration:\nignoreLogs = ['warning-rendershortcodes-in-html']\n"
+2026-12-23T23:38:37.9005163Z         want:
+2026-12-23T23:38:37.9008586Z           "WARN  .RenderShortcodes detected inside HTML block in \"/content/p1.md\"; this may not be what you intended, see https://gohugo.io/methods/page/rendershortcodes/#limitations\nYou can suppress this warning by adding the following to your project configuration:\nignoreLogs = ['warning-rendershortcodes-in-html']"
+2026-12-23T23:38:37.9010884Z         stack:
+2026-12-23T23:38:37.9011750Z           D:/a/hugo/hugo/hugolib/integrationtest_builder.go:402
+2026-12-23T23:38:37.9012688Z             s.Assert(s.lastBuildLog, check, el)
+2026-12-23T23:38:37.9013657Z           D:/a/hugo/hugo/hugolib/rendershortcodes_test.go:374
+2026-12-23T23:38:37.9017909Z             b.AssertLogContains(filepath.ToSlash("WARN  .RenderShortcodes detected inside HTML block in \"/content/p1.md\"; this may not be what you intended, see https://gohugo.io/methods/page/rendershortcodes/#limitations\nYou can suppress this warning by adding the following to your project configuration:\nignoreLogs = ['warning-rendershortcodes-in-html']"))
+2026-12-23T23:38:37.9020449Z         
+2026-12-23T23:38:37.9020957Z Source changed /mysection/_index.md
+2026-12-23T23:38:37.9021613Z Template changed /_shortcodes/myshort.html
+2026-12-23T23:38:37.9022219Z Source changed /p2.md
+2026-12-23T23:38:37.9023371Z INFO  build:  step process substep collect files 2 files_total 2 pagesources_total 2 resourcesources_total 0 duration 0s
+2026-12-23T23:38:37.9024498Z INFO  build:  step process duration 0s
+2026-12-23T23:38:37.9025389Z INFO  build:  step assemble duration 0s
+2026-12-23T23:38:37.9026446Z INFO  build:  step render substep pages site [en v1.0.0 guest] outputFormat html duration 0s
+2026-12-23T23:38:37.9027485Z INFO  build:  step render pages 3 content 2 duration 0s
+2026-12-23T23:38:37.9028277Z INFO  build:  step render deferred count 0 duration 0s
+2026-12-23T23:38:37.9028988Z INFO  build:  step postProcess duration 0s
+2026-12-23T23:38:37.9029914Z INFO  build:  duration 0s
+2026-12-23T23:38:37.9030223Z 
+2026-12-23T23:38:37.9030523Z Source changed /docs/_index.md
+2026-12-23T23:38:37.9031681Z DEBUG cachebuster: Matching "content/docs/_index.md" with source "(postcss|tailwind)\\.config\\.(js|mjs|cjs)": no match
+2026-12-23T23:38:37.9032986Z DEBUG Direct dependencies of "/docs" (*hugolib.pageState /docshtml) =>
+2026-12-23T23:38:37.9045311Z Source changed /c.md
+2026-12-23T23:38:37.9045666Z Source changed /objects/_index.md
+2026-12-23T23:38:37.9045994Z Source changed /_index.en.md
+2026-12-23T23:38:37.9046495Z Source changed /p1.nn.md
+2026-12-23T23:38:37.9046876Z Template added /_shortcodes/year.html
+2026-12-23T23:38:37.9047258Z Template added /_shortcodes/year.html
+2026-12-23T23:38:37.9047809Z Source changed /p1.md
+2026-12-23T23:38:37.9048192Z Source changed /mybundle/resource.txt
+2026-12-23T23:38:37.9048523Z Source changed /p1.md
+2026-12-23T23:38:37.9048807Z Source changed /p1.md
+2026-12-23T23:38:37.9049094Z Source changed /_index.md
+2026-12-23T23:38:37.9049399Z Source changed /p1/index.md
+2026-12-23T23:38:37.9049721Z Source changed /p2.md
+2026-12-23T23:38:37.9050024Z Source changed /p2.md
+2026-12-23T23:38:37.9050340Z Template changed /_partials/mypartial.html
+2026-12-23T23:38:37.9050731Z Template changed /_partials/mytemplate.html
+2026-12-23T23:38:37.9051094Z Template changed /baseof.html
+2026-12-23T23:38:37.9051409Z Template changed /all.html
+2026-12-23T23:38:37.9051713Z Source changed /p1nn/index.md
+2026-12-23T23:38:37.9052024Z i18n changed /en.toml
+2026-12-23T23:38:37.9052352Z Template changed /index.searchindex.txt
+2026-12-23T23:38:37.9052692Z Source changed /_index.md
+2026-12-23T23:38:37.9052984Z Source changed /p1/index.nn.md
+2026-12-23T23:38:37.9053480Z Source changed /p1/f1.nn.txt
+2026-12-23T23:38:37.9053828Z Source changed /p1/b.nn.md
+2026-12-23T23:38:37.9054120Z Source changed /main.js
+2026-12-23T23:38:37.9054412Z Asset changed /js/lib/foo.js
+2026-12-23T23:38:37.9054710Z Source changed /foo.js
+2026-12-23T23:38:37.9054993Z Asset changed /js/main.js
+2026-12-23T23:38:37.9055457Z Asset changed /js/main.js
+2026-12-23T23:38:37.9055788Z Data changed /mydata.yaml
+2026-12-23T23:38:37.9056123Z Source changed /mysection/_index.md
+2026-12-23T23:38:37.9056453Z Source changed /p2/index.md
+2026-12-23T23:38:37.9056758Z Source changed /p3/index.md
+2026-12-23T23:38:37.9057034Z Asset changed /main.css
+2026-12-23T23:38:37.9057350Z Source changed /mysection/_index.md
+2026-12-23T23:38:37.9057726Z Source changed /mysection/p2.md
+2026-12-23T23:38:37.9058021Z Source changed /_index.md
+2026-12-23T23:38:37.9058341Z Source changed /mysection/p1.md
+2026-12-23T23:38:37.9058652Z Source changed /_index.md
+2026-12-23T23:38:37.9059017Z Source changed /s/p7.md
+2026-12-23T23:38:37.9059807Z Template added /baseof.html.tmp.1234
+2026-12-23T23:38:37.9060234Z Template changed /baseof.html
+2026-12-23T23:38:37.9060588Z Template added /baseof.html.tmp.1234
+2026-12-23T23:38:37.9060935Z Template changed /baseof.html
+2026-12-23T23:38:37.9061285Z Template added /baseof.html.tmp.1234
+2026-12-23T23:38:37.9061668Z Template changed /_markup/render-link.html
+2026-12-23T23:38:37.9062026Z Template changed /baseof.html
+2026-12-23T23:56:28.7324928Z ok  	github.com/gohugoio/hugo/tpl/tplimpl	8.759s
+2026-12-23T23:56:28.7326175Z ?   	github.com/gohugoio/hugo/tpl/tplimplinit	[no test files]
+2026-12-23T23:56:28.7326709Z ok  	github.com/gohugoio/hugo/tpl/transform	6.466s
+2026-12-23T23:56:28.7327155Z ok  	github.com/gohugoio/hugo/tpl/urls	0.186s
+2026-12-23T23:56:28.7327602Z ok  	github.com/gohugoio/hugo/transform	0.062s
+2026-12-23T23:56:28.7328175Z ok  	github.com/gohugoio/hugo/transform/livereloadinject	0.072s
+2026-12-23T23:56:28.7328721Z ok  	github.com/gohugoio/hugo/transform/metainject	0.140s
+2026-12-23T23:56:28.7329229Z ok  	github.com/gohugoio/hugo/transform/urlreplacers	0.257s
+2026-12-23T23:56:28.7329709Z ?   	github.com/gohugoio/hugo/watcher	[no test files]
+2026-12-23T23:56:29.0538151Z ok  	github.com/gohugoio/hugo/watcher/filenotify	0.330s
+2026-12-23T23:56:29.0538582Z FAIL
+2026-12-23T23:56:31.1778017Z Error: running "go test -p=2 ./... -tags none" failed with exit code 1
+2026-12-23T23:56:32.0604097Z ##[error]Process completed with exit code 1.
+2026-12-23T23:56:32.2043092Z ##[group]Run Get-PSDrive -PSProvider FileSystem
+2026-12-23T23:56:32.2043969Z [36;1mGet-PSDrive -PSProvider FileSystem[0m
+2026-12-23T23:56:32.2263064Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-23T23:56:32.2263477Z env:
+2026-12-23T23:56:32.2263750Z   GOPROXY: https://proxy.golang.org
+2026-12-23T23:56:32.2264862Z   GO111MODULE: on
+2026-12-23T23:56:32.2265117Z   SASS_VERSION: 1.80.3
+2026-12-23T23:56:32.2265531Z   DART_SASS_SHA_LINUX: 7c933edbad0a7d389192c5b79393485c088bd2c4398e32f5754c32af006a9ffd
+2026-12-23T23:56:32.2266193Z   DART_SASS_SHA_MACOS: 79e060b0e131c3bb3c16926bafc371dc33feab122bfa8c01aa337a072097967b
+2026-12-23T23:56:32.2266834Z   DART_SASS_SHA_WINDOWS: 0bc4708b37cd1bac4740e83ac5e3176e66b774f77fd5dd364da5b5cfc9bfb469
+2026-12-23T23:56:32.2267308Z   GOCACHE: D:\a\_temp\gocache
+2026-12-23T23:56:32.2267602Z   GOMODCACHE: D:\a\_temp\gomodcache
+2026-12-23T23:56:32.2299747Z ##[endgroup]
+2026-12-23T23:56:35.9768388Z /github/runner_temp/git-credentials-301262d8-96f1-4569-bf12-36e90268f8c2.config
+2026-12-23T23:56:35.9813943Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-301262d8\-96f1\-4569\-bf12\-36e90268f8c2\.config
+2026-12-23T23:56:36.0207871Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-23T23:56:36.7440501Z Removing credentials config 'D:\a\_temp\git-credentials-301262d8-96f1-4569-bf12-36e90268f8c2.config'
+2026-12-23T23:56:36.7684324Z Cleaning up orphan processes

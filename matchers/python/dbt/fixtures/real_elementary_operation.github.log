@@ -1,0 +1,83 @@
+﻿2026-12-24T03:03:58.9064029Z Current runner version: '2.338.2'
+2026-12-24T03:03:58.9102367Z ##[group]Runner Image Provisioner
+2026-12-24T03:03:58.9103970Z Hosted Compute Agent
+2026-12-24T03:03:58.9105030Z Version: 20261207.648
+2026-12-24T03:03:58.9106314Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+2026-12-24T03:03:58.9107630Z Build Date: 2026-12-07T12:11:09Z
+2026-12-24T03:03:58.9108975Z Worker ID: {191d78c2-a573-491b-afa1-786e64344e43}
+2026-12-24T03:03:58.9110487Z Region: eastus
+2026-12-24T03:03:58.9111609Z Cloud: Azure
+2026-12-24T03:03:58.9112604Z ##[endgroup]
+2026-12-24T03:03:58.9115139Z ##[group]Operating System
+2026-12-24T03:03:58.9116520Z Ubuntu
+2026-12-24T03:03:58.9117534Z 26.04.1
+2026-12-24T03:03:58.9118770Z LTS
+2026-12-24T03:04:20.6553685Z [0m03:04:20  Up to date!
+2026-12-24T03:04:20.9689551Z ##[group]Run ln -sfn /home/runner/work/elementary/elementary/dbt-data-reliability /home/runner/work/elementary/elementary/dbt-data-reliability/integration_tests/dbt_project/dbt_packages/elementary
+2026-12-24T03:04:20.9691332Z [36;1mln -sfn /home/runner/work/elementary/elementary/dbt-data-reliability /home/runner/work/elementary/elementary/dbt-data-reliability/integration_tests/dbt_project/dbt_packages/elementary[0m
+2026-12-24T03:04:20.9728455Z shell: /usr/bin/bash -e {0}
+2026-12-24T03:04:20.9728705Z env:
+2026-12-24T03:04:20.9729089Z   TESTS_DIR: /home/runner/work/elementary/elementary/dbt-data-reliability/integration_tests
+2026-12-24T03:04:20.9729638Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-24T03:04:20.9730430Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-12-24T03:04:20.9730890Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-24T03:04:20.9731317Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-24T03:04:20.9731724Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-24T03:04:20.9732136Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-12-24T03:04:20.9732470Z ##[endgroup]
+2026-12-24T03:04:20.9850764Z ##[group]Run if ! [[ "$MAX_AGE_HOURS" =~ ^[0-9]+$ ]]; then
+2026-12-24T03:04:20.9851197Z [36;1mif ! [[ "$MAX_AGE_HOURS" =~ ^[0-9]+$ ]]; then[0m
+2026-12-24T03:04:20.9851602Z [36;1m  echo "::error::max-age-hours must be a non-negative integer"[0m
+2026-12-24T03:04:20.9851962Z [36;1m  exit 1[0m
+2026-12-24T03:04:20.9852168Z [36;1mfi[0m
+2026-12-24T03:04:20.9852486Z [36;1mARGS=$(printf '{"prefixes":["py_"],"max_age_hours":%s}' "$MAX_AGE_HOURS")[0m
+2026-12-24T03:04:20.9852943Z [36;1mdbt run-operation drop_stale_ci_schemas \[0m
+2026-12-24T03:04:20.9853267Z [36;1m  --args "$ARGS" \[0m
+2026-12-24T03:04:20.9853510Z [36;1m  -t "snowflake"[0m
+2026-12-24T03:04:20.9886671Z shell: /usr/bin/bash -e {0}
+2026-12-24T03:04:20.9886920Z env:
+2026-12-24T03:04:20.9887304Z   TESTS_DIR: /home/runner/work/elementary/elementary/dbt-data-reliability/integration_tests
+2026-12-24T03:04:20.9887828Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-24T03:04:20.9888296Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-12-24T03:04:20.9888726Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-24T03:04:20.9889111Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-24T03:04:20.9889497Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-24T03:04:20.9889889Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-12-24T03:04:20.9890529Z   MAX_AGE_HOURS: 24
+2026-12-24T03:04:20.9890743Z ##[endgroup]
+2026-12-24T03:04:22.5635619Z [0m03:04:22  Running with dbt=1.12.8
+2026-12-24T03:04:23.0653033Z [0m03:04:23  Registered adapter: snowflake=1.12.6
+2026-12-24T03:04:23.1940150Z [0m03:04:23  Unable to do partial parsing because saved manifest not found. Starting full parse.
+2026-12-24T03:04:28.3530277Z [0m03:04:28  [[33mWARNING[0m]: Configuration paths exist in your dbt_project.yml file which do not apply to any resources.
+2026-12-24T03:04:28.3531339Z There are 1 unused configuration paths:
+2026-12-24T03:04:28.3531892Z - models.elementary_tests.tmp
+2026-12-24T03:04:28.6187775Z [0m03:04:28  Found 37 models, 2 seeds, 2 operations, 2 data tests, 3 sources, 2 exposures, 1774 macros
+2026-12-24T03:04:28.6575052Z [0m03:04:28  [[31mERROR[0m]: Encountered an error while running operation: Database Error
+2026-12-24T03:04:28.6576586Z   000007: Configuration error: Configuration validation failed (1 issue(s)): password: Missing required parameter 'password' for password authentication
+2026-12-24T03:04:29.4378686Z ##[error]Process completed with exit code 1.
+2026-12-24T03:04:29.4517390Z Post job cleanup.
+2026-12-24T03:04:29.5365136Z [command]/usr/bin/git version
+2026-12-24T03:04:29.5404996Z git version 2.56.1
+2026-12-24T03:04:29.5444541Z Temporarily overriding HOME='/home/runner/work/_temp/9a6e4bca-0f5c-4659-8fdc-47905bfde885' before making global git config changes
+2026-12-24T03:04:29.5446000Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-24T03:04:29.5449749Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/elementary/elementary/dbt-data-reliability
+2026-12-24T03:04:29.5482166Z Removing SSH command configuration
+2026-12-24T03:04:29.5489765Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-24T03:04:29.5525657Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-24T03:04:29.5803277Z Removing HTTP extra header
+2026-12-24T03:04:29.5808073Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-24T03:04:29.5843801Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-24T03:04:29.6116178Z Removing includeIf entries pointing to credentials config files
+2026-12-24T03:04:29.6196573Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/elementary/elementary/dbt-data-reliability/.git.path /home/runner/work/_temp/git-credentials-0cba329a-3929-4eac-a880-5a1324d22ef7.config
+2026-12-24T03:04:29.6234805Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/elementary/elementary/dbt-data-reliability/.git/worktrees/*.path
+2026-12-24T03:04:29.6257996Z /home/runner/work/_temp/git-credentials-0cba329a-3929-4eac-a880-5a1324d22ef7.config
+2026-12-24T03:04:29.6286632Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/elementary/elementary/dbt-data-reliability/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-0cba329a-3929-4eac-a880-5a1324d22ef7.config
+2026-12-24T03:04:29.6306822Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/dbt-data-reliability/.git.path
+2026-12-24T03:04:29.6329504Z /github/runner_temp/git-credentials-0cba329a-3929-4eac-a880-5a1324d22ef7.config
+2026-12-24T03:04:29.6339243Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/dbt-data-reliability/.git.path /github/runner_temp/git-credentials-0cba329a-3929-4eac-a880-5a1324d22ef7.config
+2026-12-24T03:04:29.6372818Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/dbt-data-reliability/.git/worktrees/*.path
+2026-12-24T03:04:29.6401567Z /github/runner_temp/git-credentials-0cba329a-3929-4eac-a880-5a1324d22ef7.config
+2026-12-24T03:04:29.6409771Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/dbt-data-reliability/.git/worktrees/*.path /github/runner_temp/git-credentials-0cba329a-3929-4eac-a880-5a1324d22ef7.config
+2026-12-24T03:04:29.6444371Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-24T03:04:29.6714006Z Removing credentials config '/home/runner/work/_temp/git-credentials-0cba329a-3929-4eac-a880-5a1324d22ef7.config'
+2026-12-24T03:04:29.6861710Z Cleaning up orphan processes

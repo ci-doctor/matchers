@@ -7,11 +7,22 @@ outputs:
     description: >-
       A jest test failure - the bullet header names the test, and the diff below it shows
       expected against received.
-    match: {regex: '^\s*●|^FAIL\s+\S+\.(test|spec)\.[jt]sx?\b'}
-    window:
-      until: {regex: '^Tests:'}
-      max_lines: 500
-      condense: {regex: '^\s*(● |Expected|Received|> +\d+ \||at .*:\d+:\d+\)?$|[\w.]*(Error|Exception):)|^(FAIL |Tests:|Test Suites:)'}
+    variants:
+      test:
+        match:
+          all:
+            - regex: '^  ● \S|^\s?FAIL\s+(\S+\s+){0,2}\S+\.[cm]?[jt]sx?( \(.+\))?$'
+            - not: {regex: '^  ● Console$'}
+        window:
+          until: {regex: '^(PASS |Tests:)'}
+          max_lines: 500
+          condense: {regex: '^\s*(● |Expected|Received|> +\d+ \||at .*:\d+:\d+\)?$|[\w.]*(Error|Exception):)|^\s?FAIL |^(Tests:|Test Suites:)'}
+      summary:
+        match:
+          all:
+            - regex: '^Test Suites:\s+\d+ failed'
+            - not: {preceded_by: {regex: '^Charts:', within: 2}}
+        window: {after: 1}
   coverage:
     role: gate
     description: >-

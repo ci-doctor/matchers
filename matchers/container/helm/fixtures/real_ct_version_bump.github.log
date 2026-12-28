@@ -1,0 +1,335 @@
+2026-12-23T22:59:39.6462703Z Current runner version: '2.338.2'
+2026-12-23T22:59:39.6480327Z ##[group]Runner Image Provisioner
+2026-12-23T22:59:39.6481056Z Hosted Compute Agent
+2026-12-23T22:59:39.6481409Z Version: 20261207.648
+2026-12-23T22:59:39.6481858Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+2026-12-23T22:59:39.6482306Z Build Date: 2026-12-07T12:11:09Z
+2026-12-23T22:59:39.6482716Z Worker ID: {cc36b375-6281-4ecd-9b8c-e9def2271df6}
+2026-12-23T22:59:39.6483168Z Region: eastus2
+2026-12-23T22:59:39.6483502Z Cloud: Azure
+2026-12-23T22:59:39.6483908Z ##[endgroup]
+2026-12-23T22:59:39.6484705Z ##[group]Operating System
+2026-12-23T22:59:39.6485066Z Ubuntu
+2026-12-23T22:59:39.6485416Z 26.04.1
+2026-12-23T22:59:39.6485726Z LTS
+2026-12-23T22:59:39.6486061Z ##[endgroup]
+2026-12-23T22:59:39.6486434Z ##[group]Runner Image
+2026-12-23T22:59:39.6486789Z Image: ubuntu-26.04
+2026-12-23T22:59:39.6487149Z Version: 20261214.36.1
+2026-12-23T22:59:39.6487954Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261214.36/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-23T22:59:39.6488829Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261214.36
+2026-12-23T22:59:39.6489568Z ##[endgroup]
+2026-12-23T22:59:39.6490270Z ##[group]GITHUB_TOKEN Permissions
+2026-12-23T22:59:39.6491651Z Contents: read
+2026-12-23T22:59:39.6492034Z Metadata: read
+2026-12-23T22:59:39.6492405Z ##[endgroup]
+2026-12-23T22:59:41.0528194Z Complete job name: lint-chart
+2026-12-23T22:59:41.1422944Z ##[group]Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+2026-12-23T22:59:41.1437031Z ##[endgroup]
+2026-12-23T22:59:41.2249358Z ##[endgroup]
+2026-12-23T22:59:41.2319890Z ##[endgroup]
+2026-12-23T22:59:41.2479005Z ##[endgroup]
+2026-12-23T22:59:41.2523195Z ##[endgroup]
+2026-12-23T22:59:41.3743034Z ##[endgroup]
+2026-12-23T22:59:45.0743596Z ##[endgroup]
+2026-12-23T22:59:45.0743958Z ##[endgroup]
+2026-12-23T22:59:45.0920890Z ##[endgroup]
+2026-12-23T22:59:45.1253294Z ##[group]Run actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97
+2026-12-23T22:59:45.1255305Z ##[endgroup]
+2026-12-23T22:59:45.2159460Z ##[endgroup]
+2026-12-23T22:59:45.2313454Z ##[group]Run helm/chart-testing-action@720270857a28afd41e2426521a7801db09e9b510
+2026-12-23T22:59:45.2319799Z ##[endgroup]
+2026-12-23T22:59:45.2549951Z ##[group]Run sigstore/cosign-installer@6f9f17788090df1f26f669e9d70d6ae9567deba6
+2026-12-23T22:59:45.2553667Z ##[endgroup]
+2026-12-23T22:59:45.2603406Z ##[group]Run #!/bin/bash
+2026-12-23T22:59:45.2648719Z [36;1m  log_info "Custom cosign version '${input_cosign_release}' requested"[0m
+2026-12-23T22:59:45.2648960Z [36;1melse[0m
+2026-12-23T22:59:45.2649318Z [36;1m  log_error "Unable to validate requested cosign version: '${input_cosign_release}'"[0m
+2026-12-23T22:59:45.2649588Z [36;1m  exit 1[0m
+2026-12-23T22:59:45.2649733Z [36;1mfi[0m
+2026-12-23T22:59:45.2649876Z [36;1m[0m
+2026-12-23T22:59:45.2650022Z [36;1m# Download custom cosign[0m
+2026-12-23T22:59:45.2650512Z [36;1mlog_info "Downloading platform-specific version '${input_cosign_release}' of cosign...\n      https://github.com/sigstore/cosign/releases/download/${input_cosign_release}/${desired_cosign_filename}"[0m
+2026-12-23T22:59:45.2651373Z [36;1m$SUDO curl --retry "${CURL_RETRIES}" -fsSL "https://github.com/sigstore/cosign/releases/download/${input_cosign_release}/${desired_cosign_filename}" -o "cosign_${input_cosign_release}"[0m
+2026-12-23T22:59:45.2651876Z [36;1mshaCustom=$(shaprog "cosign_${input_cosign_release}");[0m
+2026-12-23T22:59:45.2652100Z [36;1m[0m
+2026-12-23T22:59:45.2652261Z [36;1m# same hash means it is the same release[0m
+2026-12-23T22:59:45.2652485Z [36;1mif [[ "$shaCustom" != "$shaBootstrap" ]]; then[0m
+2026-12-23T22:59:45.2652967Z [36;1m  log_info "Downloading cosign public key '${input_cosign_release}' of cosign...\n    https://raw.githubusercontent.com/sigstore/cosign/${input_cosign_release}/release/release-cosign.pub"[0m
+2026-12-23T22:59:45.2653690Z [36;1m  RELEASE_COSIGN_PUB_KEY=https://raw.githubusercontent.com/sigstore/cosign/${input_cosign_release}/release/release-cosign.pub[0m
+2026-12-23T22:59:45.2654163Z [36;1m  RELEASE_COSIGN_PUB_KEY_SHA='f4cea466e5e887a45da5031757fa1d32655d83420639dc1758749b744179f126'[0m
+2026-12-23T22:59:45.2654451Z [36;1m[0m
+2026-12-23T22:59:45.2654642Z [36;1m  log_info "Verifying public key matches expected value"[0m
+2026-12-23T22:59:45.2654957Z [36;1m  $SUDO curl --retry "${CURL_RETRIES}" -fsSL "$RELEASE_COSIGN_PUB_KEY" -o public.key[0m
+2026-12-23T22:59:45.2655244Z [36;1m  sha_fetched_key=$(shaprog public.key)[0m
+2026-12-23T22:59:45.2655498Z [36;1m  if [[ "$sha_fetched_key" != "$RELEASE_COSIGN_PUB_KEY_SHA" ]]; then[0m
+2026-12-23T22:59:45.2655797Z [36;1m    log_error "Fetched public key does not match expected digest, exiting"[0m
+2026-12-23T22:59:45.2656048Z [36;1m    exit 1[0m
+2026-12-23T22:59:45.2656197Z [36;1m  fi[0m
+2026-12-23T22:59:45.2656337Z [36;1m[0m
+2026-12-23T22:59:45.2656501Z [36;1m  if is_version_ge "3.0.1" "$version_num"; then[0m
+2026-12-23T22:59:45.2656773Z [36;1m    # we're trying to get something greater than or equal to v3.0.1[0m
+2026-12-23T22:59:45.2657078Z [36;1m    keyless_signature_file=${desired_cosign_filename}.sigstore.json[0m
+2026-12-23T22:59:45.2657705Z [36;1m    log_info "Downloading keyless verification bundle for platform-specific '${input_cosign_release}' of cosign...\n      https://github.com/sigstore/cosign/releases/download/${input_cosign_release}/${keyless_signature_file}"[0m
+2026-12-23T22:59:45.2658459Z [36;1m    $SUDO curl --retry "${CURL_RETRIES}" -fsSLO "https://github.com/sigstore/cosign/releases/download/${input_cosign_release}/${keyless_signature_file}"[0m
+2026-12-23T22:59:45.2658847Z [36;1m[0m
+2026-12-23T22:59:45.2659167Z [36;1m    log_info "Using bootstrap cosign to verify keyless signature of desired cosign version"[0m
+2026-12-23T22:59:45.2659848Z [36;1m    "./${cosign_executable_name}" verify-blob --certificate-identity=user@example.com --certificate-oidc-issuer=https://accounts.google.com --bundle "${keyless_signature_file}" "cosign_${input_cosign_release}"[0m
+2026-12-23T22:59:45.2660429Z [36;1m[0m
+2026-12-23T22:59:45.2660602Z [36;1m    if is_version_ge "3.0.3" "$version_num"; then[0m
+2026-12-23T22:59:45.2660874Z [36;1m      # we're trying to get something greater than or equal to v3.0.3[0m
+2026-12-23T22:59:45.2661201Z [36;1m      kms_signature_file=${desired_cosign_filename}-kms.sigstore.json[0m
+2026-12-23T22:59:45.2661779Z [36;1m      log_info "Downloading KMS verification bundle for platform-specific '${input_cosign_release}' of cosign...\n      https://github.com/sigstore/cosign/releases/download/${input_cosign_release}/${kms_signature_file}"[0m
+2026-12-23T22:59:45.2662499Z [36;1m      $SUDO curl --retry "${CURL_RETRIES}" -fsSLO "https://github.com/sigstore/cosign/releases/download/${input_cosign_release}/${kms_signature_file}"[0m
+2026-12-23T22:59:45.2662887Z [36;1m[0m
+2026-12-23T22:59:45.2663120Z [36;1m      log_info "Using bootstrap cosign to verify signature of desired cosign version"[0m
+2026-12-23T22:59:45.2663559Z [36;1m      "./${cosign_executable_name}" verify-blob --key public.key --bundle "${kms_signature_file}" "cosign_${input_cosign_release}"[0m
+2026-12-23T22:59:45.2663901Z [36;1m    fi[0m
+2026-12-23T22:59:45.2664143Z [36;1m  else[0m
+2026-12-23T22:59:45.2664327Z [36;1m    signature_file=${desired_cosign_filename}.sig[0m
+2026-12-23T22:59:45.2664859Z [36;1m    log_info "Downloading detached signature for platform-specific '${input_cosign_release}' of cosign...\n      https://github.com/sigstore/cosign/releases/download/${input_cosign_release}/${signature_file}"[0m
+2026-12-23T22:59:45.2665553Z [36;1m    $SUDO curl --retry "${CURL_RETRIES}" -fsSLO "https://github.com/sigstore/cosign/releases/download/${input_cosign_release}/${signature_file}"[0m
+2026-12-23T22:59:45.2665924Z [36;1m[0m
+2026-12-23T22:59:45.2666154Z [36;1m    log_info "Using bootstrap cosign to verify signature of desired cosign version"[0m
+2026-12-23T22:59:45.2666686Z [36;1m    "./${cosign_executable_name}" verify-blob --key public.key --signature "${signature_file}" "cosign_${input_cosign_release}"[0m
+2026-12-23T22:59:45.2667036Z [36;1m  fi[0m
+2026-12-23T22:59:45.2667178Z [36;1m[0m
+2026-12-23T22:59:45.2667336Z [36;1m  $SUDO rm "${cosign_executable_name}"[0m
+2026-12-23T22:59:45.2667596Z [36;1m  $SUDO mv "cosign_${input_cosign_release}" "${cosign_executable_name}"[0m
+2026-12-23T22:59:45.2667869Z [36;1m  $SUDO chmod +x "${cosign_executable_name}"[0m
+2026-12-23T22:59:45.2668086Z [36;1m  log_info "Installation complete!"[0m
+2026-12-23T22:59:45.2668273Z [36;1mfi[0m
+2026-12-23T22:59:45.2761454Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-23T22:59:45.2761768Z env:
+2026-12-23T22:59:45.2761995Z   pythonLocation: /opt/hostedtoolcache/Python/3.14.11/x64
+2026-12-23T22:59:45.2762319Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.14.11/x64/lib/pkgconfig
+2026-12-23T22:59:45.2762635Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.14.11/x64
+2026-12-23T22:59:45.2762944Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.14.11/x64
+2026-12-23T22:59:45.2763229Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.14.11/x64
+2026-12-23T22:59:45.2763521Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.14.11/x64/lib
+2026-12-23T22:59:45.2763797Z   input_cosign_release: v3.0.6
+2026-12-23T22:59:45.2763985Z   input_install_dir: $HOME/.cosign
+2026-12-23T22:59:45.2764180Z   input_use_sudo: false
+2026-12-23T22:59:45.2764356Z   runner_arch: X64
+2026-12-23T22:59:45.2764524Z   runner_os: Linux
+2026-12-23T22:59:45.2764694Z ##[endgroup]
+2026-12-23T22:59:45.2966604Z [1;32mINFO[0m: Downloading bootstrap version 'v3.0.6' of cosign to verify version to be installed...
+2026-12-23T22:59:45.2967463Z       https://github.com/sigstore/cosign/releases/download/v3.0.6/cosign-linux-amd64
+2026-12-23T22:59:46.2243952Z [1;32mINFO[0m: bootstrap version successfully verified and matches requested version so nothing else to do
+2026-12-23T22:59:46.2255691Z ##[end-action id=__helm_chart-testing-action.__sigstore_cosign-installer.__run;outcome=success;conclusion=success;duration_ms=969]
+2026-12-23T22:59:46.2259644Z ##[start-action display=Run envsubst <<<"${input_install_dir}" >> "$GITHUB_PATH";id=__helm_chart-testing-action.__sigstore_cosign-installer.__run_2]
+2026-12-23T22:59:46.2311564Z ##[group]Run envsubst <<<"${input_install_dir}" >> "$GITHUB_PATH"
+2026-12-23T22:59:46.2311841Z [36;1menvsubst <<<"${input_install_dir}" >> "$GITHUB_PATH"[0m
+2026-12-23T22:59:46.2345772Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-23T22:59:46.2346005Z env:
+2026-12-23T22:59:46.2346183Z   pythonLocation: /opt/hostedtoolcache/Python/3.14.11/x64
+2026-12-23T22:59:46.2346433Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.14.11/x64/lib/pkgconfig
+2026-12-23T22:59:46.2346679Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.14.11/x64
+2026-12-23T22:59:46.2346902Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.14.11/x64
+2026-12-23T22:59:46.2347159Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.14.11/x64
+2026-12-23T22:59:46.2347409Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.14.11/x64/lib
+2026-12-23T22:59:46.2347609Z   input_install_dir: $HOME/.cosign
+2026-12-23T22:59:46.2347756Z ##[endgroup]
+2026-12-23T22:59:46.2457319Z ##[end-action id=__helm_chart-testing-action.__sigstore_cosign-installer.__run_2;outcome=success;conclusion=success;duration_ms=19]
+2026-12-23T22:59:46.2461618Z ##[start-action display=Run $install_dir = $ExecutionContext.InvokeCommand.ExpandString("${env:input_install_dir}");id=__helm_chart-testing-action.__sigstore_cosign-installer.__run_3]
+2026-12-23T22:59:46.2467786Z ##[end-action id=__helm_chart-testing-action.__sigstore_cosign-installer.__run_3;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-12-23T22:59:46.2478695Z ##[end-action id=__helm_chart-testing-action.__sigstore_cosign-installer;outcome=success;conclusion=success;duration_ms=1011]
+2026-12-23T22:59:46.2481100Z ##[start-action display=Run astral-sh/setup-uv@c18668ad3cf93ea998bef934396af7bb5c839dc7;id=__helm_chart-testing-action.__astral-sh_setup-uv]
+2026-12-23T22:59:46.2625490Z ##[group]Run astral-sh/setup-uv@c18668ad3cf93ea998bef934396af7bb5c839dc7
+2026-12-23T22:59:46.2625731Z with:
+2026-12-23T22:59:46.2625846Z   version: latest
+2026-12-23T22:59:46.2627534Z   github-token: ***
+2026-12-23T22:59:46.2627674Z   activate-environment: false
+2026-12-23T22:59:46.2627825Z   no-project: false
+2026-12-23T22:59:46.2627994Z   working-directory: /home/runner/work/helm-charts/helm-charts
+2026-12-23T22:59:46.2628195Z   enable-cache: auto
+2026-12-23T22:59:46.2628511Z   cache-dependency-glob: **/*requirements*.txt
+**/*requirements*.in
+**/*constraints*.txt
+**/*constraints*.in
+**/pyproject.toml
+**/uv.lock
+**/*.py.lock
+
+2026-12-23T22:59:46.2628845Z   restore-cache: true
+2026-12-23T22:59:46.2628969Z   save-cache: auto
+2026-12-23T22:59:46.2629209Z   prune-cache: false
+2026-12-23T22:59:46.2629332Z   cache-python: false
+2026-12-23T22:59:46.2629470Z   ignore-nothing-to-cache: false
+2026-12-23T22:59:46.2629642Z   ignore-empty-workdir: false
+2026-12-23T22:59:46.2629796Z   download-from-astral-mirror: true
+2026-12-23T22:59:46.2629956Z   add-problem-matchers: true
+2026-12-23T22:59:46.2630092Z   quiet: false
+2026-12-23T22:59:46.2630214Z   resolution-strategy: highest
+2026-12-23T22:59:46.2630361Z env:
+2026-12-23T22:59:46.2630511Z   pythonLocation: /opt/hostedtoolcache/Python/3.14.11/x64
+2026-12-23T22:59:46.2630753Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.14.11/x64/lib/pkgconfig
+2026-12-23T22:59:46.2630992Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.14.11/x64
+2026-12-23T22:59:46.2631208Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.14.11/x64
+2026-12-23T22:59:46.2631428Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.14.11/x64
+2026-12-23T22:59:46.2631645Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.14.11/x64/lib
+2026-12-23T22:59:46.2631828Z ##[endgroup]
+2026-12-23T22:59:46.3927499Z Fetching manifest data from https://raw.githubusercontent.com/astral-sh/versions/main/v1/uv.ndjson ...
+2026-12-23T22:59:46.4460880Z Downloading uv from "https://releases.astral.sh/github/uv/releases/download/0.14.0/uv-x86_64-unknown-linux-gnu.tar.gz" ...
+2026-12-23T22:59:46.6133261Z [command]/usr/bin/tar xz --warning=no-unknown-keyword --overwrite -C /home/runner/work/_temp/a5799d0a-31de-48ac-aa10-ec627de30bbb -f /home/runner/work/_temp/13dab3d5-70e6-4786-9f82-a8a17b5c692a
+2026-12-23T22:59:47.2616866Z Added /home/runner/.local/bin to the path
+2026-12-23T22:59:47.2619373Z Added /opt/hostedtoolcache/uv/0.14.0/x86_64 to the path
+2026-12-23T22:59:47.2620113Z Set UV_PYTHON_INSTALL_DIR to /home/runner/work/_temp/uv-python-dir
+2026-12-23T22:59:47.2620521Z Added /home/runner/work/_temp/uv-python-dir to the path
+2026-12-23T22:59:47.2629432Z Set UV_CACHE_DIR to /home/runner/work/_temp/setup-uv-cache
+2026-12-23T22:59:47.2629679Z Successfully installed uv version 0.14.0
+2026-12-23T22:59:47.9281190Z Searching files using cache dependency glob: /home/runner/work/helm-charts/helm-charts/**/*requirements*.txt,/home/runner/work/helm-charts/helm-charts/**/*requirements*.in,/home/runner/work/helm-charts/helm-charts/**/*constraints*.txt,/home/runner/work/helm-charts/helm-charts/**/*constraints*.in,/home/runner/work/helm-charts/helm-charts/**/pyproject.toml,/home/runner/work/helm-charts/helm-charts/**/uv.lock,/home/runner/work/helm-charts/helm-charts/**/*.py.lock
+2026-12-23T22:59:48.1186863Z No matches found for glob
+2026-12-23T22:59:48.1205591Z ##[warning]No file matched to [/home/runner/work/helm-charts/helm-charts/**/*requirements*.txt,/home/runner/work/helm-charts/helm-charts/**/*requirements*.in,/home/runner/work/helm-charts/helm-charts/**/*constraints*.txt,/home/runner/work/helm-charts/helm-charts/**/*constraints*.in,/home/runner/work/helm-charts/helm-charts/**/pyproject.toml,/home/runner/work/helm-charts/helm-charts/**/uv.lock,/home/runner/work/helm-charts/helm-charts/**/*.py.lock]. The cache will never get invalidated. Make sure you have checked out the target repository and configured the cache-dependency-glob input correctly.
+2026-12-23T22:59:48.1255487Z Trying to restore cache from GitHub Actions cache with key: setup-uv-2-x86_64-unknown-linux-gnu-ubuntu-26.04-3.14.11-no-dependency-glob
+2026-12-23T22:59:48.1870538Z Cache hit for: setup-uv-2-x86_64-unknown-linux-gnu-ubuntu-26.04-3.14.11-no-dependency-glob
+2026-12-23T22:59:48.2856373Z Received 1073566 of 1073566 (100.0%), 18.6 MBs/sec
+2026-12-23T22:59:48.2856673Z Cache Size: ~1 MB (1073566 B)
+2026-12-23T22:59:48.2871776Z [command]/usr/bin/tar -xf /home/runner/work/_temp/372c9740-7a65-4397-98d4-b5d7a5e17b56/cache.tzst -P -C /home/runner/work/helm-charts/helm-charts --use-compress-program unzstd
+2026-12-23T22:59:48.3054977Z Cache restored successfully
+2026-12-23T22:59:48.3059233Z cache restored from GitHub Actions cache with key: setup-uv-2-x86_64-unknown-linux-gnu-ubuntu-26.04-3.14.11-no-dependency-glob
+2026-12-23T22:59:48.4171311Z ##[end-action id=__helm_chart-testing-action.__astral-sh_setup-uv;outcome=success;conclusion=success;duration_ms=2168]
+2026-12-23T22:59:48.4174649Z ##[start-action display=Run cd "$GITHUB_ACTION_PATH" \;id=__helm_chart-testing-action.__run]
+2026-12-23T22:59:48.4191512Z ##[group]Run cd "$GITHUB_ACTION_PATH" \
+2026-12-23T22:59:48.4191753Z [36;1mcd "$GITHUB_ACTION_PATH" \[0m
+2026-12-23T22:59:48.4191949Z [36;1m&& ./ct.sh \[0m
+2026-12-23T22:59:48.4192153Z [36;1m    --verify-blob "$VERIFY_BLOB" \[0m
+2026-12-23T22:59:48.4192410Z [36;1m    --version "$CHART_TESTING_VERSION" \[0m
+2026-12-23T22:59:48.4192630Z [36;1m    --yamllint-version "$YAMLLINT_VERSION" \[0m
+2026-12-23T22:59:48.4192835Z [36;1m    --yamale-version "$YAMALE_VERSION"[0m
+2026-12-23T22:59:48.4222919Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-23T22:59:48.4223103Z env:
+2026-12-23T22:59:48.4223258Z   pythonLocation: /opt/hostedtoolcache/Python/3.14.11/x64
+2026-12-23T22:59:48.4223504Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.14.11/x64/lib/pkgconfig
+2026-12-23T22:59:48.4223742Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.14.11/x64
+2026-12-23T22:59:48.4223963Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.14.11/x64
+2026-12-23T22:59:48.4224175Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.14.11/x64
+2026-12-23T22:59:48.4224391Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.14.11/x64/lib
+2026-12-23T22:59:48.4224617Z   UV_PYTHON_INSTALL_DIR: /home/runner/work/_temp/uv-python-dir
+2026-12-23T22:59:48.4224826Z   UV_CACHE_DIR: /home/runner/work/_temp/setup-uv-cache
+2026-12-23T22:59:48.4224996Z   VERIFY_BLOB: true
+2026-12-23T22:59:48.4225125Z   CHART_TESTING_VERSION: 3.15.0
+2026-12-23T22:59:48.4225273Z   YAMLLINT_VERSION: 1.33.0
+2026-12-23T22:59:48.4225405Z   YAMALE_VERSION: 6.0.0
+2026-12-23T22:59:48.4225533Z ##[endgroup]
+2026-12-23T22:59:48.4335167Z Installing chart-testing v3.15.0...
+2026-12-23T22:59:48.9896584Z Verified OK
+2026-12-23T22:59:49.0574966Z Creating virtual Python environment...
+2026-12-23T22:59:49.0639522Z Using CPython 3.14.11 interpreter at: /opt/hostedtoolcache/Python/3.14.11/x64/bin/python
+2026-12-23T22:59:49.0639902Z Creating virtual environment at: /opt/hostedtoolcache/ct/3.15.0/amd64/venv
+2026-12-23T22:59:49.0644323Z Activate with: /opt/hostedtoolcache/ct/3.15.0/amd64/venv/bin/activate
+2026-12-23T22:59:49.0654265Z Installing yamllint...
+2026-12-23T22:59:49.1417741Z Using Python 3.14.11 environment at: /opt/hostedtoolcache/ct/3.15.0/amd64/venv
+2026-12-23T22:59:49.1950138Z Resolved 3 packages in 52ms
+2026-12-23T22:59:49.2040505Z Installed 3 packages in 8ms
+2026-12-23T22:59:49.2040848Z  + pathspec==1.1.1
+2026-12-23T22:59:49.2041026Z  + pyyaml==6.0.5
+2026-12-23T22:59:49.2041224Z  + yamllint==1.33.0
+2026-12-23T22:59:49.2062449Z Installing Yamale...
+2026-12-23T22:59:49.2114481Z Using Python 3.14.11 environment at: /opt/hostedtoolcache/ct/3.15.0/amd64/venv
+2026-12-23T22:59:49.2612692Z Resolved 2 packages in 49ms
+2026-12-23T22:59:49.2709341Z Installed 1 package in 9ms
+2026-12-23T22:59:49.2709590Z  + yamale==6.0.0
+2026-12-23T22:59:49.2722630Z Adding ct directory to PATH...
+2026-12-23T22:59:49.2723038Z Setting CT_CONFIG_DIR...
+2026-12-23T22:59:49.2723636Z Configuring environment variables for virtual environment for subsequent workflow steps...
+2026-12-23T22:59:49.2749344Z Version:	 v3.15.0
+2026-12-23T22:59:49.2749790Z Git commit:	 c65afcebd6649d48179fc8b30db34fa9b1459cce
+2026-12-23T22:59:49.2750086Z Date:		 2026-10-06T08:30:28Z
+2026-12-23T22:59:49.2750326Z License:	 Apache 2.0
+2026-12-23T22:59:49.2788510Z ##[end-action id=__helm_chart-testing-action.__run;outcome=success;conclusion=success;duration_ms=861]
+2026-12-23T22:59:49.2791659Z ##[start-action display=Run if [[ "${LINT_CONFIG}" == *[$'\n\r'%5D* %5D%5D%3B then;id=__helm_chart-testing-action.__run_2]
+2026-12-23T22:59:49.2794606Z ##[end-action id=__helm_chart-testing-action.__run_2;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-12-23T22:59:49.2829723Z ##[group]Run ct lint --config .github/ct.yaml
+2026-12-23T22:59:49.2829944Z [36;1mct lint --config .github/ct.yaml[0m
+2026-12-23T22:59:49.2859748Z shell: /usr/bin/bash -e {0}
+2026-12-23T22:59:49.2859890Z env:
+2026-12-23T22:59:49.2860064Z   pythonLocation: /opt/hostedtoolcache/Python/3.14.11/x64
+2026-12-23T22:59:49.2860306Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.14.11/x64/lib/pkgconfig
+2026-12-23T22:59:49.2860546Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.14.11/x64
+2026-12-23T22:59:49.2860758Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.14.11/x64
+2026-12-23T22:59:49.2860970Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.14.11/x64
+2026-12-23T22:59:49.2861190Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.14.11/x64/lib
+2026-12-23T22:59:49.2861408Z   UV_PYTHON_INSTALL_DIR: /home/runner/work/_temp/uv-python-dir
+2026-12-23T22:59:49.2861618Z   UV_CACHE_DIR: /home/runner/work/_temp/setup-uv-cache
+2026-12-23T22:59:49.2861842Z   CT_CONFIG_DIR: /opt/hostedtoolcache/ct/3.15.0/amd64/etc
+2026-12-23T22:59:49.2862037Z   VIRTUAL_ENV: /opt/hostedtoolcache/ct/3.15.0/amd64/venv
+2026-12-23T22:59:49.2862207Z ##[endgroup]
+2026-12-23T22:59:49.2934744Z Linting charts...
+2026-12-23T22:59:49.2937462Z >>> helm version --template {{ .Version }}
+2026-12-23T22:59:51.6486503Z >>> git rev-parse --is-inside-work-tree
+2026-12-23T22:59:51.6502800Z >>> git rev-parse --verify origin/main
+2026-12-23T22:59:51.6514621Z >>> git merge-base origin/main HEAD
+2026-12-23T22:59:51.6528513Z >>> git diff --find-renames --name-only 2a08cc5622cf10f58bdfe31aee1c58f9b9c421dd -- charts
+2026-12-23T22:59:51.6667917Z 
+2026-12-23T22:59:51.6668277Z ------------------------------------------------------------------------------------------------------------------------
+2026-12-23T22:59:51.6668742Z  Charts to be processed:
+2026-12-23T22:59:51.6669279Z ------------------------------------------------------------------------------------------------------------------------
+2026-12-23T22:59:51.6669736Z  datadog => (version: "3.293.1", path: "charts/datadog")
+2026-12-23T22:59:51.6670038Z ------------------------------------------------------------------------------------------------------------------------
+2026-12-23T22:59:51.6670298Z 
+2026-12-23T22:59:51.6670426Z >>> helm repo add datadog https://helm.datadoghq.com
+2026-12-23T22:59:52.0020802Z "datadog" has been added to your repositories
+2026-12-23T22:59:52.0067665Z >>> helm repo add kube-state-metrics https://prometheus-community.github.io/helm-charts
+2026-12-23T22:59:52.4900916Z "kube-state-metrics" has been added to your repositories
+2026-12-23T22:59:52.5011666Z >>> helm dependency build charts/datadog
+2026-12-23T22:59:52.5565006Z Hang tight while we grab the latest from your chart repositories...
+2026-12-23T22:59:52.7291101Z ...Successfully got an update from the "datadog" chart repository
+2026-12-23T22:59:52.9854121Z ...Successfully got an update from the "kube-state-metrics" chart repository
+2026-12-23T22:59:52.9854783Z Update Complete. ⎈Happy Helming!⎈
+2026-12-23T22:59:53.3915553Z Saving 5 charts
+2026-12-23T22:59:53.3915970Z Downloading datadog-crds from repo https://helm.datadoghq.com
+2026-12-23T22:59:53.6299882Z Already downloaded datadog-crds from repo https://helm.datadoghq.com
+2026-12-23T22:59:53.6300500Z Downloading kube-state-metrics from repo https://prometheus-community.github.io/helm-charts
+2026-12-23T22:59:54.2493445Z Downloading datadog-csi-driver from repo https://helm.datadoghq.com
+2026-12-23T22:59:54.5261019Z Downloading datadog-operator from repo https://helm.datadoghq.com
+2026-12-23T22:59:54.7982071Z Deleting outdated charts
+2026-12-23T22:59:54.8033832Z Linting chart "datadog => (version: \"3.293.1\", path: \"charts/datadog\")"
+2026-12-23T22:59:54.8034367Z Checking chart "datadog => (version: \"3.293.1\", path: \"charts/datadog\")" for a version bump...
+2026-12-23T22:59:54.8034742Z >>> git cat-file -e origin/main:charts/datadog/Chart.yaml
+2026-12-23T22:59:54.8053791Z >>> git show origin/main:charts/datadog/Chart.yaml
+2026-12-23T22:59:54.8070546Z Old chart version: 3.293.1
+2026-12-23T22:59:54.8070787Z New chart version: 3.293.1
+2026-12-23T22:59:54.8070925Z 
+2026-12-23T22:59:54.8071167Z ------------------------------------------------------------------------------------------------------------------------
+2026-12-23T22:59:54.8072008Z  ✖︎ datadog => (version: "3.293.1", path: "charts/datadog") > chart version not ok. Needs a version bump! 
+2026-12-23T22:59:54.8072366Z ------------------------------------------------------------------------------------------------------------------------
+2026-12-23T22:59:54.8072644Z failed linting charts: failed processing charts
+2026-12-23T22:59:54.8072890Z Error: failed linting charts: failed processing charts
+2026-12-23T22:59:54.8086217Z ##[error]Process completed with exit code 1.
+2026-12-23T22:59:54.8175772Z Post job cleanup.
+2026-12-23T22:59:54.8178387Z ##[start-action display=Run astral-sh/setup-uv@c18668ad3cf93ea998bef934396af7bb5c839dc7;id=__5cd70944-a6f7-4e4c-a14b-5ffc45fb966a.__astral-sh_setup-uv]
+2026-12-23T22:59:54.8180267Z ##[end-action id=__5cd70944-a6f7-4e4c-a14b-5ffc45fb966a.__astral-sh_setup-uv;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-12-23T22:59:54.8225637Z Post job cleanup.
+2026-12-23T22:59:54.8890399Z [command]/usr/bin/git version
+2026-12-23T22:59:54.8924578Z git version 2.56.1
+2026-12-23T22:59:54.8946777Z Temporarily overriding HOME='/home/runner/work/_temp/e044a554-cc0a-4e26-9ce0-2651925b2894' before making global git config changes
+2026-12-23T22:59:54.8947380Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-23T22:59:54.8950688Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/helm-charts/helm-charts
+2026-12-23T22:59:54.8983705Z Removing SSH command configuration
+2026-12-23T22:59:54.8988090Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-23T22:59:54.9020958Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-23T22:59:54.9253512Z Removing HTTP extra header
+2026-12-23T22:59:54.9258159Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-23T22:59:54.9287033Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-23T22:59:54.9503171Z Removing includeIf entries pointing to credentials config files
+2026-12-23T22:59:54.9508284Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-23T22:59:54.9530704Z includeif.gitdir:/home/runner/work/helm-charts/helm-charts/.git.path
+2026-12-23T22:59:54.9531206Z includeif.gitdir:/home/runner/work/helm-charts/helm-charts/.git/worktrees/*.path
+2026-12-23T22:59:54.9531603Z includeif.gitdir:/github/workspace/.git.path
+2026-12-23T22:59:54.9531810Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-23T22:59:54.9537673Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/helm-charts/helm-charts/.git.path
+2026-12-23T22:59:54.9557955Z /home/runner/work/_temp/git-credentials-0d44a7fa-94ab-4060-ad3e-a62ab053924b.config
+2026-12-23T22:59:54.9565423Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/helm-charts/helm-charts/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-0d44a7fa\-94ab\-4060\-ad3e\-a62ab053924b\.config
+2026-12-23T22:59:54.9614482Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/helm-charts/helm-charts/.git/worktrees/*.path
+2026-12-23T22:59:54.9634962Z /home/runner/work/_temp/git-credentials-0d44a7fa-94ab-4060-ad3e-a62ab053924b.config
+2026-12-23T22:59:54.9642462Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/helm-charts/helm-charts/.git/worktrees/*.path \/home\/runner\/work\/_temp\/git\-credentials\-0d44a7fa\-94ab\-4060\-ad3e\-a62ab053924b\.config
+2026-12-23T22:59:54.9670998Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+2026-12-23T22:59:54.9690438Z /github/runner_temp/git-credentials-0d44a7fa-94ab-4060-ad3e-a62ab053924b.config
+2026-12-23T22:59:54.9695499Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-0d44a7fa\-94ab\-4060\-ad3e\-a62ab053924b\.config
+2026-12-23T22:59:54.9723892Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-23T22:59:54.9744466Z /github/runner_temp/git-credentials-0d44a7fa-94ab-4060-ad3e-a62ab053924b.config
+2026-12-23T22:59:54.9750640Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-0d44a7fa\-94ab\-4060\-ad3e\-a62ab053924b\.config
+2026-12-23T22:59:54.9783226Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-23T22:59:55.0032655Z Removing credentials config '/home/runner/work/_temp/git-credentials-0d44a7fa-94ab-4060-ad3e-a62ab053924b.config'
+2026-12-23T22:59:55.0165231Z Cleaning up orphan processes

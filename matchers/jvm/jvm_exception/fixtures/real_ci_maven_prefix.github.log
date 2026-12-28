@@ -1,0 +1,322 @@
+﻿2026-12-14T13:59:59.3985395Z Current runner version: '2.338.2'
+2026-12-14T13:59:59.4003362Z ##[group]Runner Image Provisioner
+2026-12-14T13:59:59.4003858Z Hosted Compute Agent
+2026-12-14T13:59:59.4004153Z Version: 20261111.635
+2026-12-14T13:59:59.4004473Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-14T13:59:59.4004849Z Build Date: 2026-11-11T01:49:01Z
+2026-12-14T13:59:59.4005198Z Worker ID: {389c9708-8cc6-460d-9a2a-dc5daa230657}
+2026-12-14T13:59:59.4005563Z Region: southcentralus
+2026-12-14T14:03:45.0115470Z [INFO] [INFO] 
+2026-12-14T14:03:45.0116039Z [INFO] [INFO] --- surefire:3.5.4:test (default-test) @ openshift-docker-build-and-deploy ---
+2026-12-14T14:03:45.1058861Z [INFO] [INFO] No tests to run.
+2026-12-14T14:03:45.1135271Z [INFO] [INFO] 
+2026-12-14T14:03:45.1137348Z [INFO] [INFO] --- jar:3.5.0:jar (default-jar) @ openshift-docker-build-and-deploy ---
+2026-12-14T14:03:45.2407313Z [INFO] [INFO] Building jar: /home/runner/work/quarkus/quarkus/integration-tests/kubernetes/maven-invoker-way/target/it/openshift-docker-build-and-deploy/target/openshift-docker-build-and-deploy-0.1-SNAPSHOT.jar
+2026-12-14T14:03:45.2691645Z [INFO] [INFO] 
+2026-12-14T14:03:45.2693133Z [INFO] [INFO] --- quarkus:3.40.999-SNAPSHOT:build (default) @ openshift-docker-build-and-deploy ---
+2026-12-14T14:03:45.4558101Z [INFO] [WARNING] The Maven extensions for the Quarkus Maven plugin are not enabled for this build. We recommend enabling this, so that the plugin can verify essential build settings have been configured as required. Please enable by adding "<extensions>true</extensions>" in your quarkus-maven-plugin declaration; it should look like:
+2026-12-14T14:03:45.4561703Z [INFO] 
+2026-12-14T14:03:45.4562192Z [INFO] 	<plugin>
+2026-12-14T14:03:45.4573936Z [INFO] 		<groupId>${quarkus.platform.group-id}</groupId>
+2026-12-14T14:03:45.4574382Z [INFO] 		<artifactId>quarkus-maven-plugin</artifactId>
+2026-12-14T14:03:45.4574755Z [INFO] 		<version>${quarkus.platform.version}</version>
+2026-12-14T14:03:45.4575597Z [INFO] 		<extensions>true</extensions> <!-- THIS ONE -->
+2026-12-14T14:03:45.4575900Z [INFO] 		...
+2026-12-14T14:03:45.4576098Z [INFO] 
+2026-12-14T14:03:48.2538742Z [INFO] [INFO] [io.quarkus.kubernetes.deployment.PropertyUtil] OpenShift manifests are generated with 'The container port http' having default value '8080'. The app and manifests will get out of sync if the property 'quarkus.http.port' is changed at runtime.
+2026-12-14T14:04:27.5148938Z [INFO] [INFO] ------------------------------------------------------------------------
+2026-12-14T14:04:27.5202330Z [INFO] [INFO] BUILD FAILURE
+2026-12-14T14:04:27.5213436Z [INFO] [INFO] ------------------------------------------------------------------------
+2026-12-14T14:04:27.5214183Z [INFO] [INFO] Total time:  44.263 s
+2026-12-14T14:04:27.5216423Z [INFO] [INFO] Finished at: 2026-12-14T14:04:27Z
+2026-12-14T14:04:27.5216998Z [INFO] [INFO] ------------------------------------------------------------------------
+2026-12-14T14:04:27.5218575Z [INFO] [ERROR] Failed to execute goal io.quarkus:quarkus-maven-plugin:3.40.999-SNAPSHOT:build (default) on project openshift-docker-build-and-deploy: Failed to build quarkus application: io.quarkus.builder.BuildException: Build failure: Build failed due to errors
+2026-12-14T14:04:27.5220526Z [INFO] [ERROR] 	[error]: Build step io.quarkus.kubernetes.deployment.KubernetesDeployer#deploy threw an exception: java.lang.RuntimeException: Although a Kubernetes deployment was requested, it however cannot take place because there was an error during communication with the API Server at 'http://localhost:12345/'
+2026-12-14T14:04:27.5221929Z [INFO] [ERROR] 	at io.quarkus.kubernetes.deployment.KubernetesDeploy.doCheck(KubernetesDeploy.java:80)
+2026-12-14T14:04:27.5222800Z [INFO] [ERROR] 	at io.quarkus.kubernetes.deployment.KubernetesDeploy.check(KubernetesDeploy.java:31)
+2026-12-14T14:04:27.5223512Z [INFO] [ERROR] 	at io.quarkus.kubernetes.deployment.KubernetesDeployer.deploy(KubernetesDeployer.java:124)
+2026-12-14T14:04:27.5224212Z [INFO] [ERROR] 	at java.base/java.lang.invoke.MethodHandle.invokeWithArguments(MethodHandle.java:735)
+2026-12-14T14:04:27.5224669Z [INFO] [ERROR] 	at io.quarkus.deployment.ExtensionLoader$3.execute(ExtensionLoader.java:811)
+2026-12-14T14:04:27.5225025Z [INFO] [ERROR] 	at io.quarkus.builder.BuildContext.run(BuildContext.java:242)
+2026-12-14T14:04:27.5225352Z [INFO] [ERROR] 	at org.jboss.threads.ContextHandler$1.runWith(ContextHandler.java:18)
+2026-12-14T14:04:27.5225744Z [INFO] [ERROR] 	at org.jboss.threads.EnhancedQueueExecutor$Task.doRunWith(EnhancedQueueExecutor.java:2651)
+2026-12-14T14:04:27.5226165Z [INFO] [ERROR] 	at org.jboss.threads.EnhancedQueueExecutor$Task.run(EnhancedQueueExecutor.java:2630)
+2026-12-14T14:04:27.5226594Z [INFO] [ERROR] 	at org.jboss.threads.EnhancedQueueExecutor.runThreadBody(EnhancedQueueExecutor.java:1622)
+2026-12-14T14:04:27.5227032Z [INFO] [ERROR] 	at org.jboss.threads.EnhancedQueueExecutor$ThreadBody.run(EnhancedQueueExecutor.java:1589)
+2026-12-14T14:04:27.5227586Z [INFO] [ERROR] 	at java.base/java.lang.Thread.run(Thread.java:1485)
+2026-12-14T14:04:27.5228043Z [INFO] [ERROR] 	at org.jboss.threads.JBossThread.run(JBossThread.java:501)
+2026-12-14T14:04:27.5228651Z [INFO] [ERROR] Caused by: io.fabric8.kubernetes.client.KubernetesClientException: An error has occurred.
+2026-12-14T14:04:27.5229469Z [INFO] [ERROR] 	at io.fabric8.kubernetes.client.KubernetesClientException.launderThrowable(KubernetesClientException.java:109)
+2026-12-14T14:04:27.5230403Z [INFO] [ERROR] 	at io.fabric8.kubernetes.client.KubernetesClientException.launderThrowable(KubernetesClientException.java:102)
+2026-12-14T14:04:27.5231275Z [INFO] [ERROR] 	at io.fabric8.kubernetes.client.dsl.internal.OperationSupport.restCall(OperationSupport.java:700)
+2026-12-14T14:04:27.5232013Z [INFO] [ERROR] 	at io.fabric8.kubernetes.client.impl.BaseClient.getVersionInfo(BaseClient.java:311)
+2026-12-14T14:04:27.5232743Z [INFO] [ERROR] 	at io.fabric8.kubernetes.client.impl.KubernetesClientImpl.getVersion(KubernetesClientImpl.java:630)
+2026-12-14T14:04:27.5233411Z [INFO] [ERROR] 	at io.quarkus.kubernetes.deployment.KubernetesDeploy.doCheck(KubernetesDeploy.java:61)
+2026-12-14T14:04:27.5233722Z [INFO] [ERROR] 	... 12 more
+2026-12-14T14:04:27.5234022Z [INFO] [ERROR] Caused by: java.io.IOException: Connection refused (connect failed): localhost/127.0.0.1:12345
+2026-12-14T14:04:27.5234495Z [INFO] [ERROR] 	at io.fabric8.kubernetes.client.dsl.internal.OperationSupport.waitForResult(OperationSupport.java:504)
+2026-12-14T14:04:27.5235017Z [INFO] [ERROR] 	at io.fabric8.kubernetes.client.dsl.internal.OperationSupport.handleResponse(OperationSupport.java:524)
+2026-12-14T14:04:27.5235565Z [INFO] [ERROR] 	at io.fabric8.kubernetes.client.dsl.internal.OperationSupport.restCall(OperationSupport.java:693)
+2026-12-14T14:04:27.5235901Z [INFO] [ERROR] 	... 15 more
+2026-12-14T14:04:27.5236270Z [INFO] [ERROR] Caused by: io.netty.channel.AbstractChannel$AnnotatedConnectException: Connection refused (connect failed): localhost/127.0.0.1:12345
+2026-12-14T14:04:27.5236751Z [INFO] [ERROR] Caused by: java.net.ConnectException: Connection refused (connect failed)
+2026-12-14T14:04:27.5237074Z [INFO] [ERROR] 	at java.base/sun.nio.ch.Net.pollConnect(Native Method)
+2026-12-14T14:04:27.5237518Z [INFO] [ERROR] 	at java.base/sun.nio.ch.Net.pollConnectNow(Net.java:639)
+2026-12-14T14:04:27.5238002Z [INFO] [ERROR] 	at java.base/sun.nio.ch.SocketChannelImpl.finishConnect(SocketChannelImpl.java:1046)
+2026-12-14T14:04:27.5238440Z [INFO] [ERROR] 	at io.netty.channel.socket.nio.NioSocketChannel.doFinishConnect(NioSocketChannel.java:336)
+2026-12-14T14:04:27.5238943Z [INFO] [ERROR] 	at io.netty.channel.nio.AbstractNioChannel$AbstractNioUnsafe.finishConnect(AbstractNioChannel.java:339)
+2026-12-14T14:04:27.5239397Z [INFO] [ERROR] 	at io.netty.channel.nio.NioEventLoop.processSelectedKey(NioEventLoop.java:784)
+2026-12-14T14:04:27.5239944Z [INFO] [ERROR] 	at io.netty.channel.nio.NioEventLoop.processSelectedKeysOptimized(NioEventLoop.java:732)
+2026-12-14T14:04:27.5240420Z [INFO] [ERROR] 	at io.netty.channel.nio.NioEventLoop.processSelectedKeys(NioEventLoop.java:658)
+2026-12-14T14:04:27.5240780Z [INFO] [ERROR] 	at io.netty.channel.nio.NioEventLoop.run(NioEventLoop.java:562)
+2026-12-14T14:04:27.5241258Z [INFO] [ERROR] 	at io.netty.util.concurrent.SingleThreadEventExecutor$4.run(SingleThreadEventExecutor.java:1007)
+2026-12-14T14:04:27.5241860Z [INFO] [ERROR] 	at io.netty.util.internal.ThreadExecutorMap$2.run(ThreadExecutorMap.java:74)
+2026-12-14T14:04:27.5242426Z [INFO] [ERROR] 	at io.netty.util.concurrent.FastThreadLocalRunnable.run(FastThreadLocalRunnable.java:30)
+2026-12-14T14:04:27.5243082Z [INFO] [ERROR] 	at java.base/java.lang.Thread.run(Thread.java:1485)
+2026-12-14T14:04:27.5243435Z [INFO] [ERROR] -> [Help 1]
+2026-12-14T14:04:27.5243673Z [INFO] [ERROR] 
+2026-12-14T14:04:27.5244027Z [INFO] [ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+2026-12-14T14:04:27.5244572Z [INFO] [ERROR] Re-run Maven using the -X switch to enable full debug logging.
+2026-12-14T14:04:27.5244982Z [INFO] [ERROR] 
+2026-12-14T14:04:27.5245451Z [INFO] [ERROR] For more information about the errors and possible solutions, please read the following articles:
+2026-12-14T14:04:27.5246188Z [INFO] [ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoExecutionException
+2026-12-14T14:04:27.5493690Z [INFO] Running post-build script: /home/runner/work/quarkus/quarkus/integration-tests/kubernetes/maven-invoker-way/target/it/openshift-docker-build-and-deploy/verify.groovy
+2026-12-14T14:04:27.6117729Z [INFO] Finished post-build script: /home/runner/work/quarkus/quarkus/integration-tests/kubernetes/maven-invoker-way/target/it/openshift-docker-build-and-deploy/verify.groovy
+2026-12-14T14:04:27.6122367Z [INFO]           openshift-docker-build-and-deploy/pom.xml ........ SUCCESS (45.42 s)
+2026-12-14T14:04:27.6124342Z [INFO] Building: kubernetes-with-grpc/pom.xml
+2026-12-14T14:04:28.7625881Z [INFO] [INFO] Scanning for projects...
+2026-12-14T14:04:28.9015730Z [INFO] [INFO] 
+2026-12-14T14:04:28.9016264Z [INFO] [INFO] -------------------< org.acme:kubernetes-with-grpc >--------------------
+2026-12-14T14:04:28.9016780Z [INFO] [INFO] Building kubernetes-with-grpc 0.1-SNAPSHOT
+2026-12-14T14:04:28.9017183Z [INFO] [INFO]   from pom.xml
+2026-12-14T14:04:28.9017571Z [INFO] [INFO] --------------------------------[ jar ]---------------------------------
+2026-12-14T14:04:29.8228852Z [INFO] [INFO] 
+2026-12-14T14:04:29.8229562Z [INFO] [INFO] --- clean:3.2.0:clean (default-clean) @ kubernetes-with-grpc ---
+2026-12-14T14:04:29.8771218Z [INFO] [INFO] 
+2026-12-14T14:04:29.8772164Z [INFO] [INFO] --- resources:3.4.0:resources (default-resources) @ kubernetes-with-grpc ---
+2026-12-14T14:04:29.9375331Z [INFO] [INFO] Copying 1 resource from src/main/resources to target/classes
+2026-12-14T14:04:29.9404815Z [INFO] [INFO] 
+2026-12-14T14:04:29.9406796Z [INFO] [INFO] --- quarkus:3.40.999-SNAPSHOT:generate-code (default) @ kubernetes-with-grpc ---
+2026-12-14T14:04:31.6167696Z [INFO] [INFO] [protoc] NOTE: Picked up JDK_JAVA_OPTIONS: -Dsun.stdout.encoding=UTF-8 --sun-misc-unsafe-memory-access=allow
+2026-12-14T14:04:32.4549106Z [INFO] [INFO] [io.quarkus.grpc.codegen.GrpcCodeGen] Successfully finished generating and post-processing sources from proto files
+2026-12-14T14:04:32.4581799Z [INFO] [INFO] 
+2026-12-14T14:04:32.4583812Z [INFO] [INFO] --- compiler:3.15.0:compile (default-compile) @ kubernetes-with-grpc ---
+2026-12-14T14:04:32.5248689Z [INFO] [INFO] Recompiling the module because of changed source code.
+2026-12-14T14:04:32.5291725Z [INFO] [INFO] Compiling 11 source files with javac [debug target 17] to target/classes
+2026-12-14T14:04:33.8068803Z [INFO] [WARNING] location of system modules is not set in conjunction with -source 17
+2026-12-14T14:04:33.8070935Z [INFO]   not setting the location of system modules may lead to class files that cannot run on JDK 17
+2026-12-14T14:04:33.8071873Z [INFO]     --release 17 is recommended instead of -source 17 -target 17 because it sets the location of system modules automatically
+2026-12-14T14:04:33.8072831Z [INFO] [INFO] 
+2026-12-14T14:04:33.8073389Z [INFO] [INFO] --- quarkus:3.40.999-SNAPSHOT:generate-code-tests (default) @ kubernetes-with-grpc ---
+2026-12-14T14:04:35.2649036Z [INFO] [INFO] 
+2026-12-14T14:04:35.2651560Z [INFO] [INFO] --- resources:3.4.0:testResources (default-testResources) @ kubernetes-with-grpc ---
+2026-12-14T14:04:35.2684342Z [INFO] [INFO] skip non existing resourceDirectory /home/runner/work/quarkus/quarkus/integration-tests/kubernetes/maven-invoker-way/target/it/kubernetes-with-grpc/src/test/resources
+2026-12-14T14:04:35.2686305Z [INFO] [INFO] 
+2026-12-14T14:04:35.2686865Z [INFO] [INFO] --- compiler:3.15.0:testCompile (default-testCompile) @ kubernetes-with-grpc ---
+2026-12-14T14:04:35.2741750Z [INFO] [INFO] Recompiling the module because of changed dependency.
+2026-12-14T14:04:35.2746791Z [INFO] [INFO] 
+2026-12-14T14:04:35.2748092Z [INFO] [INFO] --- surefire:3.5.4:test (default-test) @ kubernetes-with-grpc ---
+2026-12-14T14:04:35.3604298Z [INFO] [INFO] 
+2026-12-14T14:04:35.3613850Z [INFO] [INFO] --- jar:3.5.0:jar (default-jar) @ kubernetes-with-grpc ---
+2026-12-14T14:04:35.4910378Z [INFO] [INFO] Building jar: /home/runner/work/quarkus/quarkus/integration-tests/kubernetes/maven-invoker-way/target/it/kubernetes-with-grpc/target/kubernetes-with-grpc-0.1-SNAPSHOT.jar
+2026-12-14T14:04:35.5257927Z [INFO] [INFO] 
+2026-12-14T14:04:35.5258776Z [INFO] [INFO] --- quarkus:3.40.999-SNAPSHOT:build (default) @ kubernetes-with-grpc ---
+2026-12-14T14:04:35.5284718Z [INFO] [WARNING] The Maven extensions for the Quarkus Maven plugin are not enabled for this build. We recommend enabling this, so that the plugin can verify essential build settings have been configured as required. Please enable by adding "<extensions>true</extensions>" in your quarkus-maven-plugin declaration; it should look like:
+2026-12-14T14:04:35.5289114Z [INFO] 
+2026-12-14T14:04:35.5289495Z [INFO] 	<plugin>
+2026-12-14T14:04:35.5289901Z [INFO] 		<groupId>${quarkus.platform.group-id}</groupId>
+2026-12-14T14:04:35.5290792Z [INFO] 		<artifactId>quarkus-maven-plugin</artifactId>
+2026-12-14T14:04:35.5291257Z [INFO] 		<version>${quarkus.platform.version}</version>
+2026-12-14T14:04:35.5291753Z [INFO] 		<extensions>true</extensions> <!-- THIS ONE -->
+2026-12-14T14:04:35.5292210Z [INFO] 		...
+2026-12-14T14:04:35.5292709Z [INFO] 
+2026-12-14T14:04:38.0495452Z [INFO] [INFO] [io.quarkus.kubernetes.deployment.PropertyUtil] Kubernetes manifests are generated with 'The container port http' having default value '8080'. The app and manifests will get out of sync if the property 'quarkus.http.port' is changed at runtime.
+2026-12-14T14:04:38.0555736Z [INFO] [INFO] [io.quarkus.kubernetes.deployment.PropertyUtil] Kubernetes manifests are generated with 'The container port grpc' having default value '9000'. The app and manifests will get out of sync if the property 'quarkus.grpc.server.port' is changed at runtime.
+2026-12-14T14:04:39.2843669Z [INFO] [INFO] [io.quarkus.deployment.QuarkusAugmentor] Quarkus augmentation completed in 3375ms
+2026-12-14T14:04:39.2956666Z [INFO] [INFO] ------------------------------------------------------------------------
+2026-12-14T14:04:39.2956985Z [INFO] [INFO] BUILD SUCCESS
+2026-12-14T14:04:39.2957675Z [INFO] [INFO] ------------------------------------------------------------------------
+2026-12-14T14:04:39.2959955Z [INFO] [INFO] Total time:  10.553 s
+2026-12-14T14:04:39.2966737Z [INFO] [INFO] Finished at: 2026-12-14T14:04:39Z
+2026-12-14T14:04:39.2967524Z [INFO] [INFO] ------------------------------------------------------------------------
+2026-12-14T14:04:39.3250944Z [INFO] Running post-build script: /home/runner/work/quarkus/quarkus/integration-tests/kubernetes/maven-invoker-way/target/it/kubernetes-with-grpc/verify.groovy
+2026-12-14T14:04:39.4300026Z [INFO] Finished post-build script: /home/runner/work/quarkus/quarkus/integration-tests/kubernetes/maven-invoker-way/target/it/kubernetes-with-grpc/verify.groovy
+2026-12-14T14:04:39.4303582Z [INFO]           kubernetes-with-grpc/pom.xml ..................... SUCCESS (11.82 s)
+2026-12-14T14:04:39.4307826Z [INFO] Building: kubernetes-docker-build-and-deploy-statefulset/pom.xml
+2026-12-14T14:04:39.7520977Z [INFO] Failed to instantiate SLF4J LoggerFactory
+2026-12-14T14:04:39.7533570Z [INFO] Reported exception:
+2026-12-14T14:04:39.7534369Z [INFO] java.lang.NoClassDefFoundError: org.slf4j.impl.SimpleLoggerConfiguration$1
+2026-12-14T14:04:39.7535300Z [INFO] 	at org.slf4j.impl.SimpleLoggerConfiguration.loadProperties(SimpleLoggerConfiguration.java:109)
+2026-12-14T14:04:39.7536022Z [INFO] 	at org.slf4j.impl.SimpleLoggerConfiguration.init(SimpleLoggerConfiguration.java:77)
+2026-12-14T14:04:39.7536572Z [INFO] 	at org.slf4j.impl.SimpleLogger.init(SimpleLogger.java:181)
+2026-12-14T14:04:39.7536993Z [INFO] 	at org.slf4j.impl.SimpleLogger.lazyInit(SimpleLogger.java:175)
+2026-12-14T14:04:39.7537481Z [INFO] 	at org.slf4j.impl.SimpleLoggerFactory.<init>(SimpleLoggerFactory.java:45)
+2026-12-14T14:04:39.7538083Z [INFO] 	at org.slf4j.impl.MavenSimpleLoggerFactory.<init>(MavenSimpleLoggerFactory.java:26)
+2026-12-14T14:04:39.7538695Z [INFO] 	at org.slf4j.impl.StaticLoggerBinder.<init>(StaticLoggerBinder.java:57)
+2026-12-14T14:04:39.7539225Z [INFO] 	at org.slf4j.impl.StaticLoggerBinder.<clinit>(StaticLoggerBinder.java:45)
+2026-12-14T14:04:39.7539715Z [INFO] 	at org.slf4j.LoggerFactory.bind(LoggerFactory.java:150)
+2026-12-14T14:04:39.7540215Z [INFO] 	at org.slf4j.LoggerFactory.performInitialization(LoggerFactory.java:124)
+2026-12-14T14:04:39.7540749Z [INFO] 	at org.slf4j.LoggerFactory.getILoggerFactory(LoggerFactory.java:417)
+2026-12-14T14:04:39.7541236Z [INFO] 	at org.apache.maven.cli.MavenCli.logging(MavenCli.java:499)
+2026-12-14T14:04:39.7541686Z [INFO] 	at org.apache.maven.cli.MavenCli.doMain(MavenCli.java:276)
+2026-12-14T14:04:39.7542125Z [INFO] 	at org.apache.maven.cli.MavenCli.main(MavenCli.java:207)
+2026-12-14T14:04:39.7542866Z [INFO] 	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+2026-12-14T14:04:39.7543833Z [INFO] 	at java.base/java.lang.reflect.Method.invoke(Method.java:571)
+2026-12-14T14:04:39.7544422Z [INFO] 	at org.codehaus.plexus.classworlds.launcher.Launcher.launchEnhanced(Launcher.java:255)
+2026-12-14T14:04:39.7545108Z [INFO] 	at org.codehaus.plexus.classworlds.launcher.Launcher.launch(Launcher.java:201)
+2026-12-14T14:04:39.7546197Z [INFO] 	at org.codehaus.plexus.classworlds.launcher.Launcher.mainWithExitCode(Launcher.java:362)
+2026-12-14T14:04:39.7546859Z [INFO] 	at org.codehaus.plexus.classworlds.launcher.Launcher.main(Launcher.java:314)
+2026-12-14T14:04:39.7547482Z [INFO] Caused by: java.lang.ClassNotFoundException: org.slf4j.impl.SimpleLoggerConfiguration$1
+2026-12-14T14:04:39.7548212Z [INFO] 	at org.codehaus.plexus.classworlds.strategy.SelfFirstStrategy.loadClass(SelfFirstStrategy.java:42)
+2026-12-14T14:04:39.7548990Z [INFO] 	at org.codehaus.plexus.classworlds.realm.ClassRealm.unsynchronizedLoadClass(ClassRealm.java:211)
+2026-12-14T14:04:39.7549708Z [INFO] 	at org.codehaus.plexus.classworlds.realm.ClassRealm.loadClass(ClassRealm.java:202)
+2026-12-14T14:04:39.7550379Z [INFO] 	at org.codehaus.plexus.classworlds.realm.ClassRealm.loadClass(ClassRealm.java:198)
+2026-12-14T14:04:39.7550856Z [INFO] 	... 20 more
+2026-12-14T14:04:39.7571583Z [INFO] ---------------------------------------------------
+2026-12-14T14:04:39.7573171Z [INFO] constituent[0]: file:/home/runner/.m2/wrapper/dists/apache-maven-3.9.16/5a2ec71a/conf/logging/
+2026-12-14T14:04:39.7574134Z [INFO] constituent[1]: file:/home/runner/.m2/wrapper/dists/apache-maven-3.9.16/5a2ec71a/lib/ext/redisson/README.txt
+2026-12-14T14:04:39.7574827Z [INFO] constituent[2]: file:/home/runner/.m2/wrapper/dists/apache-maven-3.9.16/5a2ec71a/lib/ext/hazelcast/README.txt
+2026-12-14T14:04:39.7583238Z [INFO] constituent[3]: file:/home/runner/.m2/wrapper/dists/apache-maven-3.9.16/5a2ec71a/lib/ext/README.txt
+2026-12-14T14:04:39.7583907Z [INFO] constituent[4]: file:/home/runner/.m2/wrapper/dists/apache-maven-3.9.16/5a2ec71a/lib/ext/redisson/
+2026-12-14T14:04:39.7584545Z [INFO] constituent[5]: file:/home/runner/.m2/wrapper/dists/apache-maven-3.9.16/5a2ec71a/lib/ext/hazelcast/
+2026-12-14T14:04:39.7585205Z [INFO] constituent[6]: file:/home/runner/.m2/wrapper/dists/apache-maven-3.9.16/5a2ec71a/lib/wagon-file-3.5.3.jar
+2026-12-14T14:04:39.7585835Z [INFO] constituent[7]: file:/home/runner/.m2/wrapper/dists/apache-maven-3.9.16/5a2ec71a/lib/asm.license
+2026-12-14T14:04:39.7586354Z [INFO] constituent[8]: file:/home/runner/.m2/wrapper/dists/apache-maven-3.9.16/5a2ec71a/lib/maven-repository-metadata-3.9.16.jar
+2026-12-14T14:04:39.7586828Z [INFO] constituent[9]: file:/home/runner/.m2/wrapper/dists/apache-maven-3.9.16/5a2ec71a/lib/maven-resolver-spi-1.9.27.jar
+2026-12-14T14:04:39.7587257Z [INFO] constituent[10]: file:/home/runner/.m2/wrapper/dists/apache-maven-3.9.16/5a2ec71a/lib/httpcore-4.4.16.jar
+2026-12-14T14:04:39.7587704Z [INFO] constituent[11]: file:/home/runner/.m2/wrapper/dists/apache-maven-3.9.16/5a2ec71a/lib/jcl-over-slf4j-1.7.36.jar
+2026-12-14T14:04:39.7588145Z [INFO] constituent[12]: file:/home/runner/.m2/wrapper/dists/apache-maven-3.9.16/5a2ec71a/lib/wagon-http-shared-3.5.3.jar
+2026-12-14T14:04:39.7588578Z [INFO] constituent[13]: file:/home/runner/.m2/wrapper/dists/apache-maven-3.9.16/5a2ec71a/lib/javax.inject.license
+2026-12-14T14:04:39.7589046Z [INFO] constituent[14]: file:/home/runner/.m2/wrapper/dists/apache-maven-3.9.16/5a2ec71a/lib/plexus-component-annotations-2.2.0.jar
+2026-12-14T14:04:39.7589520Z [INFO] constituent[15]: file:/home/runner/.m2/wrapper/dists/apache-maven-3.9.16/5a2ec71a/lib/javax.annotation-api.license
+2026-12-14T14:04:39.7590057Z [INFO] constituent[16]: file:/home/runner/.m2/wrapper/dists/apache-maven-3.9.16/5a2ec71a/lib/maven-model-builder-3.9.16.jar
+2026-12-14T14:04:39.7590729Z [INFO] constituent[17]: file:/home/runner/.m2/wrapper/dists/apache-maven-3.9.16/5a2ec71a/lib/asm-9.9.1.jar
+2026-12-14T14:04:39.7591385Z [INFO] constituent[18]: file:/home/runner/.m2/wrapper/dists/apache-maven-3.9.16/5a2ec71a/lib/maven-settings-3.9.16.jar
+2026-12-14T14:04:39.7592777Z [INFO] constituent[19]: file:/home/runner/.m2/wrapper/dists/apache-maven-3.9.16/5a2ec71a/lib/plexus-sec-dispatcher.license
+2026-12-14T14:04:39.7593499Z [INFO] constituent[20]: file:/home/runner/.m2/wrapper/dists/apache-maven-3.9.16/5a2ec71a/lib/maven-resolver-util-1.9.27.jar
+2026-12-14T14:04:39.7594190Z [INFO] constituent[21]: file:/home/runner/.m2/wrapper/dists/apache-maven-3.9.16/5a2ec71a/lib/javax.inject-1.jar
+2026-12-14T14:04:39.7594880Z [INFO] constituent[22]: file:/home/runner/.m2/wrapper/dists/apache-maven-3.9.16/5a2ec71a/lib/org.eclipse.sisu.inject.license
+2026-12-14T14:04:39.7595615Z [INFO] constituent[23]: file:/home/runner/.m2/wrapper/dists/apache-maven-3.9.16/5a2ec71a/lib/plexus-interpolation.license
+2026-12-14T14:04:39.7596308Z [INFO] constituent[24]: file:/home/runner/.m2/wrapper/dists/apache-maven-3.9.16/5a2ec71a/lib/guice-5.1.0-classes.jar
+2026-12-14T14:04:39.7596973Z [INFO] constituent[25]: file:/home/runner/.m2/wrapper/dists/apache-maven-3.9.16/5a2ec71a/lib/aopalliance.license
+2026-12-14T14:04:39.7597722Z [INFO] constituent[26]: file:/home/runner/.m2/wrapper/dists/apache-maven-3.9.16/5a2ec71a/lib/maven-resolver-named-locks-1.9.27.jar
+2026-12-14T14:04:39.7598651Z [INFO] constituent[27]: file:/home/runner/.m2/wrapper/dists/apache-maven-3.9.16/5a2ec71a/lib/org.eclipse.sisu.plexus.license
+2026-12-14T14:04:39.7599312Z [INFO] constituent[28]: file:/home/runner/.m2/wrapper/dists/apache-maven-3.9.16/5a2ec71a/lib/ext/
+2026-12-14T14:04:39.7599936Z [INFO] constituent[29]: file:/home/runner/.m2/wrapper/dists/apache-maven-3.9.16/5a2ec71a/lib/maven-model-3.9.16.jar
+2026-12-14T14:04:39.7600648Z [INFO] constituent[30]: file:/home/runner/.m2/wrapper/dists/apache-maven-3.9.16/5a2ec71a/lib/javax.annotation-api-1.3.2.jar
+2026-12-14T14:04:39.7601352Z [INFO] constituent[31]: file:/home/runner/.m2/wrapper/dists/apache-maven-3.9.16/5a2ec71a/lib/commons-cli.license
+2026-12-14T14:04:39.7602029Z [INFO] constituent[32]: file:/home/runner/.m2/wrapper/dists/apache-maven-3.9.16/5a2ec71a/lib/commons-cli-1.11.0.jar
+2026-12-14T14:04:39.7602904Z [INFO] constituent[33]: file:/home/runner/.m2/wrapper/dists/apache-maven-3.9.16/5a2ec71a/lib/wagon-http-3.5.3.jar
+2026-12-14T14:04:39.7603609Z [INFO] constituent[34]: file:/home/runner/.m2/wrapper/dists/apache-maven-3.9.16/5a2ec71a/lib/plexus-interpolation-1.29.jar
+2026-12-14T14:04:39.7604326Z [INFO] constituent[35]: file:/home/runner/.m2/wrapper/dists/apache-maven-3.9.16/5a2ec71a/lib/failureaccess.license
+2026-12-14T14:04:39.7605000Z [INFO] constituent[36]: file:/home/runner/.m2/wrapper/dists/apache-maven-3.9.16/5a2ec71a/lib/jansi-2.4.3.jar
+2026-12-14T14:04:39.7605725Z [INFO] constituent[37]: file:/home/runner/.m2/wrapper/dists/apache-maven-3.9.16/5a2ec71a/lib/maven-settings-builder-3.9.16.jar
+2026-12-14T14:04:39.7606428Z [INFO] constituent[38]: file:/home/runner/.m2/wrapper/dists/apache-maven-3.9.16/5a2ec71a/lib/guava.license
+2026-12-14T14:04:39.7607075Z [INFO] constituent[39]: file:/home/runner/.m2/wrapper/dists/apache-maven-3.9.16/5a2ec71a/lib/jspecify-1.0.0.jar
+2026-12-14T14:04:39.7607805Z [INFO] constituent[40]: file:/home/runner/.m2/wrapper/dists/apache-maven-3.9.16/5a2ec71a/lib/maven-resolver-transport-file-1.9.27.jar
+2026-12-14T14:04:39.7608559Z [INFO] constituent[41]: file:/home/runner/.m2/wrapper/dists/apache-maven-3.9.16/5a2ec71a/lib/gson.license
+2026-12-14T14:04:39.7609282Z [INFO] constituent[42]: file:/home/runner/.m2/wrapper/dists/apache-maven-3.9.16/5a2ec71a/lib/plexus-component-annotations.license
+2026-12-14T14:04:39.7610056Z [INFO] constituent[43]: file:/home/runner/.m2/wrapper/dists/apache-maven-3.9.16/5a2ec71a/lib/maven-shared-utils-3.4.2.jar
+2026-12-14T14:04:39.7610796Z [INFO] constituent[44]: file:/home/runner/.m2/wrapper/dists/apache-maven-3.9.16/5a2ec71a/lib/maven-embedder-3.9.16.jar
+2026-12-14T14:04:39.7611527Z [INFO] constituent[45]: file:/home/runner/.m2/wrapper/dists/apache-maven-3.9.16/5a2ec71a/lib/maven-resolver-impl-1.9.27.jar
+2026-12-14T14:04:39.7612282Z [INFO] constituent[46]: file:/home/runner/.m2/wrapper/dists/apache-maven-3.9.16/5a2ec71a/lib/slf4j-api.license
+2026-12-14T14:04:39.7613312Z [INFO] constituent[47]: file:/home/runner/.m2/wrapper/dists/apache-maven-3.9.16/5a2ec71a/lib/maven-resolver-api-1.9.27.jar
+2026-12-14T14:04:39.7613988Z [INFO] constituent[48]: file:/home/runner/.m2/wrapper/dists/apache-maven-3.9.16/5a2ec71a/lib/guice.license
+2026-12-14T14:04:39.7614645Z [INFO] constituent[49]: file:/home/runner/.m2/wrapper/dists/apache-maven-3.9.16/5a2ec71a/lib/maven-plugin-api-3.9.16.jar
+2026-12-14T14:04:39.7615320Z [INFO] constituent[50]: file:/home/runner/.m2/wrapper/dists/apache-maven-3.9.16/5a2ec71a/lib/gson-2.13.2.jar
+2026-12-14T14:04:39.7615964Z [INFO] constituent[51]: file:/home/runner/.m2/wrapper/dists/apache-maven-3.9.16/5a2ec71a/lib/plexus-utils-3.6.1.jar
+2026-12-14T14:04:39.7616639Z [INFO] constituent[52]: file:/home/runner/.m2/wrapper/dists/apache-maven-3.9.16/5a2ec71a/lib/maven-artifact-3.9.16.jar
+2026-12-14T14:04:39.7617346Z [INFO] constituent[53]: file:/home/runner/.m2/wrapper/dists/apache-maven-3.9.16/5a2ec71a/lib/maven-slf4j-provider-3.9.16.jar
+2026-12-14T14:04:39.7618066Z [INFO] constituent[54]: file:/home/runner/.m2/wrapper/dists/apache-maven-3.9.16/5a2ec71a/lib/slf4j-api-1.7.36.jar
+2026-12-14T14:04:39.7618842Z [INFO] constituent[55]: file:/home/runner/.m2/wrapper/dists/apache-maven-3.9.16/5a2ec71a/lib/jspecify.license
+2026-12-14T14:04:39.7619520Z [INFO] constituent[56]: file:/home/runner/.m2/wrapper/dists/apache-maven-3.9.16/5a2ec71a/lib/error_prone_annotations-2.41.0.jar
+2026-12-14T14:04:39.7620213Z [INFO] constituent[57]: file:/home/runner/.m2/wrapper/dists/apache-maven-3.9.16/5a2ec71a/lib/httpclient.license
+2026-12-14T14:04:39.7620869Z [INFO] constituent[58]: file:/home/runner/.m2/wrapper/dists/apache-maven-3.9.16/5a2ec71a/lib/plexus-cipher-2.0.jar
+2026-12-14T14:04:39.7621567Z [INFO] constituent[59]: file:/home/runner/.m2/wrapper/dists/apache-maven-3.9.16/5a2ec71a/lib/plexus-sec-dispatcher-2.0.jar
+2026-12-14T14:04:39.7622244Z [INFO] constituent[60]: file:/home/runner/.m2/wrapper/dists/apache-maven-3.9.16/5a2ec71a/lib/httpcore.license
+2026-12-14T14:04:39.7623031Z [INFO] constituent[61]: file:/home/runner/.m2/wrapper/dists/apache-maven-3.9.16/5a2ec71a/lib/error_prone_annotations.license
+2026-12-14T14:04:39.7623757Z [INFO] constituent[62]: file:/home/runner/.m2/wrapper/dists/apache-maven-3.9.16/5a2ec71a/lib/aopalliance-1.0.jar
+2026-12-14T14:04:39.7624411Z [INFO] constituent[63]: file:/home/runner/.m2/wrapper/dists/apache-maven-3.9.16/5a2ec71a/lib/commons-codec-1.21.0.jar
+2026-12-14T14:04:39.7625132Z [INFO] constituent[64]: file:/home/runner/.m2/wrapper/dists/apache-maven-3.9.16/5a2ec71a/lib/org.eclipse.sisu.plexus-1.0.0.jar
+2026-12-14T14:04:39.7625834Z [INFO] constituent[65]: file:/home/runner/.m2/wrapper/dists/apache-maven-3.9.16/5a2ec71a/lib/guava-33.6.0-jre.jar
+2026-12-14T14:04:39.7626575Z [INFO] constituent[66]: file:/home/runner/.m2/wrapper/dists/apache-maven-3.9.16/5a2ec71a/lib/maven-resolver-transport-http-1.9.27.jar
+2026-12-14T14:04:39.7627297Z [INFO] constituent[67]: file:/home/runner/.m2/wrapper/dists/apache-maven-3.9.16/5a2ec71a/lib/jansi.license
+2026-12-14T14:04:39.7628032Z [INFO] constituent[68]: file:/home/runner/.m2/wrapper/dists/apache-maven-3.9.16/5a2ec71a/lib/maven-resolver-connector-basic-1.9.27.jar
+2026-12-14T14:04:39.7628763Z [INFO] constituent[69]: file:/home/runner/.m2/wrapper/dists/apache-maven-3.9.16/5a2ec71a/lib/jansi-native/
+2026-12-14T14:04:39.7629429Z [INFO] constituent[70]: file:/home/runner/.m2/wrapper/dists/apache-maven-3.9.16/5a2ec71a/lib/maven-compat-3.9.16.jar
+2026-12-14T14:04:39.7630140Z [INFO] constituent[71]: file:/home/runner/.m2/wrapper/dists/apache-maven-3.9.16/5a2ec71a/lib/plexus-utils.license
+2026-12-14T14:04:39.7630809Z [INFO] constituent[72]: file:/home/runner/.m2/wrapper/dists/apache-maven-3.9.16/5a2ec71a/lib/maven-core-3.9.16.jar
+2026-12-14T14:04:39.7631521Z [INFO] constituent[73]: file:/home/runner/.m2/wrapper/dists/apache-maven-3.9.16/5a2ec71a/lib/wagon-provider-api-3.5.3.jar
+2026-12-14T14:04:39.7632296Z [INFO] constituent[74]: file:/home/runner/.m2/wrapper/dists/apache-maven-3.9.16/5a2ec71a/lib/maven-resolver-transport-wagon-1.9.27.jar
+2026-12-14T14:04:39.7633445Z [INFO] constituent[75]: file:/home/runner/.m2/wrapper/dists/apache-maven-3.9.16/5a2ec71a/lib/jcl-over-slf4j.license
+2026-12-14T14:04:39.7634144Z [INFO] constituent[76]: file:/home/runner/.m2/wrapper/dists/apache-maven-3.9.16/5a2ec71a/lib/failureaccess-1.0.3.jar
+2026-12-14T14:04:39.7634842Z [INFO] constituent[77]: file:/home/runner/.m2/wrapper/dists/apache-maven-3.9.16/5a2ec71a/lib/httpclient-4.5.14.jar
+2026-12-14T14:04:39.7635538Z [INFO] constituent[78]: file:/home/runner/.m2/wrapper/dists/apache-maven-3.9.16/5a2ec71a/lib/commons-codec.license
+2026-12-14T14:04:39.7636275Z [INFO] constituent[79]: file:/home/runner/.m2/wrapper/dists/apache-maven-3.9.16/5a2ec71a/lib/org.eclipse.sisu.inject-1.0.0.jar
+2026-12-14T14:04:39.7637049Z [INFO] constituent[80]: file:/home/runner/.m2/wrapper/dists/apache-maven-3.9.16/5a2ec71a/lib/plexus-cipher.license
+2026-12-14T14:04:39.7637802Z [INFO] constituent[81]: file:/home/runner/.m2/wrapper/dists/apache-maven-3.9.16/5a2ec71a/lib/maven-resolver-provider-3.9.16.jar
+2026-12-14T14:04:39.7638598Z [INFO] constituent[82]: file:/home/runner/.m2/wrapper/dists/apache-maven-3.9.16/5a2ec71a/lib/maven-builder-support-3.9.16.jar
+2026-12-14T14:04:39.7639476Z [INFO] ---------------------------------------------------
+2026-12-14T14:04:39.7640032Z [INFO] Exception in thread "main" java.lang.NoClassDefFoundError: org.slf4j.impl.SimpleLoggerConfiguration$1
+2026-12-14T14:04:39.7640766Z [INFO] 	at org.slf4j.impl.SimpleLoggerConfiguration.loadProperties(SimpleLoggerConfiguration.java:109)
+2026-12-14T14:04:39.7641443Z [INFO] 	at org.slf4j.impl.SimpleLoggerConfiguration.init(SimpleLoggerConfiguration.java:77)
+2026-12-14T14:04:39.7641980Z [INFO] 	at org.slf4j.impl.SimpleLogger.init(SimpleLogger.java:181)
+2026-12-14T14:04:39.7642434Z [INFO] 	at org.slf4j.impl.SimpleLogger.lazyInit(SimpleLogger.java:175)
+2026-12-14T14:04:39.7643132Z [INFO] 	at org.slf4j.impl.SimpleLoggerFactory.<init>(SimpleLoggerFactory.java:45)
+2026-12-14T14:04:39.7643718Z [INFO] 	at org.slf4j.impl.MavenSimpleLoggerFactory.<init>(MavenSimpleLoggerFactory.java:26)
+2026-12-14T14:04:39.7644326Z [INFO] 	at org.slf4j.impl.StaticLoggerBinder.<init>(StaticLoggerBinder.java:57)
+2026-12-14T14:04:39.7644883Z [INFO] 	at org.slf4j.impl.StaticLoggerBinder.<clinit>(StaticLoggerBinder.java:45)
+2026-12-14T14:04:39.7645371Z [INFO] 	at org.slf4j.LoggerFactory.bind(LoggerFactory.java:150)
+2026-12-14T14:04:39.7645883Z [INFO] 	at org.slf4j.LoggerFactory.performInitialization(LoggerFactory.java:124)
+2026-12-14T14:04:39.7646470Z [INFO] 	at org.slf4j.LoggerFactory.getILoggerFactory(LoggerFactory.java:417)
+2026-12-14T14:04:39.7646967Z [INFO] 	at org.apache.maven.cli.MavenCli.logging(MavenCli.java:499)
+2026-12-14T14:04:39.7647407Z [INFO] 	at org.apache.maven.cli.MavenCli.doMain(MavenCli.java:276)
+2026-12-14T14:04:39.7647829Z [INFO] 	at org.apache.maven.cli.MavenCli.main(MavenCli.java:207)
+2026-12-14T14:04:39.7648427Z [INFO] 	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+2026-12-14T14:04:39.7649054Z [INFO] 	at java.base/java.lang.reflect.Method.invoke(Method.java:571)
+2026-12-14T14:04:39.7649599Z [INFO] 	at org.codehaus.plexus.classworlds.launcher.Launcher.launchEnhanced(Launcher.java:255)
+2026-12-14T14:04:39.7650235Z [INFO] 	at org.codehaus.plexus.classworlds.launcher.Launcher.launch(Launcher.java:201)
+2026-12-14T14:04:39.7650877Z [INFO] 	at org.codehaus.plexus.classworlds.launcher.Launcher.mainWithExitCode(Launcher.java:362)
+2026-12-14T14:04:39.7651527Z [INFO] 	at org.codehaus.plexus.classworlds.launcher.Launcher.main(Launcher.java:314)
+2026-12-14T14:04:39.7652145Z [INFO] Caused by: java.lang.ClassNotFoundException: org.slf4j.impl.SimpleLoggerConfiguration$1
+2026-12-14T14:04:39.7653023Z [INFO] 	at org.codehaus.plexus.classworlds.strategy.SelfFirstStrategy.loadClass(SelfFirstStrategy.java:42)
+2026-12-14T14:04:39.7653782Z [INFO] 	at org.codehaus.plexus.classworlds.realm.ClassRealm.unsynchronizedLoadClass(ClassRealm.java:211)
+2026-12-14T14:04:39.7654511Z [INFO] 	at org.codehaus.plexus.classworlds.realm.ClassRealm.loadClass(ClassRealm.java:202)
+2026-12-14T14:04:39.7655451Z [INFO] 	at org.codehaus.plexus.classworlds.realm.ClassRealm.loadClass(ClassRealm.java:198)
+2026-12-14T14:04:39.7655934Z [INFO] 	... 20 more
+2026-12-14T14:04:39.7741989Z [INFO] Running post-build script: /home/runner/work/quarkus/quarkus/integration-tests/kubernetes/maven-invoker-way/target/it/kubernetes-docker-build-and-deploy-statefulset/verify.groovy
+2026-12-14T14:04:39.8001099Z [INFO] Assertion failed: 
+2026-12-14T14:04:39.8001465Z 
+2026-12-14T14:04:39.8003289Z assert kubernetesYml.exists()
+2026-12-14T14:04:39.8004696Z        |             |
+2026-12-14T14:04:39.8004966Z        |             false
+2026-12-14T14:04:39.8005683Z        /home/runner/work/quarkus/quarkus/integration-tests/kubernetes/maven-invoker-way/target/it/kubernetes-docker-build-and-deploy-statefulset/target/kubernetes/kubernetes.yml
+2026-12-14T14:04:39.8006297Z 
+2026-12-14T14:04:39.8006585Z 	at org.codehaus.groovy.runtime.InvokerHelper.createAssertError(InvokerHelper.java:412)
+2026-12-14T14:04:39.8007106Z 	at Script1.run(Script1.groovy:8)
+2026-12-14T14:04:39.8007426Z 	at groovy.lang.GroovyShell.evaluate(GroovyShell.java:489)
+2026-12-14T14:04:39.8008753Z 	at groovy.lang.GroovyShell.evaluate(GroovyShell.java:524)
+2026-12-14T14:04:39.8009174Z 	at groovy.lang.GroovyShell.evaluate(GroovyShell.java:498)
+2026-12-14T14:04:39.8009811Z 	at org.apache.maven.shared.scriptinterpreter.GroovyScriptInterpreter.evaluateScript(GroovyScriptInterpreter.java:85)
+2026-12-14T14:04:39.8010609Z 	at org.apache.maven.shared.scriptinterpreter.ScriptRunner.executeRun(ScriptRunner.java:214)
+2026-12-14T14:04:39.8011237Z 	at org.apache.maven.shared.scriptinterpreter.ScriptRunner.run(ScriptRunner.java:152)
+2026-12-14T14:04:39.8011918Z 	at org.apache.maven.plugins.invoker.AbstractInvokerMojo.runPostBuildHook(AbstractInvokerMojo.java:2058)
+2026-12-14T14:04:39.8015392Z 	at org.apache.maven.plugins.invoker.AbstractInvokerMojo.runBuild(AbstractInvokerMojo.java:2007)
+2026-12-14T14:04:39.8016153Z 	at org.apache.maven.plugins.invoker.AbstractInvokerMojo.runBuild(AbstractInvokerMojo.java:1673)
+2026-12-14T14:04:39.8016865Z 	at org.apache.maven.plugins.invoker.AbstractInvokerMojo.lambda$runBuilds$0(AbstractInvokerMojo.java:1435)
+2026-12-14T14:04:39.8017576Z 	at org.apache.maven.plugins.invoker.JobExecutor.lambda$forEach$2(JobExecutor.java:63)
+2026-12-14T14:04:39.8018190Z 	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:328)
+2026-12-14T14:04:39.8018769Z 	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1090)
+2026-12-14T14:04:39.8019403Z 	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614)
+2026-12-14T14:04:39.8019907Z 	at java.base/java.lang.Thread.run(Thread.java:1485)
+2026-12-14T14:04:39.8020284Z Error executing post-build hook: Assertion failed: 
+2026-12-14T14:04:39.8020515Z 
+2026-12-14T14:04:39.8020630Z assert kubernetesYml.exists()
+2026-12-14T14:04:39.8020880Z        |             |
+2026-12-14T14:04:39.8021110Z        |             false
+2026-12-14T14:20:55.6574785Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-14T14:20:55.6859017Z Removing credentials config '/home/runner/work/_temp/git-credentials-d6050ca0-c6d1-4834-ab74-0858e7e856d6.config'
+2026-12-14T14:20:55.6973869Z Post job cleanup.
+2026-12-14T14:20:55.7167031Z This action is only meant to be run on RunsOn (https://runs-on.com) runners, skipping all operations
+2026-12-14T14:20:55.7248310Z Cleaning up orphan processes
+2026-12-14T14:20:55.7490125Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: gradle/develocity-actions/setup-maven@974e8dbcbda40db6828fc35f349c80a7c0e71529. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

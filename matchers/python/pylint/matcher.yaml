@@ -4,6 +4,17 @@ description: >-
   A pylint message - `file.py:12:4: W0612: Unused variable 'x' (unused-variable)` under its
   `***** Module` header. The symbol in brackets names the check.
 tags: [python, lint]
-match: {regex: '^\S+\.py:\d+:\d+: [CRWEFI]\d{4}: .* \([a-z0-9-]+\)$'}
-window:
-  from: {regex: '^\*{13} Module ', within: 200}
+variants:
+  one_line:
+    match: {regex: '^\S+\.py:\d+:\d+: [CRWEFI]\d{4}: .* \([a-z0-9-]+\)$'}
+    window:
+      from: {regex: '^\*{13} Module ', within: 200}
+  multi_line:  # R0801 quotes the duplicated lines, and the symbol closes the last one
+    match:
+      all:
+        - regex: '^\S+\.py:\d+:\d+: [CRWEFI]\d{4}: '
+        - not: {regex: ' \([a-z0-9-]+\)$'}
+    window:
+      from: {regex: '^\*{13} Module ', within: 200}
+      until: {regex: '\([a-z0-9-]+\)$'}
+      max_lines: 60

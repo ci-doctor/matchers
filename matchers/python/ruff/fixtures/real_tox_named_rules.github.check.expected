@@ -1,0 +1,146 @@
+… [24 lines elided] …
+  imprecise-annotation: `Any` accepts any value and turns off type checking for it; use a precise type
+    --> src/tox/config/loader/toml/_validate.py:71:82
+     |
+  71 | def _validate_collection(val: TomlTypes, collection_type: type, type_args: tuple[Any, ...]) -> str:
+     |                                                                                  ^^^
+  72 |     if collection_type is list:
+  73 |         return _validate_list(val, type_args[0])
+     |
+  imprecise-annotation: `Any` accepts any value and turns off type checking for it; use a precise type
+    --> src/tox/config/loader/toml/_validate.py:87:54
+     |
+  87 | def _validate_set(val: TomlTypes, set_type: type[set[Any] | frozenset[Any]], entry_type: type) -> str:
+     |                                                      ^^^
+  88 |     if not isinstance(val, set_type):
+  89 |         return f"{_describe(val)} is not {set_type.__name__}"
+     |
+  imprecise-annotation: `Any` accepts any value and turns off type checking for it; use a precise type
+    --> src/tox/config/loader/toml/_validate.py:87:71
+     |
+  87 | def _validate_set(val: TomlTypes, set_type: type[set[Any] | frozenset[Any]], entry_type: type) -> str:
+     |                                                                       ^^^
+  88 |     if not isinstance(val, set_type):
+  89 |         return f"{_describe(val)} is not {set_type.__name__}"
+     |
+  imprecise-annotation: `Any` accepts any value and turns off type checking for it; use a precise type
+    --> src/tox/config/loader/toml/_validate.py:95:56
+     |
+  95 | def _validate_tuple(val: TomlTypes, entry_types: tuple[Any, ...]) -> str:
+     |                                                        ^^^
+  96 |     if not isinstance(val, tuple):
+  97 |         return f"{_describe(val)} is not tuple"
+     |
+  single-user-constant: `_VARIADIC_TUPLE_ARGS_LEN` is used by one function only; define it there
+     --> src/tox/config/loader/toml/_validate.py:152:1
+      |
+  152 | _VARIADIC_TUPLE_ARGS_LEN = 2
+      | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  help: Move `_VARIADIC_TUPLE_ARGS_LEN` into `_validate_tuple`
+      |
+  99  |         return ""
+      -     if len(entry_types) == _VARIADIC_TUPLE_ARGS_LEN and entry_types[1] is Ellipsis:
+… [9 lines elided] …
+  missing-final: `_VARIADIC_TUPLE_ARGS_LEN` is never reassigned; annotate it `Final`
+     --> src/tox/config/loader/toml/_validate.py:152:1
+      |
+  152 | _VARIADIC_TUPLE_ARGS_LEN = 2
+      | ^^^^^^^^^^^^^^^^^^^^^^^^
+  help: Annotate `_VARIADIC_TUPLE_ARGS_LEN` with `Final`
+      |
+  14  |     Any,
+      -     Literal,
+… [9 lines elided] …
+  suppression-without-reason: Suppression comment gives no reason; add one after the codes
+   --> tests/config/loader/toml/test__validate.py:8:56
+    |
+  6 | import pytest
+  7 |
+  8 | from tox.config.loader.toml._validate import validate  # ruff: ignore[import-private-name]
+    |                                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  suppression-without-reason: Suppression comment gives no reason; add one after the codes
+    --> tests/config/loader/toml/test__validate.py:12:58
+     |
+  11 | def test_validate_set_and_frozenset() -> None:
+  12 |     assert validate({"a", "b"}, set[str]) == {"a", "b"}  # type: ignore[arg-type]
+     |                                                          ^^^^^^^^^^^^^^^^^^^^^^^^
+  13 |     assert validate(frozenset({"a"}), frozenset[str]) == frozenset({"a"})  # type: ignore[arg-type]
+     |
+  suppression-without-reason: Suppression comment gives no reason; add one after the codes
+    --> tests/config/loader/toml/test__validate.py:13:76
+     |
+  11 | def test_validate_set_and_frozenset() -> None:
+  12 |     assert validate({"a", "b"}, set[str]) == {"a", "b"}  # type: ignore[arg-type]
+  13 |     assert validate(frozenset({"a"}), frozenset[str]) == frozenset({"a"})  # type: ignore[arg-type]
+     |                                                                            ^^^^^^^^^^^^^^^^^^^^^^^^
+  14 |
+  15 |     with pytest.raises(TypeError, match="is not set"):
+… [1 lines elided] …
+  suppression-without-reason: Suppression comment gives no reason; add one after the codes
+    --> tests/config/loader/toml/test__validate.py:18:34
+     |
+  16 |         validate(["a"], set[str])
+  17 |     with pytest.raises(TypeError, match="is not of type 'str'"):
+  18 |         validate({1}, set[str])  # type: ignore[arg-type]
+     |                                  ^^^^^^^^^^^^^^^^^^^^^^^^
+  suppression-without-reason: Suppression comment gives no reason; add one after the codes
+    --> tests/config/loader/toml/test__validate.py:22:65
+     |
+  21 | def test_validate_tuple() -> None:
+  22 |     assert validate(("a", "b"), tuple[str, ...]) == ("a", "b")  # type: ignore[arg-type]
+     |                                                                 ^^^^^^^^^^^^^^^^^^^^^^^^
+  23 |     assert validate((1, "a"), tuple[int, str]) == (1, "a")  # type: ignore[arg-type]
+     |
+  suppression-without-reason: Suppression comment gives no reason; add one after the codes
+    --> tests/config/loader/toml/test__validate.py:23:61
+     |
+  21 | def test_validate_tuple() -> None:
+  22 |     assert validate(("a", "b"), tuple[str, ...]) == ("a", "b")  # type: ignore[arg-type]
+  23 |     assert validate((1, "a"), tuple[int, str]) == (1, "a")  # type: ignore[arg-type]
+     |                                                             ^^^^^^^^^^^^^^^^^^^^^^^^
+  24 |
+  25 |     with pytest.raises(TypeError, match="is not tuple"):
+… [1 lines elided] …
+  suppression-without-reason: Suppression comment gives no reason; add one after the codes
+    --> tests/config/loader/toml/test__validate.py:28:42
+     |
+  26 |         validate(["a"], tuple[str, ...])
+  27 |     with pytest.raises(TypeError, match="does not have length 2"):
+  28 |         validate((1,), tuple[int, str])  # type: ignore[arg-type]
+     |                                          ^^^^^^^^^^^^^^^^^^^^^^^^
+  29 |     with pytest.raises(TypeError, match="is not of type 'str'"):
+  30 |         validate((1, 2), tuple[int, str])  # type: ignore[arg-type]
+… [1 lines elided] …
+  suppression-without-reason: Suppression comment gives no reason; add one after the codes
+    --> tests/config/loader/toml/test__validate.py:30:44
+     |
+  28 |         validate((1,), tuple[int, str])  # type: ignore[arg-type]
+  29 |     with pytest.raises(TypeError, match="is not of type 'str'"):
+  30 |         validate((1, 2), tuple[int, str])  # type: ignore[arg-type]
+     |                                            ^^^^^^^^^^^^^^^^^^^^^^^^
+  imprecise-annotation: `Any` accepts any value and turns off type checking for it; use a precise type
+    --> tests/config/loader/toml/test__validate.py:34:13
+     |
+  33 | def test_validate_other_parameterized_generic() -> None:
+  34 |     result: Any = validate(["a"], Sequence[str])  # type: ignore[type-abstract]
+     |             ^^^
+  35 |     assert result == ["a"]
+     |
+  suppression-without-reason: Suppression comment gives no reason; add one after the codes
+    --> tests/config/loader/toml/test__validate.py:34:51
+     |
+  33 | def test_validate_other_parameterized_generic() -> None:
+  34 |     result: Any = validate(["a"], Sequence[str])  # type: ignore[type-abstract]
+     |                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  35 |     assert result == ["a"]
+     |
+  suppression-without-reason: Suppression comment gives no reason; add one after the codes
+    --> tests/config/loader/toml/test__validate.py:38:39
+     |
+  37 |     with pytest.raises(TypeError, match="is not of type 'Sequence'"):
+  38 |         validate(123, Sequence[str])  # type: ignore[type-abstract]
+     |                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  Found 17 errors.
+  2 unsafe fixes available with `--fix --unsafe-fixes`.
+ruff format..............................................................Passed
+… [7 lines elided] …

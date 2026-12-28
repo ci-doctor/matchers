@@ -1,0 +1,73 @@
+﻿2026-12-24T06:55:01.3376581Z Current runner version: '2.338.2'
+2026-12-24T06:55:01.3401472Z ##[group]Runner Image Provisioner
+2026-12-24T06:55:01.3402749Z Hosted Compute Agent
+2026-12-24T06:55:01.3403450Z Version: 20261207.648
+2026-12-24T06:55:01.3404119Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+2026-12-24T06:55:01.3404857Z Build Date: 2026-12-07T12:11:09Z
+2026-12-24T06:55:01.3405698Z Worker ID: {5ae937df-3dc1-4a7e-a5aa-ec7ed92d61c0}
+2026-12-24T06:55:01.3406402Z Region: westus2
+2026-12-24T06:55:01.3407008Z Cloud: Azure
+2026-12-24T06:55:01.3407615Z ##[endgroup]
+2026-12-24T06:55:01.3409256Z ##[group]Operating System
+2026-12-24T06:55:01.3410040Z Ubuntu
+2026-12-24T06:55:01.3410564Z 26.04.1
+2026-12-24T06:55:01.3411104Z LTS
+2026-12-24T06:55:07.6275128Z  + truststore==0.10.5
+2026-12-24T06:55:07.6275327Z  + turbohtml==1.17.3
+2026-12-24T06:55:07.6275537Z  + types-pyyaml==6.0.12.20261206
+2026-12-24T06:55:07.6275786Z  + types-requests==2.33.0.20261030
+2026-12-24T06:55:07.6276040Z  + typing-extensions==4.16.0
+2026-12-24T06:55:07.6276276Z  + typing-inspection==0.4.5
+2026-12-24T06:55:07.6276500Z  + tzdata==2026.6
+2026-12-24T06:55:07.6276702Z  + uri-template==1.3.0
+2026-12-24T06:55:07.6276904Z  + urllib3==2.8.1
+2026-12-24T06:55:07.6277095Z  + uuid-utils==0.20.0
+2026-12-24T06:55:07.6277419Z  + wcwidth==0.9.6
+2026-12-24T06:55:07.6277616Z  + webcolors==25.10.0
+2026-12-24T06:55:07.6277827Z  + websocket-client==1.9.2
+2026-12-24T06:55:07.6278048Z  + websockets==17.4
+2026-12-24T06:55:07.6278260Z  + widgetsnbextension==4.0.16
+2026-12-24T06:55:07.6278486Z  + xxhash==4.1.0
+2026-12-24T06:55:07.6278679Z  + zstandard==0.26.0
+2026-12-24T06:55:07.6536299Z ##[group]Run make lint_package
+2026-12-24T06:55:07.6536614Z [36;1mmake lint_package[0m
+2026-12-24T06:55:07.6572464Z shell: /usr/bin/bash -e {0}
+2026-12-24T06:55:07.6572708Z env:
+2026-12-24T06:55:07.6572896Z   WORKDIR: libs/core
+2026-12-24T06:55:07.6573119Z   RUFF_OUTPUT_FORMAT: github
+2026-12-24T06:55:07.6573360Z   UV_FROZEN: true
+2026-12-24T06:55:07.6573641Z   UV_PYTHON_INSTALL_DIR: /home/runner/work/_temp/uv-python-dir
+2026-12-24T06:55:07.6573993Z   UV_PYTHON: 3.13
+2026-12-24T06:55:07.6574248Z   UV_CACHE_DIR: /home/runner/work/_temp/setup-uv-cache
+2026-12-24T06:55:07.6574561Z ##[endgroup]
+2026-12-24T06:55:07.6677407Z ./scripts/lint_imports.sh
+2026-12-24T06:55:07.6853612Z [ "langchain_core" = "" ] || uv run --group lint ruff check langchain_core
+2026-12-24T06:55:07.8320616Z ##[error]langchain_core/language_models/chat_models.py:1562:9: D417 Missing argument description in the docstring for `_convert_cached_generations`: `run_manager`
+2026-12-24T06:55:07.8340261Z ##[error]langchain_core/language_models/chat_models.py:1610:21: PLW2901 `for` loop variable `gen` overwritten by assignment target
+2026-12-24T06:55:07.8356527Z make: *** [Makefile:62: lint_package] Error 1
+2026-12-24T06:55:07.8364112Z ##[error]Process completed with exit code 2.
+2026-12-24T06:55:07.8482351Z Post job cleanup.
+2026-12-24T06:55:07.8486121Z ##[start-action display=Install uv and set the python version;id=__1f3d9955-a885-417f-bd30-6e565b1f47ce.__astral-sh_setup-uv]
+2026-12-24T06:55:07.8489372Z ##[end-action id=__1f3d9955-a885-417f-bd30-6e565b1f47ce.__astral-sh_setup-uv;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-12-24T06:55:07.8579765Z Post job cleanup.
+2026-12-24T06:55:07.9443595Z [command]/usr/bin/git version
+2026-12-24T06:55:07.9482013Z git version 2.56.1
+2026-12-24T06:55:07.9519205Z Temporarily overriding HOME='/home/runner/work/_temp/6b11c44b-bf3d-43cb-8438-4c24fd6d3c89' before making global git config changes
+2026-12-24T06:55:07.9520600Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-24T06:55:07.9525111Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/langchain/langchain
+2026-12-24T06:55:07.9559227Z Removing SSH command configuration
+2026-12-24T06:55:07.9566471Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-24T06:55:07.9604325Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-24T06:55:08.0256870Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/langchain/langchain/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-413eb289\-1d81\-40f6\-9b99\-1b49a5c04e53\.config
+2026-12-24T06:55:08.0294967Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/langchain/langchain/.git/worktrees/*.path
+2026-12-24T06:55:08.0319634Z /home/runner/work/_temp/git-credentials-413eb289-1d81-40f6-9b99-1b49a5c04e53.config
+2026-12-24T06:55:08.0336015Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/langchain/langchain/.git/worktrees/*.path \/home\/runner\/work\/_temp\/git\-credentials\-413eb289\-1d81\-40f6\-9b99\-1b49a5c04e53\.config
+2026-12-24T06:55:08.0368722Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+2026-12-24T06:55:08.0392954Z /github/runner_temp/git-credentials-413eb289-1d81-40f6-9b99-1b49a5c04e53.config
+2026-12-24T06:55:08.0401802Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-413eb289\-1d81\-40f6\-9b99\-1b49a5c04e53\.config
+2026-12-24T06:55:08.0437125Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-24T06:55:08.0462018Z /github/runner_temp/git-credentials-413eb289-1d81-40f6-9b99-1b49a5c04e53.config
+2026-12-24T06:55:08.0470312Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-413eb289\-1d81\-40f6\-9b99\-1b49a5c04e53\.config
+2026-12-24T06:55:08.0505865Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-24T06:55:08.0794172Z Removing credentials config '/home/runner/work/_temp/git-credentials-413eb289-1d81-40f6-9b99-1b49a5c04e53.config'
+2026-12-24T06:55:08.0931404Z Cleaning up orphan processes

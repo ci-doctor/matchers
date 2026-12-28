@@ -1,0 +1,290 @@
+﻿2026-11-18T17:00:42.6435475Z Current runner version: '2.338.2'
+2026-11-18T17:00:42.6459952Z ##[group]Runner Image Provisioner
+2026-11-18T17:00:42.6460705Z Hosted Compute Agent
+2026-11-18T17:00:42.6461386Z Version: 20261111.635
+2026-11-18T17:00:42.6461988Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-11-18T17:00:42.6462662Z Build Date: 2026-11-11T01:49:01Z
+2026-11-18T17:00:42.6463325Z Worker ID: {0bbd7dec-8114-4eba-a2fa-73c870a62e3d}
+2026-11-18T17:00:42.6463968Z Region: centralus
+2026-11-18T17:00:43.8950268Z ##[group]Determining repository object format
+2026-11-18T17:00:43.8951627Z ##[endgroup]
+2026-11-18T17:00:43.8953574Z ##[group]Initializing the repository
+2026-11-18T17:00:43.8957987Z [command]/usr/bin/git init /home/runner/work/psycopgr/psycopgr
+2026-11-18T17:00:43.9056030Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-11-18T17:00:43.9059578Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-11-18T17:00:43.9061158Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-11-18T17:00:43.9062400Z hint: call:
+2026-11-18T17:00:43.9063072Z hint:
+2026-11-18T17:00:43.9063909Z hint: 	git config --global init.defaultBranch <name>
+2026-11-18T17:00:43.9064885Z hint:
+2026-11-18T17:00:43.9065968Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-11-18T17:00:43.9067603Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-11-18T17:00:43.9068956Z hint:
+2026-11-18T17:00:43.9069698Z hint: 	git branch -m <name>
+2026-11-18T17:00:43.9070559Z hint:
+2026-11-18T17:00:43.9071761Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-11-18T17:00:43.9073927Z Initialized empty Git repository in /home/runner/work/psycopgr/psycopgr/.git/
+2026-11-18T17:00:43.9086463Z [command]/usr/bin/git remote add origin https://github.com/herrkaefer/psycopgr
+2026-11-18T17:00:43.9140043Z ##[endgroup]
+2026-11-18T17:00:43.9141601Z ##[group]Disabling automatic garbage collection
+2026-11-18T17:00:43.9158836Z [command]/usr/bin/git config --local gc.auto 0
+2026-11-18T17:00:43.9201961Z ##[endgroup]
+2026-11-18T17:00:43.9203683Z ##[group]Setting up auth
+2026-11-18T17:00:43.9204765Z Removing SSH command configuration
+2026-11-18T17:00:43.9210144Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-18T17:00:43.9254669Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-18T17:00:43.9639433Z Removing HTTP extra header
+2026-11-18T17:00:43.9647560Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-18T17:00:43.9683043Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-18T17:00:43.9908811Z Removing includeIf entries pointing to credentials config files
+2026-11-18T17:00:43.9914155Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-18T17:00:43.9942775Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-11-18T17:00:44.0160264Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-717b778c-8f73-4361-8a71-ae0ca7a14dfc.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-11-18T17:00:44.0193205Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/psycopgr/psycopgr/.git.path /home/runner/work/_temp/git-credentials-717b778c-8f73-4361-8a71-ae0ca7a14dfc.config
+2026-11-18T17:00:44.0223106Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/psycopgr/psycopgr/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-717b778c-8f73-4361-8a71-ae0ca7a14dfc.config
+2026-11-18T17:00:44.0251335Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-717b778c-8f73-4361-8a71-ae0ca7a14dfc.config
+2026-11-18T17:00:44.0280318Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-717b778c-8f73-4361-8a71-ae0ca7a14dfc.config
+2026-11-18T17:00:44.0303584Z ##[endgroup]
+2026-11-18T17:00:44.0304714Z ##[group]Fetching the repository
+2026-11-18T17:00:44.0311438Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +06d84e6e670460028aa0dba7384bbc2d62b048c8:refs/remotes/pull/23/merge
+2026-11-18T17:00:44.3352585Z From https://github.com/herrkaefer/psycopgr
+2026-11-18T17:00:44.3354607Z  * [new ref]         06d84e6e670460028aa0dba7384bbc2d62b048c8 -> pull/23/merge
+2026-11-18T17:00:44.3360184Z ##[endgroup]
+2026-11-18T17:00:44.3361387Z ##[group]Determining the checkout info
+2026-11-18T17:00:44.3362768Z ##[endgroup]
+2026-11-18T17:00:44.3363744Z [command]/usr/bin/git sparse-checkout disable
+2026-11-18T17:00:44.3415087Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-11-18T17:00:44.3450122Z ##[group]Checking out the ref
+2026-11-18T17:00:44.3451700Z [command]/usr/bin/git checkout --progress --force refs/remotes/pull/23/merge
+2026-11-18T17:00:44.3504857Z Note: switching to 'refs/remotes/pull/23/merge'.
+2026-11-18T17:00:44.3506039Z 
+2026-11-18T17:00:44.3506827Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-11-18T17:00:44.3509014Z changes and commit them, and you can discard any commits you make in this
+2026-11-18T17:00:44.3511016Z state without impacting any branches by switching back to a branch.
+2026-11-18T17:00:44.3512275Z 
+2026-11-18T17:00:44.3513130Z If you want to create a new branch to retain commits you create, you may
+2026-11-18T17:00:44.3515124Z do so (now or later) by using -c with the switch command. Example:
+2026-11-18T17:00:44.3516432Z 
+2026-11-18T17:00:44.3516858Z   git switch -c <new-branch-name>
+2026-11-18T17:00:44.3517628Z 
+2026-11-18T17:00:44.3518037Z Or undo this operation with:
+2026-11-18T17:00:44.3518744Z 
+2026-11-18T17:00:44.3519073Z   git switch -
+2026-11-18T17:00:44.3519605Z 
+2026-11-18T17:00:44.3520524Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-11-18T17:00:44.3521838Z 
+2026-11-18T17:00:44.3523354Z HEAD is now at 06d84e6 Merge fef2b4500def8e5d127e26059fd99ee86f21150d into 31d8dfee52e9abbdc58561354ac587bc33540c78
+2026-11-18T17:00:44.3533505Z ##[endgroup]
+2026-11-18T17:00:44.3562734Z [command]/usr/bin/git log -1 --format=%H
+2026-11-18T17:00:44.3586391Z 06d84e6e670460028aa0dba7384bbc2d62b048c8
+2026-11-18T17:00:44.3985620Z ##[group]Run astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2
+2026-11-18T17:00:44.3986910Z with:
+2026-11-18T17:00:44.3987565Z   activate-environment: false
+2026-11-18T17:00:44.3988366Z   no-project: false
+2026-11-18T17:00:44.3989242Z   working-directory: /home/runner/work/psycopgr/psycopgr
+2026-11-18T17:00:44.3998712Z   github-token: ***
+2026-11-18T17:00:44.3999414Z   enable-cache: auto
+2026-11-18T17:00:44.4001265Z   cache-dependency-glob: **/*requirements*.txt
+**/*requirements*.in
+**/*constraints*.txt
+**/*constraints*.in
+**/pyproject.toml
+**/uv.lock
+**/*.py.lock
+
+2026-11-18T17:00:44.4003327Z   restore-cache: true
+2026-11-18T17:00:44.4004024Z   save-cache: auto
+2026-11-18T17:00:44.4004895Z   prune-cache: false
+2026-11-18T17:00:44.4005800Z   cache-python: false
+2026-11-18T17:00:44.4006547Z   ignore-nothing-to-cache: false
+2026-11-18T17:00:44.4007410Z   ignore-empty-workdir: false
+2026-11-18T17:00:44.4008290Z   download-from-astral-mirror: true
+2026-11-18T17:00:44.4009212Z   add-problem-matchers: true
+2026-11-18T17:00:44.4009978Z   quiet: false
+2026-11-18T17:00:44.4010657Z   resolution-strategy: highest
+2026-11-18T17:00:44.4011439Z env:
+2026-11-18T17:00:44.4012038Z   PYTHONWARNINGS: error
+2026-11-18T17:00:44.4013302Z   PSYCOPGR_TEST_DSN: ***127.0.0.1:55432/routing
+2026-11-18T17:00:44.4014243Z ##[endgroup]
+2026-11-18T17:00:44.5903311Z Trying to find version for uv in: /home/runner/work/psycopgr/psycopgr/uv.toml
+2026-11-18T17:00:44.5907373Z Could not find file: /home/runner/work/psycopgr/psycopgr/uv.toml
+2026-11-18T17:00:44.5911043Z Trying to find version for uv in: /home/runner/work/psycopgr/psycopgr/pyproject.toml
+2026-11-18T17:00:44.5915080Z Could not determine uv version from uv.toml or pyproject.toml. Falling back to latest.
+2026-11-18T17:00:44.5921007Z Fetching manifest data from https://releases.astral.sh/github/versions/main/v1/uv.ndjson ...
+2026-11-18T17:00:44.7036864Z Downloading uv from "https://releases.astral.sh/github/uv/releases/download/0.13.9/uv-x86_64-unknown-linux-gnu.tar.gz" ...
+2026-11-18T17:00:45.0043744Z [command]/usr/bin/tar xz --warning=no-unknown-keyword --overwrite -C /home/runner/work/_temp/1043d86d-f198-47d2-8a01-48528cc3f8dd -f /home/runner/work/_temp/64e3e101-f6bc-4d4a-85b0-31159380b183
+2026-11-18T17:00:45.2150607Z Added /home/runner/.local/bin to the path
+2026-11-18T17:00:45.2153484Z Added /opt/hostedtoolcache/uv/0.13.9/x86_64 to the path
+2026-11-18T17:00:45.2154992Z Set UV_PYTHON_INSTALL_DIR to /home/runner/work/_temp/uv-python-dir
+2026-11-18T17:00:45.2157191Z Added /home/runner/work/_temp/uv-python-dir to the path
+2026-11-18T17:00:45.2179725Z Set UV_CACHE_DIR to /home/runner/work/_temp/setup-uv-cache
+2026-11-18T17:00:45.2180880Z Successfully installed uv version 0.13.9
+2026-11-18T17:00:45.2774871Z Searching files using cache dependency glob: /home/runner/work/psycopgr/psycopgr/**/*requirements*.txt,/home/runner/work/psycopgr/psycopgr/**/*requirements*.in,/home/runner/work/psycopgr/psycopgr/**/*constraints*.txt,/home/runner/work/psycopgr/psycopgr/**/*constraints*.in,/home/runner/work/psycopgr/psycopgr/**/pyproject.toml,/home/runner/work/psycopgr/psycopgr/**/uv.lock,/home/runner/work/psycopgr/psycopgr/**/*.py.lock
+2026-11-18T17:00:45.3106371Z /home/runner/work/psycopgr/psycopgr/pyproject.toml
+2026-11-18T17:00:45.3125448Z /home/runner/work/psycopgr/psycopgr/uv.lock
+2026-11-18T17:00:45.3134113Z Found 2 files to hash.
+2026-11-18T17:00:45.3196430Z Trying to restore cache from GitHub Actions cache with key: setup-uv-2-x86_64-unknown-linux-gnu-ubuntu-26.04-3.14.4-00000000000000000000000000000000
+2026-11-18T17:00:45.4468982Z No GitHub Actions cache found for key: setup-uv-2-x86_64-unknown-linux-gnu-ubuntu-26.04-3.14.4-00000000000000000000000000000000
+2026-11-18T17:00:45.5696443Z ##[group]Run uv sync --locked --python 3.13
+2026-11-18T17:00:45.5697566Z [36;1muv sync --locked --python 3.13[0m
+2026-11-18T17:00:45.5726533Z shell: /usr/bin/bash -e {0}
+2026-11-18T17:00:45.5727349Z env:
+2026-11-18T17:00:45.5728216Z   PYTHONWARNINGS: error
+2026-11-18T17:00:45.5729598Z   PSYCOPGR_TEST_DSN: ***127.0.0.1:55432/routing
+2026-11-18T17:00:45.5730645Z   UV_PYTHON_INSTALL_DIR: /home/runner/work/_temp/uv-python-dir
+2026-11-18T17:00:45.5731662Z   UV_CACHE_DIR: /home/runner/work/_temp/setup-uv-cache
+2026-11-18T17:00:45.5732605Z ##[endgroup]
+2026-11-18T17:00:45.7803153Z Downloading cpython-3.13.18-linux-x86_64-gnu (download) (33.9MiB)
+2026-11-18T17:00:46.6581455Z  Downloaded cpython-3.13.18-linux-x86_64-gnu (download)
+2026-11-18T17:00:46.8032888Z Using CPython 3.13.18
+2026-11-18T17:00:46.8033324Z Creating virtual environment at: .venv
+2026-11-18T17:00:46.8057678Z Resolved 41 packages in 0.84ms
+2026-11-18T17:00:46.8123107Z    Building psycopgr @ file:///home/runner/work/psycopgr/psycopgr
+2026-11-18T17:00:46.8642844Z Downloading pygments (1.2MiB)
+2026-11-18T17:00:46.8653738Z Downloading cryptography (4.5MiB)
+2026-11-18T17:00:46.8659994Z Downloading psycopg-binary (3.7MiB)
+2026-11-18T17:00:47.0296852Z  Downloaded pygments
+2026-11-18T17:00:47.0320571Z  Downloaded psycopg-binary
+2026-11-18T17:00:47.0341404Z  Downloaded cryptography
+2026-11-18T17:00:47.9798801Z error: Failed to build `psycopgr @ file:///home/runner/work/psycopgr/psycopgr`
+2026-11-18T17:00:47.9805911Z   cause: The build backend returned an error
+2026-11-18T17:00:47.9806553Z   cause: Call to `setuptools.build_meta.build_editable` failed (exit status: 1)
+2026-11-18T17:00:47.9806876Z 
+2026-11-18T17:00:47.9806959Z          [stdout]
+2026-11-18T17:00:47.9807172Z          running editable_wheel
+2026-11-18T17:00:47.9807625Z          creating /home/runner/work/_temp/setup-uv-cache/builds-v0/.tmpC4qlbA/.tmp-9kj_m24n/psycopgr.egg-info
+2026-11-18T17:00:47.9808356Z          writing /home/runner/work/_temp/setup-uv-cache/builds-v0/.tmpC4qlbA/.tmp-9kj_m24n/psycopgr.egg-info/PKG-INFO
+2026-11-18T17:00:47.9809145Z          writing dependency_links to /home/runner/work/_temp/setup-uv-cache/builds-v0/.tmpC4qlbA/.tmp-9kj_m24n/psycopgr.egg-info/dependency_links.txt
+2026-11-18T17:00:47.9810397Z          writing requirements to /home/runner/work/_temp/setup-uv-cache/builds-v0/.tmpC4qlbA/.tmp-9kj_m24n/psycopgr.egg-info/requires.txt
+2026-11-18T17:00:47.9811509Z          writing top-level names to /home/runner/work/_temp/setup-uv-cache/builds-v0/.tmpC4qlbA/.tmp-9kj_m24n/psycopgr.egg-info/top_level.txt
+2026-11-18T17:00:47.9813134Z          writing manifest file '/home/runner/work/_temp/setup-uv-cache/builds-v0/.tmpC4qlbA/.tmp-9kj_m24n/psycopgr.egg-info/SOURCES.txt'
+2026-11-18T17:00:47.9814466Z          reading manifest file '/home/runner/work/_temp/setup-uv-cache/builds-v0/.tmpC4qlbA/.tmp-9kj_m24n/psycopgr.egg-info/SOURCES.txt'
+2026-11-18T17:00:47.9815776Z          reading manifest template 'MANIFEST.in'
+2026-11-18T17:00:47.9816264Z          adding license file 'LICENSE'
+2026-11-18T17:00:47.9816784Z          writing manifest file '/home/runner/work/_temp/setup-uv-cache/builds-v0/.tmpC4qlbA/.tmp-9kj_m24n/psycopgr.egg-info/SOURCES.txt'
+2026-11-18T17:00:47.9817531Z          creating '/home/runner/work/_temp/setup-uv-cache/builds-v0/.tmpC4qlbA/.tmp-9kj_m24n/psycopgr-2.0.0.dist-info'
+2026-11-18T17:00:47.9818255Z          creating /home/runner/work/_temp/setup-uv-cache/builds-v0/.tmpC4qlbA/.tmp-9kj_m24n/psycopgr-2.0.0.dist-info/WHEEL
+2026-11-18T17:00:47.9818769Z          running build_py
+2026-11-18T17:00:47.9818995Z          running egg_info
+2026-11-18T17:00:47.9819291Z          creating /tmp/tmpzxcg62yi.build-temp/psycopgr.egg-info
+2026-11-18T17:00:47.9819705Z          writing /tmp/tmpzxcg62yi.build-temp/psycopgr.egg-info/PKG-INFO
+2026-11-18T17:00:47.9820244Z          writing dependency_links to /tmp/tmpzxcg62yi.build-temp/psycopgr.egg-info/dependency_links.txt
+2026-11-18T17:00:47.9821056Z          writing requirements to /tmp/tmpzxcg62yi.build-temp/psycopgr.egg-info/requires.txt
+2026-11-18T17:00:47.9821632Z          writing top-level names to /tmp/tmpzxcg62yi.build-temp/psycopgr.egg-info/top_level.txt
+2026-11-18T17:00:47.9822193Z          writing manifest file '/tmp/tmpzxcg62yi.build-temp/psycopgr.egg-info/SOURCES.txt'
+2026-11-18T17:00:47.9822737Z          reading manifest file '/tmp/tmpzxcg62yi.build-temp/psycopgr.egg-info/SOURCES.txt'
+2026-11-18T17:00:47.9823153Z          reading manifest template 'MANIFEST.in'
+2026-11-18T17:00:47.9823443Z          adding license file 'LICENSE'
+2026-11-18T17:00:47.9823830Z          writing manifest file '/tmp/tmpzxcg62yi.build-temp/psycopgr.egg-info/SOURCES.txt'
+2026-11-18T17:00:47.9824252Z          adding '__editable___psycopgr_2_0_0_finder.py'
+2026-11-18T17:00:47.9824571Z          adding '__editable__.psycopgr-2.0.0.pth'
+2026-11-18T17:00:47.9825773Z          creating '/home/runner/work/_temp/setup-uv-cache/builds-v0/.tmpC4qlbA/.tmp-9kj_m24n/psycopgr-2.0.0-0.editable-py3-none-any.whl' and adding '/tmp/tmphfmtxu6ypsycopgr-2.0.0-0.editable-py3-none-any.whl' to it
+2026-11-18T17:00:47.9826630Z          adding 'psycopgr-2.0.0.dist-info/licenses/LICENSE'
+2026-11-18T17:00:47.9826971Z          adding 'psycopgr-2.0.0.dist-info/METADATA'
+2026-11-18T17:00:47.9827281Z          adding 'psycopgr-2.0.0.dist-info/WHEEL'
+2026-11-18T17:00:47.9827598Z          adding 'psycopgr-2.0.0.dist-info/top_level.txt'
+2026-11-18T17:00:47.9827912Z          adding 'psycopgr-2.0.0.dist-info/RECORD'
+2026-11-18T17:00:47.9828115Z 
+2026-11-18T17:00:47.9828194Z          [stderr]
+2026-11-18T17:00:47.9828471Z          Editable install will be performed using a meta path finder.
+2026-11-18T17:00:47.9828722Z 
+2026-11-18T17:00:47.9828894Z          Options like `package-data`, `include/exclude-package-data` or
+2026-11-18T17:00:47.9829288Z          `packages.find.exclude/include` may have no effect.
+2026-11-18T17:00:47.9829503Z 
+2026-11-18T17:00:47.9829615Z          Traceback (most recent call last):
+2026-11-18T17:00:47.9837756Z            File "<string>", line 11, in <module>
+2026-11-18T17:00:47.9838455Z              wheel_filename = backend.build_editable(__import__("os").fsdecode(b"/home/runner/work/_temp/setup-uv-cache/builds-v0/.tmpC4qlbA"), {}, None)
+2026-11-18T17:00:47.9839681Z            File "/home/runner/work/_temp/setup-uv-cache/builds-v0/.tmp0LAlvB/lib/python3.13/site-packages/setuptools/build_meta.py", line 474, in build_editable
+2026-11-18T17:00:47.9840326Z              return self._build_with_temp_dir(
+2026-11-18T17:00:47.9840621Z                     ~~~~~~~~~~~~~~~~~~~~~~~~~^
+2026-11-18T17:00:47.9840919Z                  cmd, ".whl", wheel_directory, config_settings
+2026-11-18T17:00:47.9841232Z                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-11-18T17:00:47.9841493Z              )
+2026-11-18T17:00:47.9841680Z              ^
+2026-11-18T17:00:47.9842268Z            File "/home/runner/work/_temp/setup-uv-cache/builds-v0/.tmp0LAlvB/lib/python3.13/site-packages/setuptools/build_meta.py", line 410, in _build_with_temp_dir
+2026-11-18T17:00:47.9842920Z              self.run_setup()
+2026-11-18T17:00:47.9843151Z              ~~~~~~~~~~~~~~^^
+2026-11-18T17:00:47.9843728Z            File "/home/runner/work/_temp/setup-uv-cache/builds-v0/.tmp0LAlvB/lib/python3.13/site-packages/setuptools/build_meta.py", line 317, in run_setup
+2026-11-18T17:00:47.9844384Z              exec(code, locals())  # noqa: S102 # exec is intentional here
+2026-11-18T17:00:47.9844712Z              ~~~~^^^^^^^^^^^^^^^^
+2026-11-18T17:00:47.9844981Z            File "<string>", line 1, in <module>
+2026-11-18T17:00:47.9845449Z              import sys
+2026-11-18T17:00:47.9845660Z 
+2026-11-18T17:00:47.9846140Z            File "/home/runner/work/_temp/setup-uv-cache/builds-v0/.tmp0LAlvB/lib/python3.13/site-packages/setuptools/__init__.py", line 117, in setup
+2026-11-18T17:00:47.9846806Z              return distutils.core.setup(**attrs)  # type: ignore[return-value]
+2026-11-18T17:00:47.9847185Z                     ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+2026-11-18T17:00:47.9847927Z            File "/home/runner/work/_temp/setup-uv-cache/builds-v0/.tmp0LAlvB/lib/python3.13/site-packages/setuptools/_distutils/core.py", line 168, in setup
+2026-11-18T17:00:47.9848542Z              return run_commands(dist)
+2026-11-18T17:00:47.9849185Z            File "/home/runner/work/_temp/setup-uv-cache/builds-v0/.tmp0LAlvB/lib/python3.13/site-packages/setuptools/_distutils/core.py", line 184, in run_commands
+2026-11-18T17:00:47.9849827Z              dist.run_commands()
+2026-11-18T17:00:47.9850106Z              ~~~~~~~~~~~~~~~~~^^
+2026-11-18T17:00:47.9850693Z            File "/home/runner/work/_temp/setup-uv-cache/builds-v0/.tmp0LAlvB/lib/python3.13/site-packages/setuptools/_distutils/dist.py", line 1028, in run_commands
+2026-11-18T17:00:47.9851304Z              self.run_command(cmd)
+2026-11-18T17:00:47.9851544Z              ~~~~~~~~~~~~~~~~^^^^^
+2026-11-18T17:00:47.9852110Z            File "/home/runner/work/_temp/setup-uv-cache/builds-v0/.tmp0LAlvB/lib/python3.13/site-packages/setuptools/dist.py", line 1106, in run_command
+2026-11-18T17:00:47.9852681Z              super().run_command(command)
+2026-11-18T17:00:47.9852933Z              ~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+2026-11-18T17:00:47.9853541Z            File "/home/runner/work/_temp/setup-uv-cache/builds-v0/.tmp0LAlvB/lib/python3.13/site-packages/setuptools/_distutils/dist.py", line 1047, in run_command
+2026-11-18T17:00:47.9854141Z              cmd_obj.run()
+2026-11-18T17:00:47.9854357Z              ~~~~~~~~~~~^^
+2026-11-18T17:00:47.9854935Z            File "/home/runner/work/_temp/setup-uv-cache/builds-v0/.tmp0LAlvB/lib/python3.13/site-packages/setuptools/command/editable_wheel.py", line 142, in run
+2026-11-18T17:00:47.9855774Z              self._create_wheel_file(bdist_wheel)
+2026-11-18T17:00:47.9856049Z              ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+2026-11-18T17:00:47.9856728Z            File "/home/runner/work/_temp/setup-uv-cache/builds-v0/.tmp0LAlvB/lib/python3.13/site-packages/setuptools/command/editable_wheel.py", line 354, in _create_wheel_file
+2026-11-18T17:00:47.9857454Z              with strategy, WheelFile(wheel_path, "w") as wheel_obj:
+2026-11-18T17:00:47.9857768Z                   ^^^^^^^^
+2026-11-18T17:00:47.9858455Z            File "/home/runner/work/_temp/setup-uv-cache/builds-v0/.tmp0LAlvB/lib/python3.13/site-packages/setuptools/command/editable_wheel.py", line 576, in __exit__
+2026-11-18T17:00:47.9859230Z              InformationOnly.emit("Editable installation.", msg)
+2026-11-18T17:00:47.9859570Z              ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-11-18T17:00:47.9860165Z            File "/home/runner/work/_temp/setup-uv-cache/builds-v0/.tmp0LAlvB/lib/python3.13/site-packages/setuptools/warnings.py", line 52, in emit
+2026-11-18T17:00:47.9860761Z              warnings.warn(text, cls, stacklevel=stacklevel + 1)
+2026-11-18T17:00:47.9861082Z              ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-11-18T17:00:47.9861451Z          setuptools.warnings.InformationOnly: Editable installation.
+2026-11-18T17:00:47.9861780Z          !!
+2026-11-18T17:00:47.9861898Z 
+2026-11-18T17:00:47.9862032Z                  ********************************************************************************
+2026-11-18T17:00:47.9862459Z                  Please be careful with folders in your working directory with the same
+2026-11-18T17:00:47.9862915Z                  name as your package as they may take precedence during imports.
+2026-11-18T17:00:47.9863299Z                  ********************************************************************************
+2026-11-18T17:00:47.9863518Z 
+2026-11-18T17:00:47.9863600Z          !!
+2026-11-18T17:00:47.9863862Z          An error occurred when building editable wheel for psycopgr.
+2026-11-18T17:00:47.9864413Z          See debugging tips in: https://setuptools.pypa.io/en/latest/userguide/development_mode.html#debugging-tips
+2026-11-18T17:00:47.9864805Z 
+2026-11-18T17:00:47.9865039Z hint: Build failures usually indicate a problem with the package or the build environment
+2026-11-18T17:00:47.9877147Z ##[error]Process completed with exit code 1.
+2026-11-18T17:00:47.9946985Z ##[group]Run docker compose logs
+2026-11-18T17:00:47.9947363Z [36;1mdocker compose logs[0m
+2026-11-18T17:00:47.9969006Z shell: /usr/bin/bash -e {0}
+2026-11-18T17:00:47.9969339Z env:
+2026-11-18T17:00:47.9969678Z   PYTHONWARNINGS: error
+2026-11-18T17:00:47.9970304Z   PSYCOPGR_TEST_DSN: ***127.0.0.1:55432/routing
+2026-11-18T17:00:47.9970750Z   UV_PYTHON_INSTALL_DIR: /home/runner/work/_temp/uv-python-dir
+2026-11-18T17:00:47.9971225Z   UV_CACHE_DIR: /home/runner/work/_temp/setup-uv-cache
+2026-11-18T17:00:47.9971592Z ##[endgroup]
+2026-11-18T17:00:48.1909817Z ##[group]Run docker compose down --volumes
+2026-11-18T17:00:48.1910253Z [36;1mdocker compose down --volumes[0m
+2026-11-18T17:00:48.1931205Z shell: /usr/bin/bash -e {0}
+2026-11-18T17:00:48.1931553Z env:
+2026-11-18T17:00:48.1931830Z   PYTHONWARNINGS: error
+2026-11-18T17:00:48.1932508Z   PSYCOPGR_TEST_DSN: ***127.0.0.1:55432/routing
+2026-11-18T17:00:48.1932969Z   UV_PYTHON_INSTALL_DIR: /home/runner/work/_temp/uv-python-dir
+2026-11-18T17:00:48.1933435Z   UV_CACHE_DIR: /home/runner/work/_temp/setup-uv-cache
+2026-11-18T17:00:48.1933857Z ##[endgroup]
+2026-11-18T17:00:48.2697433Z Post job cleanup.
+2026-11-18T17:00:48.3539426Z [command]/usr/bin/git version
+2026-11-18T17:00:48.3580546Z git version 2.56.1
+2026-11-18T17:00:48.3619315Z Temporarily overriding HOME='/home/runner/work/_temp/ee6789ae-c12b-445c-a592-91050751a82c' before making global git config changes
+2026-11-18T17:00:48.3620646Z Adding repository directory to the temporary git global config as a safe directory
+2026-11-18T17:00:48.3625083Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/psycopgr/psycopgr
+2026-11-18T17:00:48.3659450Z Removing SSH command configuration
+2026-11-18T17:00:48.3667912Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-18T17:00:48.3704100Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-18T17:00:48.3980771Z Removing HTTP extra header
+2026-11-18T17:00:48.3989060Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-18T17:00:48.4686605Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-11-18T17:00:48.4706747Z /github/runner_temp/git-credentials-717b778c-8f73-4361-8a71-ae0ca7a14dfc.config
+2026-11-18T17:00:48.4715299Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-717b778c\-8f73\-4361\-8a71\-ae0ca7a14dfc\.config
+2026-11-18T17:00:48.4744743Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-11-18T17:00:48.4969700Z Removing credentials config '/home/runner/work/_temp/git-credentials-717b778c-8f73-4361-8a71-ae0ca7a14dfc.config'
+2026-11-18T17:00:48.5100522Z Cleaning up orphan processes

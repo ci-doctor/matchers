@@ -1,0 +1,17 @@
+… [19 lines elided] …
+  1) [chromium] › tests/app.spec.ts:65:3 › SSR serialization adapters › stream ─────────────────────
+    Test timeout of 30000ms exceeded.
+    Error: locator.textContent: Test timeout of 30000ms exceeded.
+    Call log:
+      - waiting for getByTestId('stream-car-expected')
+      12 |   const expectedData = await page
+      13 |     .getByTestId(`${id}-car-expected`)
+    > 14 |     .textContent()
+         |      ^
+      15 |   expect(expectedData).not.toBeNull()
+      16 |   await expect(page.getByTestId(`${id}-car-actual`)).toContainText(
+      17 |     expectedData!,
+        at checkData (/home/workflows/workspace/e2e/solid-start/serialization-adapters/tests/app.spec.ts:14:6)
+        at /home/workflows/workspace/e2e/solid-start/serialization-adapters/tests/app.spec.ts:68:11
+    Error Context: test-results/app-SSR-serialization-adapters-stream-chromium/error-context.md
+… [18 lines elided] …

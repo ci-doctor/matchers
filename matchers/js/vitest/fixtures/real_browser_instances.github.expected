@@ -1,0 +1,537 @@
+… [5 lines elided] …
+ FAIL  |chromium| hooks-timeout.test.ts > timeouts are failing correctly > beforeAll
+TimeoutError: locator.click: Timeout 399ms exceeded.
+Call log:
+  - waiting for locator('[data-vitest="true"]').contentFrame().getByTestId('non-existing')
+ ❯ hooks-timeout.test.ts:31:46
+     29|   describe('beforeAll', () => {
+     30|     beforeAll(async () => {
+     31|       await page.getByTestId('non-existing').click()
+       |                                              ^
+     32|     }, 500)
+     33|
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/36]⎯
+ FAIL  |chromium| hooks-timeout.test.ts > timeouts are failing correctly > afterAll
+TimeoutError: locator.click: Timeout 399ms exceeded.
+Call log:
+  - waiting for locator('[data-vitest="true"]').contentFrame().getByTestId('non-existing')
+ ❯ hooks-timeout.test.ts:39:46
+     37|   describe('afterAll', () => {
+     38|     afterAll(async () => {
+     39|       await page.getByTestId('non-existing').click()
+       |                                              ^
+     40|     }, 500)
+     41|
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/36]⎯
+ FAIL  |firefox| hooks-timeout.test.ts > timeouts are failing correctly > beforeAll
+TimeoutError: locator.click: Timeout 399ms exceeded.
+Call log:
+  - waiting for locator('[data-vitest="true"]').contentFrame().getByTestId('non-existing')
+ ❯ hooks-timeout.test.ts:31:46
+     29|   describe('beforeAll', () => {
+     30|     beforeAll(async () => {
+     31|       await page.getByTestId('non-existing').click()
+       |                                              ^
+     32|     }, 500)
+     33|
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/36]⎯
+ FAIL  |firefox| hooks-timeout.test.ts > timeouts are failing correctly > afterAll
+TimeoutError: locator.click: Timeout 399ms exceeded.
+Call log:
+  - waiting for locator('[data-vitest="true"]').contentFrame().getByTestId('non-existing')
+ ❯ hooks-timeout.test.ts:39:46
+     37|   describe('afterAll', () => {
+     38|     afterAll(async () => {
+     39|       await page.getByTestId('non-existing').click()
+       |                                              ^
+     40|     }, 500)
+     41|
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/36]⎯
+ FAIL  |webkit| hooks-timeout.test.ts > timeouts are failing correctly > beforeAll
+TimeoutError: locator.click: Timeout 399ms exceeded.
+Call log:
+  - waiting for locator('[data-vitest="true"]').contentFrame().getByTestId('non-existing')
+ ❯ hooks-timeout.test.ts:31:46
+     29|   describe('beforeAll', () => {
+     30|     beforeAll(async () => {
+     31|       await page.getByTestId('non-existing').click()
+       |                                              ^
+     32|     }, 500)
+     33|
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/36]⎯
+ FAIL  |webkit| hooks-timeout.test.ts > timeouts are failing correctly > afterAll
+TimeoutError: locator.click: Timeout 400ms exceeded.
+Call log:
+  - waiting for locator('[data-vitest="true"]').contentFrame().getByTestId('non-existing')
+ ❯ hooks-timeout.test.ts:39:46
+     37|   describe('afterAll', () => {
+     38|     afterAll(async () => {
+     39|       await page.getByTestId('non-existing').click()
+       |                                              ^
+     40|     }, 500)
+     41|
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/36]⎯
+⎯⎯⎯⎯⎯⎯ Failed Tests 24 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  |chromium| hooks-timeout.test.ts > timeouts are failing correctly > click on non-existing element fails
+TimeoutError: locator.click: Timeout 398ms exceeded.
+Call log:
+  - waiting for locator('[data-vitest="true"]').contentFrame().getByRole('code')
+ ❯ hooks-timeout.test.ts:6:34
+      4| describe.runIf(server.provider === 'playwright')('timeouts are failing…
+      5|   it('click on non-existing element fails', async () => {
+      6|     await page.getByRole('code').click()
+       |                                  ^
+      7|   }, 500)
+      8|
+Trace:
+  step   locator            start  duration  location
+  click  getByRole('code')   +3ms     403ms  hooks-timeout.test.ts:6:34
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/36]⎯
+ FAIL  |chromium| hooks-timeout.test.ts > timeouts are failing correctly > expect.element on non-existing element fails
+VitestBrowserElementError: Cannot find element with locator: getByRole('code')
+ARIA tree:
+HTML:
+<body>
+</body>
+ ❯ hooks-timeout.test.ts:10:50
+      8|
+      9|   it('expect.element on non-existing element fails', async () => {
+     10|     await expect.element(page.getByRole('code')).toBeVisible()
+       |                                                  ^
+     11|   }, 1000)
+     12|
+Caused by: Error: Matcher did not succeed in time.
+Trace:
+  step         locator            start  duration  location
+  toBeVisible  getByRole('code')   +1ms     900ms  hooks-timeout.test.ts:10:18
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/36]⎯
+ FAIL  |chromium| hooks-timeout.test.ts > timeouts are failing correctly > beforeEach > skipped
+TimeoutError: locator.click: Timeout 399ms exceeded.
+Call log:
+  - waiting for locator('[data-vitest="true"]').contentFrame().getByTestId('non-existing')
+ ❯ hooks-timeout.test.ts:15:46
+     13|   describe('beforeEach', () => {
+     14|     beforeEach(async () => {
+     15|       await page.getByTestId('non-existing').click()
+       |                                              ^
+     16|     }, 500)
+     17|
+Trace:
+  step   locator                      start  duration  location
+  click  getByTestId('non-existing')   +1ms     450ms  hooks-timeout.test.ts:15:46
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/36]⎯
+ FAIL  |chromium| hooks-timeout.test.ts > timeouts are failing correctly > afterEach > skipped
+TimeoutError: locator.click: Timeout 399ms exceeded.
+Call log:
+  - waiting for locator('[data-vitest="true"]').contentFrame().getByTestId('non-existing')
+ ❯ hooks-timeout.test.ts:23:46
+     21|   describe('afterEach', () => {
+     22|     afterEach(async () => {
+     23|       await page.getByTestId('non-existing').click()
+       |                                              ^
+     24|     }, 500)
+     25|
+Trace:
+  step   locator                      start  duration  location
+  click  getByTestId('non-existing')   +1ms     432ms  hooks-timeout.test.ts:23:46
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/36]⎯
+ FAIL  |chromium| hooks-timeout.test.ts > timeouts are failing correctly > onTestFinished > fails
+TimeoutError: locator.click: Timeout 399ms exceeded.
+Call log:
+  - waiting for locator('[data-vitest="true"]').contentFrame().getByTestId('non-existing')
+ ❯ hooks-timeout.test.ts:48:48
+     46|     it('fails', ({ onTestFinished }) => {
+     47|       onTestFinished(async () => {
+     48|         await page.getByTestId('non-existing').click()
+       |                                                ^
+     49|       }, 500)
+     50|     })
+Trace:
+  step   locator                      start  duration  location
+  click  getByTestId('non-existing')   +1ms     417ms  hooks-timeout.test.ts:48:48
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/36]⎯
+ FAIL  |chromium| hooks-timeout.test.ts > timeouts are failing correctly > onTestFinished > fails global
+TimeoutError: locator.click: Timeout 399ms exceeded.
+Call log:
+  - waiting for locator('[data-vitest="true"]').contentFrame().getByTestId('non-existing')
+ ❯ hooks-timeout.test.ts:54:48
+     52|     it('fails global', () => {
+     53|       onTestFinished(async () => {
+     54|         await page.getByTestId('non-existing').click()
+       |                                                ^
+     55|       }, 500)
+     56|     })
+Trace:
+  step   locator                      start  duration  location
+  click  getByTestId('non-existing')   +1ms     552ms  hooks-timeout.test.ts:54:48
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/36]⎯
+ FAIL  |chromium| hooks-timeout.test.ts > timeouts are failing correctly > onTestFailed > fails
+AssertionError: expected not to be reached
+ ❯ hooks-timeout.test.ts:65:14
+     63|       }, 500)
+     64|
+     65|       expect.unreachable()
+       |              ^
+     66|     })
+     67|
+Trace:
+  step   locator                      start  duration  location
+  click  getByTestId('non-existing')   +1ms     762ms  hooks-timeout.test.ts:62:48
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/36]⎯
+ FAIL  |chromium| hooks-timeout.test.ts > timeouts are failing correctly > onTestFailed > fails
+TimeoutError: locator.click: Timeout 399ms exceeded.
+Call log:
+  - waiting for locator('[data-vitest="true"]').contentFrame().getByTestId('non-existing')
+ ❯ hooks-timeout.test.ts:62:48
+     60|     it('fails', ({ onTestFailed }) => {
+     61|       onTestFailed(async () => {
+     62|         await page.getByTestId('non-existing').click()
+       |                                                ^
+     63|       }, 500)
+     64|
+Trace:
+  step   locator                      start  duration  location
+  click  getByTestId('non-existing')   +1ms     762ms  hooks-timeout.test.ts:62:48
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/36]⎯
+ FAIL  |chromium| hooks-timeout.test.ts > timeouts are failing correctly > onTestFailed > fails global
+AssertionError: expected not to be reached
+ ❯ hooks-timeout.test.ts:73:14
+     71|       }, 500)
+     72|
+     73|       expect.unreachable()
+       |              ^
+     74|     })
+     75|   })
+Trace:
+  step   locator                      start  duration  location
+  click  getByTestId('non-existing')   +1ms     445ms  hooks-timeout.test.ts:70:48
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/36]⎯
+ FAIL  |chromium| hooks-timeout.test.ts > timeouts are failing correctly > onTestFailed > fails global
+TimeoutError: locator.click: Timeout 399ms exceeded.
+Call log:
+  - waiting for locator('[data-vitest="true"]').contentFrame().getByTestId('non-existing')
+ ❯ hooks-timeout.test.ts:70:48
+     68|     it('fails global', () => {
+     69|       onTestFailed(async () => {
+     70|         await page.getByTestId('non-existing').click()
+       |                                                ^
+     71|       }, 500)
+     72|
+Trace:
+  step   locator                      start  duration  location
+  click  getByTestId('non-existing')   +1ms     445ms  hooks-timeout.test.ts:70:48
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/36]⎯
+ FAIL  |firefox| hooks-timeout.test.ts > timeouts are failing correctly > click on non-existing element fails
+TimeoutError: locator.click: Timeout 400ms exceeded.
+Call log:
+  - waiting for locator('[data-vitest="true"]').contentFrame().getByRole('code')
+ ❯ hooks-timeout.test.ts:6:34
+      4| describe.runIf(server.provider === 'playwright')('timeouts are failing…
+      5|   it('click on non-existing element fails', async () => {
+      6|     await page.getByRole('code').click()
+       |                                  ^
+      7|   }, 500)
+      8|
+Trace:
+  step   locator            start  duration  location
+  click  getByRole('code')   +0ms     406ms  hooks-timeout.test.ts:6:34
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/36]⎯
+ FAIL  |firefox| hooks-timeout.test.ts > timeouts are failing correctly > expect.element on non-existing element fails
+Error: expect.poll() function didn't resolve in time.
+ ❯ hooks-timeout.test.ts:10:50
+      8|
+      9|   it('expect.element on non-existing element fails', async () => {
+     10|     await expect.element(page.getByRole('code')).toBeVisible()
+       |                                                  ^
+     11|   }, 1000)
+     12|
+Caused by: Error: Matcher did not succeed in time.
+ ❯ promise callback* hooks-timeout.test.ts:10:50
+Trace:
+  step         locator            start  duration  location
+  toBeVisible  getByRole('code')   +1ms     901ms  hooks-timeout.test.ts:10:18
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[18/36]⎯
+ FAIL  |firefox| hooks-timeout.test.ts > timeouts are failing correctly > beforeEach > skipped
+TimeoutError: locator.click: Timeout 400ms exceeded.
+Call log:
+  - waiting for locator('[data-vitest="true"]').contentFrame().getByTestId('non-existing')
+ ❯ hooks-timeout.test.ts:15:46
+     13|   describe('beforeEach', () => {
+     14|     beforeEach(async () => {
+     15|       await page.getByTestId('non-existing').click()
+       |                                              ^
+     16|     }, 500)
+     17|
+Trace:
+  step   locator                      start  duration  location
+  click  getByTestId('non-existing')   +0ms     644ms  hooks-timeout.test.ts:15:46
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[19/36]⎯
+ FAIL  |firefox| hooks-timeout.test.ts > timeouts are failing correctly > afterEach > skipped
+TimeoutError: locator.click: Timeout 400ms exceeded.
+Call log:
+  - waiting for locator('[data-vitest="true"]').contentFrame().getByTestId('non-existing')
+ ❯ hooks-timeout.test.ts:23:46
+     21|   describe('afterEach', () => {
+     22|     afterEach(async () => {
+     23|       await page.getByTestId('non-existing').click()
+       |                                              ^
+     24|     }, 500)
+     25|
+Trace:
+  step   locator                      start  duration  location
+  click  getByTestId('non-existing')   +1ms     515ms  hooks-timeout.test.ts:23:46
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[20/36]⎯
+ FAIL  |firefox| hooks-timeout.test.ts > timeouts are failing correctly > onTestFinished > fails
+TimeoutError: locator.click: Timeout 400ms exceeded.
+Call log:
+  - waiting for locator('[data-vitest="true"]').contentFrame().getByTestId('non-existing')
+ ❯ hooks-timeout.test.ts:48:48
+     46|     it('fails', ({ onTestFinished }) => {
+     47|       onTestFinished(async () => {
+     48|         await page.getByTestId('non-existing').click()
+       |                                                ^
+     49|       }, 500)
+     50|     })
+Trace:
+  step   locator                      start  duration  location
+  click  getByTestId('non-existing')   +1ms     737ms  hooks-timeout.test.ts:48:48
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[21/36]⎯
+ FAIL  |firefox| hooks-timeout.test.ts > timeouts are failing correctly > onTestFinished > fails global
+TimeoutError: locator.click: Timeout 400ms exceeded.
+Call log:
+… [12 lines elided] …
+ FAIL  |firefox| hooks-timeout.test.ts > timeouts are failing correctly > onTestFailed > fails
+AssertionError: expected not to be reached
+ ❯ hooks-timeout.test.ts:65:14
+     63|       }, 500)
+     64|
+     65|       expect.unreachable()
+       |              ^
+     66|     })
+     67|
+Trace:
+  step   locator                      start  duration  location
+  click  getByTestId('non-existing')   +0ms    >901ms  hooks-timeout.test.ts:62:48
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[23/36]⎯
+ FAIL  |firefox| hooks-timeout.test.ts > timeouts are failing correctly > onTestFailed > fails
+HookTimeoutError: Hook timed out in 500ms while waiting for click.
+If this is a long-running hook, pass a timeout value as the last argument or configure it globally with "hookTimeout".
+ ❯ hooks-timeout.test.ts:62:48
+     60|     it('fails', ({ onTestFailed }) => {
+     61|       onTestFailed(async () => {
+     62|         await page.getByTestId('non-existing').click()
+       |                                                ^
+     63|       }, 500)
+     64|
+Trace:
+  step   locator                      start  duration  location
+  click  getByTestId('non-existing')   +0ms    >901ms  hooks-timeout.test.ts:62:48
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[24/36]⎯
+ FAIL  |firefox| hooks-timeout.test.ts > timeouts are failing correctly > onTestFailed > fails global
+AssertionError: expected not to be reached
+ ❯ hooks-timeout.test.ts:73:14
+     71|       }, 500)
+     72|
+     73|       expect.unreachable()
+       |              ^
+     74|     })
+     75|   })
+Trace:
+  step   locator                      start  duration  location
+  click  getByTestId('non-existing')   +1ms     881ms  hooks-timeout.test.ts:70:48
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[25/36]⎯
+ FAIL  |firefox| hooks-timeout.test.ts > timeouts are failing correctly > onTestFailed > fails global
+TimeoutError: locator.click: Timeout 399ms exceeded.
+Call log:
+  - waiting for locator('[data-vitest="true"]').contentFrame().getByTestId('non-existing')
+ ❯ hooks-timeout.test.ts:70:48
+     68|     it('fails global', () => {
+     69|       onTestFailed(async () => {
+     70|         await page.getByTestId('non-existing').click()
+       |                                                ^
+     71|       }, 500)
+     72|
+Trace:
+  step   locator                      start  duration  location
+  click  getByTestId('non-existing')   +1ms     881ms  hooks-timeout.test.ts:70:48
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[26/36]⎯
+ FAIL  |webkit| hooks-timeout.test.ts > timeouts are failing correctly > click on non-existing element fails
+TimeoutError: locator.click: Timeout 395ms exceeded.
+Call log:
+  - waiting for locator('[data-vitest="true"]').contentFrame().getByRole('code')
+ ❯ hooks-timeout.test.ts:6:34
+      4| describe.runIf(server.provider === 'playwright')('timeouts are failing…
+      5|   it('click on non-existing element fails', async () => {
+      6|     await page.getByRole('code').click()
+       |                                  ^
+      7|   }, 500)
+      8|
+Trace:
+  step   locator            start  duration  location
+  click  getByRole('code')   +7ms     405ms  hooks-timeout.test.ts:6:34
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[27/36]⎯
+ FAIL  |webkit| hooks-timeout.test.ts > timeouts are failing correctly > expect.element on non-existing element fails
+VitestBrowserElementError: Cannot find element with locator: getByRole('code')
+ARIA tree:
+HTML:
+<body>
+</body>
+ ❯ hooks-timeout.test.ts:10:50
+      8|
+      9|   it('expect.element on non-existing element fails', async () => {
+     10|     await expect.element(page.getByRole('code')).toBeVisible()
+       |                                                  ^
+     11|   }, 1000)
+     12|
+Caused by: Error: Matcher did not succeed in time.
+Trace:
+  step         locator            start  duration  location
+  toBeVisible  getByRole('code')   +6ms     901ms  hooks-timeout.test.ts:10:18
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[28/36]⎯
+ FAIL  |webkit| hooks-timeout.test.ts > timeouts are failing correctly > beforeEach > skipped
+TimeoutError: locator.click: Timeout 399ms exceeded.
+Call log:
+  - waiting for locator('[data-vitest="true"]').contentFrame().getByTestId('non-existing')
+ ❯ hooks-timeout.test.ts:15:46
+     13|   describe('beforeEach', () => {
+     14|     beforeEach(async () => {
+     15|       await page.getByTestId('non-existing').click()
+       |                                              ^
+     16|     }, 500)
+     17|
+Trace:
+  step   locator                      start  duration  location
+  click  getByTestId('non-existing')   +1ms     485ms  hooks-timeout.test.ts:15:46
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[29/36]⎯
+ FAIL  |webkit| hooks-timeout.test.ts > timeouts are failing correctly > afterEach > skipped
+TimeoutError: locator.click: Timeout 400ms exceeded.
+Call log:
+  - waiting for locator('[data-vitest="true"]').contentFrame().getByTestId('non-existing')
+ ❯ hooks-timeout.test.ts:23:46
+     21|   describe('afterEach', () => {
+     22|     afterEach(async () => {
+     23|       await page.getByTestId('non-existing').click()
+       |                                              ^
+     24|     }, 500)
+     25|
+Trace:
+  step   locator                      start  duration  location
+  click  getByTestId('non-existing')   +1ms     441ms  hooks-timeout.test.ts:23:46
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[30/36]⎯
+ FAIL  |webkit| hooks-timeout.test.ts > timeouts are failing correctly > onTestFinished > fails
+TimeoutError: locator.click: Timeout 399ms exceeded.
+Call log:
+  - waiting for locator('[data-vitest="true"]').contentFrame().getByTestId('non-existing')
+ ❯ hooks-timeout.test.ts:48:48
+     46|     it('fails', ({ onTestFinished }) => {
+     47|       onTestFinished(async () => {
+     48|         await page.getByTestId('non-existing').click()
+       |                                                ^
+     49|       }, 500)
+     50|     })
+Trace:
+  step   locator                      start  duration  location
+  click  getByTestId('non-existing')   +1ms     753ms  hooks-timeout.test.ts:48:48
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[31/36]⎯
+ FAIL  |webkit| hooks-timeout.test.ts > timeouts are failing correctly > onTestFinished > fails global
+TimeoutError: locator.click: Timeout 400ms exceeded.
+Call log:
+  - waiting for locator('[data-vitest="true"]').contentFrame().getByTestId('non-existing')
+ ❯ hooks-timeout.test.ts:54:48
+     52|     it('fails global', () => {
+     53|       onTestFinished(async () => {
+     54|         await page.getByTestId('non-existing').click()
+       |                                                ^
+     55|       }, 500)
+     56|     })
+Trace:
+  step   locator                      start  duration  location
+  click  getByTestId('non-existing')   +1ms     436ms  hooks-timeout.test.ts:54:48
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[32/36]⎯
+ FAIL  |webkit| hooks-timeout.test.ts > timeouts are failing correctly > onTestFailed > fails
+AssertionError: expected not to be reached
+ ❯ hooks-timeout.test.ts:65:14
+     63|       }, 500)
+     64|
+     65|       expect.unreachable()
+       |              ^
+     66|     })
+     67|
+Trace:
+  step   locator                      start  duration  location
+  click  getByTestId('non-existing')   +2ms     726ms  hooks-timeout.test.ts:62:48
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[33/36]⎯
+ FAIL  |webkit| hooks-timeout.test.ts > timeouts are failing correctly > onTestFailed > fails
+TimeoutError: locator.click: Timeout 399ms exceeded.
+Call log:
+  - waiting for locator('[data-vitest="true"]').contentFrame().getByTestId('non-existing')
+ ❯ hooks-timeout.test.ts:62:48
+     60|     it('fails', ({ onTestFailed }) => {
+     61|       onTestFailed(async () => {
+     62|         await page.getByTestId('non-existing').click()
+       |                                                ^
+     63|       }, 500)
+     64|
+Trace:
+  step   locator                      start  duration  location
+  click  getByTestId('non-existing')   +2ms     726ms  hooks-timeout.test.ts:62:48
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[34/36]⎯
+ FAIL  |webkit| hooks-timeout.test.ts > timeouts are failing correctly > onTestFailed > fails global
+AssertionError: expected not to be reached
+ ❯ hooks-timeout.test.ts:73:14
+     71|       }, 500)
+     72|
+     73|       expect.unreachable()
+       |              ^
+     74|     })
+     75|   })
+Trace:
+  step   locator                      start  duration  location
+  click  getByTestId('non-existing')   +1ms     762ms  hooks-timeout.test.ts:70:48
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[35/36]⎯
+ FAIL  |webkit| hooks-timeout.test.ts > timeouts are failing correctly > onTestFailed > fails global
+TimeoutError: locator.click: Timeout 399ms exceeded.
+Call log:
+  - waiting for locator('[data-vitest="true"]').contentFrame().getByTestId('non-existing')
+ ❯ hooks-timeout.test.ts:70:48
+     68|     it('fails global', () => {
+     69|       onTestFailed(async () => {
+     70|         await page.getByTestId('non-existing').click()
+       |                                                ^
+     71|       }, 500)
+     72|
+Trace:
+  step   locator                      start  duration  location
+  click  getByTestId('non-existing')   +1ms     762ms  hooks-timeout.test.ts:70:48
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[36/36]⎯
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  specs/runner.test.ts:481 > timeout hooks
+Error: Snapshot `timeout hooks 1` mismatched
+- Expected
++ Received
+@@ -53,12 +53,12 @@
+   FAIL  |firefox| hooks-timeout.test.ts > timeouts are failing correctly > click on non-existing element fails
+  TimeoutError: locator.click: Timeout <ms> exceeded.
+   ❯ hooks-timeout.test.ts:6:34
+   FAIL  |firefox| hooks-timeout.test.ts > timeouts are failing correctly > onTestFailed > fails
+- TimeoutError: locator.click: Timeout <ms> exceeded.
+-  ❯ hooks-timeout.test.ts:62:48
++ HookTimeoutError: Hook timed out in 500ms while waiting for click.
++      61|       onTestFailed(async () => {
+   FAIL  |firefox| hooks-timeout.test.ts > timeouts are failing correctly > onTestFailed > fails global
+  TimeoutError: locator.click: Timeout <ms> exceeded.
+   ❯ hooks-timeout.test.ts:70:48
+ ❯ specs/runner.test.ts:511:22
+    509|       .join('\n\n')
+    510|
+    511|     expect(snapshot).toMatchInlineSnapshot(`
+       |                      ^
+    512|     " FAIL  |chromium| hooks-timeout.test.ts > timeouts are failing co…
+    513|     TimeoutError: locator.click: Timeout <ms> exceeded.
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+ × specs/runner.test.ts:481 > timeout hooks 10270ms
+   → Snapshot `timeout hooks 1` mismatched
+  Snapshots  1 failed
+ Test Files  1 failed (1)
+      Tests  1 failed | 21 passed (22)
+… [7 lines elided] …

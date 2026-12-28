@@ -1,0 +1,20 @@
+… [109 lines elided] …
+Source changed /p2.md
+Source changed /p3.md
+--- FAIL: TestRenderShortcodesWithHTML (0.02s)
+    rendershortcodes_test.go:374: 
+        error:
+          no substring match found
+        container:
+          "WARN  .RenderShortcodes detected inside HTML block in \"/content/p1.md\"; this may not be what you intended, see https://gohugo.io/methods/page/rendershortcodes/#usage\nYou can suppress this warning by adding the following to your project configuration:\nignoreLogs = ['warning-rendershortcodes-in-html']\n"
+        want:
+          "WARN  .RenderShortcodes detected inside HTML block in \"/content/p1.md\"; this may not be what you intended, see https://gohugo.io/methods/page/rendershortcodes/#limitations\nYou can suppress this warning by adding the following to your project configuration:\nignoreLogs = ['warning-rendershortcodes-in-html']"
+        stack:
+          D:/a/hugo/hugo/hugolib/integrationtest_builder.go:402
+            s.Assert(s.lastBuildLog, check, el)
+          D:/a/hugo/hugo/hugolib/rendershortcodes_test.go:374
+            b.AssertLogContains(filepath.ToSlash("WARN  .RenderShortcodes detected inside HTML block in \"/content/p1.md\"; this may not be what you intended, see https://gohugo.io/methods/page/rendershortcodes/#limitations\nYou can suppress this warning by adding the following to your project configuration:\nignoreLogs = ['warning-rendershortcodes-in-html']"))
+Source changed /mysection/_index.md
+Template changed /_shortcodes/myshort.html
+Source changed /p2.md
+… [67 lines elided] …

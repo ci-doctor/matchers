@@ -5,16 +5,17 @@ tags: [js, node, deps]
 outputs:
   install:
     description: >-
-      npm refusing to install - ERESOLVE (a peer dependency conflict), E404 or ETARGET (a
-      package or version that does not exist). This is the cause.
+      npm refusing with an error code - ERESOLVE (a peer dependency conflict), E404 or ETARGET
+      (no such package or version), EUSAGE (lock file out of sync), E401, a certificate error.
+      This is the cause.
     window:
       until: {template: 'A complete log of this run'}
       max_lines: 60
     variants:
       legacy:
-        match: {regex: '^npm ERR! code (ERESOLVE|E404|ETARGET)'}
+        match: {regex: '^(#\d+ [\d.]+ )?npm ERR! code (E[A-KM-Z0-9]|[A-Z]+_)'}
       current:
-        match: {regex: '^npm error code (ERESOLVE|E404|ETARGET)'}
+        match: {regex: '^(#\d+ [\d.]+ )?npm error code (E[A-KM-Z0-9]|[A-Z]+_)'}
   run:
     role: wrapper
     description: >-

@@ -1,0 +1,17 @@
+… [63 lines elided] …
+FAIL: test_resource_generation (test_e2e.EndToEndTestCase.test_resource_generation)
+Lower resource limits below configured minimum and let operator fix it.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.11/site-packages/timeout_decorator/timeout_decorator.py", line 82, in new_function
+    return function(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tests/test_e2e.py", line 1538, in test_resource_generation
+    self.eventuallyEqual(lambda: k8s.get_operator_state(), {"0": "idle"},
+  File "/tests/test_e2e.py", line 59, in eventuallyEqual
+    self.assertEqual(y, x, m.format(y))
+AssertionError: None != {'0': 'idle'} : Operator does not get in sync
+----------------------------------------------------------------------
+Ran 21 tests in 1527.438s
+FAILED (failures=1, skipped=2)
+… [14 lines elided] …

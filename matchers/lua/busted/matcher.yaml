@@ -10,12 +10,29 @@ outputs:
     description: >-
       One failed or errored test in the final list - `FAILED  file.lua @ 327: test name` (or
       ERROR), its assertion (Expected / Actual, a screen diff) and the stack traceback.
-    match: {regex: '^(FAILED|ERROR)\s+\S+\.lua @ \d+: '}
-    window:
-      until: {regex: '^(FAILED|ERROR)\s+\S+\.lua @ \d+: |^\s*\d+ (SKIPPED|FAILED|ERROR|ERRORS) TESTS?\s*$'}
-      max_lines: 120
-      condense: {regex: '^(FAILED|ERROR)\s|\.lua:\d+: |Expected|Actual|[Ee]rror|stack traceback'}
+    variants:
+      nvim:
+        match: {regex: '^(FAILED|ERROR)\s+\S+\.lua @ \d+: '}
+        window:
+          until: {regex: '^(FAILED|ERROR)\s+\S+\.lua @ \d+: |^\s*\d+ (SKIPPED|FAILED|ERROR|ERRORS) TESTS?\s*$'}
+          max_lines: 120
+          condense: {regex: '^(FAILED|ERROR)\s|\.lua:\d+: |Expected|Actual|[Ee]rror|stack traceback'}
+      busted:  # busted's own default output
+        match: {regex: '^(Failure|Error) → \S+ @ \d+$'}
+        window:
+          until: {regex: '^(Failure|Error|Pending) → |^##\[error\]|^make(\[\d+\])?: '}
+          max_lines: 120
+          condense: {regex: '^(Failure|Error) → |\.(lua|moon):\d+: |Expected|Passed in|[Ee]rror|stack traceback'}
+      gtest:  # busted -o gtest: the final list names the test, its error is printed where it ran
+        match: {regex: '^\[\s+(FAILED|ERROR)\s+\] \S+\.(lua|moon):\d+: '}
   count:
     role: tool
     description: The closing count of failed or errored tests, such as `1 FAILED TEST` or `2 ERRORS`.
-    match: {regex: '^\s*[1-9]\d* (FAILED|ERROR|ERRORS) TESTS?\s*$'}
+    variants:
+      gtest:
+        match:
+          all:
+            - regex: '^\s*[1-9]\d* (FAILED|ERROR|ERRORS)( TESTS?)?\s*$'
+            - preceded_by: {regex: '\.(lua|moon)( @ |:)\d+: ', within: 300}  # googletest ends the same way
+      busted:
+        match: {regex: '^\d+ success(es)? / ([1-9]\d* failures? / \d+|0 failures / [1-9]\d*) errors? / '}

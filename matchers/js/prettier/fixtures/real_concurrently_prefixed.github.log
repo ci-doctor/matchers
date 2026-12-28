@@ -1,0 +1,165 @@
+﻿2026-12-23T05:25:07.7196099Z Current runner version: '2.338.2'
+2026-12-23T05:25:07.7223206Z ##[group]Runner Image Provisioner
+2026-12-23T05:25:07.7224071Z Hosted Compute Agent
+2026-12-23T05:25:07.7224726Z Version: 20261207.648
+2026-12-23T05:25:07.7225384Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+2026-12-23T05:25:07.7226198Z Build Date: 2026-12-07T12:11:09Z
+2026-12-23T05:25:07.7226905Z Worker ID: {a5eb6708-3405-46fb-9c4f-effe7b106d5d}
+2026-12-23T05:25:07.7227720Z Region: centralus
+2026-12-23T05:25:07.7228788Z Cloud: Azure
+2026-12-23T05:25:07.7229399Z ##[endgroup]
+2026-12-23T05:25:07.7230825Z ##[group]Operating System
+2026-12-23T05:25:07.7231442Z Ubuntu
+2026-12-23T05:25:07.7231976Z 26.04.1
+2026-12-23T05:25:07.7232485Z LTS
+2026-12-23T05:25:07.7233503Z ##[endgroup]
+2026-12-23T05:25:07.7234065Z ##[group]Runner Image
+2026-12-23T05:25:07.7234659Z Image: ubuntu-26.04
+2026-12-23T05:25:07.7235232Z Version: 20261214.36.1
+2026-12-23T05:25:07.7236535Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261214.36/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-23T05:25:07.7238331Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261214.36
+2026-12-23T05:25:07.7239341Z ##[endgroup]
+2026-12-23T05:25:07.7240465Z ##[group]GITHUB_TOKEN Permissions
+2026-12-23T05:25:07.7242907Z Contents: read
+2026-12-23T05:25:07.7243494Z Metadata: read
+2026-12-23T05:25:07.7244039Z ##[endgroup]
+2026-12-23T05:25:07.7246121Z Secret source: Actions
+2026-12-23T05:25:07.7247025Z Cache mode: write
+2026-12-23T05:25:07.7248229Z Prepare workflow directory
+2026-12-23T05:25:07.7643758Z Prepare all required actions
+2026-12-23T05:25:07.7696040Z Getting action download info
+2026-12-23T05:25:08.1556971Z Download action repository 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+2026-12-23T05:25:08.3406756Z Download action repository 'actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce' (SHA:8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce)
+2026-12-23T05:25:08.9580470Z Complete job name: Lint and Audit
+2026-12-23T05:25:09.0439944Z ##[group]Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+2026-12-23T05:25:09.0441614Z with:
+2026-12-23T05:25:09.0442228Z   repository: rollup/rollup
+2026-12-23T05:25:09.0447046Z   token: ***
+2026-12-23T05:25:09.0447769Z   ssh-strict: true
+2026-12-23T05:25:09.0448699Z   ssh-user: git
+2026-12-23T05:25:09.0449325Z   persist-credentials: true
+2026-12-23T05:25:09.0449970Z   clean: true
+2026-12-23T05:25:09.0450569Z   sparse-checkout-cone-mode: true
+2026-12-23T05:25:09.0451274Z   fetch-depth: 1
+2026-12-23T05:25:09.0451888Z   fetch-tags: false
+2026-12-23T05:25:09.0452487Z   show-progress: true
+2026-12-23T05:25:10.9807467Z ##[group]Run actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+2026-12-23T05:25:16.5366992Z ##[group]Run ./.github/actions/install-and-cache-node-deps
+2026-12-23T05:25:16.7311042Z ##[group]Run actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+2026-12-23T05:25:24.2909437Z ##[group]Run if [ "$(npm --version | cut -d. -f1)" -lt 11 ]; then
+2026-12-23T05:25:24.4456408Z ##[group]Run set -e
+2026-12-23T05:25:24.6346136Z ##[group]Run npm run ci:lint
+2026-12-23T05:25:24.6346981Z [36;1mnpm run ci:lint[0m
+2026-12-23T05:25:24.6380162Z shell: /usr/bin/bash -e {0}
+2026-12-23T05:25:24.6380707Z env:
+2026-12-23T05:25:24.6381032Z   DEBUG: napi:*
+2026-12-23T05:25:24.6381351Z   APP_NAME: rollup
+2026-12-23T05:25:24.6381784Z   MACOSX_DEPLOYMENT_TARGET: 10.13
+2026-12-23T05:25:24.6382160Z ##[endgroup]
+2026-12-23T05:25:24.7393203Z 
+2026-12-23T05:25:24.7394042Z > rollup@5.2.1 ci:lint
+2026-12-23T05:25:24.7395140Z > concurrently -c red,yellow,green,blue 'npm:lint:js:nofix' 'npm:lint:native-js' 'npm:lint:markdown:nofix' 'npm:lint:rust:nofix'
+2026-12-23T05:25:24.7395714Z 
+2026-12-23T05:25:25.0808318Z [lint:js:nofix] 
+2026-12-23T05:25:25.0843537Z [lint:js:nofix] > rollup@5.2.1 lint:js:nofix
+2026-12-23T05:25:25.0853882Z [lint:js:nofix] > eslint . --cache --concurrency auto
+2026-12-23T05:25:25.0854929Z [lint:js:nofix] 
+2026-12-23T05:25:25.0855730Z [lint:markdown:nofix] 
+2026-12-23T05:25:25.0856799Z [lint:markdown:nofix] > rollup@5.2.1 lint:markdown:nofix
+2026-12-23T05:25:25.0879379Z [lint:markdown:nofix] > prettier --check "**/*.md"
+2026-12-23T05:25:25.0880342Z [lint:markdown:nofix] 
+2026-12-23T05:25:25.0938994Z [lint:native-js] 
+2026-12-23T05:25:25.0959367Z [lint:native-js] > rollup@5.2.1 lint:native-js
+2026-12-23T05:25:25.0969161Z [lint:native-js] > node scripts/lint-native-js.js
+2026-12-23T05:25:25.0981271Z [lint:native-js] 
+2026-12-23T05:25:25.1028872Z [lint:rust:nofix] 
+2026-12-23T05:25:25.1029999Z [lint:rust:nofix] > rollup@5.2.1 lint:rust:nofix
+2026-12-23T05:25:25.1059283Z [lint:rust:nofix] > cd rust && cargo fmt --check && cargo clippy
+2026-12-23T05:25:25.1068942Z [lint:rust:nofix] 
+2026-12-23T05:25:25.1505964Z [lint:native-js] npm run lint:native-js exited with code 0
+2026-12-23T05:25:25.1691684Z [lint:rust:nofix] info: syncing channel updates for nightly-2026-09-11-x86_64-unknown-linux-gnu
+2026-12-23T05:25:25.1921227Z [lint:markdown:nofix] Checking formatting...
+2026-12-23T05:25:25.5420460Z [lint:rust:nofix] info: latest update on 2026-09-11 for version 1.100.0-nightly (67eda617e 2026-09-10)
+2026-12-23T05:25:25.5439115Z [lint:rust:nofix] info: downloading 7 components
+2026-12-23T05:25:25.8899978Z [lint:markdown:nofix] [[33mwarn[39m] .github/PULL_REQUEST_TEMPLATE.md
+2026-12-23T05:25:31.4294806Z [lint:markdown:nofix] [[33mwarn[39m] Code style issues found in the above file. Run Prettier with --write to fix.
+2026-12-23T05:25:31.5458687Z [lint:markdown:nofix] npm run lint:markdown:nofix exited with code 1
+2026-12-23T05:25:47.7956089Z [lint:rust:nofix] warn: the missing active toolchain `nightly-2026-09-11-x86_64-unknown-linux-gnu` has been auto-installed
+2026-12-23T05:25:47.7958030Z [lint:rust:nofix] warn: this might cause rustup commands to take longer time to finish than expected
+2026-12-23T05:25:47.7969569Z [lint:rust:nofix] info: you may opt out with `RUSTUP_AUTO_INSTALL=0` or `rustup set auto-install disable`
+2026-12-23T05:25:48.0810401Z [lint:rust:nofix]     Updating crates.io index
+2026-12-23T05:25:48.9276544Z [lint:rust:nofix]  Downloading crates ...
+2026-12-23T05:25:48.9990400Z [lint:rust:nofix]   Downloaded anyhow v1.0.105
+2026-12-23T05:25:49.0083387Z [lint:rust:nofix]   Downloaded arrayvec v0.7.9
+2026-12-23T05:25:49.0101382Z [lint:rust:nofix]   Downloaded ar_archive_writer v0.5.5
+2026-12-23T05:25:49.0202410Z [lint:rust:nofix]   Downloaded bytes-str v0.2.9
+2026-12-23T05:25:49.0214048Z [lint:rust:nofix]   Downloaded equivalent v1.0.3
+2026-12-23T05:25:49.0232887Z [lint:rust:nofix]   Downloaded itoa v1.0.19
+2026-12-23T05:25:49.0233887Z [lint:rust:nofix]   Downloaded psm v0.1.32
+2026-12-23T05:25:49.0299164Z [lint:rust:nofix]   Downloaded quote v1.0.47
+2026-12-23T05:25:49.0326290Z [lint:rust:nofix]   Downloaded cfg-if v1.0.5
+2026-12-23T05:25:49.0439335Z [lint:rust:nofix]   Downloaded debugid v0.8.0
+2026-12-23T05:25:49.0463807Z [lint:rust:nofix]   Downloaded radium v0.7.0
+2026-12-23T05:25:49.0499312Z [lint:rust:nofix]   Downloaded radix_fmt v1.0.0
+2026-12-23T05:25:49.0563318Z [lint:rust:nofix]   Downloaded futures-io v0.3.34
+2026-12-23T05:25:49.0564544Z [lint:rust:nofix]   Downloaded napi-sys v3.4.1
+2026-12-23T05:25:49.0565590Z [lint:rust:nofix]   Downloaded futures-core v0.3.34
+2026-12-23T05:25:49.0569986Z [lint:rust:nofix]   Downloaded phf_macros v0.14.0
+2026-12-23T05:25:49.0631163Z [lint:rust:nofix]   Downloaded unicode-id-start v1.5.0
+2026-12-23T05:25:49.0684180Z [lint:rust:nofix]   Downloaded futures-sink v0.3.34
+2026-12-23T05:25:49.0704163Z [lint:rust:nofix]   Downloaded base64-simd v0.8.0
+2026-12-23T05:25:49.0728890Z [lint:rust:nofix]   Downloaded ast_node v8.0.0
+2026-12-23T05:25:49.0759611Z [lint:rust:nofix]   Downloaded futures-task v0.3.34
+2026-12-23T05:25:49.0780470Z [lint:rust:nofix]   Downloaded if_chain v1.0.3
+2026-12-23T05:25:49.0790406Z [lint:rust:nofix]   Downloaded is-macro v0.3.8
+2026-12-23T05:25:49.0810065Z [lint:rust:nofix]   Downloaded new_debug_unreachable v1.0.6
+2026-12-23T05:26:26.3471103Z [lint:rust:nofix]     Checking base64 v0.23.1
+2026-12-23T05:26:26.3573718Z [lint:rust:nofix]    Compiling convert_case v0.12.0
+2026-12-23T05:26:26.7369282Z [lint:rust:nofix]    Compiling napi v3.17.0
+2026-12-23T05:26:26.9061001Z [lint:rust:nofix]     Checking futures-executor v0.3.34
+2026-12-23T05:26:27.0000091Z [lint:rust:nofix]     Checking libloading v0.9.1
+2026-12-23T05:26:27.1626945Z [lint:rust:nofix]    Compiling semver v1.0.28
+2026-12-23T05:26:27.5379897Z [lint:rust:nofix]     Checking xxhash-rust v0.8.21
+2026-12-23T05:26:27.7880426Z [lint:rust:nofix]     Checking base-encode v0.3.1
+2026-12-23T05:26:27.8519160Z [lint:rust:nofix]     Checking xxhash v0.0.0 (/home/runner/work/rollup/rollup/rust/xxhash)
+2026-12-23T05:26:27.8964590Z [lint:rust:nofix]    Compiling napi-derive-backend v9.0.0
+2026-12-23T05:26:29.0410279Z [lint:rust:nofix]    Compiling wasm-bindgen-macro v0.2.130
+2026-12-23T05:26:30.9330314Z [lint:rust:nofix]     Checking swc_compiler_base v68.0.1
+2026-12-23T05:26:31.2910719Z [lint:rust:nofix]     Checking parse_ast v0.0.0 (/home/runner/work/rollup/rollup/rust/parse_ast)
+2026-12-23T05:26:31.6190202Z [lint:rust:nofix]     Checking futures v0.3.34
+2026-12-23T05:26:31.6991774Z [lint:rust:nofix]    Compiling bindings_napi v0.0.0 (/home/runner/work/rollup/rollup/rust/bindings_napi)
+2026-12-23T05:26:31.7019785Z [lint:rust:nofix]     Checking ctor v1.0.15
+2026-12-23T05:26:31.8690073Z [lint:rust:nofix]     Checking nohash-hasher v0.2.0
+2026-12-23T05:26:31.8951080Z [lint:rust:nofix]     Checking console_error_panic_hook v0.1.7
+2026-12-23T05:26:31.9744314Z [lint:rust:nofix]     Checking js-sys v0.3.107
+2026-12-23T05:26:32.2220463Z [lint:rust:nofix]    Compiling napi-derive v3.8.0
+2026-12-23T05:26:33.7090902Z [lint:rust:nofix]     Checking mimalloc-safe v0.2.1
+2026-12-23T05:26:36.8207320Z [lint:js:nofix] npm run lint:js:nofix exited with code 0
+2026-12-23T05:26:38.8193387Z [lint:rust:nofix]     Checking bindings_wasm v0.0.0 (/home/runner/work/rollup/rollup/rust/bindings_wasm)
+2026-12-23T05:26:38.8765746Z [lint:rust:nofix]     Finished `dev` profile [unoptimized + debuginfo] target(s) in 50.83s
+2026-12-23T05:26:38.9628930Z [lint:rust:nofix] npm run lint:rust:nofix exited with code 0
+2026-12-23T05:26:38.9791702Z ##[error]Process completed with exit code 1.
+2026-12-23T05:26:38.9955679Z Post job cleanup.
+2026-12-23T05:26:39.0804209Z [command]/usr/bin/git version
+2026-12-23T05:26:39.0841711Z git version 2.56.1
+2026-12-23T05:26:39.0872254Z Temporarily overriding HOME='/home/runner/work/_temp/1dea3794-8653-446b-8f2f-4f2c9067ed4a' before making global git config changes
+2026-12-23T05:26:39.0873632Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-23T05:26:39.0876268Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/rollup/rollup
+2026-12-23T05:26:39.0907294Z Removing SSH command configuration
+2026-12-23T05:26:39.0913430Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-23T05:26:39.0946892Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-23T05:26:39.1216720Z Removing HTTP extra header
+2026-12-23T05:26:39.1223126Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-23T05:26:39.1254835Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-23T05:26:39.1500716Z Removing includeIf entries pointing to credentials config files
+2026-12-23T05:26:39.1506668Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-23T05:26:39.1528796Z includeif.gitdir:/home/runner/work/rollup/rollup/.git.path
+2026-12-23T05:26:39.1529948Z includeif.gitdir:/home/runner/work/rollup/rollup/.git/worktrees/*.path
+2026-12-23T05:26:39.1530673Z includeif.gitdir:/github/workspace/.git.path
+2026-12-23T05:26:39.1531489Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-23T05:26:39.1536665Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/rollup/rollup/.git.path
+2026-12-23T05:26:39.1555373Z /home/runner/work/_temp/git-credentials-90f7ec9e-0c88-4353-86fd-15018087f9a8.config
+2026-12-23T05:26:39.1564401Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/rollup/rollup/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-90f7ec9e\-0c88\-4353\-86fd\-15018087f9a8\.config
+2026-12-23T05:26:39.1594385Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/rollup/rollup/.git/worktrees/*.path
+2026-12-23T05:26:39.1647182Z /home/runner/work/_temp/git-credentials-90f7ec9e-0c88-4353-86fd-15018087f9a8.config
+2026-12-23T05:26:39.1655669Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/rollup/rollup/.git/worktrees/*.path \/home\/runner\/work\/_temp\/git\-credentials\-90f7ec9e\-0c88\-4353\-86fd\-15018087f9a8\.config

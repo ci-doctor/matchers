@@ -2,11 +2,13 @@ schema: 1
 id: ninja
 role: wrapper
 description: >-
-  Ninja's FAILED: target line, ahead of build stopped: subcommand failed. A wrapper - the
-  compiler or linker output under the FAILED: line is the cause.
+  Ninja's FAILED: target line, ahead of build stopped. A wrapper - the compiler or linker output
+  under the FAILED: line is the cause. Or ninja: error: itself, a missing input with no rule.
 tags: [c, build]
 match:
-  all:
-    - regex: '^FAILED: \S'
-    - followed_by: {regex: '^ninja: build stopped: subcommand failed\.$', within: 200}
+  any:
+    - regex: '^ninja: error: '
+    - all:
+        - regex: '^FAILED: \S'
+        - followed_by: {regex: '^ninja: (build stopped: |error: rebuilding )', within: 500}
 window: {after: 3}

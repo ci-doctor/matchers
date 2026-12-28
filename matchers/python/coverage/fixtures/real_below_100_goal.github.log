@@ -1,0 +1,95 @@
+﻿2026-12-24T03:13:06.5520868Z Current runner version: '2.338.2'
+2026-12-24T03:13:06.5547187Z ##[group]Runner Image Provisioner
+2026-12-24T03:13:06.5548107Z Hosted Compute Agent
+2026-12-24T03:13:06.5548700Z Version: 20261207.648
+2026-12-24T03:13:06.5549644Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+2026-12-24T03:13:06.5550505Z Build Date: 2026-12-07T12:11:09Z
+2026-12-24T03:13:06.5551174Z Worker ID: {c24e4744-65ab-42c0-b3ca-b145031486e8}
+2026-12-24T03:13:06.5551928Z Region: northcentralus
+2026-12-24T03:13:06.5552524Z Cloud: Azure
+2026-12-24T03:13:06.5553053Z ##[endgroup]
+2026-12-24T03:13:06.5555237Z ##[group]Operating System
+2026-12-24T03:13:06.5555879Z Ubuntu
+2026-12-24T03:13:06.5556459Z 26.04.1
+2026-12-24T03:13:06.5556986Z LTS
+2026-12-24T03:13:52.4547743Z   FORCE_COLOR: 1
+2026-12-24T03:13:52.4548102Z   HYPOTHESIS_PROFILE: ci
+2026-12-24T03:13:52.4548495Z   COVERAGE_RCFILE: tools/metacov.ini
+2026-12-24T03:13:52.4549210Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-24T03:13:52.4549846Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-12-24T03:13:52.4550445Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-24T03:13:52.4550990Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-24T03:13:52.4551572Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-24T03:13:52.4552135Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-12-24T03:13:52.4552619Z ##[endgroup]
+2026-12-24T03:13:56.0038523Z ##[group]Run # Maybe someday goals will be a real feature
+2026-12-24T03:13:56.0039460Z [36;1m# Maybe someday goals will be a real feature[0m
+2026-12-24T03:13:56.0040125Z [36;1mpython -m pip install wcmatch[0m
+2026-12-24T03:13:56.0040833Z [36;1m# Very crude check that nothing catastrophic has happened.[0m
+2026-12-24T03:13:56.0041693Z [36;1mif ! python lab/goals.py --group 90 "coverage/*.py" "tests/*.py"; then[0m
+2026-12-24T03:13:56.0042534Z [36;1m    echo '***** Total coverage is less than 90%!'[0m
+2026-12-24T03:13:56.0043141Z [36;1m    exit 1[0m
+2026-12-24T03:13:56.0043599Z [36;1mfi[0m
+2026-12-24T03:13:56.0044028Z [36;1m[0m
+2026-12-24T03:13:56.0044600Z [36;1m# Files that have reached 100% coverage should stay that way.[0m
+2026-12-24T03:13:56.0045301Z [36;1m# shellcheck disable=SC2046[0m
+2026-12-24T03:13:56.0046119Z [36;1mif ! python lab/goals.py --file 100 $(grep -l -R 'pragma: enforce 100% coverage'); then[0m
+2026-12-24T03:13:56.0047049Z [36;1m    echo '***** Coverage dropped for a 100% file!'[0m
+2026-12-24T03:13:56.0047664Z [36;1m    exit 1[0m
+2026-12-24T03:13:56.0048054Z [36;1mfi[0m
+2026-12-24T03:13:56.0048391Z [36;1m[0m
+2026-12-24T03:13:56.0048814Z [36;1m# Absolutely all of our test code should be covered.[0m
+2026-12-24T03:13:56.0049521Z [36;1mif ! python lab/goals.py --file 100 "tests/test_*.py"; then[0m
+2026-12-24T03:13:56.0050113Z [36;1m    echo '***** Coverage of test files must be 100%!'[0m
+2026-12-24T03:13:56.0050585Z [36;1m    exit 1[0m
+2026-12-24T03:13:56.0050936Z [36;1mfi[0m
+2026-12-24T03:13:56.0089325Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-24T03:13:56.0089855Z env:
+2026-12-24T03:13:56.0090226Z   PIP_DISABLE_PIP_VERSION_CHECK: 1
+2026-12-24T03:13:56.0090672Z   COVERAGE_IGOR_VERBOSE: 2
+2026-12-24T03:13:56.0091056Z   FORCE_COLOR: 1
+2026-12-24T03:13:56.0091422Z   HYPOTHESIS_PROFILE: ci
+2026-12-24T03:13:56.0091821Z   COVERAGE_RCFILE: tools/metacov.ini
+2026-12-24T03:13:56.0092332Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-24T03:13:56.0092951Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-12-24T03:13:56.0093764Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-24T03:13:56.0094315Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-24T03:13:56.0094873Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-24T03:13:56.0095433Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-12-24T03:13:56.0095916Z ##[endgroup]
+2026-12-24T03:13:56.3446901Z Collecting wcmatch
+2026-12-24T03:13:56.3685583Z   Downloading wcmatch-13.0.2-py3-none-any.whl.metadata (6.0 kB)
+2026-12-24T03:13:56.3818677Z Collecting bracex>=3.4 (from wcmatch)
+2026-12-24T03:13:56.3859254Z   Downloading bracex-3.4-py3-none-any.whl.metadata (3.3 kB)
+2026-12-24T03:13:56.3928228Z Downloading wcmatch-13.0.2-py3-none-any.whl (59 kB)
+2026-12-24T03:13:56.4018580Z Downloading bracex-3.4-py3-none-any.whl (15 kB)
+2026-12-24T03:13:56.4388851Z Installing collected packages: bracex, wcmatch
+2026-12-24T03:13:56.5047974Z [?25l[?25h
+2026-12-24T03:13:56.5060941Z Successfully installed bracex-3.4 wcmatch-13.0.2
+2026-12-24T03:13:56.6745132Z ** Note: this is a proof-of-concept. Support is not promised. **
+2026-12-24T03:13:56.6746291Z Read more: https://nedbatchelder.com/blog/202111/coverage_goals.html
+2026-12-24T03:13:56.6747338Z Feedback is appreciated: https://github.com/coveragepy/coveragepy/issues/691
+2026-12-24T03:13:56.8750444Z ** Note: this is a proof-of-concept. Support is not promised. **
+2026-12-24T03:13:56.8751917Z Read more: https://nedbatchelder.com/blog/202111/coverage_goals.html
+2026-12-24T03:13:56.8753398Z Feedback is appreciated: https://github.com/coveragepy/coveragepy/issues/691
+2026-12-24T03:13:56.8754684Z Coverage for tests/osinfo.py is 89.474, below 100.0
+2026-12-24T03:13:56.8909314Z ***** Coverage dropped for a 100% file!
+2026-12-24T03:13:56.8923657Z ##[error]Process completed with exit code 1.
+2026-12-24T03:13:56.9080233Z Post job cleanup.
+2026-12-24T03:13:57.0011623Z [command]/usr/bin/git version
+2026-12-24T03:13:57.0066058Z git version 2.56.1
+2026-12-24T03:13:57.0112452Z Temporarily overriding HOME='/home/runner/work/_temp/fac181a6-bab8-41a7-8d71-f7413eaddb8a' before making global git config changes
+2026-12-24T03:13:57.0114377Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-24T03:13:57.0142535Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/coveragepy/coveragepy
+2026-12-24T03:13:57.0187095Z Removing SSH command configuration
+2026-12-24T03:13:57.0195401Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-24T03:13:57.0238971Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-24T03:13:57.0580730Z Removing HTTP extra header
+2026-12-24T03:13:57.0588511Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-24T03:13:57.0651715Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-24T03:13:57.1004214Z Removing includeIf entries pointing to credentials config files
+2026-12-24T03:13:57.1020226Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-24T03:13:57.1090945Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-24T03:13:57.1529661Z Evaluate and set job outputs
+2026-12-24T03:13:57.1535250Z Set output 'total'
+2026-12-24T03:13:57.1536581Z Cleaning up orphan processes

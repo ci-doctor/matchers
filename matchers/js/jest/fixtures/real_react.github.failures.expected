@@ -1,0 +1,58 @@
+… [30 lines elided] …
+FAIL packages/react-dom/src/__tests__/ReactMultiChildText-test.js (30.601 s)
+  ● ReactMultiChildText › should correctly handle all possible children for render and update
+    thrown: "Exceeded timeout of 30000 ms for a test.
+    Add a timeout value to this test to increase the timeout, if this is a long-running test. See https://jestjs.io/docs/api#testname-fn-timeout."
+      80 |   jest.setTimeout(30000);
+      81 |
+    > 82 |   it('should correctly handle all possible children for render and update', async () => {
+         |   ^
+      83 |     spyOnDev(console, 'error').mockImplementation(() => {});
+      84 |     // prettier-ignore
+      85 |     await testAllPermutations([
+      at packages/react-dom/src/__tests__/ReactMultiChildText-test.js:82:3
+      at Object.<anonymous> (packages/react-dom/src/__tests__/ReactMultiChildText-test.js:79:1)
+  ● ReactMultiChildText › should correctly handle bigint children for render and update
+    You seem to have overlapping act() calls, this is not supported. Be sure to await previous act() calls before making a new one.
+      29 |       expectChildren(container, expectedResultAfterRender);
+      30 |
+    > 31 |       await act(() => root.render(<div>{updateWithChildren}</div>));
+         |             ^
+      32 |       expectChildren(container, expectedResultAfterUpdate);
+      33 |     }
+      34 |   }
+      at _loop2 (packages/react-dom/src/__tests__/ReactMultiChildText-test.js:31:13)
+      at _loop (packages/react-dom/src/__tests__/ReactMultiChildText-test.js:32:331)
+      at testAllPermutations (packages/react-dom/src/__tests__/ReactMultiChildText-test.js:33:276)
+      at Object.<anonymous> (packages/react-dom/src/__tests__/ReactMultiChildText-test.js:184:5)
+PASS packages/react-dom/src/__tests__/ReactDOMSafariMicrotaskBug-test.js
+… [59 lines elided] …
+FAIL packages/react-dom/src/__tests__/ReactMultiChildText-test.js (30.601 s)
+  ● ReactMultiChildText › should correctly handle all possible children for render and update
+    thrown: "Exceeded timeout of 30000 ms for a test.
+    Add a timeout value to this test to increase the timeout, if this is a long-running test. See https://jestjs.io/docs/api#testname-fn-timeout."
+      80 |   jest.setTimeout(30000);
+      81 |
+    > 82 |   it('should correctly handle all possible children for render and update', async () => {
+         |   ^
+      83 |     spyOnDev(console, 'error').mockImplementation(() => {});
+      84 |     // prettier-ignore
+      85 |     await testAllPermutations([
+      at packages/react-dom/src/__tests__/ReactMultiChildText-test.js:82:3
+      at Object.<anonymous> (packages/react-dom/src/__tests__/ReactMultiChildText-test.js:79:1)
+  ● ReactMultiChildText › should correctly handle bigint children for render and update
+    You seem to have overlapping act() calls, this is not supported. Be sure to await previous act() calls before making a new one.
+      29 |       expectChildren(container, expectedResultAfterRender);
+      30 |
+    > 31 |       await act(() => root.render(<div>{updateWithChildren}</div>));
+         |             ^
+      32 |       expectChildren(container, expectedResultAfterUpdate);
+      33 |     }
+      34 |   }
+      at _loop2 (packages/react-dom/src/__tests__/ReactMultiChildText-test.js:31:13)
+      at _loop (packages/react-dom/src/__tests__/ReactMultiChildText-test.js:32:331)
+      at testAllPermutations (packages/react-dom/src/__tests__/ReactMultiChildText-test.js:33:276)
+      at Object.<anonymous> (packages/react-dom/src/__tests__/ReactMultiChildText-test.js:184:5)
+Test Suites: 1 failed, 332 passed, 333 total
+Tests:       2 failed, 35 skipped, 7387 passed, 7424 total
+… [5 lines elided] …

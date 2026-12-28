@@ -7,8 +7,10 @@ outputs:
     description: >-
       uv's resolver refusing - No solution found, with the Because ... chain that explains which
       requirements conflict. Nothing was installed; a pin or the Python version has to move.
-    match: {regex: '× No solution found when resolving dependencies'}
-    window: {after: 12}
+    match: {regex: '(×|^\s*x|^error:) No solution found when resolving '}  # uv 0.13 prints `error:`
+    window:
+      while: {regex: '^(\s|[╰├│|]|help: |hint: )'}  # the whole chain sits indented under it
+      max_lines: 60
   lock:
     description: >-
       uv refusing a stale lockfile under --locked - pyproject.toml changed and uv.lock was not
@@ -19,5 +21,8 @@ outputs:
     description: >-
       uv failing to build a package - Failed to build X, with the build backend's error under
       it. A missing compiler, system library or packaging config, not a version conflict.
-    match: {regex: '× Failed to (build|download and build) `'}
-    window: {after: 8}
+    match: {regex: '(×|^\s*x|^error:) Failed to (build|download and build) `'}
+    window:
+      while: {regex: '^(\s|[╰├│|]|help: |hint: )'}
+      max_lines: 120
+      condense: {regex: '(?i)error|not found|cause: |hint: |─▶ |-> '}
