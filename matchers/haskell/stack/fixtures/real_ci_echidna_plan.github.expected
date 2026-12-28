@@ -1,0 +1,25 @@
+… [153 lines elided] …
+         Reason: aeson-optics is an allow-newer-dep and allow-newer enabled.
+Warning: Not ignoring hevm's bounds on crypton (>=1.1 && <1.2) and using crypton-1.0.6.
+         Reason: hevm is not an allow-newer-dep although allow-newer enabled.
+Error: [S-4804]
+       Stack failed to construct a build plan.
+       While constructing the build plan, Stack encountered the following errors. The 'Stack
+       configuration' refers to the set of package versions specified by the snapshot (after any
+       dropped packages, or pruned GHC boot packages; if a boot package is replaced, Stack prunes
+       all other such packages that depend on it) and any extra-deps:
+       In the dependencies for hevm-0.58.0:
+         * crypton must match >=1.1 && <1.2, but crypton-1.0.6 is in the Stack configuration (latest
+           matching version is 1.1.5).
+         * ram must match >=0.22 && <0.23, but no version is in the Stack configuration (latest
+           matching version is 0.22.1).
+       The above is/are needed due to echidna-2.4.0 -> hevm-0.58.0
+       Some different approaches to resolving some or all of this:
+         * To ignore certain version constraints and build anyway, pass --allow-newer, or, in
+           /home/runner/.stack/config.yaml (global configuration) or
+           /home/runner/work/hevm/hevm/echidna-src/stack.yaml (project-level configuration), set
+           allow-newer: true and add these package names under allow-newer-deps: hevm.
+         * Recommended action: try adding the following to your extra-deps in
+           /home/runner/work/hevm/hevm/echidna-src/stack.yaml (project-level configuration):
+           - crypton-1.1.5@sha256:792068de19ec3e75367ba52f5bb68c2b01f76182f9d38d9fcb6eccfece8f5228,15142
+           - ram-0.22.1@sha256:ae1111ae126f1c89f54ff6d616d25a78db0db6e1e76e20a13d1526dc6afe37e8,2814

@@ -1,0 +1,94 @@
+… [149 lines elided] …
+2026-12-10 16:08:19 [ERROR]   Errors found in BASH
+2026-12-10 16:08:19 [ERROR]   Stdout contents for BASH:
+------
+In /github/workspace/scripts/init.sh line 31:
+    source /lib/lsb/init-functions
+           ^---------------------^ SC1091 (info): Not following: /lib/lsb/init-functions: openBinaryFile: does not exist (No such file or directory)
+In /github/workspace/scripts/init.sh line 38:
+    source $DEFAULT
+           ^------^ SC1090 (warning): ShellCheck can't follow non-constant source. Use a directive to specify location.
+In /github/workspace/scripts/init.sh line 46:
+    mkdir -p `dirname $STDOUT`
+             ^---------------^ SC2046 (warning): Quote this to prevent word splitting.
+             ^---------------^ SC2006 (style): Use $(...) notation instead of legacy backticks `...`.
+                      ^-----^ SC2086 (info): Double quote to prevent globbing and word splitting.
+Did you mean:
+    mkdir -p $(dirname "$STDOUT")
+In /github/workspace/scripts/init.sh line 53:
+    mkdir -p `dirname $STDERR`
+             ^---------------^ SC2046 (warning): Quote this to prevent word splitting.
+             ^---------------^ SC2006 (style): Use $(...) notation instead of legacy backticks `...`.
+                      ^-----^ SC2086 (info): Double quote to prevent globbing and word splitting.
+Did you mean:
+    mkdir -p $(dirname "$STDERR")
+In /github/workspace/scripts/init.sh line 67:
+    local pidfile=`cat $2`
+          ^-----^ SC2155 (warning): Declare and assign separately to avoid masking return values.
+                  ^------^ SC2006 (style): Use $(...) notation instead of legacy backticks `...`.
+                       ^-- SC2086 (info): Double quote to prevent globbing and word splitting.
+Did you mean:
+    local pidfile=$(cat "$2")
+In /github/workspace/scripts/init.sh line 69:
+    if [ "x$pidfile" == "x" ]; then
+         ^---------^ SC2268 (style): Avoid x-prefix in comparisons as it no longer serves a purpose.
+Did you mean:
+    if [ "$pidfile" == "" ]; then
+In /github/workspace/scripts/init.sh line 73:
+    if ps --pid "$pidfile" | grep -q $(basename $3); then
+                                     ^------------^ SC2046 (warning): Quote this to prevent word splitting.
+                                                ^-- SC2086 (info): Double quote to prevent globbing and word splitting.
+Did you mean:
+    if ps --pid "$pidfile" | grep -q $(basename "$3"); then
+In /github/workspace/scripts/init.sh line 85:
+    pid=`cat $2`
+        ^------^ SC2006 (style): Use $(...) notation instead of legacy backticks `...`.
+             ^-- SC2086 (info): Double quote to prevent globbing and word splitting.
+Did you mean:
+    pid=$(cat "$2")
+In /github/workspace/scripts/init.sh line 87:
+    kill -s $3 $pid
+            ^-- SC2086 (info): Double quote to prevent globbing and word splitting.
+               ^--^ SC2086 (info): Double quote to prevent globbing and word splitting.
+Did you mean:
+    kill -s "$3" "$pid"
+In /github/workspace/scripts/init.sh line 106:
+piddir=`dirname $pidfile`
+       ^----------------^ SC2006 (style): Use $(...) notation instead of legacy backticks `...`.
+Did you mean:
+piddir=$(dirname $pidfile)
+In /github/workspace/scripts/init.sh line 109:
+    mkdir -p $piddir
+             ^-----^ SC2086 (info): Double quote to prevent globbing and word splitting.
+Did you mean:
+    mkdir -p "$piddir"
+In /github/workspace/scripts/init.sh line 110:
+    chown $USER:$GROUP $piddir
+                       ^-----^ SC2086 (info): Double quote to prevent globbing and word splitting.
+Did you mean:
+    chown $USER:$GROUP "$piddir"
+In /github/workspace/scripts/init.sh line 131:
+        if [ $? -ne 0 ]; then
+             ^-- SC2181 (style): Check exit code directly with e.g. 'if ! mycmd;', not indirectly with $?.
+In /github/workspace/scripts/init.sh line 141:
+            startproc -u "$USER" -g "$GROUP" -p "$pidfile" -q -- "$daemon" -pidfile "$pidfile" $TELEGRAF_OPTS
+                                                                                               ^------------^ SC2086 (info): Double quote to prevent globbing and word splitting.
+Did you mean:
+            startproc -u "$USER" -g "$GROUP" -p "$pidfile" -q -- "$daemon" -pidfile "$pidfile" "$TELEGRAF_OPTS"
+In /github/workspace/scripts/init.sh line 143:
+            start-stop-daemon --chuid $USER:$GROUP --start --quiet --pidfile $pidfile --exec $daemon -- -pidfile $pidfile $TELEGRAF_OPTS >>$STDOUT 2>>$STDERR &
+                                                                                                                          ^------------^ SC2086 (info): Double quote to prevent globbing and word splitting.
+                                                                                                                                           ^-----^ SC2086 (info): Double quote to prevent globbing and word splitting.
+                                                                                                                                                      ^-----^ SC2086 (info): Double quote to prevent globbing and word splitting.
+Did you mean:
+            start-stop-daemon --chuid $USER:$GROUP --start --quiet --pidfile $pidfile --exec $daemon -- -pidfile $pidfile "$TELEGRAF_OPTS" >>"$STDOUT" 2>>"$STDERR" &
+In /github/workspace/scripts/init.sh line 159:
+                        killproc -p $pidfile SIGTERM 2>&1 >/dev/null
+                                                     ^--^ SC2069 (warning): To redirect stdout+stderr, 2>&1 must be last (or use '{ cmd > file; } 2>&1' to clarify).
+For more information:
+  https://www.shellcheck.net/wiki/SC1090 -- ShellCheck can't follow non-const...
+  https://www.shellcheck.net/wiki/SC2046 -- Quote this to prevent word splitt...
+  https://www.shellcheck.net/wiki/SC2069 -- To redirect stdout+stderr, 2>&1 m...
+------
+2026-12-10 16:08:20 [ERROR]   Failed to call GitHub API (https://api.github.com/repos/influxdata/telegraf/statuses/e6325e58c8716649dd1e37ea68d798aeb8368245) with POST HTTP method: curl: (22) The requested URL returned error: 403
+… [11 lines elided] …

@@ -1,0 +1,12 @@
+schema: 1
+id: helm_unittest
+role: tool
+description: >-
+  The helm-unittest plugin - a chart template that did not render what its test expects. Each FAIL
+  suite lists the test, the asserts[n] that failed, the template and Expected against Actual.
+tags: [container, kubernetes, test]
+match: {regex: '^\s*FAIL\s+\S.*\s\S+_test\.ya?ml$|^\s*FAIL\s+\S.*\s\S*tests?/\S+\.ya?ml$'}
+window:
+  until: {regex: '^\s*(PASS|FAIL)\s+\S.*\s\S+\.ya?ml$|^Charts:\s+\d+ '}
+  max_lines: 60
+  condense: {regex: '^\s*FAIL |^\s+- |^\s+(Template|Path|Error|Expected[^:]*|Actual):|^\s+executing "|^template: '}

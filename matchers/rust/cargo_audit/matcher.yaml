@@ -1,0 +1,17 @@
+schema: 1
+id: cargo_audit
+role: gate
+description: >-
+  cargo-audit found a crate in Cargo.lock with a RustSec advisory - its version, RUSTSEC id and
+  the fixed version. A security gate, often a new advisory and not this change.
+tags: [rust, security]
+match:
+  all:
+    - regex: '^Crate:\s+\S+$'
+    - followed_by: {regex: '^ID:\s+RUSTSEC-\d+', within: 6}
+    # Entries with a Warning: line (unmaintained, yanked) do not fail the job by default.
+    - not: {followed_by: {regex: '^Warning:\s', within: 2}}
+window:
+  while: {regex: '^(Version|Title|Date|ID|URL|Severity|Solution):\s'}
+  max_lines: 10
+  condense: {regex: '^(Crate|Version|ID|Solution):\s'}

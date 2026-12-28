@@ -1,0 +1,15 @@
+schema: 1
+id: conda
+role: tool
+description: >-
+  conda, mamba or conda-build finding no set of packages that fits together - which spec needs
+  what, and what is missing or conflicts. A pin or build variant has to change, not the code.
+tags: [python, conda, deps]
+match:
+  all:
+    - regex: '^\s*Could not solve for environment specs$'
+    - not: {followed_by: {regex: '^\s*Could not solve for environment specs$', within: 500}}  # conda-build retries print it again
+window:
+  before: 4
+  until: {regex: '\.$'}
+  max_lines: 30  # the solver tree can run to hundreds of lines

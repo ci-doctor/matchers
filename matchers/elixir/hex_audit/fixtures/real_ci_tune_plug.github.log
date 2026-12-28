@@ -1,0 +1,206 @@
+﻿2026-12-24T13:29:07.8592449Z Current runner version: '2.338.2'
+2026-12-24T13:29:07.8610064Z ##[group]Runner Image Provisioner
+2026-12-24T13:29:07.8611007Z Hosted Compute Agent
+2026-12-24T13:29:07.8611436Z Version: 20261111.635
+2026-12-24T13:29:07.8611878Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-24T13:29:07.8612655Z Build Date: 2026-11-11T01:49:01Z
+2026-12-24T13:29:07.8613175Z Worker ID: {17d1af51-7989-43bb-b3d8-31797f32f3d4}
+2026-12-24T13:29:07.8613685Z Region: us-west-2
+2026-12-24T13:29:18.5342881Z env:
+2026-12-24T13:29:18.5343144Z   INSTALL_DIR_FOR_OTP: /home/runner/work/_temp/.setup-beam/otp
+2026-12-24T13:29:18.5343510Z   INSTALL_DIR_FOR_ELIXIR: /home/runner/work/_temp/.setup-beam/elixir
+2026-12-24T13:29:18.5343898Z ##[endgroup]
+2026-12-24T13:29:18.5349237Z ##[start-action display=Resolve Beam cache versions;id=cache.beam-versions]
+2026-12-24T13:29:18.5375303Z ##[group]Run set -euo pipefail
+2026-12-24T13:29:18.5375690Z [36;1mset -euo pipefail[0m
+2026-12-24T13:29:18.5375948Z [36;1m[0m
+2026-12-24T13:29:18.5376349Z [36;1motp_release="$(erl -noshell -eval 'io:format("~s", [erlang:system_info(otp_release)]), halt().')"[0m
+2026-12-24T13:29:18.5376839Z [36;1motp_root="$(erl -noshell -eval 'io:format("~s", [code:root_dir()]), halt().')"[0m
+2026-12-24T13:29:18.5377266Z [36;1motp_version_file="${otp_root}/releases/${otp_release}/OTP_VERSION"[0m
+2026-12-24T13:29:18.5377599Z [36;1m[0m
+2026-12-24T13:29:18.5377861Z [36;1mif [ -f "$otp_version_file" ]; then[0m
+2026-12-24T13:29:18.5378156Z [36;1m  otp_version="$(tr -d '\r\n' < "$otp_version_file")"[0m
+2026-12-24T13:29:18.5378467Z [36;1melse[0m
+2026-12-24T13:29:18.5378686Z [36;1m  otp_version="$otp_release"[0m
+2026-12-24T13:29:18.5378965Z [36;1mfi[0m
+2026-12-24T13:29:18.5379176Z [36;1m[0m
+2026-12-24T13:29:18.5379438Z [36;1melixir_version="$(elixir -e 'IO.write(System.version())')"[0m
+2026-12-24T13:29:18.5379769Z [36;1m[0m
+2026-12-24T13:29:18.5379976Z [36;1msanitize_version() {[0m
+2026-12-24T13:29:18.5380251Z [36;1m  printf '%s' "$1" | sed -E 's/[^A-Za-z0-9._-]+/_/g'[0m
+2026-12-24T13:29:18.5380553Z [36;1m}[0m
+2026-12-24T13:29:18.5380749Z [36;1m[0m
+2026-12-24T13:29:18.5380997Z [36;1motp_version="$(sanitize_version "$otp_version")"[0m
+2026-12-24T13:29:18.5381365Z [36;1melixir_version="$(sanitize_version "$elixir_version")"[0m
+2026-12-24T13:29:18.5381650Z [36;1m[0m
+2026-12-24T13:29:18.5381919Z [36;1mecho "otp-version=$otp_version" >> "$GITHUB_OUTPUT"[0m
+2026-12-24T13:29:18.5382614Z [36;1mecho "elixir-version=$elixir_version" >> "$GITHUB_OUTPUT"[0m
+2026-12-24T13:29:18.5383041Z [36;1mecho "Using exact Beam cache versions: OTP $otp_version / Elixir $elixir_version"[0m
+2026-12-24T13:29:18.8341407Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-24T13:29:18.8341754Z env:
+2026-12-24T13:29:18.8342343Z   INSTALL_DIR_FOR_OTP: /home/runner/work/_temp/.setup-beam/otp
+2026-12-24T13:29:18.8342798Z   INSTALL_DIR_FOR_ELIXIR: /home/runner/work/_temp/.setup-beam/elixir
+2026-12-24T13:29:18.8343113Z ##[endgroup]
+2026-12-24T13:29:19.2679964Z Using exact Beam cache versions: OTP 29.2.1 / Elixir 1.20.4
+2026-12-24T13:29:19.2704277Z ##[end-action id=cache.beam-versions;outcome=success;conclusion=success;duration_ms=735]
+2026-12-24T13:29:19.2708643Z ##[start-action display=Restore Hex and Mix cache;id=cache.__actions_cache]
+2026-12-24T13:29:19.3190165Z ##[group]Run actions/cache@27d5ce7f107fe9357f9df03efb73ab90386fccae
+2026-12-24T13:29:19.3190527Z with:
+2026-12-24T13:29:19.3190757Z   path: ~/.hex
+~/.mix
+
+2026-12-24T13:29:19.3191186Z   key: Linux-beamtools-otp29.2.1-elixir1.20.4-00000000000000000000000000000000
+2026-12-24T13:29:19.3191692Z   restore-keys: Linux-beamtools-otp29.2.1-elixir1.20.4-
+
+2026-12-24T13:29:19.3192007Z   enableCrossOsArchive: false
+2026-12-24T13:29:19.3192639Z   fail-on-cache-miss: false
+2026-12-24T13:29:19.3192902Z   lookup-only: false
+2026-12-24T13:29:19.3193154Z   save-always: false
+2026-12-24T13:29:19.3193367Z env:
+2026-12-24T13:29:19.3193621Z   INSTALL_DIR_FOR_OTP: /home/runner/work/_temp/.setup-beam/otp
+2026-12-24T13:29:19.3194006Z   INSTALL_DIR_FOR_ELIXIR: /home/runner/work/_temp/.setup-beam/elixir
+2026-12-24T13:29:19.3194322Z ##[endgroup]
+2026-12-24T13:29:19.7026999Z Cache hit for: Linux-beamtools-otp29.2.1-elixir1.20.4-70b7c37dd05db7dec2579cf4bda0ce01449c73860369e8343311ac7a659cc3e4
+2026-12-24T13:29:21.0414176Z Received 673070 of 13255982 (5.1%), 0.6 MBs/sec
+2026-12-24T13:29:21.6607672Z Received 13255982 of 13255982 (100.0%), 7.8 MBs/sec
+2026-12-24T13:29:21.6608096Z Cache Size: ~13 MB (13255982 B)
+2026-12-24T13:29:21.6627144Z [command]/usr/bin/tar -xf /home/runner/work/_temp/42578a74-94b0-41a9-9169-fb37fa5dcfe9/cache.tzst -P -C /home/runner/work/tune/tune --use-compress-program unzstd
+2026-12-24T13:29:21.6812381Z Cache restored successfully
+2026-12-24T13:29:21.8612770Z Cache restored from key: Linux-beamtools-otp29.2.1-elixir1.20.4-00000000000000000000000000000000
+2026-12-24T13:29:21.8668031Z ##[end-action id=cache.__actions_cache;outcome=success;conclusion=success;duration_ms=2595]
+2026-12-24T13:29:21.8670269Z ##[start-action display=Restore deps and build cache;id=cache.deps-cache]
+2026-12-24T13:29:21.9146051Z ##[group]Run actions/cache@27d5ce7f107fe9357f9df03efb73ab90386fccae
+2026-12-24T13:29:21.9146407Z with:
+2026-12-24T13:29:21.9146617Z   path: deps
+_build
+
+2026-12-24T13:29:21.9147056Z   key: Linux-mix-dev-otp29.2.1-elixir1.20.4-00000000000000000000000000000000
+2026-12-24T13:29:21.9147605Z   restore-keys: Linux-mix-dev-otp29.2.1-elixir1.20.4-
+
+2026-12-24T13:29:21.9147903Z   enableCrossOsArchive: false
+2026-12-24T13:29:21.9148182Z   fail-on-cache-miss: false
+2026-12-24T13:29:21.9148422Z   lookup-only: false
+2026-12-24T13:29:21.9148692Z   save-always: false
+2026-12-24T13:29:21.9148899Z env:
+2026-12-24T13:29:21.9149192Z   INSTALL_DIR_FOR_OTP: /home/runner/work/_temp/.setup-beam/otp
+2026-12-24T13:29:21.9149594Z   INSTALL_DIR_FOR_ELIXIR: /home/runner/work/_temp/.setup-beam/elixir
+2026-12-24T13:29:21.9149950Z ##[endgroup]
+2026-12-24T13:29:22.3011270Z Cache hit for: Linux-mix-dev-otp29.2.1-elixir1.20.4-70b7c37dd05db7dec2579cf4bda0ce01449c73860369e8343311ac7a659cc3e4
+2026-12-24T13:29:23.6454785Z Received 0 of 43770526 (0.0%), 0.0 MBs/sec
+2026-12-24T13:29:24.3677315Z Received 43770526 of 43770526 (100.0%), 24.2 MBs/sec
+2026-12-24T13:29:24.3678154Z Cache Size: ~42 MB (43770526 B)
+2026-12-24T13:29:24.3709013Z [command]/usr/bin/tar -xf /home/runner/work/_temp/066ea1ff-c79f-4c75-a8eb-5ba95ad5f72a/cache.tzst -P -C /home/runner/work/tune/tune --use-compress-program unzstd
+2026-12-24T13:29:24.4871566Z Cache restored successfully
+2026-12-24T13:29:24.4944445Z Cache restored from key: Linux-mix-dev-otp29.2.1-elixir1.20.4-00000000000000000000000000000000
+2026-12-24T13:29:24.5011689Z ##[end-action id=cache.deps-cache;outcome=success;conclusion=success;duration_ms=2634]
+2026-12-24T13:29:24.5014628Z ##[start-action display=Create PLT directory;id=cache.__run]
+2026-12-24T13:29:24.5019254Z ##[end-action id=cache.__run;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-12-24T13:29:24.5020830Z ##[start-action display=Restore PLT cache;id=cache.plt-cache]
+2026-12-24T13:29:24.5143906Z ##[end-action id=cache.plt-cache;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-12-24T13:29:24.5182553Z Prepare all required actions
+2026-12-24T13:29:24.5199548Z ##[group]Run ./.github-actions-platform/.github/actions/bootstrap-mix
+2026-12-24T13:29:24.5199831Z env:
+2026-12-24T13:29:24.5200026Z   INSTALL_DIR_FOR_OTP: /home/runner/work/_temp/.setup-beam/otp
+2026-12-24T13:29:24.5200332Z   INSTALL_DIR_FOR_ELIXIR: /home/runner/work/_temp/.setup-beam/elixir
+2026-12-24T13:29:24.5200589Z ##[endgroup]
+2026-12-24T13:29:24.5203100Z ##[start-action display=Install Hex and Rebar;id=__self_2.__run]
+2026-12-24T13:29:24.5213998Z ##[group]Run set -euo pipefail
+2026-12-24T13:29:24.5214239Z [36;1mset -euo pipefail[0m
+2026-12-24T13:29:24.5214439Z [36;1mmix local.hex --force[0m
+2026-12-24T13:29:24.5214623Z [36;1mmix local.rebar --force[0m
+2026-12-24T13:29:24.5244507Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-24T13:29:24.5244763Z env:
+2026-12-24T13:29:24.5244965Z   INSTALL_DIR_FOR_OTP: /home/runner/work/_temp/.setup-beam/otp
+2026-12-24T13:29:24.5245302Z   INSTALL_DIR_FOR_ELIXIR: /home/runner/work/_temp/.setup-beam/elixir
+2026-12-24T13:29:24.5245559Z ##[endgroup]
+2026-12-24T13:29:25.1390655Z * creating /home/runner/.mix/archives/hex-2.8.0
+2026-12-24T13:29:25.7148158Z * creating /home/runner/.mix/elixir/1-20-otp-29/rebar3
+2026-12-24T13:29:25.7205092Z ##[end-action id=__self_2.__run;outcome=success;conclusion=success;duration_ms=1200]
+2026-12-24T13:29:25.7249020Z Prepare all required actions
+2026-12-24T13:29:25.7292616Z ##[group]Run ./.github-actions-platform/.github/actions/install-deps
+2026-12-24T13:29:25.7292909Z with:
+2026-12-24T13:29:25.7293069Z   mix-env: dev
+2026-12-24T13:29:25.7293232Z   deps-cache-hit: true
+2026-12-24T13:29:25.7293472Z   deps-get-command: mix deps.get
+2026-12-24T13:29:25.7293683Z   deps-compile-command: mix deps.compile
+2026-12-24T13:29:25.7293904Z   compile-deps: true
+2026-12-24T13:29:25.7294094Z   deps-compile-partition-count: auto
+2026-12-24T13:29:25.7294305Z   prune-rebar-artifacts: true
+2026-12-24T13:29:25.7294495Z env:
+2026-12-24T13:29:25.7294694Z   INSTALL_DIR_FOR_OTP: /home/runner/work/_temp/.setup-beam/otp
+2026-12-24T13:29:25.7295007Z   INSTALL_DIR_FOR_ELIXIR: /home/runner/work/_temp/.setup-beam/elixir
+2026-12-24T13:29:25.7295288Z ##[endgroup]
+2026-12-24T13:29:25.7298451Z ##[start-action display=Remove stale rebar artifacts;id=__self_3.__run]
+2026-12-24T13:29:25.7302021Z ##[end-action id=__self_3.__run;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-12-24T13:29:25.7303660Z ##[start-action display=Fetch dependencies;id=__self_3.__run_2]
+2026-12-24T13:29:25.7315861Z ##[group]Run set -euo pipefail
+2026-12-24T13:29:25.7316098Z [36;1mset -euo pipefail[0m
+2026-12-24T13:29:25.7316281Z [36;1mmix deps.get[0m
+2026-12-24T13:29:25.7346137Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-24T13:29:25.7346397Z env:
+2026-12-24T13:29:25.7346626Z   INSTALL_DIR_FOR_OTP: /home/runner/work/_temp/.setup-beam/otp
+2026-12-24T13:29:25.7346948Z   INSTALL_DIR_FOR_ELIXIR: /home/runner/work/_temp/.setup-beam/elixir
+2026-12-24T13:29:25.7347207Z ##[endgroup]
+2026-12-24T13:29:26.5089681Z Resolving Hex dependencies...
+2026-12-24T13:29:26.5520029Z Resolution completed in 0.04s
+2026-12-24T13:29:26.5651703Z Unchanged:
+2026-12-24T13:29:26.5652361Z   plug 1.20.6 VULNERABLE!
+2026-12-24T13:29:26.5675063Z     EEF-CVE-2026-155471 (LOW)
+2026-12-24T13:29:26.5675641Z     aka: CVE-2026-155471, GHSA-98gh-x2cw-f3v8
+2026-12-24T13:29:26.5676567Z     Uploaded files can be read by every local user (Plug.Upload temporary directory)
+2026-12-24T13:29:26.5677014Z     https://osv.dev/vulnerability/EEF-CVE-2026-155471
+2026-12-24T13:29:26.5897162Z Found packages with security advisories, see above for details
+2026-12-24T13:29:26.6369566Z All dependencies have been fetched
+2026-12-24T13:29:26.6466578Z ##[end-action id=__self_3.__run_2;outcome=success;conclusion=success;duration_ms=916]
+2026-12-24T13:29:26.6470102Z ##[start-action display=Compile dependencies;id=__self_3.__run_3]
+2026-12-24T13:29:26.6475321Z ##[end-action id=__self_3.__run_3;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-12-24T13:29:26.6505701Z ##[group]Run set -euo pipefail
+2026-12-24T13:29:26.6506036Z [36;1mset -euo pipefail[0m
+2026-12-24T13:29:26.6506288Z [36;1mmix hex.audit[0m
+2026-12-24T13:29:26.6542748Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-24T13:29:26.6543017Z env:
+2026-12-24T13:29:26.6543236Z   INSTALL_DIR_FOR_OTP: /home/runner/work/_temp/.setup-beam/otp
+2026-12-24T13:29:26.6543561Z   INSTALL_DIR_FOR_ELIXIR: /home/runner/work/_temp/.setup-beam/elixir
+2026-12-24T13:29:26.6543822Z ##[endgroup]
+2026-12-24T13:29:27.4613643Z Advisories:
+2026-12-24T13:29:27.4614107Z Found packages with security advisories
+2026-12-24T13:29:27.4615040Z   plug 1.20.6 - EEF-CVE-2026-155471 (LOW)
+2026-12-24T13:29:27.4615382Z     aka: CVE-2026-155471, GHSA-98gh-x2cw-f3v8
+2026-12-24T13:29:27.4615764Z     Uploaded files can be read by every local user (Plug.Upload temporary directory)
+2026-12-24T13:29:27.4616177Z     https://osv.dev/vulnerability/EEF-CVE-2026-155471
+2026-12-24T13:29:27.4616382Z 
+2026-12-24T13:29:27.4728213Z ##[error]Process completed with exit code 1.
+2026-12-24T13:29:27.4834649Z Post job cleanup.
+2026-12-24T13:29:27.4838003Z ##[start-action display=Restore deps and build cache;id=__a1e4f7d4-7e0a-4102-9e55-adcb16c342ee.deps-cache]
+2026-12-24T13:29:27.4839837Z ##[end-action id=__a1e4f7d4-7e0a-4102-9e55-adcb16c342ee.deps-cache;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-12-24T13:29:27.4841222Z ##[start-action display=Restore Hex and Mix cache;id=__a1e4f7d4-7e0a-4102-9e55-adcb16c342ee.__actions_cache]
+2026-12-24T13:29:27.4842737Z ##[end-action id=__a1e4f7d4-7e0a-4102-9e55-adcb16c342ee.__actions_cache;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-12-24T13:29:27.4888814Z Post job cleanup.
+2026-12-24T13:29:27.5531336Z [command]/usr/bin/git version
+2026-12-24T13:29:27.5562370Z git version 2.56.1
+2026-12-24T13:29:27.5586280Z Temporarily overriding HOME='/home/runner/work/_temp/8dd41e39-2659-4b7e-a15d-53cf24bc1920' before making global git config changes
+2026-12-24T13:29:27.5587463Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-24T13:29:27.5590650Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/tune/tune/.github-actions-platform
+2026-12-24T13:29:27.5612963Z Removing SSH command configuration
+2026-12-24T13:29:27.5617405Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-24T13:29:27.5642485Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-24T13:29:27.5819446Z Removing HTTP extra header
+2026-12-24T13:29:27.5824816Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-24T13:29:27.5850755Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-24T13:29:27.6025722Z Removing includeIf entries pointing to credentials config files
+2026-12-24T13:29:27.6030127Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-24T13:29:27.6047155Z includeif.gitdir:/home/runner/work/tune/tune/.github-actions-platform/.git.path
+2026-12-24T13:29:27.6048352Z includeif.gitdir:/home/runner/work/tune/tune/.github-actions-platform/.git/worktrees/*.path
+2026-12-24T13:29:27.6049396Z includeif.gitdir:/github/workspace/.github-actions-platform/.git.path
+2026-12-24T13:29:27.6050542Z includeif.gitdir:/github/workspace/.github-actions-platform/.git/worktrees/*.path
+2026-12-24T13:29:27.6053277Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/tune/tune/.github-actions-platform/.git.path
+2026-12-24T13:29:27.6081664Z /home/runner/work/_temp/git-credentials-8371dc51-d951-4fdb-a8bb-3343d79260fd.config
+2026-12-24T13:29:27.6088966Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/tune/tune/.github-actions-platform/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-8371dc51\-d951\-4fdb\-a8bb\-3343d79260fd\.config
+2026-12-24T13:29:27.6116984Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/tune/tune/.github-actions-platform/.git/worktrees/*.path
+2026-12-24T13:29:27.6141345Z /home/runner/work/_temp/git-credentials-8371dc51-d951-4fdb-a8bb-3343d79260fd.config
+2026-12-24T13:29:27.7931701Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-24T13:29:27.7957430Z /github/runner_temp/git-credentials-5b0a5a85-64fd-4f5f-b591-fe655b092765.config
+2026-12-24T13:29:27.7962555Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-5b0a5a85\-64fd\-4f5f\-b591\-fe655b092765\.config
+2026-12-24T13:29:27.7986521Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-24T13:29:27.8137287Z Removing credentials config '/home/runner/work/_temp/git-credentials-5b0a5a85-64fd-4f5f-b591-fe655b092765.config'
+2026-12-24T13:29:27.8244269Z Cleaning up orphan processes

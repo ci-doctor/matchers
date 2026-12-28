@@ -1,0 +1,192 @@
+﻿2026-11-30T21:48:49.6122981Z Current runner version: '2.338.2'
+2026-11-30T21:48:49.6142967Z ##[group]Runner Image Provisioner
+2026-11-30T21:48:49.6143843Z Hosted Compute Agent
+2026-11-30T21:48:49.6144330Z Version: 20261111.635
+2026-11-30T21:48:49.6144869Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-11-30T21:48:49.6145469Z Build Date: 2026-11-11T01:49:01Z
+2026-11-30T21:48:49.6146030Z Worker ID: {63e60036-1868-4e6a-bffb-80339a122a39}
+2026-11-30T21:48:49.6146672Z Region: eastus2
+2026-11-30T21:48:50.6123836Z [command]/usr/bin/git remote add origin https://github.com/sudharsanomprakash/kubevirt-netdoctor
+2026-11-30T21:48:50.6175747Z ##[endgroup]
+2026-11-30T21:48:50.6177132Z ##[group]Disabling automatic garbage collection
+2026-11-30T21:48:50.6179536Z [command]/usr/bin/git config --local gc.auto 0
+2026-11-30T21:48:50.6223167Z ##[endgroup]
+2026-11-30T21:48:50.6224744Z ##[group]Setting up auth
+2026-11-30T21:48:50.6226037Z Removing SSH command configuration
+2026-11-30T21:48:50.6228713Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-30T21:48:50.6266095Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-30T21:48:50.6734156Z Removing HTTP extra header
+2026-11-30T21:48:50.6741388Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-30T21:48:50.6770471Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-30T21:48:50.7017397Z Removing includeIf entries pointing to credentials config files
+2026-11-30T21:48:50.7022126Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-30T21:48:50.7057711Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-11-30T21:48:50.7287226Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-7c3ff6c9-6cda-4ef0-b883-704293982523.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-11-30T21:48:50.7317770Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/kubevirt-netdoctor/kubevirt-netdoctor/.git.path /home/runner/work/_temp/git-credentials-7c3ff6c9-6cda-4ef0-b883-704293982523.config
+2026-11-30T21:48:50.7343959Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/kubevirt-netdoctor/kubevirt-netdoctor/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-7c3ff6c9-6cda-4ef0-b883-704293982523.config
+2026-11-30T21:48:50.7373332Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-7c3ff6c9-6cda-4ef0-b883-704293982523.config
+2026-11-30T21:48:50.7400001Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-7c3ff6c9-6cda-4ef0-b883-704293982523.config
+2026-11-30T21:48:50.7425069Z ##[endgroup]
+2026-11-30T21:48:50.7425872Z ##[group]Fetching the repository
+2026-11-30T21:48:50.7429877Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +eea0f93ce218e9a692ae9bc05eb9b8ce3cdba668:refs/remotes/pull/20/merge
+2026-11-30T21:48:51.0396166Z From https://github.com/sudharsanomprakash/kubevirt-netdoctor
+2026-11-30T21:48:51.0398063Z  * [new ref]         eea0f93ce218e9a692ae9bc05eb9b8ce3cdba668 -> pull/20/merge
+2026-11-30T21:48:51.0401740Z ##[endgroup]
+2026-11-30T21:48:51.0402765Z ##[group]Determining the checkout info
+2026-11-30T21:48:51.0403905Z ##[endgroup]
+2026-11-30T21:48:51.0405890Z [command]/usr/bin/git sparse-checkout disable
+2026-11-30T21:48:51.0451144Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-11-30T21:48:51.0477598Z ##[group]Checking out the ref
+2026-11-30T21:48:51.0479351Z [command]/usr/bin/git checkout --progress --force refs/remotes/pull/20/merge
+2026-11-30T21:48:51.0619331Z Note: switching to 'refs/remotes/pull/20/merge'.
+2026-11-30T21:48:51.0619914Z 
+2026-11-30T21:48:51.0620263Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-11-30T21:48:51.0621482Z changes and commit them, and you can discard any commits you make in this
+2026-11-30T21:48:51.0622303Z state without impacting any branches by switching back to a branch.
+2026-11-30T21:48:51.0622758Z 
+2026-11-30T21:48:51.0623094Z If you want to create a new branch to retain commits you create, you may
+2026-11-30T21:48:51.0623842Z do so (now or later) by using -c with the switch command. Example:
+2026-11-30T21:48:51.0624264Z 
+2026-11-30T21:48:51.0624485Z   git switch -c <new-branch-name>
+2026-11-30T21:48:51.0624828Z 
+2026-11-30T21:48:51.0625030Z Or undo this operation with:
+2026-11-30T21:48:51.0625320Z 
+2026-11-30T21:48:51.0625501Z   git switch -
+2026-11-30T21:48:51.0625743Z 
+2026-11-30T21:48:51.0626119Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-11-30T21:48:51.0626632Z 
+2026-11-30T21:48:51.0627211Z HEAD is now at eea0f93 Merge 65ecd3978d6a7f8fe669b0da4d082a48d7718898 into fa6251d628a85dca637e4aebeca243f7eb5f2184
+2026-11-30T21:48:51.0629662Z ##[endgroup]
+2026-11-30T21:48:51.0728028Z [command]/usr/bin/git log -1 --format=%H
+2026-11-30T21:48:51.0750421Z eea0f93ce218e9a692ae9bc05eb9b8ce3cdba668
+2026-11-30T21:48:51.0998062Z ##[group]Run actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e
+2026-11-30T21:48:51.0998709Z with:
+2026-11-30T21:48:51.0999111Z   go-version-file: go.mod
+2026-11-30T21:48:51.0999558Z   check-latest: false
+2026-11-30T21:48:51.1002997Z   token: ***
+2026-11-30T21:48:51.1003395Z   cache: true
+2026-11-30T21:48:51.1003789Z ##[endgroup]
+2026-11-30T21:48:51.2028997Z Setup go version spec 1.26.10
+2026-11-30T21:48:51.2035233Z Attempting to download 1.26.10...
+2026-11-30T21:48:51.6093773Z matching 1.26.10...
+2026-11-30T21:48:51.6100053Z Acquiring 1.26.10 from https://github.com/actions/go-versions/releases/download/1.26.10-39437851726/go-1.26.10-linux-x64.tar.gz
+2026-11-30T21:48:51.9705645Z Extracting Go...
+2026-11-30T21:48:51.9803516Z [command]/usr/bin/tar xz --warning=no-unknown-keyword --overwrite -C /home/runner/work/_temp/7a1630eb-6421-40d0-91eb-3721235f0e94 -f /home/runner/work/_temp/2026c7de-7728-421a-aa82-d6c5009b9b99
+2026-11-30T21:48:52.9825065Z Successfully extracted go to /home/runner/work/_temp/7a1630eb-6421-40d0-91eb-3721235f0e94
+2026-11-30T21:48:52.9825532Z Adding to the cache ...
+2026-11-30T21:48:57.9140104Z Successfully cached go to /opt/hostedtoolcache/go/1.26.10/x64
+2026-11-30T21:48:57.9141413Z Added go to the path
+2026-11-30T21:48:57.9143399Z Successfully set up Go version 1.26.10
+2026-11-30T21:48:57.9330651Z [command]/opt/hostedtoolcache/go/1.26.10/x64/bin/go env GOMODCACHE
+2026-11-30T21:48:57.9362413Z [command]/opt/hostedtoolcache/go/1.26.10/x64/bin/go env GOCACHE
+2026-11-30T21:48:57.9393394Z /home/runner/go/pkg/mod
+2026-11-30T21:48:57.9410145Z /home/runner/.cache/go-build
+2026-11-30T21:48:58.0052421Z Cache is not found
+2026-11-30T21:48:58.0072312Z go version go1.26.10 linux/amd64
+2026-11-30T21:48:58.0072590Z 
+2026-11-30T21:48:58.0072947Z ##[group]go env
+2026-11-30T21:48:58.1326151Z AR='ar'
+2026-11-30T21:48:58.1326473Z CC='gcc'
+2026-11-30T21:48:58.1327158Z CGO_CFLAGS='-O2 -g'
+2026-11-30T21:48:58.1327378Z CGO_CPPFLAGS=''
+2026-11-30T21:48:58.1327609Z CGO_CXXFLAGS='-O2 -g'
+2026-11-30T21:48:58.1327801Z CGO_ENABLED='1'
+2026-11-30T21:48:58.1327971Z CGO_FFLAGS='-O2 -g'
+2026-11-30T21:48:58.1328172Z CGO_LDFLAGS='-O2 -g'
+2026-11-30T21:48:58.1328348Z CXX='g++'
+2026-11-30T21:48:58.1328528Z GCCGO='gccgo'
+2026-11-30T21:48:58.1328696Z GO111MODULE=''
+2026-11-30T21:48:58.1328874Z GOAMD64='v1'
+2026-11-30T21:48:58.1329052Z GOARCH='amd64'
+2026-11-30T21:48:58.1329214Z GOAUTH='netrc'
+2026-11-30T21:48:58.1329387Z GOBIN=''
+2026-11-30T21:48:58.1329594Z GOCACHE='/home/runner/.cache/go-build'
+2026-11-30T21:48:58.1329861Z GOCACHEPROG=''
+2026-11-30T21:48:58.1330028Z GODEBUG=''
+2026-11-30T21:48:58.1330203Z GOENV='/home/runner/.config/go/env'
+2026-11-30T21:48:58.1330405Z GOEXE=''
+2026-11-30T21:48:58.1330565Z GOEXPERIMENT=''
+2026-11-30T21:48:58.1330736Z GOFIPS140='off'
+2026-11-30T21:48:58.1331087Z GOFLAGS=''
+2026-11-30T21:48:58.1331663Z GOGCCFLAGS='-fPIC -m64 -pthread -Wl,--no-gc-sections -fmessage-length=0 -ffile-prefix-map=/tmp/go-build747038448=/tmp/go-build -gno-record-gcc-switches'
+2026-11-30T21:48:58.1332183Z GOHOSTARCH='amd64'
+2026-11-30T21:48:58.1332357Z GOHOSTOS='linux'
+2026-11-30T21:48:58.1332529Z GOINSECURE=''
+2026-11-30T21:48:58.1332805Z GOMOD='/home/runner/work/kubevirt-netdoctor/kubevirt-netdoctor/go.mod'
+2026-11-30T21:48:58.1333125Z GOMODCACHE='/home/runner/go/pkg/mod'
+2026-11-30T21:48:58.1333352Z GONOPROXY=''
+2026-11-30T21:48:58.1333521Z GONOSUMDB=''
+2026-11-30T21:48:58.1333672Z GOOS='linux'
+2026-11-30T21:48:58.1333852Z GOPATH='/home/runner/go'
+2026-11-30T21:48:58.1334042Z GOPRIVATE=''
+2026-11-30T21:48:58.1334392Z GOPROXY='https://proxy.golang.org,direct'
+2026-11-30T21:48:58.1334665Z GOROOT='/opt/hostedtoolcache/go/1.26.10/x64'
+2026-11-30T21:48:58.1334909Z GOSUMDB='sum.golang.org'
+2026-11-30T21:48:58.1335096Z GOTELEMETRY='local'
+2026-11-30T21:48:58.1335309Z GOTELEMETRYDIR='/home/runner/.config/go/telemetry'
+2026-11-30T21:48:58.1335548Z GOTMPDIR=''
+2026-11-30T21:48:58.1335720Z GOTOOLCHAIN='local'
+2026-11-30T21:48:58.1336156Z GOTOOLDIR='/opt/hostedtoolcache/go/1.26.10/x64/pkg/tool/linux_amd64'
+2026-11-30T21:48:58.1336459Z GOVCS=''
+2026-11-30T21:48:58.1336622Z GOVERSION='go1.26.10'
+2026-11-30T21:48:58.1336795Z GOWORK=''
+2026-11-30T21:48:58.1336972Z PKG_CONFIG='pkg-config'
+2026-11-30T21:48:58.1337088Z 
+2026-11-30T21:48:58.1337454Z ##[endgroup]
+2026-11-30T21:48:58.1511573Z ##[group]Run go run golang.org/x/vuln/cmd/govulncheck@v1.10.0 ./...
+2026-11-30T21:48:58.1512043Z [36;1mgo run golang.org/x/vuln/cmd/govulncheck@v1.10.0 ./...[0m
+2026-11-30T21:48:58.1547759Z shell: /usr/bin/bash -e {0}
+2026-11-30T21:48:58.1547990Z env:
+2026-11-30T21:48:58.1548169Z   GOTOOLCHAIN: local
+2026-11-30T21:48:58.1548355Z ##[endgroup]
+2026-11-30T21:48:58.2045032Z go: downloading golang.org/x/vuln v1.10.0
+2026-11-30T21:48:58.3747969Z go: downloading golang.org/x/telemetry v0.0.0-20261116191925-e77a43154acb
+2026-11-30T21:48:58.3965410Z go: downloading golang.org/x/mod v0.43.0
+2026-11-30T21:48:58.3970805Z go: downloading golang.org/x/tools v0.53.0
+2026-11-30T21:48:58.5026675Z go: downloading golang.org/x/sync v0.25.0
+2026-11-30T21:49:25.1263172Z === Symbol Results ===
+2026-11-30T21:49:25.1263417Z 
+2026-11-30T21:49:25.1263842Z Vulnerability #1: GO-2026-6859
+2026-11-30T21:49:25.1264375Z     HTTP/1 server crash due to MaxBytesReader header race in net/http
+2026-11-30T21:49:25.1265029Z   More info: https://pkg.go.dev/vuln/GO-2026-6859
+2026-11-30T21:49:25.1265441Z   Standard library
+2026-11-30T21:49:25.1265733Z     Found in: net/http@go1.26.10
+2026-11-30T21:49:25.1266021Z     Fixed in: net/http@go1.26.11
+2026-11-30T21:49:25.1266253Z     Example traces found:
+2026-11-30T21:49:25.1284143Z ##[error]      #1: internal/graph/export.go:96:26: graph.WriteMermaid calls io.WriteString, which eventually calls http.CanonicalHeaderKey
+2026-11-30T21:49:25.1292693Z ##[error]      #2: internal/kube/clients.go:129:61: kube.APIServed calls discovery.DiscoveryClient.ServerResourcesForGroupVersionWithContext, which eventually calls http.Client.Do
+2026-11-30T21:49:25.1296011Z ##[error]      #3: internal/capability/cluster.go:110:73: capability.Check calls gentype.Client[*k8s.io/api/authorization/v1.SelfSubjectAccessReview].Create, which eventually calls http.Header.Add
+2026-11-30T21:49:25.1297707Z ##[error]      #4: internal/capability/cluster.go:110:73: capability.Check calls gentype.Client[*k8s.io/api/authorization/v1.SelfSubjectAccessReview].Create, which eventually calls http.Header.Del
+2026-11-30T21:49:25.1299478Z ##[error]      #5: internal/kube/clients.go:129:61: kube.APIServed calls discovery.DiscoveryClient.ServerResourcesForGroupVersionWithContext, which eventually calls http.Header.Get
+2026-11-30T21:49:25.1301096Z ##[error]      #6: internal/kube/clients.go:54:38: kube.NewClients calls kubernetes.NewForConfig, which eventually calls http.NewRequest
+2026-11-30T21:49:25.1302767Z ##[error]      #7: internal/kube/clients.go:129:61: kube.APIServed calls discovery.DiscoveryClient.ServerResourcesForGroupVersionWithContext, which eventually calls http.NewRequestWithContext
+2026-11-30T21:49:25.1304162Z ##[error]      #8: internal/ebpf/tracer_linux.go:68:34: ebpf.Run calls btf.LoadKernelSpec, which eventually calls http.Response.Write
+2026-11-30T21:49:25.1305656Z ##[error]      #9: internal/kube/clients.go:129:61: kube.APIServed calls discovery.DiscoveryClient.ServerResourcesForGroupVersionWithContext, which eventually calls http.body.Close
+2026-11-30T21:49:25.1306955Z ##[error]      #10: internal/ebpf/tracer_linux.go:68:34: ebpf.Run calls btf.LoadKernelSpec, which eventually calls http.body.Read
+2026-11-30T21:49:25.1308586Z ##[error]      #11: internal/kube/clients.go:129:61: kube.APIServed calls discovery.DiscoveryClient.ServerResourcesForGroupVersionWithContext, which eventually calls http.bodyEOFSignal.Close
+2026-11-30T21:49:25.1310034Z ##[error]      #12: internal/ebpf/tracer_linux.go:68:34: ebpf.Run calls btf.LoadKernelSpec, which eventually calls http.bodyEOFSignal.Read
+2026-11-30T21:49:25.1311354Z ##[error]      #13: internal/bundle/bundle.go:119:20: bundle.Write calls io.Copy, which eventually calls http.bodyLocked.Read
+2026-11-30T21:49:25.1312557Z ##[error]      #14: internal/graph/export.go:96:26: graph.WriteMermaid calls io.WriteString, which calls http.bufioFlushWriter.Write
+2026-11-30T21:49:25.1314457Z ##[error]      #15: internal/kube/clients.go:129:61: kube.APIServed calls discovery.DiscoveryClient.ServerResourcesForGroupVersionWithContext, which eventually calls http.cancelTimerBody.Close
+2026-11-30T21:49:25.1315877Z ##[error]      #16: internal/ebpf/tracer_linux.go:68:34: ebpf.Run calls btf.LoadKernelSpec, which eventually calls http.cancelTimerBody.Read
+2026-11-30T21:49:25.1317427Z ##[error]      #17: internal/kube/clients.go:129:61: kube.APIServed calls discovery.DiscoveryClient.ServerResourcesForGroupVersionWithContext, which eventually calls http.gzipReader.Close
+2026-11-30T21:49:25.1318766Z ##[error]      #18: internal/ebpf/tracer_linux.go:68:34: ebpf.Run calls btf.LoadKernelSpec, which eventually calls http.gzipReader.Read
+2026-11-30T21:49:25.1319913Z ##[error]      #19: internal/bundle/bundle.go:119:20: bundle.Write calls io.Copy, which eventually calls http.persistConn.Read
+2026-11-30T21:49:25.1321244Z ##[error]      #20: internal/bundle/bundle.go:119:20: bundle.Write calls io.Copy, which eventually calls http.persistConnWriter.ReadFrom
+2026-11-30T21:49:25.1322560Z ##[error]      #21: internal/graph/export.go:96:26: graph.WriteMermaid calls io.WriteString, which eventually calls http.persistConnWriter.Write
+2026-11-30T21:49:25.1323822Z ##[error]      #22: internal/ebpf/tracer_linux.go:68:34: ebpf.Run calls btf.LoadKernelSpec, which eventually calls http.readTrackingBody.Close
+2026-11-30T21:49:25.1324980Z ##[error]      #23: internal/bundle/bundle.go:119:20: bundle.Write calls io.Copy, which eventually calls http.readTrackingBody.Read
+2026-11-30T21:49:25.1326182Z ##[error]      #24: internal/ebpf/tracer_linux.go:68:34: ebpf.Run calls btf.LoadKernelSpec, which eventually calls http.readWriteCloserBody.Read
+2026-11-30T21:49:25.1327529Z ##[error]      #25: internal/kube/clients.go:112:23: kube.NewAccessIssue calls http.transportReadFromServerError.Error
+2026-11-30T21:49:25.1328286Z 
+2026-11-30T21:49:25.1328462Z Your code is affected by 1 vulnerability from the Go standard library.
+2026-11-30T21:49:25.1328830Z This scan also found 0 vulnerabilities in packages you import and 2
+2026-11-30T21:49:25.1329225Z vulnerabilities in modules you require, but your code doesn't appear to call
+2026-11-30T21:49:25.1329544Z these vulnerabilities.
+2026-11-30T21:49:25.1329752Z Use '-show verbose' for more details.
+2026-11-30T21:49:25.6856330Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-11-30T21:49:25.6878454Z /github/runner_temp/git-credentials-7c3ff6c9-6cda-4ef0-b883-704293982523.config
+2026-11-30T21:49:25.6884188Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-7c3ff6c9\-6cda\-4ef0\-b883\-704293982523\.config
+2026-11-30T21:49:25.7073238Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-11-30T21:49:25.7300446Z Removing credentials config '/home/runner/work/_temp/git-credentials-7c3ff6c9-6cda-4ef0-b883-704293982523.config'
+2026-11-30T21:49:25.7433263Z Cleaning up orphan processes

@@ -6,7 +6,10 @@ description: >-
 tags: [jvm, build]
 variants:
   k2:
-    match: {regex: '^e: (file://)?\S+\.kts?:\d+:\d+:? '}
+    match:
+      all:
+        - regex: '^e: (file://)?\S+\.kts?:\d+:\d+:? '
+        - not: {regex: '^e: /.* \[[A-Z][a-z][A-Za-z0-9]+\]$'}  # a detekt finding ends with its [RuleName]
   k1:
     match: {regex: '^e: \S+\.kts?: \(\d+, \d+\): '}
   werror:

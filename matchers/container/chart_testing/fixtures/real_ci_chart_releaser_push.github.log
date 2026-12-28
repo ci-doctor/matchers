@@ -1,0 +1,166 @@
+﻿2026-12-22T08:33:43.9383096Z Current runner version: '2.338.2'
+2026-12-22T08:33:43.9404963Z ##[group]Runner Image Provisioner
+2026-12-22T08:33:43.9406030Z Hosted Compute Agent
+2026-12-22T08:33:43.9406764Z Version: 20261207.648
+2026-12-22T08:33:43.9407570Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+2026-12-22T08:33:43.9408663Z Build Date: 2026-12-07T12:11:09Z
+2026-12-22T08:33:43.9409535Z Worker ID: {9204d329-0d24-4315-9d49-a5008e340836}
+2026-12-22T08:33:43.9410349Z Region: westus2
+2026-12-22T08:33:57.0523744Z   CR_PASSPHRASE_FILE: /home/runner/work/_temp/gpg-passphrase
+2026-12-22T08:33:57.0524102Z ##[endgroup]
+2026-12-22T08:33:57.0566294Z ##[start-action display=Run owner=$(cut -d '/' -f 1 <<< "$GITHUB_REPOSITORY");id=cr.release]
+2026-12-22T08:33:57.0597942Z ##[group]Run owner=$(cut -d '/' -f 1 <<< "$GITHUB_REPOSITORY")
+2026-12-22T08:33:57.0598376Z [36;1mowner=$(cut -d '/' -f 1 <<< "$GITHUB_REPOSITORY")[0m
+2026-12-22T08:33:57.0598724Z [36;1mrepo=$(cut -d '/' -f 2 <<< "$GITHUB_REPOSITORY")[0m
+2026-12-22T08:33:57.0599030Z [36;1m[0m
+2026-12-22T08:33:57.0599289Z [36;1margs=(--owner "$owner" --repo "$repo")[0m
+2026-12-22T08:33:57.0599606Z [36;1margs+=(--charts-dir "$charts_dir")[0m
+2026-12-22T08:33:57.0599899Z [36;1m[0m
+2026-12-22T08:33:57.0600139Z [36;1mif [[ -n "$charts" ]]; then[0m
+2026-12-22T08:33:57.0600436Z [36;1m    args+=(--charts "$charts")[0m
+2026-12-22T08:33:57.0600716Z [36;1mfi[0m
+2026-12-22T08:33:57.0600948Z [36;1m[0m
+2026-12-22T08:33:57.0601190Z [36;1mif [[ -n "$version" ]]; then[0m
+2026-12-22T08:33:57.0601484Z [36;1m    args+=(--version "$version")[0m
+2026-12-22T08:33:57.0601779Z [36;1mfi[0m
+2026-12-22T08:33:57.0602014Z [36;1m[0m
+2026-12-22T08:33:57.0602242Z [36;1mif [[ -n "$config" ]]; then[0m
+2026-12-22T08:33:57.0602547Z [36;1m    args+=(--config "$config")[0m
+2026-12-22T08:33:57.0602820Z [36;1mfi[0m
+2026-12-22T08:33:57.0603053Z [36;1m[0m
+2026-12-22T08:33:57.0603294Z [36;1mif [[ -z "$install_dir" ]]; then[0m
+2026-12-22T08:33:57.0603623Z [36;1m  install="$RUNNER_TOOL_CACHE/cr/$version/$(uname -m)"[0m
+2026-12-22T08:33:57.0603966Z [36;1m  echo "$install" >> "$GITHUB_PATH"[0m
+2026-12-22T08:33:57.0604269Z [36;1m  args+=(--install-dir "$install")[0m
+2026-12-22T08:33:57.0604555Z [36;1melse[0m
+2026-12-22T08:33:57.0604815Z [36;1m  echo "$install_dir" >> "$GITHUB_PATH"[0m
+2026-12-22T08:33:57.0605135Z [36;1m  args+=(--install-dir "$install_dir")[0m
+2026-12-22T08:33:57.0605424Z [36;1mfi[0m
+2026-12-22T08:33:57.0605656Z [36;1m[0m
+2026-12-22T08:33:57.0605899Z [36;1mif [[ -n "$install_only" ]]; then[0m
+2026-12-22T08:33:57.0606210Z [36;1m    args+=(--install-only "$install_only")[0m
+2026-12-22T08:33:57.0606515Z [36;1mfi[0m
+2026-12-22T08:33:57.0606747Z [36;1m[0m
+2026-12-22T08:33:57.0607004Z [36;1mif [[ -n "$skip_packaging" ]]; then[0m
+2026-12-22T08:33:57.0607319Z [36;1m    args+=(--skip-packaging "$skip_packaging")[0m
+2026-12-22T08:33:57.0607742Z [36;1mfi[0m
+2026-12-22T08:33:57.0608013Z [36;1m[0m
+2026-12-22T08:33:57.0608249Z [36;1mif [[ -n "$skip_existing" ]]; then[0m
+2026-12-22T08:33:57.0608561Z [36;1m    args+=(--skip-existing "$skip_existing")[0m
+2026-12-22T08:33:57.0608855Z [36;1mfi[0m
+2026-12-22T08:33:57.0609085Z [36;1m[0m
+2026-12-22T08:33:57.0609318Z [36;1mif [[ -n "$skip_upload" ]]; then[0m
+2026-12-22T08:33:57.0609622Z [36;1m    args+=(--skip-upload "$skip_upload")[0m
+2026-12-22T08:33:57.0609918Z [36;1mfi[0m
+2026-12-22T08:33:57.0610144Z [36;1m[0m
+2026-12-22T08:33:57.0610390Z [36;1mif [[ -n "$mark_as_latest" ]]; then[0m
+2026-12-22T08:33:57.0610701Z [36;1m    args+=(--mark-as-latest "$mark_as_latest")[0m
+2026-12-22T08:33:57.0611144Z [36;1mfi[0m
+2026-12-22T08:33:57.0611370Z [36;1m[0m
+2026-12-22T08:33:57.0611602Z [36;1mif [[ -n "$match_tags" ]]; then[0m
+2026-12-22T08:33:57.0612008Z [36;1m    args+=(--match-tags "$match_tags")[0m
+2026-12-22T08:33:57.0612292Z [36;1mfi[0m
+2026-12-22T08:33:57.0612519Z [36;1m[0m
+2026-12-22T08:33:57.0612769Z [36;1mif [[ -n "$packages_with_index" ]]; then[0m
+2026-12-22T08:33:57.0613118Z [36;1m    args+=(--packages-with-index "$packages_with_index")[0m
+2026-12-22T08:33:57.0613440Z [36;1mfi[0m
+2026-12-22T08:33:57.0613666Z [36;1m[0m
+2026-12-22T08:33:57.0613910Z [36;1mif [[ -n "$pages_branch" ]]; then[0m
+2026-12-22T08:33:57.0614225Z [36;1m    args+=(--pages-branch "$pages_branch")[0m
+2026-12-22T08:33:57.0614527Z [36;1mfi[0m
+2026-12-22T08:33:57.0614755Z [36;1m[0m
+2026-12-22T08:33:57.0615005Z [36;1mif [[ -n "$oci_registry_url" ]]; then[0m
+2026-12-22T08:33:57.0615338Z [36;1m    args+=(--oci-registry-url "$oci_registry_url")[0m
+2026-12-22T08:33:57.0615648Z [36;1mfi[0m
+2026-12-22T08:33:57.0615888Z [36;1m[0m
+2026-12-22T08:33:57.0616129Z [36;1mif [[ -n "$oci_username" ]]; then[0m
+2026-12-22T08:33:57.0616441Z [36;1m    args+=(--oci-username "$oci_username")[0m
+2026-12-22T08:33:57.0616733Z [36;1mfi[0m
+2026-12-22T08:33:57.0616965Z [36;1m[0m
+2026-12-22T08:33:57.0617211Z [36;1mif [[ -n "$oci_password" ]]; then[0m
+2026-12-22T08:33:57.0617516Z [36;1m    args+=(--oci-password "$oci_password")[0m
+2026-12-22T08:33:57.0618017Z [36;1mfi[0m
+2026-12-22T08:33:57.0618247Z [36;1m[0m
+2026-12-22T08:33:57.0618495Z [36;1mif [ "$RUNNER_ARCH" == "ARM64" ]; then[0m
+2026-12-22T08:33:57.0618795Z [36;1m    args+=(--use-arm "true")[0m
+2026-12-22T08:33:57.0619075Z [36;1mfi[0m
+2026-12-22T08:33:57.0619338Z [36;1m"$GITHUB_ACTION_PATH/cr.sh" "${args[@]}"[0m
+2026-12-22T08:33:57.0619634Z [36;1m[0m
+2026-12-22T08:33:57.0619889Z [36;1mif [[ -f changed_charts.txt ]]; then[0m
+2026-12-22T08:33:57.0620215Z [36;1m    cat changed_charts.txt >> "$GITHUB_OUTPUT"[0m
+2026-12-22T08:33:57.0620526Z [36;1mfi[0m
+2026-12-22T08:33:57.0620774Z [36;1mif [[ -f chart_version.txt ]]; then[0m
+2026-12-22T08:33:57.0621089Z [36;1m    cat chart_version.txt >> "$GITHUB_OUTPUT"[0m
+2026-12-22T08:33:57.0621405Z [36;1mfi[0m
+2026-12-22T08:33:57.0621666Z [36;1mrm -f changed_charts.txt chart_version.txt[0m
+2026-12-22T08:33:57.0654214Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-22T08:33:57.0654539Z env:
+2026-12-22T08:33:57.0656197Z   CR_TOKEN: ***
+2026-12-22T08:33:57.0656457Z   CR_GENERATE_RELEASE_NOTES: true
+2026-12-22T08:33:57.0656737Z   CR_SIGN: true
+2026-12-22T08:33:57.0656990Z   CR_KEY: Prometheus Community Helm Charts
+2026-12-22T08:33:57.0657297Z   CR_KEYRING: ~/.gnupg/secring.gpg
+2026-12-22T08:33:57.0657762Z   CR_PASSPHRASE_FILE: /home/runner/work/_temp/gpg-passphrase
+2026-12-22T08:33:57.0658125Z   charts_dir: charts
+2026-12-22T08:33:57.0658376Z   charts: 
+2026-12-22T08:33:57.0658613Z   config: 
+2026-12-22T08:33:57.0658844Z   install_dir: 
+2026-12-22T08:33:57.0659093Z   install_only: 
+2026-12-22T08:33:57.0659340Z   mark_as_latest: true
+2026-12-22T08:33:57.0659589Z   match_tags: 
+2026-12-22T08:33:57.0659884Z   oci_registry_url: oci://ghcr.io/prometheus-community/charts
+2026-12-22T08:33:57.0660220Z   oci_username: lexfrei
+2026-12-22T08:33:57.0661779Z   oci_password: ***
+2026-12-22T08:33:57.0662031Z   packages_with_index: false
+2026-12-22T08:33:57.0662299Z   pages_branch: 
+2026-12-22T08:33:57.0662539Z   skip_existing: true
+2026-12-22T08:33:57.0662795Z   skip_packaging: 
+2026-12-22T08:33:57.0663034Z   skip_upload: 
+2026-12-22T08:33:57.0663269Z   version: v1.10.1
+2026-12-22T08:33:57.0663518Z ##[endgroup]
+2026-12-22T08:33:57.0853854Z Looking up latest tag...
+2026-12-22T08:33:57.4412094Z Discovering changed charts since 'kube-prometheus-stack-96.9.2'...
+2026-12-22T08:33:57.4866206Z Installing chart-releaser on /opt/hostedtoolcache/cr/v1.10.1/x86_64...
+2026-12-22T08:33:58.2149330Z Adding cr directory to PATH...
+2026-12-22T08:33:58.2253227Z Packaging chart 'charts/prometheus-ipmi-exporter'...
+2026-12-22T08:33:58.2939450Z Successfully packaged chart in /home/runner/work/helm-charts/helm-charts/charts/prometheus-ipmi-exporter and saved it to: .cr-package-tmp/prometheus-ipmi-exporter-0.9.1.tgz
+2026-12-22T08:33:58.3124298Z Releasing charts...
+2026-12-22T08:34:02.9231213Z Pushing charts to OCI registry oci://ghcr.io/prometheus-community/charts...
+2026-12-22T08:34:05.7425009Z Error: pushing .cr-release-packages/prometheus-ipmi-exporter-0.9.1.tgz to oci://ghcr.io/prometheus-community/charts: failed to perform "Tag" on destination: sha256:04a7f0ecd06c8c6bacced3f227449fd3422397db0bd1a71383b93dbc351235d4: not found
+2026-12-22T08:34:05.7425841Z Usage:
+2026-12-22T08:34:05.7426104Z   cr push [flags]
+2026-12-22T08:34:05.7426253Z 
+2026-12-22T08:34:05.7426370Z Flags:
+2026-12-22T08:34:05.7426694Z       --ca-file string             Verify registry certificate using this CA bundle
+2026-12-22T08:34:05.7427179Z       --cert-file string           Identify registry client using this TLS certificate file
+2026-12-22T08:34:05.7427828Z   -h, --help                       help for push
+2026-12-22T08:34:05.7428292Z       --insecure-skip-tls-verify   Skip TLS certificate verification
+2026-12-22T08:34:05.7428755Z       --key-file string            Identify registry client using this TLS key file
+2026-12-22T08:34:05.7429418Z   -p, --package-path string        Path to directory with chart packages (default ".cr-release-packages")
+2026-12-22T08:34:05.7430001Z       --password string            Registry password (falls back to ~/.docker/config.json if unset)
+2026-12-22T08:34:05.7430492Z       --plain-http                 Use insecure HTTP connections
+2026-12-22T08:34:05.7430963Z   -r, --registry-url string        OCI registry URL (e.g. oci://ghcr.io/myorg/charts)
+2026-12-22T08:34:05.7431512Z       --skip-existing              Skip pushing chart versions that already exist in the registry
+2026-12-22T08:34:05.7432070Z   -u, --username string            Registry username (falls back to ~/.docker/config.json if unset)
+2026-12-22T08:34:05.7432396Z 
+2026-12-22T08:34:05.7432528Z Global Flags:
+2026-12-22T08:34:05.7432862Z       --config string   Config file (default is $HOME/.cr.yaml)
+2026-12-22T08:34:05.7433114Z 
+2026-12-22T08:34:05.7471588Z ##[error]Process completed with exit code 1.
+2026-12-22T08:34:05.7483953Z ##[end-action id=cr.release;outcome=failure;conclusion=failure;duration_ms=8691]
+2026-12-22T08:34:05.7620545Z Post job cleanup.
+2026-12-22T08:34:05.8245401Z [command]/usr/bin/git version
+2026-12-22T08:34:05.8282551Z git version 2.56.1
+2026-12-22T08:34:05.8305941Z Temporarily overriding HOME='/home/runner/work/_temp/0c7244f2-6689-4239-98c5-0720869d0b42' before making global git config changes
+2026-12-22T08:34:05.8306869Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-22T08:34:05.8309462Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/helm-charts/helm-charts
+2026-12-22T08:34:05.8342305Z Removing SSH command configuration
+2026-12-22T08:34:05.8347112Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-22T08:34:05.8379531Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-22T08:34:05.8648989Z Removing HTTP extra header
+2026-12-22T08:34:05.8654800Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-22T08:34:05.8688511Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-22T08:34:05.8943146Z Removing includeIf entries pointing to credentials config files
+2026-12-22T08:34:05.8948621Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-22T08:34:05.8978203Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-22T08:34:05.9343471Z Cleaning up orphan processes

@@ -1,0 +1,9 @@
+… [137 lines elided] …
+==7132==ERROR: LeakSanitizer: detected memory leaks
+Direct leak of 40 byte(s) in 1 object(s) allocated from:
+    #0 0x7ff1d90fe548 in operator new(unsigned long) ../../../../src/libsanitizer/asan/asan_new_delete.cpp:95
+    #1 0x7ff1d026d334 in vku::SafePnextCopy(void const*, vku::PNextCopyState*) (/home/runner/work/Vulkan-ValidationLayers/Vulkan-ValidationLayers/build-ci/install/lib/libVkLayer_khronos_validation.so+0x586d334) (BuildId: e44090b36041c00ceb5f577c8674ff44a777008d)
+Indirect leak of 4 byte(s) in 1 object(s) allocated from:
+    #0 0x7ff1d90fe6c8 in operator new[](unsigned long) ../../../../src/libsanitizer/asan/asan_new_delete.cpp:98
+    #1 0x7ff1d0047e36 in vku::safe_VkPipelineRenderingCreateInfo::safe_VkPipelineRenderingCreateInfo(VkPipelineRenderingCreateInfo const*, vku::PNextCopyState*, bool) (/home/runner/work/Vulkan-ValidationLayers/Vulkan-ValidationLayers/build-ci/install/lib/libVkLayer_khronos_validation.so+0x5647e36) (BuildId: e44090b36041c00ceb5f577c8674ff44a777008d)
+SUMMARY: AddressSanitizer: 44 byte(s) leaked in 2 allocation(s).

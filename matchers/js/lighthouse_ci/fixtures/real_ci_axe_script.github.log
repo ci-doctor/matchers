@@ -1,0 +1,218 @@
+﻿2026-12-14T06:33:35.8530319Z Current runner version: '2.338.2'
+2026-12-14T06:33:35.8555678Z ##[group]Runner Image Provisioner
+2026-12-14T06:33:35.8556586Z Hosted Compute Agent
+2026-12-14T06:33:35.8557157Z Version: 20261111.635
+2026-12-14T06:33:35.8557810Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-14T06:33:35.8558554Z Build Date: 2026-11-11T01:49:01Z
+2026-12-14T06:33:35.8559241Z Worker ID: {ba9d8454-03e6-46ef-9f08-7eaa65e43155}
+2026-12-14T06:33:35.8560069Z Region: us-east-1
+2026-12-14T06:33:39.3243507Z ##[group]Run actions/checkout@v4
+2026-12-14T06:33:39.3244063Z with:
+2026-12-14T06:33:39.3244297Z   fetch-depth: 0
+2026-12-14T06:33:39.3244535Z   repository: husseinbouik/ouiboo
+2026-12-14T06:33:39.3246664Z   token: ***
+2026-12-14T06:33:39.3246927Z   ssh-strict: true
+2026-12-14T06:33:39.3251653Z ##[endgroup]
+2026-12-14T06:33:43.8618995Z ##[group]Run ./.github/actions/detect-changes
+2026-12-14T06:33:43.8619228Z with:
+2026-12-14T06:33:43.8619427Z   base-sha: 3c832f64e9103076adeb378d7fe7bb5311948e67
+2026-12-14T06:33:43.8619657Z env:
+2026-12-14T06:33:43.8619852Z   NEXT_PUBLIC_API_URL: http://127.0.0.1:3000/api
+2026-12-14T06:33:43.8620132Z   NEXT_PUBLIC_MEDIA_URL: http://127.0.0.1:3000/api/v1/media
+2026-12-14T06:33:43.8621218Z ##[endgroup]
+2026-12-14T06:33:43.8685773Z ##[start-action display=Run set -euo pipefail;id=changes.detect]
+2026-12-14T06:33:43.8719068Z ##[group]Run set -euo pipefail
+2026-12-14T06:33:43.8719372Z [36;1mset -euo pipefail[0m
+2026-12-14T06:33:43.8719613Z [36;1mbase="3c832f64e9103076adeb378d7fe7bb5311948e67"[0m
+2026-12-14T06:33:43.8719921Z [36;1mif [ -z "$base" ] \[0m
+2026-12-14T06:33:43.8720152Z [36;1m   || [ "$base" = "0000000000000000000000000000000000000000" ] \[0m
+2026-12-14T06:33:43.8720455Z [36;1m   || ! git cat-file -e "${base}^{commit}" 2>/dev/null; then[0m
+2026-12-14T06:33:44.5785328Z ##[endgroup]
+2026-12-14T06:33:44.5912997Z ##[end-action id=changes.detect;outcome=success;conclusion=success;duration_ms=722]
+2026-12-14T06:33:44.6107834Z ##[group]Run actions/setup-node@v4
+2026-12-14T06:33:44.6108043Z with:
+2026-12-14T06:33:44.6108198Z   node-version: 20
+2026-12-14T06:33:44.6108353Z   cache: npm
+2026-12-14T06:33:44.6108511Z   always-auth: false
+2026-12-14T06:33:44.6108675Z   check-latest: false
+2026-12-14T06:33:44.6112260Z ##[endgroup]
+2026-12-14T06:33:47.9428848Z ##[group]Run npm ci
+2026-12-14T06:33:47.9429053Z [36;1mnpm ci[0m
+2026-12-14T06:33:47.9459192Z shell: /usr/bin/bash -e {0}
+2026-12-14T06:33:47.9459417Z env:
+2026-12-14T06:33:47.9459620Z   NEXT_PUBLIC_API_URL: http://127.0.0.1:3000/api
+2026-12-14T06:33:47.9459894Z   NEXT_PUBLIC_MEDIA_URL: http://127.0.0.1:3000/api/v1/media
+2026-12-14T06:33:47.9460842Z ##[endgroup]
+2026-12-14T06:34:11.4461622Z ##[group]Run node e2e/mock-api-server.mjs 3000 &
+2026-12-14T06:34:11.4461935Z [36;1mnode e2e/mock-api-server.mjs 3000 &[0m
+2026-12-14T06:34:11.4462274Z [36;1mnpx --yes wait-on http://localhost:3000/api/trips --timeout 60000[0m
+2026-12-14T06:34:11.4492253Z shell: /usr/bin/bash -e {0}
+2026-12-14T06:34:11.4492470Z env:
+2026-12-14T06:34:11.4492665Z   NEXT_PUBLIC_API_URL: http://127.0.0.1:3000/api
+2026-12-14T06:34:11.4494123Z ##[endgroup]
+2026-12-14T06:34:18.4508869Z ##[group]Run npm run build --workspace apps/traveler
+2026-12-14T06:34:18.4509182Z [36;1mnpm run build --workspace apps/traveler[0m
+2026-12-14T06:34:18.4509426Z [36;1mnpm run build --workspace apps/agency[0m
+2026-12-14T06:34:18.4509707Z [36;1mnpm run build --workspace apps/admin[0m
+2026-12-14T06:34:18.4509958Z [36;1mnpm run build --workspace apps/landing[0m
+2026-12-14T06:34:18.4537838Z shell: /usr/bin/bash -e {0}
+2026-12-14T06:34:18.4539488Z ##[endgroup]
+2026-12-14T06:35:16.2834570Z ##[group]Run node scripts/start-next-standalone.mjs traveler 3001 &
+2026-12-14T06:35:16.2835084Z [36;1mnode scripts/start-next-standalone.mjs traveler 3001 &[0m
+2026-12-14T06:35:16.2835406Z [36;1mnode scripts/start-next-standalone.mjs agency 3002 &[0m
+2026-12-14T06:35:16.2835711Z [36;1mnode scripts/start-next-standalone.mjs admin 3003 &[0m
+2026-12-14T06:35:16.2836020Z [36;1mnode scripts/start-next-standalone.mjs landing 3004 &[0m
+2026-12-14T06:35:16.2836558Z [36;1mnpx --yes wait-on http://localhost:3001/login http://localhost:3002/login http://localhost:3003/login http://localhost:3004/ --timeout 180000[0m
+2026-12-14T06:35:16.2866680Z ##[endgroup]
+2026-12-14T06:35:34.4969282Z ##[group]Run treosh/lighthouse-ci-action@v13
+2026-12-14T06:35:34.4969539Z with:
+2026-12-14T06:35:34.4970027Z   urls: http://localhost:3001/
+http://localhost:3001/search
+http://localhost:3001/login
+http://localhost:3001/trip/trip-1
+2026-12-14T06:35:34.4973678Z ##[endgroup]
+2026-12-14T06:36:26.1328308Z ##[group]Run actions/cache@v4
+2026-12-14T06:36:26.1328523Z with:
+2026-12-14T06:36:26.1328694Z   path: ~/.cache/ms-playwright
+2026-12-14T06:36:26.1329042Z   key: Linux-playwright-00000000000000000000000000000000
+2026-12-14T06:36:26.1329422Z   restore-keys: Linux-playwright-
+
+2026-12-14T06:36:26.1331782Z ##[endgroup]
+2026-12-14T06:36:28.1046036Z ##[group]Run npm run test:e2e:install
+2026-12-14T06:36:28.1046330Z [36;1mnpm run test:e2e:install[0m
+2026-12-14T06:36:28.1075513Z shell: /usr/bin/bash -e {0}
+2026-12-14T06:36:28.1075752Z env:
+2026-12-14T06:36:28.1075967Z   NEXT_PUBLIC_API_URL: http://127.0.0.1:3000/api
+2026-12-14T06:36:28.1076250Z   NEXT_PUBLIC_MEDIA_URL: http://127.0.0.1:3000/api/v1/media
+2026-12-14T06:36:28.1077512Z ##[endgroup]
+2026-12-14T06:36:46.4973698Z Preparing to unpack .../11-fonts-wqy-zenhei_0.9.45-8_all.deb ...
+2026-12-14T06:36:46.5057593Z Unpacking fonts-wqy-zenhei (0.9.45-8) ...
+2026-12-14T06:36:46.9358712Z Preparing to unpack .../12-libasound2t64_1.2.11-1ubuntu0.6_amd64.deb ...
+2026-12-14T06:36:46.9378080Z Unpacking libasound2t64:amd64 (1.2.11-1ubuntu0.6) over (1.2.11-1ubuntu0.5) ...
+2026-12-14T06:36:46.9979306Z Preparing to unpack .../13-libasound2-data_1.2.11-1ubuntu0.6_all.deb ...
+2026-12-14T06:36:46.9988302Z Unpacking libasound2-data (1.2.11-1ubuntu0.6) over (1.2.11-1ubuntu0.5) ...
+2026-12-14T06:36:47.1643946Z Preparing to unpack .../14-libcups2t64_2.4.7-1.2ubuntu7.17_amd64.deb ...
+2026-12-14T06:36:47.1656596Z Unpacking libcups2t64:amd64 (2.4.7-1.2ubuntu7.17) over (2.4.7-1.2ubuntu7.14) ...
+2026-12-14T06:36:47.2219738Z Selecting previously unselected package xfonts-encodings.
+2026-12-14T06:36:47.2324746Z Preparing to unpack .../15-xfonts-encodings_1%3a1.0.5-0ubuntu2_all.deb ...
+2026-12-14T06:36:47.2327909Z Unpacking xfonts-encodings (1:1.0.5-0ubuntu2) ...
+2026-12-14T06:36:47.2526267Z Selecting previously unselected package xfonts-utils.
+2026-12-14T06:36:47.2630442Z Preparing to unpack .../16-xfonts-utils_1%3a7.7+6build3_amd64.deb ...
+2026-12-14T06:36:47.2634765Z Unpacking xfonts-utils (1:7.7+6build3) ...
+2026-12-14T06:36:47.3229269Z Selecting previously unselected package xfonts-cyrillic.
+2026-12-14T06:36:47.3334871Z Preparing to unpack .../17-xfonts-cyrillic_1%3a1.0.5+nmu1_all.deb ...
+2026-12-14T06:36:47.3337385Z Unpacking xfonts-cyrillic (1:1.0.5+nmu1) ...
+2026-12-14T06:36:47.3544972Z Selecting previously unselected package xfonts-scalable.
+2026-12-14T06:36:47.3648364Z Preparing to unpack .../18-xfonts-scalable_1%3a1.0.3-1.3_all.deb ...
+2026-12-14T06:36:47.3651646Z Unpacking xfonts-scalable (1:1.0.3-1.3) ...
+2026-12-14T06:36:47.3953689Z Setting up fonts-wqy-zenhei (0.9.45-8) ...
+2026-12-14T06:36:47.4027568Z Setting up fonts-freefont-ttf (20211204+svn4273-2) ...
+2026-12-14T06:36:47.4036242Z Setting up libasound2-data (1.2.11-1ubuntu0.6) ...
+2026-12-14T06:36:47.4044509Z Setting up libasound2t64:amd64 (1.2.11-1ubuntu0.6) ...
+2026-12-14T06:36:47.4052496Z Setting up fonts-tlwg-loma-otf (1:0.7.3-1) ...
+2026-12-14T06:36:47.4060535Z Setting up libdbus-1-3:amd64 (1.14.10-4ubuntu4.2) ...
+2026-12-14T06:36:47.4068744Z Setting up xfonts-encodings (1:1.0.5-0ubuntu2) ...
+2026-12-14T06:36:47.4077286Z Setting up fonts-ipafont-gothic (00303-21ubuntu1) ...
+2026-12-14T06:36:47.4117339Z update-alternatives: using /usr/share/fonts/opentype/ipafont-gothic/ipag.ttf to provide /usr/share/fonts/truetype/fonts-japanese-gothic.ttf (fonts-japanese-gothic.ttf) in auto mode
+2026-12-14T06:36:47.4125358Z Setting up dbus-session-bus-common (1.14.10-4ubuntu4.2) ...
+2026-12-14T06:36:47.4132237Z Setting up dbus-system-bus-common (1.14.10-4ubuntu4.2) ...
+2026-12-14T06:36:47.4476631Z Setting up libcups2t64:amd64 (2.4.7-1.2ubuntu7.17) ...
+2026-12-14T06:36:47.4484903Z Setting up dbus-bin (1.14.10-4ubuntu4.2) ...
+2026-12-14T06:36:47.4492480Z Setting up fonts-unifont (1:15.1.01-1build1) ...
+2026-12-14T06:36:47.4504618Z Setting up dbus-daemon (1.14.10-4ubuntu4.2) ...
+2026-12-14T06:36:47.4563896Z Setting up xfonts-utils (1:7.7+6build3) ...
+2026-12-14T06:36:47.4589986Z Setting up dbus-user-session (1.14.10-4ubuntu4.2) ...
+2026-12-14T06:36:47.4607099Z Setting up dbus (1.14.10-4ubuntu4.2) ...
+2026-12-14T06:36:47.4694017Z A reboot is required to replace the running dbus-daemon.
+2026-12-14T06:36:47.4694399Z Please reboot the system when convenient.
+2026-12-14T06:36:47.6362030Z Setting up xfonts-cyrillic (1:1.0.5+nmu1) ...
+2026-12-14T06:36:47.6625019Z Setting up xfonts-scalable (1:1.0.3-1.3) ...
+2026-12-14T06:36:47.6849034Z Processing triggers for libc-bin (2.39-0ubuntu8.12) ...
+2026-12-14T06:36:50.9747519Z Processing triggers for man-db (2.12.0-4build2) ...
+2026-12-14T06:36:50.9771786Z Not building database; man-db/auto-update is not 'true'.
+2026-12-14T06:36:50.9781393Z Processing triggers for fontconfig (2.15.0-1.1ubuntu2) ...
+2026-12-14T06:36:51.3873743Z 
+2026-12-14T06:36:51.3875097Z Running kernel seems to be up-to-date.
+2026-12-14T06:36:51.3875404Z 
+2026-12-14T06:36:51.3875527Z Restarting services...
+2026-12-14T06:36:51.4002992Z 
+2026-12-14T06:36:51.4003426Z Service restarts being deferred:
+2026-12-14T06:36:51.4008591Z  /etc/needrestart/restart.d/dbus.service
+2026-12-14T06:36:51.4008978Z  systemctl restart networkd-dispatcher.service
+2026-12-14T06:36:51.4009198Z 
+2026-12-14T06:36:51.4009335Z No containers need to be restarted.
+2026-12-14T06:36:51.4009532Z 
+2026-12-14T06:36:51.4009669Z No user sessions are running outdated binaries.
+2026-12-14T06:36:51.4009839Z 
+2026-12-14T06:36:51.4010057Z No VM guests are running outdated hypervisor (qemu) binaries on this host.
+2026-12-14T06:36:52.4609530Z ##[group]Run node .github/lighthouse/axe-check.mjs http://localhost:3001 "/,/search,/login,/signup,/trip/trip-1,/checkout/trip-1"
+2026-12-14T06:36:52.4610281Z [36;1mnode .github/lighthouse/axe-check.mjs http://localhost:3001 "/,/search,/login,/signup,/trip/trip-1,/checkout/trip-1"[0m
+2026-12-14T06:36:52.4610762Z [36;1mnode .github/lighthouse/axe-check.mjs http://localhost:3004 "/"[0m
+2026-12-14T06:36:52.4611152Z [36;1mnode .github/lighthouse/axe-check.mjs http://localhost:3002 "/login"[0m
+2026-12-14T06:36:52.4611573Z [36;1mnode .github/lighthouse/axe-check.mjs http://localhost:3002 "/" --role=AGENCY[0m
+2026-12-14T06:36:52.4611983Z [36;1m# Admin /login is scanned with --mock-unauthenticated: AdminShell[0m
+2026-12-14T06:36:52.4612340Z [36;1m# hides the form whenever a user object exists, and the mock API[0m
+2026-12-14T06:36:52.4612714Z [36;1m# returns one unconditionally — the flag restores the production[0m
+2026-12-14T06:36:52.4613347Z [36;1m# tokenless 401 so the real logged-out form is what gets scanned.[0m
+2026-12-14T06:36:52.4613784Z [36;1mnode .github/lighthouse/axe-check.mjs http://localhost:3003 "/login" --mock-unauthenticated[0m
+2026-12-14T06:36:52.4614233Z [36;1mnode .github/lighthouse/axe-check.mjs http://localhost:3003 "/" --role=ADMIN[0m
+2026-12-14T06:36:52.4643717Z shell: /usr/bin/bash -e {0}
+2026-12-14T06:36:52.4643963Z env:
+2026-12-14T06:36:52.4644171Z   NEXT_PUBLIC_API_URL: http://127.0.0.1:3000/api
+2026-12-14T06:36:52.4644455Z   NEXT_PUBLIC_MEDIA_URL: http://127.0.0.1:3000/api/v1/media
+2026-12-14T06:36:52.4644750Z   NEXT_PUBLIC_TRAVELER_URL: http://localhost:3001
+2026-12-14T06:36:52.4645011Z   NEXT_PUBLIC_AGENCY_URL: http://localhost:3002
+2026-12-14T06:36:52.4645266Z   SESSION_SECRET: e2e-test-secret
+2026-12-14T06:36:52.4645468Z ##[endgroup]
+2026-12-14T06:36:56.7873747Z ✅ http://localhost:3001/: no serious/critical violations
+2026-12-14T06:37:00.3562060Z ✅ http://localhost:3001/search: no serious/critical violations
+2026-12-14T06:37:03.5456070Z ✅ http://localhost:3001/login: no serious/critical violations
+2026-12-14T06:37:06.8317403Z ✅ http://localhost:3001/signup: no serious/critical violations
+2026-12-14T06:37:10.6847346Z 
+2026-12-14T06:37:10.6854668Z ❌ http://localhost:3001/trip/trip-1: 1 serious/critical violation(s)
+2026-12-14T06:37:10.6855569Z    [serious] aria-prohibited-attr: Ensure ARIA attributes are not prohibited for an element's role
+2026-12-14T06:37:10.6856351Z    help: https://dequeuniversity.com/rules/axe/4.13/aria-prohibited-attr?application=playwright
+2026-12-14T06:37:10.6857070Z    nodes: span[aria-label="5 stars"] | span[aria-label="4 stars"] | span[aria-label="3 stars"]
+2026-12-14T06:37:14.5919328Z 
+2026-12-14T06:37:14.5920800Z ❌ http://localhost:3001/checkout/trip-1: 1 serious/critical violation(s)
+2026-12-14T06:37:14.5925147Z    [serious] color-contrast: Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds
+2026-12-14T06:37:14.5927437Z    help: https://dequeuniversity.com/rules/axe/4.13/color-contrast?application=playwright
+2026-12-14T06:37:14.5928515Z    nodes: .hover\:text-orange-600 | .text-ocean-700.dark\:text-ocean-300.dark\:text-blue-300:nth-child(2) | .text-ocean-700.dark\:text-ocean-300.dark\:text-blue-300:nth-child(3)
+2026-12-14T06:37:14.6234386Z 
+2026-12-14T06:37:14.6234985Z 2 serious/critical axe violation(s) found.
+2026-12-14T06:37:14.6315483Z ##[error]Process completed with exit code 1.
+2026-12-14T06:37:14.6378981Z ##[group]Run actions/upload-artifact@v4
+2026-12-14T06:37:14.6379219Z with:
+2026-12-14T06:37:14.6379394Z   name: a11y-walkthrough
+2026-12-14T06:37:14.6379615Z   path: keyboard-checkout-walkthrough.md
+2026-12-14T06:37:14.6379850Z   if-no-files-found: ignore
+2026-12-14T06:37:14.6380052Z   compression-level: 6
+2026-12-14T06:37:14.6380225Z   overwrite: false
+2026-12-14T06:37:14.6380399Z   include-hidden-files: false
+2026-12-14T06:37:14.6380595Z env:
+2026-12-14T06:37:14.6380786Z   NEXT_PUBLIC_API_URL: http://127.0.0.1:3000/api
+2026-12-14T06:37:14.6381072Z   NEXT_PUBLIC_MEDIA_URL: http://127.0.0.1:3000/api/v1/media
+2026-12-14T06:37:14.6381476Z   NEXT_PUBLIC_TRAVELER_URL: http://localhost:3001
+2026-12-14T06:37:14.6381740Z   NEXT_PUBLIC_AGENCY_URL: http://localhost:3002
+2026-12-14T06:37:14.6381998Z   SESSION_SECRET: e2e-test-secret
+2026-12-14T06:37:14.6382198Z ##[endgroup]
+2026-12-14T06:37:14.7638953Z (node:4992) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-14T06:37:14.7639730Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-14T06:37:14.7650655Z No files were found with the provided path: keyboard-checkout-walkthrough.md. No artifacts will be uploaded.
+2026-12-14T06:37:14.7859942Z Post job cleanup.
+2026-12-14T06:37:14.8624639Z [command]/usr/bin/git version
+2026-12-14T06:37:14.8645169Z git version 2.56.1
+2026-12-14T06:37:14.8669142Z Temporarily overriding HOME='/home/runner/work/_temp/9040ec97-54d7-446d-8e56-63ce75fd3caa' before making global git config changes
+2026-12-14T06:37:14.8670449Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-14T06:37:14.8673323Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/ouiboo/ouiboo
+2026-12-14T06:37:14.8703365Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-14T06:37:14.8726790Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-14T06:37:14.8898154Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-14T06:37:14.8913253Z http.https://github.com/.extraheader
+2026-12-14T06:37:14.8920281Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-14T06:37:14.9855850Z Terminate orphan process: pid (2897) (node)
+2026-12-14T06:37:14.9877828Z Terminate orphan process: pid (2945) (next-server (v16.4.6))
+2026-12-14T06:37:14.9928137Z Terminate orphan process: pid (2951) (next-server (v16.4.6))
+2026-12-14T06:37:14.9950185Z Terminate orphan process: pid (2963) (next-server (v16.4.6))
+2026-12-14T06:37:14.9972718Z Terminate orphan process: pid (2969) (next-server (v16.4.6))
+2026-12-14T06:37:15.0117976Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/cache@v4, actions/checkout@v4, actions/setup-node@v4, actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

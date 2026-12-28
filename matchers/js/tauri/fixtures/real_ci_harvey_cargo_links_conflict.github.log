@@ -1,0 +1,259 @@
+﻿2026-12-21T21:06:21.6225780Z Current runner version: '2.338.2'
+2026-12-21T21:06:21.6241100Z ##[group]Runner Image Provisioner
+2026-12-21T21:06:21.6241670Z Hosted Compute Agent
+2026-12-21T21:06:21.6242070Z Version: 20261207.648
+2026-12-21T21:06:21.6242600Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+2026-12-21T21:06:21.6243080Z Build Date: 2026-12-07T12:11:09Z
+2026-12-21T21:06:21.6243540Z Worker ID: {26b24dad-88c4-40dd-a706-15de14c1b9d5}
+2026-12-21T21:06:21.6244010Z Region: westus
+2026-12-21T21:06:27.7886540Z ##[endgroup]
+2026-12-21T21:06:27.8013200Z [command]/opt/homebrew/bin/git log -1 --format=%H
+2026-12-21T21:06:27.8115930Z 93020c885e86bd7a864f3a4db080bf6c5963f921
+2026-12-21T21:06:27.8133160Z ##[group]Removing auth
+2026-12-21T21:06:27.8134950Z Removing SSH command configuration
+2026-12-21T21:06:27.8137710Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-21T21:06:27.8222710Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-21T21:06:27.9810740Z Removing HTTP extra header
+2026-12-21T21:06:27.9917080Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-21T21:06:28.0158510Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-21T21:06:28.1166380Z Removing includeIf entries pointing to credentials config files
+2026-12-21T21:06:28.1168050Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-21T21:06:28.1292960Z includeif.gitdir:/Users/runner/work/harvey/harvey/.git.path
+2026-12-21T21:06:28.1294140Z includeif.gitdir:/Users/runner/work/harvey/harvey/.git/worktrees/*.path
+2026-12-21T21:06:28.1294840Z includeif.gitdir:/github/workspace/.git.path
+2026-12-21T21:06:28.1295260Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-21T21:06:28.1298640Z [command]/opt/homebrew/bin/git config --local --get-all includeif.gitdir:/Users/runner/work/harvey/harvey/.git.path
+2026-12-21T21:06:28.1358820Z /Users/runner/work/_temp/git-credentials-1ed81653-b25e-46be-8f5e-474b428439b0.config
+2026-12-21T21:06:28.1387490Z [command]/opt/homebrew/bin/git config --local --unset includeif.gitdir:/Users/runner/work/harvey/harvey/.git.path \/Users\/runner\/work\/_temp\/git\-credentials\-1ed81653\-b25e\-46be\-8f5e\-474b428439b0\.config
+2026-12-21T21:06:28.1455650Z [command]/opt/homebrew/bin/git config --local --get-all includeif.gitdir:/Users/runner/work/harvey/harvey/.git/worktrees/*.path
+2026-12-21T21:06:28.1571180Z /Users/runner/work/_temp/git-credentials-1ed81653-b25e-46be-8f5e-474b428439b0.config
+2026-12-21T21:06:28.1583970Z [command]/opt/homebrew/bin/git config --local --unset includeif.gitdir:/Users/runner/work/harvey/harvey/.git/worktrees/*.path \/Users\/runner\/work\/_temp\/git\-credentials\-1ed81653\-b25e\-46be\-8f5e\-474b428439b0\.config
+2026-12-21T21:06:28.1737060Z [command]/opt/homebrew/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+2026-12-21T21:06:28.1853030Z /github/runner_temp/git-credentials-1ed81653-b25e-46be-8f5e-474b428439b0.config
+2026-12-21T21:06:28.1857940Z [command]/opt/homebrew/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-1ed81653\-b25e\-46be\-8f5e\-474b428439b0\.config
+2026-12-21T21:06:28.2031970Z [command]/opt/homebrew/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-21T21:06:28.2074390Z /github/runner_temp/git-credentials-1ed81653-b25e-46be-8f5e-474b428439b0.config
+2026-12-21T21:06:28.2200260Z [command]/opt/homebrew/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-1ed81653\-b25e\-46be\-8f5e\-474b428439b0\.config
+2026-12-21T21:06:28.2316580Z [command]/opt/homebrew/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-21T21:06:28.3656140Z Removing credentials config '/Users/runner/work/_temp/git-credentials-1ed81653-b25e-46be-8f5e-474b428439b0.config'
+2026-12-21T21:06:28.3683410Z ##[endgroup]
+2026-12-21T21:06:28.4435850Z ##[group]Run oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6
+2026-12-21T21:06:28.4436220Z with:
+2026-12-21T21:06:28.4436450Z   bun-version: 1.4.2
+2026-12-21T21:06:28.4436620Z   no-cache: false
+2026-12-21T21:06:28.4438720Z   token: ***
+2026-12-21T21:06:28.4438890Z ##[endgroup]
+2026-12-21T21:06:29.1085180Z Cache hit for: bun-q9QmESoiI7cwLvhPM7UOBEdVaSY=
+2026-12-21T21:06:30.5585970Z Received 0 of 23912747 (0.0%), 0.0 MBs/sec
+2026-12-21T21:06:31.0514670Z Received 23912747 of 23912747 (100.0%), 14.3 MBs/sec
+2026-12-21T21:06:31.0552930Z Cache Size: ~23 MB (23912747 B)
+2026-12-21T21:06:31.0703230Z [command]/opt/homebrew/bin/gtar -xf /Users/runner/work/_temp/916d1507-a861-4dc9-95f8-34952a70332f/cache.tzst -P -C /Users/runner/work/harvey/harvey --delay-directory-restore --use-compress-program unzstd
+2026-12-21T21:06:31.2867240Z Cache restored successfully
+2026-12-21T21:06:31.2892530Z [command]/Users/runner/.bun/bin/bun --revision
+2026-12-21T21:06:31.3065120Z 1.4.2+744846f84
+2026-12-21T21:06:31.3070500Z Using a cached version of Bun: 1.4.2+744846f84
+2026-12-21T21:06:31.3270020Z ##[group]Run rustup toolchain install
+2026-12-21T21:06:31.3270390Z [36;1mrustup toolchain install[0m
+2026-12-21T21:06:31.3315960Z shell: /bin/bash -e {0}
+2026-12-21T21:06:31.3316630Z ##[endgroup]
+2026-12-21T21:06:31.4911320Z info: syncing channel updates for 1.100.0-aarch64-apple-darwin
+2026-12-21T21:06:31.6361750Z info: latest update on 2026-11-12 for version 1.100.0 (0ef1bc386 2026-11-09)
+2026-12-21T21:06:31.6368880Z info: downloading 6 components
+2026-12-21T21:06:41.6063690Z info: the active toolchain `1.100.0-aarch64-apple-darwin` has been installed
+2026-12-21T21:06:41.6080980Z info: it's active because: overridden by '/Users/runner/work/harvey/harvey/rust-toolchain.toml'
+2026-12-21T21:06:41.6084530Z info: self-update is disabled for this build of rustup
+2026-12-21T21:06:41.6086520Z info: any updates to rustup will need to be fetched with your system package manager
+2026-12-21T21:06:41.6528940Z ##[group]Run Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0
+2026-12-21T21:06:41.6529910Z with:
+2026-12-21T21:06:41.6530680Z   prefix-key: v0-rust
+2026-12-21T21:06:41.6531170Z   add-job-id-key: true
+2026-12-21T21:06:41.6532120Z   add-rust-environment-hash-key: true
+2026-12-21T21:06:41.6533080Z   cache-targets: true
+2026-12-21T21:06:41.6533680Z   cache-all-crates: false
+2026-12-21T21:06:41.6534470Z   cache-workspace-crates: false
+2026-12-21T21:06:41.6535130Z   save-if: true
+2026-12-21T21:06:41.6536020Z   cache-provider: github
+2026-12-21T21:06:41.6536370Z   cache-bin: true
+2026-12-21T21:06:41.6536640Z   lookup-only: false
+2026-12-21T21:06:41.6536990Z   cmd-format: {0}
+2026-12-21T21:06:41.6537320Z ##[endgroup]
+2026-12-21T21:06:43.4352160Z ##[group]Cache Configuration
+2026-12-21T21:06:43.4360110Z Cache Provider:
+2026-12-21T21:06:43.4360420Z     github
+2026-12-21T21:06:43.4360730Z Workspaces:
+2026-12-21T21:06:43.4360980Z     /Users/runner/work/harvey/harvey
+2026-12-21T21:06:43.4361440Z Cache Paths:
+2026-12-21T21:06:43.4361830Z     /Users/runner/.cargo/bin
+2026-12-21T21:06:43.4362140Z     /Users/runner/.cargo/.crates.toml
+2026-12-21T21:06:43.4362390Z     /Users/runner/.cargo/.crates2.json
+2026-12-21T21:06:43.4362740Z     /Users/runner/.cargo/registry
+2026-12-21T21:06:43.4362950Z     /Users/runner/.cargo/git
+2026-12-21T21:06:43.4363180Z     /Users/runner/work/harvey/harvey/target
+2026-12-21T21:06:43.4364710Z Restore Key:
+2026-12-21T21:06:43.4365940Z     v0-rust-build-macos-Darwin-arm64-73df3070
+2026-12-21T21:06:43.4366840Z Cache Key:
+2026-12-21T21:06:43.4367460Z     v0-rust-build-macos-Darwin-arm64-73df3070-27acf396
+2026-12-21T21:06:43.4368710Z .. Prefix:
+2026-12-21T21:06:43.4369200Z   - v0-rust-build-macos-Darwin-arm64
+2026-12-21T21:06:43.4370020Z .. Environment considered:
+2026-12-21T21:06:43.4370700Z   - Rust Versions:
+2026-12-21T21:06:43.4371490Z     - 1.100.0 aarch64-apple-darwin 0ef1bc386059596dada8fb65b50425aab2ea637a
+2026-12-21T21:06:43.4372680Z     - 1.100.1 aarch64-apple-darwin 20ddd01716a87c0fcf06ae4752d85a4abc15bcdf
+2026-12-21T21:06:43.4373800Z   - CARGO_INCREMENTAL
+2026-12-21T21:06:43.4374440Z .. Lockfiles considered:
+2026-12-21T21:06:43.4375340Z   - /Users/runner/work/harvey/harvey/.cargo/config.toml
+2026-12-21T21:06:43.4376210Z   - /Users/runner/work/harvey/harvey/Cargo.lock
+2026-12-21T21:06:43.4377290Z   - /Users/runner/work/harvey/harvey/crates/harvey-app/Cargo.toml
+2026-12-21T21:06:43.4378380Z   - /Users/runner/work/harvey/harvey/crates/harvey-backup/Cargo.toml
+2026-12-21T21:06:43.4379350Z   - /Users/runner/work/harvey/harvey/crates/harvey-bench/Cargo.toml
+2026-12-21T21:06:43.4380360Z   - /Users/runner/work/harvey/harvey/crates/harvey-calendar/Cargo.toml
+2026-12-21T21:06:43.4381390Z   - /Users/runner/work/harvey/harvey/crates/harvey-core/Cargo.toml
+2026-12-21T21:06:43.4382570Z   - /Users/runner/work/harvey/harvey/crates/harvey-db/Cargo.toml
+2026-12-21T21:06:43.4383710Z   - /Users/runner/work/harvey/harvey/crates/harvey-ffi/Cargo.toml
+2026-12-21T21:06:43.4385060Z   - /Users/runner/work/harvey/harvey/crates/harvey-mcp/Cargo.toml
+2026-12-21T21:06:43.4385740Z   - /Users/runner/work/harvey/harvey/crates/harvey-swift-bridge/Cargo.toml
+2026-12-21T21:06:43.4386360Z   - /Users/runner/work/harvey/harvey/rust-toolchain.toml
+2026-12-21T21:06:43.4386910Z   - /Users/runner/work/harvey/harvey/scripts/fixtures/deps-exact/bad-rust-toolchain-short/rust-toolchain.toml
+2026-12-21T21:06:43.4387680Z   - /Users/runner/work/harvey/harvey/scripts/fixtures/deps-exact/bad-rust-toolchain/rust-toolchain.toml
+2026-12-21T21:06:43.4388370Z   - /Users/runner/work/harvey/harvey/scripts/fixtures/deps-exact/valid/rust-toolchain.toml
+2026-12-21T21:06:43.4389250Z ##[endgroup]
+2026-12-21T21:06:43.4389410Z 
+2026-12-21T21:06:43.4389490Z ... Restoring cache ...
+2026-12-21T21:06:43.7344560Z Cache hit for: v0-rust-build-macos-Darwin-arm64-73df3070-27acf396
+2026-12-21T21:06:45.0446950Z Received 0 of 465092666 (0.0%), 0.0 MBs/sec
+2026-12-21T21:06:46.0488470Z Received 58720256 of 465092666 (12.6%), 27.9 MBs/sec
+2026-12-21T21:06:47.0498150Z Received 130023424 of 465092666 (28.0%), 41.3 MBs/sec
+2026-12-21T21:06:48.0513860Z Received 134217728 of 465092666 (28.9%), 31.9 MBs/sec
+2026-12-21T21:06:49.0538630Z Received 209715200 of 465092666 (45.1%), 39.9 MBs/sec
+2026-12-21T21:06:50.0531210Z Received 268435456 of 465092666 (57.7%), 42.6 MBs/sec
+2026-12-21T21:06:51.0643730Z Received 352321536 of 465092666 (75.8%), 47.9 MBs/sec
+2026-12-21T21:06:52.0605470Z Received 402653184 of 465092666 (86.6%), 47.9 MBs/sec
+2026-12-21T21:06:52.6537400Z Received 465092666 of 465092666 (100.0%), 51.5 MBs/sec
+2026-12-21T21:06:52.6587080Z Cache Size: ~444 MB (465092666 B)
+2026-12-21T21:06:52.6699440Z [command]/opt/homebrew/bin/gtar -xf /Users/runner/work/_temp/16a71c6b-9c34-4dbd-b2d1-f2ccfbf4687e/cache.tzst -P -C /Users/runner/work/harvey/harvey --delay-directory-restore --use-compress-program unzstd
+2026-12-21T21:07:00.1588210Z Cache restored successfully
+2026-12-21T21:07:00.2288060Z Restored from cache key "v0-rust-build-macos-Darwin-arm64-73df3070-27acf396" full match: true.
+2026-12-21T21:07:00.3100830Z ##[group]Run scripts/release/build.sh
+2026-12-21T21:07:00.3101320Z [36;1mscripts/release/build.sh[0m
+2026-12-21T21:07:00.3152320Z shell: /bin/bash -e {0}
+2026-12-21T21:07:00.3152650Z env:
+2026-12-21T21:07:00.3152960Z   CACHE_ON_FAILURE: false
+2026-12-21T21:07:00.3153280Z   CARGO_INCREMENTAL: 0
+2026-12-21T21:07:00.3153510Z   HARVEY_TEAM_ID: 0000000000
+2026-12-21T21:07:00.3153880Z ##[endgroup]
+2026-12-21T21:07:00.8607400Z ==> 10-build-app
+2026-12-21T21:07:01.0115530Z [10-build-app] bun install --frozen-lockfile
+2026-12-21T21:07:01.0591540Z bun install v1.4.2 (744846f84)
+2026-12-21T21:07:08.7760370Z 
+2026-12-21T21:07:08.7762730Z + @biomejs/biome@2.6.9
+2026-12-21T21:07:08.7763890Z + @tauri-apps/cli@2.13.1
+2026-12-21T21:07:08.7764800Z + lefthook@2.2.4
+2026-12-21T21:07:08.7765540Z + markdownlint-cli2@0.24.2
+2026-12-21T21:07:08.7765970Z 
+2026-12-21T21:07:08.7766290Z 662 packages installed [7.75s]
+2026-12-21T21:07:08.7834400Z [10-build-app] tauri build (release)
+2026-12-21T21:07:08.9994960Z         Info `tauri-build` dependency has workspace inheritance enabled. The features array won't be automatically rewritten. Expected features: []
+2026-12-21T21:07:08.9996680Z         Info `tauri` dependency has workspace inheritance enabled. The features array won't be automatically rewritten. Expected features: [macos-private-api]
+2026-12-21T21:07:09.0881080Z         Info Looking up installed tauri packages to check mismatched versions...
+2026-12-21T21:07:12.4957430Z      Running beforeBuildCommand `bun run --cwd ui build`
+2026-12-21T21:07:12.5442480Z $ tsc --noEmit && vite build
+2026-12-21T21:07:27.6118100Z [33m(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+2026-12-21T21:07:27.6119310Z   - import "./scripts/forbid-spike-modules" without a file extension (vite.config.ts:6:36). Add the file extension
+2026-12-21T21:07:27.6120190Z Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.[39m
+2026-12-21T21:07:27.6451630Z [36mvite v8.4.0 [32mbuilding client environment for production...[36m[39m
+2026-12-21T21:07:27.6585890Z transforming...
+2026-12-21T21:07:28.4042190Z ✓ 2604 modules transformed.
+2026-12-21T21:07:28.4612530Z rendering chunks...
+2026-12-21T21:07:28.5454190Z computing gzip size...
+2026-12-21T21:07:28.5588390Z dist/settings.html                                                0.46 kB │ gzip:   0.29 kB
+2026-12-21T21:07:28.5589550Z dist/index.html                                                   0.53 kB │ gzip:   0.30 kB
+2026-12-21T21:07:28.5590100Z dist/assets/jetbrains-mono-latin-ext-400-normal-Bc8Ftmh3.woff2    7.33 kB
+2026-12-21T21:07:28.5590760Z dist/assets/jetbrains-mono-latin-ext-500-normal-Cut-4mMH.woff2    7.52 kB
+2026-12-21T21:07:28.5591840Z dist/assets/jetbrains-mono-latin-ext-400-normal-fXTG6kC5.woff    10.12 kB
+2026-12-21T21:07:28.5592540Z dist/assets/jetbrains-mono-latin-ext-500-normal-ckzbgY84.woff    10.33 kB
+2026-12-21T21:07:28.5593190Z dist/assets/newsreader-latin-ext-400-normal-svq1FPys.woff2       14.21 kB
+2026-12-21T21:07:28.5593740Z dist/assets/newsreader-latin-ext-500-normal-BNHmvKvI.woff2       15.06 kB
+2026-12-21T21:07:28.5594410Z dist/assets/newsreader-latin-ext-600-normal-BXv5iMHi.woff2       15.16 kB
+2026-12-21T21:07:28.5595110Z dist/assets/newsreader-latin-ext-400-italic-BMTE_bNQ.woff2       15.22 kB
+2026-12-21T21:07:28.5595720Z dist/assets/newsreader-latin-ext-600-italic-DE0VPkwK.woff2       16.03 kB
+2026-12-21T21:07:28.5596250Z dist/assets/newsreader-latin-ext-500-italic-B83LgwQp.woff2       16.13 kB
+2026-12-21T21:07:28.5596910Z dist/assets/newsreader-latin-ext-400-normal-DYA1XoQK.woff        18.37 kB
+2026-12-21T21:07:28.5597840Z dist/assets/newsreader-latin-ext-500-normal-CZruMFou.woff        19.29 kB
+2026-12-21T21:07:28.5609570Z dist/assets/newsreader-latin-ext-600-normal-BrbfzHZ5.woff        19.39 kB
+2026-12-21T21:07:28.5610860Z dist/assets/newsreader-latin-ext-400-italic-qdgKLcPG.woff        19.81 kB
+2026-12-21T21:07:28.5612400Z dist/assets/newsreader-latin-ext-500-italic-Bz3NsAdg.woff        20.85 kB
+2026-12-21T21:07:28.5613030Z dist/assets/newsreader-latin-ext-600-italic-BlyxMIaP.woff        20.91 kB
+2026-12-21T21:07:28.5613560Z dist/assets/jetbrains-mono-latin-400-normal-V6pRDFza.woff2       21.16 kB
+2026-12-21T21:07:28.5614100Z dist/assets/jetbrains-mono-latin-500-normal-BWZEU5yA.woff2       21.83 kB
+2026-12-21T21:07:28.5614720Z dist/assets/newsreader-latin-400-normal-BFBkh4jY.woff2           22.48 kB
+2026-12-21T21:07:28.5615270Z dist/assets/newsreader-latin-500-normal-B66TYsaK.woff2           23.62 kB
+2026-12-21T21:07:28.5615860Z dist/assets/inter-latin-400-normal-C38fXH4l.woff2                23.66 kB
+2026-12-21T21:07:28.5616430Z dist/assets/newsreader-latin-600-normal-30OJ_TG_.woff2           23.87 kB
+2026-12-21T21:07:28.5616900Z dist/assets/inter-latin-500-normal-Cerq10X2.woff2                24.27 kB
+2026-12-21T21:07:28.5617420Z dist/assets/newsreader-latin-400-italic-CEihAR-f.woff2           24.34 kB
+2026-12-21T21:07:28.5617950Z dist/assets/inter-latin-600-normal-LgqL8muc.woff2                24.45 kB
+2026-12-21T21:07:28.5618500Z dist/assets/newsreader-latin-500-italic-Bsgye1qA.woff2           25.63 kB
+2026-12-21T21:07:28.5618970Z dist/assets/newsreader-latin-600-italic-BXGU4hd9.woff2           25.79 kB
+2026-12-21T21:07:28.5619510Z dist/assets/jetbrains-mono-latin-400-normal-6-qcROiO.woff        27.49 kB
+2026-12-21T21:07:28.5620110Z dist/assets/jetbrains-mono-latin-500-normal-CJOVTJB7.woff        28.20 kB
+2026-12-21T21:07:28.5620580Z dist/assets/newsreader-latin-400-normal-gRTjlS2D.woff            28.28 kB
+2026-12-21T21:07:28.5621210Z dist/assets/newsreader-latin-500-normal-DFwuUcdu.woff            29.63 kB
+2026-12-21T21:07:28.5621750Z dist/assets/newsreader-latin-600-normal-DUnT2r2g.woff            29.78 kB
+2026-12-21T21:07:28.5622340Z dist/assets/inter-latin-400-normal-CyCys3Eg.woff                 30.69 kB
+2026-12-21T21:07:28.5622840Z dist/assets/newsreader-latin-400-italic-CNZoH1hn.woff            30.87 kB
+2026-12-21T21:07:28.5623680Z dist/assets/inter-latin-600-normal-CiBQ2DWP.woff                 31.26 kB
+2026-12-21T21:07:28.5624480Z dist/assets/inter-latin-500-normal-BL9OpVg8.woff                 31.28 kB
+2026-12-21T21:07:28.5625000Z dist/assets/newsreader-latin-500-italic-m-xI0GeS.woff            32.32 kB
+2026-12-21T21:07:28.5625540Z dist/assets/newsreader-latin-600-italic-QBRrDGPr.woff            32.54 kB
+2026-12-21T21:07:28.5627640Z dist/assets/inter-latin-ext-400-normal-C1nco2VV.woff2            35.00 kB
+2026-12-21T21:07:28.5628900Z dist/assets/inter-latin-ext-500-normal-CV4jyFjo.woff2            36.02 kB
+2026-12-21T21:07:28.5630200Z dist/assets/inter-latin-ext-600-normal-D2bJ5OIk.woff2            36.26 kB
+2026-12-21T21:07:28.5631490Z dist/assets/inter-latin-ext-400-normal-77YHD8bZ.woff             47.56 kB
+2026-12-21T21:07:28.5633000Z dist/assets/inter-latin-ext-500-normal-BxGbmqWO.woff             48.49 kB
+2026-12-21T21:07:28.5634290Z dist/assets/inter-latin-ext-600-normal-CIVaiw4L.woff             48.66 kB
+2026-12-21T21:07:28.5635710Z dist/assets/harvey-icon-dark-1024-CnV2L6Wc.png                  419.45 kB
+2026-12-21T21:07:28.5637130Z dist/assets/harvey-icon-default-1024-MEnRh7np.png               431.63 kB
+2026-12-21T21:07:28.5638780Z dist/assets/main-DA51rsvH.css                                     0.04 kB │ gzip:   0.06 kB
+2026-12-21T21:07:28.5640290Z dist/assets/app-BpYiK7N5.css                                    200.98 kB │ gzip:  31.49 kB
+2026-12-21T21:07:28.5641800Z dist/assets/settings-CiysICU_.js                                 28.43 kB │ gzip:   9.63 kB
+2026-12-21T21:07:28.5643280Z dist/assets/main-3AQWS8JW.js                                    309.22 kB │ gzip:  98.93 kB
+2026-12-21T21:07:28.5645300Z dist/assets/app-8tamMlZa.js                                     386.90 kB │ gzip: 122.03 kB
+2026-12-21T21:07:28.5647340Z 
+2026-12-21T21:07:28.5648540Z [32m✓ built in 918ms[39m
+2026-12-21T21:07:29.5634480Z     Updating crates.io index
+2026-12-21T21:07:30.3382680Z error: failed to select a version for `gtk-sys`.
+2026-12-21T21:07:30.3385420Z     ... required by package `gtk v0.18.0`
+2026-12-21T21:07:30.3386080Z     ... which satisfies dependency `gtk = "^0.18"` of package `tauri-plugin-wdio-webdriver v1.5.1`
+2026-12-21T21:07:30.3387010Z     ... which satisfies dependency `tauri-plugin-wdio-webdriver = "=1.5.1"` of package `harvey-app v0.1.0 (/Users/runner/work/harvey/harvey/crates/harvey-app)`
+2026-12-21T21:07:30.3387790Z versions that meet the requirements `^0.18` are: 0.18.2, 0.18.0
+2026-12-21T21:07:30.3388100Z 
+2026-12-21T21:07:30.3388460Z package `gtk-sys` links to the native library `gtk-3`, but it conflicts with a previous package which links to `gtk-3` as well:
+2026-12-21T21:07:30.3389200Z package `gtk-sys v0.19.0`
+2026-12-21T21:07:30.3389590Z     ... which satisfies dependency `gtk-sys = "^0.19.0"` of package `gtk v0.19.0`
+2026-12-21T21:07:30.3390180Z     ... which satisfies dependency `gtk = "^0.19"` of package `tauri v2.13.1`
+2026-12-21T21:07:30.3390920Z     ... which satisfies dependency `tauri = "=2.13.1"` of package `harvey-app v0.1.0 (/Users/runner/work/harvey/harvey/crates/harvey-app)`
+2026-12-21T21:07:30.3391950Z note: only one package in the dependency graph may specify the same links value to ensure that only one copy of a native library is linked in the final binary
+2026-12-21T21:07:30.3392820Z for more information, see https://doc.rust-lang.org/cargo/reference/resolver.html#links
+2026-12-21T21:07:30.3393540Z help: try to adjust your dependencies so that only one package uses the `links = "gtk-3"` value
+2026-12-21T21:07:30.3393950Z 
+2026-12-21T21:07:30.3394200Z failed to select a version for `gtk-sys` which could resolve this conflict
+2026-12-21T21:07:30.3459210Z failed to build app: failed to build app
+2026-12-21T21:07:30.3492590Z        Error failed to build app: failed to build app
+2026-12-21T21:07:30.3604320Z ##[error]Process completed with exit code 1.
+2026-12-21T21:07:30.4082910Z Post job cleanup.
+2026-12-21T21:07:30.7024210Z [command]/opt/homebrew/bin/git version
+2026-12-21T21:07:30.7352110Z git version 2.56.1
+2026-12-21T21:07:30.7422510Z Copying '/Users/runner/.gitconfig' to '/Users/runner/work/_temp/836e2ca8-5d04-49be-9c8b-e7e84195b62e/.gitconfig'
+2026-12-21T21:07:30.7433550Z Temporarily overriding HOME='/Users/runner/work/_temp/836e2ca8-5d04-49be-9c8b-e7e84195b62e' before making global git config changes
+2026-12-21T21:07:30.7465760Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-21T21:07:30.7480080Z [command]/opt/homebrew/bin/git config --global --add safe.directory /Users/runner/work/harvey/harvey
+2026-12-21T21:07:30.7598200Z Removing SSH command configuration
+2026-12-21T21:07:30.7626530Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-21T21:07:30.7790450Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-21T21:07:30.9067300Z Removing HTTP extra header
+2026-12-21T21:07:30.9077630Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-21T21:07:30.9209390Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-21T21:07:31.1030690Z Removing includeIf entries pointing to credentials config files
+2026-12-21T21:07:31.1132400Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-21T21:07:31.1436050Z [command]/opt/homebrew/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-21T21:07:31.2943370Z Cleaning up orphan processes

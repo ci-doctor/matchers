@@ -1,0 +1,12 @@
+schema: 1
+id: sanitizer
+description: >-
+  A compiler sanitizer report (AddressSanitizer, LeakSanitizer, MemorySanitizer,
+  ThreadSanitizer) - a memory error, leak or data race in native code, with the stacks that
+  led to it. A real bug, even when the test itself passed.
+tags: [c, test, memory]
+match: {regex: '==\d+==\s?(ERROR|WARNING): (Address|HWAddress|Leak|Memory)Sanitizer: |WARNING: ThreadSanitizer: .*\(pid=\d+\)'}
+window:
+  until: {regex: 'SUMMARY: \w+Sanitizer: '}
+  max_lines: 200
+  condense: {regex: 'Sanitizer: |^(READ|WRITE) of size|#[0-4] |(Direct|Indirect) leak of|is located|(freed|allocated) by'}

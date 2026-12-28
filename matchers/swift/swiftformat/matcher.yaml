@@ -1,0 +1,11 @@
+schema: 1
+id: swiftformat
+role: gate
+description: >-
+  swiftformat --lint listing the lines it would reformat, each with its rule. Formatting only -
+  running swiftformat fixes it; no code is wrong.
+tags: [swift, ios, format]
+match: {regex: '\.swift:\d+:\d+: error: \(\w+\) '}
+window:
+  until: {regex: 'files? require formatting'}
+  max_lines: 200

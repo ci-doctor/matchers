@@ -1,0 +1,16 @@
+schema: 1
+id: trivy
+role: gate
+description: >-
+  Trivy, the vulnerability scanner - per target (an image, a lock file, a jar) a Total by severity
+  and a table with the library, the CVE and the version that fixes it. Not a build error.
+tags: [container, security]
+match:
+  all:
+    - regex: '^Total: [1-9]\d* \(.*\b(UNKNOWN|LOW|MEDIUM|HIGH|CRITICAL): \d+\)$'
+    - followed_by: {regex: '^┌', within: 2}
+window:
+  before: 2
+  until: {regex: '^└'}
+  max_lines: 60
+  condense: {regex: '^Total: |^\S.* \([\w.-]+( [\w.-]+)?\)$|CVE-\d+|GHSA-|│ Library|^│\s+Library'}

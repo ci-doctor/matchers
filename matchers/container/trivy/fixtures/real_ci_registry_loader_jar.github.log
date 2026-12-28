@@ -1,0 +1,359 @@
+﻿2026-12-22T20:01:05.0569045Z Current runner version: '2.338.2'
+2026-12-22T20:01:05.0600639Z ##[group]Runner Image Provisioner
+2026-12-22T20:01:05.0602136Z Hosted Compute Agent
+2026-12-22T20:01:05.0603437Z Version: 20261207.648
+2026-12-22T20:01:05.0604550Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+2026-12-22T20:01:05.0605982Z Build Date: 2026-12-07T12:11:09Z
+2026-12-22T20:01:05.0607082Z Worker ID: {aa10cc9b-d17a-433e-bced-d3b46692215e}
+2026-12-22T20:01:05.0608261Z Region: eastus2
+2026-12-22T20:02:11.0918192Z [36;1mrm -f trivy_envs.txt[0m
+2026-12-22T20:02:11.0955462Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-22T20:02:11.0955831Z env:
+2026-12-22T20:02:11.0956153Z   IMAGE: local/container-scan:lite-21d6df5ef96f709272e0bf914dec841597effc48
+2026-12-22T20:02:11.0956545Z ##[endgroup]
+2026-12-22T20:02:11.1035876Z ##[end-action id=__aquasecurity_trivy-action.__run_5;outcome=success;conclusion=success;duration_ms=13]
+2026-12-22T20:02:11.1225523Z ##[group]Run aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25
+2026-12-22T20:02:11.1225982Z with:
+2026-12-22T20:02:11.1226328Z   image-ref: local/container-scan:lite-21d6df5ef96f709272e0bf914dec841597effc48
+2026-12-22T20:02:11.1226732Z   scanners: vuln
+2026-12-22T20:02:11.1226947Z   vuln-type: os,library
+2026-12-22T20:02:11.1227185Z   severity: CRITICAL,HIGH
+2026-12-22T20:02:11.1227422Z   ignore-unfixed: true
+2026-12-22T20:02:11.1227640Z   format: table
+2026-12-22T20:02:11.1227841Z   exit-code: 1
+2026-12-22T20:02:11.1228037Z   scan-type: image
+2026-12-22T20:02:11.1228236Z   scan-ref: .
+2026-12-22T20:02:11.1228551Z   cache-dir: /home/runner/work/registry-loader/registry-loader/.cache/trivy
+2026-12-22T20:02:11.1229135Z   list-all-pkgs: false
+2026-12-22T20:02:11.1229362Z   version: v0.70.0
+2026-12-22T20:02:11.1229562Z   cache: true
+2026-12-22T20:02:11.1229774Z   skip-setup-trivy: false
+2026-12-22T20:02:11.1232598Z   token-setup-trivy: ***
+2026-12-22T20:02:11.1232871Z env:
+2026-12-22T20:02:11.1233189Z   IMAGE: local/container-scan:lite-21d6df5ef96f709272e0bf914dec841597effc48
+2026-12-22T20:02:11.1233579Z ##[endgroup]
+2026-12-22T20:02:11.1240676Z ##[start-action display=Install Trivy;id=__aquasecurity_trivy-action_2.__aquasecurity_setup-trivy]
+2026-12-22T20:02:11.1323407Z ##[group]Run aquasecurity/setup-trivy@3fb12ec12f41e471780db15c232d5dd185dcb514
+2026-12-22T20:02:11.1323825Z with:
+2026-12-22T20:02:11.1324016Z   version: v0.70.0
+2026-12-22T20:02:11.1324223Z   cache: true
+2026-12-22T20:02:11.1326880Z   token: ***
+2026-12-22T20:02:11.1327101Z   path: $HOME/.local/bin
+2026-12-22T20:02:11.1327377Z   github-server-url: https://github.com
+2026-12-22T20:02:11.1327659Z env:
+2026-12-22T20:02:11.1327996Z   IMAGE: local/container-scan:lite-21d6df5ef96f709272e0bf914dec841597effc48
+2026-12-22T20:02:11.1328386Z ##[endgroup]
+2026-12-22T20:02:11.1335001Z ##[start-action display=Binary dir;id=__aquasecurity_trivy-action_2.__aquasecurity_setup-trivy.binary-dir]
+2026-12-22T20:02:11.1354179Z ##[group]Run echo "dir=$HOME/.local/bin/trivy-bin" >> $GITHUB_OUTPUT
+2026-12-22T20:02:11.1354642Z [36;1mecho "dir=$HOME/.local/bin/trivy-bin" >> $GITHUB_OUTPUT[0m
+2026-12-22T20:02:11.1391037Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-22T20:02:11.1391385Z env:
+2026-12-22T20:02:11.1391754Z   IMAGE: local/container-scan:lite-21d6df5ef96f709272e0bf914dec841597effc48
+2026-12-22T20:02:11.1392155Z ##[endgroup]
+2026-12-22T20:02:11.1459871Z ##[end-action id=__aquasecurity_trivy-action_2.__aquasecurity_setup-trivy.binary-dir;outcome=success;conclusion=success;duration_ms=12]
+2026-12-22T20:02:11.1462791Z ##[start-action display=Check the version for caching;id=__aquasecurity_trivy-action_2.__aquasecurity_setup-trivy.__run]
+2026-12-22T20:02:11.1468245Z ##[end-action id=__aquasecurity_trivy-action_2.__aquasecurity_setup-trivy.__run;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-12-22T20:02:11.1470749Z ##[start-action display=Restore Trivy binary from cache;id=__aquasecurity_trivy-action_2.__aquasecurity_setup-trivy.cache]
+2026-12-22T20:02:11.1508470Z ##[group]Run actions/cache/restore@9255dc7a253b0ccc959486e2bca901246202afeb
+2026-12-22T20:02:11.1508861Z with:
+2026-12-22T20:02:11.1509089Z   path: /home/runner/.local/bin/trivy-bin
+2026-12-22T20:02:11.1509408Z   key: trivy-binary-v0.70.0-Linux-X64
+2026-12-22T20:02:11.1509701Z   enableCrossOsArchive: false
+2026-12-22T20:02:11.1509968Z   fail-on-cache-miss: false
+2026-12-22T20:02:11.1510222Z   lookup-only: false
+2026-12-22T20:02:11.1510790Z env:
+2026-12-22T20:02:11.1511224Z   IMAGE: local/container-scan:lite-21d6df5ef96f709272e0bf914dec841597effc48
+2026-12-22T20:02:11.1511628Z ##[endgroup]
+2026-12-22T20:02:11.3712707Z Cache hit for: trivy-binary-v0.70.0-Linux-X64
+2026-12-22T20:02:11.7112302Z Received 43744388 of 43744388 (100.0%), 152.3 MBs/sec
+2026-12-22T20:02:11.7112962Z Cache Size: ~42 MB (43744388 B)
+2026-12-22T20:02:11.7140923Z [command]/usr/bin/tar -xf /home/runner/work/_temp/4b110652-bce5-4dd6-b52a-562cd494180c/cache.tzst -P -C /home/runner/work/registry-loader/registry-loader --use-compress-program unzstd
+2026-12-22T20:02:11.9542817Z Cache restored successfully
+2026-12-22T20:02:11.9640241Z Cache restored from key: trivy-binary-v0.70.0-Linux-X64
+2026-12-22T20:02:11.9787086Z ##[end-action id=__aquasecurity_trivy-action_2.__aquasecurity_setup-trivy.cache;outcome=success;conclusion=success;duration_ms=831]
+2026-12-22T20:02:11.9789917Z ##[start-action display=Checkout install script;id=__aquasecurity_trivy-action_2.__aquasecurity_setup-trivy.__actions_checkout]
+2026-12-22T20:02:11.9795556Z ##[end-action id=__aquasecurity_trivy-action_2.__aquasecurity_setup-trivy.__actions_checkout;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-12-22T20:02:11.9797599Z ##[start-action display=Install Trivy;id=__aquasecurity_trivy-action_2.__aquasecurity_setup-trivy.__run_2]
+2026-12-22T20:02:11.9802225Z ##[end-action id=__aquasecurity_trivy-action_2.__aquasecurity_setup-trivy.__run_2;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-12-22T20:02:11.9804307Z ##[start-action display=Add Trivy binary to $GITHUB_PATH;id=__aquasecurity_trivy-action_2.__aquasecurity_setup-trivy.__run_3]
+2026-12-22T20:02:11.9824200Z ##[group]Run echo /home/runner/.local/bin/trivy-bin >> $GITHUB_PATH
+2026-12-22T20:02:11.9824677Z [36;1mecho /home/runner/.local/bin/trivy-bin >> $GITHUB_PATH[0m
+2026-12-22T20:02:11.9861593Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-22T20:02:11.9861951Z env:
+2026-12-22T20:02:11.9862295Z   IMAGE: local/container-scan:lite-21d6df5ef96f709272e0bf914dec841597effc48
+2026-12-22T20:02:11.9862697Z ##[endgroup]
+2026-12-22T20:02:11.9930217Z ##[end-action id=__aquasecurity_trivy-action_2.__aquasecurity_setup-trivy.__run_3;outcome=success;conclusion=success;duration_ms=12]
+2026-12-22T20:02:11.9934103Z ##[start-action display=Save Trivy binary to cache;id=__aquasecurity_trivy-action_2.__aquasecurity_setup-trivy.__actions_cache]
+2026-12-22T20:02:11.9944421Z ##[end-action id=__aquasecurity_trivy-action_2.__aquasecurity_setup-trivy.__actions_cache;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-12-22T20:02:11.9952091Z ##[end-action id=__aquasecurity_trivy-action_2.__aquasecurity_setup-trivy;outcome=success;conclusion=success;duration_ms=871]
+2026-12-22T20:02:11.9955549Z ##[start-action display=Get current date;id=__aquasecurity_trivy-action_2.date]
+2026-12-22T20:02:11.9985508Z ##[group]Run echo "date=$(date +'%Y-%m-%d')" >> $GITHUB_OUTPUT
+2026-12-22T20:02:11.9986266Z [36;1mecho "date=$(date +'%Y-%m-%d')" >> $GITHUB_OUTPUT[0m
+2026-12-22T20:02:12.0022783Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-22T20:02:12.0023152Z env:
+2026-12-22T20:02:12.0023520Z   IMAGE: local/container-scan:lite-21d6df5ef96f709272e0bf914dec841597effc48
+2026-12-22T20:02:12.0023959Z ##[endgroup]
+2026-12-22T20:02:12.0132090Z ##[end-action id=__aquasecurity_trivy-action_2.date;outcome=success;conclusion=success;duration_ms=17]
+2026-12-22T20:02:12.0136301Z ##[start-action display=Restore DB from cache;id=__aquasecurity_trivy-action_2.__actions_cache]
+2026-12-22T20:02:12.0181619Z ##[group]Run actions/cache@27d5ce7f107fe9357f9df03efb73ab90386fccae
+2026-12-22T20:02:12.0181986Z with:
+2026-12-22T20:02:12.0182299Z   path: /home/runner/work/registry-loader/registry-loader/.cache/trivy
+2026-12-22T20:02:12.0182713Z   key: cache-trivy-2026-12-22
+2026-12-22T20:02:12.0182974Z   restore-keys: cache-trivy-
+2026-12-22T20:02:12.0183232Z   enableCrossOsArchive: false
+2026-12-22T20:02:12.0183496Z   fail-on-cache-miss: false
+2026-12-22T20:02:12.0183737Z   lookup-only: false
+2026-12-22T20:02:12.0183966Z   save-always: false
+2026-12-22T20:02:12.0184176Z env:
+2026-12-22T20:02:12.0184497Z   IMAGE: local/container-scan:lite-21d6df5ef96f709272e0bf914dec841597effc48
+2026-12-22T20:02:12.0184904Z ##[endgroup]
+2026-12-22T20:02:12.2363679Z Cache not found for input keys: cache-trivy-2026-12-22, cache-trivy-
+2026-12-22T20:02:12.2432043Z ##[end-action id=__aquasecurity_trivy-action_2.__actions_cache;outcome=success;conclusion=success;duration_ms=229]
+2026-12-22T20:02:12.2436003Z ##[start-action display=Set GitHub Path;id=__aquasecurity_trivy-action_2.__run]
+2026-12-22T20:02:12.2455512Z ##[group]Run echo "$GITHUB_ACTION_PATH" >> $GITHUB_PATH
+2026-12-22T20:02:12.2455905Z [36;1mecho "$GITHUB_ACTION_PATH" >> $GITHUB_PATH[0m
+2026-12-22T20:02:12.2492266Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-22T20:02:12.2492630Z env:
+2026-12-22T20:02:12.2492965Z   IMAGE: local/container-scan:lite-21d6df5ef96f709272e0bf914dec841597effc48
+2026-12-22T20:02:12.2493632Z   GITHUB_ACTION_PATH: /home/runner/work/_actions/aquasecurity/trivy-action/ed142fd0673e97e23eac54620cfb913e5ce36c25
+2026-12-22T20:02:12.2494165Z ##[endgroup]
+2026-12-22T20:02:12.2562661Z ##[end-action id=__aquasecurity_trivy-action_2.__run;outcome=success;conclusion=success;duration_ms=12]
+2026-12-22T20:02:12.2565162Z ##[start-action display=Clear Trivy Envs file;id=__aquasecurity_trivy-action_2.__run_2]
+2026-12-22T20:02:12.2583059Z ##[group]Run rm -f trivy_envs.txt
+2026-12-22T20:02:12.2583373Z [36;1mrm -f trivy_envs.txt[0m
+2026-12-22T20:02:12.2583643Z [36;1mtouch trivy_envs.txt[0m
+2026-12-22T20:02:12.2617994Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-22T20:02:12.2618349Z env:
+2026-12-22T20:02:12.2618681Z   IMAGE: local/container-scan:lite-21d6df5ef96f709272e0bf914dec841597effc48
+2026-12-22T20:02:12.2619096Z ##[endgroup]
+2026-12-22T20:02:12.2724835Z ##[end-action id=__aquasecurity_trivy-action_2.__run_2;outcome=success;conclusion=success;duration_ms=15]
+2026-12-22T20:02:12.2731137Z ##[start-action display=Set Trivy environment variables;id=__aquasecurity_trivy-action_2.__run_3]
+2026-12-22T20:02:12.2760079Z ##[group]Run # Note: There is currently no way to distinguish between undefined variables and empty strings in GitHub Actions.
+2026-12-22T20:02:12.2761961Z [36;1m# Note: There is currently no way to distinguish between undefined variables and empty strings in GitHub Actions.[0m
+2026-12-22T20:02:12.2763224Z [36;1m# This limitation affects how we handle default values and empty inputs.[0m
+2026-12-22T20:02:12.2764280Z [36;1m# For more information, see: https://github.com/actions/runner/issues/924[0m
+2026-12-22T20:02:12.2765042Z [36;1m[0m
+2026-12-22T20:02:12.2765745Z [36;1m# The following logic implements the configuration priority described in the README:[0m
+2026-12-22T20:02:12.2766582Z [36;1m#[0m
+2026-12-22T20:02:12.2766943Z [36;1m# Inputs[0m
+2026-12-22T20:02:12.2767345Z [36;1m# Environment Variables[0m
+2026-12-22T20:02:12.2767827Z [36;1m# Config File[0m
+2026-12-22T20:02:12.2768242Z [36;1m# Defaults[0m
+2026-12-22T20:02:12.2768617Z [36;1m#[0m
+2026-12-22T20:02:12.2769403Z [36;1m# As noted above defaults are awkward to handle as GitHub Actions will inject those values as the input[0m
+2026-12-22T20:02:12.2770902Z [36;1m# if the caller doesn't provide them, thus if the input matches the default we don't set it as we[0m
+2026-12-22T20:02:12.2772176Z [36;1m# can't tell the difference.  Plus if we did set it when it was the default value then it could potentially[0m
+2026-12-22T20:02:12.2773586Z [36;1m# override an external environment variable, or something in the callers configuration file, which then wouldn't[0m
+2026-12-22T20:02:12.2774689Z [36;1m# match the configuration priority that is documented.[0m
+2026-12-22T20:02:12.2775353Z [36;1mset_env_var_if_provided() {[0m
+2026-12-22T20:02:12.2775856Z [36;1m  local var_name="$1"[0m
+2026-12-22T20:02:12.2776341Z [36;1m  local input_value="$2"[0m
+2026-12-22T20:02:12.2776839Z [36;1m  local default_value="$3"[0m
+2026-12-22T20:02:12.2777302Z [36;1m[0m
+2026-12-22T20:02:12.2777833Z [36;1m  if [ -n "$input_value" ] && [ "$input_value" != "$default_value" ]; then[0m
+2026-12-22T20:02:12.2778745Z [36;1m    # If action was provided with explicit input by the caller set that[0m
+2026-12-22T20:02:12.2779770Z [36;1m    # Use printf %q to safely escape special characters and prevent command injection[0m
+2026-12-22T20:02:12.2780982Z [36;1m    printf 'export %s=%q\n' "$var_name" "$input_value" >> trivy_envs.txt[0m
+2026-12-22T20:02:12.2781897Z [36;1m  fi[0m
+2026-12-22T20:02:12.2782259Z [36;1m}[0m
+2026-12-22T20:02:12.2782588Z [36;1m[0m
+2026-12-22T20:02:12.2783136Z [36;1m# Set environment variables, handling those with default values[0m
+2026-12-22T20:02:12.2784256Z [36;1m# cf. https://aquasecurity.github.io/trivy/latest/docs/configuration/#environment-variables[0m
+2026-12-22T20:02:12.2785587Z [36;1mset_env_var_if_provided "TRIVY_INPUT" "$INPUT_INPUT" ""[0m
+2026-12-22T20:02:12.2802305Z [36;1mset_env_var_if_provided "TRIVY_EXIT_CODE" "$INPUT_EXIT_CODE" ""[0m
+2026-12-22T20:02:12.2803329Z [36;1mset_env_var_if_provided "TRIVY_IGNORE_UNFIXED" "$INPUT_IGNORE_UNFIXED" "false"[0m
+2026-12-22T20:02:12.2804426Z [36;1mset_env_var_if_provided "TRIVY_PKG_TYPES" "$INPUT_VULN_TYPE" "os,library"[0m
+2026-12-22T20:02:12.2805837Z [36;1mset_env_var_if_provided "TRIVY_SEVERITY" "$INPUT_SEVERITY" "UNKNOWN,LOW,MEDIUM,HIGH,CRITICAL"[0m
+2026-12-22T20:02:12.2806865Z [36;1mset_env_var_if_provided "TRIVY_FORMAT" "$INPUT_FORMAT" "table"[0m
+2026-12-22T20:02:12.2807684Z [36;1mset_env_var_if_provided "TRIVY_TEMPLATE" "$INPUT_TEMPLATE" ""[0m
+2026-12-22T20:02:12.2808486Z [36;1mset_env_var_if_provided "TRIVY_OUTPUT" "$INPUT_OUTPUT" ""[0m
+2026-12-22T20:02:12.2809284Z [36;1mset_env_var_if_provided "TRIVY_SKIP_DIRS" "$INPUT_SKIP_DIRS" ""[0m
+2026-12-22T20:02:12.2810147Z [36;1mset_env_var_if_provided "TRIVY_SKIP_FILES" "$INPUT_SKIP_FILES" ""[0m
+2026-12-22T20:02:12.2811272Z [36;1mset_env_var_if_provided "TRIVY_TIMEOUT" "$INPUT_TIMEOUT" ""[0m
+2026-12-22T20:02:12.2812178Z [36;1mset_env_var_if_provided "TRIVY_IGNORE_POLICY" "$INPUT_IGNORE_POLICY" ""[0m
+2026-12-22T20:02:12.2813075Z [36;1mset_env_var_if_provided "TRIVY_QUIET" "$INPUT_HIDE_PROGRESS" ""[0m
+2026-12-22T20:02:12.2814009Z [36;1mset_env_var_if_provided "TRIVY_LIST_ALL_PKGS" "$INPUT_LIST_ALL_PKGS" "false"[0m
+2026-12-22T20:02:12.2814906Z [36;1mset_env_var_if_provided "TRIVY_SCANNERS" "$INPUT_SCANNERS" ""[0m
+2026-12-22T20:02:12.2815747Z [36;1mset_env_var_if_provided "TRIVY_CONFIG" "$INPUT_TRIVY_CONFIG" ""[0m
+2026-12-22T20:02:12.2816567Z [36;1mset_env_var_if_provided "TRIVY_TF_VARS" "$INPUT_TF_VARS" ""[0m
+2026-12-22T20:02:12.2817388Z [36;1mset_env_var_if_provided "TRIVY_DOCKER_HOST" "$INPUT_DOCKER_HOST" ""[0m
+2026-12-22T20:02:12.2862607Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-22T20:02:12.2862975Z env:
+2026-12-22T20:02:12.2863328Z   IMAGE: local/container-scan:lite-21d6df5ef96f709272e0bf914dec841597effc48
+2026-12-22T20:02:12.2863758Z   INPUT_INPUT: 
+2026-12-22T20:02:12.2863984Z   INPUT_EXIT_CODE: 1
+2026-12-22T20:02:12.2864241Z   INPUT_IGNORE_UNFIXED: true
+2026-12-22T20:02:12.2864508Z   INPUT_VULN_TYPE: os,library
+2026-12-22T20:02:12.2864773Z   INPUT_SEVERITY: CRITICAL,HIGH
+2026-12-22T20:02:12.2865038Z   INPUT_FORMAT: table
+2026-12-22T20:02:12.2865272Z   INPUT_TEMPLATE: 
+2026-12-22T20:02:12.2865484Z   INPUT_OUTPUT: 
+2026-12-22T20:02:12.2865693Z   INPUT_SKIP_DIRS: 
+2026-12-22T20:02:12.2865912Z   INPUT_SKIP_FILES: 
+2026-12-22T20:02:12.2866127Z   INPUT_TIMEOUT: 
+2026-12-22T20:02:12.2866352Z   INPUT_IGNORE_POLICY: 
+2026-12-22T20:02:12.2866584Z   INPUT_HIDE_PROGRESS: 
+2026-12-22T20:02:12.2866819Z   INPUT_LIST_ALL_PKGS: false
+2026-12-22T20:02:12.2867066Z   INPUT_SCANNERS: vuln
+2026-12-22T20:02:12.2867293Z   INPUT_TRIVY_CONFIG: 
+2026-12-22T20:02:12.2867507Z   INPUT_TF_VARS: 
+2026-12-22T20:02:12.2867717Z   INPUT_DOCKER_HOST: 
+2026-12-22T20:02:12.2867945Z ##[endgroup]
+2026-12-22T20:02:12.2946196Z ##[end-action id=__aquasecurity_trivy-action_2.__run_3;outcome=success;conclusion=success;duration_ms=21]
+2026-12-22T20:02:12.2951689Z ##[start-action display=Run Trivy;id=__aquasecurity_trivy-action_2.__run_4]
+2026-12-22T20:02:12.2979125Z ##[group]Run entrypoint.sh
+2026-12-22T20:02:12.2979574Z [36;1mentrypoint.sh[0m
+2026-12-22T20:02:12.3028728Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-22T20:02:12.3029336Z env:
+2026-12-22T20:02:12.3029900Z   IMAGE: local/container-scan:lite-21d6df5ef96f709272e0bf914dec841597effc48
+2026-12-22T20:02:12.3031119Z   INPUT_SCAN_TYPE: image
+2026-12-22T20:02:12.3031852Z   INPUT_IMAGE_REF: local/container-scan:lite-21d6df5ef96f709272e0bf914dec841597effc48
+2026-12-22T20:02:12.3032625Z   INPUT_SCAN_REF: .
+2026-12-22T20:02:12.3033022Z   INPUT_TRIVYIGNORES: 
+2026-12-22T20:02:12.3033428Z   INPUT_GITHUB_PAT: 
+2026-12-22T20:02:12.3033841Z   INPUT_LIMIT_SEVERITIES_FOR_SARIF: 
+2026-12-22T20:02:12.3034563Z   TRIVY_CACHE_DIR: /home/runner/work/registry-loader/registry-loader/.cache/trivy
+2026-12-22T20:02:12.3035282Z ##[endgroup]
+2026-12-22T20:02:12.3152077Z Running Trivy with options: trivy image local/container-scan:lite-21d6df5ef96f709272e0bf914dec841597effc48
+2026-12-22T20:02:12.3754675Z 2026-12-22T20:02:12Z	INFO	[vuln] Vulnerability scanning is enabled
+2026-12-22T20:02:12.4209272Z 2026-12-22T20:02:12Z	INFO	Detected OS	family="ubuntu" version="22.04"
+2026-12-22T20:02:12.4210474Z 2026-12-22T20:02:12Z	INFO	[ubuntu] Detecting vulnerabilities...	os_version="22.04" pkg_num=134
+2026-12-22T20:02:12.4304986Z 2026-12-22T20:02:12Z	INFO	Number of language-specific files	num=1
+2026-12-22T20:02:12.4305790Z 2026-12-22T20:02:12Z	INFO	[jar] Detecting vulnerabilities...
+2026-12-22T20:02:12.4452885Z 2026-12-22T20:02:12Z	INFO	Table result includes only package filenames. Use '--format json' option to get the full path to the package file.
+2026-12-22T20:02:12.4743078Z 
+2026-12-22T20:02:12.4743800Z Report Summary
+2026-12-22T20:02:12.4744235Z 
+2026-12-22T20:02:12.4745202Z ┌────────────────────────────────────────────────────────────────────────────┬────────┬─────────────────┐
+2026-12-22T20:02:12.4746565Z │                                   Target                                   │  Type  │ Vulnerabilities │
+2026-12-22T20:02:12.4747961Z ├────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+2026-12-22T20:02:12.4749404Z │ local/container-scan:lite-21d6df5ef96f709272e0bf914dec841597effc48 (ubuntu │ ubuntu │        0        │
+2026-12-22T20:02:12.4750862Z │ 22.04)                                                                     │        │                 │
+2026-12-22T20:02:12.4751569Z ├────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+2026-12-22T20:02:12.4751961Z 
+2026-12-22T20:02:12.4752100Z 📣 [34mNotices:[0m
+2026-12-22T20:02:12.4752475Z   - Version 0.77.0 of Trivy is now available, current version is 0.70.0
+2026-12-22T20:02:12.4752789Z 
+2026-12-22T20:02:12.4753050Z To suppress version checks, run Trivy scans with the --skip-version-check flag
+2026-12-22T20:02:12.4753422Z 
+2026-12-22T20:02:12.4753797Z │ app/harvest-5.1.3/dist/harvest-5.1.3.jar                                   │  jar   │       21        │
+2026-12-22T20:02:12.4754539Z ├────────────────────────────────────────────────────────────────────────────┼────────┼─────────────────┤
+2026-12-22T20:02:12.4755308Z │ app/registry-manager-6.1.3/dist/registry-manager-6.1.3.jar                 │  jar   │       21        │
+2026-12-22T20:02:12.4756406Z └────────────────────────────────────────────────────────────────────────────┴────────┴─────────────────┘
+2026-12-22T20:02:12.4756836Z Legend:
+2026-12-22T20:02:12.4757053Z - '-': Not scanned
+2026-12-22T20:02:12.4757331Z - '0': Clean (no security findings detected)
+2026-12-22T20:02:12.4757560Z 
+2026-12-22T20:02:12.4757563Z 
+2026-12-22T20:02:12.4757682Z For OSS Maintainers: VEX Notice
+2026-12-22T20:02:12.4757969Z --------------------------------
+2026-12-22T20:02:12.4758904Z If you're an OSS maintainer and Trivy has detected vulnerabilities in your project that you believe are not actually exploitable, consider issuing a VEX (Vulnerability Exploitability eXchange) statement.
+2026-12-22T20:02:12.4760271Z VEX allows you to communicate the actual status of vulnerabilities in your project, improving security transparency and reducing false positives for your users.
+2026-12-22T20:02:12.4761699Z Learn more and start using VEX: https://trivy.dev/docs/v0.70/guide/supply-chain/vex/repo#publishing-vex-documents
+2026-12-22T20:02:12.4762144Z 
+2026-12-22T20:02:12.4762374Z To disable this notice, set the TRIVY_DISABLE_VEX_NOTICE environment variable.
+2026-12-22T20:02:12.4762684Z 
+2026-12-22T20:02:12.4762688Z 
+2026-12-22T20:02:12.4762778Z Java (jar)
+2026-12-22T20:02:12.4762971Z ==========
+2026-12-22T20:02:12.4763173Z Total: 42 (HIGH: 38, CRITICAL: 4)
+2026-12-22T20:02:12.4763348Z 
+2026-12-22T20:02:12.4763988Z ┌─────────────────────────────────────────────────────────────┬────────────────┬──────────┬────────┬───────────────────┬─────────────────────────────┬──────────────────────────────────────────────────────────────┐
+2026-12-22T20:02:12.4765076Z │                           Library                           │ Vulnerability  │ Severity │ Status │ Installed Version │        Fixed Version        │                            Title                             │
+2026-12-22T20:02:12.4766250Z ├─────────────────────────────────────────────────────────────┼────────────────┼──────────┼────────┼───────────────────┼─────────────────────────────┼──────────────────────────────────────────────────────────────┤
+2026-12-22T20:02:12.4767446Z │ com.fasterxml.jackson.core:jackson-core (harvest-5.1.3.jar) │ CVE-2026-68494 │ HIGH     │ fixed  │ 2.20.1            │ 2.18.8, 2.21.4              │ com.fasterxml.jackson.core/jackson-core:                     │
+2026-12-22T20:02:12.4768586Z │                                                             │                │          │        │                   │                             │ tools.jackson.core/jackson-core: jackson-core: Denial of     │
+2026-12-22T20:02:12.4769486Z │                                                             │                │          │        │                   │                             │ Service via incomplete fix in async JSON...                  │
+2026-12-22T20:02:12.4780811Z │                                                             │                │          │        │                   │                             │ https://avd.aquasec.com/nvd/cve-2026-68494                   │
+2026-12-22T20:02:12.4782837Z ├─────────────────────────────────────────────────────────────┤                │          │        │                   │                             │                                                              │
+2026-12-22T20:02:12.4784566Z │ com.fasterxml.jackson.core:jackson-core                     │                │          │        │                   │                             │                                                              │
+2026-12-22T20:02:12.4786432Z │ (registry-manager-6.1.3.jar)                                │                │          │        │                   │                             │                                                              │
+2026-12-22T20:02:12.4787986Z │                                                             │                │          │        │                   │                             │                                                              │
+2026-12-22T20:02:12.4789656Z │                                                             │                │          │        │                   │                             │                                                              │
+2026-12-22T20:02:12.4791621Z ├─────────────────────────────────────────────────────────────┼────────────────┤          │        │                   ├─────────────────────────────┼──────────────────────────────────────────────────────────────┤
+2026-12-22T20:02:12.4793649Z │ com.fasterxml.jackson.core:jackson-core (harvest-5.1.3.jar) │ CVE-2026-89407 │          │        │                   │ 2.18.11, 2.21.7, 2.22.3     │ com.fasterxml.jackson/jackson-core:                          │
+2026-12-22T20:02:12.4795614Z │                                                             │                │          │        │                   │                             │ tools.jackson.core/jackson-core: Jackson-core: Denial of     │
+2026-12-22T20:02:12.4797296Z │                                                             │                │          │        │                   │                             │ Service via regular expression backtracking                  │
+2026-12-22T20:02:12.4798911Z │                                                             │                │          │        │                   │                             │ https://avd.aquasec.com/nvd/cve-2026-89407                   │
+2026-12-22T20:02:12.4800975Z ├─────────────────────────────────────────────────────────────┤                │          │        │                   │                             │                                                              │
+2026-12-22T20:02:12.4802674Z │ com.fasterxml.jackson.core:jackson-core                     │                │          │        │                   │                             │                                                              │
+2026-12-22T20:02:12.4804519Z │ (registry-manager-6.1.3.jar)                                │                │          │        │                   │                             │                                                              │
+2026-12-22T20:02:12.4806064Z │                                                             │                │          │        │                   │                             │                                                              │
+2026-12-22T20:02:12.4807467Z │                                                             │                │          │        │                   │                             │                                                              │
+2026-12-22T20:02:12.4809055Z ├─────────────────────────────────────────────────────────────┼────────────────┤          │        │                   ├─────────────────────────────┼──────────────────────────────────────────────────────────────┤
+2026-12-22T20:02:12.4811304Z │ com.fasterxml.jackson.core:jackson-core (harvest-5.1.3.jar) │ CVE-2026-89425 │          │        │                   │ 2.21.7, 2.22.3, 2.18.11     │ com.fasterxml.jackson.core/jackson-core: Jackson-core:       │
+2026-12-22T20:02:12.4813291Z │                                                             │                │          │        │                   │                             │ Denial of Service via unbounded StringBuilder growth during  │
+2026-12-22T20:02:12.4814745Z │                                                             │                │          │        │                   │                             │ malformed token...                                           │
+2026-12-22T20:02:12.4816181Z │                                                             │                │          │        │                   │                             │ https://avd.aquasec.com/nvd/cve-2026-89425                   │
+2026-12-22T20:02:12.4817680Z ├─────────────────────────────────────────────────────────────┤                │          │        │                   │                             │                                                              │
+2026-12-22T20:02:12.4819274Z │ com.fasterxml.jackson.core:jackson-core                     │                │          │        │                   │                             │                                                              │
+2026-12-22T20:02:12.4821053Z │ (registry-manager-6.1.3.jar)                                │                │          │        │                   │                             │                                                              │
+2026-12-22T20:02:12.4822499Z │                                                             │                │          │        │                   │                             │                                                              │
+2026-12-22T20:02:12.4823917Z │                                                             │                │          │        │                   │                             │                                                              │
+2026-12-22T20:02:12.4825712Z ├─────────────────────────────────────────────────────────────┼────────────────┤          │        │                   ├─────────────────────────────┼──────────────────────────────────────────────────────────────┤
+2026-12-22T20:02:12.4827709Z │ com.fasterxml.jackson.core:jackson-databind                 │ CVE-2026-54512 │          │        │                   │ 2.18.8, 3.1.4, 2.21.4       │ jackson-databind: jackson-databind: Arbitrary code execution │
+2026-12-22T20:02:12.4829742Z │ (harvest-5.1.3.jar)                                         │                │          │        │                   │                             │ via PolymorphicTypeValidator bypass                          │
+2026-12-22T20:02:12.4831586Z │                                                             │                │          │        │                   │                             │ https://avd.aquasec.com/nvd/cve-2026-54512                   │
+2026-12-22T20:02:12.4833455Z ├─────────────────────────────────────────────────────────────┤                │          │        │                   │                             │                                                              │
+2026-12-22T20:02:12.4835160Z │ com.fasterxml.jackson.core:jackson-databind                 │                │          │        │                   │                             │                                                              │
+2026-12-22T20:02:12.4836910Z │ (registry-manager-6.1.3.jar)                                │                │          │        │                   │                             │                                                              │
+2026-12-22T20:02:12.4838314Z │                                                             │                │          │        │                   │                             │                                                              │
+2026-12-22T20:02:12.4839722Z ├─────────────────────────────────────────────────────────────┼────────────────┤          │        │                   ├─────────────────────────────┼──────────────────────────────────────────────────────────────┤
+2026-12-22T20:02:12.4841197Z │ com.fasterxml.jackson.core:jackson-databind                 │ CVE-2026-54513 │          │        │                   │ 2.18.8, 2.21.4, 3.1.4       │ jackson-databind: Jackson-databind: Security bypass allows   │
+2026-12-22T20:02:12.4842661Z │ (harvest-5.1.3.jar)                                         │                │          │        │                   │                             │ arbitrary code execution                                     │
+2026-12-22T20:02:12.4844318Z │                                                             │                │          │        │                   │                             │ https://avd.aquasec.com/nvd/cve-2026-54513                   │
+2026-12-22T20:02:12.4845983Z ├─────────────────────────────────────────────────────────────┤                │          │        │                   │                             │                                                              │
+2026-12-22T20:02:12.4847468Z │ com.fasterxml.jackson.core:jackson-databind                 │                │          │        │                   │                             │                                                              │
+2026-12-22T20:02:12.4848473Z │ (registry-manager-6.1.3.jar)                                │                │          │        │                   │                             │                                                              │
+2026-12-22T20:02:12.4849328Z │                                                             │                │          │        │                   │                             │                                                              │
+2026-12-22T20:02:12.4850286Z ├─────────────────────────────────────────────────────────────┼────────────────┤          │        │                   ├─────────────────────────────┼──────────────────────────────────────────────────────────────┤
+2026-12-22T20:02:12.4851957Z │ com.fasterxml.jackson.core:jackson-databind                 │ CVE-2026-68497 │          │        │                   │ 2.18.10, 2.21.6, 2.22.2     │ com.fasterxml.jackson.core/jackson-databind:                 │
+2026-12-22T20:02:12.4853110Z │ (harvest-5.1.3.jar)                                         │                │          │        │                   │                             │ tools.jackson.core/jackson-databind: jackson-databind: CPU   │
+2026-12-22T20:02:12.4854065Z │                                                             │                │          │        │                   │                             │ Denial of Service via unbounded numeric parsing              │
+2026-12-22T20:02:12.4854977Z │                                                             │                │          │        │                   │                             │ https://avd.aquasec.com/nvd/cve-2026-68497                   │
+2026-12-22T20:02:12.4856056Z ├─────────────────────────────────────────────────────────────┤                │          │        │                   │                             │                                                              │
+2026-12-22T20:02:12.4857034Z │ com.fasterxml.jackson.core:jackson-databind                 │                │          │        │                   │                             │                                                              │
+2026-12-22T20:02:12.4858008Z │ (registry-manager-6.1.3.jar)                                │                │          │        │                   │                             │                                                              │
+2026-12-22T20:02:12.4858867Z │                                                             │                │          │        │                   │                             │                                                              │
+2026-12-22T20:02:12.4859702Z │                                                             │                │          │        │                   │                             │                                                              │
+2026-12-22T20:02:12.4861072Z ├─────────────────────────────────────────────────────────────┼────────────────┤          │        │                   ├─────────────────────────────┼──────────────────────────────────────────────────────────────┤
+2026-12-22T20:02:12.4862220Z │ com.fasterxml.jackson.core:jackson-databind                 │ CVE-2026-91776 │          │        │                   │ 2.18.11, 2.21.7, 2.22.3     │ jackson-databind: com.fasterxml.jackson/jackson-core:        │
+2026-12-22T20:02:12.4863348Z │ (harvest-5.1.3.jar)                                         │                │          │        │                   │                             │ jackson-databind: Denial of Service via unbounded cache      │
+2026-12-22T20:02:12.4864310Z │                                                             │                │          │        │                   │                             │ growth in TypeDeserializerBase...                            │
+2026-12-22T20:02:12.4865398Z │                                                             │                │          │        │                   │                             │ https://avd.aquasec.com/nvd/cve-2026-91776                   │
+2026-12-22T20:02:12.4866317Z ├─────────────────────────────────────────────────────────────┤                │          │        │                   │                             │                                                              │
+2026-12-22T20:02:12.4867348Z │ com.fasterxml.jackson.core:jackson-databind                 │                │          │        │                   │                             │                                                              │
+2026-12-22T20:02:12.4868457Z │ (registry-manager-6.1.3.jar)                                │                │          │        │                   │                             │                                                              │
+2026-12-22T20:02:12.4869318Z │                                                             │                │          │        │                   │                             │                                                              │
+2026-12-22T20:02:12.4870136Z │                                                             │                │          │        │                   │                             │                                                              │
+2026-12-22T20:02:12.4871647Z ├─────────────────────────────────────────────────────────────┼────────────────┤          │        │                   ├─────────────────────────────┼──────────────────────────────────────────────────────────────┤
+2026-12-22T20:02:12.4872795Z │ com.fasterxml.jackson.core:jackson-databind                 │ CVE-2026-91777 │          │        │                   │ 2.21.7, 2.18.11, 2.22.3     │ com.fasterxml.jackson.core/jackson-databind:                 │
+2026-12-22T20:02:12.4873942Z │ (harvest-5.1.3.jar)                                         │                │          │        │                   │                             │ tools.jackson.core:jackson-databind: Jackson-databind:       │
+2026-12-22T20:02:12.4874903Z │                                                             │                │          │        │                   │                             │ Denial of Service via quadratic forward-reference completion │
+2026-12-22T20:02:12.4875811Z │                                                             │                │          │        │                   │                             │ https://avd.aquasec.com/nvd/cve-2026-91777                   │
+2026-12-22T20:02:12.4876723Z ├─────────────────────────────────────────────────────────────┤                │          │        │                   │                             │                                                              │
+2026-12-22T20:02:12.4877823Z │ com.fasterxml.jackson.core:jackson-databind                 │                │          │        │                   │                             │                                                              │
+2026-12-22T20:02:12.4878797Z │ (registry-manager-6.1.3.jar)                                │                │          │        │                   │                             │                                                              │
+2026-12-22T20:02:12.4879654Z │                                                             │                │          │        │                   │                             │                                                              │
+2026-12-22T20:02:12.4880745Z │                                                             │                │          │        │                   │                             │                                                              │
+2026-12-22T20:02:12.4881898Z ├─────────────────────────────────────────────────────────────┼────────────────┤          │        ├───────────────────┼─────────────────────────────┼──────────────────────────────────────────────────────────────┤
+2026-12-22T20:02:12.4883022Z │ io.netty:netty-codec (harvest-5.1.3.jar)                    │ CVE-2026-59901 │          │        │ 4.1.133.Final     │ 4.1.136.Final               │ io.netty/netty-codec-compression: Netty: Infinite loop in    │
+2026-12-22T20:02:12.4884092Z │                                                             │                │          │        │                   │                             │ netty-codec-compression (bzip2)                              │
+2026-12-22T20:02:12.4885006Z │                                                             │                │          │        │                   │                             │ https://avd.aquasec.com/nvd/cve-2026-59901                   │
+2026-12-22T20:02:12.4885926Z ├─────────────────────────────────────────────────────────────┤                │          │        │                   │                             │                                                              │
+2026-12-22T20:02:12.4886884Z │ io.netty:netty-codec (registry-manager-6.1.3.jar)           │                │          │        │                   │                             │                                                              │
+2026-12-22T20:02:12.4887778Z │                                                             │                │          │        │                   │                             │                                                              │
+2026-12-22T20:02:12.4888573Z │                                                             │                │          │        │                   │                             │                                                              │
+2026-12-22T20:02:12.4889514Z ├─────────────────────────────────────────────────────────────┼────────────────┤          │        │                   ├─────────────────────────────┼──────────────────────────────────────────────────────────────┤
+2026-12-22T20:02:12.4891000Z │ io.netty:netty-codec-http (harvest-5.1.3.jar)               │ CVE-2026-55831 │          │        │                   │ 4.2.16.Final, 4.1.136.Final │ io.netty/netty-codec-http: Netty: Denial of Service via SPDY │
+2026-12-22T20:02:12.4892138Z │                                                             │                │          │        │                   │                             │ SETTINGS frame processing                                    │
+2026-12-22T20:02:12.4893042Z │                                                             │                │          │        │                   │                             │ https://avd.aquasec.com/nvd/cve-2026-55831                   │
+2026-12-22T20:02:12.4893958Z ├─────────────────────────────────────────────────────────────┤                │          │        │                   │                             │                                                              │
+2026-12-22T20:02:12.4895057Z │ io.netty:netty-codec-http (registry-manager-6.1.3.jar)      │                │          │        │                   │                             │                                                              │
+2026-12-22T20:02:12.4895969Z │                                                             │                │          │        │                   │                             │                                                              │
+2026-12-22T20:02:17.4787497Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-22T20:02:17.4809617Z /github/runner_temp/git-credentials-ccffe747-18ff-4b10-a8fc-cb87b33783eb.config
+2026-12-22T20:02:17.4818989Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-ccffe747\-18ff\-4b10\-a8fc\-cb87b33783eb\.config
+2026-12-22T20:02:17.4853533Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-22T20:02:17.5124527Z Removing credentials config '/home/runner/work/_temp/git-credentials-ccffe747-18ff-4b10-a8fc-cb87b33783eb.config'
+2026-12-22T20:02:17.5272625Z Cleaning up orphan processes

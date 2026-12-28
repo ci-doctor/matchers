@@ -1,0 +1,13 @@
+schema: 1
+id: super_linter
+role: wrapper
+description: >-
+  Super-Linter, which runs many linters in one container - `Errors found in BASH` names the linter
+  that failed (LANGUAGE or LANGUAGE_TOOL), with that linter's own findings under it.
+tags: [any, ci, lint]
+# Newer releases print `Found errors when linting X` over the output, and `Errors found in X` in a list at the end.
+match: {regex: '^\d{4}-\d\d-\d\d \d\d:\d\d:\d\d \[ERROR\]\s+(Errors found in|Found errors when linting) [A-Z][A-Z0-9_]+\b'}
+window:
+  until: {regex: '^\d{4}-\d\d-\d\d \d\d:\d\d:\d\d \[[A-Z]+\]\s+(Linting |Errors found in |Found errors when |Successfully linted |Failed to |Super-linter |----)'}
+  max_lines: 120
+  condense: {regex: '\[ERROR\]|(?i)\berror\b|\(error\)|^In .+ line \d+:|^/github/workspace/'}

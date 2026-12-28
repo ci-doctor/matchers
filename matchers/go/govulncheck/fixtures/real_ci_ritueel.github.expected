@@ -1,0 +1,39 @@
+… [8 lines elided] …
+Vulnerability #1: GO-2026-7052
+    Excessive CPU usage in ReverseProxy when forwarding many trailers in
+    net/http/httputil
+  More info: https://pkg.go.dev/vuln/GO-2026-7052
+  Standard library
+    Found in: net/http/internal/http2@go1.27.4
+    Fixed in: net/http/internal/http2@go1.27.5
+    Example traces found:
+      #1: internal/prompt/terminal_unix.go:246:18: prompt.hidden.Restore calls sync.Once.Do, which eventually calls http2.NetHTTPClientConn.Close
+… [39 lines elided] …
+Vulnerability #2: GO-2026-7051
+    Excessive CPU consumption in IDNA processing in net/http
+  More info: https://pkg.go.dev/vuln/GO-2026-7051
+  Standard library
+    Found in: net/http@go1.27.4
+    Fixed in: net/http@go1.27.5
+    Example traces found:
+      #1: internal/keystore/port/port.go:241:28: port.Birth calls keyv1alpha1connect.keyStoreServiceClient.Ensure, which eventually calls http.Client.Do
+… [11 lines elided] …
+Vulnerability #3: GO-2026-7049
+    HTTPS proxy HTTP/2 connection pooled under target authority in net/http
+  More info: https://pkg.go.dev/vuln/GO-2026-7049
+  Standard library
+    Found in: net/http@go1.27.4
+    Fixed in: net/http@go1.27.5
+    Example traces found:
+      #1: internal/keystore/port/port.go:241:28: port.Birth calls keyv1alpha1connect.keyStoreServiceClient.Ensure, which eventually calls http.Client.Do
+… [1 lines elided] …
+Vulnerability #4: GO-2026-7038
+    Excessive memory consumption from unused JSON errors in decoding in
+    encoding/json
+  More info: https://pkg.go.dev/vuln/GO-2026-7038
+  Standard library
+    Found in: encoding/json@go1.27.4
+    Fixed in: encoding/json@go1.27.5
+    Example traces found:
+      #1: internal/ceremony/ceremonytest/more.go:173:22: ceremonytest.synth.nextList calls json.Decoder.Decode
+… [16 lines elided] …

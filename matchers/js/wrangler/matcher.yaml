@@ -1,0 +1,11 @@
+schema: 1
+id: wrangler
+role: issue
+description: >-
+  Wrangler (Cloudflare Workers deploy CLI) with no CLOUDFLARE_API_TOKEN. Usually a fork or bot pull
+  request, whose jobs get no secrets, or a secret never set. The code is not at fault.
+tags: [js, deploy, cloudflare]
+match: {regex: "^(##\\[error\\])?✘ \\[ERROR\\] In a non-interactive environment, it's necessary to set a CLOUDFLARE_API_TOKEN"}
+window:
+  until: {regex: 'Logs were written to'}
+  max_lines: 15

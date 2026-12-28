@@ -1,0 +1,20 @@
+schema: 1
+id: git_diff
+role: gate
+description: >-
+  A CI check printing `git diff` because a formatter or generator changed tracked files - the
+  committed copy is stale or unformatted. Rerun that command and commit the result.
+tags: [any, ci, format]
+match:
+  all:
+    - regex: '^diff --git a/'
+    # Only the first file of a diff: the window walks the rest.
+    - not: {preceded_by: {regex: '^(diff --git a/|@@ -\d)', within: 500}}
+    # pre-commit's and autofix.ci's own diffs, and a commit shown by git log.
+    - not: {preceded_by: {regex: '^All changes made by hooks:|Autofix task started\.$', within: 500}}
+    - not: {preceded_by: {regex: '^commit [0-9a-f]{7,40}\b', within: 60}}
+window:
+  before: 3
+  while: {regex: '^(diff --git |index |--- |\+\+\+ |@@ |[ +\\-]|new file|deleted file|old mode|new mode|similarity|rename |Binary files |$)|(?i)(out.of.date|up.to.date|please|commit (the|these|your))'}
+  max_lines: 150
+  condense: {regex: '^diff --git |^@@ |^[+-]|(?i)(out.of.date|up.to.date|please|commit (the|these|your))'}

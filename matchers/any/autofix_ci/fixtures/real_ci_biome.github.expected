@@ -1,0 +1,20 @@
+… [41 lines elided] …
+##[error]✅ Autofix task started.
+[command]/usr/bin/git diff --staged
+diff --git a/crates/biome_js_type_info/src/type_transform.rs b/crates/biome_js_type_info/src/type_transform.rs
+index c3d9e14e..d7cf3c40 100644
+--- a/crates/biome_js_type_info/src/type_transform.rs
++++ b/crates/biome_js_type_info/src/type_transform.rs
+@@ -729,9 +729,9 @@ where
+             {
+                 instance.ty(db)
+             }
+-            TypeData::InstanceOf(instance) => self
+-                .instantiate_computed_alias(db, instance)
+-                .unwrap_or(ty),
++            TypeData::InstanceOf(instance) => {
++                self.instantiate_computed_alias(db, instance).unwrap_or(ty)
++            }
+             TypeData::Extends(extends) => match evaluate_extends(db, extends, self.resolve) {
+                 Some(evaluated) if evaluated.needs_normalization => {
+                     self.normalize_instantiation(db, evaluated.ty)

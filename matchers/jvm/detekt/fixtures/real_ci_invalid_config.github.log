@@ -1,0 +1,199 @@
+﻿2026-12-18T17:10:02.2675704Z Current runner version: '2.338.2'
+2026-12-18T17:10:02.2701217Z ##[group]Runner Image Provisioner
+2026-12-18T17:10:02.2701859Z Hosted Compute Agent
+2026-12-18T17:10:02.2702235Z Version: 20261207.648
+2026-12-18T17:10:02.2702709Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+2026-12-18T17:10:02.2703164Z Build Date: 2026-12-07T12:11:09Z
+2026-12-18T17:10:02.2703579Z Worker ID: {b05ca925-f063-453f-a623-8b0e249871c8}
+2026-12-18T17:10:02.2704074Z Region: centralus
+2026-12-18T17:10:05.1438605Z ##[group]Disabling automatic garbage collection
+2026-12-18T17:10:05.1439492Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-18T17:10:05.1441392Z ##[endgroup]
+2026-12-18T17:10:05.1442574Z ##[group]Setting up auth
+2026-12-18T17:10:05.1443324Z Removing SSH command configuration
+2026-12-18T17:10:05.1444306Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-18T17:10:05.1446735Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-18T17:10:05.1942550Z Removing HTTP extra header
+2026-12-18T17:10:05.1946446Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-18T17:10:05.1987639Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-18T17:10:05.2266311Z Removing includeIf entries pointing to credentials config files
+2026-12-18T17:10:05.2268332Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-18T17:10:05.2291136Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-18T17:10:05.2652623Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-cde5dad8-5979-4468-a3d0-a8b890bbd6fc.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-18T17:10:05.2657757Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/File-O-Ease/File-O-Ease/.git.path /home/runner/work/_temp/git-credentials-cde5dad8-5979-4468-a3d0-a8b890bbd6fc.config
+2026-12-18T17:10:05.2682883Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/File-O-Ease/File-O-Ease/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-cde5dad8-5979-4468-a3d0-a8b890bbd6fc.config
+2026-12-18T17:10:05.2729361Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-cde5dad8-5979-4468-a3d0-a8b890bbd6fc.config
+2026-12-18T17:10:05.2759108Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-cde5dad8-5979-4468-a3d0-a8b890bbd6fc.config
+2026-12-18T17:10:05.2792290Z ##[endgroup]
+2026-12-18T17:10:05.2793727Z ##[group]Fetching the repository
+2026-12-18T17:10:05.2798325Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +b8dfe1eb0e994461c4292a4091dcf8fe4b955994:refs/remotes/pull/6/merge
+2026-12-18T17:10:06.1026103Z From https://github.com/AGhoshD786/File-O-Ease
+2026-12-18T17:10:06.1033513Z  * [new ref]         b8dfe1eb0e994461c4292a4091dcf8fe4b955994 -> pull/6/merge
+2026-12-18T17:10:06.1037100Z ##[endgroup]
+2026-12-18T17:10:06.1038394Z ##[group]Determining the checkout info
+2026-12-18T17:10:06.1040663Z ##[endgroup]
+2026-12-18T17:10:06.1048892Z [command]/usr/bin/git sparse-checkout disable
+2026-12-18T17:10:06.1052026Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-18T17:10:06.1055400Z ##[group]Checking out the ref
+2026-12-18T17:10:06.1058213Z [command]/usr/bin/git checkout --progress --force refs/remotes/pull/6/merge
+2026-12-18T17:10:06.1068580Z Note: switching to 'refs/remotes/pull/6/merge'.
+2026-12-18T17:10:06.1069410Z 
+2026-12-18T17:10:06.1071648Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-18T17:10:06.1072985Z changes and commit them, and you can discard any commits you make in this
+2026-12-18T17:10:06.1074065Z state without impacting any branches by switching back to a branch.
+2026-12-18T17:10:06.1074778Z 
+2026-12-18T17:10:06.1075218Z If you want to create a new branch to retain commits you create, you may
+2026-12-18T17:10:06.1076250Z do so (now or later) by using -c with the switch command. Example:
+2026-12-18T17:10:06.1076885Z 
+2026-12-18T17:10:06.1077098Z   git switch -c <new-branch-name>
+2026-12-18T17:10:06.1078832Z 
+2026-12-18T17:10:06.1079031Z Or undo this operation with:
+2026-12-18T17:10:06.1079389Z 
+2026-12-18T17:10:06.1079545Z   git switch -
+2026-12-18T17:10:06.1079787Z 
+2026-12-18T17:10:06.1080272Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-18T17:10:06.1081026Z 
+2026-12-18T17:10:06.1081909Z HEAD is now at b8dfe1e Merge 6fd7b719d292067f78e5b8c920d456f249fb1674 into d7636f9d4a596ce50c59cae69118f78c7bed0bdf
+2026-12-18T17:10:06.1084120Z ##[endgroup]
+2026-12-18T17:10:06.1085176Z [command]/usr/bin/git log -1 --format=%H
+2026-12-18T17:10:06.1085832Z b8dfe1eb0e994461c4292a4091dcf8fe4b955994
+2026-12-18T17:10:06.1433122Z ##[group]Run actions/setup-java@b843ebf9b913146b38da2eaa7aeddf76074ae1ad
+2026-12-18T17:10:06.1434301Z with:
+2026-12-18T17:10:06.1434796Z   java-version: 17
+2026-12-18T17:10:06.1435332Z   distribution: temurin
+2026-12-18T17:10:06.1435925Z   java-package: jdk
+2026-12-18T17:10:06.1436470Z   check-latest: false
+2026-12-18T17:10:06.1437063Z   force-download: false
+2026-12-18T17:10:06.1437841Z   set-default: true
+2026-12-18T17:10:06.1438368Z   server-id: github
+2026-12-18T17:10:06.1439006Z   mvn-repositories-include-central: true
+2026-12-18T17:10:06.1439852Z   mvn-repositories-prioritize-central: true
+2026-12-18T17:10:06.1440691Z   overwrite-settings: true
+2026-12-18T17:10:06.1441304Z   cache-read-only: false
+2026-12-18T17:10:06.1441905Z   job-status: success
+2026-12-18T17:10:06.1449189Z   token: ***
+2026-12-18T17:10:06.1449572Z   show-download-progress: false
+2026-12-18T17:10:06.1450033Z   problem-matcher: true
+2026-12-18T17:10:06.1450430Z ##[endgroup]
+2026-12-18T17:10:06.2131536Z ##[group]Installed distributions
+2026-12-18T17:10:06.2228427Z Resolved Java 17.0.21+2 from tool-cache
+2026-12-18T17:10:06.2229715Z Setting Java 17.0.21+2 as the default
+2026-12-18T17:10:06.2234790Z 
+2026-12-18T17:10:06.2235268Z Java configuration:
+2026-12-18T17:10:06.2236517Z   Distribution: temurin
+2026-12-18T17:10:06.2237523Z   Version: 17.0.21+2
+2026-12-18T17:10:06.2238608Z   Path: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-18T17:10:06.2239704Z 
+2026-12-18T17:10:06.2240587Z ##[endgroup]
+2026-12-18T17:10:06.2271263Z Creating settings.xml with server-id: github
+2026-12-18T17:10:06.2275718Z Creating toolchains.xml for JDK version 17 from temurin
+2026-12-18T17:10:06.2282100Z Writing to /home/runner/.m2/settings.xml
+2026-12-18T17:10:06.2328576Z Writing to /home/runner/.m2/toolchains.xml
+2026-12-18T17:10:06.2350273Z Configured MAVEN_ARGS to include -ntp to suppress Maven transfer progress logs. Set 'show-download-progress: true' to keep the download progress output.
+2026-12-18T17:10:06.3031450Z ##[group]Run FossifyOrg/.github/.github/actions/gradle-cache@main
+2026-12-18T17:10:06.3032605Z env:
+2026-12-18T17:10:06.3033456Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-18T17:10:06.3035031Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-18T17:10:06.3036348Z   MAVEN_ARGS: -ntp
+2026-12-18T17:10:06.3036896Z ##[endgroup]
+2026-12-18T17:10:06.3096829Z ##[start-action display=Cache Gradle packages;id=__FossifyOrg__github.__actions_cache]
+2026-12-18T17:10:06.5279946Z ##[group]Run actions/cache@5a3ec84eff668545956fd18022155c47e93e2684
+2026-12-18T17:10:06.5280656Z with:
+2026-12-18T17:10:06.5281037Z   path: ~/.gradle/caches
+~/.gradle/wrapper
+
+2026-12-18T17:10:06.5281905Z   key: Linux-gradle-00000000000000000000000000000000
+2026-12-18T17:10:06.5282773Z   enableCrossOsArchive: false
+2026-12-18T17:10:06.5283234Z   fail-on-cache-miss: false
+2026-12-18T17:10:06.5283743Z   lookup-only: false
+2026-12-18T17:10:06.5284131Z   save-always: false
+2026-12-18T17:10:06.5284607Z env:
+2026-12-18T17:10:06.5285238Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-18T17:10:06.5286193Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-18T17:10:06.5286950Z   MAVEN_ARGS: -ntp
+2026-12-18T17:10:06.5287497Z ##[endgroup]
+2026-12-18T17:10:06.6158074Z (node:2039) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-18T17:10:06.6160358Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-18T17:10:06.7661933Z Cache not found for input keys: Linux-gradle-fe96d76f306451e1a638681b5c552e849882f8290d6b9b5f9a42134b6c3d50bd
+2026-12-18T17:10:06.7737611Z ##[end-action id=__FossifyOrg__github.__actions_cache;outcome=success;conclusion=success;duration_ms=463]
+2026-12-18T17:10:06.7814526Z ##[group]Run ./gradlew detekt
+2026-12-18T17:10:06.7814806Z [36;1m./gradlew detekt[0m
+2026-12-18T17:10:06.7854713Z shell: /usr/bin/bash -e {0}
+2026-12-18T17:10:06.7854933Z env:
+2026-12-18T17:10:06.7855171Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-18T17:10:06.7855505Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-18T17:10:06.7855778Z   MAVEN_ARGS: -ntp
+2026-12-18T17:10:06.7855938Z ##[endgroup]
+2026-12-18T17:10:07.5408941Z Fetching distribution.
+2026-12-18T17:10:07.5409846Z Downloading https://services.gradle.org/distributions/gradle-9.6.1-bin.zip
+2026-12-18T17:10:10.1699575Z .............10%.............20%..............30%.............40%..............50%.............60%.............70%..............80%.............90%..............100%
+2026-12-18T17:10:11.6388662Z 
+2026-12-18T17:10:11.6408195Z Welcome to Gradle 9.6.1!
+2026-12-18T17:10:11.6408580Z 
+2026-12-18T17:10:11.6428111Z Here are the highlights of this release:
+2026-12-18T17:10:11.6428686Z  - Improved Configuration Cache hit rates
+2026-12-18T17:10:11.6448006Z  - Additional CLI rendering options
+2026-12-18T17:10:11.6465909Z  - Important project hierarchy lookup deprecations
+2026-12-18T17:10:11.6466465Z 
+2026-12-18T17:10:11.6485201Z For more details see https://docs.gradle.org/9.6.1/release-notes.html
+2026-12-18T17:10:11.6507691Z 
+2026-12-18T17:10:11.7393604Z Starting a Gradle Daemon (subsequent builds will be faster)
+2026-12-18T17:11:12.8373861Z 
+2026-12-18T17:11:12.8388111Z > Configure project :app
+2026-12-18T17:11:12.8407053Z WARNING: The option setting 'android.enableJetifier=true' is deprecated.
+2026-12-18T17:11:12.8427785Z The current default is 'false'.
+2026-12-18T17:11:12.8428387Z It will be removed in version 10.0 of the Android Gradle plugin.
+2026-12-18T17:11:12.8448154Z Add android.sync.suppressAgpWarnings=UNSUPPORTED_PROJECT_OPTION_USE to the gradle.properties file to suppress this warning.
+2026-12-18T17:11:16.9388710Z Warning: No signing config found. Build will be unsigned.
+2026-12-18T17:11:32.3372115Z 
+2026-12-18T17:11:32.3388351Z > Task :app:detekt
+2026-12-18T17:11:32.3389022Z Property 'Compose>ComposableParametersOrdering' is misspelled or does not exist.
+2026-12-18T17:11:32.3389633Z Property 'Compose>ModifierDefaultValue' is misspelled or does not exist.
+2026-12-18T17:11:32.3390334Z Property 'Compose>MissingModifierDefaultValue' is misspelled or does not exist.
+2026-12-18T17:11:32.3399054Z Property 'Compose>PublicComposablePreview' is misspelled or does not exist.
+2026-12-18T17:11:32.4390955Z 
+2026-12-18T17:11:32.4407693Z 
+2026-12-18T17:11:32.4453541Z FAILURE: Build failed with an exception.
+2026-12-18T17:11:32.4453941Z > Task :app:detekt FAILED
+2026-12-18T17:11:32.4468390Z 
+2026-12-18T17:11:32.4480522Z 
+2026-12-18T17:11:32.4508067Z * What went wrong:
+2026-12-18T17:11:32.4508705Z [Incubating] Problems report is available at: file:///home/runner/work/File-O-Ease/File-O-Ease/build/reports/problems/problems-report.html
+2026-12-18T17:11:32.4532567Z 
+2026-12-18T17:11:32.4535768Z Execution failed for task ':app:detekt' (registered by plugin 'io.gitlab.arturbosch.detekt').
+2026-12-18T17:11:32.4568189Z Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
+2026-12-18T17:11:32.4568565Z 
+2026-12-18T17:11:32.4568957Z You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+2026-12-18T17:11:32.4569470Z 
+2026-12-18T17:11:32.4569924Z For more on this, please refer to https://docs.gradle.org/9.6.1/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+2026-12-18T17:11:32.4570573Z 1 actionable task: 1 executed
+2026-12-18T17:11:32.4571846Z > [31mRun failed with 4 invalid config properties.[0m
+2026-12-18T17:11:32.4574805Z   	- [31mProperty 'Compose>ComposableParametersOrdering' is misspelled or does not exist.[0m
+2026-12-18T17:11:32.4618936Z   	- [31mProperty 'Compose>ModifierDefaultValue' is misspelled or does not exist.[0m
+2026-12-18T17:11:32.4619882Z   	- [31mProperty 'Compose>MissingModifierDefaultValue' is misspelled or does not exist.[0m
+2026-12-18T17:11:32.4622154Z   	- [31mProperty 'Compose>PublicComposablePreview' is misspelled or does not exist.[0m
+2026-12-18T17:11:32.4637434Z 
+2026-12-18T17:11:32.4656155Z * Try:
+2026-12-18T17:11:32.4673165Z > Run with --stacktrace option to get the stack trace.
+2026-12-18T17:11:32.4707919Z > Run with --info or --debug option to get more log output.
+2026-12-18T17:11:32.4741447Z > Run with --scan to get full insights from a Build Scan (powered by Develocity).
+2026-12-18T17:11:32.4757404Z > Get more help at https://help.gradle.org.
+2026-12-18T17:11:32.4772818Z 
+2026-12-18T17:11:32.4778288Z BUILD FAILED in 1m 25s
+2026-12-18T17:11:32.9041026Z ##[error]Process completed with exit code 1.
+2026-12-18T17:11:32.9106647Z Post job cleanup.
+2026-12-18T17:11:32.9109646Z ##[start-action display=Cache Gradle packages;id=__64fb27c0-bed6-48b8-8e1a-b1f5e41047fa.__actions_cache]
+2026-12-18T17:11:32.9112646Z ##[end-action id=__64fb27c0-bed6-48b8-8e1a-b1f5e41047fa.__actions_cache;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-12-18T17:11:32.9167856Z Post job cleanup.
+2026-12-18T17:11:32.9907042Z Post job cleanup.
+2026-12-18T17:11:33.0753001Z [command]/usr/bin/git version
+2026-12-18T17:11:33.0798349Z git version 2.56.1
+2026-12-18T17:11:33.0851242Z Temporarily overriding HOME='/home/runner/work/_temp/7000ce00-c9a6-42b0-9b61-868bf22bfecd' before making global git config changes
+2026-12-18T17:11:33.0852108Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-18T17:11:33.0852859Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/File-O-Ease/File-O-Ease
+2026-12-18T17:11:33.2202184Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-cde5dad8\-5979\-4468\-a3d0\-a8b890bbd6fc\.config
+2026-12-18T17:11:33.2237961Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-18T17:11:33.2494695Z Removing credentials config '/home/runner/work/_temp/git-credentials-cde5dad8-5979-4468-a3d0-a8b890bbd6fc.config'
+2026-12-18T17:11:33.2639215Z Cleaning up orphan processes
+2026-12-18T17:11:33.2871051Z Terminate orphan process: pid (2093) (java)
+2026-12-18T17:11:33.2968188Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/cache@5a3ec84eff668545956fd18022155c47e93e2684. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

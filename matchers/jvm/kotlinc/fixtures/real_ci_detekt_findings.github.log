@@ -1,0 +1,228 @@
+﻿2026-12-24T23:11:03.2754429Z Current runner version: '2.338.2'
+2026-12-24T23:11:03.2770576Z ##[group]Runner Image Provisioner
+2026-12-24T23:11:03.2771257Z Hosted Compute Agent
+2026-12-24T23:11:03.2771714Z Version: 20261207.648
+2026-12-24T23:11:03.2772176Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+2026-12-24T23:11:03.2772696Z Build Date: 2026-12-07T12:11:09Z
+2026-12-24T23:11:03.2773190Z Worker ID: {24d0de45-d5df-4f84-86e4-775f4f487db6}
+2026-12-24T23:11:03.2773714Z Region: us-west-2
+2026-12-24T23:11:05.0606711Z ##[group]Run actions/checkout@v7
+2026-12-24T23:11:05.0607837Z with:
+2026-12-24T23:11:05.0608666Z   persist-credentials: false
+2026-12-24T23:11:05.0609647Z   ref: 68bcc891c18ae5185655e2cfcc261a8d24a4a6f8
+2026-12-24T23:11:05.0611024Z   repository: Eignex/klause
+2026-12-24T23:11:05.0617516Z   token: ***
+2026-12-24T23:11:05.0635147Z ##[endgroup]
+2026-12-24T23:11:09.8282033Z ##[group]Run ./.github/actions/setup-build
+2026-12-24T23:11:09.8282277Z with:
+2026-12-24T23:11:09.8282592Z   cache-encryption-key: ***
+2026-12-24T23:11:09.8282809Z   native-toolchain: restore
+2026-12-24T23:11:09.8282996Z env:
+2026-12-24T23:11:09.8284789Z   GITHUB_TOKEN: ***
+2026-12-24T23:11:09.8285017Z ##[endgroup]
+2026-12-24T23:11:09.8330165Z ##[start-action display=Set up JDK;id=__self.__actions_setup-java]
+2026-12-24T23:11:09.8443354Z ##[group]Run actions/setup-java@v6
+2026-12-24T23:11:09.8443608Z with:
+2026-12-24T23:11:09.8443767Z   distribution: temurin
+2026-12-24T23:11:09.8443939Z   java-version: 25
+2026-12-24T23:11:09.8444104Z   java-package: jdk
+2026-12-24T23:11:09.8444275Z   check-latest: false
+2026-12-24T23:11:09.8449782Z ##[endgroup]
+2026-12-24T23:11:09.9512143Z ##[end-action id=__self.__actions_setup-java;outcome=success;conclusion=success;duration_ms=118]
+2026-12-24T23:11:09.9514554Z ##[start-action display=Set up Gradle;id=__self.__gradle_actions]
+2026-12-24T23:11:09.9684616Z ##[group]Run gradle/actions/setup-gradle@v6
+2026-12-24T23:11:09.9684896Z with:
+2026-12-24T23:11:09.9685105Z   cache-read-only: true
+2026-12-24T23:11:09.9685377Z   gradle-home-cache-strict-match: true
+2026-12-24T23:11:09.9685810Z   cache-encryption-key: ***
+2026-12-24T23:11:09.9686172Z   cache-provider: enhanced
+2026-12-24T23:11:09.9697662Z ##[endgroup]
+2026-12-24T23:11:25.7012753Z ##[end-action id=__self.__gradle_actions;outcome=success;conclusion=success;duration_ms=15749]
+2026-12-24T23:11:25.7015719Z ##[start-action display=Configure Maven Central mirror;id=__self.__run]
+2026-12-24T23:11:25.7074729Z ##[group]Run mkdir -p "${GRADLE_USER_HOME:-$HOME/.gradle}/init.d"
+2026-12-24T23:11:25.7075379Z [36;1mmkdir -p "${GRADLE_USER_HOME:-$HOME/.gradle}/init.d"[0m
+2026-12-24T23:11:25.7075971Z [36;1mcp .github/scripts/maven-central-mirror.init.gradle.kts "${GRADLE_USER_HOME:-$HOME/.gradle}/init.d/"[0m
+2026-12-24T23:11:25.8806207Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-24T23:11:25.8806732Z env:
+2026-12-24T23:11:25.8809050Z   GITHUB_TOKEN: ***
+2026-12-24T23:11:25.8813865Z ##[endgroup]
+2026-12-24T23:11:25.8921602Z ##[end-action id=__self.__run;outcome=success;conclusion=success;duration_ms=190]
+2026-12-24T23:11:25.8924114Z ##[start-action display=Cache Kotlin/Native toolchain;id=__self.__actions_cache]
+2026-12-24T23:11:25.8930773Z ##[end-action id=__self.__actions_cache;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-12-24T23:11:25.8933281Z ##[start-action display=Restore Kotlin/Native toolchain;id=__self.__actions_cache_2]
+2026-12-24T23:11:26.1681627Z ##[group]Run actions/cache/restore@v6
+2026-12-24T23:11:26.1682003Z with:
+2026-12-24T23:11:26.1682274Z   path: ~/.konan
+2026-12-24T23:11:26.1682735Z   key: Linux-X64-konan-00000000000000000000000000000000
+2026-12-24T23:11:26.1683224Z   restore-keys: Linux-X64-konan-
+2026-12-24T23:11:26.1683590Z   enableCrossOsArchive: false
+2026-12-24T23:11:26.1690475Z   DEVELOCITY_INJECTION_CUSTOM_VALUE: gradle-actions
+2026-12-24T23:11:26.1690877Z   GITHUB_DEPENDENCY_GRAPH_ENABLED: false
+2026-12-24T23:11:26.1691197Z ##[endgroup]
+2026-12-24T23:11:26.5370962Z Cache hit for: Linux-X64-konan-599363799d6e16b9f8fccecdf08faf9a3d3a6507cec89cb46c7ef576a806ba86
+2026-12-24T23:11:27.8709110Z Received 0 of 727574386 (0.0%), 0.0 MBs/sec
+2026-12-24T23:11:28.8710704Z Received 67108864 of 727574386 (9.2%), 32.0 MBs/sec
+2026-12-24T23:11:29.8714072Z Received 167772160 of 727574386 (23.1%), 53.3 MBs/sec
+2026-12-24T23:11:30.8767208Z Received 268435456 of 727574386 (36.9%), 64.0 MBs/sec
+2026-12-24T23:11:31.8753555Z Received 385875968 of 727574386 (53.0%), 73.6 MBs/sec
+2026-12-24T23:11:32.8771674Z Received 469762048 of 727574386 (64.6%), 74.6 MBs/sec
+2026-12-24T23:11:33.8781863Z Received 574619648 of 727574386 (79.0%), 78.3 MBs/sec
+2026-12-24T23:11:34.8741600Z Received 671088640 of 727574386 (92.2%), 80.0 MBs/sec
+2026-12-24T23:11:35.4470701Z Received 727574386 of 727574386 (100.0%), 80.9 MBs/sec
+2026-12-24T23:11:35.4472752Z Cache Size: ~694 MB (727574386 B)
+2026-12-24T23:11:35.4561173Z [command]/usr/bin/tar -xf /home/runner/work/_temp/51f0a019-e090-4e6c-8a69-33bde2fab86f/cache.tzst -P -C /home/runner/work/klause/klause --use-compress-program unzstd
+2026-12-24T23:11:42.0926517Z Cache restored successfully
+2026-12-24T23:11:42.1208073Z Cache restored from key: Linux-X64-konan-00000000000000000000000000000000
+2026-12-24T23:11:42.1267433Z ##[end-action id=__self.__actions_cache_2;outcome=success;conclusion=success;duration_ms=16233]
+2026-12-24T23:11:42.1367895Z ##[group]Run ./gradlew lintDocs checkKdoc checkNativeSafeTestNames :klause:checkKotlinAbi
+2026-12-24T23:11:42.1368552Z [36;1m./gradlew lintDocs checkKdoc checkNativeSafeTestNames :klause:checkKotlinAbi[0m
+2026-12-24T23:11:42.1396672Z shell: /usr/bin/bash -e {0}
+2026-12-24T23:11:42.1397014Z env:
+2026-12-24T23:11:42.1399029Z   GITHUB_TOKEN: ***
+2026-12-24T23:11:42.1399442Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/25.0.5-2/x64
+2026-12-24T23:11:42.1400147Z   JAVA_HOME_25_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/25.0.5-2/x64
+2026-12-24T23:11:42.1400578Z   MAVEN_ARGS: -ntp
+2026-12-24T23:11:42.1400953Z   GRADLE_ACTION_ID: gradle/actions/setup-gradle
+2026-12-24T23:11:42.1401332Z   GRADLE_USER_HOME: /home/runner/.gradle
+2026-12-24T23:11:42.1401738Z   GRADLE_BUILD_ACTION_SETUP_COMPLETED: true
+2026-12-24T23:11:42.1402153Z   GRADLE_ENCRYPTION_KEY: ***
+2026-12-24T23:11:42.1402845Z   DEVELOCITY_INJECTION_INIT_SCRIPT_NAME: gradle-actions.inject-develocity.init.gradle
+2026-12-24T23:11:42.1403324Z   DEVELOCITY_INJECTION_CUSTOM_VALUE: gradle-actions
+2026-12-24T23:11:42.1403724Z   GITHUB_DEPENDENCY_GRAPH_ENABLED: false
+2026-12-24T23:11:42.1404092Z ##[endgroup]
+2026-12-24T23:11:43.8382257Z Starting a Gradle Daemon (subsequent builds will be faster)
+2026-12-24T23:11:46.1368530Z Calculating task graph as no cached configuration is available for tasks: lintDocs checkKdoc checkNativeSafeTestNames :klause:checkKotlinAbi
+2026-12-24T23:11:49.7380486Z > Task :buildSrc:checkKotlinGradlePluginConfigurationErrors SKIPPED
+2026-12-24T23:11:49.9371783Z > Task :buildSrc:compileKotlin FROM-CACHE
+2026-12-24T23:11:49.9398955Z > Task :buildSrc:compileJava NO-SOURCE
+2026-12-24T23:11:49.9400018Z > Task :buildSrc:compileGroovy NO-SOURCE
+2026-12-24T23:11:49.9406314Z > Task :buildSrc:pluginDescriptors
+2026-12-24T23:11:49.9407549Z > Task :buildSrc:processResources NO-SOURCE
+2026-12-24T23:11:49.9444876Z > Task :buildSrc:classes UP-TO-DATE
+2026-12-24T23:11:49.9445778Z 
+2026-12-24T23:11:49.9446125Z > Task :buildSrc:jar
+2026-12-24T23:11:49.9457354Z :jar: No valid plugin descriptors were found in META-INF/gradle-plugins
+2026-12-24T23:11:51.6377436Z 
+2026-12-24T23:11:51.6387521Z > Configure project :klause
+2026-12-24T23:11:51.6388193Z Signing skipped: SNAPSHOT is a snapshot.
+2026-12-24T23:11:58.3368559Z 
+2026-12-24T23:11:58.3370440Z > Task :klause:kmpPartiallyResolvedDependenciesChecker
+2026-12-24T23:11:58.3371176Z > Task :klause:checkKotlinGradlePluginConfigurationErrors SKIPPED
+2026-12-24T23:11:58.3371803Z > Task :klause:writeEignexDetektConfig
+2026-12-24T23:11:58.3372270Z > Task :klause:downloadKotlinNativeDistribution
+2026-12-24T23:11:58.5371953Z > Task :klause:transformCommonMainDependenciesMetadata
+2026-12-24T23:11:58.6396888Z > Task :klause:detektJvmLpProfileSourceSet FROM-CACHE
+2026-12-24T23:11:58.6413876Z > Task :klause:detektJvmMainSourceSet FROM-CACHE
+2026-12-24T23:12:02.1368135Z 
+2026-12-24T23:12:02.1391610Z > Task :klause:detektJvmTestSourceSet
+2026-12-24T23:12:02.1421446Z kotlin-logging: initializing... active logger factory: Slf4jLoggerFactory
+2026-12-24T23:12:12.6367849Z Successfully generated html at file:///home/runner/work/klause/klause/klause/build/reports/detekt/jvmTestSourceSet.html
+2026-12-24T23:12:12.7388346Z Successfully generated markdown at file:///home/runner/work/klause/klause/klause/build/reports/detekt/jvmTestSourceSet.md
+2026-12-24T23:12:12.7412291Z Successfully generated checkstyle at file:///home/runner/work/klause/klause/klause/build/reports/detekt/jvmTestSourceSet.xml
+2026-12-24T23:12:12.7420569Z e: /home/runner/work/klause/klause/klause/src/jvmTest/kotlin/com/eignex/klause/solver/source/DeclaredEditsComparisonTest.kt:88:35 Missing { ... } [MultilineLoop]
+2026-12-24T23:12:12.7422390Z e: /home/runner/work/klause/klause/klause/src/jvmTest/kotlin/com/eignex/klause/solver/source/DeclaredEditsComparisonTest.kt:136:44 Missing { ... } [MultilineLoop]
+2026-12-24T23:12:12.7424483Z e: /home/runner/work/klause/klause/klause/src/jvmTest/kotlin/com/eignex/klause/solver/source/DeclaredEditsComparisonTest.kt:140:77 Missing { ... } [MultilineLoop]
+2026-12-24T23:12:12.7426130Z e: /home/runner/work/klause/klause/klause/src/jvmTest/kotlin/com/eignex/klause/solver/source/DeclaredEditsComparisonTest.kt:147:35 Missing { ... } [MultilineLoop]
+2026-12-24T23:12:12.7427676Z e: /home/runner/work/klause/klause/klause/src/jvmTest/kotlin/com/eignex/klause/solver/source/DeclaredEditsComparisonTest.kt:147:56 Missing { ... } [MultilineLoop]
+2026-12-24T23:12:12.7429425Z e: /home/runner/work/klause/klause/klause/src/jvmTest/kotlin/com/eignex/klause/solver/source/DeclaredEditsComparisonTest.kt:175:1 Line detected, which is longer than the defined maximum line length in the code style. [MaxLineLength]
+2026-12-24T23:12:12.7431859Z e: /home/runner/work/klause/klause/klause/src/jvmTest/kotlin/com/eignex/klause/solver/source/DeclaredEditsComparisonTest.kt:175:121 Exceeded max line length (120) [MaximumLineLength]
+2026-12-24T23:12:12.7433772Z e: /home/runner/work/klause/klause/klause/src/jvmTest/kotlin/com/eignex/klause/solver/source/DeclaredEditsComparisonTest.kt:237:1 Line detected, which is longer than the defined maximum line length in the code style. [MaxLineLength]
+2026-12-24T23:12:12.7435678Z e: /home/runner/work/klause/klause/klause/src/jvmTest/kotlin/com/eignex/klause/solver/source/DeclaredEditsComparisonTest.kt:237:121 Exceeded max line length (120) [MaximumLineLength]
+2026-12-24T23:12:12.7436603Z 
+2026-12-24T23:12:12.7436690Z 
+2026-12-24T23:12:12.7437084Z > Task :klause:detektJvmTestSourceSet FAILED
+2026-12-24T23:12:28.3391636Z > Task :klause:compileKotlinJvm
+2026-12-24T23:12:28.3451219Z > Task :klause:detektCommonMainSourceSet
+2026-12-24T23:12:28.3481208Z > Task :klause:detektCommonTestSourceSet
+2026-12-24T23:14:53.0382033Z 
+2026-12-24T23:14:53.0398528Z > Task :klause:compileKotlinJvm
+2026-12-24T23:14:53.0421602Z w: file:///home/runner/work/klause/klause/klause/src/commonMain/kotlin/com/eignex/klause/formats/mps/MpsModel.kt:156:56 Unused return value of 'getOrPut'. It was coerced to 'Unit' due to a functional parameter type.
+2026-12-24T23:14:53.0453924Z w: file:///home/runner/work/klause/klause/klause/src/commonMain/kotlin/com/eignex/klause/formats/nl/NlNumericalPolynomialSource.kt:125:26 Unused return value of 'getOrPut'.
+2026-12-24T23:14:53.0523315Z w: file:///home/runner/work/klause/klause/klause/src/commonMain/kotlin/com/eignex/klause/formats/smtlib/SmtLibConditionalEquality.kt:100:50 Unused return value of 'getOrPut'.
+2026-12-24T23:14:53.0546412Z w: file:///home/runner/work/klause/klause/klause/src/commonMain/kotlin/com/eignex/klause/localsearch/LeafRealCompletion.kt:122:53 Unnecessary safe call on a receiver of non-null type 'LeafRealResult'.
+2026-12-24T23:14:53.0581202Z w: file:///home/runner/work/klause/klause/klause/src/commonMain/kotlin/com/eignex/klause/localsearch/LocalSearchOptimizeWalk.kt:271:82 Check for instance is always 'true'.
+2026-12-24T23:14:53.0610907Z w: file:///home/runner/work/klause/klause/klause/src/commonMain/kotlin/com/eignex/klause/lowering/LinearSourceView.kt:125:29 Unused return value of 'getOrPut'.
+2026-12-24T23:14:53.0640829Z w: file:///home/runner/work/klause/klause/klause/src/commonMain/kotlin/com/eignex/klause/lp/cut/SourceModelCuts.kt:75:28 Unused return value of 'getOrPut'.
+2026-12-24T23:14:53.0670856Z w: file:///home/runner/work/klause/klause/klause/src/commonMain/kotlin/com/eignex/klause/lp/engine/ExactLpModel.kt:250:30 Unused return value of 'compareAndSet'.
+2026-12-24T23:14:53.0701005Z w: file:///home/runner/work/klause/klause/klause/src/commonMain/kotlin/com/eignex/klause/lp/engine/IntegerTableauCuts.kt:243:49 Unnecessary safe call on a receiver of non-null type 'BasisOperationWork'.
+2026-12-24T23:14:53.0730901Z w: file:///home/runner/work/klause/klause/klause/src/commonMain/kotlin/com/eignex/klause/lp/relaxation/LpPreparationCache.kt:75:15 Unused return value of 'compareAndSet'.
+2026-12-24T23:14:53.0756346Z w: file:///home/runner/work/klause/klause/klause/src/commonMain/kotlin/com/eignex/klause/lp/relaxation/LpPreparationTemplates.kt:197:25 Unused return value of 'compareAndSet'.
+2026-12-24T23:14:53.0786845Z w: file:///home/runner/work/klause/klause/klause/src/commonMain/kotlin/com/eignex/klause/lp/relaxation/LpPreparationTemplates.kt:206:25 Unused return value of 'compareAndSet'.
+2026-12-24T23:14:53.0811106Z w: file:///home/runner/work/klause/klause/klause/src/commonMain/kotlin/com/eignex/klause/meta/alns/Alns.kt:118:36 Unchecked cast of 'Optimizer<LocalSearchParams>' to 'ResumableSolver<LocalSearchParams>'.
+2026-12-24T23:14:53.0812543Z w: file:///home/runner/work/klause/klause/klause/src/commonMain/kotlin/com/eignex/klause/portfolio/BooleanProofRecipe.kt:49:55 Cast is redundant.
+2026-12-24T23:14:53.0813889Z w: file:///home/runner/work/klause/klause/klause/src/commonMain/kotlin/com/eignex/klause/portfolio/Portfolio.kt:1305:25 Unused return value of 'compareAndSet'.
+2026-12-24T23:14:53.0815224Z w: file:///home/runner/work/klause/klause/klause/src/commonMain/kotlin/com/eignex/klause/portfolio/Portfolio.kt:1477:19 Unused return value of 'getOrThrow'.
+2026-12-24T23:14:53.0817046Z w: file:///home/runner/work/klause/klause/klause/src/commonMain/kotlin/com/eignex/klause/portfolio/Portfolio.kt:1575:27 Unused return value of 'runCatching'. It was coerced to 'Unit' due to a functional parameter type.
+2026-12-24T23:14:53.0818563Z w: file:///home/runner/work/klause/klause/klause/src/commonMain/kotlin/com/eignex/klause/presolve/AmoCliqueMerge.kt:127:24 Unused return value of 'getOrPut'.
+2026-12-24T23:14:53.0820114Z w: file:///home/runner/work/klause/klause/klause/src/commonMain/kotlin/com/eignex/klause/presolve/linear/AffineRealTables.kt:198:30 Unused return value of 'getOrPut'.
+2026-12-24T23:14:53.0821470Z w: file:///home/runner/work/klause/klause/klause/src/commonMain/kotlin/com/eignex/klause/propagation/BoolWatchPositionIndex.kt:243:69 Unnecessary non-null assertion (!!) on a non-null receiver of type 'Long'.
+2026-12-24T23:14:53.0823156Z w: file:///home/runner/work/klause/klause/klause/src/commonMain/kotlin/com/eignex/klause/propagation/BoolWatchPositionIndex.kt:250:55 Unnecessary non-null assertion (!!) on a non-null receiver of type 'Long'.
+2026-12-24T23:14:53.0850831Z w: file:///home/runner/work/klause/klause/klause/src/commonMain/kotlin/com/eignex/klause/propagation/DiffnEndIndex.kt:53:18 Unused return value of 'getOrPut'.
+2026-12-24T23:14:53.0880851Z w: file:///home/runner/work/klause/klause/klause/src/commonMain/kotlin/com/eignex/klause/propagation/LearnedReclamation.kt:150:79 Redundant call of conversion method.
+2026-12-24T23:14:53.0902622Z w: file:///home/runner/work/klause/klause/klause/src/commonMain/kotlin/com/eignex/klause/solver/execution/SourceWitnessPublication.kt:52:25 Unused return value of 'compareAndSet'.
+2026-12-24T23:14:53.0940849Z w: file:///home/runner/work/klause/klause/klause/src/commonMain/kotlin/com/eignex/klause/solver/execution/SourceWitnessPublication.kt:69:19 Unused return value of 'compareAndSet'.
+2026-12-24T23:14:53.0970965Z w: file:///home/runner/work/klause/klause/klause/src/commonMain/kotlin/com/eignex/klause/solver/neighborhood/JointLinearRepair.kt:478:32 Unnecessary safe call on a receiver of non-null type 'SourceEvidence'.
+2026-12-24T23:14:53.1000811Z w: file:///home/runner/work/klause/klause/klause/src/commonMain/kotlin/com/eignex/klause/solver/objective/Objective.kt:101:16 Unused return value of 'compareAndSet'.
+2026-12-24T23:14:53.1030808Z w: file:///home/runner/work/klause/klause/klause/src/commonMain/kotlin/com/eignex/klause/solver/pipeline/integer/NonlinearIntegerBnbSearch.kt:460:13 Condition is always 'true'.
+2026-12-24T23:14:53.1060745Z w: file:///home/runner/work/klause/klause/klause/src/commonMain/kotlin/com/eignex/klause/solver/pipeline/linear/OpenPortfolio.kt:440:72 Unused return value of 'compareAndSet'.
+2026-12-24T23:14:53.1090760Z w: file:///home/runner/work/klause/klause/klause/src/commonMain/kotlin/com/eignex/klause/solver/pipeline/polynomial/DeepeningSolve.kt:59:40 Cast is redundant.
+2026-12-24T23:14:53.1121122Z w: file:///home/runner/work/klause/klause/klause/src/commonMain/kotlin/com/eignex/klause/stats/LpStatsSink.kt:76:20 Unused return value of 'getOrPut'.
+2026-12-24T23:14:53.1150741Z w: file:///home/runner/work/klause/klause/klause/src/commonMain/kotlin/com/eignex/klause/stats/LpStatsSink.kt:99:20 Unused return value of 'getOrPut'.
+2026-12-24T23:14:53.1180742Z w: file:///home/runner/work/klause/klause/klause/src/commonMain/kotlin/com/eignex/klause/stats/LpStatsSink.kt:185:44 Unused return value of 'getOrPut'.
+2026-12-24T23:14:53.1211122Z w: file:///home/runner/work/klause/klause/klause/src/commonMain/kotlin/com/eignex/klause/theory/qflra/QfLiraSolver.kt:822:74 Unnecessary non-null assertion (!!) on a non-null receiver of type 'ExactLiraSearchComponent.PartialLinearCandidateIndex'.
+2026-12-24T23:14:53.1241201Z w: file:///home/runner/work/klause/klause/klause/src/commonMain/kotlin/com/eignex/klause/theory/qflra/QfLiraSolver.kt:902:78 Unnecessary non-null assertion (!!) on a non-null receiver of type 'ExactLiraSearchComponent.PartialLinearCandidateIndex'.
+2026-12-24T23:14:53.1243309Z w: file:///home/runner/work/klause/klause/klause/src/commonMain/kotlin/com/eignex/klause/theory/qfnra/PolynomialPointFixings.kt:25:23 Unused return value of 'getOrPut'.
+2026-12-24T23:14:53.1270778Z w: file:///home/runner/work/klause/klause/klause/src/commonMain/kotlin/com/eignex/klause/util/ExecutionControl.kt:241:23 Cast is redundant.
+2026-12-24T23:14:53.1300764Z w: file:///home/runner/work/klause/klause/klause/src/commonMain/kotlin/com/eignex/klause/util/ExecutionControl.kt:241:65 Cast is redundant.
+2026-12-24T23:14:57.2381133Z gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1798153906969.json
+2026-12-24T23:14:57.2420566Z 
+2026-12-24T23:14:57.2420575Z 
+2026-12-24T23:14:57.2431088Z [Incubating] Problems report is available at: file:///home/runner/work/klause/klause/build/reports/problems/problems-report.html
+2026-12-24T23:14:57.2444416Z FAILURE: Build failed with an exception.
+2026-12-24T23:14:57.2490348Z 
+2026-12-24T23:14:57.2490760Z 13 actionable tasks: 10 executed, 3 from cache
+2026-12-24T23:14:57.2491947Z * What went wrong:
+2026-12-24T23:14:57.2492333Z Configuration cache entry stored.
+2026-12-24T23:14:57.2520755Z Execution failed for task ':klause:detektJvmTestSourceSet'.
+2026-12-24T23:14:57.2523560Z > Analysis failed with 9 issues.
+2026-12-24T23:14:57.2523929Z 
+2026-12-24T23:14:57.2524116Z * Try:
+2026-12-24T23:14:57.2524555Z > Run with --stacktrace option to get the stack trace.
+2026-12-24T23:14:57.2525125Z > Run with --info or --debug option to get more log output.
+2026-12-24T23:14:57.2525775Z > Run with --scan to get full insights from a Build Scan (powered by Develocity).
+2026-12-24T23:14:57.2530738Z > Get more help at https://help.gradle.org.
+2026-12-24T23:14:57.2531153Z 
+2026-12-24T23:14:57.2531415Z BUILD FAILED in 3m 14s
+2026-12-24T23:14:57.5721513Z ##[error]Process completed with exit code 1.
+2026-12-24T23:14:57.5778943Z ##[group]Run actions/upload-artifact@v7
+2026-12-24T23:14:57.5779232Z with:
+2026-12-24T23:14:57.5779431Z   name: abi-dump
+2026-12-24T23:14:57.5779681Z   path: klause/build/kotlin/abi/
+2026-12-24T23:14:57.5780117Z   if-no-files-found: ignore
+2026-12-24T23:14:57.5780374Z   compression-level: 6
+2026-12-24T23:14:57.5780600Z   overwrite: false
+2026-12-24T23:14:57.5780819Z   include-hidden-files: false
+2026-12-24T23:14:57.5781059Z   archive: true
+2026-12-24T23:14:57.5781251Z env:
+2026-12-24T23:14:57.5783072Z   GITHUB_TOKEN: ***
+2026-12-24T23:14:57.5783375Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/25.0.5-2/x64
+2026-12-24T23:14:57.5783786Z   JAVA_HOME_25_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/25.0.5-2/x64
+2026-12-24T23:14:57.5784123Z   MAVEN_ARGS: -ntp
+2026-12-24T23:14:57.5786707Z ##[endgroup]
+2026-12-24T23:14:57.6941798Z ##[group]Run git diff --exit-code -- '*.kt' '*.kts'
+2026-12-24T23:14:57.6942310Z [36;1mgit diff --exit-code -- '*.kt' '*.kts'[0m
+2026-12-24T23:14:57.7020794Z shell: /usr/bin/bash -e {0}
+2026-12-24T23:14:57.7021183Z env:
+2026-12-24T23:14:57.7023930Z   GITHUB_TOKEN: ***
+2026-12-24T23:14:57.7024433Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/25.0.5-2/x64
+2026-12-24T23:14:57.7028800Z ##[endgroup]
+2026-12-24T23:14:57.7929554Z ##[start-action display=Set up Gradle;id=__4de9b865-af2d-4510-bb59-e5ba437dc5b0.__gradle_actions]
+2026-12-24T23:14:58.0603518Z ##[end-action id=__4de9b865-af2d-4510-bb59-e5ba437dc5b0.__gradle_actions;outcome=success;conclusion=success;duration_ms=267]
+2026-12-24T23:14:58.0605892Z ##[start-action display=Set up JDK;id=__4de9b865-af2d-4510-bb59-e5ba437dc5b0.__actions_setup-java]
+2026-12-24T23:14:58.1316643Z ##[end-action id=__4de9b865-af2d-4510-bb59-e5ba437dc5b0.__actions_setup-java;outcome=success;conclusion=success;duration_ms=70]
+2026-12-24T23:14:58.2581157Z Removing includeIf entries pointing to credentials config files
+2026-12-24T23:14:58.2581897Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-24T23:14:58.2611652Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-24T23:14:58.2899047Z Cleaning up orphan processes
+2026-12-24T23:14:58.3121802Z Terminate orphan process: pid (2670) (java)
+2026-12-24T23:14:58.3145768Z Terminate orphan process: pid (2806) (java)

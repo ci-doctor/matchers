@@ -1,0 +1,22 @@
+… [74 lines elided] …
+  Running ‘testthat.R’ [93m/89m]
+ [93m/89m] ERROR
+Running the tests in ‘tests/testthat.R’ failed.
+Last 13 lines of output:
+   37.                                               └─brms:::plapply(seq_len(N), log_lik_fun, .cores = cores, prep = object) at brms/R/log_lik.R:128:3
+   38.                                                 └─parallel::parLapply(cl = cl, X = X, fun = FUN, ...) at brms/R/misc.R:436:7
+   39.                                                   ├─base::do.call(...)
+   40.                                                   └─parallel::clusterApply(...)
+   41.                                                     └─parallel:::staticClusterApply(cl, fun, length(x), argfun)
+   42.                                                       └─parallel:::sendCall(cl[[i]], fun, argfun(start + i - 1L))
+   43.                                                         └─parallel:::postNode(...)
+   44.                                                           ├─parallel::sendData(con, list(type = type, data = value, tag = tag))
+   45.                                                           └─parallel:::sendData.SOCKnode(...)
+   46.                                                             └─base::serialize(data, node$con)
+  [ FAIL 1 | WARN 18 | SKIP 5 | PASS 5493 ]
+  Error:
+  ! Test failures.
+  Execution halted
+… [6 lines elided] …
+Status: 1 ERROR
+… [278 lines elided] …

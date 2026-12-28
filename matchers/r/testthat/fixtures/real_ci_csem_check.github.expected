@@ -1,0 +1,21 @@
+… [25 lines elided] …
+  [ FAIL 1 | WARN 138 | SKIP 18 | PASS 437 ]
+… [6 lines elided] …
+[ FAIL 1 | WARN 138 | SKIP 18 | PASS 437 ]
+… [309 lines elided] …
+── Error ('test-predict.R:27:5'): predict() works for linear models ────────────
+##[error]Error: Estimation based on one of the cross-validation folds yielded an inadmissible results.
+ Consider setting handle_inadmissibles = 'ignore'.
+Backtrace:
+    ▆
+ 1. ├─testthat::expect_s3_class(...) at test-predict.R:26:3
+ 2. │ └─testthat::quasi_label(enquo(object)) at testthat/R/expect-inheritance.R:91:3
+ 3. │   └─rlang::eval_bare(expr, quo_get_env(quo)) at testthat/R/quasi-label.R:55:3
+ 4. ├─stats::predict(res_multi_linear, .cv_folds = 2, .r = 2) at test-predict.R:27:5
+ 5. └─cSEM:::predict.cSEMResults(res_multi_linear, .cv_folds = 2, .r = 2)
+ 6.   └─base::lapply(...) at cSEM/R/postestimate_predict.R:150:5
+ 7.     ├─stats (local) FUN(X[[i]], ...)
+ 8.     └─cSEM:::predict.cSEMResults(X[[i]], ...)
+ 9.       └─cSEM:::stop2(...) at cSEM/R/postestimate_predict.R:638:13
+[ FAIL 1 | WARN 138 | SKIP 18 | PASS 437 ]
+… [3 lines elided] …

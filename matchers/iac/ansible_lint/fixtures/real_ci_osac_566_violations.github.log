@@ -1,0 +1,530 @@
+﻿2026-12-19T06:14:28.6653271Z Current runner version: '2.338.2'
+2026-12-19T06:14:28.6678211Z ##[group]Runner Image Provisioner
+2026-12-19T06:14:28.6679090Z Hosted Compute Agent
+2026-12-19T06:14:28.6679790Z Version: 20261207.648
+2026-12-19T06:14:28.6680459Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+2026-12-19T06:14:28.6681197Z Build Date: 2026-12-07T12:11:09Z
+2026-12-19T06:14:28.6681977Z Worker ID: {1d9836e4-33c2-4651-b83f-ae65e1a30f67}
+2026-12-19T06:14:28.6682704Z Region: eastus2
+2026-12-19T06:17:01.0558049Z collections/ansible_collections/osac/esi/roles/host/tests/test.yml:20:9 Task/Handler: Convert Ironic hosts to Agent metadata
+2026-12-19T06:17:01.0558511Z 
+2026-12-19T06:17:01.0558836Z var-naming[no-role-prefix]: Variables names from within roles should use l2_ as a prefix. (register: networks)
+2026-12-19T06:17:01.0559593Z collections/ansible_collections/osac/esi/roles/l2/tasks/create_network.yaml:1:13 Task/Handler: Check if network exists
+2026-12-19T06:17:01.0560049Z 
+2026-12-19T06:17:01.0560406Z var-naming[no-role-prefix]: Variables names from within roles should use l2_ as a prefix. (set_fact: create_network_result)
+2026-12-19T06:17:01.0561267Z collections/ansible_collections/osac/esi/roles/l2/tasks/create_network.yaml:6:5 Task/Handler: Set create_network_result to found network
+2026-12-19T06:17:01.0561768Z 
+2026-12-19T06:17:01.0562119Z var-naming[no-role-prefix]: Variables names from within roles should use l2_ as a prefix. (register: network_cmd_result)
+2026-12-19T06:17:01.0562878Z collections/ansible_collections/osac/esi/roles/l2/tasks/create_network.yaml:14:17 Task/Handler: Create network
+2026-12-19T06:17:01.0563302Z 
+2026-12-19T06:17:01.0563654Z var-naming[no-role-prefix]: Variables names from within roles should use l2_ as a prefix. (set_fact: create_network_result)
+2026-12-19T06:17:01.0564617Z collections/ansible_collections/osac/esi/roles/l2/tasks/create_network.yaml:19:9 Task/Handler: Set create_network_result to new network
+2026-12-19T06:17:01.0565244Z 
+2026-12-19T06:17:01.0565600Z var-naming[no-role-prefix]: Variables names from within roles should use l2_ as a prefix. (register: network_show_cmd_raw)
+2026-12-19T06:17:01.0566502Z collections/ansible_collections/osac/esi/roles/l2/tasks/destroy_network.yaml:1:13 Task/Handler: Check that exactly one network matching the ident exists
+2026-12-19T06:17:01.0567062Z 
+2026-12-19T06:17:01.0567430Z var-naming[no-role-prefix]: Variables names from within roles should use l2_ as a prefix. (set_fact: network_show_cmd_result)
+2026-12-19T06:17:01.0568254Z collections/ansible_collections/osac/esi/roles/l2/tasks/destroy_network.yaml:6:5 Task/Handler: Unmarshal output from JSON
+2026-12-19T06:17:01.0568716Z 
+2026-12-19T06:17:01.0569047Z var-naming[no-role-prefix]: Variables names from within roles should use l2_ as a prefix. (set_fact: tags_to_filter)
+2026-12-19T06:17:01.0569864Z collections/ansible_collections/osac/esi/roles/l2/tasks/list_networks.yaml:1:5 Task/Handler: Convert network properties to tags
+2026-12-19T06:17:01.0570350Z 
+2026-12-19T06:17:01.0570699Z var-naming[no-role-prefix]: Variables names from within roles should use l2_ as a prefix. (register: list_networks_cmd)
+2026-12-19T06:17:01.0571455Z collections/ansible_collections/osac/esi/roles/l2/tasks/list_networks.yaml:9:17 Task/Handler: List networks
+2026-12-19T06:17:01.0571866Z 
+2026-12-19T06:17:01.0572224Z var-naming[no-role-prefix]: Variables names from within roles should use l2_ as a prefix. (set_fact: list_networks_result)
+2026-12-19T06:17:01.0573175Z collections/ansible_collections/osac/esi/roles/l2/tasks/list_networks.yaml:19:9 Task/Handler: Set list_networks_result to networks list
+2026-12-19T06:17:01.0573677Z 
+2026-12-19T06:17:01.0574003Z var-naming[no-role-prefix]: Variables names from within roles should use l2_ as a prefix. (register: nnl_cmd_raw)
+2026-12-19T06:17:01.0574953Z collections/ansible_collections/osac/esi/roles/l2/tasks/set_networks_for_node.yaml:1:13 Task/Handler: Grab current network configuration for node
+2026-12-19T06:17:01.0575491Z 
+2026-12-19T06:17:01.0575817Z var-naming[no-role-prefix]: Variables names from within roles should use l2_ as a prefix. (set_fact: nnl_result)
+2026-12-19T06:17:01.0576718Z collections/ansible_collections/osac/esi/roles/l2/tasks/set_networks_for_node.yaml:7:5 Task/Handler: Unmarshal output from JSON and filter for attached networks
+2026-12-19T06:17:01.0577303Z 
+2026-12-19T06:17:01.0577632Z var-naming[no-role-prefix]: Variables names from within roles should use l2_ as a prefix. (register: all_networks)
+2026-12-19T06:17:01.0578412Z collections/ansible_collections/osac/esi/roles/l2/tasks/set_networks_for_node.yaml:11:13 Task/Handler: Get all networks
+2026-12-19T06:17:01.0578867Z 
+2026-12-19T06:17:01.0579201Z var-naming[no-role-prefix]: Variables names from within roles should use l2_ as a prefix. (set_fact: network_uuids)
+2026-12-19T06:17:01.0580034Z collections/ansible_collections/osac/esi/roles/l2/tasks/set_networks_for_node.yaml:15:5 Task/Handler: Filter networks and get their UUIDs
+2026-12-19T06:17:01.0580540Z 
+2026-12-19T06:17:01.0580892Z var-naming[no-role-prefix]: Variables names from within roles should use l2_ as a prefix. (set_fact: network_differences)
+2026-12-19T06:17:01.0581836Z collections/ansible_collections/osac/esi/roles/l2/tasks/set_networks_for_node.yaml:25:5 Task/Handler: Check if configured networks are different from desired networks
+2026-12-19T06:17:01.0582438Z 
+2026-12-19T06:17:01.0582768Z var-naming[no-role-prefix]: Variables names from within roles should use l3_ as a prefix. (register: routers)
+2026-12-19T06:17:01.0583524Z collections/ansible_collections/osac/esi/roles/l3/tasks/create_router.yaml:1:13 Task/Handler: Check if router exists
+2026-12-19T06:17:01.0583970Z 
+2026-12-19T06:17:01.0584327Z var-naming[no-role-prefix]: Variables names from within roles should use l3_ as a prefix. (set_fact: create_router_result)
+2026-12-19T06:17:01.0585428Z collections/ansible_collections/osac/esi/roles/l3/tasks/create_router.yaml:6:5 Task/Handler: Set create_router_result to found router
+2026-12-19T06:17:01.0586082Z 
+2026-12-19T06:17:01.0586499Z var-naming[no-role-prefix]: Variables names from within roles should use l3_ as a prefix. (register: router_cmd_result)
+2026-12-19T06:17:01.0587580Z collections/ansible_collections/osac/esi/roles/l3/tasks/create_router.yaml:14:17 Task/Handler: Create router
+2026-12-19T06:17:01.0588051Z 
+2026-12-19T06:17:01.0588483Z var-naming[no-role-prefix]: Variables names from within roles should use l3_ as a prefix. (set_fact: create_router_result)
+2026-12-19T06:17:01.0589420Z collections/ansible_collections/osac/esi/roles/l3/tasks/create_router.yaml:25:9 Task/Handler: Set create_router_result to new router
+2026-12-19T06:17:01.0590018Z 
+2026-12-19T06:17:01.0590466Z var-naming[no-role-prefix]: Variables names from within roles should use l3_ as a prefix. (register: router_add_subnet_result)
+2026-12-19T06:17:01.0591406Z collections/ansible_collections/osac/esi/roles/l3/tasks/create_router.yaml:29:17 Task/Handler: Add subnets to router
+2026-12-19T06:17:01.0591882Z 
+2026-12-19T06:17:01.0592302Z var-naming[no-role-prefix]: Variables names from within roles should use l3_ as a prefix. (register: subnets)
+2026-12-19T06:17:01.0593169Z collections/ansible_collections/osac/esi/roles/l3/tasks/create_subnet.yaml:1:13 Task/Handler: Check if subnet exists
+2026-12-19T06:17:01.0593678Z 
+2026-12-19T06:17:01.0594066Z var-naming[no-role-prefix]: Variables names from within roles should use l3_ as a prefix. (set_fact: create_subnet_result)
+2026-12-19T06:17:01.0595353Z collections/ansible_collections/osac/esi/roles/l3/tasks/create_subnet.yaml:6:5 Task/Handler: Set create_subnet_result to found subnet
+2026-12-19T06:17:01.0595928Z 
+2026-12-19T06:17:01.0596337Z var-naming[no-role-prefix]: Variables names from within roles should use l3_ as a prefix. (register: subnet_cmd_result)
+2026-12-19T06:17:01.0597235Z collections/ansible_collections/osac/esi/roles/l3/tasks/create_subnet.yaml:14:17 Task/Handler: Create subnet
+2026-12-19T06:17:01.0597702Z 
+2026-12-19T06:17:01.0598121Z var-naming[no-role-prefix]: Variables names from within roles should use l3_ as a prefix. (set_fact: create_subnet_result)
+2026-12-19T06:17:01.0599090Z collections/ansible_collections/osac/esi/roles/l3/tasks/create_subnet.yaml:29:9 Task/Handler: Set create_subnet_result to new subnet
+2026-12-19T06:17:01.0599675Z 
+2026-12-19T06:17:01.0600069Z var-naming[no-role-prefix]: Variables names from within roles should use l3_ as a prefix. (register: router_show_cmd_raw)
+2026-12-19T06:17:01.0601061Z collections/ansible_collections/osac/esi/roles/l3/tasks/destroy_router.yaml:1:13 Task/Handler: Check that exactly one router matching the ident exists
+2026-12-19T06:17:01.0601683Z 
+2026-12-19T06:17:01.0602139Z var-naming[no-role-prefix]: Variables names from within roles should use l3_ as a prefix. (set_fact: router_show_cmd_result)
+2026-12-19T06:17:01.0622212Z collections/ansible_collections/osac/esi/roles/l3/tasks/destroy_router.yaml:6:5 Task/Handler: Unmarshal output from JSON
+2026-12-19T06:17:01.0622752Z 
+2026-12-19T06:17:01.0623140Z var-naming[no-role-prefix]: Variables names from within roles should use l3_ as a prefix. (register: subnet_show_cmd_raw)
+2026-12-19T06:17:01.0624051Z collections/ansible_collections/osac/esi/roles/l3/tasks/destroy_subnet.yaml:1:13 Task/Handler: Check that exactly one subnet matching the ident exists
+2026-12-19T06:17:01.0624808Z 
+2026-12-19T06:17:01.0625181Z var-naming[no-role-prefix]: Variables names from within roles should use l3_ as a prefix. (set_fact: subnet_show_cmd_result)
+2026-12-19T06:17:01.0626002Z collections/ansible_collections/osac/esi/roles/l3/tasks/destroy_subnet.yaml:6:5 Task/Handler: Unmarshal output from JSON
+2026-12-19T06:17:01.0626455Z 
+2026-12-19T06:17:01.0626818Z var-naming[no-role-prefix]: Variables names from within roles should use l3_ as a prefix. (register: subnet_port_list_cmd_raw)
+2026-12-19T06:17:01.0627605Z collections/ansible_collections/osac/esi/roles/l3/tasks/destroy_subnet.yaml:10:13 Task/Handler: Get related ports
+2026-12-19T06:17:01.0628227Z 
+2026-12-19T06:17:01.0628539Z var-naming[no-role-prefix]: Variables names from within roles should use l3_ as a prefix. (register: subnets)
+2026-12-19T06:17:01.0629263Z collections/ansible_collections/osac/esi/roles/l3/tasks/get_subnet.yaml:1:13 Task/Handler: Get subnets by name
+2026-12-19T06:17:01.0629677Z 
+2026-12-19T06:17:01.0629996Z var-naming[no-role-prefix]: Variables names from within roles should use l3_ as a prefix. (set_fact: subnet_info)
+2026-12-19T06:17:01.0630771Z collections/ansible_collections/osac/esi/roles/l3/tasks/get_subnet.yaml:6:5 Task/Handler: Set subnet_info to found subnet
+2026-12-19T06:17:01.0631220Z 
+2026-12-19T06:17:01.0631551Z var-naming[no-role-prefix]: Variables names from within roles should use l3_ as a prefix. (set_fact: tags_to_filter)
+2026-12-19T06:17:01.0632341Z collections/ansible_collections/osac/esi/roles/l3/tasks/list_routers.yaml:1:5 Task/Handler: Convert router properties to tags
+2026-12-19T06:17:01.0632810Z 
+2026-12-19T06:17:01.0633141Z var-naming[no-role-prefix]: Variables names from within roles should use l3_ as a prefix. (register: list_routers_cmd)
+2026-12-19T06:17:01.0633870Z collections/ansible_collections/osac/esi/roles/l3/tasks/list_routers.yaml:9:17 Task/Handler: List routers
+2026-12-19T06:17:01.0634268Z 
+2026-12-19T06:17:01.0634747Z var-naming[no-role-prefix]: Variables names from within roles should use l3_ as a prefix. (set_fact: list_routers_result)
+2026-12-19T06:17:01.0635698Z collections/ansible_collections/osac/esi/roles/l3/tasks/list_routers.yaml:19:9 Task/Handler: Set list_routers_result to routers list
+2026-12-19T06:17:01.0636185Z 
+2026-12-19T06:17:01.0636521Z var-naming[no-role-prefix]: Variables names from within roles should use l3_ as a prefix. (set_fact: tags_to_filter)
+2026-12-19T06:17:01.0637319Z collections/ansible_collections/osac/esi/roles/l3/tasks/list_subnets.yaml:1:5 Task/Handler: Convert subnet properties to tags
+2026-12-19T06:17:01.0637783Z 
+2026-12-19T06:17:01.0638117Z var-naming[no-role-prefix]: Variables names from within roles should use l3_ as a prefix. (register: list_subnets_cmd)
+2026-12-19T06:17:01.0638880Z collections/ansible_collections/osac/esi/roles/l3/tasks/list_subnets.yaml:9:17 Task/Handler: List subnets
+2026-12-19T06:17:01.0639290Z 
+2026-12-19T06:17:01.0639644Z var-naming[no-role-prefix]: Variables names from within roles should use l3_ as a prefix. (set_fact: list_subnets_result)
+2026-12-19T06:17:01.0640475Z collections/ansible_collections/osac/esi/roles/l3/tasks/list_subnets.yaml:19:9 Task/Handler: Set list_subnets_result to subnets list
+2026-12-19T06:17:01.0640967Z 
+2026-12-19T06:17:01.0641301Z var-naming[no-role-prefix]: Variables names from within roles should use network_ as a prefix. (register: subnets)
+2026-12-19T06:17:01.0642089Z collections/ansible_collections/osac/esi/roles/network/tasks/destroy_network.yaml:22:13 Task/Handler: Get related subnets
+2026-12-19T06:17:01.0642551Z 
+2026-12-19T06:17:01.0642906Z var-naming[no-role-prefix]: Variables names from within roles should use network_ as a prefix. (register: node_network_info)
+2026-12-19T06:17:01.0643770Z collections/ansible_collections/osac/esi/roles/network/tasks/get_node_network_info.yaml:1:13 Task/Handler: Get node network information
+2026-12-19T06:17:01.0644274Z 
+2026-12-19T06:17:01.0644746Z var-naming[no-role-prefix]: Variables names from within roles should use node_ as a prefix. (register: port_info_result)
+2026-12-19T06:17:01.0645549Z collections/ansible_collections/osac/esi/roles/node/tasks/get_nodes.yaml:20:13 Task/Handler: Get baremetal ports
+2026-12-19T06:17:01.0645981Z 
+2026-12-19T06:17:01.0646313Z var-naming[no-role-prefix]: Variables names from within roles should use node_ as a prefix. (set_fact: port_infos)
+2026-12-19T06:17:01.0647058Z collections/ansible_collections/osac/esi/roles/node/tasks/get_nodes.yaml:24:5 Task/Handler: Extract port info
+2026-12-19T06:17:01.0647481Z 
+2026-12-19T06:17:01.0647912Z var-naming[no-role-prefix]: Variables names from within roles should use cleanup_stale_network_resources_ as a prefix. (register: cluster_orders)
+2026-12-19T06:17:01.0649199Z collections/ansible_collections/osac/service/roles/cleanup_stale_network_resources/tasks/cleanup.yaml:2:13 Task/Handler: Get all existing ClusterOrders from specified namespace
+2026-12-19T06:17:01.0649847Z 
+2026-12-19T06:17:01.0650332Z var-naming[no-role-prefix]: Variables names from within roles should use cleanup_stale_network_resources_ as a prefix. (set_fact: existing_cluster_order_names)
+2026-12-19T06:17:01.0651356Z collections/ansible_collections/osac/service/roles/cleanup_stale_network_resources/tasks/cleanup.yaml:10:5 Task/Handler: Set cluster order names
+2026-12-19T06:17:01.0651896Z 
+2026-12-19T06:17:01.0652351Z var-naming[no-role-prefix]: Variables names from within roles should use cluster_endpoints_ as a prefix. (register: _cluster_endpoint_kubeconfig_secret)
+2026-12-19T06:17:01.0653408Z collections/ansible_collections/osac/service/roles/cluster_endpoints/tasks/configure_guest_ingress.yaml:12:13 Task/Handler: Read the service-network admin kubeconfig
+2026-12-19T06:17:01.0654028Z 
+2026-12-19T06:17:01.0654580Z var-naming[no-role-prefix]: Variables names from within roles should use cluster_endpoints_ as a prefix. (set_fact: _cluster_endpoint_admin_kubeconfig)
+2026-12-19T06:17:01.0655641Z collections/ansible_collections/osac/service/roles/cluster_endpoints/tasks/configure_guest_ingress.yaml:28:5 Task/Handler: Decode the service-network admin kubeconfig
+2026-12-19T06:17:01.0656256Z 
+2026-12-19T06:17:01.0656821Z var-naming[no-role-prefix]: Variables names from within roles should use cluster_endpoints_ as a prefix. (set_fact: _cluster_endpoint_admin_kubeconfig)
+2026-12-19T06:17:01.0657947Z collections/ansible_collections/osac/service/roles/cluster_endpoints/tasks/configure_guest_ingress.yaml:47:5 Task/Handler: Point the service-network kubeconfig at the in-hub API Service
+2026-12-19T06:17:01.0658630Z 
+2026-12-19T06:17:01.0659077Z var-naming[no-role-prefix]: Variables names from within roles should use cluster_endpoints_ as a prefix. (register: _cluster_endpoint_ingress_service)
+2026-12-19T06:17:01.0660209Z collections/ansible_collections/osac/service/roles/cluster_endpoints/tasks/configure_guest_ingress.yaml:71:13 Task/Handler: Wait for the guest ingress Service to report the reserved address
+2026-12-19T06:17:01.0660890Z 
+2026-12-19T06:17:01.0661326Z var-naming[no-role-prefix]: Variables names from within roles should use cluster_endpoints_ as a prefix. (set_fact: _cluster_endpoint_api_records)
+2026-12-19T06:17:01.0662327Z collections/ansible_collections/osac/service/roles/cluster_endpoints/tasks/publish_public_dns_api.yaml:7:5 Task/Handler: Set API DNS publication inputs
+2026-12-19T06:17:01.0662889Z 
+2026-12-19T06:17:01.0663308Z var-naming[no-role-prefix]: Variables names from within roles should use cluster_endpoints_ as a prefix. (set_fact: _cluster_endpoint_dns_domain)
+2026-12-19T06:17:01.0664288Z collections/ansible_collections/osac/service/roles/cluster_endpoints/tasks/publish_public_dns_api.yaml:7:5 Task/Handler: Set API DNS publication inputs
+2026-12-19T06:17:01.0664946Z 
+2026-12-19T06:17:01.0665408Z var-naming[no-role-prefix]: Variables names from within roles should use cluster_endpoints_ as a prefix. (set_fact: _cluster_endpoint_dns_supported_domains)
+2026-12-19T06:17:01.0666422Z collections/ansible_collections/osac/service/roles/cluster_endpoints/tasks/publish_public_dns_api.yaml:7:5 Task/Handler: Set API DNS publication inputs
+2026-12-19T06:17:01.0666971Z 
+2026-12-19T06:17:01.0667397Z var-naming[no-role-prefix]: Variables names from within roles should use cluster_endpoints_ as a prefix. (set_fact: _cluster_endpoint_dns_zone)
+2026-12-19T06:17:01.0668366Z collections/ansible_collections/osac/service/roles/cluster_endpoints/tasks/publish_public_dns_api.yaml:7:5 Task/Handler: Set API DNS publication inputs
+2026-12-19T06:17:01.0668918Z 
+2026-12-19T06:17:01.0669340Z var-naming[no-role-prefix]: Variables names from within roles should use cluster_endpoints_ as a prefix. (set_fact: _cluster_endpoint_dns_domain)
+2026-12-19T06:17:01.0670485Z collections/ansible_collections/osac/service/roles/cluster_endpoints/tasks/publish_public_dns_ingress.yaml:7:5 Task/Handler: Set ingress DNS publication inputs
+2026-12-19T06:17:01.0671072Z 
+2026-12-19T06:17:01.0671543Z var-naming[no-role-prefix]: Variables names from within roles should use cluster_endpoints_ as a prefix. (set_fact: _cluster_endpoint_dns_supported_domains)
+2026-12-19T06:17:01.0672584Z collections/ansible_collections/osac/service/roles/cluster_endpoints/tasks/publish_public_dns_ingress.yaml:7:5 Task/Handler: Set ingress DNS publication inputs
+2026-12-19T06:17:01.0693392Z ##[error]Variables names from within roles should use auth_ as a prefix. (set_fact: netris_ca_path)
+2026-12-19T06:17:01.0702109Z ##[error]Variables names from within roles should use auth_ as a prefix. (set_fact: netris_controller_url)
+2026-12-19T06:17:01.0703851Z ##[error]Variables names from within roles should use auth_ as a prefix. (set_fact: netris_validate_certs)
+2026-12-19T06:17:01.0705711Z ##[error]Variables names from within roles should use auth_ as a prefix. (register: _netris_auth_resp)
+2026-12-19T06:17:01.0707341Z ##[error]Variables names from within roles should use auth_ as a prefix. (set_fact: netris_session_cookie)
+2026-12-19T06:17:01.0709002Z ##[error]Variables names from within roles should use ebgp_ as a prefix. (set_fact: netris_ebgp_established)
+2026-12-19T06:17:01.0710641Z ##[error]Variables names from within roles should use ebgp_ as a prefix. (set_fact: netris_ebgp_sessions)
+2026-12-19T06:17:01.0712420Z ##[error]Variables names from within roles should use ebgp_ as a prefix. (set_fact: netris_ebgp_total)
+2026-12-19T06:17:01.0714095Z ##[error]Variables names from within roles should use general_ as a prefix. (set_fact: netris_auth_token)
+2026-12-19T06:17:01.0715973Z ##[error]Variables names from within roles should use general_ as a prefix. (set_fact: netris_general_settings)
+2026-12-19T06:17:01.0717751Z ##[error]Variables names from within roles should use inventory_ as a prefix. (set_fact: netris_inventory)
+2026-12-19T06:17:01.0719527Z ##[error]Variables names from within roles should use inventory_ as a prefix. (set_fact: netris_inventory_by_type)
+2026-12-19T06:17:01.0721266Z ##[error]Variables names from within roles should use inventory_ as a prefix. (set_fact: netris_inventory_healthy)
+2026-12-19T06:17:01.0722990Z ##[error]Variables names from within roles should use inventory_ as a prefix. (set_fact: netris_inventory_total)
+2026-12-19T06:17:01.0724823Z ##[error]Variables names from within roles should use inventory_ as a prefix. (register: _server_ports_resp)
+2026-12-19T06:17:01.0726561Z ##[error]Variables names from within roles should use inventory_ as a prefix. (set_fact: netris_server_ports)
+2026-12-19T06:17:01.0728222Z ##[error]Variables names from within roles should use inventory_ as a prefix. (set_fact: netris_server_port)
+2026-12-19T06:17:01.0729902Z ##[error]Variables names from within roles should use inventory_ as a prefix. (set_fact: netris_server_port)
+2026-12-19T06:17:01.0731613Z ##[error]Variables names from within roles should use inventory_ as a prefix. (register: _hw_servers_resp)
+2026-12-19T06:17:01.0733280Z ##[error]Variables names from within roles should use inventory_ as a prefix. (set_fact: netris_server)
+2026-12-19T06:17:01.0735124Z ##[error]Variables names from within roles should use inventory_ as a prefix. (set_fact: netris_servers)
+2026-12-19T06:17:01.0736768Z ##[error]Variables names from within roles should use inventory_ as a prefix. (set_fact: netris_server)
+2026-12-19T06:17:01.0738409Z ##[error]Variables names from within roles should use inventory_ as a prefix. (set_fact: netris_servers)
+2026-12-19T06:17:01.0740037Z ##[error]Variables names from within roles should use ipam_ as a prefix. (set_fact: _existing_ipam_alloc)
+2026-12-19T06:17:01.0741679Z ##[error]Variables names from within roles should use ipam_ as a prefix. (set_fact: _existing_ipam_subnets)
+2026-12-19T06:17:01.0743315Z ##[error]Variables names from within roles should use ipam_ as a prefix. (set_fact: _existing_ipam_subnets)
+2026-12-19T06:17:01.0745314Z ##[error]Variables names from within roles should use ipam_ as a prefix. (set_fact: _existing_ipam_subnets)
+2026-12-19T06:17:01.0747003Z ##[error]Variables names from within roles should use ipam_ as a prefix. (set_fact: _existing_ipam_subnets)
+2026-12-19T06:17:01.0748644Z ##[error]Variables names from within roles should use ipam_ as a prefix. (set_fact: _existing_ipam_subnet)
+2026-12-19T06:17:01.0750271Z ##[error]Variables names from within roles should use ipam_ as a prefix. (set_fact: _existing_ipam_alloc)
+2026-12-19T06:17:01.1521712Z ##[error]Variables names from within roles should use storage_provider_ as a prefix. (set_fact: osac_storage_provider_failures)
+2026-12-19T06:17:01.1523005Z ##[error]Variables names from within roles should use storage_provider_ as a prefix. (set_fact: _failed_sc_pairs)
+2026-12-19T06:17:01.1524312Z ##[error]Variables names from within roles should use storage_provider_ as a prefix. (set_fact: _failed_sc_records)
+2026-12-19T06:17:01.1525768Z ##[error]Variables names from within roles should use storage_provider_ as a prefix. (set_fact: _dispatch_role)
+2026-12-19T06:17:01.1527145Z ##[error]Variables names from within roles should use storage_provider_ as a prefix. (set_fact: _csi_backends_lock_acquired)
+2026-12-19T06:17:01.1528514Z ##[error]Variables names from within roles should use storage_provider_ as a prefix. (set_fact: _csi_backends_lock_holder)
+2026-12-19T06:17:01.1529881Z ##[error]Variables names from within roles should use storage_provider_ as a prefix. (set_fact: _csi_backends_lock_acquired)
+2026-12-19T06:17:01.1531221Z ##[error]Variables names from within roles should use storage_provider_ as a prefix. (register: _csi_backends_existing)
+2026-12-19T06:17:01.1532763Z ##[error]Variables names from within roles should use storage_provider_ as a prefix. (set_fact: _existing_controller_names)
+2026-12-19T06:17:01.1534173Z ##[error]Variables names from within roles should use storage_provider_ as a prefix. (set_fact: _csi_backends_enabled_vendors)
+2026-12-19T06:17:01.1535745Z ##[error]Variables names from within roles should use storage_provider_ as a prefix. (set_fact: _csi_backends_vast_protocols)
+2026-12-19T06:17:01.1536848Z ##[error]Error rendering template: can only concatenate str (not "list") to str
+2026-12-19T06:17:01.1538222Z ##[error]Variables names from within roles should use storage_provider_ as a prefix. (register: _csi_backends_release_info)
+2026-12-19T06:17:01.1539590Z ##[error]Variables names from within roles should use storage_provider_ as a prefix. (set_fact: _csi_backends_any_enabled)
+2026-12-19T06:17:01.1540909Z ##[error]Variables names from within roles should use storage_provider_ as a prefix. (set_fact: _csi_backends_values)
+2026-12-19T06:17:01.1542343Z ##[error]Variables names from within roles should use storage_provider_ as a prefix. (set_fact: _csi_backends_controller_deployments)
+2026-12-19T06:17:01.1543666Z ##[error]Variables names from within roles should use storage_provider_ as a prefix. (register: _csi_backends_deploy)
+2026-12-19T06:17:01.1545050Z ##[error]Variables names from within roles should use storage_provider_ as a prefix. (set_fact: _all_sc_names)
+2026-12-19T06:17:01.1546407Z ##[error]Variables names from within roles should use storage_provider_ as a prefix. (set_fact: _failed_sc_pairs)
+2026-12-19T06:17:01.1547722Z ##[error]Variables names from within roles should use storage_provider_ as a prefix. (set_fact: _failed_sc_records)
+2026-12-19T06:17:01.1549111Z ##[error]Variables names from within roles should use storage_provider_ as a prefix. (set_fact: osac_storage_provider_failures)
+2026-12-19T06:17:01.1550461Z ##[error]Variables names from within roles should use storage_provider_ as a prefix. (set_fact: _qos_enabled_tier_names)
+2026-12-19T06:17:01.1551769Z ##[error]Variables names from within roles should use storage_provider_ as a prefix. (set_fact: _unique_providers)
+2026-12-19T06:17:01.1553147Z ##[error]Variables names from within roles should use storage_provider_ as a prefix. (set_fact: _tiers_missing_backend_id)
+2026-12-19T06:17:01.1554638Z ##[error]Variables names from within roles should use storage_provider_ as a prefix. (set_fact: osac_storage_provider_failures)
+2026-12-19T06:17:01.1556181Z ##[error]Variables names from within roles should use storage_provider_ as a prefix. (set_fact: _provider_backend_pairs)
+2026-12-19T06:17:01.1557482Z ##[error]Variables names from within roles should use storage_provider_ as a prefix. (set_fact: _dispatch_action)
+2026-12-19T06:17:01.1558923Z ##[error]Variables names from within roles should use storage_provider_ as a prefix. (set_fact: _native_csi_driver_install_lock_acquired)
+2026-12-19T06:17:01.1560360Z ##[error]Variables names from within roles should use storage_provider_ as a prefix. (set_fact: _native_csi_driver_install_lock_holder)
+2026-12-19T06:17:01.1561762Z ##[error]Variables names from within roles should use storage_provider_ as a prefix. (set_fact: _native_csi_driver_install_needed)
+2026-12-19T06:17:01.1563190Z ##[error]Variables names from within roles should use storage_provider_ as a prefix. (set_fact: _native_csi_driver_netapp_protocols)
+2026-12-19T06:17:01.1564708Z ##[error]Variables names from within roles should use storage_provider_ as a prefix. (set_fact: _native_csi_driver_netapp_tiers)
+2026-12-19T06:17:01.1566219Z ##[error]Variables names from within roles should use storage_provider_ as a prefix. (set_fact: _native_csi_driver_unknown_providers)
+2026-12-19T06:17:01.1567623Z ##[error]Variables names from within roles should use storage_provider_ as a prefix. (set_fact: _native_csi_driver_vast_protocols)
+2026-12-19T06:17:01.1569085Z ##[error]Variables names from within roles should use storage_provider_ as a prefix. (set_fact: _native_csi_driver_vast_protocols_supported)
+2026-12-19T06:17:01.1570594Z ##[error]Variables names from within roles should use storage_provider_ as a prefix. (set_fact: _native_csi_driver_vast_tiers)
+2026-12-19T06:17:01.1572023Z ##[error]Variables names from within roles should use storage_provider_ as a prefix. (set_fact: _native_csi_driver_required_names)
+2026-12-19T06:17:01.1573395Z ##[error]Variables names from within roles should use storage_provider_ as a prefix. (register: _native_csi_driver_precheck)
+2026-12-19T06:17:01.1574933Z ##[error]Variables names from within roles should use storage_provider_ as a prefix. (set_fact: _native_csi_driver_install_needed)
+2026-12-19T06:17:01.1576400Z ##[error]Variables names from within roles should use storage_provider_ as a prefix. (set_fact: _native_csi_driver_install_lock_acquired)
+2026-12-19T06:17:01.1577845Z ##[error]Variables names from within roles should use storage_provider_ as a prefix. (set_fact: _native_csi_driver_install_lock_holder)
+2026-12-19T06:17:01.1579291Z ##[error]Variables names from within roles should use storage_provider_ as a prefix. (set_fact: _native_csi_driver_install_lock_acquired)
+2026-12-19T06:17:01.1580672Z ##[error]Variables names from within roles should use storage_provider_ as a prefix. (register: _netapp_trident_driver_check)
+2026-12-19T06:17:01.1582017Z ##[error]Variables names from within roles should use storage_provider_ as a prefix. (register: _netapp_trident_catalog)
+2026-12-19T06:17:01.1583401Z ##[error]Variables names from within roles should use storage_provider_ as a prefix. (set_fact: _netapp_trident_operand_images)
+2026-12-19T06:17:01.1584917Z ##[error]Variables names from within roles should use storage_provider_ as a prefix. (register: _netapp_trident_orchestrator_crd)
+2026-12-19T06:17:01.1586318Z ##[error]Variables names from within roles should use storage_provider_ as a prefix. (register: _netapp_trident_orchestrator)
+2026-12-19T06:17:01.1587688Z ##[error]Variables names from within roles should use storage_provider_ as a prefix. (register: _netapp_trident_driver_ready)
+2026-12-19T06:17:01.1589103Z ##[error]Variables names from within roles should use storage_provider_ as a prefix. (register: _netapp_trident_backend_config_api)
+2026-12-19T06:17:01.1590491Z ##[error]Variables names from within roles should use storage_provider_ as a prefix. (register: _netapp_trident_controller)
+2026-12-19T06:17:01.1591824Z ##[error]Variables names from within roles should use storage_provider_ as a prefix. (register: _netapp_trident_node)
+2026-12-19T06:17:01.1593318Z ##[error]Variables names from within roles should use storage_provider_ as a prefix. (set_fact: _this_tenant_vendors)
+2026-12-19T06:17:01.1594759Z ##[error]Variables names from within roles should use storage_provider_ as a prefix. (set_fact: _all_tenant_configs)
+2026-12-19T06:17:01.1596090Z ##[error]Variables names from within roles should use storage_provider_ as a prefix. (set_fact: _dispatch_role)
+2026-12-19T06:17:01.1597397Z ##[error]Variables names from within roles should use storage_provider_ as a prefix. (set_fact: _current_provider)
+2026-12-19T06:17:01.1598696Z ##[error]Variables names from within roles should use storage_provider_ as a prefix. (set_fact: _pure_backend_id)
+2026-12-19T06:17:01.1599674Z ##[error]Jinja templates should only be at the end of 'name'
+2026-12-19T06:17:01.1600634Z ##[error]Jinja templates should only be at the end of 'name'
+2026-12-19T06:17:01.1601594Z ##[error]Jinja templates should only be at the end of 'name'
+2026-12-19T06:17:01.1602553Z ##[error]Jinja templates should only be at the end of 'name'
+2026-12-19T06:17:01.1603941Z ##[error]Variables names from within roles should use storage_provider_ as a prefix. (set_fact: osac_storage_provider_failures)
+2026-12-19T06:17:01.1605436Z ##[error]Variables names from within roles should use storage_provider_ as a prefix. (set_fact: osac_storage_provider_failures)
+2026-12-19T06:17:01.1606870Z ##[error]Variables names from within roles should use storage_provider_ as a prefix. (set_fact: _invalid_provider_dispatch_returned)
+2026-12-19T06:17:01.1608423Z ##[error]Variables names from within roles should use storage_provider_ as a prefix. (set_fact: _invalid_provider_dispatch_returned)
+2026-12-19T06:17:01.1609839Z ##[error]Variables names from within roles should use storage_provider_ as a prefix. (set_fact: osac_storage_provider_failures)
+2026-12-19T06:17:01.1611226Z ##[error]Variables names from within roles should use storage_provider_ as a prefix. (set_fact: osac_storage_provider_failures)
+2026-12-19T06:17:01.1612609Z ##[error]Variables names from within roles should use storage_provider_ as a prefix. (set_fact: osac_storage_provider_failures)
+2026-12-19T06:17:01.1613987Z ##[error]Variables names from within roles should use storage_provider_ as a prefix. (set_fact: osac_storage_provider_failures)
+2026-12-19T06:17:01.1615541Z ##[error]Variables names from within roles should use storage_provider_ as a prefix. (set_fact: osac_storage_provider_failures)
+2026-12-19T06:17:01.1616933Z ##[error]Variables names from within roles should use storage_provider_ as a prefix. (set_fact: osac_storage_provider_failures)
+2026-12-19T06:17:01.1618236Z ##[error]Variables names from within roles should use storage_provider_ as a prefix. (set_fact: _unique_providers)
+2026-12-19T06:17:01.1619618Z ##[error]Variables names from within roles should use storage_provider_ as a prefix. (set_fact: osac_storage_provider_failures)
+2026-12-19T06:17:01.1620991Z ##[error]Variables names from within roles should use storage_provider_ as a prefix. (set_fact: osac_storage_provider_failures)
+2026-12-19T06:17:01.1622292Z ##[error]Variables names from within roles should use storage_provider_ as a prefix. (set_fact: _dispatch_role)
+2026-12-19T06:17:01.1623591Z ##[error]Variables names from within roles should use storage_provider_ as a prefix. (set_fact: _current_provider)
+2026-12-19T06:17:01.1624996Z ##[error]Variables names from within roles should use storage_provider_ as a prefix. (set_fact: _current_provider)
+2026-12-19T06:17:01.1626365Z ##[error]Variables names from within roles should use storage_provider_ as a prefix. (set_fact: _vast_expected_sc_names)
+2026-12-19T06:17:01.1627696Z ##[error]Variables names from within roles should use storage_provider_ as a prefix. (set_fact: _matrix_probe_failure)
+2026-12-19T06:17:01.1629032Z ##[error]Variables names from within roles should use storage_provider_ as a prefix. (set_fact: _matrix_probe_failure)
+2026-12-19T06:17:01.1630420Z ##[error]Variables names from within roles should use tenant_storage_class_ as a prefix. (set_fact: _tenant_sc_available_tiers)
+2026-12-19T06:17:01.1631957Z ##[error]Variables names from within roles should use tenant_storage_class_ as a prefix. (set_fact: _tenant_sc_unique_names)
+2026-12-19T06:17:01.1633314Z ##[error]Variables names from within roles should use tenant_storage_class_ as a prefix. (register: _valid_playbook_run)
+2026-12-19T06:17:01.1634815Z ##[error]Variables names from within roles should use tenant_storage_class_ as a prefix. (register: _missing_tier_playbook_run)
+2026-12-19T06:17:01.1636258Z ##[error]Variables names from within roles should use tenant_storage_class_ as a prefix. (register: _ambiguous_tier_playbook_run)
+2026-12-19T06:17:01.1637644Z ##[error]Variables names from within roles should use tenant_storage_class_ as a prefix. (register: _blank_name_playbook_run)
+2026-12-19T06:17:01.1639045Z ##[error]Variables names from within roles should use tenant_storage_class_ as a prefix. (register: _already_mapped_jit_skip_run)
+2026-12-19T06:17:01.1640289Z ##[error]Variables names from within roles should use wait_for_ as a prefix. (register: _wait_co_results)
+2026-12-19T06:17:01.1641647Z ##[error]Variables names from within roles should use wait_for_ as a prefix. (register: network_cluster_operator_results)
+2026-12-19T06:17:01.1642909Z ##[error]Variables names from within roles should use wait_for_ as a prefix. (register: _wait_nodes_results)
+2026-12-19T06:17:01.1644266Z ##[error]Variables names from within roles should use external_access_ as a prefix. (register: kube_apiserver_service)
+2026-12-19T06:17:01.1645983Z ##[error]Variables names from within roles should use external_access_ as a prefix. (set_fact: ingress_internal_subnet_name)
+2026-12-19T06:17:01.1647778Z ##[error]galaxy.yaml should have a repository key for publication to Galaxy. See https://docs.ansible.com/projects/ansible/latest/dev_guide/collections_galaxy_meta.html
+2026-12-19T06:17:01.1649133Z ##[error]Variables names from within roles should use cluster_hooks_ as a prefix. (set_fact: hosted_cluster_definition)
+2026-12-19T06:17:01.1650536Z ##[error]Variables names from within roles should use cluster_hooks_ as a prefix. (set_fact: hosted_cluster_definition_modified)
+2026-12-19T06:17:01.1651892Z ##[error]Variables names from within roles should use cluster_hooks_ as a prefix. (set_fact: nodepool_definition_modified)
+2026-12-19T06:17:01.1653273Z ##[error]Variables names from within roles should use compute_instance_fail_once_ as a prefix. (register: retry_fixture_arm)
+2026-12-19T06:17:01.1654779Z ##[error]Variables names from within roles should use compute_instance_fail_once_ as a prefix. (register: retry_instance)
+2026-12-19T06:17:01.1656185Z ##[error]Variables names from within roles should use compute_instance_fail_once_ as a prefix. (set_fact: retry_attempt)
+2026-12-19T06:17:01.1657517Z ##[error]Variables names from within roles should use compute_instance_fail_once_ as a prefix. (register: retry_gate)
+2026-12-19T06:17:01.1659173Z ##[error]Variables names from within roles should use hosted_cluster_malformed_nodepool_hook_ as a prefix. (set_fact: hosted_cluster_malformed_nodepool_definitions)
+2026-12-19T06:17:01.1660822Z ##[error]Variables names from within roles should use hosted_cluster_malformed_nodepool_hook_ as a prefix. (set_fact: hosted_cluster_malformed_nodepool_definitions)
+2026-12-19T06:17:01.1662312Z ##[error]Variables names from within roles should use hosted_cluster_malformed_nodepool_hook_ as a prefix. (set_fact: nodepool_definitions)
+2026-12-19T06:17:01.1663665Z ##[error]Variables names from within roles should use caas_role_audit_ as a prefix. (set_fact: workflow_completed_roles)
+2026-12-19T06:17:01.1664884Z ##[error]Error rendering template: can only concatenate str (not "list") to str
+2026-12-19T06:17:01.1665935Z ##[error]Jinja templates should only be at the end of 'name'
+2026-12-19T06:17:01.1666894Z ##[error]Jinja templates should only be at the end of 'name'
+2026-12-19T06:17:01.1668006Z ##[error]Use failed_when and specify error conditions instead of using ignore_errors.
+2026-12-19T06:17:01.1669268Z ##[error]Use failed_when and specify error conditions instead of using ignore_errors.
+2026-12-19T06:17:01.1672862Z ##[warning]Variables names from within roles should use aap_ as a prefix. (vars: gateway_settings)
+2026-12-19T06:17:01.1674370Z ##[warning]No changelog found. Please add a changelog file. Refer to the galaxy.md file for more info.
+2026-12-19T06:17:01.1676410Z ##[warning]galaxy.yaml must have one of the required tags: ['application', 'cloud', 'database', 'eda', 'infrastructure', 'linux', 'monitoring', 'networking', 'security', 'storage', 'tools', 'windows']
+2026-12-19T06:17:01.1677376Z ##[warning]meta/runtime.yml file not found.
+2026-12-19T06:17:01.1678565Z ##[warning]File permissions unset or incorrect.
+2026-12-19T06:17:01.1679695Z ##[warning]File permissions unset or incorrect.
+2026-12-19T06:17:01.1680678Z ##[warning]File permissions unset or incorrect.
+2026-12-19T06:17:01.1681692Z ##[warning]File permissions unset or incorrect.
+2026-12-19T06:17:01.1682677Z ##[warning]File permissions unset or incorrect.
+2026-12-19T06:17:01.1683676Z ##[warning]File permissions unset or incorrect.
+2026-12-19T06:17:01.1684926Z ##[warning]File permissions unset or incorrect.
+2026-12-19T06:17:01.1685977Z ##[warning]File permissions unset or incorrect.
+2026-12-19T06:17:01.1686972Z ##[warning]File permissions unset or incorrect.
+2026-12-19T06:17:01.1687952Z ##[warning]File permissions unset or incorrect.
+2026-12-19T06:17:01.1688929Z ##[warning]File permissions unset or incorrect.
+2026-12-19T06:17:01.1690271Z ##[warning]File permissions unset or incorrect.
+2026-12-19T06:17:01.1691494Z ##[warning]File permissions unset or incorrect.
+2026-12-19T06:17:01.1692519Z ##[warning]File permissions unset or incorrect.
+2026-12-19T06:17:01.1693505Z ##[warning]File permissions unset or incorrect.
+2026-12-19T06:17:01.1694718Z ##[warning]File permissions unset or incorrect.
+2026-12-19T06:17:01.1695778Z ##[warning]File permissions unset or incorrect.
+2026-12-19T06:17:01.1696769Z ##[warning]File permissions unset or incorrect.
+2026-12-19T06:17:01.1697760Z ##[warning]File permissions unset or incorrect.
+2026-12-19T06:17:01.1699079Z ##[warning]No changelog found. Please add a changelog file. Refer to the galaxy.md file for more info.
+2026-12-19T06:17:01.1700053Z ##[warning]meta/runtime.yml file not found.
+2026-12-19T06:17:01.1701037Z ##[warning]File permissions unset or incorrect.
+2026-12-19T06:17:01.1702016Z ##[warning]File permissions unset or incorrect.
+2026-12-19T06:17:01.1702992Z ##[warning]File permissions unset or incorrect.
+2026-12-19T06:17:01.1703970Z ##[warning]File permissions unset or incorrect.
+2026-12-19T06:17:01.1705074Z ##[warning]File permissions unset or incorrect.
+2026-12-19T06:17:01.1705828Z Read documentation for instructions on how to ignore specific rule violations.
+2026-12-19T06:17:01.1705836Z 
+2026-12-19T06:17:01.1705940Z # Rule Violation Summary
+2026-12-19T06:17:01.1705946Z 
+2026-12-19T06:17:01.1706059Z   2 jinja profile:basic tags:formatting
+2026-12-19T06:17:01.1706162Z 555 var-naming profile:basic tags:idiom
+2026-12-19T06:17:01.1706270Z   6 name profile:basic tags:idiom
+2026-12-19T06:17:01.1706372Z   1 galaxy profile:basic tags:metadata
+2026-12-19T06:17:01.1706521Z   2 ignore-errors profile:basic tags:unpredictability
+2026-12-19T06:17:01.1706527Z 
+2026-12-19T06:17:01.1706946Z Failed: 566 failure(s), 30 warning(s) in 1259 files processed of 1331 encountered. Last profile that met the validation criteria was 'min'.
+2026-12-19T06:17:01.1706966Z 
+2026-12-19T06:17:01.1707418Z var-naming[no-role-prefix]: Variables names from within roles should use cluster_endpoints_ as a prefix. (set_fact: _cluster_endpoint_dns_zone)
+2026-12-19T06:17:01.1707951Z collections/ansible_collections/osac/service/roles/cluster_endpoints/tasks/publish_public_dns_ingress.yaml:7:5 Task/Handler: Set ingress DNS publication inputs
+2026-12-19T06:17:01.1707956Z 
+2026-12-19T06:17:01.1708409Z var-naming[no-role-prefix]: Variables names from within roles should use cluster_endpoints_ as a prefix. (set_fact: _cluster_endpoint_api_records)
+2026-12-19T06:17:01.1709028Z collections/ansible_collections/osac/service/roles/cluster_endpoints/tasks/remove_public_dns_api.yaml:7:5 Task/Handler: Set API DNS removal inputs
+2026-12-19T06:17:01.1709034Z 
+2026-12-19T06:17:01.1709475Z var-naming[no-role-prefix]: Variables names from within roles should use cluster_endpoints_ as a prefix. (set_fact: _cluster_endpoint_dns_domain)
+2026-12-19T06:17:01.1709927Z collections/ansible_collections/osac/service/roles/cluster_endpoints/tasks/remove_public_dns_api.yaml:7:5 Task/Handler: Set API DNS removal inputs
+2026-12-19T06:17:01.1709932Z 
+2026-12-19T06:17:01.1710413Z var-naming[no-role-prefix]: Variables names from within roles should use cluster_endpoints_ as a prefix. (set_fact: _cluster_endpoint_dns_supported_domains)
+2026-12-19T06:17:01.1710871Z collections/ansible_collections/osac/service/roles/cluster_endpoints/tasks/remove_public_dns_api.yaml:7:5 Task/Handler: Set API DNS removal inputs
+2026-12-19T06:17:01.1710876Z 
+2026-12-19T06:17:01.1711304Z var-naming[no-role-prefix]: Variables names from within roles should use cluster_endpoints_ as a prefix. (set_fact: _cluster_endpoint_dns_zone)
+2026-12-19T06:17:01.1711758Z collections/ansible_collections/osac/service/roles/cluster_endpoints/tasks/remove_public_dns_api.yaml:7:5 Task/Handler: Set API DNS removal inputs
+2026-12-19T06:17:01.1711763Z 
+2026-12-19T06:17:01.1712207Z var-naming[no-role-prefix]: Variables names from within roles should use cluster_endpoints_ as a prefix. (set_fact: _cluster_endpoint_dns_domain)
+2026-12-19T06:17:01.1738015Z collections/ansible_collections/osac/service/roles/cluster_endpoints/tasks/remove_public_dns_ingress.yaml:7:5 Task/Handler: Set ingress DNS removal inputs
+2026-12-19T06:17:01.1738036Z 
+2026-12-19T06:17:01.1738590Z var-naming[no-role-prefix]: Variables names from within roles should use cluster_endpoints_ as a prefix. (set_fact: _cluster_endpoint_dns_supported_domains)
+2026-12-19T06:17:01.1739104Z collections/ansible_collections/osac/service/roles/cluster_endpoints/tasks/remove_public_dns_ingress.yaml:7:5 Task/Handler: Set ingress DNS removal inputs
+2026-12-19T06:17:01.1739126Z 
+2026-12-19T06:17:01.1739581Z var-naming[no-role-prefix]: Variables names from within roles should use cluster_endpoints_ as a prefix. (set_fact: _cluster_endpoint_dns_zone)
+2026-12-19T06:17:01.1740075Z collections/ansible_collections/osac/service/roles/cluster_endpoints/tasks/remove_public_dns_ingress.yaml:7:5 Task/Handler: Set ingress DNS removal inputs
+2026-12-19T06:17:01.1740080Z 
+2026-12-19T06:17:01.1740514Z var-naming[no-role-prefix]: Variables names from within roles should use cluster_endpoints_ as a prefix. (register: _cluster_endpoint_zone_ns)
+2026-12-19T06:17:01.1741071Z collections/ansible_collections/osac/service/roles/cluster_endpoints/tasks/wait_public_dns.yaml:2:13 Task/Handler: Resolve authoritative nameserver for the endpoint DNS zone
+2026-12-19T06:17:01.1741076Z 
+2026-12-19T06:17:01.1741482Z var-naming[no-role-prefix]: Variables names from within roles should use cluster_settings_ as a prefix. (set_fact: ocp_release_image)
+2026-12-19T06:17:01.1742007Z collections/ansible_collections/osac/service/roles/cluster_settings/tasks/main.yml:26:5 Task/Handler: Resolve release_image from explicit field or template parameters
+2026-12-19T06:17:01.1742012Z 
+2026-12-19T06:17:01.1742446Z var-naming[no-role-prefix]: Variables names from within roles should use cluster_settings_ as a prefix. (register: default_cluster_credentials)
+2026-12-19T06:17:01.1742948Z collections/ansible_collections/osac/service/roles/cluster_settings/tasks/main.yml:47:13 Task/Handler: Get default pull-secret and ssh-key from provider Secret
+2026-12-19T06:17:01.1742953Z 
+2026-12-19T06:17:01.1743336Z var-naming[no-role-prefix]: Variables names from within roles should use cluster_settings_ as a prefix. (set_fact: cluster_order)
+2026-12-19T06:17:01.1743785Z collections/ansible_collections/osac/service/roles/cluster_settings/tasks/main.yml:96:5 Task/Handler: Update template parameters in cluster order
+2026-12-19T06:17:01.1743790Z 
+2026-12-19T06:17:01.1744291Z var-naming[no-role-prefix]: Variables names from within roles should use cluster_settings_ as a prefix. (set_fact: cluster_order)
+2026-12-19T06:17:01.1744834Z collections/ansible_collections/osac/service/roles/cluster_settings/tests/test.yml:9:9 Task/Handler: Provide credentials without node requests
+2026-12-19T06:17:01.1744841Z 
+2026-12-19T06:17:01.1745260Z var-naming[no-role-prefix]: Variables names from within roles should use cluster_settings_ as a prefix. (set_fact: cluster_order)
+2026-12-19T06:17:01.1745699Z collections/ansible_collections/osac/service/roles/cluster_settings/tests/test.yml:36:9 Task/Handler: Provide order with selected hardware
+2026-12-19T06:17:01.1745713Z 
+2026-12-19T06:17:01.1746100Z var-naming[no-role-prefix]: Variables names from within roles should use cluster_settings_ as a prefix. (set_fact: cluster_order)
+2026-12-19T06:17:01.1746544Z collections/ansible_collections/osac/service/roles/cluster_settings/tests/test.yml:68:9 Task/Handler: Provide a legacy inline template value
+2026-12-19T06:17:01.1746553Z 
+2026-12-19T06:17:01.1746928Z var-naming[no-role-prefix]: Variables names from within roles should use cluster_settings_ as a prefix. (set_fact: cluster_order)
+2026-12-19T06:17:01.1747373Z collections/ansible_collections/osac/service/roles/cluster_settings/tests/test.yml:96:9 Task/Handler: Provide only a legacy inline template value
+2026-12-19T06:17:01.1747378Z 
+2026-12-19T06:17:01.1747754Z var-naming[no-role-prefix]: Variables names from within roles should use cluster_settings_ as a prefix. (set_fact: cluster_order)
+2026-12-19T06:17:01.1748354Z collections/ansible_collections/osac/service/roles/cluster_settings/tests/test.yml:121:9 Task/Handler: Provide order with explicit and template release images
+2026-12-19T06:17:01.1748360Z 
+2026-12-19T06:17:01.1748742Z var-naming[no-role-prefix]: Variables names from within roles should use cluster_settings_ as a prefix. (set_fact: cluster_order)
+2026-12-19T06:17:01.1749210Z collections/ansible_collections/osac/service/roles/cluster_settings/tests/test.yml:140:9 Task/Handler: Provide order with only a template release image
+2026-12-19T06:17:01.1749219Z 
+2026-12-19T06:17:01.1749672Z var-naming[no-role-prefix]: Variables names from within roles should use cluster_working_namespace_ as a prefix. (set_fact: cluster_working_namespace)
+2026-12-19T06:17:01.1750127Z collections/ansible_collections/osac/service/roles/cluster_working_namespace/tasks/main.yml:17:9 Task/Handler: Set working cluster namespace as result
+2026-12-19T06:17:01.1750132Z 
+2026-12-19T06:17:01.1750523Z var-naming[no-role-prefix]: Variables names from within roles should use common_ as a prefix. (set_fact: remote_cluster_kubeconfig)
+2026-12-19T06:17:01.1750982Z collections/ansible_collections/osac/service/roles/common/tasks/get_remote_cluster_kubeconfig.yaml:2:5 Task/Handler: Get remote cluster kubeconfig
+2026-12-19T06:17:01.1750987Z 
+2026-12-19T06:17:01.1751414Z var-naming[no-role-prefix]: Variables names from within roles should use enumerate_templates_ as a prefix. (set_fact: osac_cluster_templates)
+2026-12-19T06:17:01.1751828Z collections/ansible_collections/osac/service/roles/enumerate_templates/tasks/main.yaml:1:5 Task/Handler: Enumerate cluster templates
+2026-12-19T06:17:01.1751833Z 
+2026-12-19T06:17:01.1752282Z var-naming[no-role-prefix]: Variables names from within roles should use enumerate_templates_ as a prefix. (set_fact: osac_compute_instance_templates)
+2026-12-19T06:17:01.1752718Z collections/ansible_collections/osac/service/roles/enumerate_templates/tasks/main.yaml:5:5 Task/Handler: Enumerate ComputeInstance templates
+2026-12-19T06:17:01.1752723Z 
+2026-12-19T06:17:01.1753181Z var-naming[no-role-prefix]: Variables names from within roles should use enumerate_templates_ as a prefix. (set_fact: osac_bare_metal_instance_templates)
+2026-12-19T06:17:01.1753620Z collections/ansible_collections/osac/service/roles/enumerate_templates/tasks/main.yaml:9:5 Task/Handler: Enumerate BareMetalInstance templates
+2026-12-19T06:17:01.1753626Z 
+2026-12-19T06:17:01.1754066Z var-naming[no-role-prefix]: Variables names from within roles should use enumerate_templates_ as a prefix. (set_fact: osac_addon_operator_templates)
+2026-12-19T06:17:01.1754695Z collections/ansible_collections/osac/service/roles/enumerate_templates/tasks/main.yaml:13:5 Task/Handler: Enumerate AddOnOperator templates
+2026-12-19T06:17:01.1754701Z 
+2026-12-19T06:17:01.1755090Z var-naming[no-role-prefix]: Variables names from within roles should use extract_template_info_ as a prefix. (set_fact: template_id)
+2026-12-19T06:17:01.1755486Z collections/ansible_collections/osac/service/roles/extract_template_info/tasks/main.yaml:1:5 Task/Handler: Extract template id
+2026-12-19T06:17:01.1755491Z 
+2026-12-19T06:17:01.1755874Z var-naming[no-role-prefix]: Variables names from within roles should use extract_template_info_ as a prefix. (set_fact: template_id)
+2026-12-19T06:17:01.1756300Z collections/ansible_collections/osac/service/roles/extract_template_info/tasks/main.yaml:7:5 Task/Handler: Handle unqualfied template ids
+2026-12-19T06:17:01.1756308Z 
+2026-12-19T06:17:01.1756727Z var-naming[no-role-prefix]: Variables names from within roles should use extract_template_info_ as a prefix. (set_fact: template_parameters)
+2026-12-19T06:17:01.1757142Z collections/ansible_collections/osac/service/roles/extract_template_info/tasks/main.yaml:13:5 Task/Handler: Extract template parameters
+2026-12-19T06:17:01.1757147Z 
+2026-12-19T06:17:01.1757542Z var-naming[no-role-prefix]: Variables names from within roles should use extract_template_info_ as a prefix. (set_fact: node_requests)
+2026-12-19T06:17:01.1758037Z collections/ansible_collections/osac/service/roles/extract_template_info/tasks/main.yaml:20:5 Task/Handler: Extract node requests
+2026-12-19T06:17:01.1758043Z 
+2026-12-19T06:17:01.1758464Z var-naming[no-role-prefix]: Variables names from within roles should use extract_template_info_ as a prefix. (set_fact: fixture_pull_secret)
+2026-12-19T06:17:01.1758904Z collections/ansible_collections/osac/service/roles/extract_template_info/tests/test.yml:30:9 Task/Handler: Generate a fixture-only pull secret
+2026-12-19T06:17:01.1758913Z 
+2026-12-19T06:17:01.1759303Z var-naming[no-role-prefix]: Variables names from within roles should use extract_template_info_ as a prefix. (set_fact: cluster_order)
+2026-12-19T06:17:01.1759717Z collections/ansible_collections/osac/service/roles/extract_template_info/tests/test.yml:37:9 Task/Handler: Set up ClusterOrder fixture
+2026-12-19T06:17:01.1759721Z 
+2026-12-19T06:17:01.1760123Z var-naming[no-role-prefix]: Variables names from within roles should use extract_template_info_ as a prefix. (set_fact: cluster_order)
+2026-12-19T06:17:01.1760604Z collections/ansible_collections/osac/service/roles/extract_template_info/tests/test.yml:98:9 Task/Handler: Set up ClusterOrder with unqualified template ID
+2026-12-19T06:17:01.1760609Z 
+2026-12-19T06:17:01.1761006Z var-naming[no-role-prefix]: Variables names from within roles should use extract_template_info_ as a prefix. (set_fact: cluster_order)
+2026-12-19T06:17:01.1761487Z collections/ansible_collections/osac/service/roles/extract_template_info/tests/test.yml:130:9 Task/Handler: Pre-define template_id and set up ClusterOrder
+2026-12-19T06:17:01.1761502Z 
+2026-12-19T06:17:01.1761888Z var-naming[no-role-prefix]: Variables names from within roles should use extract_template_info_ as a prefix. (set_fact: template_id)
+2026-12-19T06:17:01.1762360Z collections/ansible_collections/osac/service/roles/extract_template_info/tests/test.yml:130:9 Task/Handler: Pre-define template_id and set up ClusterOrder
+2026-12-19T06:17:01.1762365Z 
+2026-12-19T06:17:01.1762757Z var-naming[no-role-prefix]: Variables names from within roles should use extract_template_info_ as a prefix. (set_fact: cluster_order)
+2026-12-19T06:17:01.1763219Z collections/ansible_collections/osac/service/roles/extract_template_info/tests/test.yml:162:9 Task/Handler: Set up ClusterOrder with empty parameters
+2026-12-19T06:17:01.1763224Z 
+2026-12-19T06:17:01.1763679Z var-naming[no-role-prefix]: Variables names from within roles should use fulfillment_trust_sync_ as a prefix. (register: _fulfillment_trust_config_map)
+2026-12-19T06:17:01.1764321Z collections/ansible_collections/osac/service/roles/fulfillment_trust_sync/tasks/main.yaml:54:13 Task/Handler: Verify the approved fulfillment CA ConfigMap
+2026-12-19T06:17:01.1764327Z 
+2026-12-19T06:17:01.1765003Z var-naming[no-role-prefix]: Variables names from within roles should use fulfillment_trust_sync_ as a prefix. (register: _fulfillment_trust_csi_candidates)
+2026-12-19T06:17:01.1765475Z collections/ansible_collections/osac/service/roles/fulfillment_trust_sync/tasks/main.yaml:77:13 Task/Handler: Find CSI controller Deployment candidates
+2026-12-19T06:17:01.1765480Z 
+2026-12-19T06:17:01.1765949Z var-naming[no-role-prefix]: Variables names from within roles should use fulfillment_trust_sync_ as a prefix. (set_fact: _fulfillment_trust_csi_deployments)
+2026-12-19T06:17:01.1766432Z collections/ansible_collections/osac/service/roles/fulfillment_trust_sync/tasks/main.yaml:89:5 Task/Handler: Select trust-enabled CSI controller Deployments
+2026-12-19T06:17:01.1766440Z 
+2026-12-19T06:17:01.1766896Z var-naming[no-role-prefix]: Variables names from within roles should use fulfillment_trust_sync_ as a prefix. (set_fact: _fulfillment_trust_csi_deployments)
+2026-12-19T06:17:01.1767392Z collections/ansible_collections/osac/service/roles/fulfillment_trust_sync/tasks/main.yaml:93:5 Task/Handler: Accumulate trust-enabled CSI controller Deployments
+2026-12-19T06:17:01.1767397Z 
+2026-12-19T06:17:01.1767979Z var-naming[no-role-prefix]: Variables names from within roles should use fulfillment_trust_sync_ as a prefix. (register: _fulfillment_trust_rollout_deployment)
+2026-12-19T06:17:01.1768517Z collections/ansible_collections/osac/service/roles/fulfillment_trust_sync/tasks/rollout.yaml:20:13 Task/Handler: Wait for selected CSI controller replica counts to converge
+2026-12-19T06:17:01.1768522Z 
+2026-12-19T06:17:01.1769003Z var-naming[no-role-prefix]: Variables names from within roles should use fulfillment_trust_sync_ as a prefix. (set_fact: _fulfillment_trust_old_replica_set_names)
+2026-12-19T06:17:01.1769517Z collections/ansible_collections/osac/service/roles/fulfillment_trust_sync/tasks/rollout.yaml:46:5 Task/Handler: Initialize prior selected CSI ReplicaSet identifiers
+2026-12-19T06:17:01.1769523Z 
+2026-12-19T06:17:01.1769995Z var-naming[no-role-prefix]: Variables names from within roles should use fulfillment_trust_sync_ as a prefix. (set_fact: _fulfillment_trust_old_replica_set_uids)
+2026-12-19T06:17:01.1770505Z collections/ansible_collections/osac/service/roles/fulfillment_trust_sync/tasks/rollout.yaml:46:5 Task/Handler: Initialize prior selected CSI ReplicaSet identifiers
+2026-12-19T06:17:01.1770510Z 
+2026-12-19T06:17:01.1770984Z var-naming[no-role-prefix]: Variables names from within roles should use fulfillment_trust_sync_ as a prefix. (set_fact: _fulfillment_trust_pod_label_selectors)
+2026-12-19T06:17:01.1771485Z collections/ansible_collections/osac/service/roles/fulfillment_trust_sync/tasks/rollout.yaml:46:5 Task/Handler: Initialize prior selected CSI ReplicaSet identifiers
+2026-12-19T06:17:01.1771493Z 
+2026-12-19T06:17:01.1771949Z var-naming[no-role-prefix]: Variables names from within roles should use fulfillment_trust_sync_ as a prefix. (set_fact: _fulfillment_trust_ready_old_pods)
+2026-12-19T06:17:01.1772450Z collections/ansible_collections/osac/service/roles/fulfillment_trust_sync/tasks/rollout.yaml:46:5 Task/Handler: Initialize prior selected CSI ReplicaSet identifiers
+2026-12-19T06:17:01.1772461Z 
+2026-12-19T06:17:01.1772910Z var-naming[no-role-prefix]: Variables names from within roles should use fulfillment_trust_sync_ as a prefix. (register: _fulfillment_trust_replica_sets)
+2026-12-19T06:17:01.1773366Z collections/ansible_collections/osac/service/roles/fulfillment_trust_sync/tasks/rollout.yaml:53:13 Task/Handler: Find prior selected CSI ReplicaSets
+2026-12-19T06:17:01.1773371Z 
+2026-12-19T06:17:01.1773845Z var-naming[no-role-prefix]: Variables names from within roles should use fulfillment_trust_sync_ as a prefix. (set_fact: _fulfillment_trust_old_replica_set_names)
+2026-12-19T06:17:01.1774554Z collections/ansible_collections/osac/service/roles/fulfillment_trust_sync/tasks/rollout.yaml:62:5 Task/Handler: Record prior selected CSI ReplicaSets
+2026-12-19T06:17:01.1774561Z 
+2026-12-19T06:17:01.1775043Z var-naming[no-role-prefix]: Variables names from within roles should use fulfillment_trust_sync_ as a prefix. (set_fact: _fulfillment_trust_old_replica_set_uids)
+2026-12-19T06:17:01.1775498Z collections/ansible_collections/osac/service/roles/fulfillment_trust_sync/tasks/rollout.yaml:62:5 Task/Handler: Record prior selected CSI ReplicaSets
+2026-12-19T06:17:01.1775502Z 
+2026-12-19T06:17:01.1775963Z var-naming[no-role-prefix]: Variables names from within roles should use fulfillment_trust_sync_ as a prefix. (register: _fulfillment_trust_old_replica_set)
+2026-12-19T06:17:01.1776512Z collections/ansible_collections/osac/service/roles/fulfillment_trust_sync/tasks/rollout.yaml:79:13 Task/Handler: Wait for prior selected CSI ReplicaSets to have no ready Pods
+2026-12-19T06:17:01.1776520Z 
+2026-12-19T06:17:01.1776989Z var-naming[no-role-prefix]: Variables names from within roles should use fulfillment_trust_sync_ as a prefix. (set_fact: _fulfillment_trust_pod_label_selectors)
+2026-12-19T06:17:01.1777449Z collections/ansible_collections/osac/service/roles/fulfillment_trust_sync/tasks/rollout.yaml:97:5 Task/Handler: Build selected CSI pod label selectors
+2026-12-19T06:17:01.1777454Z 
+2026-12-19T06:17:01.1778021Z var-naming[no-role-prefix]: Variables names from within roles should use fulfillment_trust_sync_ as a prefix. (register: _fulfillment_trust_rollout_pods)
+2026-12-19T06:17:01.1778572Z collections/ansible_collections/osac/service/roles/fulfillment_trust_sync/tasks/rollout.yaml:103:13 Task/Handler: Verify no ready Pod belongs to a prior selected CSI ReplicaSet
+2026-12-19T06:17:01.1778577Z 
+2026-12-19T06:17:01.1779040Z var-naming[no-role-prefix]: Variables names from within roles should use fulfillment_trust_sync_ as a prefix. (set_fact: _fulfillment_trust_ready_old_pods)
+2026-12-19T06:17:01.1779564Z collections/ansible_collections/osac/service/roles/fulfillment_trust_sync/tasks/rollout.yaml:113:5 Task/Handler: Record ready Pods from prior selected CSI ReplicaSets
+2026-12-19T06:17:01.1779570Z 
+2026-12-19T06:17:01.1779963Z var-naming[no-role-prefix]: Variables names from within roles should use hosted_cluster_ as a prefix. (set_fact: nodepool_definitions)
+2026-12-19T06:17:01.1780480Z collections/ansible_collections/osac/service/roles/hosted_cluster/tasks/build_nodepools.yaml:14:5 Task/Handler: Build one NodePool definition per requested NodeSet
+2026-12-19T06:17:01.1780485Z 
+2026-12-19T06:17:01.1780866Z var-naming[no-role-prefix]: Variables names from within roles should use hosted_cluster_ as a prefix. (set_fact: nodepool_prefix)
+2026-12-19T06:17:01.1781291Z collections/ansible_collections/osac/service/roles/hosted_cluster/tasks/create_hosted_cluster.yaml:148:5 Task/Handler: Set nodepool prefix
+2026-12-19T06:17:01.1781296Z 
+2026-12-19T06:17:01.1781694Z var-naming[no-role-prefix]: Variables names from within roles should use hosted_cluster_ as a prefix. (set_fact: nodepool_definitions)
+2026-12-19T06:17:01.1782161Z collections/ansible_collections/osac/service/roles/hosted_cluster/tasks/create_hosted_cluster.yaml:152:5 Task/Handler: Reset desired NodePool definitions
+2026-12-19T06:17:01.1782166Z 
+2026-12-19T06:17:01.1782591Z var-naming[no-role-prefix]: Variables names from within roles should use hosted_cluster_ as a prefix. (set_fact: hosted_control_plane_namespace)
+2026-12-19T06:17:01.1783072Z collections/ansible_collections/osac/service/roles/hosted_cluster/tasks/delete_hosted_cluster.yaml:5:5 Task/Handler: Set hosted control-plane namespace
+2026-12-19T06:17:01.1783078Z 
+2026-12-19T06:17:01.1783476Z var-naming[no-role-prefix]: Variables names from within roles should use hosted_cluster_ as a prefix. (register: cluster_machines_before)
+2026-12-19T06:17:01.1783988Z collections/ansible_collections/osac/service/roles/hosted_cluster/tasks/delete_hosted_cluster.yaml:9:13 Task/Handler: List cluster Machines before NodePool deletion
+2026-12-19T06:17:01.1784099Z 
+2026-12-19T06:17:01.1784587Z var-naming[no-role-prefix]: Variables names from within roles should use hosted_cluster_ as a prefix. (register: cluster_nodepools)
+2026-12-19T06:17:01.1785071Z collections/ansible_collections/osac/service/roles/hosted_cluster/tasks/delete_hosted_cluster.yaml:44:13 Task/Handler: List NodePools owned by this cluster
+2026-12-19T06:17:01.1785077Z 
+2026-12-19T06:17:01.1785482Z var-naming[no-role-prefix]: Variables names from within roles should use hosted_cluster_ as a prefix. (register: cluster_machines_after)
+2026-12-19T06:17:01.1785986Z collections/ansible_collections/osac/service/roles/hosted_cluster/tasks/delete_hosted_cluster.yaml:66:13 Task/Handler: List cluster Machines after NodePool deletion
+2026-12-19T06:17:01.1785991Z 
+2026-12-19T06:17:01.1786375Z var-naming[no-role-prefix]: Variables names from within roles should use hosted_cluster_ as a prefix. (register: remaining_nodepools)
+2026-12-19T06:17:01.1786893Z collections/ansible_collections/osac/service/roles/hosted_cluster/tasks/delete_hosted_cluster.yaml:101:13 Task/Handler: Wait for NodePool resources to finish deleting
+2026-12-19T06:17:01.1786898Z 
+2026-12-19T06:17:01.1787285Z var-naming[no-role-prefix]: Variables names from within roles should use hosted_cluster_ as a prefix. (register: worker_clusterorder)
+2026-12-19T06:17:01.1787923Z collections/ansible_collections/osac/service/roles/hosted_cluster/tasks/delete_hosted_cluster.yaml:113:13 Task/Handler: Wait for baremetalworker to finish deleting workers
+2026-12-19T06:17:01.1787930Z 
+2026-12-19T06:17:01.1788329Z var-naming[no-role-prefix]: Variables names from within roles should use hosted_cluster_ as a prefix. (set_fact: nodepool_definitions)
+2026-12-19T06:17:01.1788797Z collections/ansible_collections/osac/service/roles/hosted_cluster/tests/test.yml:49:9 Task/Handler: Reset definitions before independently scaling compute
+2026-12-19T06:17:02.5817539Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-19T06:17:02.5853376Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-19T06:17:02.6147915Z Removing includeIf entries pointing to credentials config files
+2026-12-19T06:17:02.6153213Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-19T06:17:02.6185881Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-19T06:17:02.6634730Z Cleaning up orphan processes

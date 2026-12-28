@@ -1,0 +1,183 @@
+﻿2026-12-24T09:37:55.4617513Z Current runner version: '2.338.2'
+2026-12-24T09:37:55.4666069Z ##[group]Runner Image Provisioner
+2026-12-24T09:37:55.4666981Z Hosted Compute Agent
+2026-12-24T09:37:55.4667697Z Version: 20261207.648
+2026-12-24T09:37:55.4668330Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+2026-12-24T09:37:55.4669152Z Build Date: 2026-12-07T12:11:09Z
+2026-12-24T09:37:55.4669899Z Worker ID: {91817976-c88d-4018-bd3b-14c1d4221bb4}
+2026-12-24T09:37:55.4671030Z Region: westus
+2026-12-24T09:38:01.4292328Z Cache Size: ~77 MB (81245681 B)
+2026-12-24T09:38:01.4354710Z [command]/usr/bin/tar -xf /home/runner/work/_temp/8477a31a-d3fe-426a-be65-26058d6b6d99/cache.tzst -P -C /home/runner/work/BrainTF/BrainTF --use-compress-program unzstd
+2026-12-24T09:38:02.4339975Z Cache restored successfully
+2026-12-24T09:38:02.4457414Z Cache restored from key: tools-cache-v5-3.2.524-v1.28.14
+2026-12-24T09:38:02.4661687Z Finished waiting for background step(s).
+2026-12-24T09:38:02.4662153Z   Setup TFLint: Succeeded
+2026-12-24T09:38:02.4662456Z   Restore Tools Cache: Succeeded
+2026-12-24T09:38:02.4662773Z   Assume AWS role: Succeeded
+2026-12-24T09:38:02.4725398Z ##[group]Run echo "Starting $TOOL_NAME analysis..."
+2026-12-24T09:38:02.4725966Z [36;1mecho "Starting $TOOL_NAME analysis..."[0m
+2026-12-24T09:38:02.4726301Z [36;1m[0m
+2026-12-24T09:38:02.4726645Z [36;1m# Derived from TOOL_NAME (e.g. TFLint -> tflint_analysis.log) so this[0m
+2026-12-24T09:38:02.4727186Z [36;1m# doesn't need its own input -- every caller already follows this pattern.[0m
+2026-12-24T09:38:02.4727716Z [36;1mLOG_NAME="$(echo "$TOOL_NAME" | tr '[:upper:]' '[:lower:]')_analysis.log"[0m
+2026-12-24T09:38:02.4728163Z [36;1mLOG_FILE_PATH="$GITHUB_WORKSPACE/${LOG_NAME}"[0m
+2026-12-24T09:38:02.4728575Z [36;1mPLAIN_TEXT_LOG="$GITHUB_WORKSPACE/plain_text_log.txt"[0m
+2026-12-24T09:38:02.4728987Z [36;1mTEMP_RESULTS_DIR="$GITHUB_WORKSPACE/result_logs"[0m
+2026-12-24T09:38:02.4729344Z [36;1mmkdir -p "$TEMP_RESULTS_DIR"[0m
+2026-12-24T09:38:02.4729714Z [36;1mecho "REPO_NAME=${GITHUB_REPOSITORY##*/}" >> "$GITHUB_ENV"[0m
+2026-12-24T09:38:02.4730266Z [36;1m[0m
+2026-12-24T09:38:02.4730805Z [36;1m# One-off tool setup that must run before the loop (e.g. `tflint --init`),[0m
+2026-12-24T09:38:02.4731233Z [36;1m# not per directory.[0m
+2026-12-24T09:38:02.4731512Z [36;1mif [[ -n "$PRE_COMMAND" ]]; then[0m
+2026-12-24T09:38:02.4731987Z [36;1m  eval "$PRE_COMMAND" || { echo -e "\033[31mFailed to initialize $TOOL_NAME.\033[0m"; exit 1; }[0m
+2026-12-24T09:38:02.4732441Z [36;1mfi[0m
+2026-12-24T09:38:02.4732643Z [36;1m[0m
+2026-12-24T09:38:02.4732841Z [36;1mMAX_EXIT_CODE=0[0m
+2026-12-24T09:38:02.4733193Z [36;1mIFS=',' read -r -a DIRS <<< "$(echo "$WORK_DIRS" | tr -d ' ')"[0m
+2026-12-24T09:38:02.4733593Z [36;1mfor dir in "${DIRS[@]}"; do[0m
+2026-12-24T09:38:02.4733989Z [36;1m  echo -e "\033[34mRunning $TOOL_NAME analysis in directory: $dir\n\033[0m"[0m
+2026-12-24T09:38:02.4734500Z [36;1m  TEMP_RESULT_FILE="${TEMP_RESULTS_DIR}/results_cli_${dir//\//_}.txt"[0m
+2026-12-24T09:38:02.4734875Z [36;1m[0m
+2026-12-24T09:38:02.4735101Z [36;1m  CURRENT_EXIT_CODE=0[0m
+2026-12-24T09:38:02.4735538Z [36;1m  eval "$SCANNER_COMMAND" 2>&1 | tee "$TEMP_RESULT_FILE" || CURRENT_EXIT_CODE=${PIPESTATUS[0]}[0m
+2026-12-24T09:38:02.4735988Z [36;1m[0m
+2026-12-24T09:38:02.4736234Z [36;1m  if [[ $CURRENT_EXIT_CODE -gt 0 ]]; then[0m
+2026-12-24T09:38:02.4736690Z [36;1m    echo -e "Running $TOOL_NAME analysis in directory: $dir\n" >> "${LOG_FILE_PATH}"[0m
+2026-12-24T09:38:02.4737276Z [36;1m    # Strip ANSI color codes before writing to the log that gets posted/uploaded.[0m
+2026-12-24T09:38:02.4737811Z [36;1m    sed -r 's/\x1B\[[0-9;]*[mK]//g' "$TEMP_RESULT_FILE" >> "${LOG_FILE_PATH}"[0m
+2026-12-24T09:38:02.4738338Z [36;1m    [[ $CURRENT_EXIT_CODE -gt $MAX_EXIT_CODE ]] && MAX_EXIT_CODE=$CURRENT_EXIT_CODE[0m
+2026-12-24T09:38:02.4738760Z [36;1m  else[0m
+2026-12-24T09:38:02.4739186Z [36;1m    echo -e "\033[32mNo issues were found during $TOOL_NAME analysis in the directory: $dir.\033[0m"[0m
+2026-12-24T09:38:02.4739661Z [36;1m  fi[0m
+2026-12-24T09:38:02.4739867Z [36;1mdone[0m
+2026-12-24T09:38:02.4740073Z [36;1m[0m
+2026-12-24T09:38:02.4740287Z [36;1mEXIT_CODE=$MAX_EXIT_CODE[0m
+2026-12-24T09:38:02.4740656Z [36;1m[0m
+2026-12-24T09:38:02.4740978Z [36;1mif [[ -f "$LOG_FILE_PATH" && -s "$LOG_FILE_PATH" && $EXIT_CODE -gt 0 ]]; then[0m
+2026-12-24T09:38:02.4741420Z [36;1m  cat "$LOG_FILE_PATH" >> "$PLAIN_TEXT_LOG"[0m
+2026-12-24T09:38:02.4741783Z [36;1m  if [[ "$AI_HANDLER_CREATE" == "true" ]]; then[0m
+2026-12-24T09:38:02.4742386Z [36;1m    echo -e "\033[31mLog file contains errors.\033[0m \033[34mProceeding with posting the comment with the log text.\033[0m"[0m
+2026-12-24T09:38:02.4742944Z [36;1m    ACTION="both"[0m
+2026-12-24T09:38:02.4743195Z [36;1m  else[0m
+2026-12-24T09:38:02.4743731Z [36;1m    echo -e "\033[33mLog file contains errors, but AI handler is disabled.\033[0m \033[34mProceeding with posting the log text only.\033[0m"[0m
+2026-12-24T09:38:02.4744323Z [36;1m    ACTION="post"[0m
+2026-12-24T09:38:02.4744566Z [36;1m  fi[0m
+2026-12-24T09:38:02.4744948Z [36;1melse[0m
+2026-12-24T09:38:02.4745347Z [36;1m  echo -e "\033[32mLog file is empty. No issues were found during $TOOL_NAME analysis.\033[0m"[0m
+2026-12-24T09:38:02.4745979Z [36;1m  echo "$TOOL_NAME analysis was successful. No issues were found." > "$PLAIN_TEXT_LOG"[0m
+2026-12-24T09:38:02.4746431Z [36;1m  ACTION="post"[0m
+2026-12-24T09:38:02.4746676Z [36;1mfi[0m
+2026-12-24T09:38:02.4746878Z [36;1m[0m
+2026-12-24T09:38:02.4747091Z [36;1mPR_NUMBER="107"[0m
+2026-12-24T09:38:02.4747324Z [36;1m[0m
+2026-12-24T09:38:02.4747674Z [36;1m# Pre-existing script, unchanged by this refactor -- upload the log to S3[0m
+2026-12-24T09:38:02.4748206Z [36;1m# and post the PR comment. Arguments are positional, so order matters.[0m
+2026-12-24T09:38:02.4748696Z [36;1mbash "$GITHUB_WORKSPACE/scripts/upload_and_comment.sh" \[0m
+2026-12-24T09:38:02.4749135Z [36;1m  "$VCS_PROVIDER" \[0m
+2026-12-24T09:38:02.4749408Z [36;1m  "$ACTION" \[0m
+2026-12-24T09:38:02.4749657Z [36;1m  "$LOG_FILE_PATH" \[0m
+2026-12-24T09:38:02.4750044Z [36;1m  "$LOG_NAME" \[0m
+2026-12-24T09:38:02.4750288Z [36;1m  "$AWS_S3_BUCKET" \[0m
+2026-12-24T09:38:02.4750852Z [36;1m  "$GITHUB_REPOSITORY" \[0m
+2026-12-24T09:38:02.4751163Z [36;1m  "$GITHUB_REPOSITORY_OWNER" \[0m
+2026-12-24T09:38:02.4751458Z [36;1m  "$GITHUB_HEAD_REF" \[0m
+2026-12-24T09:38:02.4751726Z [36;1m  "$SOURCE_SHA" \[0m
+2026-12-24T09:38:02.4751975Z [36;1m  "$JOB_TOKEN" \[0m
+2026-12-24T09:38:02.4752217Z [36;1m  "$GITHUB_REF" \[0m
+2026-12-24T09:38:02.4752462Z [36;1m  "$GITHUB_RUN_ID" \[0m
+2026-12-24T09:38:02.4752715Z [36;1m  "$PR_NUMBER" \[0m
+2026-12-24T09:38:02.4752957Z [36;1m  "$OIDC_ROLE_ARN" \[0m
+2026-12-24T09:38:02.4753204Z [36;1m  "$TOOL_NAME" \[0m
+2026-12-24T09:38:02.4753460Z [36;1m  "$PLAIN_TEXT_LOG" \[0m
+2026-12-24T09:38:02.4753717Z [36;1m  "$GITHUB_RUN_URL"[0m
+2026-12-24T09:38:02.4753966Z [36;1m[0m
+2026-12-24T09:38:02.4754185Z [36;1mif [[ $EXIT_CODE -ne 0 ]]; then[0m
+2026-12-24T09:38:02.4754644Z [36;1m  echo -e "\033[31m$TOOL_NAME analysis completed with errors. Failing the job.\033[0m"[0m
+2026-12-24T09:38:02.4755092Z [36;1m  exit $EXIT_CODE[0m
+2026-12-24T09:38:02.4755331Z [36;1mfi[0m
+2026-12-24T09:38:02.4796849Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-24T09:38:02.4797247Z env:
+2026-12-24T09:38:02.4797476Z   AWS_DEFAULT_REGION: eu-central-1
+2026-12-24T09:38:02.4797777Z   AWS_REGION: eu-central-1
+2026-12-24T09:38:02.4798275Z   AWS_ACCESS_KEY_ID: ***
+2026-12-24T09:38:02.4798663Z   AWS_SECRET_ACCESS_KEY: ***
+2026-12-24T09:38:02.4804825Z   AWS_SESSION_TOKEN: ***
+2026-12-24T09:38:02.4805102Z   TOOL_NAME: TFLint
+2026-12-24T09:38:02.4805340Z   WORK_DIRS: demo/broken
+2026-12-24T09:38:02.4805604Z   SCANNER_COMMAND: tflint --chdir="$dir"
+2026-12-24T09:38:02.4806000Z   PRE_COMMAND: tflint --init --config "$GITHUB_WORKSPACE/.tflint.hcl"
+2026-12-24T09:38:02.4806425Z   SOURCE_SHA: 7de5540bfe0326fe54020849aed12d9df53befdc
+2026-12-24T09:38:02.4806862Z   AWS_S3_BUCKET: ai-handler-artifacts-bucket-braintf-eu-central-1/logs
+2026-12-24T09:38:02.4807332Z   VCS_API_ENDPOINT: https://api.github.com
+2026-12-24T09:38:02.4807769Z   OIDC_ROLE_ARN: arn:aws:iam::123408385862:role/BrainTF-oidc-github-eu-central-1-role
+2026-12-24T09:38:02.4808511Z   JOB_TOKEN: ***
+2026-12-24T09:38:02.4808751Z   VCS_PROVIDER: github
+2026-12-24T09:38:02.4809003Z   AI_HANDLER_CREATE: true
+2026-12-24T09:38:02.4809387Z   GITHUB_RUN_URL: https://github.com/epmc-poc/BrainTF/actions/runs/51557167468
+2026-12-24T09:38:02.4809803Z ##[endgroup]
+2026-12-24T09:38:02.4893767Z Starting TFLint analysis...
+2026-12-24T09:38:02.5124949Z Installing "terraform" plugin...
+2026-12-24T09:38:04.4759909Z Installed "terraform" (source: github.com/terraform-linters/tflint-ruleset-terraform, version: 0.14.1)
+2026-12-24T09:38:04.4761704Z Installing "aws" plugin...
+2026-12-24T09:38:06.2474975Z Installed "aws" (source: github.com/terraform-linters/tflint-ruleset-aws, version: 0.47.0)
+2026-12-24T09:38:06.2558334Z [34mRunning TFLint analysis in directory: demo/broken
+2026-12-24T09:38:06.2558930Z [0m
+2026-12-24T09:38:06.3027525Z 2 issue(s) found:
+2026-12-24T09:38:06.3027888Z 
+2026-12-24T09:38:06.3028483Z Warning: terraform "required_version" attribute is required (terraform_required_version)
+2026-12-24T09:38:06.3029097Z 
+2026-12-24T09:38:06.3029326Z   on demo/broken/backend.tf line 1:
+2026-12-24T09:38:06.3029798Z    1: terraform {
+2026-12-24T09:38:06.3030028Z 
+2026-12-24T09:38:06.3031097Z Reference: https://github.com/terraform-linters/tflint-ruleset-terraform/blob/v0.14.1/docs/rules/terraform_required_version.md
+2026-12-24T09:38:06.3031980Z 
+2026-12-24T09:38:06.3032671Z Warning: Missing version constraint for provider "aws" in `required_providers` (terraform_required_providers)
+2026-12-24T09:38:06.3033428Z 
+2026-12-24T09:38:06.3033691Z   on demo/broken/validate.tf line 1:
+2026-12-24T09:38:06.3034301Z    1: resource "aws_s3_bucket" "demo_validate" {
+2026-12-24T09:38:06.3034700Z 
+2026-12-24T09:38:06.3035609Z Reference: https://github.com/terraform-linters/tflint-ruleset-terraform/blob/v0.14.1/docs/rules/terraform_required_providers.md
+2026-12-24T09:38:06.3037186Z 
+2026-12-24T09:38:06.3111948Z [31mLog file contains errors.[0m [34mProceeding with posting the comment with the log text.[0m
+2026-12-24T09:38:06.8473951Z [34mUploading tflint_analysis.log to S3 bucket ai-handler-artifacts-bucket-braintf-eu-central-1/logs in folder 107...[0m
+2026-12-24T09:38:11.4254396Z Completed 671 Bytes/671 Bytes (1.1 KiB/s) with 1 file(s) remaining
+2026-12-24T09:38:11.4256084Z upload: ./tflint_analysis.log to s3://ai-handler-artifacts-bucket-braintf-eu-central-1/logs/107/tflint_analysis.log
+2026-12-24T09:38:11.5294446Z [34mLog uploaded to S3 successfully.[0m
+2026-12-24T09:38:11.5337046Z [34mPosting job comment to GitHub PR 107...[0m
+2026-12-24T09:38:12.2666652Z [32mComment posted to github successfully.[0m
+2026-12-24T09:38:12.2669435Z [31mTFLint analysis completed with errors. Failing the job.[0m
+2026-12-24T09:38:12.2686585Z ##[error]Process completed with exit code 1.
+2026-12-24T09:38:12.2881278Z Post job cleanup.
+2026-12-24T09:38:12.3733110Z Post job cleanup.
+2026-12-24T09:38:12.4687921Z [command]/usr/bin/git version
+2026-12-24T09:38:12.4734990Z git version 2.56.1
+2026-12-24T09:38:12.4782412Z Temporarily overriding HOME='/home/runner/work/_temp/d7e96b09-1bd9-49aa-b6e6-3450630f57d1' before making global git config changes
+2026-12-24T09:38:12.4784709Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-24T09:38:12.4788326Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/BrainTF/BrainTF
+2026-12-24T09:38:12.4829613Z Removing SSH command configuration
+2026-12-24T09:38:12.4839057Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-24T09:38:12.4881808Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-24T09:38:12.5222817Z Removing HTTP extra header
+2026-12-24T09:38:12.5228630Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-24T09:38:12.5289712Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-24T09:38:12.5633108Z Removing includeIf entries pointing to credentials config files
+2026-12-24T09:38:12.5639681Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-24T09:38:12.5693461Z includeif.gitdir:/home/runner/work/BrainTF/BrainTF/.git.path
+2026-12-24T09:38:12.5694576Z includeif.gitdir:/home/runner/work/BrainTF/BrainTF/.git/worktrees/*.path
+2026-12-24T09:38:12.5695567Z includeif.gitdir:/github/workspace/.git.path
+2026-12-24T09:38:12.5696376Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-24T09:38:12.5699289Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/BrainTF/BrainTF/.git.path
+2026-12-24T09:38:12.5748437Z /home/runner/work/_temp/git-credentials-70771ac6-bb77-4e03-bbac-194b542136bb.config
+2026-12-24T09:38:12.5772142Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/BrainTF/BrainTF/.git.path /home/runner/work/_temp/git-credentials-70771ac6-bb77-4e03-bbac-194b542136bb.config
+2026-12-24T09:38:12.5824793Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/BrainTF/BrainTF/.git/worktrees/*.path
+2026-12-24T09:38:12.5852326Z /home/runner/work/_temp/git-credentials-70771ac6-bb77-4e03-bbac-194b542136bb.config
+2026-12-24T09:38:12.5873491Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/BrainTF/BrainTF/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-70771ac6-bb77-4e03-bbac-194b542136bb.config
+2026-12-24T09:38:12.5906939Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+2026-12-24T09:38:12.5935248Z /github/runner_temp/git-credentials-70771ac6-bb77-4e03-bbac-194b542136bb.config
+2026-12-24T09:38:12.5945784Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-70771ac6-bb77-4e03-bbac-194b542136bb.config
+2026-12-24T09:38:12.5987968Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-24T09:38:12.6022402Z /github/runner_temp/git-credentials-70771ac6-bb77-4e03-bbac-194b542136bb.config
+2026-12-24T09:38:12.6064371Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-70771ac6-bb77-4e03-bbac-194b542136bb.config
+2026-12-24T09:38:12.6107043Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-24T09:38:12.6412455Z Removing credentials config '/home/runner/work/_temp/git-credentials-70771ac6-bb77-4e03-bbac-194b542136bb.config'
+2026-12-24T09:38:12.6578820Z Cleaning up orphan processes

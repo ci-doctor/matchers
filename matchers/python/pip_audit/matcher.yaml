@@ -1,0 +1,14 @@
+schema: 1
+id: pip_audit
+role: gate
+description: >-
+  pip-audit failing the job because an installed Python package has a published advisory. No code
+  or test broke - upgrade the named package to one of its fix versions.
+tags: [python, security, deps]
+match:
+  all:
+    - regex: '^Found \d+ known vulnerabilit(y|ies)\b.* in \d+ packages?$'
+    - followed_by: {regex: '^\|? ?Name +\|? ?Version +\|? ?ID\b', within: 4}
+window:
+  while: {regex: '^(\|? ?Name +\|? ?Version |[-| ]+$|\|? ?[\w.-]+ +\|? ?\d\S* +\|? ?[A-Z]+-[\w-]+)'}
+  max_lines: 300

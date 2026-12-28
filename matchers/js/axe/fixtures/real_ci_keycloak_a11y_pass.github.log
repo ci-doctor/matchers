@@ -1,0 +1,433 @@
+﻿2026-12-24T04:31:40.7645681Z Current runner version: '2.338.2'
+2026-12-24T04:31:40.7662336Z ##[group]Runner Image Provisioner
+2026-12-24T04:31:40.7662889Z Hosted Compute Agent
+2026-12-24T04:31:40.7663326Z Version: 20261207.648
+2026-12-24T04:31:40.7663704Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+2026-12-24T04:31:40.7664155Z Build Date: 2026-12-07T12:11:09Z
+2026-12-24T04:31:40.7664572Z Worker ID: {66ebf766-a76a-4156-a42e-3837486190cc}
+2026-12-24T04:31:40.7665017Z Region: centralus
+2026-12-24T04:31:41.6059435Z ##[group]Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+2026-12-24T04:31:41.6059944Z with:
+2026-12-24T04:31:41.6060185Z   repository: keycloak/keycloak
+2026-12-24T04:31:41.6062458Z   token: ***
+2026-12-24T04:31:41.6062698Z   ssh-strict: true
+2026-12-24T04:31:41.6062942Z   ssh-user: git
+2026-12-24T04:31:41.6066417Z ##[endgroup]
+2026-12-24T04:31:44.4541629Z ##[group]Run ./.github/actions/pnpm-setup
+2026-12-24T04:31:44.4541853Z env:
+2026-12-24T04:31:44.4542007Z   WORKSPACE: @keycloak/keycloak-admin-ui
+2026-12-24T04:31:44.4542185Z ##[endgroup]
+2026-12-24T04:31:44.4578649Z ##[start-action display=Get Node.js version;id=__self.node-version]
+2026-12-24T04:31:44.4606731Z ##[group]Run echo "version=$(grep '<node.version>' js/pom.xml | cut -d '>' -f 2 | cut -d '<' -f 1 | cut -c 2-)" >> $GITHUB_OUTPUT
+2026-12-24T04:31:44.4607210Z [36;1mecho "version=$(grep '<node.version>' js/pom.xml | cut -d '>' -f 2 | cut -d '<' -f 1 | cut -c 2-)" >> $GITHUB_OUTPUT[0m
+2026-12-24T04:31:44.4638644Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-24T04:31:44.4638894Z env:
+2026-12-24T04:31:44.4639051Z   WORKSPACE: @keycloak/keycloak-admin-ui
+2026-12-24T04:31:44.4639231Z ##[endgroup]
+2026-12-24T04:31:44.4759002Z ##[end-action id=__self.node-version;outcome=success;conclusion=success;duration_ms=17]
+2026-12-24T04:31:44.4762142Z ##[start-action display=Set up Node.js;id=__self.__actions_setup-node]
+2026-12-24T04:31:44.4812474Z ##[group]Run actions/setup-node@820762786026740c76f36085b0efc47a31fe5020
+2026-12-24T04:31:44.4812723Z with:
+2026-12-24T04:31:44.4812883Z   node-version: 24.22.2
+2026-12-24T04:31:44.4813044Z   check-latest: false
+2026-12-24T04:31:44.4814769Z   token: ***
+2026-12-24T04:31:44.4814921Z   package-manager-cache: true
+2026-12-24T04:31:44.4815567Z ##[endgroup]
+2026-12-24T04:31:48.1419166Z ##[end-action id=__self.__actions_setup-node;outcome=success;conclusion=success;duration_ms=3665]
+2026-12-24T04:31:48.1422072Z ##[start-action display=Setup Corepack;id=__self.__self]
+2026-12-24T04:31:48.3335971Z ##[group]Run ./.github/actions/corepack-setup
+2026-12-24T04:31:48.3336173Z env:
+2026-12-24T04:31:48.3336302Z   WORKSPACE: @keycloak/keycloak-admin-ui
+2026-12-24T04:31:48.3336455Z ##[endgroup]
+2026-12-24T04:31:48.3340363Z ##[start-action display=Enable Corepack;id=__self.__self.__run]
+2026-12-24T04:31:48.3357201Z ##[group]Run corepack enable
+2026-12-24T04:31:48.3357366Z [36;1mcorepack enable[0m
+2026-12-24T04:31:48.3391568Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-24T04:31:48.3391761Z env:
+2026-12-24T04:31:48.3391893Z   WORKSPACE: @keycloak/keycloak-admin-ui
+2026-12-24T04:31:48.3392051Z ##[endgroup]
+2026-12-24T04:31:48.3873316Z ##[end-action id=__self.__self.__run;outcome=success;conclusion=success;duration_ms=53]
+2026-12-24T04:31:48.3875561Z ##[start-action display=Generate key for tools cache;id=__self.__self.cache-key]
+2026-12-24T04:31:48.3895922Z ##[group]Run echo "key=corepack-tools-$(jq -r '.packageManager' package.json)" >> $GITHUB_OUTPUT
+2026-12-24T04:31:48.3896287Z [36;1mecho "key=corepack-tools-$(jq -r '.packageManager' package.json)" >> $GITHUB_OUTPUT[0m
+2026-12-24T04:31:48.3928310Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-24T04:31:48.3928538Z env:
+2026-12-24T04:31:48.3928675Z   WORKSPACE: @keycloak/keycloak-admin-ui
+2026-12-24T04:31:48.3928833Z ##[endgroup]
+2026-12-24T04:31:48.4004702Z ##[end-action id=__self.__self.cache-key;outcome=success;conclusion=success;duration_ms=12]
+2026-12-24T04:31:48.4006183Z ##[start-action display=Cache Corepack tools;id=__self.__self.cache]
+2026-12-24T04:31:48.4085820Z ##[group]Run actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+2026-12-24T04:31:48.4086029Z with:
+2026-12-24T04:31:48.4086156Z   path: ./js/corepack.tgz
+2026-12-24T04:31:48.4086320Z   key: Linux-corepack-tools-pnpm@11.1.1
+2026-12-24T04:31:48.4086485Z   enableCrossOsArchive: false
+2026-12-24T04:31:48.4086632Z   fail-on-cache-miss: false
+2026-12-24T04:31:48.4087306Z ##[endgroup]
+2026-12-24T04:31:49.3106427Z ##[end-action id=__self.__self.cache;outcome=success;conclusion=success;duration_ms=909]
+2026-12-24T04:31:49.3108571Z ##[start-action display=Install Corepack tools from cache;id=__self.__self.__run_2]
+2026-12-24T04:31:49.3125828Z ##[group]Run corepack install -g --cache-only ./corepack.tgz
+2026-12-24T04:31:49.3126080Z [36;1mcorepack install -g --cache-only ./corepack.tgz[0m
+2026-12-24T04:31:49.3155581Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-24T04:31:49.3155770Z env:
+2026-12-24T04:31:49.3155898Z   WORKSPACE: @keycloak/keycloak-admin-ui
+2026-12-24T04:31:49.3156059Z ##[endgroup]
+2026-12-24T04:31:49.7011129Z ##[end-action id=__self.__self.__run_2;outcome=success;conclusion=success;duration_ms=390]
+2026-12-24T04:31:49.7013091Z ##[start-action display=Package Corepack tools;id=__self.__self.__run_3]
+2026-12-24T04:31:49.7021019Z ##[end-action id=__self.__self.__run_3;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-12-24T04:31:49.7029269Z ##[end-action id=__self.__self;outcome=success;conclusion=success;duration_ms=1560]
+2026-12-24T04:31:49.7030949Z ##[start-action display=PNPM store cache;id=__self.__self_2]
+2026-12-24T04:31:50.0312942Z ##[group]Run ./.github/actions/pnpm-store-cache
+2026-12-24T04:31:50.0313128Z env:
+2026-12-24T04:31:50.0313258Z   WORKSPACE: @keycloak/keycloak-admin-ui
+2026-12-24T04:31:50.0313416Z ##[endgroup]
+2026-12-24T04:31:50.0316785Z ##[start-action display=Key for weekly rotation of cache;id=__self.__self_2.weekly-cache-key]
+2026-12-24T04:31:50.0328693Z ##[group]Run echo "key=pnpm-store-`date -u "+%Y-%U"`" >> $GITHUB_OUTPUT
+2026-12-24T04:31:50.0328971Z [36;1mecho "key=pnpm-store-`date -u "+%Y-%U"`" >> $GITHUB_OUTPUT[0m
+2026-12-24T04:31:50.0357346Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-24T04:31:50.0357535Z env:
+2026-12-24T04:31:50.0357668Z   WORKSPACE: @keycloak/keycloak-admin-ui
+2026-12-24T04:31:50.0357950Z ##[endgroup]
+2026-12-24T04:31:50.0430266Z ##[end-action id=__self.__self_2.weekly-cache-key;outcome=success;conclusion=success;duration_ms=11]
+2026-12-24T04:31:50.0431847Z ##[start-action display=Cache PNPM store;id=__self.__self_2.__actions_cache]
+2026-12-24T04:31:50.0454622Z ##[group]Run actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+2026-12-24T04:31:50.0454823Z with:
+2026-12-24T04:31:50.0455021Z   path: ~/.local/share/pnpm/store
+~/AppData/Local/pnpm/store
+~/Library/pnpm/store
+
+2026-12-24T04:31:50.0456443Z ##[endgroup]
+2026-12-24T04:31:53.8777219Z ##[end-action id=__self.__self_2.__actions_cache;outcome=success;conclusion=success;duration_ms=3834]
+2026-12-24T04:31:53.8779270Z ##[start-action display=Get Kiota version;id=__self.__self_2.kiota-version]
+2026-12-24T04:31:53.9526443Z ##[group]Run echo "version=$(grep -o '"KIOTA_VERSION": "[^"]*"' js/libs/keycloak-admin-client/package.json | cut -d '"' -f 4)" >> $GITHUB_OUTPUT
+2026-12-24T04:31:53.9527370Z [36;1mecho "version=$(grep -o '"KIOTA_VERSION": "[^"]*"' js/libs/keycloak-admin-client/package.json | cut -d '"' -f 4)" >> $GITHUB_OUTPUT[0m
+2026-12-24T04:31:53.9557916Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-24T04:31:53.9558106Z env:
+2026-12-24T04:31:53.9558244Z   WORKSPACE: @keycloak/keycloak-admin-ui
+2026-12-24T04:31:53.9558407Z ##[endgroup]
+2026-12-24T04:31:54.0778660Z ##[end-action id=__self.__self_2.kiota-version;outcome=success;conclusion=success;duration_ms=199]
+2026-12-24T04:31:54.0781004Z ##[start-action display=Cache Kiota binary;id=__self.__self_2.__actions_cache_2]
+2026-12-24T04:31:54.1918937Z ##[group]Run actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+2026-12-24T04:31:54.1919147Z with:
+2026-12-24T04:31:54.1919284Z   path: js/libs/keycloak-admin-client/.kiota
+2026-12-24T04:31:54.1919453Z   key: Linux-kiota-v1.32.4
+2026-12-24T04:31:54.1919605Z   enableCrossOsArchive: false
+2026-12-24T04:31:54.1919764Z   fail-on-cache-miss: false
+2026-12-24T04:31:54.1920626Z ##[endgroup]
+2026-12-24T04:31:55.5421419Z ##[end-action id=__self.__self_2.__actions_cache_2;outcome=success;conclusion=success;duration_ms=1463]
+2026-12-24T04:31:55.5423991Z ##[start-action display=Set up Wireit GitHub Actions caching;id=__self.__self_2.__google_wireit]
+2026-12-24T04:31:55.5598054Z ##[group]Run google/wireit@9d7c2e5346f8ef1b1ab6014c4e96c74e234f7ed5
+2026-12-24T04:31:55.5598278Z env:
+2026-12-24T04:31:55.5598568Z   WORKSPACE: @keycloak/keycloak-admin-ui
+2026-12-24T04:31:55.5598741Z ##[endgroup]
+2026-12-24T04:31:55.6929120Z ##[end-action id=__self.__self_2.__google_wireit;outcome=success;conclusion=success;duration_ms=150]
+2026-12-24T04:31:55.6932171Z ##[end-action id=__self.__self_2;outcome=success;conclusion=success;duration_ms=5990]
+2026-12-24T04:31:55.6933882Z ##[start-action display=Install dependencies;id=__self.__run]
+2026-12-24T04:31:55.6988556Z ##[group]Run pnpm install --prefer-offline --frozen-lockfile
+2026-12-24T04:31:55.6988831Z [36;1mpnpm install --prefer-offline --frozen-lockfile[0m
+2026-12-24T04:31:55.7019123Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-24T04:31:55.7019320Z env:
+2026-12-24T04:31:55.7019466Z   WORKSPACE: @keycloak/keycloak-admin-ui
+2026-12-24T04:31:55.7019638Z   WIREIT_CACHE: github
+2026-12-24T04:31:55.7019970Z ##[endgroup]
+2026-12-24T04:31:59.4285998Z ##[end-action id=__self.__run;outcome=success;conclusion=success;duration_ms=3735]
+2026-12-24T04:31:59.4334356Z ##[group]Run actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c
+2026-12-24T04:31:59.4334741Z with:
+2026-12-24T04:31:59.4334924Z   name: keycloak
+2026-12-24T04:31:59.4335132Z   merge-multiple: false
+2026-12-24T04:31:59.4335350Z   repository: keycloak/keycloak
+2026-12-24T04:31:59.4335608Z   run-id: 51509150828
+2026-12-24T04:31:59.4337173Z ##[endgroup]
+2026-12-24T04:32:04.2507691Z ##[group]Run ./.github/actions/java-setup
+2026-12-24T04:32:04.2507878Z with:
+2026-12-24T04:32:04.2508013Z   distribution: temurin
+2026-12-24T04:32:04.2508160Z   java-version: 25
+2026-12-24T04:32:04.2508290Z env:
+2026-12-24T04:32:04.2508430Z   WORKSPACE: @keycloak/keycloak-admin-ui
+2026-12-24T04:32:04.2508929Z ##[endgroup]
+2026-12-24T04:32:04.2511337Z ##[start-action display=Setup Java;id=__self_2.setup-java]
+2026-12-24T04:32:04.2569081Z ##[group]Run actions/setup-java@de7274f081f381c8f8158605e0321c36c376e2e6
+2026-12-24T04:32:04.2569300Z with:
+2026-12-24T04:32:04.2569456Z   distribution: temurin
+2026-12-24T04:32:04.2569602Z   java-version: 25
+2026-12-24T04:32:04.2569732Z   java-package: jdk
+2026-12-24T04:32:04.2569865Z   check-latest: false
+2026-12-24T04:32:04.2574206Z ##[endgroup]
+2026-12-24T04:32:04.3188967Z ##[end-action id=__self_2.setup-java;outcome=success;conclusion=success;duration_ms=67]
+2026-12-24T04:32:04.3190864Z ##[start-action display=Configure Maven for CI;id=__self_2.__run]
+2026-12-24T04:32:04.3204449Z ##[group]Run # -B: batch mode, -nsu: don't check for snapshot updates
+2026-12-24T04:32:04.3204754Z [36;1m# -B: batch mode, -nsu: don't check for snapshot updates[0m
+2026-12-24T04:32:04.3204967Z [36;1margs="-B -nsu"[0m
+2026-12-24T04:32:04.3205254Z [36;1m# HTTP transport settings for Maven Resolver 1.9.x (Maven 3.9.x); Maven 4 uses aether.transport.http.* instead.[0m
+2026-12-24T04:32:04.3205795Z [36;1m# Drop pooled connections after 25 seconds (default: 300), as GitHub runners kept reusing connections that were already closed (https://github.com/keycloak/keycloak/pull/22946).[0m
+2026-12-24T04:32:04.3206259Z [36;1margs="$args -Daether.connector.http.connectionMaxTtl=25"[0m
+2026-12-24T04:32:04.3241627Z ##[endgroup]
+2026-12-24T04:32:04.3292522Z ##[end-action id=__self_2.__run;outcome=success;conclusion=success;duration_ms=10]
+2026-12-24T04:32:04.3310814Z ##[group]Run tar xfvz keycloak-999.0.0-SNAPSHOT.tar.gz
+2026-12-24T04:32:04.3311063Z [36;1mtar xfvz keycloak-999.0.0-SNAPSHOT.tar.gz[0m
+2026-12-24T04:32:04.3311738Z [36;1mkeycloak-999.0.0-SNAPSHOT/bin/kc.sh start-dev --features=admin-fine-grained-authz:v2,transient-users,spiffe,oid4vc-vci,oid4vc-mdoc,oid4vc-vp,kubernetes-service-accounts,jwt-authorization-grant,workflows,ssf,resource-indicators &> ~/server.log &[0m
+2026-12-24T04:32:04.3338277Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-24T04:32:04.3338479Z env:
+2026-12-24T04:32:04.3338620Z   WORKSPACE: @keycloak/keycloak-admin-ui
+2026-12-24T04:32:04.3341317Z ##[endgroup]
+2026-12-24T04:32:04.8640232Z ##[group]Run ./.github/actions/playwright-setup
+2026-12-24T04:32:04.8640681Z with:
+2026-12-24T04:32:04.8640888Z   workspace: @keycloak/keycloak-admin-ui
+2026-12-24T04:32:04.8641136Z   browser: chromium
+2026-12-24T04:32:04.8641332Z env:
+2026-12-24T04:32:04.8641533Z   WORKSPACE: @keycloak/keycloak-admin-ui
+2026-12-24T04:32:04.8643648Z ##[endgroup]
+2026-12-24T04:32:04.8645866Z ##[start-action display=Install Playwright browser;id=__self_3.__run]
+2026-12-24T04:32:04.8658366Z ##[group]Run pnpm --fail-if-no-match --filter @keycloak/keycloak-admin-ui exec playwright install --with-deps chromium
+2026-12-24T04:32:04.8658827Z [36;1mpnpm --fail-if-no-match --filter @keycloak/keycloak-admin-ui exec playwright install --with-deps chromium[0m
+2026-12-24T04:32:04.8690098Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-24T04:32:04.8690298Z env:
+2026-12-24T04:32:04.8690595Z   WORKSPACE: @keycloak/keycloak-admin-ui
+2026-12-24T04:32:04.8690793Z   WIREIT_CACHE: github
+2026-12-24T04:32:04.8692394Z ##[endgroup]
+2026-12-24T04:32:26.7996179Z ##[end-action id=__self_3.__run;outcome=success;conclusion=success;duration_ms=21934]
+2026-12-24T04:32:26.8019560Z ##[group]Run curl --connect-timeout 5 --max-time 10 --retry 10 --retry-all-errors --retry-delay 10 --retry-max-time 120 -s -o /dev/null http://127.0.0.1:8080
+2026-12-24T04:32:26.8020224Z [36;1mcurl --connect-timeout 5 --max-time 10 --retry 10 --retry-all-errors --retry-delay 10 --retry-max-time 120 -s -o /dev/null http://127.0.0.1:8080[0m
+2026-12-24T04:32:26.8051824Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-24T04:32:26.8052040Z env:
+2026-12-24T04:32:26.8052186Z   WORKSPACE: @keycloak/keycloak-admin-ui
+2026-12-24T04:32:26.8052364Z   WIREIT_CACHE: github
+2026-12-24T04:32:26.8052520Z   WIREIT_CACHE_GITHUB_CUSTODIAN_PORT: 51888
+2026-12-24T04:32:26.8052758Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/25.0.5-2/x64
+2026-12-24T04:32:26.8053044Z   JAVA_HOME_25_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/25.0.5-2/x64
+2026-12-24T04:32:26.8053594Z   MAVEN_ARGS: -B -nsu -Daether.connector.http.connectionMaxTtl=25 -Daether.connector.http.retryHandler.count=5 -Daether.connector.http.retryHandler.serviceUnavailable=429,502,503,504
+2026-12-24T04:32:26.8054049Z ##[endgroup]
+2026-12-24T04:32:26.8972307Z ##[group]Run pnpm --fail-if-no-match --filter @keycloak/keycloak-admin-ui test:integration -- --project=chromium
+2026-12-24T04:32:26.8973046Z [36;1mpnpm --fail-if-no-match --filter @keycloak/keycloak-admin-ui test:integration -- --project=chromium[0m
+2026-12-24T04:32:26.9005780Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-24T04:32:26.9005986Z env:
+2026-12-24T04:32:26.9006136Z   WORKSPACE: @keycloak/keycloak-admin-ui
+2026-12-24T04:32:26.9006310Z   WIREIT_CACHE: github
+2026-12-24T04:32:26.9006464Z   WIREIT_CACHE_GITHUB_CUSTODIAN_PORT: 51888
+2026-12-24T04:32:26.9006705Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/25.0.5-2/x64
+2026-12-24T04:32:26.9006990Z   JAVA_HOME_25_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/25.0.5-2/x64
+2026-12-24T04:32:26.9007496Z   MAVEN_ARGS: -B -nsu -Daether.connector.http.connectionMaxTtl=25 -Daether.connector.http.retryHandler.count=5 -Daether.connector.http.retryHandler.serviceUnavailable=429,502,503,504
+2026-12-24T04:32:26.9008121Z ##[endgroup]
+2026-12-24T04:32:27.1751968Z $ wireit -- --project=chromium
+2026-12-24T04:32:27.2733820Z Analyzing
+2026-12-24T04:32:28.1618084Z (node:3016) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+2026-12-24T04:32:28.1618693Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-24T04:32:28.2743019Z  75% [3 / 4] [1 running] test:integration
+2026-12-24T04:32:30.0299899Z 
+2026-12-24T04:32:30.0300773Z Running 523 tests using 2 workers
+2026-12-24T04:32:30.0301065Z 
+2026-12-24T04:32:36.1562586Z   ✓    1 [chromium] › test/autentication/policies-ciba.spec.ts:27:3 › Authentication - Policies - CIBA › displays the initial state (5.4s)
+2026-12-24T04:32:36.3007375Z   ✓    2 [chromium] › test/autentication/flows.spec.ts:46:3 › Authentication flows › searches for an existing flow (5.6s)
+2026-12-24T04:32:38.9088896Z   ✓    3 [chromium] › test/autentication/policies-ciba.spec.ts:43:3 › Authentication - Policies - CIBA › validates the fields (2.7s)
+2026-12-24T04:32:39.8226568Z   ✓    4 [chromium] › test/autentication/flows.spec.ts:57:3 › Authentication flows › creates a duplicate of an existing flow (3.5s)
+2026-12-24T04:32:41.6531310Z   ✓    5 [chromium] › test/autentication/policies-ciba.spec.ts:80:3 › Authentication - Policies - CIBA › saves the form (2.7s)
+2026-12-24T04:32:42.1699409Z   ✓    6 [chromium] › test/autentication/flows.spec.ts:69:3 › Authentication flows › fails to create duplicate flow with an empty name (2.3s)
+2026-12-24T04:32:43.7909340Z   ✓    7 [chromium] › test/autentication/policies.spec.ts:19:3 › OTP policies tab › changes to hotp (2.1s)
+2026-12-24T04:32:44.6393629Z   ✓    8 [chromium] › test/autentication/flows.spec.ts:82:3 › Authentication flows › fails to create duplicate flow with an existing name (2.5s)
+2026-12-24T04:32:46.3496514Z   ✓    9 [chromium] › test/autentication/policies.spec.ts:48:3 › Webauthn policies tabs › fills webauthn settings (2.5s)
+2026-12-24T04:32:47.4722611Z   ✓   10 [chromium] › test/autentication/flows.spec.ts:102:3 › Authentication flow details › adds an execution (2.8s)
+2026-12-24T04:32:48.5859409Z   ✓   11 [chromium] › test/autentication/policies.spec.ts:71:3 › Webauthn policies tabs › fills webauthn passwordless settings (2.2s)
+2026-12-24T04:32:50.0027934Z   ✓   12 [chromium] › test/autentication/flows.spec.ts:119:3 › Authentication flow details › adds a condition (2.5s)
+2026-12-24T04:32:50.5923839Z   ✓   13 [chromium] › test/client-scope/main.spec.ts:48:3 › Client scopes filtering › filters item by name (2.0s)
+2026-12-24T04:32:52.3072303Z   ✓   14 [chromium] › test/autentication/flows.spec.ts:136:3 › Authentication flow details › adds a sub-flow (2.3s)
+2026-12-24T04:32:53.0402788Z   ✓   15 [chromium] › test/client-scope/main.spec.ts:60:3 › Client scopes filtering › filters items by assigned type 'default' (2.4s)
+2026-12-24T04:32:54.5124742Z   ✓   16 [chromium] › test/autentication/flows.spec.ts:151:3 › Authentication flow details › removes an execution (2.2s)
+2026-12-24T04:32:55.4082448Z   ✓   17 [chromium] › test/client-scope/main.spec.ts:75:3 › Client scopes filtering › filters items by assigned type 'optional' (2.4s)
+2026-12-24T04:32:57.7402912Z   ✓   18 [chromium] › test/autentication/flows.spec.ts:167:3 › Authentication flow details › clears an execution config (3.2s)
+2026-12-24T04:32:57.7547993Z   ✓   19 [chromium] › test/client-scope/main.spec.ts:90:3 › Client scopes filtering › filters items by assigned type 'all' (2.3s)
+2026-12-24T04:32:59.7391798Z   ✓   21 [chromium] › test/client-scope/main.spec.ts:104:3 › Client scopes filtering › filters items by protocol 'openid' (2.0s)
+2026-12-24T04:33:00.8239122Z   ✓   20 [chromium] › test/autentication/flows.spec.ts:195:3 › Authentication flow details › sets as default in action menu (3.1s)
+2026-12-24T04:33:01.8984613Z   ✓   22 [chromium] › test/client-scope/main.spec.ts:118:3 › Client scopes filtering › filters items by protocol 'saml' (2.1s)
+2026-12-24T04:33:02.7842855Z   ✓   23 [chromium] › test/autentication/flows.spec.ts:221:3 › Authentication flow details › drags and drops execution (2.0s)
+2026-12-24T04:33:03.9754139Z   ✓   24 [chromium] › test/client-scope/main.spec.ts:132:3 › Client scopes filtering › shows items on next page when there are more than 11 entries (2.1s)
+2026-12-24T04:33:04.9125199Z   ✓   25 [chromium] › test/autentication/flows.spec.ts:241:3 › Authentication flow details › edits flow details (2.1s)
+2026-12-24T04:33:05.5544924Z   ✓   26 [chromium] › test/client-scope/main.spec.ts:155:3 › Client scopes modification › modifies selected item type to 'default' (1.6s)
+2026-12-24T04:33:06.3445297Z   ✓   27 [chromium] › test/autentication/flows.spec.ts:259:3 › Required actions › enables delete account (1.4s)
+2026-12-24T04:33:07.6549928Z   ✓   28 [chromium] › test/client-scope/main.spec.ts:173:3 › Client scopes creation › fails creating client scope with an existing name (2.1s)
+2026-12-24T04:33:08.1469752Z   ✓   29 [chromium] › test/autentication/flows.spec.ts:275:3 › Required actions › registers an unregistered action (1.8s)
+2026-12-24T04:33:09.1443712Z   ✓   30 [chromium] › test/client-scope/main.spec.ts:194:3 › Client scopes creation › hides 'consent text' field when 'display consent' switch is disabled (1.5s)
+2026-12-24T04:33:09.8383976Z   ✓   31 [chromium] › test/autentication/flows.spec.ts:299:3 › Required actions › sets action as default (1.7s)
+2026-12-24T04:33:11.4137012Z   ✓   33 [chromium] › test/autentication/flows.spec.ts:317:3 › Password policies tab › adds password policies (1.6s)
+2026-12-24T04:33:12.4862839Z   ✓   32 [chromium] › test/client-scope/main.spec.ts:209:3 › Client scopes creation › creates and deletes a client scope (3.3s)
+2026-12-24T04:33:13.8402183Z   ✓   34 [chromium] › test/autentication/flows.spec.ts:333:3 › Password policies tab › adds password policies with only view-realm and manage-realm (2.4s)
+2026-12-24T04:33:15.5386039Z   ✓   36 [chromium] › test/autentication/flows.spec.ts:381:3 › Accessibility tests for authentication › passes accessibility checks on main page (1.7s)
+2026-12-24T04:33:17.4956600Z   ✓   35 [chromium] › test/client-scope/mappers.spec.ts:41:3 › Mappers tab › updates a predefined mapper (5.0s)
+2026-12-24T04:33:17.8092623Z   ✓   37 [chromium] › test/autentication/flows.spec.ts:389:3 › Accessibility tests for authentication › passes a11y checks on creating flow form (2.3s)
+2026-12-24T04:33:19.9412536Z   ✓   39 [chromium] › test/autentication/flows.spec.ts:400:3 › Accessibility tests for authentication › passes a11y checks when creating flow (2.1s)
+2026-12-24T04:33:21.0287911Z   ✓   38 [chromium] › test/client-scope/mappers.spec.ts:85:3 › Mappers tab › creates and removes mappers by configuration (3.5s)
+2026-12-24T04:33:22.3092971Z   ✓   40 [chromium] › test/autentication/flows.spec.ts:416:3 › Accessibility tests for authentication › passes a11y checks on flow details page (2.4s)
+2026-12-24T04:33:24.2654569Z   ✓   42 [chromium] › test/autentication/flows.spec.ts:425:3 › Accessibility tests for authentication › passes a11y checks on required actions tab (1.9s)
+2026-12-24T04:33:24.4282863Z   ✓   41 [chromium] › test/client-scope/mappers.spec.ts:103:3 › Mappers tab › auto-navigates after creating an Audience mapper (3.4s)
+2026-12-24T04:33:26.1432581Z   ✓   43 [chromium] › test/autentication/flows.spec.ts:434:3 › Accessibility tests for authentication › passes a11y checks on password policy tab (1.9s)
+2026-12-24T04:33:26.3421069Z   ✓   44 [chromium] › test/client-scope/oid4vci-client-scope.spec.ts:188:3 › OID4VCI Client Scope Functionality › should display OID4VCI fields when protocol is selected (1.9s)
+2026-12-24T04:33:28.4896625Z   ✓   45 [chromium] › test/autentication/flows.spec.ts:443:3 › Accessibility tests for authentication › passes a11y checks when adding policy (2.3s)
+2026-12-24T04:33:30.6225526Z   ✓   46 [chromium] › test/client-scope/oid4vci-client-scope.spec.ts:218:3 › OID4VCI Client Scope Functionality › should save and persist OID4VCI field values (4.3s)
+2026-12-24T04:33:30.8313360Z   ✓   47 [chromium] › test/autentication/flows.spec.ts:453:3 › Accessibility tests for authentication › passes a11y checks on otp policy tab (2.3s)
+2026-12-24T04:33:31.9176349Z   ✓   48 [chromium] › test/client-scope/oid4vci-client-scope.spec.ts:316:3 › OID4VCI Client Scope Functionality › should show OID4VCI protocol when global feature is enabled (1.3s)
+2026-12-24T04:33:33.1864578Z   ✓   49 [chromium] › test/autentication/flows.spec.ts:462:3 › Accessibility tests for authentication › passes a11y checks on WebAuthn Policies tab (2.3s)
+2026-12-24T04:33:33.3427152Z   ✓   50 [chromium] › test/client-scope/oid4vci-client-scope.spec.ts:331:3 › OID4VCI Client Scope Functionality › should not display OID4VCI fields when protocol is not OID4VCI (1.4s)
+2026-12-24T04:33:34.8315980Z   ✓   52 [chromium] › test/client-scope/oid4vci-client-scope.spec.ts:364:3 › OID4VCI Client Scope Functionality › should handle OID4VCI protocol selection correctly (1.5s)
+2026-12-24T04:33:34.9669775Z   -   53 [chromium] › test/client-scope/oid4vci-client-scope.spec.ts:398:3 › OID4VCI Client Scope Functionality › should only show supported non-mdoc format options when mdoc is disabled
+2026-12-24T04:33:35.4061429Z   ✓   51 [chromium] › test/autentication/flows.spec.ts:471:3 › Accessibility tests for authentication › passes a11y checks on CIBA Policy tab (2.2s)
+2026-12-24T04:33:36.9036075Z   ✓   54 [chromium] › test/client-scope/oid4vci-client-scope.spec.ts:425:3 › OID4VCI Client Scope Functionality › should only show supported format options (dc+sd-jwt and jwt_vc_json) (1.9s)
+2026-12-24T04:33:37.4404543Z   ✓   55 [chromium] › test/client-scope/oid4vci-mappers.spec.ts:103:3 › OID4VCI Protocol Mapper Configuration › should display mandatory claim toggle and claim display fields (2.0s)
+2026-12-24T04:33:38.4786228Z   ✓   56 [chromium] › test/client-scope/oid4vci-client-scope.spec.ts:447:3 › OID4VCI Client Scope Functionality › should show format-specific fields for SD-JWT format (1.6s)
+2026-12-24T04:33:39.9483878Z   ✓   58 [chromium] › test/client-scope/oid4vci-client-scope.spec.ts:470:3 › OID4VCI Client Scope Functionality › should show format-specific fields for JWT VC format (1.5s)
+2026-12-24T04:33:40.7696546Z   ✓   57 [chromium] › test/client-scope/oid4vci-mappers.spec.ts:111:3 › OID4VCI Protocol Mapper Configuration › should save and persist mandatory claim and display fields (3.3s)
+2026-12-24T04:33:43.2153159Z   ✓   60 [chromium] › test/client-scope/oid4vci-mappers.spec.ts:141:3 › OID4VCI Protocol Mapper Configuration › should allow adding multiple display entries (2.4s)
+2026-12-24T04:33:43.5129796Z   ✓   59 [chromium] › test/client-scope/oid4vci-client-scope.spec.ts:493:3 › OID4VCI Client Scope Functionality › should save and persist new OID4VCI field values for SD-JWT format (3.6s)
+2026-12-24T04:33:46.0876245Z   ✓   61 [chromium] › test/client-scope/oid4vci-mappers.spec.ts:175:3 › OID4VCI Protocol Mapper Configuration › should allow removing display entries (2.9s)
+2026-12-24T04:33:48.6813458Z   ✓   62 [chromium] › test/client-scope/oid4vci-client-scope.spec.ts:558:3 › OID4VCI Client Scope Functionality › should clear previously set optional OID4VCI fields on edit (5.2s)
+2026-12-24T04:33:49.5451906Z   ✓   63 [chromium] › test/client-scope/oid4vci-mappers.spec.ts:195:3 › OID4VCI Protocol Mapper Configuration › should work with all OID4VC mapper types (3.4s)
+2026-12-24T04:33:51.9542864Z   ✓   64 [chromium] › test/client-scope/oid4vci-client-scope.spec.ts:593:3 › OID4VCI Client Scope Functionality › should omit optional OID4VCI fields when left blank (3.3s)
+2026-12-24T04:33:52.8734035Z   ✓   65 [chromium] › test/client-scope/scope.spec.ts:27:3 › Scope tab › assigns and unassigns role (3.3s)
+2026-12-24T04:33:53.9389857Z   ✓   66 [chromium] › test/client-scope/oid4vci-client-scope.spec.ts:624:3 › OID4VCI Client Scope Functionality › should conditionally show/hide fields when format changes (2.0s)
+2026-12-24T04:33:55.5298317Z   ✓   68 [chromium] › test/client-scope/oid4vci-client-scope.spec.ts:668:3 › OID4VCI Client Scope Functionality › should show token_jws_type for all formats (1.6s)
+2026-12-24T04:33:56.0703992Z   ✓   67 [chromium] › test/clients/advanced.spec.ts:66:3 › Advanced tab test › Clustering (2.8s)
+2026-12-24T04:35:42.8044663Z ##[error]  1) [chromium] › test/clients/role.spec.ts:102:3 › Roles tab test › should update client role description 
+    Error: expect(received).toBe(expected) // Object.is equality
+2026-12-24T04:40:04.7879578Z   ✓  428 [chromium] › test/realm-settings/keys.spec.ts:112:3 › Realm Settings - Keys › Delete provider (1.6s)
+2026-12-24T04:40:05.3452111Z   ✓  427 [chromium] › test/realm-settings/localization.spec.ts:140:5 › Go to localization tab › Locales tab - CRUD bundle › Realm Overrides - Keep drafts for two rows independent (2.6s)
+2026-12-24T04:40:06.6614911Z [switch:user-reg-switch] attempt 1: check failed (locator.check: Clicking the checkbox did not change its state Call log:  - waiting for getByTestId('user-reg-switch')  - locator resolved to <input value="off" role="switch" type="checkbox" id="kc-user-reg-switch" class="pf-v6-c-switch__input" data-testid="user-reg-switch" aria-label="User registration"/>  - attempting click action  - scrolling into view if needed  - done scrolling  - forcing action  - performing click action  - click action done  - waiting for scheduled navigations to finish  - navigations have finished) | state reached via check on attempt 1
+2026-12-24T04:40:07.0694236Z [switch:forgot-pw-switch] attempt 1: check failed (locator.check: Clicking the checkbox did not change its state Call log:  - waiting for getByTestId('forgot-pw-switch')  - locator resolved to <input value="off" role="switch" type="checkbox" id="kc-forgot-pw-switch" name="resetPasswordAllowed" aria-label="Forgot password" class="pf-v6-c-switch__input" data-testid="forgot-pw-switch"/>  - attempting click action  - scrolling into view if needed  - done scrolling  - forcing action  - performing click action  - click action done  - waiting for scheduled navigations to finish  - navigations have finished) | state reached via check on attempt 1
+2026-12-24T04:40:07.0699343Z   ✓  430 [chromium] › test/realm-settings/localization.spec.ts:188:1 › Preserves independent drafts through a failed translation save and retry (1.7s)
+2026-12-24T04:40:07.5235501Z [switch:remember-me-switch] attempt 1: check failed (locator.check: Clicking the checkbox did not change its state Call log:  - waiting for getByTestId('remember-me-switch')  - locator resolved to <input value="off" role="switch" type="checkbox" aria-label="Remember me" id="kc-remember-me-switch" class="pf-v6-c-switch__input" data-testid="remember-me-switch"/>  - attempting click action  - scrolling into view if needed  - done scrolling  - forcing action  - performing click action  - click action done  - waiting for scheduled navigations to finish  - navigations have finished) | state reached via check on attempt 1
+2026-12-24T04:40:07.9519718Z [switch:login-with-email-switch] attempt 1: uncheck failed (locator.uncheck: Clicking the checkbox did not change its state Call log:  - waiting for getByTestId('login-with-email-switch')  - locator resolved to <input checked value="on" role="switch" type="checkbox" class="pf-v6-c-switch__input" aria-label="Login with email" id="kc-login-with-email-switch" data-testid="login-with-email-switch"/>  - attempting click action  - scrolling into view if needed  - done scrolling  - forcing action  - performing click action  - click action done  - waiting for scheduled navigations to finish  - navigations have finished) | state reached via uncheck on attempt 1
+2026-12-24T04:40:08.3184872Z [switch:duplicate-emails-switch] attempt 1: check failed (locator.check: Clicking the checkbox did not change its state Call log:  - waiting for getByTestId('duplicate-emails-switch')  - locator resolved to <input role="switch" type="checkbox" class="pf-v6-c-switch__input" aria-label="Duplicate emails" id="kc-duplicate-emails-switch" data-testid="duplicate-emails-switch"/>  - attempting click action  - scrolling into view if needed  - done scrolling  - forcing action  - performing click action  - click action done  - waiting for scheduled navigations to finish  - navigations have finished) | state reached via check on attempt 1
+2026-12-24T04:40:08.6232804Z   ✓  429 [chromium] › test/realm-settings/login.spec.ts:44:3 › Realm settings tabs tests › Go to login tab (3.5s)
+2026-12-24T04:40:09.3597240Z   ✓  431 [chromium] › test/realm-settings/localization.spec.ts:248:1 › Keeps translation drafts and selection scoped to each locale (2.3s)
+2026-12-24T04:40:09.9187537Z [switch:passkeys-enabled-switch] attempt 1: check failed (locator.check: Clicking the checkbox did not change its state Call log:  - waiting for getByTestId('passkeys-enabled-switch')  - locator resolved to <input value="off" role="switch" type="checkbox" aria-label="Enable Passkeys" class="pf-v6-c-switch__input" id="kc-passkeys-enabled-switch" data-testid="passkeys-enabled-switch"/>  - attempting click action  - scrolling into view if needed  - done scrolling  - forcing action  - performing click action  - click action done  - waiting for scheduled navigations to finish  - navigations have finished) | state reached via check on attempt 1
+2026-12-24T04:40:10.3572396Z   ✓  432 [chromium] › test/realm-settings/login.spec.ts:58:3 › Realm settings tabs tests › Toggle passkeys enabled switch (1.6s)
+2026-12-24T04:40:10.9731774Z   -  434 [chromium] › test/realm-settings/quick-theme.spec.ts:19:3 › Realm settings quick theme › login page preview loads the login theme stylesheet
+2026-12-24T04:40:11.0772526Z   ✓  433 [chromium] › test/realm-settings/oid4vci-attributes.spec.ts:9:1 › OID4VCI section is hidden in Tokens tab when verifiable credentials are disabled (1.7s)
+2026-12-24T04:40:12.6566001Z   ✓  435 [chromium] › test/realm-settings/security-defenses.spec.ts:34:3 › Security defenses › Header help text is displayed in a popover (1.4s)
+2026-12-24T04:40:12.6802799Z   ✓  436 [chromium] › test/realm-settings/oid4vci-attributes.spec.ts:33:1 › OID4VCI section visibility and jump link in Tokens tab (1.6s)
+2026-12-24T04:40:14.2063468Z   ✓  437 [chromium] › test/realm-settings/security-defenses.spec.ts:56:3 › Security defenses › Realm header settings (1.5s)
+2026-12-24T04:40:14.5077544Z   ✓  438 [chromium] › test/realm-settings/oid4vci-attributes.spec.ts:54:1 › should render fields and save values with correct attribute keys (1.8s)
+2026-12-24T04:40:16.0192453Z   ✓  439 [chromium] › test/realm-settings/security-defenses.spec.ts:63:3 › Security defenses › Brute force detection (1.8s)
+2026-12-24T04:40:17.0932825Z   ✓  440 [chromium] › test/realm-settings/oid4vci-attributes.spec.ts:90:1 › should persist values after page refresh (2.6s)
+2026-12-24T04:40:17.9745603Z   ✓  441 [chromium] › test/realm-settings/security-defenses.spec.ts:74:3 › Security defenses › Realm header settings followed by Brute force detection (1.9s)
+2026-12-24T04:40:18.7843847Z   ✓  442 [chromium] › test/realm-settings/oid4vci-attributes.spec.ts:137:1 › should validate form fields and save valid values (1.7s)
+2026-12-24T04:40:20.5371916Z   ✓  444 [chromium] › test/realm-settings/oid4vci-attributes.spec.ts:193:1 › should show validation error for values below minimum threshold (1.7s)
+2026-12-24T04:40:20.6607176Z   ✓  443 [chromium] › test/realm-settings/session.spec.ts:30:3 › Sessions › Add session data when Remember Me is disabled (2.3s)
+2026-12-24T04:40:22.3218073Z   ✓  445 [chromium] › test/realm-settings/oid4vci-attributes.spec.ts:232:1 › should save signed metadata, encryption, and batch issuance settings (1.8s)
+2026-12-24T04:40:23.2018047Z   ✓  446 [chromium] › test/realm-settings/session.spec.ts:48:3 › Sessions › Add session data when Remember Me is enabled (2.4s)
+2026-12-24T04:40:24.3502059Z   ✓  447 [chromium] › test/realm-settings/oid4vci-attributes.spec.ts:301:1 › should save time-based correlation mitigation settings (2.0s)
+2026-12-24T04:40:26.4035714Z   ✓  449 [chromium] › test/realm-settings/oid4vci-attributes.spec.ts:347:1 › should save Deflate Compression setting (2.0s)
+2026-12-24T04:40:26.7435620Z   ✓  448 [chromium] › test/realm-settings/tokens.spec.ts:31:3 › Realm Settings - Tokens › Add token data (3.1s)
+2026-12-24T04:40:27.9823043Z   ✓  450 [chromium] › test/realm-settings/oid4vci-attributes.spec.ts:393:1 › should disable saved Deflate Compression value (1.6s)
+2026-12-24T04:40:29.5762971Z   ✓  451 [chromium] › test/realm-settings/user-registration.spec.ts:40:3 › Realm settings - User registration tab › Add / remove theRole role (2.4s)
+2026-12-24T04:40:29.6182616Z   ✓  452 [chromium] › test/realm-settings/oid4vci-attributes.spec.ts:423:1 › should normalize legacy enabled Deflate Compression value on save (1.6s)
+2026-12-24T04:40:31.3643886Z   ✓  454 [chromium] › test/realm-settings/oid4vci-attributes.spec.ts:450:1 › should remove legacy disabled Deflate Compression value on save (1.7s)
+2026-12-24T04:40:31.4180520Z   ✓  453 [chromium] › test/realm-settings/user-registration.spec.ts:58:3 › Realm settings - User registration tab › Add default group (1.7s)
+2026-12-24T04:40:33.0765494Z   ✓  455 [chromium] › test/realm-settings/oid4vci-attributes.spec.ts:479:1 › should save issuer info setting (1.7s)
+2026-12-24T04:40:33.2282447Z   ✓  456 [chromium] › test/realm-settings/userprofile.spec.ts:73:5 › User profile tabs › Attributes sub tab tests › Completes new attribute form and performs cancel (1.6s)
+2026-12-24T04:40:34.7442731Z   ✓  457 [chromium] › test/realm-settings/oid4vci-attributes.spec.ts:505:1 › should reject invalid issuer info JSON (1.7s)
+2026-12-24T04:40:35.0106411Z   ✓  458 [chromium] › test/realm-settings/userprofile.spec.ts:84:5 › User profile tabs › Attributes sub tab tests › Completes new attribute form and performs submit (1.8s)
+2026-12-24T04:40:36.3642721Z   ✓  459 [chromium] › test/realm-settings/oid4vci-attributes.spec.ts:532:1 › should reject issuer info with malformed elements (1.6s)
+2026-12-24T04:40:36.7606178Z   ✓  460 [chromium] › test/realm-settings/userprofile.spec.ts:96:5 › User profile tabs › Attributes sub tab tests › Modifies existing attribute and performs save (1.7s)
+2026-12-24T04:40:38.0782567Z   ✓  461 [chromium] › test/routing/legacy-hash.spec.ts:7:3 › Legacy hash routes › migrates #/ bookmarks to the browser-router pathname (1.7s)
+2026-12-24T04:40:38.9962194Z   ✓  462 [chromium] › test/realm-settings/userprofile.spec.ts:108:5 › User profile tabs › Attributes sub tab tests › Adds and removes validator to/from existing attribute and performs save (2.2s)
+2026-12-24T04:40:39.1938464Z   ✓  463 [chromium] › test/sessions/main.spec.ts:40:5 › Sessions test › Sessions list view › check item values (1.1s)
+2026-12-24T04:40:40.4592763Z   ✓  465 [chromium] › test/sessions/main.spec.ts:48:5 › Sessions test › Sessions list view › go to item accessed clients link (1.3s)
+2026-12-24T04:40:41.3163197Z   ✓  464 [chromium] › test/realm-settings/userprofile.spec.ts:130:5 › User profile tabs › Attributes sub tab tests › Keeps realm overrides when deleting an attribute without a translation key (2.3s)
+2026-12-24T04:40:42.2168454Z   ✓  466 [chromium] › test/sessions/main.spec.ts:111:3 › Offline sessions › check offline token (1.4s)
+2026-12-24T04:40:43.0052812Z   ✓  467 [chromium] › test/realm-settings/userprofile.spec.ts:159:3 › User profile tabs › Deletes an attributes group (1.7s)
+2026-12-24T04:40:43.1124034Z   ✓  468 [chromium] › test/sessions/main.spec.ts:127:3 › Search › search non-existent session (888ms)
+2026-12-24T04:40:44.5696599Z   ✓  470 [chromium] › test/sessions/main.spec.ts:145:3 › revocation › Clear revocation notBefore (1.3s)
+2026-12-24T04:40:44.6008309Z [switch:edit-username-switch] attempt 1: check failed (locator.check: Clicking the checkbox did not change its state Call log:  - waiting for locator('#kc-edit-username-switch')  - locator resolved to <input value="off" role="switch" type="checkbox" aria-label="Edit username" id="kc-edit-username-switch" class="pf-v6-c-switch__input" data-testid="edit-username-switch"/>  - attempting click action  - scrolling into view if needed  - done scrolling  - forcing action  - performing click action  - click action done  - waiting for scheduled navigations to finish  - navigations have finished) | state reached via check on attempt 1
+2026-12-24T04:40:45.1381507Z   ✓  469 [chromium] › test/realm-settings/userprofile.spec.ts:166:3 › User profile tabs › Checks that not required attribute is not present when user is created with email as username and edit username set to disabled (2.1s)
+2026-12-24T04:40:45.6642817Z   ✓  471 [chromium] › test/sessions/main.spec.ts:154:3 › revocation › Check if notBefore cleared (1.1s)
+2026-12-24T04:40:46.8365373Z [switch:email-as-username-switch] attempt 1: check failed (locator.check: Clicking the checkbox did not change its state Call log:  - waiting for locator('#kc-email-as-username-switch')  - locator resolved to <input value="off" role="switch" type="checkbox" class="pf-v6-c-switch__input" aria-label="Email as username" id="kc-email-as-username-switch" data-testid="email-as-username-switch"/>  - attempting click action  - scrolling into view if needed  - done scrolling  - forcing action  - performing click action  - click action done  - waiting for scheduled navigations to finish  - navigations have finished) | state reached via check on attempt 1
+2026-12-24T04:40:46.9569368Z   ✓  473 [chromium] › test/sessions/main.spec.ts:159:3 › revocation › Set revocation notBefore (1.3s)
+2026-12-24T04:40:47.5212472Z   ✓  472 [chromium] › test/realm-settings/userprofile.spec.ts:188:3 › User profile tabs › Checks that not required attribute is not present when user is created/edited with email as username enabled (2.4s)
+2026-12-24T04:40:48.3283807Z   ✓  474 [chromium] › test/sessions/main.spec.ts:168:3 › revocation › Push when URI not configured (1.3s)
+2026-12-24T04:40:49.6566267Z   ✓  476 [chromium] › test/sessions/main.spec.ts:184:3 › Accessibility tests for sessions › Check a11y violations on load/ sessions (1.3s)
+2026-12-24T04:40:49.8511167Z   ✓  475 [chromium] › test/realm-settings/userprofile.spec.ts:218:3 › User profile tabs › Checks that not required attribute with permissions to view/edit is present when user is created (2.3s)
+2026-12-24T04:40:51.2719501Z   ✓  477 [chromium] › test/sessions/main.spec.ts:188:3 › Accessibility tests for sessions › Check a11y violations on revocation dialog (1.6s)
+2026-12-24T04:40:52.2082680Z   ✓  478 [chromium] › test/realm-settings/userprofile.spec.ts:243:3 › User profile tabs › Checks that required attribute with permissions to view/edit is present and required when user is created (2.3s)
+2026-12-24T04:40:52.9612448Z   ✓  479 [chromium] › test/sessions/main.spec.ts:194:3 › Accessibility tests for sessions › Check a11y violations on sign out all active sessions dialog (1.7s)
+2026-12-24T04:40:55.0992010Z   ✓  480 [chromium] › test/realm-settings/userprofile.spec.ts:271:3 › User profile tabs › Checks that attribute group is visible when user with existing attribute is created (2.7s)
+2026-12-24T04:40:56.5849757Z   ✓  481 [chromium] › test/sessions/sign-out.spec.ts:100:3 › Sign out a specific session › keeps the admin console authenticated when another browser session is removed (3.6s)
+2026-12-24T04:40:57.3123863Z   ✓  482 [chromium] › test/user-federation/kerberos.spec.ts:62:3 › User Fed Kerberos tests › Should create Kerberos provider from empty state (1.7s)
+2026-12-24T04:40:58.9173946Z   ✓  483 [chromium] › test/sessions/sign-out.spec.ts:130:3 › Sign out a specific session › logs out the admin console when its current session is removed (2.3s)
+2026-12-24T04:40:59.4321083Z   ✓  484 [chromium] › test/user-federation/kerberos.spec.ts:102:5 › User Fed Kerberos tests › Edit Kerberos provider › Should edit existing Kerberos provider and cancel (2.1s)
+2026-12-24T04:41:01.1594779Z   ✓  486 [chromium] › test/user-federation/kerberos.spec.ts:117:5 › User Fed Kerberos tests › Edit Kerberos provider › Should edit existing Kerberos provider (1.7s)
+2026-12-24T04:41:02.4925417Z   ✓  485 [chromium] › test/user-federation/ldap-mapper.spec.ts:78:3 › User Fed LDAP mapper tests › Delete default mappers (3.4s)
+2026-12-24T04:41:02.9230657Z   ✓  487 [chromium] › test/user-federation/kerberos.spec.ts:144:5 › User Fed Kerberos tests › Edit Kerberos provider › Should save several allowed Kerberos realms (1.8s)
+2026-12-24T04:41:04.2699883Z   ✓  488 [chromium] › test/user-federation/ldap-mapper.spec.ts:109:3 › User Fed LDAP mapper tests › Create hardcoded attribute mapper (1.8s)
+2026-12-24T04:41:04.9429931Z   ✓  489 [chromium] › test/user-federation/kerberos.spec.ts:172:5 › User Fed Kerberos tests › Edit Kerberos provider › Should set cache policy to evict_daily (2.0s)
+2026-12-24T04:41:06.0077792Z   ✓  490 [chromium] › test/user-federation/ldap-mapper.spec.ts:124:3 › User Fed LDAP mapper tests › Create hardcoded ldap group mapper (1.7s)
+2026-12-24T04:41:07.0126115Z   ✓  491 [chromium] › test/user-federation/kerberos.spec.ts:187:5 › User Fed Kerberos tests › Edit Kerberos provider › Should set cache policy to evict_weekly (2.1s)
+2026-12-24T04:41:07.7129539Z   ✓  492 [chromium] › test/user-federation/ldap-mapper.spec.ts:139:3 › User Fed LDAP mapper tests › Create hardcoded ldap attribute mapper (1.7s)
+2026-12-24T04:41:08.8483221Z   ✓  493 [chromium] › test/user-federation/kerberos.spec.ts:203:5 › User Fed Kerberos tests › Edit Kerberos provider › Should set cache policy to max_lifespan (1.8s)
+2026-12-24T04:41:09.8913622Z   ✓  494 [chromium] › test/user-federation/ldap-mapper.spec.ts:154:3 › User Fed LDAP mapper tests › Create hardcoded ldap role mapper (2.2s)
+2026-12-24T04:41:10.5933325Z   ✓  495 [chromium] › test/user-federation/kerberos.spec.ts:219:5 › User Fed Kerberos tests › Edit Kerberos provider › Should set cache policy to no_cache (1.7s)
+2026-12-24T04:41:11.6576959Z   ✓  496 [chromium] › test/user-federation/ldap-mapper.spec.ts:168:3 › User Fed LDAP mapper tests › Create role ldap mapper (1.8s)
+2026-12-24T04:41:12.4045679Z   ✓  497 [chromium] › test/user-federation/kerberos.spec.ts:232:5 › User Fed Kerberos tests › Edit Kerberos provider › Should disable an existing Kerberos provider (1.8s)
+2026-12-24T04:41:13.5443819Z   ✓  498 [chromium] › test/user-federation/ldap-mapper.spec.ts:182:3 › User Fed LDAP mapper tests › Client ID hidden when 'Use Realm Roles Mapping' is on (1.7s)
+2026-12-24T04:41:13.9751332Z   ✓  499 [chromium] › test/user-federation/kerberos.spec.ts:243:5 › User Fed Kerberos tests › Edit Kerberos provider › Should create new Kerberos provider using the New Provider dropdown (1.4s)
+2026-12-24T04:41:15.5624213Z   ✓  501 [chromium] › test/users/main.spec.ts:39:3 › User creation › navigates to the create user page (1.6s)
+2026-12-24T04:41:16.0682620Z   ✓  500 [chromium] › test/user-federation/ldap.spec.ts:75:3 › User Federation LDAP tests › Should create LDAP provider from empty state (2.3s)
+2026-12-24T04:41:17.2735610Z   ✓  502 [chromium] › test/users/main.spec.ts:51:3 › User creation › creates a new user (1.7s)
+2026-12-24T04:41:17.8653342Z   ✓  503 [chromium] › test/user-federation/ldap.spec.ts:127:5 › User Federation LDAP tests › Edit provider › Should fail updating advanced settings (1.8s)
+2026-12-24T04:41:18.2632249Z   ✓  504 [chromium] › test/users/main.spec.ts:64:3 › User creation › checks temporary admin user existence (978ms)
+2026-12-24T04:41:19.8581934Z   ✓  505 [chromium] › test/user-federation/ldap.spec.ts:135:5 › User Federation LDAP tests › Edit provider › Should update advanced settings (2.0s)
+2026-12-24T04:41:20.4738277Z   ✓  506 [chromium] › test/users/main.spec.ts:77:3 › User creation › creates a user that joins a group (2.2s)
+2026-12-24T04:41:21.9729426Z   ✓  507 [chromium] › test/user-federation/ldap.spec.ts:161:5 › User Federation LDAP tests › Edit provider › Should set cache policy to evict_daily (2.1s)
+2026-12-24T04:41:23.3463652Z   ✓  508 [chromium] › test/users/main.spec.ts:90:3 › User creation › creates a user with a password credential (2.9s)
+2026-12-24T04:41:24.2323051Z   ✓  509 [chromium] › test/user-federation/ldap.spec.ts:177:5 › User Federation LDAP tests › Edit provider › Should set cache policy to evict_weekly (2.3s)
+2026-12-24T04:41:44.8718785Z ##[error]Process completed with exit code 1.
+2026-12-24T04:41:44.8753788Z Prepare all required actions
+2026-12-24T04:41:44.8778732Z ##[group]Run ./.github/actions/playwright-summary
+2026-12-24T04:41:44.8778924Z with:
+2026-12-24T04:41:44.8779052Z   workspace-dir: admin-ui
+2026-12-24T04:41:44.8779273Z   title: Admin UI E2E (chromium)
+2026-12-24T04:41:44.8779424Z env:
+2026-12-24T04:41:44.8779556Z   WORKSPACE: @keycloak/keycloak-admin-ui
+2026-12-24T04:41:44.8781691Z ##[endgroup]
+2026-12-24T04:41:44.8784471Z ##[start-action display=Summarize Playwright results;id=__self_4.__run]
+2026-12-24T04:41:44.8795794Z ##[group]Run if [ ! -f "$REPORT" ]; then
+2026-12-24T04:41:44.8795999Z [36;1mif [ ! -f "$REPORT" ]; then[0m
+2026-12-24T04:41:44.8796189Z [36;1m  echo "No Playwright results found at $REPORT"[0m
+2026-12-24T04:41:44.8796375Z [36;1m  exit 0[0m
+2026-12-24T04:41:44.8796499Z [36;1mfi[0m
+2026-12-24T04:41:44.8796616Z [36;1m{[0m
+2026-12-24T04:41:44.8831270Z ##[endgroup]
+2026-12-24T04:41:44.9239042Z ##[end-action id=__self_4.__run;outcome=success;conclusion=success;duration_ms=45]
+2026-12-24T04:41:44.9270218Z ##[group]Run actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+2026-12-24T04:41:44.9270657Z with:
+2026-12-24T04:41:44.9270811Z   name: admin-ui-playwright-results-chromium
+2026-12-24T04:41:44.9271051Z   path: js/apps/admin-ui/playwright-results.json
+2026-12-24T04:41:44.9271228Z   if-no-files-found: ignore
+2026-12-24T04:41:44.9271376Z   retention-days: 1
+2026-12-24T04:41:44.9274040Z ##[endgroup]
+2026-12-24T04:41:45.9984843Z ##[group]Run actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+2026-12-24T04:41:45.9985079Z with:
+2026-12-24T04:41:45.9985230Z   name: admin-ui-playwright-report-chromium
+2026-12-24T04:41:45.9985423Z   path: js/apps/admin-ui/playwright-report
+2026-12-24T04:41:45.9985594Z   retention-days: 7
+2026-12-24T04:41:45.9985737Z   if-no-files-found: warn
+2026-12-24T04:41:45.9988334Z ##[endgroup]
+2026-12-24T04:41:47.7995617Z ##[group]Run actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+2026-12-24T04:41:47.7995853Z with:
+2026-12-24T04:41:47.7995998Z   name: admin-ui-server-log-chromium
+2026-12-24T04:41:47.7996173Z   path: ~/server.log
+2026-12-24T04:41:47.7996314Z   retention-days: 7
+2026-12-24T04:41:47.7996460Z   if-no-files-found: warn
+2026-12-24T04:41:47.8015944Z ##[endgroup]
+2026-12-24T04:41:48.7923365Z ##[start-action display=Setup Java;id=__0ce28162-a80f-439c-92ca-d8f665e1a863.setup-java]
+2026-12-24T04:41:48.8481661Z ##[end-action id=__0ce28162-a80f-439c-92ca-d8f665e1a863.setup-java;outcome=success;conclusion=success;duration_ms=55]
+2026-12-24T04:41:48.8519779Z ##[start-action display=Cache Kiota binary;id=__bd50f22f-a563-4128-a0e4-eb0c481a10d0.__actions_cache_2]
+2026-12-24T04:41:48.8521609Z ##[end-action id=__bd50f22f-a563-4128-a0e4-eb0c481a10d0.__actions_cache_2;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-12-24T04:41:48.8522718Z ##[start-action display=Cache PNPM store;id=__bd50f22f-a563-4128-a0e4-eb0c481a10d0.__actions_cache]
+2026-12-24T04:41:48.8523786Z ##[end-action id=__bd50f22f-a563-4128-a0e4-eb0c481a10d0.__actions_cache;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-12-24T04:41:48.8524857Z ##[start-action display=Cache Corepack tools;id=__bd50f22f-a563-4128-a0e4-eb0c481a10d0.cache]
+2026-12-24T04:41:48.8525903Z ##[end-action id=__bd50f22f-a563-4128-a0e4-eb0c481a10d0.cache;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-12-24T04:41:48.8526989Z ##[start-action display=Set up Node.js;id=__bd50f22f-a563-4128-a0e4-eb0c481a10d0.__actions_setup-node]
+2026-12-24T04:41:48.8528312Z ##[end-action id=__bd50f22f-a563-4128-a0e4-eb0c481a10d0.__actions_setup-node;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-12-24T04:41:48.9983320Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-f01ddb36\-233a\-45a4\-b8d2\-30c823a75297\.config
+2026-12-24T04:41:49.0011334Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-24T04:41:49.0249017Z Removing credentials config '/home/runner/work/_temp/git-credentials-f01ddb36-233a-45a4-b8d2-30c823a75297.config'
+2026-12-24T04:41:49.0367213Z Cleaning up orphan processes
+2026-12-24T04:41:49.0586890Z Terminate orphan process: pid (2273) (MainThread)
+2026-12-24T04:41:49.0601630Z Terminate orphan process: pid (2356) (java)

@@ -1,0 +1,12 @@
+schema: 1
+id: dart_analyze
+role: tool
+description: >-
+  Findings of the Dart analyzer (dart analyze, flutter analyze) - severity, message, file:line:col
+  and rule. An error means the code does not compile; flutter analyze also fails on warnings and
+  infos unless told not to.
+tags: [dart, flutter, lint]
+match: {regex: '^(##\[\w+\])?\s*(error|warning|info) (• .+ • \S.*:\d+:\d+ • \w+|- \S.*:\d+:\d+ - .+ - \w+)\s*$'}
+window:
+  until: {regex: '\b\d+ issues? found\b'}
+  max_lines: 200

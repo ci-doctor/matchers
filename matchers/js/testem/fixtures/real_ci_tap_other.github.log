@@ -1,0 +1,323 @@
+﻿2026-12-24T20:39:11.9869460Z Current runner version: '2.338.2'
+2026-12-24T20:39:11.9903252Z ##[group]Runner Image Provisioner
+2026-12-24T20:39:11.9904530Z Hosted Compute Agent
+2026-12-24T20:39:11.9905435Z Version: 20261111.635
+2026-12-24T20:39:11.9906517Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-24T20:39:11.9907620Z Build Date: 2026-11-11T01:49:01Z
+2026-12-24T20:39:11.9908812Z Worker ID: {d45d184c-0877-4421-bdfd-2604c4902d4c}
+2026-12-24T20:39:11.9909880Z Region: eastus
+2026-12-24T20:39:12.9050123Z ##[group]Run actions/checkout@v4
+2026-12-24T20:39:12.9051202Z with:
+2026-12-24T20:39:12.9051612Z   repository: sallaumen/beatgrid
+2026-12-24T20:39:12.9055370Z   token: ***
+2026-12-24T20:39:12.9055745Z   ssh-strict: true
+2026-12-24T20:39:12.9056136Z   ssh-user: git
+2026-12-24T20:39:12.9063347Z ##[endgroup]
+2026-12-24T20:39:14.0015806Z ##[group]Run bash .github/scripts/test-postgres.sh
+2026-12-24T20:39:14.0016632Z [36;1mbash .github/scripts/test-postgres.sh[0m
+2026-12-24T20:39:14.0045965Z shell: /usr/bin/bash -e {0}
+2026-12-24T20:39:14.0046485Z env:
+2026-12-24T20:39:14.0046892Z   MIX_ENV: test
+2026-12-24T20:39:14.0047339Z   PLAYWRIGHT_VERSION: 1.65.1
+2026-12-24T20:39:14.0048763Z ##[endgroup]
+2026-12-24T20:39:14.3824094Z The files belonging to this database system will be owned by user "runner".
+2026-12-24T20:39:14.3827568Z This user must also own the server process.
+2026-12-24T20:39:14.3828271Z 
+2026-12-24T20:39:14.3828943Z The database cluster will be initialized with locale "C.UTF-8".
+2026-12-24T20:39:14.3830336Z The default text search configuration will be set to "english".
+2026-12-24T20:39:14.3831200Z 
+2026-12-24T20:39:14.3831457Z Data page checksums are disabled.
+2026-12-24T20:39:14.3831868Z 
+2026-12-24T20:39:14.3832571Z creating directory /home/runner/work/_temp/beatgrid-db.pCJF5zcD/data ... ok
+2026-12-24T20:39:14.3833871Z creating subdirectories ... ok
+2026-12-24T20:39:14.3834551Z selecting dynamic shared memory implementation ... posix
+2026-12-24T20:39:14.7425978Z selecting default max_connections ... 100
+2026-12-24T20:39:14.7589010Z selecting default shared_buffers ... 128MB
+2026-12-24T20:39:14.7639807Z selecting default time zone ... Etc/UTC
+2026-12-24T20:39:14.7795370Z creating configuration files ... ok
+2026-12-24T20:39:15.1119394Z running bootstrap script ... ok
+2026-12-24T20:39:15.8791658Z performing post-bootstrap initialization ... ok
+2026-12-24T20:39:15.9095924Z syncing data to disk ... ok
+2026-12-24T20:39:15.9109175Z 
+2026-12-24T20:39:15.9111720Z Success. You can now start the database server using:
+2026-12-24T20:39:15.9112348Z 
+2026-12-24T20:39:15.9112781Z     /usr/lib/postgresql/16/bin/pg_ctl -D /home/runner/work/_temp/beatgrid-db.pCJF5zcD/data -l logfile start
+2026-12-24T20:39:15.9113225Z 
+2026-12-24T20:39:16.0293200Z waiting for server to start.... done
+2026-12-24T20:39:16.0293783Z server started
+2026-12-24T20:39:16.1102063Z ##[group]Run actions/setup-node@v4
+2026-12-24T20:39:16.1102376Z with:
+2026-12-24T20:39:16.1102594Z   node-version: 22
+2026-12-24T20:39:16.1102803Z   always-auth: false
+2026-12-24T20:39:16.1103014Z   check-latest: false
+2026-12-24T20:39:16.1106223Z   token: ***
+2026-12-24T20:39:16.1106417Z env:
+2026-12-24T20:39:16.1106593Z   MIX_ENV: test
+2026-12-24T20:39:16.1106801Z   PLAYWRIGHT_VERSION: 1.65.1
+2026-12-24T20:39:16.1107221Z   PLAYWRIGHT_MODULE: /home/runner/work/beatgrid/beatgrid/../playwright/node_modules/playwright
+2026-12-24T20:39:16.1107667Z ##[endgroup]
+2026-12-24T20:39:16.2555157Z Found in cache @ /opt/hostedtoolcache/node/22.23.5/x64
+2026-12-24T20:39:16.2558792Z (node:2370) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-24T20:39:16.2559932Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-24T20:39:16.2562224Z ##[group]Environment details
+2026-12-24T20:39:16.6327083Z node: v22.23.5
+2026-12-24T20:39:16.6327415Z npm: 10.9.9
+2026-12-24T20:39:16.6327665Z yarn: 1.22.22
+2026-12-24T20:39:16.6328264Z ##[endgroup]
+2026-12-24T20:39:16.6507136Z ##[group]Run node --test test/js/*.test.mjs
+2026-12-24T20:39:16.6507494Z [36;1mnode --test test/js/*.test.mjs[0m
+2026-12-24T20:39:16.6544315Z shell: /usr/bin/bash -e {0}
+2026-12-24T20:39:16.6544597Z env:
+2026-12-24T20:39:16.6544796Z   MIX_ENV: test
+2026-12-24T20:39:16.6545009Z   PLAYWRIGHT_VERSION: 1.65.1
+2026-12-24T20:39:16.6545447Z   PLAYWRIGHT_MODULE: /home/runner/work/beatgrid/beatgrid/../playwright/node_modules/playwright
+2026-12-24T20:39:16.6545880Z ##[endgroup]
+2026-12-24T20:39:16.7232398Z TAP version 13
+2026-12-24T20:39:16.8881593Z # Subtest: a load queued over a failed record starts when its deck is free
+2026-12-24T20:39:16.8915807Z ok 1 - a load queued over a failed record starts when its deck is free
+2026-12-24T20:39:16.8931676Z   ---
+2026-12-24T20:39:16.8934132Z   duration_ms: 1.994235
+2026-12-24T20:39:16.8934542Z   type: 'test'
+2026-12-24T20:39:16.8934805Z   ...
+2026-12-24T20:39:16.8935663Z # Subtest: a record the DJ put on the floor withdraws the queued load
+2026-12-24T20:39:16.8936760Z not ok 2 - a record the DJ put on the floor withdraws the queued load
+2026-12-24T20:39:16.8937444Z   ---
+2026-12-24T20:39:16.8937901Z   duration_ms: 0.279384
+2026-12-24T20:39:16.8938409Z   type: 'test'
+2026-12-24T20:39:16.8939627Z   location: '/home/runner/work/beatgrid/beatgrid/test/js/console_pending_load.test.mjs:21:1'
+2026-12-24T20:39:16.8940814Z   failureType: 'testCodeFailure'
+2026-12-24T20:39:16.8941371Z   error: 'hook.onAir is not a function'
+2026-12-24T20:39:16.8941719Z   code: 'ERR_TEST_FAILURE'
+2026-12-24T20:39:16.8941961Z   name: 'TypeError'
+2026-12-24T20:39:16.8942225Z   stack: |-
+2026-12-24T20:39:16.8942772Z     TestContext.<anonymous> (file:///home/runner/work/beatgrid/beatgrid/test/js/console_pending_load.test.mjs:23:8)
+2026-12-24T20:39:16.8943361Z     Test.runInAsyncScope (node:async_hooks:214:14)
+2026-12-24T20:39:16.8943744Z     Test.run (node:internal/test_runner/test:1047:25)
+2026-12-24T20:39:16.8944210Z     Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+2026-12-24T20:39:16.8944682Z     Test.postRun (node:internal/test_runner/test:1173:19)
+2026-12-24T20:39:16.8945082Z     Test.run (node:internal/test_runner/test:1101:12)
+2026-12-24T20:39:16.8945568Z     async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+2026-12-24T20:39:16.8946004Z   ...
+2026-12-24T20:39:16.9112978Z # (node:2409) ExperimentalWarning: The MockTimers API is an experimental feature and might change at any time
+2026-12-24T20:39:16.9142189Z # (Use `node --trace-warnings ...` to show where the warning was created)
+2026-12-24T20:39:16.9165502Z # Subtest: without tracked beats the grid is steady from the phase, as the booth counted before
+2026-12-24T20:39:16.9167095Z ok 3 - without tracked beats the grid is steady from the phase, as the booth counted before
+2026-12-24T20:39:16.9167986Z   ---
+2026-12-24T20:39:16.9168514Z   duration_ms: 0.935449
+2026-12-24T20:39:16.9169039Z   type: 'test'
+2026-12-24T20:39:16.9169480Z   ...
+2026-12-24T20:39:16.9170662Z # Subtest: tracked beats: bars count from the beat nearest the phase and follow the band's drift
+2026-12-24T20:39:16.9172269Z ok 4 - tracked beats: bars count from the beat nearest the phase and follow the band's drift
+2026-12-24T20:39:16.9173171Z   ---
+2026-12-24T20:39:16.9173622Z   duration_ms: 0.450065
+2026-12-24T20:39:16.9174109Z   type: 'test'
+2026-12-24T20:39:21.2145893Z ok 140 - a cleared, loading or stopped successor never steals playback later
+2026-12-24T20:39:21.2146555Z   ---
+2026-12-24T20:39:21.2146888Z   duration_ms: 0.921013
+2026-12-24T20:39:21.2147292Z   type: 'test'
+2026-12-24T20:39:21.2147629Z   ...
+2026-12-24T20:39:21.2148430Z # Subtest: reconnecting during an overlap follows the incoming deck in both directions
+2026-12-24T20:39:21.2149644Z ok 141 - reconnecting during an overlap follows the incoming deck in both directions
+2026-12-24T20:39:21.2150348Z   ---
+2026-12-24T20:39:21.2150837Z   duration_ms: 13.608563
+2026-12-24T20:39:21.2151230Z   type: 'test'
+2026-12-24T20:39:21.2151565Z   ...
+2026-12-24T20:39:21.2152348Z # Subtest: a cancelled AUTO blend stays on the rescued track inside the same fire window
+2026-12-24T20:39:21.2153512Z ok 142 - a cancelled AUTO blend stays on the rescued track inside the same fire window
+2026-12-24T20:39:21.2154232Z   ---
+2026-12-24T20:39:21.2154557Z   duration_ms: 1.31709
+2026-12-24T20:39:21.2154933Z   type: 'test'
+2026-12-24T20:39:21.2155240Z   ...
+2026-12-24T20:39:21.2155885Z # Subtest: manual fire takes a sequential hint directly even with AUTO off
+2026-12-24T20:39:21.2156887Z ok 143 - manual fire takes a sequential hint directly even with AUTO off
+2026-12-24T20:39:21.2157590Z   ---
+2026-12-24T20:39:21.2157924Z   duration_ms: 0.929985
+2026-12-24T20:39:21.2158292Z   type: 'test'
+2026-12-24T20:39:21.2158584Z   ...
+2026-12-24T20:39:21.2159215Z # Subtest: postponing during the final phrase extends the upcoming gap
+2026-12-24T20:39:21.2160197Z ok 144 - postponing during the final phrase extends the upcoming gap
+2026-12-24T20:39:21.2160962Z   ---
+2026-12-24T20:39:21.2161301Z   duration_ms: 0.971075
+2026-12-24T20:39:21.2161672Z   type: 'test'
+2026-12-24T20:39:21.2162001Z   ...
+2026-12-24T20:39:21.2162751Z # Subtest: CUE returns a playing deck to its marker and previews only while held
+2026-12-24T20:39:21.2163757Z ok 145 - CUE returns a playing deck to its marker and previews only while held
+2026-12-24T20:39:21.2164414Z   ---
+2026-12-24T20:39:21.2164749Z   duration_ms: 0.896634
+2026-12-24T20:39:21.2165154Z   type: 'test'
+2026-12-24T20:39:21.2165496Z   ...
+2026-12-24T20:39:21.2166212Z # Subtest: a temporary cue belongs to its deck and PLAY latches a held preview
+2026-12-24T20:39:21.2167216Z ok 146 - a temporary cue belongs to its deck and PLAY latches a held preview
+2026-12-24T20:39:21.2167852Z   ---
+2026-12-24T20:39:21.2168182Z   duration_ms: 0.819971
+2026-12-24T20:39:21.2168523Z   type: 'test'
+2026-12-24T20:39:21.2168858Z   ...
+2026-12-24T20:39:21.2169533Z # Subtest: releasing CUE before canplay never starts the preview later
+2026-12-24T20:39:21.2170676Z ok 147 - releasing CUE before canplay never starts the preview later
+2026-12-24T20:39:21.2171557Z   ---
+2026-12-24T20:39:21.2171887Z   duration_ms: 0.879181
+2026-12-24T20:39:21.2172270Z   type: 'test'
+2026-12-24T20:39:21.2172598Z   ...
+2026-12-24T20:39:21.2173246Z # Subtest: manual LOAD cannot replace a platter that the DJ is holding
+2026-12-24T20:39:21.2174160Z ok 148 - manual LOAD cannot replace a platter that the DJ is holding
+2026-12-24T20:39:21.2174906Z   ---
+2026-12-24T20:39:21.2175259Z   duration_ms: 1.055431
+2026-12-24T20:39:21.2175659Z   type: 'test'
+2026-12-24T20:39:21.2175990Z   ...
+2026-12-24T20:39:21.2176701Z # Subtest: a manual crossfader move wins over the second phase of a bass swap
+2026-12-24T20:39:21.2177746Z ok 149 - a manual crossfader move wins over the second phase of a bass swap
+2026-12-24T20:39:21.2178354Z   ---
+2026-12-24T20:39:21.2178680Z   duration_ms: 0.822892
+2026-12-24T20:39:21.2179059Z   type: 'test'
+2026-12-24T20:39:21.2179394Z   ...
+2026-12-24T20:39:21.2180196Z # Subtest: closing the incoming deck by hand during crossfade keeps the record on the floor
+2026-12-24T20:39:21.2181603Z not ok 150 - closing the incoming deck by hand during crossfade keeps the record on the floor
+2026-12-24T20:39:21.2182361Z   ---
+2026-12-24T20:39:21.2182653Z   duration_ms: 1.945268
+2026-12-24T20:39:21.2183035Z   type: 'test'
+2026-12-24T20:39:21.2183755Z   location: '/home/runner/work/beatgrid/beatgrid/test/js/dj_engine.test.mjs:1227:3'
+2026-12-24T20:39:21.2184577Z   failureType: 'testCodeFailure'
+2026-12-24T20:39:21.2184954Z   error: |-
+2026-12-24T20:39:21.2185374Z     Expected values to be strictly equal:
+2026-12-24T20:39:21.2185860Z     
+2026-12-24T20:39:21.2186167Z     true !== false
+2026-12-24T20:39:21.2186522Z     
+2026-12-24T20:39:21.2186848Z   code: 'ERR_ASSERTION'
+2026-12-24T20:39:21.2187276Z   name: 'AssertionError'
+2026-12-24T20:39:21.2187705Z   expected: false
+2026-12-24T20:39:21.2188075Z   actual: true
+2026-12-24T20:39:21.2188454Z   operator: 'strictEqual'
+2026-12-24T20:39:21.2188856Z   stack: |-
+2026-12-24T20:39:21.2189762Z     TestContext.<anonymous> (file:///home/runner/work/beatgrid/beatgrid/test/js/dj_engine.test.mjs:1237:12)
+2026-12-24T20:39:21.2190999Z     async Test.run (node:internal/test_runner/test:1054:7)
+2026-12-24T20:39:21.2191865Z     async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+2026-12-24T20:39:21.2192536Z   ...
+2026-12-24T20:39:21.2193292Z # Subtest: closing the incoming deck by hand during fade keeps the record on the floor
+2026-12-24T20:39:21.2194451Z not ok 151 - closing the incoming deck by hand during fade keeps the record on the floor
+2026-12-24T20:39:21.2195172Z   ---
+2026-12-24T20:39:21.2195519Z   duration_ms: 1.194308
+2026-12-24T20:39:21.2195904Z   type: 'test'
+2026-12-24T20:39:21.2196611Z   location: '/home/runner/work/beatgrid/beatgrid/test/js/dj_engine.test.mjs:1227:3'
+2026-12-24T20:39:21.2197500Z   failureType: 'testCodeFailure'
+2026-12-24T20:39:21.2197937Z   error: |-
+2026-12-24T20:39:21.2198416Z     Expected values to be strictly equal:
+2026-12-24T20:39:21.2198886Z     
+2026-12-24T20:39:21.2199204Z     true !== false
+2026-12-24T20:39:21.2199549Z     
+2026-12-24T20:39:21.2199870Z   code: 'ERR_ASSERTION'
+2026-12-24T20:39:21.2200269Z   name: 'AssertionError'
+2026-12-24T20:39:21.2200792Z   expected: false
+2026-12-24T20:39:21.2201148Z   actual: true
+2026-12-24T20:39:21.2201519Z   operator: 'strictEqual'
+2026-12-24T20:39:21.2201905Z   stack: |-
+2026-12-24T20:39:21.2202752Z     TestContext.<anonymous> (file:///home/runner/work/beatgrid/beatgrid/test/js/dj_engine.test.mjs:1237:12)
+2026-12-24T20:39:21.2203787Z     async Test.run (node:internal/test_runner/test:1054:7)
+2026-12-24T20:39:21.2204657Z     async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+2026-12-24T20:39:21.2205355Z   ...
+2026-12-24T20:39:21.2206140Z # Subtest: closing the incoming deck by hand during filter keeps the record on the floor
+2026-12-24T20:39:21.2207374Z not ok 152 - closing the incoming deck by hand during filter keeps the record on the floor
+2026-12-24T20:39:21.2208114Z   ---
+2026-12-24T20:39:21.2208688Z   duration_ms: 0.999351
+2026-12-24T20:39:21.2209085Z   type: 'test'
+2026-12-24T20:39:21.2209825Z   location: '/home/runner/work/beatgrid/beatgrid/test/js/dj_engine.test.mjs:1227:3'
+2026-12-24T20:39:21.2210765Z   failureType: 'testCodeFailure'
+2026-12-24T20:39:21.2211226Z   error: |-
+2026-12-24T20:39:21.2211652Z     Expected values to be strictly equal:
+2026-12-24T20:39:21.2212344Z     
+2026-12-24T20:39:47.4657473Z     Test.runInAsyncScope (node:async_hooks:214:14)
+2026-12-24T20:39:47.4657632Z     Test.run (node:internal/test_runner/test:1047:25)
+2026-12-24T20:39:47.4657861Z     Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+2026-12-24T20:39:47.4658027Z     Test.postRun (node:internal/test_runner/test:1173:19)
+2026-12-24T20:39:47.4658184Z     Test.run (node:internal/test_runner/test:1101:12)
+2026-12-24T20:39:47.4658432Z     async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+2026-12-24T20:39:47.4658525Z   ...
+2026-12-24T20:39:47.4658720Z # Subtest: a reconnect with nothing selected stays quiet
+2026-12-24T20:39:47.4658927Z not ok 1489 - a reconnect with nothing selected stays quiet
+2026-12-24T20:39:47.4659007Z   ---
+2026-12-24T20:39:47.4659095Z   duration_ms: 0.518835
+2026-12-24T20:39:47.4659181Z   type: 'test'
+2026-12-24T20:39:47.4659444Z   location: '/home/runner/work/beatgrid/beatgrid/test/js/player_hook.test.mjs:499:1'
+2026-12-24T20:39:47.4659566Z   failureType: 'testCodeFailure'
+2026-12-24T20:39:47.4659708Z   error: 'hook.reconnected is not a function'
+2026-12-24T20:39:47.4659797Z   code: 'ERR_TEST_FAILURE'
+2026-12-24T20:39:47.4659885Z   name: 'TypeError'
+2026-12-24T20:39:47.4659968Z   stack: |-
+2026-12-24T20:39:47.4660306Z     TestContext.<anonymous> (file:///home/runner/work/beatgrid/beatgrid/test/js/player_hook.test.mjs:501:8)
+2026-12-24T20:39:47.4660591Z     Test.runInAsyncScope (node:async_hooks:214:14)
+2026-12-24T20:39:47.4660748Z     Test.run (node:internal/test_runner/test:1047:25)
+2026-12-24T20:39:47.4660970Z     Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+2026-12-24T20:39:47.4661143Z     Test.postRun (node:internal/test_runner/test:1173:19)
+2026-12-24T20:39:47.4661357Z     Test.run (node:internal/test_runner/test:1101:12)
+2026-12-24T20:39:47.4661596Z     async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+2026-12-24T20:39:47.4661676Z   ...
+2026-12-24T20:39:47.4662081Z # Subtest: library audit counts silent recordings, unintended vocal overlaps, and answered chorus occurrences
+2026-12-24T20:39:47.4662467Z ok 1490 - library audit counts silent recordings, unintended vocal overlaps, and answered chorus occurrences
+2026-12-24T20:39:47.4662547Z   ---
+2026-12-24T20:39:47.4662642Z   duration_ms: 125.951043
+2026-12-24T20:39:47.4662721Z   type: 'test'
+2026-12-24T20:39:47.4662795Z   ...
+2026-12-24T20:39:47.4663120Z # Subtest: two sung sections can resolve different ones even with a louder syncopated accent
+2026-12-24T20:39:47.4663437Z ok 1491 - two sung sections can resolve different ones even with a louder syncopated accent
+2026-12-24T20:39:47.4663513Z   ---
+2026-12-24T20:39:47.4663597Z   duration_ms: 14.65785
+2026-12-24T20:39:47.4663681Z   type: 'test'
+2026-12-24T20:39:47.4663758Z   ...
+2026-12-24T20:39:47.4663966Z # Subtest: an ambiguous section retains the preceding count
+2026-12-24T20:39:47.4664168Z ok 1492 - an ambiguous section retains the preceding count
+2026-12-24T20:39:47.4664238Z   ---
+2026-12-24T20:39:47.4664331Z   duration_ms: 0.428478
+2026-12-24T20:39:47.4664414Z   type: 'test'
+2026-12-24T20:39:47.4664484Z   ...
+2026-12-24T20:39:47.4664635Z # node:internal/modules/esm/resolve:275
+2026-12-24T20:39:47.4664776Z #     throw new ERR_MODULE_NOT_FOUND(
+2026-12-24T20:39:47.4664853Z #           ^
+2026-12-24T20:39:47.4665621Z # Error [ERR_MODULE_NOT_FOUND]: Cannot find module '/home/runner/work/beatgrid/beatgrid/assets/js/dj/soft_takeover.js' imported from /home/runner/work/beatgrid/beatgrid/test/js/soft_takeover.test.mjs
+2026-12-24T20:39:47.4665878Z #     at finalizeResolution (node:internal/modules/esm/resolve:275:11)
+2026-12-24T20:39:47.4666097Z #     at moduleResolve (node:internal/modules/esm/resolve:865:10)
+2026-12-24T20:39:47.4666333Z #     at defaultResolve (node:internal/modules/esm/resolve:989:11)
+2026-12-24T20:39:47.4666587Z #     at \#cachedDefaultResolve (node:internal/modules/esm/loader:747:20)
+2026-12-24T20:39:47.4666830Z #     at ModuleLoader.resolve (node:internal/modules/esm/loader:724:38)
+2026-12-24T20:39:47.4667148Z #     at ModuleLoader.getModuleJobForImport (node:internal/modules/esm/loader:320:38)
+2026-12-24T20:39:47.4667389Z #     at ModuleJob._link (node:internal/modules/esm/module_job:182:49) {
+2026-12-24T20:39:47.4667525Z #   code: 'ERR_MODULE_NOT_FOUND',
+2026-12-24T20:39:47.4667823Z #   url: 'file:///home/runner/work/beatgrid/beatgrid/assets/js/dj/soft_takeover.js'
+2026-12-24T20:39:47.4667898Z # }
+2026-12-24T20:39:47.4667998Z # Node.js v22.23.5
+2026-12-24T20:39:47.4668148Z # Subtest: test/js/soft_takeover.test.mjs
+2026-12-24T20:39:47.4668295Z not ok 77 - test/js/soft_takeover.test.mjs
+2026-12-24T20:39:47.4668379Z   ---
+2026-12-24T20:39:47.4668473Z   duration_ms: 47.773856
+2026-12-24T20:39:47.4668551Z   type: 'test'
+2026-12-24T20:39:47.4668824Z   location: '/home/runner/work/beatgrid/beatgrid/test/js/soft_takeover.test.mjs:1:1'
+2026-12-24T20:39:47.4668944Z   failureType: 'testCodeFailure'
+2026-12-24T20:39:47.4669031Z   exitCode: 1
+2026-12-24T20:39:47.4669119Z   signal: ~
+2026-12-24T20:39:47.4669207Z   error: 'test failed'
+2026-12-24T20:39:47.4669302Z   code: 'ERR_TEST_FAILURE'
+2026-12-24T20:39:47.4669386Z   ...
+2026-12-24T20:39:47.4669459Z 1..1493
+2026-12-24T20:39:47.4669549Z # tests 1502
+2026-12-24T20:39:47.4669623Z # suites 0
+2026-12-24T20:39:47.4669712Z # pass 1477
+2026-12-24T20:39:47.4669791Z # fail 25
+2026-12-24T20:39:47.4669873Z # cancelled 0
+2026-12-24T20:39:47.4670063Z # skipped 0
+2026-12-24T20:39:47.4670142Z # todo 0
+2026-12-24T20:39:47.4670240Z # duration_ms 30686.538591
+2026-12-24T20:39:47.4682866Z ##[error]Process completed with exit code 1.
+2026-12-24T20:39:47.4899177Z Post job cleanup.
+2026-12-24T20:39:47.5770129Z [command]/usr/bin/git version
+2026-12-24T20:39:47.5817617Z git version 2.56.1
+2026-12-24T20:39:47.5863149Z Temporarily overriding HOME='/home/runner/work/_temp/98b75d3e-42b0-4c1b-906c-cf960b094cd6' before making global git config changes
+2026-12-24T20:39:47.5864641Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-24T20:39:47.5869835Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/beatgrid/beatgrid
+2026-12-24T20:39:47.5909606Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-24T20:39:47.5944428Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-24T20:39:47.6158307Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-24T20:39:47.6184969Z http.https://github.com/.extraheader
+2026-12-24T20:39:47.6233325Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-24T20:39:47.6478397Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-24T20:39:47.6516360Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-24T20:39:47.6927587Z Cleaning up orphan processes
+2026-12-24T20:39:47.7187191Z Terminate orphan process: pid (2361) (postgres)
+2026-12-24T20:39:47.7295112Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-node@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

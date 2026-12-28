@@ -1,0 +1,17 @@
+schema: 1
+id: ginkgo
+role: tool
+description: >-
+  A failed Ginkgo spec (Go BDD tests, Gomega assertions) - `[FAILED]`, what was expected or
+  timed out, and `In [It] at: file.go:line`. BeforeSuite failures fail every spec.
+tags: [go, test]
+match:
+  all:
+    - regex: '^\s*(\[[\w-]+\] )?\[(FAILED|PANICKED|TIMEDOUT)\] '
+    - not: {regex: '\] in \[|\[\d+(\.\d+)? seconds\]'}
+    - followed_by: {regex: '^\s*In \[[\w ()-]+\] at: ', within: 200}
+window:
+  before: 3
+  until: {regex: '^\s*In \[[\w ()-]+\] at: '}
+  max_lines: 100
+  condense: {regex: '\[(FAILED|PANICKED|TIMEDOUT)\] |^\s*In \[.*\] at: |^\s*(Expected|to \w+|[Ee]rror: |occurred|Unexpected error)'}

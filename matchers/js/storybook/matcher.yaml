@@ -1,0 +1,11 @@
+schema: 1
+id: storybook
+description: >-
+  storybook build failing - Storybook's own coded error (SB_...) or the bundler error under it:
+  an addon, a story file or main/preview config that did not load or resolve. No test failed.
+tags: [js, build, ui]
+match: {regex: '^■  \w*Error: |\bSB_[A-Z_-]+_\d{4}\b'}
+window:
+  before: 2
+  until: {regex: 'Storybook collects completely anonymous|Storybook exited with an error|^##\['}
+  max_lines: 60

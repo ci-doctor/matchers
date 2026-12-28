@@ -1,0 +1,9 @@
+schema: 1
+id: hex_audit
+role: gate
+description: >-
+  mix hex.audit, which checks Elixir and Erlang dependencies - a locked package version with a
+  published security advisory. No code is wrong; the dependency needs an update.
+tags: [elixir, security]
+match: {regex: '^\s+[a-z]\w* \d\S* - \S+ \((LOW|MEDIUM|HIGH|CRITICAL|UNKNOWN|NONE)\)$'}
+window: {after: 3}

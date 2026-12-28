@@ -1,0 +1,511 @@
+﻿2026-12-15T13:14:50.2950137Z Current runner version: '2.338.2'
+2026-12-15T13:14:50.2955342Z Runner name: 'debian-cdck-KaoF0bgy'
+2026-12-15T13:14:50.2955893Z Runner group name: 'default'
+2026-12-15T13:14:50.2956584Z Machine name: 'debian-cdck'
+2026-12-15T13:14:50.2958334Z ##[group]GITHUB_TOKEN Permissions
+2026-12-15T13:14:50.2960349Z Contents: read
+2026-12-15T13:14:50.2960731Z Metadata: read
+2026-12-15T13:14:50.2961091Z ##[endgroup]
+2026-12-15T13:14:52.3415899Z ##[group]Run '/usr/local/bin/start-job.sh'
+2026-12-15T13:14:52.3425964Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-15T13:14:52.3426631Z ##[endgroup]
+2026-12-15T13:14:54.8503361Z ##[group]Run chown root:root .
+2026-12-15T13:14:54.8503874Z [36;1mchown root:root .[0m
+2026-12-15T13:14:54.8504572Z shell: bash --noprofile --norc -e -o pipefail {0}
+2026-12-15T13:14:54.8505001Z env:
+2026-12-15T13:14:54.8505321Z   PUBLISH_JS_DEPRECATION_REPORT: 
+2026-12-15T13:14:54.8505692Z   RAILS_ENV: test
+2026-12-15T13:14:54.8513079Z ##[endgroup]
+2026-12-15T13:14:54.9430162Z ##[group]Run if [ "core" = "themes" ]; then
+2026-12-15T13:14:54.9430715Z [36;1mif [ "core" = "themes" ]; then[0m
+2026-12-15T13:14:54.9431152Z [36;1m  echo "QUNIT_PARALLEL=2" >> $GITHUB_ENV[0m
+2026-12-15T13:14:54.9431712Z [36;1melse[0m
+2026-12-15T13:14:54.9432127Z [36;1m  echo "QUNIT_PARALLEL=$(($(nproc) / 2))" >> $GITHUB_ENV[0m
+2026-12-15T13:14:54.9432588Z [36;1mfi[0m
+2026-12-15T13:14:54.9456947Z ##[endgroup]
+2026-12-15T13:14:55.0280691Z ##[group]Run actions/checkout@v7
+2026-12-15T13:14:55.0281122Z with:
+2026-12-15T13:14:55.0281446Z   fetch-depth: 1
+2026-12-15T13:14:55.0281756Z   repository: discourse/discourse
+2026-12-15T13:14:55.0285122Z   token: ***
+2026-12-15T13:14:55.0285419Z   ssh-strict: true
+2026-12-15T13:14:55.0312262Z ##[endgroup]
+2026-12-15T13:15:03.8073374Z ##[group]Run LD_PRELOAD="$RUBY_ALLOCATOR" ruby --disable=gems -v -e 'puts "YJIT enabled: #{defined?(RubyVM::YJIT) ? RubyVM::YJIT.enabled? : false}"'
+2026-12-15T13:15:03.8074665Z [36;1mLD_PRELOAD="$RUBY_ALLOCATOR" ruby --disable=gems -v -e 'puts "YJIT enabled: #{defined?(RubyVM::YJIT) ? RubyVM::YJIT.enabled? : false}"'[0m
+2026-12-15T13:15:03.8075632Z shell: bash --noprofile --norc -e -o pipefail {0}
+2026-12-15T13:15:03.8076009Z env:
+2026-12-15T13:15:03.8076258Z   PUBLISH_JS_DEPRECATION_REPORT: 
+2026-12-15T13:15:03.8076572Z   RAILS_ENV: test
+2026-12-15T13:15:03.8082641Z ##[endgroup]
+2026-12-15T13:15:03.9018561Z ##[group]Run git config --global user.email "ci@ci.invalid"
+2026-12-15T13:15:03.9019070Z [36;1mgit config --global user.email "ci@ci.invalid"[0m
+2026-12-15T13:15:03.9019481Z [36;1mgit config --global user.name "Discourse CI"[0m
+2026-12-15T13:15:03.9020204Z shell: bash --noprofile --norc -e -o pipefail {0}
+2026-12-15T13:15:03.9020534Z env:
+2026-12-15T13:15:03.9020754Z   PUBLISH_JS_DEPRECATION_REPORT: 
+2026-12-15T13:15:03.9026924Z ##[endgroup]
+2026-12-15T13:15:03.9943901Z ##[group]Run redis-server /etc/redis/redis.conf --daemonize yes --logfile ""
+2026-12-15T13:15:03.9944575Z [36;1mredis-server /etc/redis/redis.conf --daemonize yes --logfile ""[0m
+2026-12-15T13:15:03.9945452Z shell: bash --noprofile --norc -e -o pipefail {0}
+2026-12-15T13:15:03.9945827Z env:
+2026-12-15T13:15:03.9946067Z   PUBLISH_JS_DEPRECATION_REPORT: 
+2026-12-15T13:15:03.9946350Z   RAILS_ENV: test
+2026-12-15T13:15:03.9952500Z ##[endgroup]
+2026-12-15T13:15:04.0876861Z ##[group]Run chown -R postgres /var/run/postgresql
+2026-12-15T13:15:04.0877400Z [36;1mchown -R postgres /var/run/postgresql[0m
+2026-12-15T13:15:04.0877852Z [36;1msudo -E -u postgres script/start_test_db.rb[0m
+2026-12-15T13:15:04.0878493Z [36;1msudo -u postgres psql -c "CREATE ROLE $PGUSER LOGIN SUPERUSER PASSWORD '$PGPASSWORD';"[0m
+2026-12-15T13:15:04.0879252Z shell: bash --noprofile --norc -e -o pipefail {0}
+2026-12-15T13:15:04.0879619Z env:
+2026-12-15T13:15:04.0886725Z ##[endgroup]
+2026-12-15T13:15:12.1377927Z ##[group]Run ln -s /var/www/discourse/vendor/bundle vendor/bundle
+2026-12-15T13:15:12.1378496Z [36;1mln -s /var/www/discourse/vendor/bundle vendor/bundle[0m
+2026-12-15T13:15:12.1379242Z shell: bash --noprofile --norc -e -o pipefail {0}
+2026-12-15T13:15:12.1379602Z env:
+2026-12-15T13:15:12.1380023Z   PUBLISH_JS_DEPRECATION_REPORT: 
+2026-12-15T13:15:12.1380326Z   RAILS_ENV: test
+2026-12-15T13:15:12.1386827Z ##[endgroup]
+2026-12-15T13:15:12.2130888Z ##[group]Run bundle config --local path vendor/bundle
+2026-12-15T13:15:12.2131341Z [36;1mbundle config --local path vendor/bundle[0m
+2026-12-15T13:15:12.2131724Z [36;1mbundle config --local deployment true[0m
+2026-12-15T13:15:12.2132081Z [36;1mbundle config --local without development[0m
+2026-12-15T13:15:12.2132448Z [36;1mbundle install --jobs $(($(nproc) - 1))[0m
+2026-12-15T13:15:12.2132786Z [36;1mbundle clean[0m
+2026-12-15T13:15:12.2140444Z ##[endgroup]
+2026-12-15T13:15:12.2222748Z ##[group]Run pnpm install --frozen-lockfile
+2026-12-15T13:15:12.2223203Z [36;1mpnpm install --frozen-lockfile[0m
+2026-12-15T13:15:12.2223710Z shell: bash --noprofile --norc -e -o pipefail {0}
+2026-12-15T13:15:12.2224079Z env:
+2026-12-15T13:15:12.2224330Z   PUBLISH_JS_DEPRECATION_REPORT: 
+2026-12-15T13:15:12.2224640Z   RAILS_ENV: test
+2026-12-15T13:15:12.2230959Z ##[endgroup]
+2026-12-15T13:15:18.9261206Z ##[group]Run bin/rake db:create
+2026-12-15T13:15:18.9261455Z [36;1mbin/rake db:create[0m
+2026-12-15T13:15:18.9261786Z shell: bash --noprofile --norc -e -o pipefail {0}
+2026-12-15T13:15:18.9262048Z env:
+2026-12-15T13:15:18.9262213Z   PUBLISH_JS_DEPRECATION_REPORT: 
+2026-12-15T13:15:18.9262497Z   RAILS_ENV: test
+2026-12-15T13:15:18.9266611Z ##[endgroup]
+2026-12-15T13:15:23.7910249Z ##[group]Run bin/rake db:migrate
+2026-12-15T13:15:23.7910611Z [36;1mbin/rake db:migrate[0m
+2026-12-15T13:15:23.7911731Z shell: bash --noprofile --norc -e -o pipefail {0}
+2026-12-15T13:15:23.7912077Z env:
+2026-12-15T13:15:23.7912313Z   PUBLISH_JS_DEPRECATION_REPORT: 
+2026-12-15T13:15:23.7912618Z   RAILS_ENV: test
+2026-12-15T13:15:23.7919138Z ##[endgroup]
+2026-12-15T13:15:23.7978030Z ##[group]Run script/assemble_ember_build.rb
+2026-12-15T13:15:23.7978449Z [36;1mscript/assemble_ember_build.rb[0m
+2026-12-15T13:15:23.7978902Z shell: bash --noprofile --norc -e -o pipefail {0}
+2026-12-15T13:15:23.7979279Z env:
+2026-12-15T13:15:23.7979531Z   PUBLISH_JS_DEPRECATION_REPORT: 
+2026-12-15T13:15:23.7980160Z   RAILS_ENV: test
+2026-12-15T13:15:23.7986393Z ##[endgroup]
+2026-12-15T13:15:53.8668928Z ##[group]Run bundle exec mini_capybara_driver install chromium --headless-shell
+2026-12-15T13:15:53.8669639Z [36;1mbundle exec mini_capybara_driver install chromium --headless-shell[0m
+2026-12-15T13:15:53.8670154Z shell: bash --noprofile --norc -e -o pipefail {0}
+2026-12-15T13:15:53.8670401Z env:
+2026-12-15T13:15:53.8670576Z   PUBLISH_JS_DEPRECATION_REPORT: 
+2026-12-15T13:15:53.8670778Z   RAILS_ENV: test
+2026-12-15T13:15:53.8675448Z ##[endgroup]
+2026-12-15T13:15:54.6859049Z ##[group]Run mkdir -p "$HOME/.pki/nssdb" "$HOME/.local/share/pki/nssdb"
+2026-12-15T13:15:54.6859686Z [36;1mmkdir -p "$HOME/.pki/nssdb" "$HOME/.local/share/pki/nssdb"[0m
+2026-12-15T13:15:54.6860697Z [36;1mdbus-daemon --system --fork 2>/dev/null || true[0m
+2026-12-15T13:15:54.6861288Z [36;1mbus_addr=$(dbus-daemon --session --fork --print-address 2>/dev/null)[0m
+2026-12-15T13:15:54.6861950Z [36;1mecho "DBUS_SESSION_BUS_ADDRESS=$bus_addr" >> "$GITHUB_ENV"[0m
+2026-12-15T13:15:54.6862658Z shell: bash --noprofile --norc -e -o pipefail {0}
+2026-12-15T13:15:54.6883050Z ##[endgroup]
+2026-12-15T13:15:54.7736312Z ##[group]Run QUNIT_WRITE_EXECUTION_FILE=1 bin/rake qunit:test
+2026-12-15T13:15:54.7736904Z [36;1mQUNIT_WRITE_EXECUTION_FILE=1 bin/rake qunit:test[0m
+2026-12-15T13:15:54.7737473Z shell: bash --noprofile --norc -e -o pipefail {0}
+2026-12-15T13:15:54.7737853Z env:
+2026-12-15T13:15:54.7738110Z   PUBLISH_JS_DEPRECATION_REPORT: 
+2026-12-15T13:15:54.7738448Z   RAILS_ENV: test
+2026-12-15T13:15:54.7746040Z ##[endgroup]
+2026-12-15T13:20:54.2150140Z [32m[39m[32mok 4193 #3 [154 ms] - Integration | Component | prosemirror-editor - table extension: Shift+Enter across rows preserves cells (backward)[39m
+2026-12-15T13:20:54.2269394Z [32m[39m[32mok 4194 #2 [146 ms] - Integration | Component | SelectKit | MiniTagChooser: max_tags_per_topic[39m
+2026-12-15T13:20:54.3040051Z [32m[39m[32mok 4195 #1 [183 ms] - Integration | Component | SelectKit | MultiSelect: no value property with no content[39m
+2026-12-15T13:20:54.3054751Z [32m[39m[32mok 4196 #4 [85 ms] - Integration | Component | SelectKit | MultipleCategoriesSelector: selected choices show only the category's own badge by default[39m
+2026-12-15T13:20:54.3070419Z [32m[39m[32mok 4197 #3 [92 ms] - Integration | Component | prosemirror-editor - table extension: an HTML table with header column survives untouched[39m
+2026-12-15T13:20:54.3496734Z [32m[39m[32mok 4198 #1 [46 ms] - Integration | Component | SelectKit | MultiSelect: useHeaderSelectedCount=true with no selection[39m
+2026-12-15T13:20:54.3938514Z [32m[39m[32mok 4199 #4 [81 ms] - Integration | Component | SelectKit | MultipleCategoriesSelector: no notice when the number of categories is within the limit[39m
+2026-12-15T13:20:54.4228630Z [32m[39m[32mok 4200 #3 [114 ms] - Integration | Component | prosemirror-editor - table extension: editing a trailing cell cancels an append-removal drag[39m
+2026-12-15T13:20:54.4234816Z [32m[39m[32mok 4201 #2 [196 ms] - Integration | Component | select-kit/mini-tag-chooser useHeaderFilter=true: displays tags and filter in header[39m
+2026-12-15T13:20:54.4707134Z [32m[39m[32mok 4202 #2 [46 ms] - Integration | Component | SelectKit | MiniTagChooser held names: several name-only tags from a draft stay distinct[39m
+2026-12-15T13:20:54.4780199Z [32m[39m[32mok 4203 #1 [120 ms] - Integration | Component | SelectKit | MultiSelect: maximum=1[39m
+2026-12-15T13:20:54.5121008Z [32m[39m[32mok 4204 #1 [47 ms] - Integration | Component | SelectKit | MultiSelect: useHeaderSelectedCount=false[39m
+2026-12-15T13:20:54.5140377Z [32m[39m[32mok 4205 #4 [116 ms] - Integration | Component | SelectKit | MultipleCategoriesSelector: does not show a +subcategories row for a single-character search[39m
+2026-12-15T13:20:54.5461489Z [32m[39m[32mok 4206 #3 [110 ms] - Integration | Component | prosemirror-editor - table extension: a text selection across cells remains ordinary text selection[39m
+2026-12-15T13:20:54.5605764Z [32m[39m[32mok 4207 #1 [32 ms] - Integration | Component | SelectKit | NotificationsButton: rendering a subclass is deprecated[39m
+2026-12-15T13:20:54.5793402Z [32m[39m[32mok 4208 #2 [105 ms] - Integration | Component | SelectKit | MiniTagChooser: creating a tag over the length limit[39m
+2026-12-15T13:20:54.6093210Z [32m[39m[32mok 4209 #1 [44 ms] - Integration | Component | SelectKit | NotificationsButton: rendering it is deprecated, once however often it renders[39m
+2026-12-15T13:20:54.6361178Z [32m[39m[32mok 4210 #4 [119 ms] - Integration | Component | SelectKit | MultipleCategoriesSelector: search reveals categories beyond the cap[39m
+2026-12-15T13:20:54.6603678Z [32m[39m[32mok 4211 #3 [112 ms] - Integration | Component | prosemirror-editor - table extension: a cell that ends up the wrong type is corrected[39m
+2026-12-15T13:20:54.7041935Z [32m[39m[32mok 4212 #1 [95 ms] - Integration | Component | SelectKit | NotificationsButton: rendering its row in another dropdown is deprecated[39m
+2026-12-15T13:20:54.7465290Z [32m[39m[32mok 4213 #1 [52 ms] - Integration | Component | SelectKit | NotificationsButton: default[39m
+2026-12-15T13:20:54.7548456Z [32m[39m[32mok 4214 #2 [169 ms] - Integration | Component | SelectKit | MiniTagChooser: create a tag[39m
+2026-12-15T13:20:54.7659947Z [32m[39m[32mok 4215 #4 [123 ms] - Integration | Component | SelectKit | MultipleCategoriesSelector: shows a +subcategories row for every matching category with children, without requiring an exact match[39m
+2026-12-15T13:20:54.7727076Z [32m[39m[32mok 4216 #3 [103 ms] - Integration | Component | prosemirror-editor - table extension: a captured command rejects a changed table position[39m
+2026-12-15T13:20:54.8184701Z [32m[39m[32mok 4217 #4 [52 ms] - Integration | Component | SelectKit | MultipleCategoriesSelector: with value[39m
+2026-12-15T13:20:54.8549897Z [32m[39m[32mok 4218 #1 [81 ms] - Integration | Component | SelectKit | SingleSelect: titleProperty[39m
+2026-12-15T13:20:54.9148706Z [32m[39m[32mok 4219 #3 [145 ms] - Integration | Component | prosemirror-editor - table extension: a narrow table does not over-count a column drag[39m
+2026-12-15T13:20:54.9240505Z [32m[39m[32mok 4220 #2 [152 ms] - Integration | Component | select-kit/mini-tag-chooser useHeaderFilter=true: removing a tag does not display the dropdown[39m
+2026-12-15T13:20:54.9380038Z [32m[39m[32mok 4221 #1 [84 ms] - Integration | Component | SelectKit | SingleSelect: options.mobilePlacement[39m
+2026-12-15T13:20:54.9464949Z [32m[39m[32mok 4222 #4 [123 ms] - Integration | Component | SelectKit | MultipleCategoriesSelector: has +subcategories row[39m
+2026-12-15T13:20:55.0378439Z [32m[39m[32mok 4223 #2 [124 ms] - Integration | Component | SelectKit | MiniTagChooser: required_tag_group[39m
+2026-12-15T13:20:55.0380672Z [32m[39m[32mok 4224 #4 [94 ms] - Integration | Component | SelectKit | MultipleCategoriesSelector: caps unselected results and shows a notice when there are more than the limit[39m
+2026-12-15T13:20:55.0390264Z [32m[39m[32mok 4225 #3 [128 ms] - Integration | Component | prosemirror-editor - table extension: typing across cells is one safe undoable edit[39m
+2026-12-15T13:20:55.0605937Z [32m[39m[32mok 4226 #1 [124 ms] - Integration | Component | SelectKit | SingleSelect: content is a basic array[39m
+2026-12-15T13:20:55.1106802Z [32m[39m[32mok 4227 #2 [71 ms] - Integration | Component | SelectKit | MiniTagChooser: values in hiddenFromPreview will not display in preview[39m
+2026-12-15T13:20:55.1227511Z [32m[39m[32mok 4228 #4 [82 ms] - Integration | Component | SelectKit | MultipleCategoriesSelector: selected choices include ancestor badges when showAncestorsInSelectedChoice is set[39m
+2026-12-15T13:20:55.1271594Z [32m[39m[32mok 4229 #1 [63 ms] - Integration | Component | SelectKit | SingleSelect: content[39m
+2026-12-15T13:20:55.1437655Z [32m[39m[32mok 4230 #3 [99 ms] - Integration | Component | prosemirror-editor - table extension: arrow keys move between cells without a gap cursor[39m
+2026-12-15T13:20:55.2152191Z [32m[39m[32mok 4231 #2 [103 ms] - Integration | Component | SelectKit | MiniTagChooser: still sorts alphabetically once a filter term is typed[39m
+2026-12-15T13:20:55.2423203Z [32m[39m[32mok 4232 #4 [130 ms] - Integration | Component | SelectKit | MultipleCategoriesSelector: selecting +subcategories adds the full descendant tree[39m
+2026-12-15T13:20:55.2574475Z [32m[39m[32mok 4233 #1 [126 ms] - Integration | Component | SelectKit | SingleSelect: options.filterable[39m
+2026-12-15T13:20:55.2594007Z [32m[39m[32mok 4234 #3 [109 ms] - Integration | Component | prosemirror-editor - table extension: only the caret's handles are exposed to assistive technology[39m
+2026-12-15T13:20:55.3109728Z [32m[39m[32mok 4235 #4 [54 ms] - Integration | Component | SelectKit | TagDrop: sorts tags alphabetically when setting enabled[39m
+2026-12-15T13:20:55.3258705Z [32m[39m[32mok 4236 #1 [63 ms] - Integration | Component | SelectKit | SingleSelect: disabled[39m
+2026-12-15T13:20:55.3762458Z [32m[39m[32mok 4237 #2 [160 ms] - Integration | Component | SelectKit | MiniTagChooser: navigating results with arrow keys after filtering[39m
+2026-12-15T13:20:55.3769455Z [32m[39m[32mok 4238 #1 [49 ms] - Integration | Component | SelectKit | SingleSelect: options.formName[39m
+2026-12-15T13:20:55.3800225Z [32m[39m[32mok 4239 #3 [117 ms] - Integration | Component | prosemirror-editor - table extension: Delete across cells preserves their boundaries[39m
+2026-12-15T13:20:55.4263769Z [32m[39m[32mok 4240 #1 [49 ms] - Integration | Component | SelectKit | SingleSelect: value[39m
+2026-12-15T13:20:55.4395368Z [32m[39m[32mok 4241 #4 [121 ms] - Integration | Component | SelectKit | TagDrop: default[39m
+2026-12-15T13:20:55.4573838Z [32m[39m[32mok 4242 #2 [90 ms] - Integration | Component | SelectKit | MiniTagChooser: keeps the tag matching the filter first when sorting alphabetically[39m
+2026-12-15T13:20:55.5192839Z [32m[39m[32mok 4243 #1 [89 ms] - Integration | Component | SelectKit | SingleSelect: labelProperty[39m
+2026-12-15T13:20:55.5304268Z [32m[39m[32mok 4244 #3 [145 ms] - Integration | Component | prosemirror-editor - table extension: clicking an append bar after dragging it still adds one[39m
+2026-12-15T13:20:55.5422065Z [32m[39m[32mok 4245 #4 [98 ms] - Integration | Component | SelectKit | TagDrop: default global (no category)[39m
+2026-12-15T13:20:55.6112917Z [32m[39m[32mok 4246 #4 [66 ms] - Integration | Component | SelectKit | TagDrop: preserves tag order when alphabetical sorting disabled[39m
+2026-12-15T13:20:55.6119855Z [32m[39m[32mok 4247 #1 [89 ms] - Integration | Component | SelectKit | SingleSelect: name[39m
+2026-12-15T13:20:55.6535544Z [32m[39m[32mok 4248 #3 [129 ms] - Integration | Component | prosemirror-editor - table extension: dragging keeps the editable cells intact between pointer events[39m
+2026-12-15T13:20:55.6947459Z [32m[39m[32mok 4249 #4 [94 ms] - Integration | Component | SelectKit | TagDrop: default global (no category, max tags)[39m
+2026-12-15T13:20:55.7413472Z [32m[39m[32mok 4250 #1 [127 ms] - Integration | Component | SelectKit | SingleSelect: options.limitMatches[39m
+2026-12-15T13:20:55.7500740Z [32m[39m[32mok 4251 #4 [35 ms] - Integration | Component | SelectKit | TopicNotificationsButton: notification reason text - user watching tag[39m
+2026-12-15T13:20:55.7679192Z [32m[39m[32mok 4252 #3 [107 ms] - Integration | Component | prosemirror-editor - table extension: a disabled editor hides table chrome and rejects its events[39m
+2026-12-15T13:20:55.7988909Z [32m[39m[31mnot ok 4253 #1 [55 ms] - Integration | Component | SelectKit | SingleSelect: prevents propagating click event on header[39m
+2026-12-15T13:20:55.7990073Z [31m    ---[39m
+2026-12-15T13:20:55.7991403Z [31m        actual: >[39m
+2026-12-15T13:20:55.7991750Z [31m            foo[39m
+2026-12-15T13:20:55.7992045Z [31m        expected: >[39m
+2026-12-15T13:20:55.7992311Z [31m            1[39m
+2026-12-15T13:20:55.7992564Z [31m        stack: >[39m
+2026-12-15T13:20:55.7993237Z [31m                at Assert.strictEqual (http://localhost:7357/assets/js/test-entrypoint-knb16zc6.digested.js:4859:8)[39m
+2026-12-15T13:20:55.7993729Z [31m        negative: >[39m
+2026-12-15T13:20:55.7993953Z [31m            false[39m
+2026-12-15T13:20:55.7994182Z [31m        browser log: |[39m
+2026-12-15T13:20:55.7994397Z [31m    ...[39m
+2026-12-15T13:20:55.8060025Z [31m[39m[32mok 4254 #4 [47 ms] - Integration | Component | SelectKit | TopicNotificationsButton: notification reason text - user watching category[39m
+2026-12-15T13:20:55.8579685Z [32m[39m[32mok 4255 #2 [395 ms] - Integration | Component | SelectKit | TimezoneInput: errors for IST[39m
+2026-12-15T13:20:55.8614375Z [32m[39m[32mok 4256 #4 [57 ms] - Integration | Component | SelectKit | TopicNotificationsButton: the header has correct labels[39m
+2026-12-15T13:20:55.8869720Z [32m[39m[32mok 4257 #3 [119 ms] - Integration | Component | prosemirror-editor - table extension: a document change cancels a pending reorder[39m
+2026-12-15T13:20:55.9014565Z [32m[39m[32mok 4258 #1 [92 ms] - Integration | Component | SelectKit | SingleSelect: valueAttribute (deprecated)[39m
+2026-12-15T13:20:55.9148041Z [32m[39m[32mok 4259 #4 [54 ms] - Integration | Component | SelectKit | TopicNotificationsButton: notification reason text - user tracking category[39m
+2026-12-15T13:20:55.9468116Z [32m[39m[32mok 4260 #2 [71 ms] - Integration | Component | SelectKit | UserChooser: can remove a username[39m
+2026-12-15T13:20:55.9640109Z [32m[39m[32mok 4261 #4 [43 ms] - Integration | Component | SelectKit | TopicNotificationsButton: notification reason text - user no longer watching category[39m
+2026-12-15T13:20:56.0182758Z [32m[39m[32mok 4262 #4 [49 ms] - Integration | Component | SelectKit | TopicNotificationsButton: the header has a localized title[39m
+2026-12-15T13:20:56.0188120Z [32m[39m[32mok 4263 #2 [65 ms] - Integration | Component | SelectKit | UserChooser: can display default search results[39m
+2026-12-15T13:20:56.0225204Z [32m[39m[32mok 4264 #3 [124 ms] - Integration | Component | prosemirror-editor - table extension: alignment survives a header promotion[39m
+2026-12-15T13:20:56.0257292Z [32m[39m[32mok 4265 #1 [126 ms] - Integration | Component | SelectKit | SingleSelect: selected value can be 0[39m
+2026-12-15T13:20:56.0561555Z [32m[39m[32mok 4266 #2 [50 ms] - Integration | Component | SelectKit | UserChooser: displays usernames[39m
+2026-12-15T13:20:56.0651242Z [32m[39m[32mok 4267 #4 [48 ms] - Integration | Component | SelectKit | TopicNotificationsButton: notification reason text - user no longer tracking category[39m
+2026-12-15T13:20:56.1037585Z [32m[39m[32mok 4268 #2 [27 ms] - Integration | Component | SettingDefinitionField: enum matches the selected option when values are not strings[39m
+2026-12-15T13:20:56.1184107Z [32m[39m[32mok 4269 #3 [98 ms] - Integration | Component | prosemirror-editor - table extension: tables with no content are dropped[39m
+2026-12-15T13:20:56.1190763Z [32m[39m[32mok 4270 #1 [93 ms] - Integration | Component | SelectKit | SingleSelect: none:object[39m
+2026-12-15T13:20:56.1289018Z [32m[39m[32mok 4271 #4 [55 ms] - Integration | Component | SelectKit | TopicNotificationsButton: notification reason text - bad notification reason[39m
+2026-12-15T13:20:56.1582997Z [32m[39m[32mok 4272 #2 [49 ms] - Integration | Component | SettingDefinitionField: host_list is disabled with its field[39m
+2026-12-15T13:20:56.1850682Z [32m[39m[32mok 4273 #4 [58 ms] - Integration | Component | SelectKit | TopicNotificationsButton: notification reason text - user mailing list mode[39m
+2026-12-15T13:20:56.2119160Z [32m[39m[32mok 4274 #2 [54 ms] - Integration | Component | SettingDefinitionField: enum only offers a none option when the setting allows a blank value[39m
+2026-12-15T13:20:56.2221723Z [32m[39m[32mok 4275 #1 [95 ms] - Integration | Component | SelectKit | SingleSelect: none:string[39m
+2026-12-15T13:20:56.2238047Z [32m[39m[32mok 4276 #4 [47 ms] - Integration | Component | SelectKit | TopicNotificationsButton: notification reason text - user no longer watching tag[39m
+2026-12-15T13:20:56.2704588Z [32m[39m[32mok 4277 #1 [51 ms] - Integration | Component | SelectKit | SingleSelect: suppresses hover during teardown[39m
+2026-12-15T13:20:56.2716618Z [32m[39m[32mok 4278 #2 [54 ms] - Integration | Component | SettingDefinitionField: placeholder is forwarded to a string control[39m
+2026-12-15T13:20:56.2930883Z [32m[39m[32mok 4279 #4 [49 ms] - Integration | Component | SettingField | Upload: with non-image file shows file info and download link[39m
+2026-12-15T13:20:56.3165097Z [32m[39m[32mok 4280 #3 [190 ms] - Integration | Component | prosemirror-editor - table extension: Enter across rows preserves cells (forward)[39m
+2026-12-15T13:20:56.3275162Z [32m[39m[32mok 4281 #2 [53 ms] - Integration | Component | SettingDefinitionField: topic is disabled with its field[39m
+2026-12-15T13:20:56.3420127Z [32m[39m[32mok 4282 #4 [48 ms] - Integration | Component | SettingField | Upload: without file shows upload control[39m
+2026-12-15T13:21:43.3057919Z [32m[39m[32mok 8071 #1 [21 ms] - Unit | Lib | deprecation-counter: reports system spec details for every occurrence of the same stack[39m
+2026-12-15T13:21:43.3140280Z [32m[39m[32mok 8072 #4 [24 ms] - Unit | Lib | DAG: adds items to the map[39m
+2026-12-15T13:21:43.3152864Z [32m[39m[32mok 8073 #3 [22 ms] - Unit | Utility | download-blob: deliverBlobDownload prefers the filename from Content-Disposition[39m
+2026-12-15T13:21:43.3233572Z [32m[39m[32mok 8074 #1 [18 ms] - Unit | Lib | deprecation-counter: preserves call-site attribution in browser and system spec details[39m
+2026-12-15T13:21:43.3485585Z [32m[39m[32mok 8075 #3 [29 ms] - Unit | Utility | download-blob: deliverBlobDownload omits the download attribute when no filename is available[39m
+2026-12-15T13:21:43.3508689Z [32m[39m[32mok 8076 #1 [22 ms] - Unit | Lib | deprecation-counter | test guard: fails a test that adds a deprecation to the report[39m
+2026-12-15T13:21:43.3623561Z [32m[39m[32mok 8077 #4 [34 ms] - Unit | Lib | DAG: multiple items after same anchor: grouped in insertion order[39m
+2026-12-15T13:21:43.3641398Z [32m[39m[32mok 8078 #2 [5 ms] - Unit | Lib | dev-tools/value-formatter > formatValue > strings: truncates long strings at 50 characters[39m
+2026-12-15T13:21:43.3649886Z [32m[39m[32mok 8079 #2 [4 ms] - Unit | Lib | dev-tools/value-formatter > getTypeInfo: returns 'object' for objects[39m
+2026-12-15T13:21:43.3723625Z [32m[39m[32mok 8080 #2 [5 ms] - Unit | Lib | dev-tools/value-formatter > formatValue > RegExp: shows constructor name by default[39m
+2026-12-15T13:21:43.3724410Z [32m[39m[32mok 8081 #2 [5 ms] - Unit | Lib | dev-tools/value-formatter > formatValue > arrays: shows array length by default[39m
+2026-12-15T13:21:43.3725135Z [32m[39m[32mok 8082 #2 [4 ms] - Unit | Lib | dev-tools/value-formatter > formatValue > objects: shows generic {...} for plain objects[39m
+2026-12-15T13:21:43.3725886Z [32m[39m[32mok 8083 #2 [4 ms] - Unit | Lib | dev-tools/value-formatter > formatValue > arrays: formats array elements with quotes for strings[39m
+2026-12-15T13:21:43.3726628Z [32m[39m[32mok 8084 #2 [4 ms] - Unit | Lib | dev-tools/value-formatter > getTypeInfo: returns 'array' for arrays[39m
+2026-12-15T13:21:43.3737361Z [32m[39m[32mok 8085 #2 [4 ms] - Unit | Lib | dev-tools/value-formatter > formatValue > RegExp: formats RegExp when option is true[39m
+2026-12-15T13:21:43.3738024Z [32m[39m[32mok 8086 #2 [4 ms] - Unit | Lib | dev-tools/value-formatter > getTypeInfo: returns 'number' for numbers[39m
+2026-12-15T13:21:43.3738766Z [32m[39m[32mok 8087 #2 [14 ms] - Unit | Lib | dev-tools/value-formatter > getTypeInfo: returns 'function' for functions[39m
+2026-12-15T13:21:43.3739521Z [32m[39m[32mok 8088 #2 [5 ms] - Unit | Lib | dev-tools/value-formatter > formatValue > functions: shows anonymous for unnamed functions[39m
+2026-12-15T13:21:43.3740460Z [32m[39m[32mok 8089 #2 [6 ms] - Unit | Lib | dev-tools/value-formatter > formatValue > basic types: formats null as literal[39m
+2026-12-15T13:21:43.3741641Z [32m[39m[32mok 8090 #2 [6 ms] - Unit | Lib | dev-tools/value-formatter > formatValue > symbols: does not format symbols by default[39m
+2026-12-15T13:21:43.3742342Z [32m[39m[32mok 8091 #2 [6 ms] - Unit | Lib | dev-tools/value-formatter > getTypeInfo: returns 'boolean' for booleans[39m
+2026-12-15T13:21:43.3743031Z [32m[39m[32mok 8092 #2 [5 ms] - Unit | Lib | dev-tools/value-formatter > formatValue > arrays: expands nested arrays recursively[39m
+2026-12-15T13:21:43.3743676Z [32m[39m[32mok 8093 #2 [5 ms] - Unit | Lib | dev-tools/value-formatter > formatValue > strings: quotes strings[39m
+2026-12-15T13:21:43.3744271Z [32m[39m[32mok 8094 #2 [6 ms] - Unit | Lib | dev-tools/value-formatter > getTypeInfo: returns 'null' for null[39m
+2026-12-15T13:21:43.3744885Z [32m[39m[32mok 8095 #2 [6 ms] - Unit | Lib | dev-tools/value-formatter > getTypeInfo: returns 'string' for strings[39m
+2026-12-15T13:21:43.3745608Z [32m[39m[32mok 8096 #2 [5 ms] - Unit | Lib | dev-tools/value-formatter > formatValue > basic types: formats undefined as literal[39m
+2026-12-15T13:21:43.3746310Z [32m[39m[32mok 8097 #2 [5 ms] - Unit | Lib | dev-tools/value-formatter > formatValue > basic types: formats booleans directly[39m
+2026-12-15T13:21:43.3746953Z [32m[39m[32mok 8098 #2 [6 ms] - Unit | Lib | dev-tools/value-formatter > getTypeInfo: returns 'symbol' for symbols[39m
+2026-12-15T13:21:43.3747604Z [32m[39m[32mok 8099 #2 [5 ms] - Unit | Lib | dev-tools/value-formatter > formatValue > symbols: formats symbols when option is true[39m
+2026-12-15T13:21:43.3748506Z [32m[39m[32mok 8100 #2 [6 ms] - Unit | Lib | dev-tools/value-formatter > formatValue > strings: does not truncate strings at exactly 50 characters[39m
+2026-12-15T13:21:43.3749263Z [32m[39m[32mok 8101 #2 [5 ms] - Unit | Lib | dev-tools/value-formatter > formatValue > objects: shows constructor name for custom objects[39m
+2026-12-15T13:21:43.3749972Z [32m[39m[32mok 8102 #2 [6 ms] - Unit | Lib | dev-tools/value-formatter > formatValue > symbols: formats symbols without description[39m
+2026-12-15T13:21:43.3750622Z [32m[39m[32mok 8103 #2 [6 ms] - Unit | Lib | dev-tools/value-formatter > formatValue > functions: shows function name[39m
+2026-12-15T13:21:43.3751282Z [32m[39m[32mok 8104 #2 [7 ms] - Unit | Lib | dev-tools/value-formatter > formatValue > arrays: expands arrays when option is true[39m
+2026-12-15T13:21:43.3751944Z [32m[39m[32mok 8105 #2 [22 ms] - Unit | Lib | dev-tools/value-formatter > getTypeInfo: returns 'undefined' for undefined[39m
+2026-12-15T13:21:43.3752604Z [32m[39m[32mok 8106 #2 [5 ms] - Unit | Lib | dev-tools/value-formatter > formatValue > basic types: formats numbers directly[39m
+2026-12-15T13:21:43.3753300Z [32m[39m[32mok 8107 #1 [23 ms] - Unit | Lib | deprecation-counter: keeps details from separate counters distinct outside a test[39m
+2026-12-15T13:21:43.3827636Z [32m[39m[32mok 8108 #3 [27 ms] - Unit | Utility | download-blob: deliverBlobDownload uses fallbackFilename when no Content-Disposition[39m
+2026-12-15T13:21:43.3951474Z [32m[39m[32mok 8109 #4 [33 ms] - Unit | Lib | DAG: after chain stays together[39m
+2026-12-15T13:21:43.3975018Z [32m[39m[32mok 8110 #1 [22 ms] - Unit | Lib | deprecation-counter | test guard: passes a test whose deprecation is skipped from counting[39m
+2026-12-15T13:21:43.4093134Z [32m[39m[32mok 8111 #1 [19 ms] - Unit | Lib | deprecation-counter | test guard: checks each test only for its own deprecations[39m
+2026-12-15T13:21:43.4103345Z [32m[39m[32mok 8112 #2 [20 ms] - Unit | Utility | download-calendar: recurring Outlook events fall back to ICS[39m
+2026-12-15T13:21:43.4145685Z [32m[39m[32mok 8113 #3 [34 ms] - Unit | Utility | download-blob: bridgeBlobDownload posts a download message to Hub[39m
+2026-12-15T13:21:43.4235775Z [32m[39m[32mok 8114 #4 [28 ms] - Unit | Lib | DAG: before with many predecessors and unrelated items[39m
+2026-12-15T13:21:43.4250188Z [32m[39m[32mok 8115 #2 [14 ms] - Unit | Utility | download-calendar: correct data for ICS with timezone[39m
+2026-12-15T13:21:43.4406890Z [32m[39m[32mok 8116 #2 [13 ms] - Unit | Utility | download-calendar: all-day Outlook url uses an exclusive date-only range[39m
+2026-12-15T13:21:43.4408917Z [32m[39m[32mok 8117 #1 [18 ms] - Unit | Utility | download-strategy: returns 'native' on iOS when the Hub app hasn't shipped bridge support yet[39m
+2026-12-15T13:21:43.4424941Z [32m[39m[32mok 8118 #3 [26 ms] - Unit | Utility | download-blob: deliverBlobDownload falls back to ASCII match when UTF-8 form is malformed[39m
+2026-12-15T13:21:43.4560305Z [32m[39m[32mok 8119 #1 [14 ms] - Unit | Utility | download-strategy: returns 'native' by default[39m
+2026-12-15T13:21:43.4590684Z [32m[39m[32mok 8120 #3 [29 ms] - Unit | Utility | download-blob: bridgeBlobDownload rejects files over the bridge limit[39m
+2026-12-15T13:21:43.4622210Z [32m[39m[32mok 8121 #2 [20 ms] - Unit | Utility | download-calendar: correct location for Google when location given[39m
+2026-12-15T13:21:43.4721256Z [32m[39m[32mok 8122 #1 [13 ms] - Unit | Utility | download-strategy: returns 'native' in an Android app webview[39m
+2026-12-15T13:21:43.4861524Z [32m[39m[32mok 8123 #2 [20 ms] - Unit | Utility | download-calendar: calculates end date when none given[39m
+2026-12-15T13:21:43.4992120Z [32m[39m[32mok 8124 #1 [20 ms] - Unit | Utility | download-strategy: returns 'blob' in a PWA[39m
+2026-12-15T13:21:43.5073912Z [32m[39m[32mok 8125 #2 [21 ms] - Unit | Utility | download-calendar: VTIMEZONE supports North American DST rules[39m
+2026-12-15T13:21:43.5074988Z [32m[39m[32mok 8126 #4 [83 ms] - Unit | Lib | DAG: after chain with branch: chain stays together, branch at end[39m
+2026-12-15T13:21:43.5116309Z [32m[39m[32mok 8127 #1 [24 ms] - Unit | Utility | download-strategy: returns 'bridge' on iOS once the Hub app confirms bridge support[39m
+2026-12-15T13:21:43.5165159Z [32m[39m[32mok 8128 #3 [39 ms] - Unit | Lib | ember-action-modifier > used on a classic component: it can target a listener on the actions hash[39m
+2026-12-15T13:21:43.5363130Z [32m[39m[32mok 8129 #4 [28 ms] - Unit | Lib | DAG: throwErrorOnCycle false: stale edges cleaned up on array constraint cycle[39m
+2026-12-15T13:21:43.5363827Z [32m[39m[32mok 8130 #2 [28 ms] - Unit | Utility | download-calendar: correct data for ICS without timezone (UTC)[39m
+2026-12-15T13:21:43.5577740Z [32m[39m[31mnot ok 8131 #1 [32 ms] - Unit | Lib | ember-events > nested classic inside glimmer: it handles click events and allows propagation by default[39m
+2026-12-15T13:21:43.5578348Z [31m    ---[39m
+2026-12-15T13:21:43.5578546Z [31m        actual: >[39m
+2026-12-15T13:21:43.5578747Z [31m            1[39m
+2026-12-15T13:21:43.5578955Z [31m        expected: >[39m
+2026-12-15T13:21:43.5579154Z [31m            0[39m
+2026-12-15T13:21:43.5579337Z [31m        stack: >[39m
+2026-12-15T13:21:43.5580071Z [31m                at Assert.strictEqual (http://localhost:7357/assets/js/test-entrypoint-knb16zc6.digested.js:4859:8)[39m
+2026-12-15T13:21:43.5583028Z [31m        negative: >[39m
+2026-12-15T13:21:43.5583267Z [31m            false[39m
+2026-12-15T13:21:43.5583508Z [31m        browser log: |[39m
+2026-12-15T13:21:43.5583707Z [31m    ...[39m
+2026-12-15T13:21:43.5584197Z [31m[39m[32mok 8132 #2 [19 ms] - Unit | Utility | download-calendar: VTIMEZONE falls back to a fixed offset for irregular seasonal zones[39m
+2026-12-15T13:21:43.5591171Z [32m[39m[32mok 8133 #4 [24 ms] - Unit | Lib | DAG: single after: item placed immediately after anchor[39m
+2026-12-15T13:21:43.5631775Z [32m[39m[32mok 8134 #3 [49 ms] - Unit | Lib | ember-action-modifier: `{{action}}` can target a function[39m
+2026-12-15T13:21:43.5802611Z [32m[39m[32mok 8135 #2 [19 ms] - Unit | Utility | download-calendar: all-day ICS uses DATE values with an exclusive end date[39m
+2026-12-15T13:21:43.5838002Z [32m[39m[32mok 8136 #4 [19 ms] - Unit | Lib | DAG: calls the method specified for onReplaceItem callback when an item is replaced[39m
+2026-12-15T13:21:43.6024707Z [32m[39m[32mok 8137 #2 [21 ms] - Unit | Utility | download-calendar: timezone ICS includes a VTIMEZONE definition[39m
+2026-12-15T13:21:43.6054397Z [32m[39m[32mok 8138 #1 [48 ms] - Unit | Lib | ember-events > nested `{{action}}` usage inside classic: it handles click events and can prevent event propagation[39m
+2026-12-15T13:21:43.6084573Z [32m[39m[32mok 8139 #4 [22 ms] - Unit | Lib | DAG: hub via defaultPosition: anchored items keep their anchors adjacent[39m
+2026-12-15T13:21:43.6159801Z [32m[39m[32mok 8140 #3 [47 ms] - Unit | Lib | ember-action-modifier > used on a classic component: it can target a listener on the context[39m
+2026-12-15T13:21:43.6332286Z [32m[39m[32mok 8141 #2 [22 ms] - Unit | Utility | download-calendar: correct data for ICS when recurring event with timezone[39m
+2026-12-15T13:21:43.6349251Z [32m[39m[32mok 8142 #4 [22 ms] - Unit | Lib | DAG: hub fan-in: item registered last with before-first leads the group[39m
+2026-12-15T13:21:43.6529451Z [32m[39m[32mok 8143 #2 [23 ms] - Unit | Utility | download-calendar: correct url for Outlook[39m
+2026-12-15T13:21:43.6588010Z [32m[39m[32mok 8144 #1 [46 ms] - Unit | Lib | ember-events > nested `{{action}}` usage inside glimmer: it handles click events and allows propagation by default[39m
+2026-12-15T13:21:43.6599543Z [32m[39m[32mok 8145 #4 [23 ms] - Unit | Lib | DAG: two merging chains with shared sink[39m
+2026-12-15T13:21:43.6681315Z [32m[39m[32mok 8146 #3 [49 ms] - Unit | Lib | ember-action-modifier: `{{action}}` can target a method on the current context by name[39m
+2026-12-15T13:21:43.6819668Z [32m[39m[32mok 8147 #2 [23 ms] - Unit | Utility | download-calendar: all-day Google url uses a date-only range[39m
+2026-12-15T13:21:43.6862610Z [32m[39m[32mok 8148 #4 [23 ms] - Unit | Lib | DAG: before chain: predecessors form their own chain before a target[39m
+2026-12-15T13:21:43.7097169Z [32m[39m[32mok 8149 #2 [24 ms] - Unit | Utility | download-calendar: all-day ICS converts the RRULE UNTIL to a DATE value[39m
+2026-12-15T13:21:43.7100922Z [32m[39m[32mok 8150 #4 [23 ms] - Unit | Lib | DAG: post menu pattern: items before show-more[39m
+2026-12-15T13:21:43.7202936Z [32m[39m[32mok 8151 #3 [48 ms] - Unit | Lib | ember-action-modifier: `{{action}}` will ignore clicks combined with modifier keys[39m
+2026-12-15T13:21:43.7205003Z [32m[39m[32mok 8152 #1 [57 ms] - Unit | Lib | ember-events > classic component event configuration: it adds listeners for standard event handlers on the component prototype or the component itself[39m
+2026-12-15T13:21:43.7339411Z [32m[39m[32mok 8153 #4 [21 ms] - Unit | Lib | DAG: DAG.from creates a DAG instance from the provided entries[39m
+2026-12-15T13:21:43.7464122Z [32m[39m[32mok 8154 #2 [31 ms] - Unit | Utility | download-calendar: VTIMEZONE supports zones with a stable current offset[39m
+2026-12-15T13:21:43.7606347Z [32m[39m[32mok 8155 #3 [51 ms] - Unit | Lib | ember-action-modifier: `{{action}}` can specify an event other than `click` via `on`[39m
+2026-12-15T13:21:43.7611704Z [32m[39m[32mok 8156 #4 [25 ms] - Unit | Lib | DAG: before and after on the same node[39m
+2026-12-15T13:21:43.7738051Z [32m[39m[32mok 8157 #2 [28 ms] - Unit | Utility | download-calendar: all-day Google url converts the RRULE UNTIL to a DATE value[39m
+2026-12-15T13:21:43.7821192Z [32m[39m[32mok 8158 #1 [59 ms] - Unit | Lib | ember-events > classic component event configuration: it adds listeners for standard event handlers on the component itself or the component prototype (order reversed)[39m
+2026-12-15T13:21:43.7879418Z [32m[39m[32mok 8159 #4 [21 ms] - Unit | Lib | DAG: multiple plugins with before constraints on the same target[39m
+2026-12-15T13:21:43.7947491Z [32m[39m[32mok 8160 #3 [18 ms] - Unit | Utility | emoji: search does not return duplicated results[39m
+2026-12-15T13:21:43.8024676Z [32m[39m[32mok 8161 #2 [25 ms] - Unit | Utility | download-calendar: correct url for Google when recurring event[39m
+2026-12-15T13:21:43.8129475Z [32m[39m[32mok 8162 #3 [15 ms] - Unit | Utility | emoji: search does partial-match on emoji aliases[39m
+2026-12-15T13:21:43.8145469Z [32m[39m[32mok 8163 #4 [23 ms] - Unit | Lib | DAG: returns the entries in the map[39m
+2026-12-15T13:21:43.8276054Z [32m[39m[32mok 8164 #2 [25 ms] - Unit | Utility | download-calendar: formatDates preserves the all-day flag without adding a time[39m
+2026-12-15T13:21:43.8364593Z [32m[39m[32mok 8165 #3 [17 ms] - Unit | Utility | emoji: emojiUnescape[39m
+2026-12-15T13:21:43.8408867Z [32m[39m[32mok 8166 #4 [23 ms] - Unit | Lib | DAG: cycle fallback uses each DAG's own defaultPosition[39m
+2026-12-15T13:21:43.8424649Z [32m[39m[32mok 8167 #1 [54 ms] - Unit | Lib | ember-events > nested glimmer inside classic: it handles click events and can prevent event propagation[39m
+2026-12-15T13:21:43.8538824Z [32m[39m[32mok 8168 #2 [22 ms] - Unit | Utility | download-calendar: correct details for Google when details given[39m
+2026-12-15T13:21:43.8656417Z [32m[39m[32mok 8169 #3 [42 ms] - Unit | Utility | emoji: Emoji search[39m
+2026-12-15T13:21:43.8688868Z [32m[39m[32mok 8170 #4 [23 ms] - Unit | Lib | DAG: wide fan-in: many independent predecessors converge on one target[39m
+2026-12-15T13:21:43.8804883Z [32m[39m[32mok 8171 #2 [24 ms] - Unit | Utility | download-calendar: VTIMEZONE supports a zero standard UTC offset[39m
+2026-12-15T13:21:43.8996601Z [32m[39m[31mnot ok 8172 #1 [58 ms] - Unit | Lib | ember-events > nested classic inside glimmer: it handles click events and can prevent event propagation[39m
+2026-12-15T13:21:43.8998112Z [31m    ---[39m
+2026-12-15T13:21:43.8998433Z [31m        actual: >[39m
+2026-12-15T13:21:43.8998764Z [31m            1[39m
+2026-12-15T13:21:43.8999092Z [31m        expected: >[39m
+2026-12-15T13:21:43.8999425Z [31m            0[39m
+2026-12-15T13:21:43.8999736Z [31m        stack: >[39m
+2026-12-15T13:21:43.9000543Z [31m                at Assert.strictEqual (http://localhost:7357/assets/js/test-entrypoint-knb16zc6.digested.js:4859:8)[39m
+2026-12-15T13:21:43.9001343Z [31m        negative: >[39m
+2026-12-15T13:21:43.9001686Z [31m            false[39m
+2026-12-15T13:21:43.9002046Z [31m        browser log: |[39m
+2026-12-15T13:21:43.9002382Z [31m    ...[39m
+2026-12-15T13:21:43.9003023Z [31m[39m[32mok 8173 #4 [23 ms] - Unit | Lib | DAG: a lone before array anchors to the nearest listed key[39m
+2026-12-15T13:21:43.9031699Z [32m[39m[32mok 8174 #3 [19 ms] - Unit | Utility | empty-category: ignores the category's About topic[39m
+2026-12-15T13:21:43.9084026Z [32m[39m[32mok 8175 #2 [23 ms] - Unit | Utility | download-calendar: correct url for Google with timezone[39m
+2026-12-15T13:21:43.9256596Z [32m[39m[32mok 8176 #3 [19 ms] - Unit | Utility | empty-category: only applies to a fully loaded latest list[39m
+2026-12-15T13:21:43.9302420Z [32m[39m[32mok 8177 #4 [25 ms] - Unit | Lib | DAG: calls the method specified for onAddItem callback when an item is added[39m
+2026-12-15T13:21:43.9382453Z [32m[39m[32mok 8178 #2 [24 ms] - Unit | Utility | download-calendar: correct url for Google[39m
+2026-12-15T13:21:43.9460657Z [32m[39m[32mok 8179 #3 [19 ms] - Unit | Utility | empty-category: is not empty once a member starts a topic[39m
+2026-12-15T13:21:43.9573314Z [32m[39m[32mok 8180 #4 [27 ms] - Unit | Lib | DAG: calls the method specified for onRepositionItem callback when an item is repositioned[39m
+2026-12-15T13:21:43.9689897Z [32m[39m[32mok 8181 #2 [33 ms] - Unit | Utility | download-calendar: correct data for ICS when recurring event without timezone[39m
+2026-12-15T13:21:43.9701635Z [32m[39m[32mok 8182 #1 [64 ms] - Unit | Lib | ember-events > nested `{{action}}` usage inside classic: it handles click events and allows propagation by default[39m
+2026-12-15T13:21:43.9770216Z [32m[39m[32mok 8183 #3 [24 ms] - Unit | Utility | empty-category: is empty with no topics[39m
+2026-12-15T13:21:43.9873975Z [32m[39m[32mok 8184 #3 [25 ms] - Unit | Utility | empty-category: is not empty once a system or bot account starts a topic[39m
+2026-12-15T13:21:43.9901175Z [32m[39m[32mok 8185 #4 [33 ms] - Unit | Lib | DAG: chain of before-links stays contiguous[39m
+2026-12-15T13:21:43.9992882Z [32m[39m[32mok 8186 #2 [22 ms] - Unit | Utility | download-calendar: correct url for Google when recurring event with DTSTART prefix[39m
+2026-12-15T13:21:44.0095314Z [32m[39m[32mok 8187 #3 [19 ms] - Unit | Lib | escape-layer: a layer that closes while a key is handled leaves that key to no one else[39m
+2026-12-15T13:21:44.0104356Z [32m[39m[32mok 8188 #2 [25 ms] - Unit | Utility | download-calendar: single-day all-day ICS spans one day when no end given[39m
+2026-12-15T13:21:44.0149800Z [32m[39m[32mok 8189 #4 [20 ms] - Unit | Lib | DAG: single before: item placed immediately before target[39m
+2026-12-15T13:21:44.0239089Z [32m[39m[32mok 8190 #1 [55 ms] - Unit | Lib | ember-events > nested `{{action}}` usage inside glimmer: it handles click events and can prevent event propagation[39m
+2026-12-15T13:21:44.0402490Z [32m[39m[32mok 8191 #4 [23 ms] - Unit | Lib | DAG: header icons pattern: items before search[39m
+2026-12-15T13:21:44.0492312Z [32m[39m[32mok 8192 #3 [18 ms] - Unit | Lib | filter-mode: filterTypeForMode returns the last segment[39m
+2026-12-15T13:21:44.0653899Z [32m[39m[32mok 8193 #2 [23 ms] - Unit | Utility | FilterSuggestions: does not show suggestions for already matched filters[39m
+2026-12-15T13:21:44.0661357Z [32m[39m[32mok 8194 #4 [21 ms] - Unit | Lib | DAG: hub: a lone after-anchor lands adjacent, not past the hub[39m
+2026-12-15T13:21:44.0663127Z [32m[39m[32mok 8195 #3 [19 ms] - Unit | Lib | filter-mode: serverFilterForMode gives up on modes that end in a name[39m
+2026-12-15T13:21:44.0675352Z [32m[39m[32mok 8196 #1 [54 ms] - Unit | Lib | ember-events > nested glimmer inside classic: it handles click events and allows propagation by default[39m
+2026-12-15T13:21:44.0722625Z [32m[39m[32mok 8197 #3 [17 ms] - Unit | Lib | filter-mode: serverFilterForMode derives the filter the server reports[39m
+2026-12-15T13:21:44.0904734Z [32m[39m[32mok 8198 #2 [25 ms] - Unit | Utility | FilterSuggestions: group suggestions are fetched and include delimiters[39m
+2026-12-15T13:21:44.0929250Z [32m[39m[32mok 8199 #4 [25 ms] - Unit | Lib | DAG: two independent before/after pairs stay separate[39m
+2026-12-15T13:21:44.1088527Z [32m[39m[32mok 8200 #1 [21 ms] - Unit | Lib | flag-targets | post-flag: postActionFor resolves via actionByName by name_key[39m
+2026-12-15T13:21:44.1154606Z [32m[39m[32mok 8201 #1 [19 ms] - Unit | Lib | flag-targets | post-flag: postActionFor still resolves when actions_summary has been trimmed[39m
+2026-12-15T13:21:58.6883016Z [32m[39m[32mok 10137 #2 [48 ms] - Unit | Utils | dom-utils: offset[39m
+2026-12-15T13:21:58.7082009Z [32m[39m[32mok 10138 #2 [8 ms] - Unit | Utils | multi-cache: cache miss then hit[39m
+2026-12-15T13:21:58.7188341Z [32m[39m[32mok 10139 #3 [53 ms] - Unit | Utils | decorators: @observes works via .extend[39m
+2026-12-15T13:21:58.7196778Z [32m[39m[32mok 10140 #2 [9 ms] - Unit | Utils | multi-cache: overlapping requests[39m
+2026-12-15T13:21:58.7301839Z [32m[39m[32mok 10141 #2 [9 ms] - Unit | Utils | multi-cache: multiple requests before resolution[39m
+2026-12-15T13:21:58.7351660Z [32m[39m[32mok 10142 #2 [9 ms] - Unit | Utils | multi-cache: failure then refetch[39m
+2026-12-15T13:21:58.7740047Z [32m[39m[32mok 10143 #3 [53 ms] - Unit | Utils | decorators: afterRender[39m
+2026-12-15T13:21:58.7829670Z [32m[39m[32mok 10144 #2 [30 ms] - Unit | Utils | optional-service: optionalService works in EmberObject classes[39m
+2026-12-15T13:21:58.8200919Z [32m[39m[32mok 10145 #2 [47 ms] - Unit | Utils | optional-service: optionalService works in native classes[39m
+2026-12-15T13:21:58.8244462Z [32m[39m[32mok 10146 #3 [45 ms] - Unit | Utils | decorators: discourseComputed works in EmberObject classes[39m
+2026-12-15T13:21:58.8648841Z [32m[39m[32mok 10147 #3 [40 ms] - Unit | Utils | decorators: @on works via .extend[39m
+2026-12-15T13:21:58.8863768Z [32m[39m[32mok 10148 #1 [263 ms] - Unit | ui-kit | virtualizer: a pushed offset survives the engine's settle[39m
+2026-12-15T13:21:58.8864697Z [32m[39m[32mok 10149 #1 [8 ms] - Unit | ui-kit | virtualizer > rangeExtractorKeepingMounted: the callback receives the default window indices and the range[39m
+2026-12-15T13:21:58.8873738Z [32m[39m[32mok 10150 #1 [12 ms] - Unit | ui-kit | virtualizer: measureElement(null) sweeps disconnected rows from the element cache[39m
+2026-12-15T13:21:58.8875332Z [32m[39m[32mok 10151 #1 [7 ms] - Unit | ui-kit | virtualizer > rangeExtractorKeepingMounted: duplicate extras and window collisions never yield a duplicate index[39m
+2026-12-15T13:21:58.8879286Z [32m[39m[32mok 10152 #1 [9 ms] - Unit | ui-kit | virtualizer > keyFor (@key field): a nullish or primitive row falls back to identity keying, never throws[39m
+2026-12-15T13:21:58.8880619Z [32m[39m[32mok 10153 #1 [8 ms] - Unit | ui-kit | virtualizer > keyFor (@key field): rows whose field value is absent key by identity, not onto one shared key[39m
+2026-12-15T13:21:58.8881896Z [32m[39m[32mok 10154 #1 [11 ms] - Unit | ui-kit | virtualizer > keyFor (@key field): with no field, falls back to identity keying[39m
+2026-12-15T13:21:58.8883546Z [32m[39m[32mok 10155 #1 [8 ms] - Unit | ui-kit | virtualizer: getVirtualItems returns a bounded window at the top[39m
+2026-12-15T13:21:58.8884527Z [32m[39m[32mok 10156 #1 [9 ms] - Unit | ui-kit | virtualizer: stableKeyFor distinguishes different objects and passes primitives through[39m
+2026-12-15T13:21:58.8902328Z [32m[39m[32mok 10157 #1 [17 ms] - Unit | ui-kit | virtualizer > keyFor (@key field): keys by the field value when given a field on an object row[39m
+2026-12-15T13:21:58.8904055Z [32m[39m[32mok 10158 #1 [9 ms] - Unit | ui-kit | virtualizer > rangeExtractorKeepingMounted: extras merge into the window in ascending index order[39m
+2026-12-15T13:21:58.8905367Z [32m[39m[32mok 10159 #1 [8 ms] - Unit | ui-kit | virtualizer: stableKeyFor returns an engine-valid key type[39m
+2026-12-15T13:21:58.8906611Z [32m[39m[32mok 10160 #1 [9 ms] - Unit | ui-kit | virtualizer > rangeExtractorKeepingMounted: an empty or nullish extras result leaves the window unchanged[39m
+2026-12-15T13:21:58.8907719Z [32m[39m[32mok 10161 #1 [8 ms] - Unit | ui-kit | virtualizer: getTotalSize reflects the full count, not the window[39m
+2026-12-15T13:21:58.9319808Z [32m[39m[32mok 10162 #3 [59 ms] - Unit | Utils | decorators: immediate debounce[39m
+2026-12-15T13:21:58.9723195Z [32m[39m[32mok 10163 #3 [55 ms] - Unit | Utils | decorators: discourseComputed works in native classes[39m
+2026-12-15T13:21:59.0996277Z [32m[39m[32mok 10164 #4 [2054 ms] - Unit | Service | presence | entering and leaving: don't spam requests when server returns 429[39m
+2026-12-15T13:21:59.1392186Z [32m[39m[32mok 10165 #4 [40 ms] - Unit | Service | presence | subscribing: raises error when subscribing to nonexistent channel[39m
+2026-12-15T13:21:59.1948683Z [32m[39m[32mok 10166 #4 [56 ms] - Unit | Service | presence | entering and leaving: leave should be a no-op if not present[39m
+2026-12-15T13:21:59.2438620Z [32m[39m[32mok 10167 #4 [45 ms] - Unit | Service | presence | subscribing: fetches data when no initial state[39m
+2026-12-15T13:21:59.2855647Z [32m[39m[32mok 10168 #4 [42 ms] - Unit | Service | presence | entering and leaving: join should be a no-op if already present[39m
+2026-12-15T13:21:59.3347928Z [32m[39m[32mok 10169 #4 [32 ms] - Unit | Service | presence | subscribing: can share data between multiple PresenceChannel objects[39m
+2026-12-15T13:21:59.3816339Z [32m[39m[32mok 10170 #4 [55 ms] - Unit | Service | presence | subscribing: can subscribe to count_only channel[39m
+2026-12-15T13:21:59.4302467Z [32m[39m[32mok 10171 #4 [43 ms] - Unit | Service | presence | entering and leaving: raises an error when entering a non-existent channel[39m
+2026-12-15T13:21:59.4818086Z [32m[39m[32mok 10172 #4 [55 ms] - Unit | Service | presence | entering and leaving: deduplicates calls from multiple PresenceChannel instances[39m
+2026-12-15T13:21:59.5508441Z [32m[39m[32mok 10173 #4 [64 ms] - Unit | Service | presence | entering and leaving: handles the onlyWhileActive flag[39m
+2026-12-15T13:21:59.6069993Z [32m[39m[32mok 10174 #4 [52 ms] - Unit | Service | presence | entering and leaving: can join and leave channels[39m
+2026-12-15T13:21:59.6670953Z [32m[39m[32mok 10175 #4 [53 ms] - Unit | Service | presence | entering and leaving: updates the server presence after going idle[39m
+2026-12-15T13:21:59.7096518Z [32m[39m[32mok 10176 #4 [54 ms] - Unit | Service | presence | entering and leaving: interleaved join/leave calls work correctly[39m
+2026-12-15T13:21:59.7367914Z [32m[39m
+2026-12-15T13:21:59.7368522Z Execution was recorded at /__w/discourse/discourse/frontend/discourse/test-execution-1797340919723.json
+2026-12-15T13:21:59.7369113Z Out of requested 4 browser(s), 4 browser(s) was launched & completed.
+2026-12-15T13:21:59.7375420Z All browsers to exited.
+2026-12-15T13:21:59.8766395Z ##[endgroup]
+2026-12-15T13:21:59.8767106Z 1..10176
+2026-12-15T13:21:59.8768283Z # tests 10176
+2026-12-15T13:21:59.8769643Z # pass  10173
+2026-12-15T13:21:59.8769880Z # skip  0
+2026-12-15T13:21:59.8770098Z # todo  0
+2026-12-15T13:21:59.8770313Z # fail  3
+2026-12-15T13:21:59.8770433Z 
+2026-12-15T13:21:59.8770576Z [Deprecation Counter] No deprecations logged
+2026-12-15T13:21:59.8770846Z 
+2026-12-15T13:21:59.8770850Z 
+2026-12-15T13:21:59.8770947Z Failures:
+2026-12-15T13:21:59.8771066Z 
+2026-12-15T13:21:59.8801504Z ##[error]QUnit Test Failure: Browser Id 1 - Integration | Component | SelectKit | SingleSelect: prevents propagating click event on header
+2026-12-15T13:21:59.8810818Z Testem finished with non-zero exit code. Tests failed.
+2026-12-15T13:21:59.8811202Z 
+2026-12-15T13:21:59.8812010Z [31mnot ok 4253 #1 [55 ms] - Integration | Component | SelectKit | SingleSelect: prevents propagating click event on header[39m
+2026-12-15T13:21:59.8812744Z [31m    ---[39m
+2026-12-15T13:21:59.8813041Z [31m        actual: >[39m
+2026-12-15T13:21:59.8813333Z [31m            foo[39m
+2026-12-15T13:21:59.8813633Z [31m        expected: >[39m
+2026-12-15T13:21:59.8813956Z [31m            1[39m
+2026-12-15T13:21:59.8814249Z [31m        stack: >[39m
+2026-12-15T13:21:59.8815275Z [31m                at Assert.strictEqual (http://localhost:7357/assets/js/test-entrypoint-knb16zc6.digested.js:4859:8)[39m
+2026-12-15T13:21:59.8815990Z [31m        negative: >[39m
+2026-12-15T13:21:59.8816291Z [31m            false[39m
+2026-12-15T13:21:59.8816622Z [31m        browser log: |[39m
+2026-12-15T13:21:59.8816944Z [31m    ...[39m
+2026-12-15T13:21:59.8818071Z [31m[39m::error ::QUnit Test Failure: Browser Id 1 - Unit | Lib | ember-events > nested classic inside glimmer: it handles click events and allows propagation by default
+2026-12-15T13:21:59.8819466Z [31mnot ok 8131 #1 [32 ms] - Unit | Lib | ember-events > nested classic inside glimmer: it handles click events and allows propagation by default[39m
+2026-12-15T13:21:59.8822947Z [31m    ---[39m
+2026-12-15T13:21:59.8823274Z [31m        actual: >[39m
+2026-12-15T13:21:59.8823586Z [31m            1[39m
+2026-12-15T13:21:59.8823921Z [31m        expected: >[39m
+2026-12-15T13:21:59.8824248Z [31m            0[39m
+2026-12-15T13:21:59.8824552Z [31m        stack: >[39m
+2026-12-15T13:21:59.8825349Z [31m                at Assert.strictEqual (http://localhost:7357/assets/js/test-entrypoint-knb16zc6.digested.js:4859:8)[39m
+2026-12-15T13:21:59.8826034Z [31m        negative: >[39m
+2026-12-15T13:21:59.8826330Z [31m            false[39m
+2026-12-15T13:21:59.8826652Z [31m        browser log: |[39m
+2026-12-15T13:21:59.8826983Z [31m    ...[39m
+2026-12-15T13:21:59.8828521Z [31m[39m::error ::QUnit Test Failure: Browser Id 1 - Unit | Lib | ember-events > nested classic inside glimmer: it handles click events and can prevent event propagation
+2026-12-15T13:21:59.8830070Z [31mnot ok 8172 #1 [58 ms] - Unit | Lib | ember-events > nested classic inside glimmer: it handles click events and can prevent event propagation[39m
+2026-12-15T13:21:59.8830907Z [31m    ---[39m
+2026-12-15T13:21:59.8831209Z [31m        actual: >[39m
+2026-12-15T13:21:59.8831534Z [31m            1[39m
+2026-12-15T13:21:59.8831861Z [31m        expected: >[39m
+2026-12-15T13:21:59.8832196Z [31m            0[39m
+2026-12-15T13:21:59.8832487Z [31m        stack: >[39m
+2026-12-15T13:21:59.8833217Z [31m                at Assert.strictEqual (http://localhost:7357/assets/js/test-entrypoint-knb16zc6.digested.js:4859:8)[39m
+2026-12-15T13:21:59.8833919Z [31m        negative: >[39m
+2026-12-15T13:21:59.8834237Z [31m            false[39m
+2026-12-15T13:21:59.8834546Z [31m        browser log: |[39m
+2026-12-15T13:21:59.8834859Z [31m    ...[39m
+2026-12-15T13:22:00.0556661Z [31m[39m
+2026-12-15T13:22:00.0569803Z ##[error]Process completed with exit code 1.
+2026-12-15T13:22:00.1500499Z ##[group]Run actions/upload-artifact@v7
+2026-12-15T13:22:00.1500922Z with:
+2026-12-15T13:22:00.1501578Z   name: ember-exam-execution-core--frontend-864fc492eac3e5f765f7c851590bebf3d01ec48ec85a3cbbf65bcadf2b7e2745
+2026-12-15T13:22:00.1502374Z   path: ./frontend/discourse/test-execution-*.json
+2026-12-15T13:22:00.1503318Z   if-no-files-found: warn
+2026-12-15T13:22:00.1503615Z   compression-level: 6
+2026-12-15T13:22:00.1503878Z   overwrite: false
+2026-12-15T13:22:00.1504140Z   include-hidden-files: false
+2026-12-15T13:22:00.1504437Z   archive: true
+2026-12-15T13:22:00.1504664Z env:
+2026-12-15T13:22:00.1504906Z   PUBLISH_JS_DEPRECATION_REPORT: 
+2026-12-15T13:22:00.1505216Z   RAILS_ENV: test
+2026-12-15T13:22:00.1505449Z   RUBY_YJIT_ENABLE: 1
+2026-12-15T13:22:00.1505700Z   PGUSER: discourse
+2026-12-15T13:22:00.1505947Z   PGPASSWORD: discourse
+2026-12-15T13:22:00.1506228Z   USES_PARALLEL_DATABASES: false
+2026-12-15T13:22:00.1506551Z   CAPYBARA_DEFAULT_MAX_WAIT_TIME: 20
+2026-12-15T13:22:00.1506918Z   S3_SYSTEM_TEST_ENDPOINT: 
+2026-12-15T13:22:00.1507229Z   S3_SYSTEM_TEST_BUCKET: discoursetest
+2026-12-15T13:22:00.1507569Z   S3_SYSTEM_TEST_ACCESS_KEY_ID: minioadmin
+2026-12-15T13:22:00.1507940Z   S3_SYSTEM_TEST_SECRET_ACCESS_KEY: minioadmin
+2026-12-15T13:22:00.1508364Z   DISCOURSE_TURBO_RSPEC_RETRY_AND_LOG_FLAKY_TESTS: false
+2026-12-15T13:22:00.1509000Z   DBUS_SESSION_BUS_ADDRESS: unix:path=/tmp/dbus-c6ihkiPaQH,guid=462da6deb5678b826a188df76b213d8a
+2026-12-15T13:22:00.1509570Z   EMBER_ENV: development
+2026-12-15T13:22:00.1509852Z   DISCOURSE_CI_MINIFY: 
+2026-12-15T13:22:00.1510159Z   DISCOURSE_SYSTEM_TEST_UNTHROTTLED_FRAMES: 
+2026-12-15T13:22:00.1510515Z   DISCOURSE_TEST_TELEMETRY: 
+2026-12-15T13:22:00.1511914Z ##[endgroup]
+2026-12-15T13:22:03.6657470Z github_network_61dd624e0abe45258e1ac837bf2ac2d0
+2026-12-15T13:22:03.6691297Z A job completed hook has been configured by the self-hosted runner administrator
+2026-12-15T13:22:03.6706283Z ##[group]Run '/usr/local/bin/complete-job.sh'
+2026-12-15T13:22:03.6711668Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-15T13:22:03.6711952Z ##[endgroup]
+2026-12-15T13:22:03.6832904Z Cleaning up orphan processes

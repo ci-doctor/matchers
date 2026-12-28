@@ -1,0 +1,52 @@
+… [6 lines elided] …
+Diff in /home/runner/work/arqfastrestore/arqfastrestore/src/crypto/arq5.rs:328:
+         ) {
+             (Ok(p), Ok(pw), Ok(b)) => (p, pw, b),
+             _ => {
+-                eprintln!(
+-                    "SKIP: set ARQ5_TEST_PATH, ARQ5_TEST_PASSWORD, ARQ5_TEST_BUCKET to run"
+-                );
++                eprintln!("SKIP: set ARQ5_TEST_PATH, ARQ5_TEST_PASSWORD, ARQ5_TEST_BUCKET to run");
+                 return;
+             }
+         };
+Diff in /home/runner/work/arqfastrestore/arqfastrestore/src/restore/csv_restore.rs:132:
+         }
+         let fields = split_csv_line(line);
+-        let get = |idx: usize| -> &str {
+-            fields
+-                .get(idx)
+-                .map(|s| s.trim_matches('"'))
+-                .unwrap_or("")
+-        };
++        let get =
++            |idx: usize| -> &str { fields.get(idx).map(|s| s.trim_matches('"')).unwrap_or("") };
+         let action = get(idx_action).trim().to_lowercase();
+         if action != "restore" {
+Diff in /home/runner/work/arqfastrestore/arqfastrestore/src/restore/csv_restore.rs:351:
+     let bytes = blob_reader
+         .read_blob(loc)
+         .with_context(|| format!("reading tree blob '{tree_id}'"))?;
+-    let parsed =
+-        (parse_tree)(&bytes).with_context(|| format!("parsing tree blob '{tree_id}'"))?;
++    let parsed = (parse_tree)(&bytes).with_context(|| format!("parsing tree blob '{tree_id}'"))?;
+     if let Some(c) = cache {
+         c.put(tree_id, &parsed);
+Diff in /home/runner/work/arqfastrestore/arqfastrestore/src/restore/csv_restore.rs:428:
+     let rows = parse_csv(csv_path)?;
+     if rows.is_empty() {
+-        bail!("No rows with action=restore found in {}", csv_path.display());
++        bail!(
++            "No rows with action=restore found in {}",
++            csv_path.display()
++        );
+     }
+-    eprintln!(
+-        "csv-restore: {} row(s) with action=restore",
+-        rows.len()
+-    );
++    eprintln!("csv-restore: {} row(s) with action=restore", rows.len());
+     let mut requested_rows = Vec::new();
+Diff in /home/runner/work/arqfastrestore/arqfastrestore/src/restore/csv_restore.rs:498:
+         let relevant_rows: Vec<RequestedRow> = unresolved
+… [449 lines elided] …

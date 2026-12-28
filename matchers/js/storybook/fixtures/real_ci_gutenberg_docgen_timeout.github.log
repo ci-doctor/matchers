@@ -1,0 +1,187 @@
+﻿2026-10-27T14:28:10.8012106Z Current runner version: '2.338.0'
+2026-10-27T14:28:10.8038783Z ##[group]Runner Image Provisioner
+2026-10-27T14:28:10.8039700Z Hosted Compute Agent
+2026-10-27T14:28:10.8040400Z Version: 20261021.618
+2026-10-27T14:28:10.8041096Z Commit: 21505ad2541d5be6135ed84fc33697146cf75b8e
+2026-10-27T14:28:10.8041962Z Build Date: 2026-10-21T00:45:21Z
+2026-10-27T14:28:10.8042752Z Worker ID: {b87e61db-09fb-4ba9-8ede-a852837a46c0}
+2026-10-27T14:28:10.8043513Z Region: northcentralus
+2026-10-27T14:28:11.3981109Z ##[group]Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+2026-10-27T14:28:11.3982190Z with:
+2026-10-27T14:28:11.3982629Z   show-progress: false
+2026-10-27T14:28:11.3983131Z   persist-credentials: false
+2026-10-27T14:28:11.3983862Z   repository: WordPress/gutenberg
+2026-10-27T14:28:11.3988071Z   token: ***
+2026-10-27T14:28:11.3993300Z ##[endgroup]
+2026-10-27T14:28:17.1165349Z ##[group]Run ./.github/setup-node
+2026-10-27T14:28:17.1165670Z with:
+2026-10-27T14:28:17.1165891Z   cache: true
+2026-10-27T14:28:17.1166109Z ##[endgroup]
+2026-10-27T14:28:17.1226193Z ##[start-action display=Use desired version of Node.js;id=__self.__actions_setup-node]
+2026-10-27T14:28:17.1307959Z ##[group]Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+2026-10-27T14:28:17.1308416Z with:
+2026-10-27T14:28:17.1308639Z   node-version-file: .nvmrc
+2026-10-27T14:28:17.1308900Z   check-latest: true
+2026-10-27T14:28:17.1309157Z   package-manager-cache: false
+2026-10-27T14:28:17.1312013Z   token: ***
+2026-10-27T14:28:17.1312242Z ##[endgroup]
+2026-10-27T14:28:22.6507830Z ##[end-action id=__self.__actions_setup-node;outcome=success;conclusion=success;duration_ms=5528]
+2026-10-27T14:28:22.6511118Z ##[start-action display=Set up npm;id=__self.__self]
+2026-10-27T14:28:22.7439144Z ##[group]Run ./.github/setup-npm
+2026-10-27T14:28:22.7439450Z with:
+2026-10-27T14:28:22.7439667Z   cache: true
+2026-10-27T14:28:22.7439897Z   working-directory: .
+2026-10-27T14:28:22.7440141Z ##[endgroup]
+2026-10-27T14:28:22.7450449Z ##[start-action display=Install npm;id=__self.__self.npm]
+2026-10-27T14:28:22.7488531Z ##[group]Run NPM_VERSION="$(jq -r '.devEngines.packageManager.version // empty' package.json)"
+2026-10-27T14:28:22.7489297Z [36;1mNPM_VERSION="$(jq -r '.devEngines.packageManager.version // empty' package.json)"[0m
+2026-10-27T14:28:22.7489796Z [36;1mif [ -n "$NPM_VERSION" ]; then[0m
+2026-10-27T14:28:22.7490236Z [36;1m    # Contributors need the floor; CI stays on that major's newest release.[0m
+2026-10-27T14:28:22.7490703Z [36;1m    npm install --global "npm@${NPM_VERSION/>=/^}"[0m
+2026-10-27T14:28:22.7491082Z [36;1m    echo "Required npm version: $NPM_VERSION"[0m
+2026-10-27T14:28:22.7719535Z ##[endgroup]
+2026-10-27T14:28:26.8477252Z ##[end-action id=__self.__self.npm;outcome=success;conclusion=success;duration_ms=4102]
+2026-10-27T14:28:26.8505083Z ##[start-action display=Cache npm downloads;id=__self.__self.__actions_cache]
+2026-10-27T14:28:26.9231602Z ##[group]Run actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+2026-10-27T14:28:26.9231971Z with:
+2026-10-27T14:28:26.9232191Z   path: /home/runner/.npm
+2026-10-27T14:28:26.9232653Z   key: npm-cache-Linux-X64-00000000000000000000000000000000
+2026-10-27T14:28:26.9233178Z   restore-keys: npm-cache-Linux-X64-
+
+2026-10-27T14:28:26.9234635Z ##[endgroup]
+2026-10-27T14:28:31.2371449Z ##[end-action id=__self.__self.__actions_cache;outcome=success;conclusion=success;duration_ms=4386]
+2026-10-27T14:28:31.2383487Z ##[end-action id=__self.__self;outcome=success;conclusion=success;duration_ms=8587]
+2026-10-27T14:28:31.2386837Z ##[start-action display=Get Node.js and npm version;id=__self.node-version]
+2026-10-27T14:28:31.2407506Z ##[group]Run echo "NODE_VERSION=$(node -v)" >> "$GITHUB_OUTPUT"
+2026-10-27T14:28:31.2407974Z [36;1mecho "NODE_VERSION=$(node -v)" >> "$GITHUB_OUTPUT"[0m
+2026-10-27T14:28:31.2408376Z [36;1mecho "NPM_VERSION=$(npm -v)" >> "$GITHUB_OUTPUT"[0m
+2026-10-27T14:28:31.2477623Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-10-27T14:28:31.2477996Z ##[endgroup]
+2026-10-27T14:28:31.3414741Z ##[end-action id=__self.node-version;outcome=success;conclusion=success;duration_ms=102]
+2026-10-27T14:28:31.3417572Z ##[start-action display=Cache node_modules;id=__self.cache-node_modules]
+2026-10-27T14:28:31.4091585Z ##[group]Run actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+2026-10-27T14:28:31.4091957Z with:
+2026-10-27T14:28:31.4092649Z   path: node_modules
+packages/*/node_modules
+routes/*/node_modules
+storybook/node_modules
+2026-10-27T14:28:31.4095659Z ##[endgroup]
+2026-10-27T14:28:31.6736641Z ##[end-action id=__self.cache-node_modules;outcome=success;conclusion=success;duration_ms=331]
+2026-10-27T14:28:31.6739246Z ##[start-action display=Install npm dependencies;id=__self.__run]
+2026-10-27T14:28:31.6775035Z ##[group]Run npm ci
+2026-10-27T14:28:31.6775309Z [36;1mnpm ci[0m
+2026-10-27T14:28:31.6842613Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-10-27T14:28:31.6842987Z ##[endgroup]
+2026-10-27T14:29:25.9245478Z ##[end-action id=__self.__run;outcome=success;conclusion=success;duration_ms=54250]
+2026-10-27T14:29:25.9248194Z ##[start-action display=Upload npm logs as an artifact on failure;id=__self.__actions_upload-artifact]
+2026-10-27T14:29:25.9254888Z ##[end-action id=__self.__actions_upload-artifact;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-10-27T14:29:25.9257000Z ##[start-action display=Post-install;id=__self.__run_2]
+2026-10-27T14:29:25.9262946Z ##[end-action id=__self.__run_2;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-10-27T14:29:25.9297238Z ##[group]Run npm run storybook:build
+2026-10-27T14:29:25.9297615Z [36;1mnpm run storybook:build[0m
+2026-10-27T14:29:25.9366169Z shell: /usr/bin/bash -e {0}
+2026-10-27T14:29:25.9366459Z env:
+2026-10-27T14:29:25.9366739Z   NODE_OPTIONS: --max-old-space-size=8192
+2026-10-27T14:29:25.9367045Z   NODE_ENV: test
+2026-10-27T14:29:25.9367275Z ##[endgroup]
+2026-10-27T14:32:11.1370726Z [90m│[39m  150.41 kB │ gzip:  35.59 kB
+2026-10-27T14:32:11.1371719Z [90m│[39m  build/assets/syntaxhighlighter-4REYKNEV-BOxdglXM.js
+2026-10-27T14:32:11.1372380Z [90m│[39m  151.85 kB │ gzip:  40.10 kB
+2026-10-27T14:32:11.1372931Z [90m│[39m  build/assets/private-apis-DuSS9qdV.js
+2026-10-27T14:32:11.1373478Z [90m│[39m  167.67 kB │ gzip:  36.70 kB
+2026-10-27T14:32:11.1374437Z [90m│[39m  build/assets/wp-compat-overlay-slot.story-ChBEDHhU.js
+2026-10-27T14:32:11.1375137Z [90m│[39m  170.44 kB │ gzip:  15.85 kB
+2026-10-27T14:32:11.1375694Z [90m│[39m  build/assets/style-BsScuXcG.js
+2026-10-27T14:32:11.1376268Z [90m│[39m  173.17 kB │ gzip:  23.50 kB
+2026-10-27T14:32:11.1376887Z [90m│[39m  build/assets/build-module-DTy-NC0u.js
+2026-10-27T14:32:11.1377492Z [90m│[39m  186.62 kB │ gzip:  26.70 kB
+2026-10-27T14:32:11.1378181Z [90m│[39m  build/assets/rectangle-crop.story-5-aBd_3y.js
+2026-10-27T14:32:11.1378827Z [90m│[39m  197.74 kB │ gzip:  42.64 kB
+2026-10-27T14:32:11.1379471Z [90m│[39m  build/assets/radio-control-Brqvu6l8.js
+2026-10-27T14:32:11.1380106Z [90m│[39m  203.49 kB │ gzip:  39.33 kB
+2026-10-27T14:32:11.1380746Z [90m│[39m  build/assets/private-apis-Wh5K0Dj_.js
+2026-10-27T14:32:11.1381663Z [90m│[39m  208.19 kB │ gzip:  18.64 kB
+2026-10-27T14:32:11.1382310Z [90m│[39m  build/assets/use-page-clamp-D52jRBGX.js
+2026-10-27T14:32:11.1382974Z [90m│[39m  220.77 kB │ gzip:  41.76 kB
+2026-10-27T14:32:11.1383809Z [90m│[39m  build/assets/shared-CSZ1PAcd.js
+2026-10-27T14:32:11.1384426Z [90m│[39m  224.88 kB │ gzip:  36.34 kB
+2026-10-27T14:32:11.1385040Z [90m│[39m  build/assets/DayPicker-B2UlPI3O.js
+2026-10-27T14:32:11.1385662Z [90m│[39m  253.60 kB │ gzip:  46.94 kB
+2026-10-27T14:32:11.1386423Z [90m│[39m  build/assets/filter-sort-and-paginate-C2lmYJQP.js
+2026-10-27T14:32:11.1387128Z [90m│[39m  287.91 kB │ gzip:  49.71 kB
+2026-10-27T14:32:11.1387746Z [90m│[39m  build/assets/build-module-DgPacJcn.js
+2026-10-27T14:32:11.1388325Z [90m│[39m  329.67 kB │ gzip:  49.18 kB
+2026-10-27T14:32:11.1388690Z [90m│[39m  build/assets/proxy-BartER76.js
+2026-10-27T14:32:11.1389078Z [90m│[39m  351.99 kB │ gzip:  83.36 kB
+2026-10-27T14:32:11.1389474Z [90m│[39m  build/assets/build-module-DMScQ4Aa.js
+2026-10-27T14:32:11.1389847Z [90m│[39m  361.75 kB │ gzip:  78.90 kB
+2026-10-27T14:32:11.1390290Z [90m│[39m  build/assets/video-conversion-worker-zIXMFbXm.js
+2026-10-27T14:32:11.1390729Z [90m│[39m  410.37 kB │ gzip:  88.13 kB
+2026-10-27T14:32:11.1391089Z [90m│[39m  build/assets/blocks-DNEOG_LO.js
+2026-10-27T14:32:11.1391452Z [90m│[39m  446.27 kB │ gzip: 105.69 kB
+2026-10-27T14:32:11.1391864Z [90m│[39m  build/assets/widget-dashboard-B076TDQ5.js
+2026-10-27T14:32:11.1392531Z [90m│[39m  459.68 kB │ gzip:  78.78 kB
+2026-10-27T14:32:11.1392929Z [90m│[39m  build/assets/index.story-CEMpljDF.js
+2026-10-27T14:32:11.1393316Z [90m│[39m  748.22 kB │ gzip: 178.11 kB
+2026-10-27T14:32:11.1393971Z [90m│[39m  build/assets/index.story-CiW3Rx2K.js
+2026-10-27T14:32:11.1394571Z [90m│[39m  763.17 kB │ gzip: 111.01 kB
+2026-10-27T14:32:11.1395094Z [90m│[39m  build/assets/store-BCTEgphP.js
+2026-10-27T14:32:11.1395457Z [90m│[39m  768.84 kB │ gzip: 173.10 kB
+2026-10-27T14:32:11.1395826Z [90m│[39m  build/assets/client-DBtzqstr.js
+2026-10-27T14:32:11.1396191Z [90m│[39m  912.13 kB │ gzip: 178.01 kB
+2026-10-27T14:32:11.1396543Z [90m│[39m  build/assets/utils-B3QDSfqs.js
+2026-10-27T14:32:11.1396893Z [90m│[39m  925.96 kB │ gzip: 204.53 kB
+2026-10-27T14:32:11.1397278Z [90m│[39m  build/assets/build-module-DQPkKxwR.js
+2026-10-27T14:32:11.1397663Z [90m│[39m  929.80 kB │ gzip:  75.98 kB
+2026-10-27T14:32:11.1398039Z [90m│[39m  build/assets/components-B7eUm7QW.js
+2026-10-27T14:32:11.1398426Z [90m│[39m  1,166.82 kB │ gzip: 273.17 kB
+2026-10-27T14:32:11.1398797Z [90m│[39m  build/assets/axe-qcm-xVBL.js
+2026-10-27T14:32:11.1399163Z [90m│[39m  1,269.35 kB │ gzip: 233.65 kB
+2026-10-27T14:32:11.1399552Z [90m│[39m  build/assets/build-module-Bi_Se22S.js
+2026-10-27T14:32:11.1399934Z [90m│[39m  2,192.12 kB │ gzip: 437.65 kB
+2026-10-27T14:32:11.1400545Z [90m│[39m  build/assets/build-module-DhpHFNaY.js
+2026-10-27T14:32:11.1400923Z [90m│[39m  2,614.18 kB │ gzip: 514.23 kB
+2026-10-27T14:32:11.1401298Z [90m│[39m  build/assets/iframe-mlQbT1Ow.js
+2026-10-27T14:32:11.1401662Z [90m│[39m  4,238.75 kB │ gzip: 712.22 kB
+2026-10-27T14:32:11.1401844Z 
+2026-10-27T14:32:11.1449367Z [90m│[39m  [43mVite[49m [32m✓ built in 21.11s[39m
+2026-10-27T14:33:55.7418992Z [90m│[39m
+2026-10-27T14:33:55.7420494Z [31m■[39m  [38;2;241;97;97mError: docgen worker extract 127 timed out after 120000ms[39m
+2026-10-27T14:33:55.7421334Z [90m│[39m  at Timeout._onTimeout
+2026-10-27T14:33:55.7423209Z [90m│[39m  (file:///home/runner/work/gutenberg/gutenberg/node_modules/.store/storybook@10.6.3-rCnu7b5qVZQTJQmgIrmN2A/node_modules/storybook/dist/core-server/presets/common-preset.js:830:75)
+2026-10-27T14:33:55.7425083Z [90m│[39m  at listOnTimeout (node:internal/timers:685:17)
+2026-10-27T14:33:55.7425955Z [90m│[39m  at process.processTimers (node:internal/timers:618:7)
+2026-10-27T14:33:55.7480998Z [90m│[39m
+2026-10-27T14:33:55.7481636Z [90m└[39m  Storybook exited with an error
+2026-10-27T14:33:55.7482413Z 
+2026-10-27T14:33:56.3316965Z npm error Lifecycle script `storybook:build` failed with error:
+2026-10-27T14:33:56.3317458Z npm error code 1
+2026-10-27T14:33:56.3317890Z npm error path /home/runner/work/gutenberg/gutenberg/storybook
+2026-10-27T14:33:56.3318514Z npm error workspace @wordpress/storybook@0.0.0
+2026-10-27T14:33:56.3319603Z npm error location /home/runner/work/gutenberg/gutenberg/storybook
+2026-10-27T14:33:56.3320434Z npm error command failed
+2026-10-27T14:33:56.3324884Z npm error command sh -c NODE_OPTIONS=--max-old-space-size=8192 storybook build -c . -o ./build && node ./scripts/sanitize-components-manifest.mjs ./build/manifests/components.json
+2026-10-27T14:33:56.3507494Z ##[error]Process completed with exit code 1.
+2026-10-27T14:33:56.3655319Z Post job cleanup.
+2026-10-27T14:33:56.3659997Z ##[start-action display=Cache npm downloads;id=__6f237742-adcd-4b34-b49c-e0de93a1eb7a.__actions_cache]
+2026-10-27T14:33:56.3662096Z ##[end-action id=__6f237742-adcd-4b34-b49c-e0de93a1eb7a.__actions_cache;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-10-27T14:33:56.3664208Z ##[start-action display=Cache node_modules;id=__6f237742-adcd-4b34-b49c-e0de93a1eb7a.cache-node_modules]
+2026-10-27T14:33:56.3666170Z ##[end-action id=__6f237742-adcd-4b34-b49c-e0de93a1eb7a.cache-node_modules;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-10-27T14:33:56.3668041Z ##[start-action display=Use desired version of Node.js;id=__6f237742-adcd-4b34-b49c-e0de93a1eb7a.__actions_setup-node]
+2026-10-27T14:33:56.3669845Z ##[end-action id=__6f237742-adcd-4b34-b49c-e0de93a1eb7a.__actions_setup-node;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-10-27T14:33:56.3742043Z Post job cleanup.
+2026-10-27T14:33:56.4625909Z [command]/usr/bin/git version
+2026-10-27T14:33:56.4662669Z git version 2.55.0
+2026-10-27T14:33:56.4697375Z Temporarily overriding HOME='/home/runner/work/_temp/f407539a-22ff-4465-9777-77f2b031b032' before making global git config changes
+2026-10-27T14:33:56.4698805Z Adding repository directory to the temporary git global config as a safe directory
+2026-10-27T14:33:56.4703214Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/gutenberg/gutenberg
+2026-10-27T14:33:56.4734679Z Removing SSH command configuration
+2026-10-27T14:33:56.4739987Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-10-27T14:33:56.4772628Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-10-27T14:33:56.5029981Z Removing HTTP extra header
+2026-10-27T14:33:56.5036432Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-10-27T14:33:56.5074043Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-10-27T14:33:56.5344812Z Removing includeIf entries pointing to credentials config files
+2026-10-27T14:33:56.5352137Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-10-27T14:33:56.5385909Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-10-27T14:33:56.5819202Z Cleaning up orphan processes

@@ -1,0 +1,17 @@
+schema: 1
+id: svelte_check
+role: tool
+description: >-
+  svelte-check, the type checker for Svelte - an absolute file:line:col, then `Error:` with the
+  type or compile error in that component and its source excerpt. Its warnings never fire.
+tags: [js, svelte, lint]
+match:
+  all:
+    # Monorepo runners prefix each line with the package and script name.
+    - regex: '^([\w@./-]+( [\w:.-]+)?: |\S+:\S+: )?Error: '
+    - preceded_by: {regex: '^([\w@./-]+( [\w:.-]+)?: |\S+:\S+: )?(/|[A-Za-z]:[\\/])\S.*:\d+:\d+\s*$', within: 1}
+window:
+  before: 1
+  # The next diagnostic, or the ruler above the totals.
+  until: {regex: '^([\w@./-]+( [\w:.-]+)?: |\S+:\S+: )?((/|[A-Za-z]:[\\/])\S.*:\d+:\d+\s*$|={10,})'}
+  max_lines: 25

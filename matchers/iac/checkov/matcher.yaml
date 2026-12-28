@@ -1,0 +1,12 @@
+schema: 1
+id: checkov
+role: gate
+description: >-
+  Checkov, the infrastructure-as-code scanner - each policy that FAILED, with its CKV id, the
+  resource and the file and lines. A security policy not met, not a failed plan or apply.
+tags: [iac, security]
+match: {regex: '^(##\[error\])?\s+FAILED for (resource|file): '}
+window:
+  before: 1
+  while: {regex: '^(##\[error\])?\s+(File|Calling File|Guide|Severity|FAILED for \w+): '}
+  max_lines: 6

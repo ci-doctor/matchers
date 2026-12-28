@@ -1,0 +1,170 @@
+﻿2026-11-09T16:54:51.0919903Z Current runner version: '2.338.2'
+2026-11-09T16:54:51.0939796Z ##[group]Runner Image Provisioner
+2026-11-09T16:54:51.0940419Z Hosted Compute Agent
+2026-11-09T16:54:51.0940775Z Version: 20261028.624
+2026-11-09T16:54:51.0941250Z Commit: 54898b74c23fde5556c9b3c3a2290865feef0dfe
+2026-11-09T16:54:51.0941701Z Build Date: 2026-10-28T21:51:42Z
+2026-11-09T16:54:51.0942146Z Worker ID: {d3d191b9-05a6-4ca5-8925-bf5eae858e3a}
+2026-11-09T16:54:51.0942600Z Region: centralus
+2026-11-09T16:54:54.3256687Z [36;1m        super().__init__()[0m
+2026-11-09T16:54:54.3257318Z [36;1m[0m
+2026-11-09T16:54:54.3258072Z [36;1m    def setup_scripts(self, context):[0m
+2026-11-09T16:54:54.3258782Z [36;1m        pass[0m
+2026-11-09T16:54:54.3259493Z [36;1m[0m
+2026-11-09T16:54:54.3260045Z [36;1m    def post_setup(self, context):[0m
+2026-11-09T16:54:54.3260793Z [36;1m        super().post_setup(context)[0m
+2026-11-09T16:54:54.3261606Z [36;1m        self.bin_path = Path(context.env_exe).parent[0m
+2026-11-09T16:54:54.3262454Z [36;1m        if shutil.which("uv") is None:[0m
+2026-11-09T16:54:54.3264107Z [36;1m            run([sys.executable, "-m", "pip", "--python", context.env_exe, "install", r"/home/runner/work/_actions/wntrblm/nox/afa3983bbac3143bab5c8406244327581f76a3d7"], check=True)[0m
+2026-11-09T16:54:54.3265686Z [36;1m        else:[0m
+2026-11-09T16:54:54.3267071Z [36;1m            run(["uv", "pip", "install", "--python", context.env_exe, r"/home/runner/work/_actions/wntrblm/nox/afa3983bbac3143bab5c8406244327581f76a3d7"], check=True)[0m
+2026-11-09T16:54:54.3268514Z [36;1m[0m
+2026-11-09T16:54:54.3269008Z [36;1m[0m
+2026-11-09T16:54:54.3269703Z [36;1mprint("::group::Install nox")[0m
+2026-11-09T16:54:54.3270535Z [36;1mnox_bin_path = Path(r"/home/runner/work/_temp") / "nox"[0m
+2026-11-09T16:54:54.3271373Z [36;1mif nox_bin_path.exists():[0m
+2026-11-09T16:54:54.3272058Z [36;1m    shutil.rmtree(nox_bin_path)[0m
+2026-11-09T16:54:54.3272901Z [36;1mvenv_path = Path(r"/home/runner/work/_temp") / "nox-venv"[0m
+2026-11-09T16:54:54.3273758Z [36;1mif venv_path.exists():[0m
+2026-11-09T16:54:54.3274424Z [36;1m    shutil.rmtree(venv_path)[0m
+2026-11-09T16:54:54.3275110Z [36;1mbuilder = EnvBuilder()[0m
+2026-11-09T16:54:54.3275771Z [36;1mbuilder.create(venv_path)[0m
+2026-11-09T16:54:54.3276746Z [36;1mnox_path = [path for path in builder.bin_path.glob("nox*") if path.stem == "nox"][0][0m
+2026-11-09T16:54:54.3277879Z [36;1mnox_bin_path.mkdir()[0m
+2026-11-09T16:54:54.3278483Z [36;1mtry:[0m
+2026-11-09T16:54:54.3279147Z [36;1m    os.symlink(nox_path, nox_bin_path / nox_path.name)[0m
+2026-11-09T16:54:54.3280114Z [36;1mexcept OSError:[0m
+2026-11-09T16:54:54.3280893Z [36;1m    shutil.copyfile(nox_path, nox_bin_path / nox_path.name)[0m
+2026-11-09T16:54:54.3281850Z [36;1mwith open(os.environ["GITHUB_PATH"], "at") as f:[0m
+2026-11-09T16:54:54.3282653Z [36;1m    f.write(f"{nox_bin_path}\n")[0m
+2026-11-09T16:54:54.3283347Z [36;1mprint("::endgroup::")[0m
+2026-11-09T16:54:54.3297826Z shell: /opt/hostedtoolcache/Python/3.12.16/x64/bin/python -u {0}
+2026-11-09T16:54:54.3298644Z env:
+2026-11-09T16:54:54.3299375Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-09T16:54:54.3300376Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-11-09T16:54:54.3301375Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-09T16:54:54.3302279Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-09T16:54:54.3303186Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-09T16:54:54.3304398Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib:/opt/hostedtoolcache/Python/3.13.18/x64/lib
+2026-11-09T16:54:54.3305472Z ##[endgroup]
+2026-11-09T16:54:54.4252290Z ##[group]Install nox
+2026-11-09T16:54:56.1355516Z Processing /home/runner/work/_actions/wntrblm/nox/afa3983bbac3143bab5c8406244327581f76a3d7
+2026-11-09T16:54:56.1373636Z   Installing build dependencies: started
+2026-11-09T16:54:57.4596526Z   Installing build dependencies: finished with status 'done'
+2026-11-09T16:54:57.4601513Z   Getting requirements to build wheel: started
+2026-11-09T16:54:57.5842262Z   Getting requirements to build wheel: finished with status 'done'
+2026-11-09T16:54:57.5851949Z   Preparing metadata (pyproject.toml): started
+2026-11-09T16:54:57.7388121Z   Preparing metadata (pyproject.toml): finished with status 'done'
+2026-11-09T16:54:57.8624797Z Collecting argcomplete<4,>=1.9.4 (from nox==2026.10.20)
+2026-11-09T16:54:57.9170821Z   Downloading argcomplete-3.7.2-py3-none-any.whl.metadata (16 kB)
+2026-11-09T16:54:58.0353752Z Collecting attrs>=24.1 (from nox==2026.10.20)
+2026-11-09T16:54:58.0511368Z   Downloading attrs-26.1.0-py3-none-any.whl.metadata (8.8 kB)
+2026-11-09T16:54:58.1742261Z Collecting colorlog<7,>=6.6 (from nox==2026.10.20)
+2026-11-09T16:54:58.1900886Z   Downloading colorlog-6.12.0-py3-none-any.whl.metadata (11 kB)
+2026-11-09T16:54:58.4215927Z Collecting dependency-groups>=1.1 (from nox==2026.10.20)
+2026-11-09T16:54:58.4369027Z   Downloading dependency_groups-1.3.2-py3-none-any.whl.metadata (2.4 kB)
+2026-11-09T16:54:58.5586123Z Collecting humanize>=4 (from nox==2026.10.20)
+2026-11-09T16:54:58.5742493Z   Downloading humanize-4.16.0-py3-none-any.whl.metadata (8.0 kB)
+2026-11-09T16:54:58.5902212Z Collecting packaging>=22 (from nox==2026.10.20)
+2026-11-09T16:54:58.5911690Z   Using cached packaging-26.3-py3-none-any.whl.metadata (3.5 kB)
+2026-11-09T16:54:58.6368250Z Collecting platformdirs>=2 (from nox==2026.10.20)
+2026-11-09T16:54:58.6522137Z   Downloading platformdirs-4.14.5-py3-none-any.whl.metadata (5.7 kB)
+2026-11-09T16:54:58.7060727Z Collecting python-discovery>=1 (from nox==2026.10.20)
+2026-11-09T16:54:58.7216241Z   Downloading python_discovery-1.9.5-py3-none-any.whl.metadata (4.2 kB)
+2026-11-09T16:54:58.7882947Z Collecting virtualenv>=20.15 (from nox==2026.10.20)
+2026-11-09T16:54:58.8049072Z   Downloading virtualenv-21.15.6-py3-none-any.whl.metadata (4.1 kB)
+2026-11-09T16:54:58.8342106Z Collecting filelock>=3.16.1 (from python-discovery>=1->nox==2026.10.20)
+2026-11-09T16:54:58.8494186Z   Downloading filelock-4.2.9-py3-none-any.whl.metadata (2.3 kB)
+2026-11-09T16:54:58.8822281Z Collecting distlib<1,>=0.4.3 (from virtualenv>=20.15->nox==2026.10.20)
+2026-11-09T16:54:58.8982245Z   Downloading distlib-0.4.4-py2.py3-none-any.whl.metadata (5.3 kB)
+2026-11-09T16:54:58.9230191Z Downloading argcomplete-3.7.2-py3-none-any.whl (43 kB)
+2026-11-09T16:54:58.9709718Z Downloading colorlog-6.12.0-py3-none-any.whl (12 kB)
+2026-11-09T16:54:58.9880893Z Downloading attrs-26.1.0-py3-none-any.whl (67 kB)
+2026-11-09T16:54:59.0089957Z Downloading dependency_groups-1.3.2-py3-none-any.whl (9.8 kB)
+2026-11-09T16:54:59.0258078Z Downloading humanize-4.16.0-py3-none-any.whl (137 kB)
+2026-11-09T16:54:59.0339564Z Using cached packaging-26.3-py3-none-any.whl (129 kB)
+2026-11-09T16:54:59.0510202Z Downloading platformdirs-4.14.5-py3-none-any.whl (35 kB)
+2026-11-09T16:54:59.0677363Z Downloading python_discovery-1.9.5-py3-none-any.whl (44 kB)
+2026-11-09T16:54:59.0853502Z Downloading filelock-4.2.9-py3-none-any.whl (164 kB)
+2026-11-09T16:54:59.1062498Z Downloading virtualenv-21.15.6-py3-none-any.whl (5.7 MB)
+2026-11-09T16:54:59.1958336Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 5.7/5.7 MB 64.4 MB/s  0:00:00
+2026-11-09T16:54:59.2115136Z Downloading distlib-0.4.4-py2.py3-none-any.whl (472 kB)
+2026-11-09T16:54:59.2357582Z Building wheels for collected packages: nox
+2026-11-09T16:54:59.2364171Z   Building wheel for nox (pyproject.toml): started
+2026-11-09T16:54:59.2592369Z   Building wheel for nox (pyproject.toml): finished with status 'done'
+2026-11-09T16:54:59.2596785Z   Created wheel for nox: filename=nox-2026.10.20-py3-none-any.whl size=99067 sha256=5454e686fe62652bc6263deab58ffdcccd7bae4d77679f9948f91e8d7c40bfce
+2026-11-09T16:54:59.2598078Z   Stored in directory: /tmp/pip-ephem-wheel-cache-ioratcxw/wheels/60/9f/fb/398924bc71cc0b7e45a974c57c499c20cc65d7e8b234034167
+2026-11-09T16:54:59.2611669Z Successfully built nox
+2026-11-09T16:54:59.2806229Z Installing collected packages: distlib, platformdirs, packaging, humanize, filelock, colorlog, attrs, argcomplete, python-discovery, dependency-groups, virtualenv, nox
+2026-11-09T16:54:59.7173845Z 
+2026-11-09T16:54:59.7186696Z Successfully installed argcomplete-3.7.2 attrs-26.1.0 colorlog-6.12.0 dependency-groups-1.3.2 distlib-0.4.4 filelock-4.2.9 humanize-4.16.0 nox-2026.10.20 packaging-26.3 platformdirs-4.14.5 python-discovery-1.9.5 virtualenv-21.15.6
+2026-11-09T16:54:59.8200939Z ##[endgroup]
+2026-11-09T16:54:59.8266146Z ##[end-action id=__wntrblm_nox.__run;outcome=success;conclusion=success;duration_ms=5505]
+2026-11-09T16:54:59.8304250Z ##[group]Run nox --force-python "3.13" -e clone-core
+2026-11-09T16:54:59.8304508Z [36;1mnox --force-python "3.13" -e clone-core[0m
+2026-11-09T16:54:59.8398720Z shell: /usr/bin/bash -e {0}
+2026-11-09T16:54:59.8398911Z env:
+2026-11-09T16:54:59.8399094Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-09T16:54:59.8399534Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-11-09T16:54:59.8399793Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-09T16:54:59.8400021Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-09T16:54:59.8400250Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-09T16:54:59.8400590Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib:/opt/hostedtoolcache/Python/3.13.18/x64/lib
+2026-11-09T16:54:59.8400898Z ##[endgroup]
+2026-11-09T16:54:59.9391149Z nox > Running session clone-core-3.13
+2026-11-09T16:54:59.9401963Z nox > uv binary not found.
+2026-11-09T16:55:00.6961172Z nox > Creating virtual environment (virtualenv) using python3 in .nox/clone-core-3-13
+2026-11-09T16:55:01.0008426Z nox > python docs/bin/clone-core.py
+2026-11-09T16:55:01.1551674Z Cloning into '/tmp/tmp5hlm4bi8'...
+2026-11-09T16:55:01.8824491Z Updating 'bin' ...
+2026-11-09T16:55:01.8830172Z Updating 'lib' ...
+2026-11-09T16:55:01.9336649Z Updating 'packaging' ...
+2026-11-09T16:55:01.9340477Z Updating 'test/lib' ...
+2026-11-09T16:55:01.9545281Z Updating 'MANIFEST.in' ...
+2026-11-09T16:55:01.9545623Z Updating 'pyproject.toml' ...
+2026-11-09T16:55:01.9546455Z Updating 'requirements.txt' ...
+2026-11-09T16:55:02.1232539Z nox > Session clone-core-3.13 was successful in 2 seconds.
+2026-11-09T16:55:02.1437880Z ##[group]Run nox --force-python "3.13" -e "formatters_check" -- 
+2026-11-09T16:55:02.1438324Z [36;1mnox --force-python "3.13" -e "formatters_check" -- [0m
+2026-11-09T16:55:02.1481668Z shell: /usr/bin/bash -e {0}
+2026-11-09T16:55:02.1481821Z env:
+2026-11-09T16:55:02.1481983Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-09T16:55:02.1482246Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-11-09T16:55:02.1482503Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-09T16:55:02.1482731Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-09T16:55:02.1482957Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-09T16:55:02.1483272Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib:/opt/hostedtoolcache/Python/3.13.18/x64/lib
+2026-11-09T16:55:02.1483551Z ##[endgroup]
+2026-11-09T16:55:02.2337576Z nox > Running session formatters_check-3.13
+2026-11-09T16:55:02.2345817Z nox > uv binary not found.
+2026-11-09T16:55:02.2528059Z nox > Creating virtual environment (virtualenv) using python3 in .nox/formatters_check-3-13
+2026-11-09T16:55:02.4317726Z nox > export PIP_CONSTRAINT=tests/formatters.txt
+2026-11-09T16:55:02.4318159Z nox > export UV_CONSTRAINT=tests/formatters.txt
+2026-11-09T16:55:02.4318505Z nox > export UV_BUILD_CONSTRAINT=tests/formatters.txt
+2026-11-09T16:55:02.4320522Z nox > python -m pip install -r tests/formatters.in
+2026-11-09T16:55:05.2077170Z nox > isort --check hacking/pr_labeler/pr_labeler hacking/tagger/tag.py noxfile.py docs/bin/clone-core.py docs/bin/find-plugin-refs.py tests/checkers/rst-yamllint.py
+2026-11-09T16:55:05.2755640Z ERROR: /home/runner/work/ansible-documentation/ansible-documentation/hacking/tagger/tag.py Imports are incorrectly sorted and/or formatted.
+2026-11-09T16:55:05.2892334Z nox > Command isort --check hacking/pr_labeler/pr_labeler hacking/tagger/tag.py noxfile.py docs/bin/clone-core.py docs/bin/find-plugin-refs.py tests/checkers/rst-yamllint.py failed with exit code 1
+2026-11-09T16:55:05.2893064Z nox > Session formatters_check-3.13 failed.
+2026-11-09T16:55:05.3083504Z ##[error]Process completed with exit code 1.
+2026-11-09T16:55:05.3204648Z Post job cleanup.
+2026-11-09T16:55:05.3209180Z ##[start-action display=Run actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97;id=__2e693521-831b-4166-b130-a9bf895b3586.allpython]
+2026-11-09T16:55:05.3212427Z ##[end-action id=__2e693521-831b-4166-b130-a9bf895b3586.allpython;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-11-09T16:55:05.3214345Z ##[start-action display=Run actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97;id=__2e693521-831b-4166-b130-a9bf895b3586.localpython]
+2026-11-09T16:55:05.3216172Z ##[end-action id=__2e693521-831b-4166-b130-a9bf895b3586.localpython;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-11-09T16:55:05.3285056Z Post job cleanup.
+2026-11-09T16:55:05.3901926Z [command]/usr/bin/git version
+2026-11-09T16:55:05.3936070Z git version 2.56.0
+2026-11-09T16:55:05.3958296Z Temporarily overriding HOME='/home/runner/work/_temp/73439462-15de-47cd-86fb-136322cbefb4' before making global git config changes
+2026-11-09T16:55:05.3959071Z Adding repository directory to the temporary git global config as a safe directory
+2026-11-09T16:55:05.3962348Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/ansible-documentation/ansible-documentation
+2026-11-09T16:55:05.3993215Z Removing SSH command configuration
+2026-11-09T16:55:05.3997390Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-09T16:55:05.4028882Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-09T16:55:05.4263294Z Removing HTTP extra header
+2026-11-09T16:55:05.4267074Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-09T16:55:05.4297461Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-09T16:55:05.4524284Z Removing includeIf entries pointing to credentials config files
+2026-11-09T16:55:05.4529665Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-09T16:55:05.4556814Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-11-09T16:55:05.4910607Z Cleaning up orphan processes

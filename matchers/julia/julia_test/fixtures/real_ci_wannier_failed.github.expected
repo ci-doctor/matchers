@@ -1,0 +1,154 @@
+… [145 lines elided] …
+parallel_transport: 3D Z2 insulator needs the face 2-homotopy: Test Failed at /home/runner/work/Wannier.jl/Wannier.jl/test/localization/parallel_transport.jl:102
+  Expression: ml(ti, U_log) > 1.0
+   Evaluated: 0.43139344829849 > 1.0
+  Stacktrace:
+   [1] top-level scope
+     @ ~/work/Wannier.jl/Wannier.jl/test/localization/parallel_transport.jl:539
+   [2] macro expansion
+     @ /opt/hostedtoolcache/julia/1.13.5/x64/share/julia/stdlib/v1.13/Test/src/Test.jl:758 [inlined]
+parallel_transport: flux-adapted tree removes tears of the comb: Test Failed at /home/runner/work/Wannier.jl/Wannier.jl/test/localization/parallel_transport.jl:168
+  Expression: torn(ti, U_tree) < torn(ti, U_comb) / 2
+   Evaluated: 11 < 5.0
+  Stacktrace:
+   [1] top-level scope
+     @ ~/work/Wannier.jl/Wannier.jl/test/localization/parallel_transport.jl:539
+   [2] macro expansion
+     @ /opt/hostedtoolcache/julia/1.13.5/x64/share/julia/stdlib/v1.13/Test/src/Test.jl:758 [inlined]
+… [8 lines elided] …
+coulomb_gauge: exact for one band, covariant, smooths the tree gauge: Log Test Failed at /home/runner/work/Wannier.jl/Wannier.jl/test/localization/parallel_transport.jl:301
+  Expression: redirect_stdout(devnull) do
+    coulomb_gauge(ti, U_comb)
+end
+  Log Pattern: (:warn, r"not resolved") match_mode = :any
+  Captured Logs: 
+Stacktrace:
+  [1] record(ts::Test.DefaultTestSet, t::Test.LogTestFailure)
+    @ Test /opt/hostedtoolcache/julia/1.13.5/x64/share/julia/stdlib/v1.13/Test/src/logging.jl:166
+  [2] top-level scope
+    @ ~/work/Wannier.jl/Wannier.jl/test/localization/parallel_transport.jl:301
+  [3] eval(m::Module, e::Any)
+    @ Core ./boot.jl:489
+  [4] include_string(mapexpr::typeof(identity), mod::Module, code::String, filename::String)
+    @ Base ./loading.jl:3091
+  [5] include_string(m::Module, txt::String, fname::String)
+    @ Base ./loading.jl:3101
+  [6] #run_testitem##6
+    @ ~/.julia/packages/TestItemRunner/uGBn3/src/TestItemRunner.jl:258 [inlined]
+  [7] withpath(f::TestItemRunner.var"#run_testitem##6#run_testitem##7"{Module, String, String}, path::String)
+    @ TestItemRunner ~/.julia/packages/TestItemRunner/uGBn3/src/vendored_code.jl:7
+  [8] #run_testitem##4
+    @ ~/.julia/packages/TestItemRunner/uGBn3/src/TestItemRunner.jl:257 [inlined]
+  [9] cd(f::TestItemRunner.var"#run_testitem##4#run_testitem##5"{Module, String, String}, dir::String)
+    @ Base.Filesystem ./file.jl:112
+… [14 lines elided] …
+foster_boys_rotation: closed-form constant rotation of a transport gauge: Test Failed at /home/runner/work/Wannier.jl/Wannier.jl/test/localization/parallel_transport.jl:350
+  Expression: (spread(ti, rot(Ut, Gt))).Ω <= (spread(ti, Ut)).Ω + 1.0e-8
+   Evaluated: 0.5176824753267155 <= 0.5166138746306571
+  Stacktrace:
+   [1] top-level scope
+     @ ~/work/Wannier.jl/Wannier.jl/test/localization/parallel_transport.jl:539
+   [2] macro expansion
+     @ /opt/hostedtoolcache/julia/1.13.5/x64/share/julia/stdlib/v1.13/Test/src/Test.jl:758 [inlined]
+… [96 lines elided] …
+Test Summary:                                                                                |  Pass  Fail  Total      Time
+Wannier                                                                                      | 19894     4  19898  23m56.6s
+  Wannier                                                                                    | 19894     4  19898  23m55.0s
+    test                                                                                     | 19894     4  19898  23m54.9s
+      analytic_models                                                                        |  3351         3351   2m24.9s
+        kane_mele.jl                                                                         |   690          690   2m09.6s
+          Kane-Mele reconstruction identities                                                |   358          358   1m07.0s
+          Kane-Mele symmetry operations                                                      |   299          299      1.5s
+          Kane-Mele feasibility outcomes                                                     |    10           10     17.3s
+          Kane-Mele spread growth on K-free meshes                                           |     6            6      7.0s
+          Kane-Mele time-reversal-only obstruction                                           |    17           17     36.7s
+        qi_hughes_zhang.jl                                                                   |  2661         2661     15.3s
+          Qi-Hughes-Zhang Hamiltonian and symmetry operations                                |  2636         2636      3.1s
+          Qi-Hughes-Zhang feasibility outcomes                                               |    13           13      0.8s
+          Qi-Hughes-Zhang Kramers-paired spread converges                                    |    12           12     11.4s
+      band_topology                                                                          |  2303         2303   2m46.2s
+        band_representations.jl                                                              |   406          406   1m16.6s
+          standard_setting: BCS setting of diamond Si                                        |    17           17     14.9s
+          standard_setting, Crystal(setting): supercells                                     |    12           12     10.2s
+          wyckoff_position: special and general positions of Fd-3m                           |    15           15      0.2s
+          irreps_mismatch: Si valence bands against the three targets                        |     8            8     10.7s
+          induced_irreps: the target of a SymmetricModel                                     |    16           16      3.1s
+          bloch_irreps: a SymmetricModel labels as its .isym                                 |     8            8      0.7s
+          bloch_irreps, induced_irreps: Si valence bands and trial orbitals                  |    17           17      0.9s
+          decompose_band_representation + suggest_projections: Si                            |    11           11      9.1s
+          suggest_projections: every s/p/d site irrep of Fd-3m, loud failure otherwise       |    32           32      0.7s
+          classify_band_topology: Si valence bands and synthetic contents                    |     6            6      1.5s
+          decompose_band_representation: meshes missing maximal kpoints                      |     5            5      0.3s
+          band representations: Ge4Ru4 (P2₁3, free Wyckoff parameters)                       |     7            7      0.6s
+          band representations: BCS site-irrep labels and unsupported data                   |     8            8      1.2s
+          spinful band representations: complete site coreps (BCS double-group table)        |    20           20      1.3s
+          spinful band representations: Bi2Se3 (strong Z2)                                   |    14           14      0.6s
+          spinful band representations: CsAu3S2 (fragile quartet, composite block)           |    14           14      3.3s
+          suggest_projections: spinful :elementary coreps via relativistic orbitals          |    34           34      5.5s
+          spinful band representations: Kane-Mele (subgroup constraints)                     |    20           20      2.0s
+          decompose_site_orbitals: cubic perovskite (SrVO₃-like)                             |    38           38      3.0s
+          decompose_site_orbitals: diamond Si 8a and the 16c bond centers                    |    22           22      0.6s
+          site_irreps: diamond Si and the cubic perovskite                                   |    37           37      1.9s
+          induced_irreps: from site irreps and combinations                                  |    22           22      1.9s
+          projection_options: Ge4Ru4 valence bands 1:24                                      |    17           17      2.4s
+          projection_options: orbital preferences that cannot work                           |     6            6      0.1s
+        basis_selection.jl                                                                   |    51           51   1m11.8s
+          basis_candidates: band representations realized inside the superset                |     9            9     15.6s
+          detached_groups: the valence bands of CsSnI3                                       |    11           11      3.1s
+          select_basis enumerates the candidates by dimension                                |    22           22     50.2s
+          select_basis leaves a detached group and its orbitals out                          |     9            9      2.9s
+        kpath_irreps.jl                                                                      |  1846         1846     17.7s
+          kpath_irreps: Si SAWF model reproduces the DFT irreps at the maximal kpoints       |    28           28      4.7s
+          compatibility_relations: Si labels along the path, bcc against Crystalline         |    31           31      2.8s
+          kpath_irreps: models without a closed symmetry                                     |     9            9      2.9s
+          kpath_irreps: Ge4Ru4 (P2₁3) frozen bands and compatibility violations              |    24           24      1.5s
+          kpoint_label, kpoint_locus: maximal kpoints, lines and the general position        |  1752         1752      5.1s
+          kpoint_label: k and -k apart without time reversal (P3)                            |     2            2      0.7s
+      basis_selection                                                                        |    70           70     11.1s
+        candidates.jl                                                                        |    25           25      7.1s
+          _radial_variants: one candidate per radial shell of the superset                   |    13           13      3.8s
+          _radial_variants: |l j m_j⟩ shells of a fully relativistic superset                |    12           12      3.3s
+        select_basis.jl                                                                      |    28           28      3.5s
+          _rank: fewest functions, then spread, then largest residual, then order            |     5            5      0.1s
+          _outcome of a search                                                               |     8            8      0.0s
+          _test_candidates!: an exception fails one candidate                                |     7            7      0.4s
+          _without_bands: the span of the remaining orbitals in the remaining bands          |     8            8      3.0s
+        windows.jl                                                                           |    17           17      0.5s
+          _selection_states: margin, multiplets and the outer window                         |    12           12      0.2s
+          _band_coverage and _off_mesh                                                       |     5            5      0.3s
+      integration                                                                            |  1842         1842   5m21.0s
+        bi2se3_soc.jl                                                                        |    61           61      7.3s
+          Bi2Se3: the Se-p target is infeasible exactly at Γ                                 |    21           21      1.6s
+          Bi2Se3: unconstrained MLWF of the same bands                                       |    14           14      1.3s
+          Bi2Se3: time reversal alone, feasible target and quartic gap                       |    26           26      4.3s
+        csau3s2_soc.jl                                                                       |    47           47      3.8s
+          CsAu3S2: fragile quartet rejected, the 42-band composite feasible                  |    32           32      2.0s
+          CsAu3S2: composite spreads on the 4^3 mesh                                         |     6            6      1.0s
+          CsAu3S2: the complement of the quartet, reference tables                           |     9            9      0.8s
+        cssni3.jl                                                                            |   143          143   1m02.3s
+          CsSnI3: irreps of the window and band representations of the frozen windows        |    25           25     16.4s
+          CsSnI3: candidate models from the superset, feasibility, cross-check               |    31           31     22.1s
+          CsSnI3: spreads of the shipped gauges and interpolation of the frozen bands        |    87           87     23.8s
+        cssni3_select_basis.jl                                                               |    33           33     21.5s
+          select_basis on CsSnI3: the mesh decides between 4 and 12 functions                |    20           20     11.1s
+          select_basis on CsSnI3: outcomes without a selection                               |    13           13     10.4s
+        fe_soc.jl                                                                            |    76           76     54.6s
+          Fe SOC: IBZ files, gauges and residuals                                            |    14           14     21.7s
+          Fe SOC: bands along the DFT path                                                   |    24           24      2.3s
+          Fe SOC: Berry-curvature covariance                                                 |    17           17      9.2s
+          Fe SOC: dense-mesh observables from the irreducible kpoints                        |     8            8     17.6s
+          Fe SOC: spin from the IBZ run                                                      |    13           13      3.8s
+        gaas_soc.jl                                                                          |   317          317     48.3s
+          GaAs SOC: pseudo-atomic projectors, l and j bases, projectability                  |   317          317     48.3s
+        gaas_wyckoff.jl                                                                      |   209          209      5.6s
+          GaAs_wyckoff: irreps and decompositions                                            |    79           79      1.5s
+          GaAs_wyckoff: feasibility of the six targets                                       |    63           63      0.9s
+          GaAs_wyckoff: constrained spreads and the vanishing-overlap stop                   |    57           57      1.6s
+          GaAs_wyckoff: MLWF bond orbitals on 16e                                            |    10           10      1.5s
+        ge4ru4.jl                                                                            |   135          135     34.6s
+          Ge4Ru4 SAWF: sectors and variable counts                                           |    14           14      5.8s
+          Ge4Ru4 SAWF: spreads and symmetry residuals of the published gauges                |    24           24      0.9s
+          Ge4Ru4 SAWF: uniformity within symmetry sectors                                    |    58           58      0.6s
+          Ge4Ru4 SAWF: centroid covariance in every sector                                   |    31           31      3.8s
+          Ge4Ru4 SAWF: symmetry cost of the converged gauge                                  |     8            8     23.4s
+… [30 lines elided] …

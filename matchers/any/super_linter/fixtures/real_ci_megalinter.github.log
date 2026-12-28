@@ -1,0 +1,452 @@
+﻿2026-12-23T07:07:27.6002942Z Current runner version: '2.338.2'
+2026-12-23T07:07:27.6020649Z ##[group]Runner Image Provisioner
+2026-12-23T07:07:27.6021165Z Hosted Compute Agent
+2026-12-23T07:07:27.6021586Z Version: 20261207.648
+2026-12-23T07:07:27.6021957Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+2026-12-23T07:07:27.6022375Z Build Date: 2026-12-07T12:11:09Z
+2026-12-23T07:07:27.6022860Z Worker ID: {5ab2d067-e57b-49a0-b539-78dc5bffea5f}
+2026-12-23T07:07:27.6023262Z Region: centralus
+2026-12-23T07:07:27.6023639Z Cloud: Azure
+2026-12-23T07:07:27.6023969Z ##[endgroup]
+2026-12-23T07:07:27.6024852Z ##[group]Operating System
+2026-12-23T07:07:27.6025238Z Ubuntu
+2026-12-23T07:07:27.6025541Z 26.04.1
+2026-12-23T07:07:27.6025864Z LTS
+2026-12-23T07:07:27.6026204Z ##[endgroup]
+2026-12-23T07:07:27.6026525Z ##[group]Runner Image
+2026-12-23T07:07:27.6026923Z Image: ubuntu-26.04
+2026-12-23T07:07:27.6027251Z Version: 20261214.36.1
+2026-12-23T07:07:27.6028043Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261214.36/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-23T07:07:27.6028923Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261214.36
+2026-12-23T07:07:27.6029513Z ##[endgroup]
+2026-12-23T07:07:27.6030430Z ##[group]GITHUB_TOKEN Permissions
+2026-12-23T07:07:27.6031819Z Actions: read
+2026-12-23T07:07:27.6032151Z Contents: write
+2026-12-23T07:07:27.6032470Z Issues: write
+2026-12-23T07:07:27.6032832Z Metadata: read
+2026-12-23T07:07:27.6033190Z PullRequests: write
+2026-12-23T07:07:27.6033544Z SecurityEvents: write
+2026-12-23T07:07:27.6033890Z ##[endgroup]
+2026-12-23T07:07:27.6035469Z Secret source: Actions
+2026-12-23T07:07:27.6036056Z Cache mode: write
+2026-12-23T07:07:27.6036710Z Prepare workflow directory
+2026-12-23T07:07:27.6279807Z Prepare all required actions
+2026-12-23T07:07:27.6311273Z Getting action download info
+2026-12-23T07:07:28.0533557Z Download action repository 'step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab' (SHA:a0aec960f8e7f7f2a0335a089fb53d28a4bedeab)
+2026-12-23T07:07:28.5864289Z Download action repository 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+2026-12-23T07:07:28.6971910Z Download action repository 'actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9' (SHA:55cc8345863c7cc4c66a329aec7e433d2d1c52a9)
+2026-12-23T07:07:28.8186200Z Download action repository 'docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550' (SHA:8aa5831fb8d48d8f76594c7ddde61ae58019f550)
+2026-12-23T07:07:29.1895322Z Download action repository 'actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9' (SHA:cf430e030ddbb5b0abf93d22962f4752f3646cd9)
+2026-12-23T07:07:29.2363633Z Download action repository 'github/codeql-action@819595899d1cfe1cc8699600736abce75d59edb3' (SHA:819595899d1cfe1cc8699600736abce75d59edb3)
+2026-12-23T07:07:29.6927509Z Download action repository 'ministryofjustice/modernisation-platform-github-actions@95a3313033d7a4e8c8c651140b8eec3c93dfeb21' (SHA:95a3313033d7a4e8c8c651140b8eec3c93dfeb21)
+2026-12-23T07:07:29.9926170Z Uses: ministryofjustice/modernisation-platform-github-actions/.github/workflows/reusable-code-quality.yml@528b093c979c965e1004e0a21a442345ae1cc211
+2026-12-23T07:07:29.9928516Z ##[group] Inputs
+2026-12-23T07:07:29.9928750Z   enable_linters: 
+2026-12-23T07:07:29.9928955Z   disable_linters: 
+2026-12-23T07:07:29.9929288Z   filter_regex_exclude: (^|.*/)README\.md$|(^|.*/)terraform/modules/.*\.md$|(^|.*/)\.github/workflows/documentation\.yml$
+2026-12-23T07:07:29.9929654Z   validate_all_codebase: true
+2026-12-23T07:07:29.9929870Z   megalinter_config: 
+2026-12-23T07:07:29.9930156Z   checkov_arguments: --skip-check CKV_GIT_1,CKV_AWS_126,CKV2_AWS_38,CKV2_AWS_39
+2026-12-23T07:07:29.9930510Z   tflint_arguments: --disable-rule=terraform_unused_declarations
+2026-12-23T07:07:29.9930788Z   terraform_workspace: 
+2026-12-23T07:07:29.9931107Z   action_actionlint_filter_regex_exclude: (^|.*/)\.github/workflows/templates/workflow-template\.yml$
+2026-12-23T07:07:29.9932191Z   apply_fixes: true
+2026-12-23T07:07:29.9932519Z   enable_dependency_review: true
+2026-12-23T07:07:29.9932754Z   dependency_review_fail_on_severity: high
+2026-12-23T07:07:29.9932999Z   codeql_languages: ["actions"]
+2026-12-23T07:07:29.9933235Z   enable_codeql: true
+2026-12-23T07:07:29.9933446Z   enable_harden_runner: true
+2026-12-23T07:07:29.9933664Z   runs_on: ubuntu-latest
+2026-12-23T07:07:29.9933876Z   free_disk_space: false
+2026-12-23T07:07:29.9934088Z ##[endgroup]
+2026-12-23T07:07:29.9934311Z Complete job name: code-quality / Lint and SAST
+2026-12-23T07:07:30.0526783Z ##[group]Run step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab
+2026-12-23T07:07:30.0527250Z with:
+2026-12-23T07:07:30.0527467Z   egress-policy: audit
+2026-12-23T07:07:30.0529245Z   token: ***
+2026-12-23T07:07:30.0529440Z   disable-telemetry: false
+2026-12-23T07:07:30.0529643Z   disable-sudo: false
+2026-12-23T07:07:30.0529856Z   disable-sudo-and-containers: false
+2026-12-23T07:07:30.0530099Z   disable-file-monitoring: false
+2026-12-23T07:07:30.0530317Z   use-policy-store: false
+2026-12-23T07:07:30.0530555Z   deploy-on-self-hosted-vm: false
+2026-12-23T07:07:30.0530779Z   check-run-id: 158380842450
+2026-12-23T07:07:30.0531041Z env:
+2026-12-23T07:07:30.0531733Z   BASELINE_LINTERS: ACTION_ACTIONLINT,ACTION_ZIZMOR,BASH_SHELLCHECK,DOCKERFILE_HADOLINT, EDITORCONFIG_EDITORCONFIG_CHECKER,JSON_PRETTIER,MARKDOWN_MARKDOWNLINT, REPOSITORY_BETTERLEAKS,REPOSITORY_CHECKOV,REPOSITORY_GRYPE, REPOSITORY_SEMGREP,TERRAFORM_TERRAFORM_FMT,TERRAFORM_TFLINT, YAML_PRETTIER,YAML_YAMLLINT
+2026-12-23T07:07:30.0532494Z ##[endgroup]
+2026-12-23T07:07:30.1417780Z [harden-runner] pre-step
+2026-12-23T07:07:30.1418759Z [!] Current Configuration: 
+2026-12-23T07:07:34.1691746Z   fetch-tags: false
+2026-12-23T07:07:34.1691878Z   show-progress: true
+2026-12-23T07:07:34.1692009Z   lfs: false
+2026-12-23T07:07:34.1692130Z   submodules: false
+2026-12-23T07:07:34.1692263Z   set-safe-directory: true
+2026-12-23T07:07:34.1692420Z   allow-unsafe-pr-checkout: false
+2026-12-23T07:07:34.1692573Z env:
+2026-12-23T07:07:34.1693210Z   BASELINE_LINTERS: ACTION_ACTIONLINT,ACTION_ZIZMOR,BASH_SHELLCHECK,DOCKERFILE_HADOLINT, EDITORCONFIG_EDITORCONFIG_CHECKER,JSON_PRETTIER,MARKDOWN_MARKDOWNLINT, REPOSITORY_BETTERLEAKS,REPOSITORY_CHECKOV,REPOSITORY_GRYPE, REPOSITORY_SEMGREP,TERRAFORM_TERRAFORM_FMT,TERRAFORM_TFLINT, YAML_PRETTIER,YAML_YAMLLINT
+2026-12-23T07:07:34.1693859Z ##[endgroup]
+2026-12-23T07:07:34.2331871Z Syncing repository: ministryofjustice/modernisation-platform
+2026-12-23T07:07:34.2333154Z ##[group]Getting Git version info
+2026-12-23T07:07:34.2333537Z Working directory is '/home/runner/work/modernisation-platform/modernisation-platform'
+2026-12-23T07:07:34.2334027Z [command]/usr/bin/git version
+2026-12-23T07:07:34.2334210Z git version 2.56.1
+2026-12-23T07:07:34.2377071Z ##[endgroup]
+2026-12-23T07:07:34.2386126Z Temporarily overriding HOME='/home/runner/work/_temp/d65b5d25-ba07-4d19-bc1a-84bade13c6bf' before making global git config changes
+2026-12-23T07:07:34.2386848Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-23T07:07:34.2390054Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/modernisation-platform/modernisation-platform
+2026-12-23T07:07:34.2450435Z Deleting the contents of '/home/runner/work/modernisation-platform/modernisation-platform'
+2026-12-23T07:07:34.2452263Z ##[group]Determining repository object format
+2026-12-23T07:07:34.5837933Z ##[endgroup]
+2026-12-23T07:07:34.5838456Z ##[group]Initializing the repository
+2026-12-23T07:07:34.5845503Z [command]/usr/bin/git init /home/runner/work/modernisation-platform/modernisation-platform
+2026-12-23T07:07:34.6007087Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-23T07:07:34.6008005Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-23T07:07:34.6008764Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-23T07:07:34.6009271Z hint: call:
+2026-12-23T07:07:34.6009608Z hint:
+2026-12-23T07:07:34.6010063Z hint: 	git config --global init.defaultBranch <name>
+2026-12-23T07:07:34.6010794Z hint:
+2026-12-23T07:07:34.6011205Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-23T07:07:34.6011798Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-23T07:07:34.6012308Z hint:
+2026-12-23T07:07:34.6012644Z hint: 	git branch -m <name>
+2026-12-23T07:07:34.6013002Z hint:
+2026-12-23T07:07:34.6013611Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-23T07:07:34.6019820Z Initialized empty Git repository in /home/runner/work/modernisation-platform/modernisation-platform/.git/
+2026-12-23T07:07:34.6033674Z [command]/usr/bin/git remote add origin https://github.com/ministryofjustice/modernisation-platform
+2026-12-23T07:07:34.6128472Z ##[endgroup]
+2026-12-23T07:07:34.6129339Z ##[group]Disabling automatic garbage collection
+2026-12-23T07:07:34.6130092Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-23T07:07:34.6173466Z ##[endgroup]
+2026-12-23T07:07:34.6174150Z ##[group]Setting up auth
+2026-12-23T07:07:34.6174384Z Removing SSH command configuration
+2026-12-23T07:07:34.6185244Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-23T07:07:34.6223600Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-23T07:07:34.6625777Z Removing HTTP extra header
+2026-12-23T07:07:34.6631632Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-23T07:07:34.6669296Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-23T07:07:34.6935635Z Removing includeIf entries pointing to credentials config files
+2026-12-23T07:07:34.6941581Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-23T07:07:34.6981604Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-23T07:07:34.7258917Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-3999b754-76fd-4212-ab05-0b97acaa3fd5.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-23T07:07:34.7301988Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/modernisation-platform/modernisation-platform/.git.path /home/runner/work/_temp/git-credentials-3999b754-76fd-4212-ab05-0b97acaa3fd5.config
+2026-12-23T07:07:34.7338079Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/modernisation-platform/modernisation-platform/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-3999b754-76fd-4212-ab05-0b97acaa3fd5.config
+2026-12-23T07:07:34.7373729Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-3999b754-76fd-4212-ab05-0b97acaa3fd5.config
+2026-12-23T07:07:34.7413320Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-3999b754-76fd-4212-ab05-0b97acaa3fd5.config
+2026-12-23T07:07:34.7447140Z ##[endgroup]
+2026-12-23T07:07:34.7447482Z ##[group]Fetching the repository
+2026-12-23T07:07:34.7453777Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules origin +refs/heads/*:refs/remotes/origin/* +refs/tags/*:refs/tags/*
+2026-12-23T07:07:36.7016576Z From https://github.com/ministryofjustice/modernisation-platform
+2026-12-23T07:07:36.7017616Z  * [new branch]          5603                -> origin/5603
+2026-12-23T07:07:36.7018510Z  * [new branch]          LASB-5520           -> origin/LASB-5520
+2026-12-23T07:07:36.7019926Z  * [new branch]          PLAT-232-allow-dss-mp-weblogic -> origin/PLAT-232-allow-dss-mp-weblogic
+2026-12-23T07:07:36.7020586Z  * [new branch]          alb-monitoring      -> origin/alb-monitoring
+2026-12-23T07:07:36.7021396Z  * [new branch]          chore/readonly      -> origin/chore/readonly
+2026-12-23T07:07:36.7022032Z  * [new branch]          env/developer-experience-owner-update -> origin/env/developer-experience-owner-update
+2026-12-23T07:07:36.7022700Z  * [new branch]          env/laa-oem-owner-update -> origin/env/laa-oem-owner-update
+2026-12-23T07:07:36.7023349Z  * [new branch]          ep-93-export-account-applications -> origin/ep-93-export-account-applications
+2026-12-23T07:07:36.7024095Z  * [new branch]          ep-93-sprinkler-main-state-write-fix -> origin/ep-93-sprinkler-main-state-write-fix
+2026-12-23T07:07:36.7024997Z  * [new branch]          feat/dpr-github-actions-oidc-role -> origin/feat/dpr-github-actions-oidc-role
+2026-12-23T07:07:36.7025620Z  * [new branch]          feature/integration-hub-file-transfer-preprod -> origin/feature/integration-hub-file-transfer-preprod
+2026-12-23T07:07:36.7026469Z  * [new branch]          fix/guardduty-malware-role-eventbridge-describe -> origin/fix/guardduty-malware-role-eventbridge-describe
+2026-12-23T07:07:36.7027016Z  * [new branch]          fix/member-workflow-directory-selection -> origin/fix/member-workflow-directory-selection
+2026-12-23T07:07:36.7027450Z  * [new branch]          fix/scorecard-3063-github-app -> origin/fix/scorecard-3063-github-app
+2026-12-23T07:07:36.7027858Z  * [new branch]          fix/scorecard-3762-documentation -> origin/fix/scorecard-3762-documentation
+2026-12-23T07:07:36.7028268Z  * [new branch]          fix/scorecard-3785-code-quality -> origin/fix/scorecard-3785-code-quality
+2026-12-23T07:07:36.7028661Z  * [new branch]          fix/token-perms-dora-metrics -> origin/fix/token-perms-dora-metrics
+2026-12-23T07:07:36.7029057Z  * [new branch]          fix/token-perms-process-env -> origin/fix/token-perms-process-env
+2026-12-23T07:07:36.7029444Z  * [new branch]          integration-hub-status-page -> origin/integration-hub-status-page
+2026-12-23T07:07:36.7029835Z  * [new branch]          justice-ai-unit-vpc-cidr -> origin/justice-ai-unit-vpc-cidr
+2026-12-23T07:07:36.7030810Z  * [new branch]          kpmg-ithc-ccms-ebs-preprod-access -> origin/kpmg-ithc-ccms-ebs-preprod-access
+2026-12-23T07:07:36.7031428Z  * [new branch]          laa_preproduction_to_cloud_platform_postgres -> origin/laa_preproduction_to_cloud_platform_postgres
+2026-12-23T07:07:36.7032046Z  * [new branch]          main                -> origin/main
+2026-12-23T07:07:36.7032348Z  * [new branch]          matt-heery-patch-1  -> origin/matt-heery-patch-1
+2026-12-23T07:07:36.7032739Z  * [new branch]          pin-terraform-version-hcsec-2026-64 -> origin/pin-terraform-version-hcsec-2026-64
+2026-12-23T07:07:36.7033124Z  * [new branch]          pre-commit-checks   -> origin/pre-commit-checks
+2026-12-23T07:07:36.7033524Z  * [new branch]          revert-14122-dp_airflow_cluster -> origin/revert-14122-dp_airflow_cluster
+2026-12-23T07:07:36.7033971Z  * [new branch]          security/block-malicious-ips-20261127 -> origin/security/block-malicious-ips-20261127
+2026-12-23T07:07:36.7034441Z  * [new branch]          security/complete-ip-blocking-coverage -> origin/security/complete-ip-blocking-coverage
+2026-12-23T07:07:36.7035065Z  * [new branch]          signed_commit_2026_11_22_15_34 -> origin/signed_commit_2026_11_22_15_34
+2026-12-23T07:07:36.7035431Z  * [new branch]          signed_commit_2026_11_25_14_59 -> origin/signed_commit_2026_11_25_14_59
+2026-12-23T07:07:36.7035788Z  * [new branch]          signed_commit_2026_11_26_08_57 -> origin/signed_commit_2026_11_26_08_57
+2026-12-23T07:07:36.7036156Z  * [new branch]          signed_commit_2026_11_26_09_42 -> origin/signed_commit_2026_11_26_09_42
+2026-12-23T07:07:36.7036521Z  * [new branch]          signed_commit_2026_12_16_16_40 -> origin/signed_commit_2026_12_16_16_40
+2026-12-23T07:07:36.7037318Z  * [new branch]          sip/2583bef8-bbdd-5d6a-a420-c56f656e68d9-74a5beaa0bdb29d4e15bec18755ef2ddbab172f4551d169ec7ea41401f9644fa -> origin/sip/2583bef8-bbdd-5d6a-a420-c56f656e68d9-74a5beaa0bdb29d4e15bec18755ef2ddbab172f4551d169ec7ea41401f9644fa
+2026-12-23T07:07:36.7038665Z  * [new branch]          sip/271b6d1b-179a-593e-be02-fd97440bb038-37d9dbcb1a93d92a5876016b73f83fa486430d6c-0755a8333d023a260ac643b7f2b438db2be485264430a169cdaaf8e9ff9a4f7d -> origin/sip/271b6d1b-179a-593e-be02-fd97440bb038-37d9dbcb1a93d92a5876016b73f83fa486430d6c-0755a8333d023a260ac643b7f2b438db2be485264430a169cdaaf8e9ff9a4f7d
+2026-12-23T07:07:36.7040332Z  * [new branch]          test-alb-monitoring -> origin/test-alb-monitoring
+2026-12-23T07:07:36.7041367Z ##[endgroup]
+2026-12-23T07:07:36.7041726Z ##[group]Determining the checkout info
+2026-12-23T07:07:36.7042050Z [command]/usr/bin/git branch --list --remote origin/main
+2026-12-23T07:07:36.7068147Z   origin/main
+2026-12-23T07:07:36.7072307Z ##[endgroup]
+2026-12-23T07:07:36.7076597Z [command]/usr/bin/git sparse-checkout disable
+2026-12-23T07:07:36.7135530Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-23T07:07:36.7172634Z ##[group]Checking out the ref
+2026-12-23T07:07:36.7175984Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+2026-12-23T07:07:36.9579228Z Switched to a new branch 'main'
+2026-12-23T07:07:36.9580646Z branch 'main' set up to track 'origin/main'.
+2026-12-23T07:07:36.9598962Z ##[endgroup]
+2026-12-23T07:07:36.9656315Z [command]/usr/bin/git log -1 --format=%H
+2026-12-23T07:07:36.9690574Z 2e1993cecc9227f714fe591467ad3a05eaac789b
+2026-12-23T07:07:36.9846919Z ##[group]Run actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+2026-12-23T07:07:36.9847149Z with:
+2026-12-23T07:07:36.9847309Z   path: /home/runner/work/_temp/_github_home/.cache/grype
+2026-12-23T07:07:36.9847583Z   key: grype-db-v0.118.0-Linux-ministryofjustice/modernisation-platform-51272630655
+2026-12-23T07:07:36.9847906Z   restore-keys: grype-db-v0.118.0-Linux-ministryofjustice/modernisation-platform-
+
+2026-12-23T07:07:36.9848151Z   enableCrossOsArchive: false
+2026-12-23T07:07:36.9848300Z   fail-on-cache-miss: false
+2026-12-23T07:07:36.9848492Z   lookup-only: false
+2026-12-23T07:07:36.9848618Z env:
+2026-12-23T07:07:36.9849199Z   BASELINE_LINTERS: ACTION_ACTIONLINT,ACTION_ZIZMOR,BASH_SHELLCHECK,DOCKERFILE_HADOLINT, EDITORCONFIG_EDITORCONFIG_CHECKER,JSON_PRETTIER,MARKDOWN_MARKDOWNLINT, REPOSITORY_BETTERLEAKS,REPOSITORY_CHECKOV,REPOSITORY_GRYPE, REPOSITORY_SEMGREP,TERRAFORM_TERRAFORM_FMT,TERRAFORM_TFLINT, YAML_PRETTIER,YAML_YAMLLINT
+2026-12-23T07:07:36.9849853Z ##[endgroup]
+2026-12-23T07:07:37.2258859Z Cache hit for restore-key: grype-db-v0.118.0-Linux-ministryofjustice/modernisation-platform-51088741721
+2026-12-23T07:07:38.4056052Z Received 100663296 of 628570260 (16.0%), 96.0 MBs/sec
+2026-12-23T07:07:39.4031463Z Received 234881024 of 628570260 (37.4%), 112.0 MBs/sec
+2026-12-23T07:07:40.4075980Z Received 394264576 of 628570260 (62.7%), 125.2 MBs/sec
+2026-12-23T07:07:41.4055417Z Received 536870912 of 628570260 (85.4%), 127.9 MBs/sec
+2026-12-23T07:07:41.8179615Z Received 628570260 of 628570260 (100.0%), 135.9 MBs/sec
+2026-12-23T07:07:41.8180049Z Cache Size: ~599 MB (628570260 B)
+2026-12-23T07:07:41.8242143Z [command]/usr/bin/tar -xf /home/runner/work/_temp/572a349a-8b5a-4def-8a66-f13c139b74ac/cache.tzst -P -C /home/runner/work/modernisation-platform/modernisation-platform --use-compress-program unzstd
+2026-12-23T07:07:58.4981171Z Cache restored successfully
+2026-12-23T07:07:58.5307397Z Cache restored from key: grype-db-v0.118.0-Linux-ministryofjustice/modernisation-platform-51088741721
+2026-12-23T07:07:58.6296152Z ##[group]Run mkdir -p "$CACHE_DIR"
+2026-12-23T07:07:58.6296405Z [36;1mmkdir -p "$CACHE_DIR"[0m
+2026-12-23T07:07:58.6296560Z [36;1mif docker run --rm \[0m
+2026-12-23T07:07:58.6296715Z [36;1m  --entrypoint grype \[0m
+2026-12-23T07:07:58.6296907Z [36;1m  -v "$RUNNER_TEMP/_github_home:/github/home" \[0m
+2026-12-23T07:07:58.6297126Z [36;1m  -e GRYPE_DB_CACHE_DIR=/github/home/user/grype \[0m
+2026-12-23T07:07:58.6297439Z [36;1m  ghcr.io/ministryofjustice/modernisation-platform-github-actions-megalinter:latest \[0m
+2026-12-23T07:07:58.6297882Z [36;1m  db update; then[0m
+2026-12-23T07:07:58.6298049Z [36;1m  echo "Grype database updated successfully"[0m
+2026-12-23T07:07:58.6298232Z [36;1m  exit 0[0m
+2026-12-23T07:07:58.6298355Z [36;1mfi[0m
+2026-12-23T07:07:58.6298473Z [36;1m[0m
+2026-12-23T07:07:58.6298661Z [36;1mecho "::warning::Grype database update failed, checking cached database age"[0m
+2026-12-23T07:07:58.6299011Z [36;1mDB_FILE=$(find "$CACHE_DIR" -name vulnerability.db -type f 2>/dev/null | head -n1)[0m
+2026-12-23T07:07:58.6299256Z [36;1mif [ -z "$DB_FILE" ]; then[0m
+2026-12-23T07:07:58.6299489Z [36;1m  echo "::error::Grype database update failed and no cached database is available"[0m
+2026-12-23T07:07:58.6299718Z [36;1m  exit 1[0m
+2026-12-23T07:07:58.6299836Z [36;1mfi[0m
+2026-12-23T07:07:58.6299954Z [36;1m[0m
+2026-12-23T07:07:58.6300117Z [36;1mDB_AGE_DAYS=$(( ($(date +%s) - $(stat -c %Y "$DB_FILE")) / 86400 ))[0m
+2026-12-23T07:07:58.6300359Z [36;1mecho "Cached Grype database is ${DB_AGE_DAYS} days old"[0m
+2026-12-23T07:07:58.6300570Z [36;1mif [ "$DB_AGE_DAYS" -gt 7 ]; then[0m
+2026-12-23T07:07:58.6300844Z [36;1m  echo "::error::Grype database update failed and the cached database is ${DB_AGE_DAYS} days old (over 7)"[0m
+2026-12-23T07:07:58.6301110Z [36;1m  exit 1[0m
+2026-12-23T07:07:58.6301230Z [36;1mfi[0m
+2026-12-23T07:07:58.6301450Z [36;1mecho "::warning::Using cached Grype database (${DB_AGE_DAYS} days old) since the update failed"[0m
+2026-12-23T07:07:58.6334076Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-23T07:07:58.6334277Z env:
+2026-12-23T07:07:58.6335043Z   BASELINE_LINTERS: ACTION_ACTIONLINT,ACTION_ZIZMOR,BASH_SHELLCHECK,DOCKERFILE_HADOLINT, EDITORCONFIG_EDITORCONFIG_CHECKER,JSON_PRETTIER,MARKDOWN_MARKDOWNLINT, REPOSITORY_BETTERLEAKS,REPOSITORY_CHECKOV,REPOSITORY_GRYPE, REPOSITORY_SEMGREP,TERRAFORM_TERRAFORM_FMT,TERRAFORM_TFLINT, YAML_PRETTIER,YAML_YAMLLINT
+2026-12-23T07:07:58.6335711Z   CACHE_DIR: /home/runner/work/_temp/_github_home/.cache/grype
+2026-12-23T07:07:58.6335920Z   RUNNER_TEMP: /home/runner/work/_temp
+2026-12-23T07:07:58.6336073Z ##[endgroup]
+2026-12-23T07:07:58.8895253Z Unable to find image 'ghcr.io/ministryofjustice/modernisation-platform-github-actions-megalinter:latest' locally
+2026-12-23T07:08:00.7264224Z latest: Pulling from ministryofjustice/modernisation-platform-github-actions-megalinter
+2026-12-23T07:08:03.0705214Z c3610381e205: Pulling fs layer
+2026-12-23T07:08:03.0706001Z 4c763ea8a427: Pulling fs layer
+2026-12-23T07:08:03.0706363Z 08a00de3253a: Pulling fs layer
+2026-12-23T07:08:03.0706772Z 37523d34ac58: Pulling fs layer
+2026-12-23T07:08:03.0707121Z 7b229517ed22: Pulling fs layer
+2026-12-23T07:08:03.0707462Z 006a61d8b8da: Pulling fs layer
+2026-12-23T07:08:03.0707946Z 385809a0906f: Pulling fs layer
+2026-12-23T07:08:03.0708297Z b8c8e17c3768: Pulling fs layer
+2026-12-23T07:08:03.0708662Z 5a1ae7581a6d: Pulling fs layer
+2026-12-23T07:08:03.0709016Z 99be90ef26e6: Pulling fs layer
+2026-12-23T07:08:03.0709363Z 21a73207b3c2: Pulling fs layer
+2026-12-23T07:08:03.0709756Z 4faf696c9fec: Pulling fs layer
+2026-12-23T07:08:03.0710096Z 9a263face973: Pulling fs layer
+2026-12-23T07:08:03.0710427Z 6e039175c5c5: Pulling fs layer
+2026-12-23T07:08:03.0710776Z c60c1cbbe52d: Pulling fs layer
+2026-12-23T07:08:03.0711112Z db1a3107f4d2: Pulling fs layer
+2026-12-23T07:08:03.0711464Z 8b619b0f1713: Pulling fs layer
+2026-12-23T07:08:03.0711804Z db0216a77366: Pulling fs layer
+2026-12-23T07:08:03.0712424Z 17442a05a164: Pulling fs layer
+2026-12-23T07:08:03.0712765Z 745fb5c1562a: Pulling fs layer
+2026-12-23T07:08:03.0713112Z 915b85df5461: Pulling fs layer
+2026-12-23T07:08:03.0713454Z 1c79afc05fd5: Pulling fs layer
+2026-12-23T07:08:03.0713796Z 44604575e11f: Pulling fs layer
+2026-12-23T07:08:03.0714139Z 56ecda7129e7: Pulling fs layer
+2026-12-23T07:08:03.0714488Z 554bfefe65de: Pulling fs layer
+2026-12-23T07:08:03.0714929Z 991608195b5f: Pulling fs layer
+2026-12-23T07:08:03.0715446Z 949e5c0f4125: Pulling fs layer
+2026-12-23T07:08:03.0715765Z d4e45f65abbe: Pulling fs layer
+2026-12-23T07:08:03.0716294Z f6983e4b8cbf: Pulling fs layer
+2026-12-23T07:15:09.6032527Z Wed, 23 Dec 2026 07:12:16 GMT:endpoint called ip address:port 3.171.22.96:443, domain: checkpoint-api.hashicorp.com., pid: 17670, process: terraform, status: 
+2026-12-23T07:15:09.6033065Z Wed, 23 Dec 2026 07:12:17 GMT:endpoint called ip address:port 3.171.22.96:443, domain: checkpoint-api.hashicorp.com., pid: 17867, process: terraform, status: 
+2026-12-23T07:15:09.6033601Z Wed, 23 Dec 2026 07:12:18 GMT:endpoint called ip address:port 3.171.22.96:443, domain: checkpoint-api.hashicorp.com., pid: 17883, process: terraform, status: 
+2026-12-23T07:15:09.6034129Z Wed, 23 Dec 2026 07:12:19 GMT:endpoint called ip address:port 3.171.22.96:443, domain: checkpoint-api.hashicorp.com., pid: 17991, process: terraform, status: 
+2026-12-23T07:15:09.6034834Z Wed, 23 Dec 2026 07:12:20 GMT:endpoint called ip address:port 3.171.22.96:443, domain: checkpoint-api.hashicorp.com., pid: 18114, process: terraform, status: 
+2026-12-23T07:15:09.6035381Z Wed, 23 Dec 2026 07:12:20 GMT:endpoint called ip address:port 3.171.22.96:443, domain: checkpoint-api.hashicorp.com., pid: 18130, process: terraform, status: 
+2026-12-23T07:15:09.6035909Z Wed, 23 Dec 2026 07:12:20 GMT:endpoint called ip address:port 3.171.22.96:443, domain: checkpoint-api.hashicorp.com., pid: 18146, process: terraform, status: 
+2026-12-23T07:15:09.6036448Z Wed, 23 Dec 2026 07:12:22 GMT:endpoint called ip address:port 3.171.22.96:443, domain: checkpoint-api.hashicorp.com., pid: 18376, process: terraform, status: 
+2026-12-23T07:15:09.6037163Z Wed, 23 Dec 2026 07:12:23 GMT:endpoint called ip address:port 3.171.22.96:443, domain: checkpoint-api.hashicorp.com., pid: 18514, process: terraform, status: 
+2026-12-23T07:15:09.6037691Z Wed, 23 Dec 2026 07:12:24 GMT:endpoint called ip address:port 3.171.22.96:443, domain: checkpoint-api.hashicorp.com., pid: 18638, process: terraform, status: 
+2026-12-23T07:15:09.6038229Z Wed, 23 Dec 2026 07:12:24 GMT:endpoint called ip address:port 3.171.22.96:443, domain: checkpoint-api.hashicorp.com., pid: 18654, process: terraform, status: 
+2026-12-23T07:15:09.6038762Z Wed, 23 Dec 2026 07:12:25 GMT:endpoint called ip address:port 3.171.22.96:443, domain: checkpoint-api.hashicorp.com., pid: 18760, process: terraform, status: 
+2026-12-23T07:15:09.6039292Z Wed, 23 Dec 2026 07:12:26 GMT:endpoint called ip address:port 3.171.22.96:443, domain: checkpoint-api.hashicorp.com., pid: 18882, process: terraform, status: 
+2026-12-23T07:15:09.6039827Z Wed, 23 Dec 2026 07:12:27 GMT:endpoint called ip address:port 3.171.22.96:443, domain: checkpoint-api.hashicorp.com., pid: 18929, process: terraform, status: 
+2026-12-23T07:15:09.6040363Z Wed, 23 Dec 2026 07:12:29 GMT:endpoint called ip address:port 3.171.22.96:443, domain: checkpoint-api.hashicorp.com., pid: 19143, process: terraform, status: 
+2026-12-23T07:15:09.6040890Z Wed, 23 Dec 2026 07:12:30 GMT:endpoint called ip address:port 3.171.22.96:443, domain: checkpoint-api.hashicorp.com., pid: 19248, process: terraform, status: 
+2026-12-23T07:15:09.6041535Z Wed, 23 Dec 2026 07:12:31 GMT:endpoint called ip address:port 3.171.22.96:443, domain: checkpoint-api.hashicorp.com., pid: 19375, process: terraform, status: 
+2026-12-23T07:15:09.6042156Z Wed, 23 Dec 2026 07:12:34 GMT:endpoint called ip address:port 3.171.22.96:443, domain: checkpoint-api.hashicorp.com., pid: 19792, process: terraform, status: 
+2026-12-23T07:15:09.6042682Z Wed, 23 Dec 2026 07:12:35 GMT:endpoint called ip address:port 3.171.22.96:443, domain: checkpoint-api.hashicorp.com., pid: 19867, process: terraform, status: 
+2026-12-23T07:15:09.6043215Z Wed, 23 Dec 2026 07:12:37 GMT:endpoint called ip address:port 3.171.22.96:443, domain: checkpoint-api.hashicorp.com., pid: 20115, process: terraform, status: 
+2026-12-23T07:15:09.6043746Z Wed, 23 Dec 2026 07:12:38 GMT:endpoint called ip address:port 3.171.22.96:443, domain: checkpoint-api.hashicorp.com., pid: 20239, process: terraform, status: 
+2026-12-23T07:15:09.6044276Z Wed, 23 Dec 2026 07:12:38 GMT:endpoint called ip address:port 3.171.22.96:443, domain: checkpoint-api.hashicorp.com., pid: 20255, process: terraform, status: 
+2026-12-23T07:15:09.6044998Z Wed, 23 Dec 2026 07:12:39 GMT:endpoint called ip address:port 3.171.22.96:443, domain: checkpoint-api.hashicorp.com., pid: 20380, process: terraform, status: 
+2026-12-23T07:15:09.6045471Z Wed, 23 Dec 2026 07:12:40 GMT:domain resolved: checkpoint-api.hashicorp.com., ip address: 3.171.22.24, TTL: 60
+2026-12-23T07:15:09.6045932Z Wed, 23 Dec 2026 07:12:41 GMT:endpoint called ip address:port 3.171.22.24:443, domain: checkpoint-api.hashicorp.com., pid: 20612, process: terraform, status: 
+2026-12-23T07:15:09.6046700Z Wed, 23 Dec 2026 07:12:43 GMT:endpoint called ip address:port 3.171.22.24:443, domain: checkpoint-api.hashicorp.com., pid: 20785, process: terraform, status: 
+2026-12-23T07:15:09.6047237Z Wed, 23 Dec 2026 07:12:45 GMT:endpoint called ip address:port 3.171.22.24:443, domain: checkpoint-api.hashicorp.com., pid: 20999, process: terraform, status: 
+2026-12-23T07:15:09.6047771Z Wed, 23 Dec 2026 07:12:46 GMT:endpoint called ip address:port 3.171.22.24:443, domain: checkpoint-api.hashicorp.com., pid: 21138, process: terraform, status: 
+2026-12-23T07:15:09.6048307Z Wed, 23 Dec 2026 07:12:46 GMT:endpoint called ip address:port 3.171.22.24:443, domain: checkpoint-api.hashicorp.com., pid: 21154, process: terraform, status: 
+2026-12-23T07:15:09.6048846Z Wed, 23 Dec 2026 07:12:47 GMT:endpoint called ip address:port 3.171.22.24:443, domain: checkpoint-api.hashicorp.com., pid: 21293, process: terraform, status: 
+2026-12-23T07:15:09.6049371Z Wed, 23 Dec 2026 07:12:48 GMT:endpoint called ip address:port 3.171.22.24:443, domain: checkpoint-api.hashicorp.com., pid: 21399, process: terraform, status: 
+2026-12-23T07:15:09.6049909Z Wed, 23 Dec 2026 07:12:49 GMT:endpoint called ip address:port 3.171.22.24:443, domain: checkpoint-api.hashicorp.com., pid: 21447, process: terraform, status: 
+2026-12-23T07:15:09.6050446Z Wed, 23 Dec 2026 07:12:49 GMT:endpoint called ip address:port 3.171.22.24:443, domain: checkpoint-api.hashicorp.com., pid: 21522, process: terraform, status: 
+2026-12-23T07:15:09.6050976Z Wed, 23 Dec 2026 07:12:50 GMT:endpoint called ip address:port 3.171.22.24:443, domain: checkpoint-api.hashicorp.com., pid: 21538, process: terraform, status: 
+2026-12-23T07:15:09.6051516Z Wed, 23 Dec 2026 07:12:52 GMT:endpoint called ip address:port 3.171.22.24:443, domain: checkpoint-api.hashicorp.com., pid: 21785, process: terraform, status: 
+2026-12-23T07:15:09.6052055Z Wed, 23 Dec 2026 07:12:54 GMT:endpoint called ip address:port 3.171.22.24:443, domain: checkpoint-api.hashicorp.com., pid: 22014, process: terraform, status: 
+2026-12-23T07:15:09.6052580Z Wed, 23 Dec 2026 07:12:55 GMT:endpoint called ip address:port 3.171.22.24:443, domain: checkpoint-api.hashicorp.com., pid: 22124, process: terraform, status: 
+2026-12-23T07:15:09.6062148Z Wed, 23 Dec 2026 07:12:55 GMT:endpoint called ip address:port 3.171.22.24:443, domain: checkpoint-api.hashicorp.com., pid: 22171, process: terraform, status: 
+2026-12-23T07:15:09.6063183Z Wed, 23 Dec 2026 07:12:56 GMT:endpoint called ip address:port 3.171.22.24:443, domain: checkpoint-api.hashicorp.com., pid: 22245, process: terraform, status: 
+2026-12-23T07:15:09.6064002Z Wed, 23 Dec 2026 07:12:57 GMT:endpoint called ip address:port 3.171.22.24:443, domain: checkpoint-api.hashicorp.com., pid: 22415, process: terraform, status: 
+2026-12-23T07:15:09.6065058Z Wed, 23 Dec 2026 07:12:58 GMT:endpoint called ip address:port 3.171.22.24:443, domain: checkpoint-api.hashicorp.com., pid: 22491, process: terraform, status: 
+2026-12-23T07:15:09.6065854Z Wed, 23 Dec 2026 07:12:59 GMT:endpoint called ip address:port 3.171.22.24:443, domain: checkpoint-api.hashicorp.com., pid: 22613, process: terraform, status: 
+2026-12-23T07:15:09.6066645Z Wed, 23 Dec 2026 07:12:59 GMT:endpoint called ip address:port 3.171.22.24:443, domain: checkpoint-api.hashicorp.com., pid: 22630, process: terraform, status: 
+2026-12-23T07:15:09.6067421Z Wed, 23 Dec 2026 07:13:03 GMT:endpoint called ip address:port 3.171.22.24:443, domain: checkpoint-api.hashicorp.com., pid: 23033, process: terraform, status: 
+2026-12-23T07:15:09.6067967Z Wed, 23 Dec 2026 07:13:04 GMT:endpoint called ip address:port 3.171.22.24:443, domain: checkpoint-api.hashicorp.com., pid: 23108, process: terraform, status: 
+2026-12-23T07:15:09.6068528Z Wed, 23 Dec 2026 07:13:05 GMT:endpoint called ip address:port 3.171.22.24:443, domain: checkpoint-api.hashicorp.com., pid: 23232, process: terraform, status: 
+2026-12-23T07:15:09.6069086Z Wed, 23 Dec 2026 07:13:06 GMT:endpoint called ip address:port 3.171.22.24:443, domain: checkpoint-api.hashicorp.com., pid: 23354, process: terraform, status: 
+2026-12-23T07:15:09.6069620Z Wed, 23 Dec 2026 07:13:08 GMT:endpoint called ip address:port 3.171.22.24:443, domain: checkpoint-api.hashicorp.com., pid: 23600, process: terraform, status: 
+2026-12-23T07:15:09.6070151Z Wed, 23 Dec 2026 07:13:08 GMT:endpoint called ip address:port 3.171.22.24:443, domain: checkpoint-api.hashicorp.com., pid: 23616, process: terraform, status: 
+2026-12-23T07:15:09.6070690Z Wed, 23 Dec 2026 07:13:09 GMT:endpoint called ip address:port 3.171.22.24:443, domain: checkpoint-api.hashicorp.com., pid: 23722, process: terraform, status: 
+2026-12-23T07:15:09.6071463Z Wed, 23 Dec 2026 07:13:11 GMT:endpoint called ip address:port 3.171.22.24:443, domain: checkpoint-api.hashicorp.com., pid: 23968, process: terraform, status: 
+2026-12-23T07:15:09.6072047Z Wed, 23 Dec 2026 07:13:12 GMT:endpoint called ip address:port 3.171.22.24:443, domain: checkpoint-api.hashicorp.com., pid: 24091, process: terraform, status: 
+2026-12-23T07:15:09.6072585Z Wed, 23 Dec 2026 07:13:13 GMT:endpoint called ip address:port 3.171.22.24:443, domain: checkpoint-api.hashicorp.com., pid: 24215, process: terraform, status: 
+2026-12-23T07:15:09.6073123Z Wed, 23 Dec 2026 07:13:16 GMT:endpoint called ip address:port 3.171.22.24:443, domain: checkpoint-api.hashicorp.com., pid: 24477, process: terraform, status: 
+2026-12-23T07:15:09.6073657Z Wed, 23 Dec 2026 07:13:16 GMT:endpoint called ip address:port 3.171.22.24:443, domain: checkpoint-api.hashicorp.com., pid: 24555, process: terraform, status: 
+2026-12-23T07:15:09.6074193Z Wed, 23 Dec 2026 07:13:17 GMT:endpoint called ip address:port 3.171.22.24:443, domain: checkpoint-api.hashicorp.com., pid: 24617, process: terraform, status: 
+2026-12-23T07:15:09.6074884Z Wed, 23 Dec 2026 07:13:18 GMT:endpoint called ip address:port 3.171.22.24:443, domain: checkpoint-api.hashicorp.com., pid: 24741, process: terraform, status: 
+2026-12-23T07:15:09.6075414Z Wed, 23 Dec 2026 07:13:18 GMT:endpoint called ip address:port 3.171.22.24:443, domain: checkpoint-api.hashicorp.com., pid: 24757, process: terraform, status: 
+2026-12-23T07:15:09.6075947Z Wed, 23 Dec 2026 07:13:19 GMT:endpoint called ip address:port 3.171.22.24:443, domain: checkpoint-api.hashicorp.com., pid: 24880, process: terraform, status: 
+2026-12-23T07:15:09.6076618Z Wed, 23 Dec 2026 07:13:20 GMT:endpoint called ip address:port 3.171.22.24:443, domain: checkpoint-api.hashicorp.com., pid: 25018, process: terraform, status: 
+2026-12-23T07:15:09.6077166Z Wed, 23 Dec 2026 07:13:21 GMT:endpoint called ip address:port 3.171.22.24:443, domain: checkpoint-api.hashicorp.com., pid: 25141, process: terraform, status: 
+2026-12-23T07:15:09.6077817Z Wed, 23 Dec 2026 07:13:22 GMT:endpoint called ip address:port 3.171.22.24:443, domain: checkpoint-api.hashicorp.com., pid: 25157, process: terraform, status: 
+2026-12-23T07:15:09.6078376Z Wed, 23 Dec 2026 07:13:25 GMT:endpoint called ip address:port 3.171.22.24:443, domain: checkpoint-api.hashicorp.com., pid: 25541, process: terraform, status: 
+2026-12-23T07:15:09.6078924Z Wed, 23 Dec 2026 07:13:25 GMT:endpoint called ip address:port 3.171.22.24:443, domain: checkpoint-api.hashicorp.com., pid: 25557, process: terraform, status: 
+2026-12-23T07:15:09.6079501Z Wed, 23 Dec 2026 07:13:26 GMT:domain resolved: hosted-compute-request-orchestrator-gccus02-01.githubapp.com., ip address: 140.82.114.23, TTL: 46
+2026-12-23T07:15:09.6080098Z Wed, 23 Dec 2026 07:13:26 GMT:endpoint called ip address:port 3.171.22.24:443, domain: checkpoint-api.hashicorp.com., pid: 25665, process: terraform, status: 
+2026-12-23T07:15:09.6080666Z Wed, 23 Dec 2026 07:13:26 GMT:endpoint called ip address:port 3.171.22.24:443, domain: checkpoint-api.hashicorp.com., pid: 25682, process: terraform, status: 
+2026-12-23T07:15:09.6081251Z Wed, 23 Dec 2026 07:13:26 GMT:endpoint called ip address:port 3.171.22.24:443, domain: checkpoint-api.hashicorp.com., pid: 25699, process: terraform, status: 
+2026-12-23T07:15:09.6081825Z Wed, 23 Dec 2026 07:13:28 GMT:endpoint called ip address:port 3.171.22.24:443, domain: checkpoint-api.hashicorp.com., pid: 25900, process: terraform, status: 
+2026-12-23T07:15:09.6082396Z Wed, 23 Dec 2026 07:13:28 GMT:endpoint called ip address:port 3.171.22.24:443, domain: checkpoint-api.hashicorp.com., pid: 25931, process: terraform, status: 
+2026-12-23T07:15:09.6082936Z Wed, 23 Dec 2026 07:13:29 GMT:endpoint called ip address:port 3.171.22.24:443, domain: checkpoint-api.hashicorp.com., pid: 25963, process: terraform, status: 
+2026-12-23T07:15:09.6083494Z Wed, 23 Dec 2026 07:13:29 GMT:endpoint called ip address:port 3.171.22.24:443, domain: checkpoint-api.hashicorp.com., pid: 26012, process: terraform, status: 
+2026-12-23T07:15:09.6084156Z Wed, 23 Dec 2026 07:13:29 GMT:endpoint called ip address:port 3.171.22.24:443, domain: checkpoint-api.hashicorp.com., pid: 26058, process: terraform, status: 
+2026-12-23T07:15:09.6084997Z Wed, 23 Dec 2026 07:13:30 GMT:endpoint called ip address:port 3.171.22.24:443, domain: checkpoint-api.hashicorp.com., pid: 26074, process: terraform, status: 
+2026-12-23T07:15:09.6085569Z Wed, 23 Dec 2026 07:13:30 GMT:endpoint called ip address:port 3.171.22.24:443, domain: checkpoint-api.hashicorp.com., pid: 26092, process: terraform, status: 
+2026-12-23T07:15:09.6086141Z Wed, 23 Dec 2026 07:13:30 GMT:endpoint called ip address:port 3.171.22.24:443, domain: checkpoint-api.hashicorp.com., pid: 26123, process: terraform, status: 
+2026-12-23T07:15:09.6086741Z Wed, 23 Dec 2026 07:13:32 GMT:endpoint called ip address:port 3.171.22.24:443, domain: checkpoint-api.hashicorp.com., pid: 26382, process: terraform, status: 
+2026-12-23T07:15:09.6087388Z Wed, 23 Dec 2026 07:13:33 GMT:endpoint called ip address:port 3.171.22.24:443, domain: checkpoint-api.hashicorp.com., pid: 26428, process: terraform, status: 
+2026-12-23T07:15:09.6087882Z Wed, 23 Dec 2026 07:13:33 GMT:[procmon] audit record fields not parsed: proctitle key not found, total=64
+2026-12-23T07:15:09.6088376Z Wed, 23 Dec 2026 07:13:34 GMT:endpoint called ip address:port 3.171.22.24:443, domain: checkpoint-api.hashicorp.com., pid: 26551, process: terraform, status: 
+2026-12-23T07:15:09.6088957Z Wed, 23 Dec 2026 07:13:34 GMT:endpoint called ip address:port 3.171.22.24:443, domain: checkpoint-api.hashicorp.com., pid: 26614, process: terraform, status: 
+2026-12-23T07:15:09.6089535Z Wed, 23 Dec 2026 07:13:35 GMT:endpoint called ip address:port 3.171.22.24:443, domain: checkpoint-api.hashicorp.com., pid: 26674, process: terraform, status: 
+2026-12-23T07:15:09.6090229Z Wed, 23 Dec 2026 07:13:37 GMT:endpoint called ip address:port 3.171.22.24:443, domain: checkpoint-api.hashicorp.com., pid: 26891, process: terraform, status: 
+2026-12-23T07:15:09.6090911Z Wed, 23 Dec 2026 07:13:37 GMT:endpoint called ip address:port 3.171.22.24:443, domain: checkpoint-api.hashicorp.com., pid: 26907, process: terraform, status: 
+2026-12-23T07:15:09.6091490Z Wed, 23 Dec 2026 07:13:37 GMT:endpoint called ip address:port 3.171.22.24:443, domain: checkpoint-api.hashicorp.com., pid: 26923, process: terraform, status: 
+2026-12-23T07:15:09.6092063Z Wed, 23 Dec 2026 07:13:37 GMT:endpoint called ip address:port 3.171.22.24:443, domain: checkpoint-api.hashicorp.com., pid: 26939, process: terraform, status: 
+2026-12-23T07:15:09.6092647Z Wed, 23 Dec 2026 07:13:38 GMT:endpoint called ip address:port 3.171.22.24:443, domain: checkpoint-api.hashicorp.com., pid: 27004, process: terraform, status: 
+2026-12-23T07:15:09.6093217Z Wed, 23 Dec 2026 07:13:38 GMT:endpoint called ip address:port 3.171.22.24:443, domain: checkpoint-api.hashicorp.com., pid: 27051, process: terraform, status: 
+2026-12-23T07:15:09.6093805Z Wed, 23 Dec 2026 07:13:38 GMT:endpoint called ip address:port 3.171.22.24:443, domain: checkpoint-api.hashicorp.com., pid: 27082, process: terraform, status: 
+2026-12-23T07:15:09.6094394Z Wed, 23 Dec 2026 07:13:39 GMT:endpoint called ip address:port 3.171.22.24:443, domain: checkpoint-api.hashicorp.com., pid: 27114, process: terraform, status: 
+2026-12-23T07:15:09.6095039Z Wed, 23 Dec 2026 07:13:40 GMT:endpoint called ip address:port 3.171.22.24:443, domain: checkpoint-api.hashicorp.com., pid: 27193, process: terraform, status: 
+2026-12-23T07:15:09.6095634Z Wed, 23 Dec 2026 07:13:40 GMT:endpoint called ip address:port 3.171.22.24:443, domain: checkpoint-api.hashicorp.com., pid: 27162, process: terraform, status: 
+2026-12-23T07:15:09.6096222Z Wed, 23 Dec 2026 07:13:40 GMT:endpoint called ip address:port 3.171.22.24:443, domain: checkpoint-api.hashicorp.com., pid: 27098, process: terraform, status: 
+2026-12-23T07:15:09.6096774Z Wed, 23 Dec 2026 07:13:40 GMT:endpoint called ip address:port 3.171.22.24:443, domain: checkpoint-api.hashicorp.com., pid: 27209, process: terraform, status: 
+2026-12-23T07:15:09.6097331Z Wed, 23 Dec 2026 07:13:40 GMT:endpoint called ip address:port 3.171.22.24:443, domain: checkpoint-api.hashicorp.com., pid: 27257, process: terraform, status: 
+2026-12-23T07:15:09.6097892Z Wed, 23 Dec 2026 07:13:40 GMT:endpoint called ip address:port 3.171.22.24:443, domain: checkpoint-api.hashicorp.com., pid: 27274, process: terraform, status: 
+2026-12-23T07:15:09.6098441Z Wed, 23 Dec 2026 07:13:40 GMT:endpoint called ip address:port 3.171.22.24:443, domain: checkpoint-api.hashicorp.com., pid: 27305, process: terraform, status: 
+2026-12-23T07:15:09.6099363Z Wed, 23 Dec 2026 07:13:41 GMT:endpoint called ip address:port 3.171.22.24:443, domain: checkpoint-api.hashicorp.com., pid: 27321, process: terraform, status: 
+2026-12-23T07:15:09.6100147Z Wed, 23 Dec 2026 07:13:41 GMT:domain resolved: checkpoint-api.hashicorp.com., ip address: 3.171.22.24, TTL: 60
+2026-12-23T07:15:09.6100816Z Wed, 23 Dec 2026 07:13:42 GMT:endpoint called ip address:port 3.171.22.24:443, domain: checkpoint-api.hashicorp.com., pid: 27447, process: terraform, status: 
+2026-12-23T07:15:09.6101489Z Wed, 23 Dec 2026 07:13:42 GMT:endpoint called ip address:port 3.171.22.24:443, domain: checkpoint-api.hashicorp.com., pid: 27478, process: terraform, status: 
+2026-12-23T07:15:09.6102025Z Wed, 23 Dec 2026 07:13:43 GMT:endpoint called ip address:port 3.171.22.24:443, domain: checkpoint-api.hashicorp.com., pid: 27539, process: terraform, status: 
+2026-12-23T07:15:09.6102555Z Wed, 23 Dec 2026 07:13:43 GMT:endpoint called ip address:port 3.171.22.24:443, domain: checkpoint-api.hashicorp.com., pid: 27572, process: terraform, status: 
+2026-12-23T07:15:09.6103092Z Wed, 23 Dec 2026 07:13:43 GMT:endpoint called ip address:port 3.171.22.24:443, domain: checkpoint-api.hashicorp.com., pid: 27556, process: terraform, status: 
+2026-12-23T07:15:09.6103800Z Wed, 23 Dec 2026 07:13:44 GMT:endpoint called ip address:port 3.171.22.24:443, domain: checkpoint-api.hashicorp.com., pid: 27693, process: terraform, status: 
+2026-12-23T07:15:09.6104423Z Wed, 23 Dec 2026 07:13:44 GMT:endpoint called ip address:port 3.171.22.24:443, domain: checkpoint-api.hashicorp.com., pid: 27709, process: terraform, status: 
+2026-12-23T07:15:09.6105101Z Wed, 23 Dec 2026 07:13:44 GMT:endpoint called ip address:port 3.171.22.24:443, domain: checkpoint-api.hashicorp.com., pid: 27768, process: terraform, status: 
+2026-12-23T07:15:09.6105642Z Wed, 23 Dec 2026 07:13:45 GMT:endpoint called ip address:port 3.171.22.24:443, domain: checkpoint-api.hashicorp.com., pid: 27843, process: terraform, status: 
+2026-12-23T07:15:09.6106177Z Wed, 23 Dec 2026 07:13:45 GMT:endpoint called ip address:port 3.171.22.24:443, domain: checkpoint-api.hashicorp.com., pid: 27859, process: terraform, status: 
+2026-12-23T07:15:09.6106716Z Wed, 23 Dec 2026 07:13:45 GMT:endpoint called ip address:port 3.171.22.24:443, domain: checkpoint-api.hashicorp.com., pid: 27875, process: terraform, status: 
+2026-12-23T07:15:09.6107250Z Wed, 23 Dec 2026 07:13:47 GMT:endpoint called ip address:port 3.171.22.24:443, domain: checkpoint-api.hashicorp.com., pid: 27995, process: terraform, status: 
+2026-12-23T07:15:09.6107696Z Wed, 23 Dec 2026 07:13:47 GMT:domain resolved: api.github.com., ip address: 4.249.131.166, TTL: 30
+2026-12-23T07:15:09.6108113Z Wed, 23 Dec 2026 07:13:47 GMT:endpoint called ip address:port 4.249.131.166:443, domain: api.github.com., pid: 28057, process: tflint, status: 
+2026-12-23T07:15:09.6108588Z Wed, 23 Dec 2026 07:13:47 GMT:domain resolved: release-assets.githubusercontent.com., ip address: 185.199.110.133, TTL: 1322
+2026-12-23T07:15:09.6109102Z Wed, 23 Dec 2026 07:13:47 GMT:endpoint called ip address:port 185.199.110.133:443, domain: release-assets.githubusercontent.com., pid: 28057, process: tflint, status: 
+2026-12-23T07:15:09.6109604Z Wed, 23 Dec 2026 07:13:48 GMT:domain resolved: tuf-repo-cdn.sigstore.dev., ip address: 34.117.62.14, TTL: 44
+2026-12-23T07:15:09.6110062Z Wed, 23 Dec 2026 07:13:48 GMT:endpoint called ip address:port 34.117.62.14:443, domain: tuf-repo-cdn.sigstore.dev., pid: 28057, process: tflint, status: 
+2026-12-23T07:15:09.6110497Z Wed, 23 Dec 2026 07:14:47 GMT:domain resolved: api.github.com., ip address: 4.249.131.166, TTL: 30
+2026-12-23T07:15:09.6110919Z Wed, 23 Dec 2026 07:14:47 GMT:endpoint called ip address:port 4.249.131.166:443, domain: api.github.com., pid: 3831, process: python3.14, status: 
+2026-12-23T07:15:09.6111315Z Wed, 23 Dec 2026 07:14:50 GMT:[procmon] gaps in audit sequence numbers, total=143
+2026-12-23T07:15:09.6111736Z Wed, 23 Dec 2026 07:14:51 GMT:sudo process started: Exe: /usr/lib/cargo/bin/sudo, Arguments: [sudo chown -R 1001:1001 megalinter-reports mega-linter.log]
+2026-12-23T07:15:09.6112232Z Wed, 23 Dec 2026 07:14:51 GMT:sudo process started: Exe: /usr/sbin/unix_chkpwd, Arguments: [/usr/sbin/unix_chkpwd runner chkexpiry]
+2026-12-23T07:15:09.6112745Z Wed, 23 Dec 2026 07:14:51 GMT:sudo process started: Exe: /usr/lib/cargo/bin/coreutils/chown, Arguments: [chown -R 1001:1001 megalinter-reports mega-linter.log]
+2026-12-23T07:15:09.6113297Z Wed, 23 Dec 2026 07:14:51 GMT:sudo process started: Exe: /usr/lib/cargo/bin/sudo, Arguments: [sudo chown -R 1001:1001 /home/runner/work/_temp/_github_home/.cache/grype]
+2026-12-23T07:15:09.6113806Z Wed, 23 Dec 2026 07:14:51 GMT:sudo process started: Exe: /usr/sbin/unix_chkpwd, Arguments: [/usr/sbin/unix_chkpwd runner chkexpiry]
+2026-12-23T07:15:09.6114329Z Wed, 23 Dec 2026 07:14:51 GMT:sudo process started: Exe: /usr/lib/cargo/bin/coreutils/chown, Arguments: [chown -R 1001:1001 /home/runner/work/_temp/_github_home/.cache/grype]
+2026-12-23T07:15:09.6115024Z Wed, 23 Dec 2026 07:14:51 GMT:domain resolved: results-receiver.actions.githubusercontent.com., ip address: 140.82.114.22, TTL: 49
+2026-12-23T07:15:09.6115701Z Wed, 23 Dec 2026 07:14:51 GMT:endpoint called ip address:port 140.82.114.22:443, domain: results-receiver.actions.githubusercontent.com., pid: 2460, process: Runner.Worker, status: 
+2026-12-23T07:15:09.6116261Z Wed, 23 Dec 2026 07:14:52 GMT:domain resolved: productionresultssa5.blob.core.windows.net., ip address: 135.130.168.225, TTL: 30
+2026-12-23T07:15:09.6117182Z Wed, 23 Dec 2026 07:14:52 GMT:endpoint called ip address:port 135.130.168.225:443, domain: productionresultssa5.blob.core.windows.net., pid: 2460, process: Runner.Worker, status: 
+2026-12-23T07:15:09.6118131Z Wed, 23 Dec 2026 07:14:56 GMT:domain resolved: hosted-compute-request-orchestrator-gccus02-01.githubapp.com., ip address: 140.82.112.24, TTL: 43
+2026-12-23T07:15:09.6119161Z Wed, 23 Dec 2026 07:14:56 GMT:endpoint called ip address:port 140.82.112.24:443, domain: hosted-compute-request-orchestrator-gccus02-01.githubapp.com., pid: 2350, process: hosted-compute-agent, status: 
+2026-12-23T07:15:09.6120240Z Wed, 23 Dec 2026 07:14:56 GMT:endpoint called ip address:port 140.82.114.22:443, domain: results-receiver.actions.githubusercontent.com., pid: 35539, process: node, status: 
+2026-12-23T07:15:09.6121104Z Wed, 23 Dec 2026 07:14:56 GMT:domain resolved: productionresultssa0.blob.core.windows.net., ip address: 135.130.36.161, TTL: 30
+2026-12-23T07:15:09.6121942Z Wed, 23 Dec 2026 07:14:56 GMT:endpoint called ip address:port 135.130.36.161:443, domain: productionresultssa0.blob.core.windows.net., pid: 35539, process: node, status: 
+2026-12-23T07:15:09.6122899Z Wed, 23 Dec 2026 07:14:59 GMT:endpoint called ip address:port 140.82.114.22:443, domain: results-receiver.actions.githubusercontent.com., pid: 35558, process: node, status: 
+2026-12-23T07:15:09.6123864Z Wed, 23 Dec 2026 07:14:59 GMT:endpoint called ip address:port 135.130.168.225:443, domain: productionresultssa5.blob.core.windows.net., pid: 35558, process: node, status: 
+2026-12-23T07:15:09.6124816Z Wed, 23 Dec 2026 07:15:00 GMT:endpoint called ip address:port 4.249.131.166:443, domain: api.github.com., pid: 35572, process: node, status: 
+2026-12-23T07:15:09.6125608Z Wed, 23 Dec 2026 07:15:07 GMT:sudo process started: Exe: /usr/lib/cargo/bin/sudo, Arguments: [sudo chown -R 1001:1001 megalinter-reports mega-linter.log]
+2026-12-23T07:15:09.6126373Z Wed, 23 Dec 2026 07:15:07 GMT:sudo process started: Exe: /usr/sbin/unix_chkpwd, Arguments: [/usr/sbin/unix_chkpwd runner chkexpiry]
+2026-12-23T07:15:09.6127163Z Wed, 23 Dec 2026 07:15:07 GMT:sudo process started: Exe: /usr/lib/cargo/bin/coreutils/chown, Arguments: [chown -R 1001:1001 megalinter-reports mega-linter.log]
+2026-12-23T07:15:09.6127637Z 
+2026-12-23T07:15:09.6127764Z Wed, 23 Dec 2026 07:15:08 GMT:post_event called
+2026-12-23T07:15:09.6127959Z 
+2026-12-23T07:15:09.6128052Z status:
+2026-12-23T07:15:09.6128296Z Initialized
+2026-12-23T07:15:09.6128501Z agent.service log:
+2026-12-23T07:15:09.6129245Z Dec 23 07:07:32 runnervmee2he systemd[1]: /etc/systemd/system/agent.service:9: Standard output type syslog is obsolete, automatically updating to journal. Please update your unit file, and consider removing the setting altogether.
+2026-12-23T07:15:09.6130615Z Dec 23 07:07:32 runnervmee2he systemd[1]: /etc/systemd/system/agent.service:10: Standard output type syslog is obsolete, automatically updating to journal. Please update your unit file, and consider removing the setting altogether.
+2026-12-23T07:15:09.6131455Z Dec 23 07:07:32 runnervmee2he systemd[1]: Started agent.service - Agent.
+2026-12-23T07:15:09.6131986Z Dec 23 07:07:32 runnervmee2he sudo[2615]: pam_unix(sudo:session): session opened for user root(uid=0) by (uid=0)
+2026-12-23T07:15:09.6132822Z Dec 23 07:07:32 runnervmee2he sudo[2615]: root :  *** ; USER=root ; COMMAND=/usr/bin/systemctl restart systemd-resolved
+2026-12-23T07:15:09.6133399Z Dec 23 07:07:32 runnervmee2he sudo[2615]: pam_unix(sudo:session): session closed for user root
+2026-12-23T07:15:09.6133981Z Dec 23 07:07:32 runnervmee2he sudo[2622]: pam_unix(sudo:session): session opened for user root(uid=0) by (uid=0)
+2026-12-23T07:15:09.6134857Z Dec 23 07:07:32 runnervmee2he sudo[2622]: root :  *** ; USER=root ; COMMAND=/usr/bin/systemctl stop egress-dns-resolver.service
+2026-12-23T07:15:09.6135566Z Dec 23 07:07:32 runnervmee2he sudo[2622]: pam_unix(sudo:session): session closed for user root
+2026-12-23T07:15:09.6136123Z Dec 23 07:07:32 runnervmee2he sudo[2627]: pam_unix(sudo:session): session opened for user root(uid=0) by (uid=0)
+2026-12-23T07:15:09.6136948Z Dec 23 07:07:32 runnervmee2he sudo[2627]: root :  *** ; USER=root ; COMMAND=/usr/bin/systemctl stop egress-outbound-proxy.service
+2026-12-23T07:15:09.6137553Z Dec 23 07:07:32 runnervmee2he sudo[2627]: pam_unix(sudo:session): session closed for user root
+2026-12-23T07:15:09.6138104Z Dec 23 07:07:32 runnervmee2he sudo[2632]: pam_unix(sudo:session): session opened for user root(uid=0) by (uid=0)
+2026-12-23T07:15:09.6138783Z Dec 23 07:07:32 runnervmee2he sudo[2632]: root :  *** ; USER=root ; COMMAND=/usr/bin/resolvectl flush-caches
+2026-12-23T07:15:09.6139361Z Dec 23 07:07:32 runnervmee2he sudo[2632]: pam_unix(sudo:session): session closed for user root
+2026-12-23T07:15:09.6139952Z Dec 23 07:07:32 runnervmee2he sudo[2638]: pam_unix(sudo:session): session opened for user root(uid=0) by (uid=0)
+2026-12-23T07:15:09.6140644Z Dec 23 07:07:32 runnervmee2he sudo[2638]: root :  *** ; USER=root ; COMMAND=/usr/bin/systemctl stop systemd-resolved
+2026-12-23T07:15:09.6141217Z Dec 23 07:07:32 runnervmee2he sudo[2638]: pam_unix(sudo:session): session closed for user root
+2026-12-23T07:15:09.6141792Z Dec 23 07:07:32 runnervmee2he sudo[2643]: pam_unix(sudo:session): session opened for user root(uid=0) by (uid=0)
+2026-12-23T07:15:09.6142431Z Dec 23 07:07:32 runnervmee2he sudo[2643]: root :  *** ; USER=root ; COMMAND=/usr/bin/systemctl restart systemd-resolved
+2026-12-23T07:15:09.6142995Z Dec 23 07:07:32 runnervmee2he sudo[2643]: pam_unix(sudo:session): session closed for user root
+2026-12-23T07:15:09.6143378Z Dec 23 07:07:32 runnervmee2he sudo[2650]: pam_unix(sudo:session): session opened for user root(uid=0) by (uid=0)
+2026-12-23T07:15:09.6143783Z Dec 23 07:07:32 runnervmee2he sudo[2650]: root :  *** ; USER=root ; COMMAND=/usr/bin/resolvectl flush-caches
+2026-12-23T07:15:09.6144127Z Dec 23 07:07:32 runnervmee2he sudo[2650]: pam_unix(sudo:session): session closed for user root
+2026-12-23T07:15:09.6161327Z Dec 23 07:07:33 runnervmee2he agentservice[2605]: 2026/12/23 07:07:33 INFO Armour engaged module=armour
+2026-12-23T07:15:09.6161807Z Dec 23 07:07:33 runnervmee2he agentservice[2605]: 2026/12/23 07:07:33 INFO RingBuffer created module=armour size=16384
+2026-12-23T07:15:09.6162185Z Dec 23 07:07:33 runnervmee2he agentservice[2605]: 2026/12/23 07:07:33 INFO Listening for events module=armour
+2026-12-23T07:15:09.6162681Z Dec 23 07:07:33 runnervmee2he agentservice[2605]: 2026/12/23 07:07:33 INFO [LOCKDOWN] Runner.Worker PID set module=armour pid=2460
+2026-12-23T07:15:09.6162925Z 
+2026-12-23T07:15:09.6209854Z Cleaning up orphan processes

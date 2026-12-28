@@ -1,0 +1,17 @@
+schema: 1
+id: chart_testing
+role: tool
+description: >-
+  Helm's chart-testing CLI (`ct lint`, `ct install`) - which chart failed and why: a chart version
+  that was not bumped, or the helm lint, yamllint, unittest or install failure printed just above.
+tags: [container, kubernetes, lint]
+variants:
+  version_bump:
+    match: {regex: '^ ✖︎ \S+ => \(version: .*\) > chart version not ok'}
+    window: {before: 5}
+  failed:
+    match:
+      all:
+        - regex: '^ ✖︎ \S+ => \(version: .*\) > '
+        - not: {regex: '> chart version not ok'}
+    window: {before: 25}

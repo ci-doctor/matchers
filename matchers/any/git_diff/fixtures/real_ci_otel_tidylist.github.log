@@ -1,0 +1,189 @@
+﻿2026-12-24T06:55:48.5072329Z Current runner version: '2.338.2'
+2026-12-24T06:55:48.5095529Z ##[group]Runner Image Provisioner
+2026-12-24T06:55:48.5096312Z Hosted Compute Agent
+2026-12-24T06:55:48.5096908Z Version: 20261207.648
+2026-12-24T06:55:48.5097539Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+2026-12-24T06:55:48.5098201Z Build Date: 2026-12-07T12:11:09Z
+2026-12-24T06:55:48.5098825Z Worker ID: {ad46645c-a329-46de-a96b-8db7dfa8f0d8}
+2026-12-24T06:55:48.5099466Z Region: westus
+2026-12-24T06:57:10.2251554Z GOVERSION='go1.26.12'
+2026-12-24T06:57:10.2252125Z GOWORK=''
+2026-12-24T06:57:10.2252437Z PKG_CONFIG='pkg-config'
+2026-12-24T06:57:10.2252656Z 
+2026-12-24T06:57:10.2253120Z ##[endgroup]
+2026-12-24T06:57:10.2314510Z ##[end-action id=__self.__actions_setup-go;outcome=success;conclusion=success;duration_ms=1651]
+2026-12-24T06:57:10.2316683Z ##[start-action display=Retry transient Go proxy errors;id=__self.__run_2]
+2026-12-24T06:57:10.2334622Z ##[group]Run echo "GOPROXY=https://proxy.golang.org|https://proxy.golang.org/|https://proxy.golang.org:443,direct" >> "$GITHUB_ENV"
+2026-12-24T06:57:10.2335453Z [36;1mecho "GOPROXY=https://proxy.golang.org|https://proxy.golang.org/|https://proxy.golang.org:443,direct" >> "$GITHUB_ENV"[0m
+2026-12-24T06:57:10.2359924Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-24T06:57:10.2360252Z env:
+2026-12-24T06:57:10.2360493Z   TEST_RESULTS: testbed/tests/results/junit/results.xml
+2026-12-24T06:57:10.2360820Z   SEGMENT_DOWNLOAD_TIMEOUT_MINS: 2
+2026-12-24T06:57:10.2361063Z   BASELINE_SPACE: 99425
+2026-12-24T06:57:10.2361273Z   GOTOOLCHAIN: local
+2026-12-24T06:57:10.2361470Z ##[endgroup]
+2026-12-24T06:57:10.2409976Z ##[end-action id=__self.__run_2;outcome=success;conclusion=success;duration_ms=9]
+2026-12-24T06:57:10.2412287Z ##[start-action display=Resolve Go cache directories;id=__self.go-cache-paths]
+2026-12-24T06:57:10.2428270Z ##[group]Run echo "gomodcache=$(go env GOMODCACHE)" >> "$GITHUB_OUTPUT"
+2026-12-24T06:57:10.2428719Z [36;1mecho "gomodcache=$(go env GOMODCACHE)" >> "$GITHUB_OUTPUT"[0m
+2026-12-24T06:57:10.2429111Z [36;1mecho "gocache=$(go env GOCACHE)" >> "$GITHUB_OUTPUT"[0m
+2026-12-24T06:57:10.2448294Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-24T06:57:10.2448630Z env:
+2026-12-24T06:57:10.2448876Z   TEST_RESULTS: testbed/tests/results/junit/results.xml
+2026-12-24T06:57:10.2449186Z   SEGMENT_DOWNLOAD_TIMEOUT_MINS: 2
+2026-12-24T06:57:10.2449456Z   BASELINE_SPACE: 99425
+2026-12-24T06:57:10.2449688Z   GOTOOLCHAIN: local
+2026-12-24T06:57:10.2450107Z   GOPROXY: https://proxy.golang.org|https://proxy.golang.org/|https://proxy.golang.org:443,direct
+2026-12-24T06:57:10.2450541Z ##[endgroup]
+2026-12-24T06:57:10.2578050Z ##[end-action id=__self.go-cache-paths;outcome=success;conclusion=success;duration_ms=16]
+2026-12-24T06:57:10.2583428Z ##[start-action display=Restore Go module cache (shared across OS/arch);id=__self.gomodcache]
+2026-12-24T06:57:10.3200991Z ##[group]Run actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+2026-12-24T06:57:10.3201332Z with:
+2026-12-24T06:57:10.3201542Z   path: /home/runner/go/pkg/mod
+2026-12-24T06:57:10.3202193Z   key: gomodcache-00000000000000000000000000000000
+2026-12-24T06:57:10.3202631Z   restore-keys: gomodcache-
+
+2026-12-24T06:57:10.3202880Z   enableCrossOsArchive: false
+2026-12-24T06:57:10.3203128Z   fail-on-cache-miss: false
+2026-12-24T06:57:10.3203350Z   lookup-only: false
+2026-12-24T06:57:10.3203744Z   save-always: false
+2026-12-24T06:57:10.3203944Z env:
+2026-12-24T06:57:10.3204184Z   TEST_RESULTS: testbed/tests/results/junit/results.xml
+2026-12-24T06:57:10.3204490Z   SEGMENT_DOWNLOAD_TIMEOUT_MINS: 2
+2026-12-24T06:57:10.3204737Z   BASELINE_SPACE: 99425
+2026-12-24T06:57:10.3204949Z   GOTOOLCHAIN: local
+2026-12-24T06:57:10.3205355Z   GOPROXY: https://proxy.golang.org|https://proxy.golang.org/|https://proxy.golang.org:443,direct
+2026-12-24T06:57:10.3205776Z ##[endgroup]
+2026-12-24T06:57:10.7030539Z Cache hit for: gomodcache-6ad213ab588e248f15979a8070c45603c993b2f4d0dd66d7c7276fd5fe1ae250
+2026-12-24T06:57:11.9929335Z Received 25165824 of 2882781098 (0.9%), 24.0 MBs/sec
+2026-12-24T06:57:12.9929016Z Received 159383552 of 2882781098 (5.5%), 76.0 MBs/sec
+2026-12-24T06:57:13.9948849Z Received 306184192 of 2882781098 (10.6%), 97.3 MBs/sec
+2026-12-24T06:57:14.9951166Z Received 478150656 of 2882781098 (16.6%), 113.9 MBs/sec
+2026-12-24T06:57:15.9966094Z Received 645922816 of 2882781098 (22.4%), 123.1 MBs/sec
+2026-12-24T06:57:16.9983615Z Received 784334848 of 2882781098 (27.2%), 124.6 MBs/sec
+2026-12-24T06:57:18.0028365Z Received 931135488 of 2882781098 (32.3%), 126.8 MBs/sec
+2026-12-24T06:57:18.9981372Z Received 989855744 of 2882781098 (34.3%), 117.9 MBs/sec
+2026-12-24T06:57:20.0036103Z Received 1124073472 of 2882781098 (39.0%), 119.0 MBs/sec
+2026-12-24T06:57:21.0033028Z Received 1262485504 of 2882781098 (43.8%), 120.3 MBs/sec
+2026-12-24T06:57:22.0007850Z Received 1405091840 of 2882781098 (48.7%), 121.7 MBs/sec
+2026-12-24T06:57:23.0028856Z Received 1509949440 of 2882781098 (52.4%), 119.9 MBs/sec
+2026-12-24T06:57:24.0033320Z Received 1639972864 of 2882781098 (56.9%), 120.2 MBs/sec
+2026-12-24T06:57:25.0044769Z Received 1749024768 of 2882781098 (60.7%), 119.0 MBs/sec
+2026-12-24T06:57:26.0056328Z Received 1879048192 of 2882781098 (65.2%), 119.4 MBs/sec
+2026-12-24T06:57:27.0059855Z Received 2013265920 of 2882781098 (69.8%), 119.9 MBs/sec
+2026-12-24T06:57:28.0068582Z Received 2134900736 of 2882781098 (74.1%), 119.7 MBs/sec
+2026-12-24T06:57:29.0073512Z Received 2231369728 of 2882781098 (77.4%), 118.1 MBs/sec
+2026-12-24T06:57:30.0081411Z Received 2340421632 of 2882781098 (81.2%), 117.4 MBs/sec
+2026-12-24T06:57:31.0072220Z Received 2449473536 of 2882781098 (85.0%), 116.7 MBs/sec
+2026-12-24T06:57:32.0084958Z Received 2562719744 of 2882781098 (88.9%), 116.3 MBs/sec
+2026-12-24T06:57:33.0115057Z Received 2684354560 of 2882781098 (93.1%), 116.3 MBs/sec
+2026-12-24T06:57:34.0127464Z Received 2801795072 of 2882781098 (97.2%), 116.1 MBs/sec
+2026-12-24T06:57:34.8807951Z Received 2882781098 of 2882781098 (100.0%), 115.1 MBs/sec
+2026-12-24T06:57:34.8810767Z Cache Size: ~2749 MB (2882781098 B)
+2026-12-24T06:57:34.8853051Z [command]/usr/bin/tar -xf /home/runner/work/_temp/4e8c409f-b556-4e0a-aa6d-7f6d919aae09/cache.tzst -P -C /home/runner/work/opentelemetry-collector-contrib/opentelemetry-collector-contrib --use-compress-program unzstd
+2026-12-24T06:57:57.2429695Z Cache restored successfully
+2026-12-24T06:57:57.3336936Z Cache restored from key: gomodcache-00000000000000000000000000000000
+2026-12-24T06:57:57.3503721Z ##[end-action id=__self.gomodcache;outcome=success;conclusion=success;duration_ms=47091]
+2026-12-24T06:57:57.3507488Z ##[start-action display=Restore Go build cache (per OS/arch);id=__self.gocache]
+2026-12-24T06:57:57.4146987Z ##[group]Run actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+2026-12-24T06:57:57.4147333Z with:
+2026-12-24T06:57:57.4147542Z   path: /home/runner/.cache/go-build
+2026-12-24T06:57:57.4147982Z   key: gocache-Linux-X64-00000000000000000000000000000000
+2026-12-24T06:57:57.4148434Z   restore-keys: gocache-Linux-X64-
+
+2026-12-24T06:57:57.4148700Z   enableCrossOsArchive: false
+2026-12-24T06:57:57.4148944Z   fail-on-cache-miss: false
+2026-12-24T06:57:57.4149203Z   lookup-only: false
+2026-12-24T06:57:57.4149407Z   save-always: false
+2026-12-24T06:57:57.4149599Z env:
+2026-12-24T06:57:57.4149823Z   TEST_RESULTS: testbed/tests/results/junit/results.xml
+2026-12-24T06:57:57.4150307Z   SEGMENT_DOWNLOAD_TIMEOUT_MINS: 2
+2026-12-24T06:57:57.4150562Z   BASELINE_SPACE: 99425
+2026-12-24T06:57:57.4150778Z   GOTOOLCHAIN: local
+2026-12-24T06:57:57.4151202Z   GOPROXY: https://proxy.golang.org|https://proxy.golang.org/|https://proxy.golang.org:443,direct
+2026-12-24T06:57:57.4151649Z ##[endgroup]
+2026-12-24T06:57:57.8067342Z Cache hit for: gocache-Linux-X64-6ad213ab588e248f15979a8070c45603c993b2f4d0dd66d7c7276fd5fe1ae250
+2026-12-24T06:57:59.0916008Z Received 11284152 of 11284152 (100.0%), 11.0 MBs/sec
+2026-12-24T06:57:59.0942636Z Cache Size: ~11 MB (11284152 B)
+2026-12-24T06:57:59.1076584Z [command]/usr/bin/tar -xf /home/runner/work/_temp/56c7cce8-df5b-41a9-9da3-2becddebdddc/cache.tzst -P -C /home/runner/work/opentelemetry-collector-contrib/opentelemetry-collector-contrib --use-compress-program unzstd
+2026-12-24T06:57:59.1838683Z Cache restored successfully
+2026-12-24T06:57:59.1924114Z Cache restored from key: gocache-Linux-X64-00000000000000000000000000000000
+2026-12-24T06:57:59.1977532Z ##[end-action id=__self.gocache;outcome=success;conclusion=success;duration_ms=1846]
+2026-12-24T06:57:59.1979946Z ##[start-action display=Install dependencies (gomoddownload);id=__self.__run_3]
+2026-12-24T06:57:59.1991594Z ##[end-action id=__self.__run_3;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-12-24T06:57:59.2328165Z ##[group]Run make genotelcontribcol
+2026-12-24T06:57:59.2328513Z [36;1mmake genotelcontribcol[0m
+2026-12-24T06:57:59.2371244Z shell: /usr/bin/bash -e {0}
+2026-12-24T06:57:59.2371550Z env:
+2026-12-24T06:57:59.2372012Z   TEST_RESULTS: testbed/tests/results/junit/results.xml
+2026-12-24T06:57:59.2372427Z   SEGMENT_DOWNLOAD_TIMEOUT_MINS: 2
+2026-12-24T06:57:59.2372705Z   BASELINE_SPACE: 99425
+2026-12-24T06:57:59.2372954Z   GOTOOLCHAIN: local
+2026-12-24T06:57:59.2373477Z   GOPROXY: https://proxy.golang.org|https://proxy.golang.org/|https://proxy.golang.org:443,direct
+2026-12-24T06:57:59.2374017Z ##[endgroup]
+2026-12-24T06:58:17.3694723Z ./internal/buildscripts/ocb-add-replaces.sh otelcontribcol
+2026-12-24T06:58:18.0545684Z Wrote replace statements to cmd/otelcontribcol/builder-config-replaced.yaml
+2026-12-24T06:58:18.0547567Z git ls-files -z '*go.sum' | xargs -0 cat | sort -u > cmd/otelcontribcol/go.sum
+2026-12-24T06:58:18.0930159Z 2026-12-24T06:58:18.092Z	INFO	internal/command.go:97	OpenTelemetry Collector Builder	{"version": "v0.167.1-0.20261218190251-85ffb9cdea48"}
+2026-12-24T06:58:18.0931232Z 2026-12-24T06:58:18.092Z	INFO	internal/command.go:102	Using config file	{"path": "cmd/otelcontribcol/builder-config-replaced.yaml"}
+2026-12-24T06:58:18.0979148Z 2026-12-24T06:58:18.097Z	INFO	builder/config.go:320	Using go	{"go-executable": "/opt/hostedtoolcache/go/1.26.12/x64/bin/go"}
+2026-12-24T06:58:18.1028591Z 2026-12-24T06:58:18.102Z	INFO	builder/main.go:148	Sources created	{"path": "./cmd/otelcontribcol"}
+2026-12-24T06:58:24.5641238Z 2026-12-24T06:58:24.563Z	INFO	builder/main.go:284	Getting go modules
+2026-12-24T06:58:28.5661255Z 2026-12-24T06:58:28.565Z	INFO	builder/main.go:159	Generating source codes only, the distribution will not be compiled.
+2026-12-24T06:58:28.5704364Z ##[group]Run ./.github/workflows/scripts/run-checks-shard.sh "go-mod-hygiene"
+2026-12-24T06:58:28.5704910Z [36;1m./.github/workflows/scripts/run-checks-shard.sh "go-mod-hygiene"[0m
+2026-12-24T06:58:28.5726029Z shell: /usr/bin/bash -e {0}
+2026-12-24T06:58:28.5726290Z env:
+2026-12-24T06:58:28.5726548Z   TEST_RESULTS: testbed/tests/results/junit/results.xml
+2026-12-24T06:58:28.5726876Z   SEGMENT_DOWNLOAD_TIMEOUT_MINS: 2
+2026-12-24T06:58:28.5727139Z   BASELINE_SPACE: 99425
+2026-12-24T06:58:28.5727356Z   GOTOOLCHAIN: local
+2026-12-24T06:58:28.5727786Z   GOPROXY: https://proxy.golang.org|https://proxy.golang.org/|https://proxy.golang.org:443,direct
+2026-12-24T06:58:28.5728249Z ##[endgroup]
+2026-12-24T06:58:30.4336934Z Executing crosslink
+2026-12-24T06:58:30.4338146Z /home/runner/.cache/go-build/88/88c3be11dc345c3de4e32a0eb1b0a82d18ccc9eedc7781eaff90512add04ddd0-d/crosslink --root=/home/runner/work/opentelemetry-collector-contrib/opentelemetry-collector-contrib --prune
+2026-12-24T06:58:33.7878064Z cd internal/tidylist && \
+2026-12-24T06:58:33.7878745Z /home/runner/.cache/go-build/88/88c3be11dc345c3de4e32a0eb1b0a82d18ccc9eedc7781eaff90512add04ddd0-d/crosslink tidylist \
+2026-12-24T06:58:33.7879333Z 	--validate \
+2026-12-24T06:58:33.7879607Z 	--allow-circular allow-circular.txt \
+2026-12-24T06:58:33.7879938Z 	--skip cmd/otelcontribcol/go.mod \
+2026-12-24T06:58:33.7880220Z 	--skip cmd/oteltestbedcol/go.mod \
+2026-12-24T06:58:33.7880481Z 	tidylist.txt
+2026-12-24T06:58:33.9089283Z diff --git a/internal/tidylist/tidylist.txt b/internal/tidylist/tidylist.txt
+2026-12-24T06:58:33.9089782Z index 545134ef..e3f8ef89 100644
+2026-12-24T06:58:33.9090089Z --- a/internal/tidylist/tidylist.txt
+2026-12-24T06:58:33.9090633Z +++ b/internal/tidylist/tidylist.txt
+2026-12-24T06:58:33.9090979Z @@ -271,6 +271,7 @@ receiver/azureeventhubreceiver
+2026-12-24T06:58:33.9091308Z  receiver/azurefunctionsreceiver
+2026-12-24T06:58:33.9091674Z  receiver/azuremonitorreceiver
+2026-12-24T06:58:33.9092249Z  receiver/carbonreceiver
+2026-12-24T06:58:33.9092673Z +receiver/cassandrareceiver
+2026-12-24T06:58:33.9092986Z  receiver/chronyreceiver
+2026-12-24T06:58:33.9093273Z  receiver/ciscoosreceiver
+2026-12-24T06:58:33.9093583Z  receiver/cloudflarereceiver
+2026-12-24T06:58:33.9094197Z Tidylist is out of date, please run "make tidylist" and commit the changes in this PR.
+2026-12-24T06:58:33.9108785Z ##[error]Process completed with exit code 1.
+2026-12-24T06:58:33.9230957Z Post job cleanup.
+2026-12-24T06:58:33.9235518Z ##[start-action display=Restore Go build cache (per OS/arch);id=__67c4aa16-dbeb-4f63-8595-29418d31287c.gocache]
+2026-12-24T06:58:33.9237603Z ##[end-action id=__67c4aa16-dbeb-4f63-8595-29418d31287c.gocache;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-12-24T06:58:33.9239474Z ##[start-action display=Restore Go module cache (shared across OS/arch);id=__67c4aa16-dbeb-4f63-8595-29418d31287c.gomodcache]
+2026-12-24T06:58:33.9241359Z ##[end-action id=__67c4aa16-dbeb-4f63-8595-29418d31287c.gomodcache;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-12-24T06:58:33.9243449Z ##[start-action display=Setup Go;id=__67c4aa16-dbeb-4f63-8595-29418d31287c.__actions_setup-go]
+2026-12-24T06:58:33.9245249Z ##[end-action id=__67c4aa16-dbeb-4f63-8595-29418d31287c.__actions_setup-go;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-12-24T06:58:33.9304385Z Post job cleanup.
+2026-12-24T06:58:34.0100299Z [command]/usr/bin/git version
+2026-12-24T06:58:34.0137225Z git version 2.56.1
+2026-12-24T06:58:34.0164763Z Copying '/home/runner/.gitconfig' to '/home/runner/work/_temp/1b796ea7-dff9-4b37-91ac-ddbc6bffa38a/.gitconfig'
+2026-12-24T06:58:34.0172666Z Temporarily overriding HOME='/home/runner/work/_temp/1b796ea7-dff9-4b37-91ac-ddbc6bffa38a' before making global git config changes
+2026-12-24T06:58:34.0173977Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-24T06:58:34.0178677Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/opentelemetry-collector-contrib/opentelemetry-collector-contrib
+2026-12-24T06:58:34.0208629Z Removing SSH command configuration
+2026-12-24T06:58:34.0214250Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-24T06:58:34.0243803Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-24T06:58:34.0472468Z Removing HTTP extra header
+2026-12-24T06:58:34.0477319Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-24T06:58:34.0506786Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-24T06:58:34.0728604Z Removing includeIf entries pointing to credentials config files
+2026-12-24T06:58:34.0735242Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-24T06:58:34.0761248Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-24T06:58:34.1119660Z Cleaning up orphan processes

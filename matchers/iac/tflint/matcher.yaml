@@ -1,0 +1,12 @@
+schema: 1
+id: tflint
+role: gate
+description: >-
+  TFLint, the Terraform linter - the issues it found, each with its severity, rule name in
+  parentheses and the file and line. A lint rule broken, not a failed plan or apply.
+tags: [iac, lint]
+match: {regex: '^\d+ issue\(s\) found:$'}
+window:
+  while: {regex: '^(Error|Warning|Notice): |^\s|^$|^Reference: |^\d+ issue'}
+  max_lines: 60
+  condense: {regex: '^(Error|Warning|Notice): |^\s+on \S+ line \d+|issue\(s\) found'}

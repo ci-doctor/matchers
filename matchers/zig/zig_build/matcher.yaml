@@ -1,0 +1,20 @@
+schema: 1
+id: zig_build
+description: >-
+  The Zig toolchain - a compile error (`file.zig:25:12: error:`), a failed or timed-out test
+  (`error: 'module.test.name' failed`), or the `Build Summary` tree naming the failed step.
+tags: [zig, build, test]
+variants:
+  compile:
+    match: {regex: '^\S+\.zig:\d+:\d+: error: '}
+    window:
+      while: {not: {regex: '^\s*$|: error: |^error: |^##\['}}
+      max_lines: 40
+  test:
+    match: {regex: "^error: '.+' (failed|timed out|leaked|terminated|logged errors)\\b"}
+    window:
+      while: {not: {regex: "^failed command: |^error: '|^Build Summary: "}}
+      max_lines: 60
+  summary:
+    match: {regex: '^Build Summary: .*[( ][1-9]\d* (failed|timed out|crashed|leaked)'}
+    window: {before: 6, after: 6}

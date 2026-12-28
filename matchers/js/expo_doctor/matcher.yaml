@@ -1,0 +1,13 @@
+schema: 1
+id: expo_doctor
+role: gate
+description: >-
+  expo-doctor, Expo's project health check - each failed check, the packages and versions it
+  objects to, and its advice. Usually packages out of step with the Expo SDK; expo install --fix
+  realigns them.
+tags: [js, react-native, deps]
+match: {regex: '^\d+/\d+ checks passed\. [1-9]\d* checks? failed\.'}
+window:
+  until: {regex: '^\d+ checks? failed, indicating'}
+  max_lines: 100
+  condense: {regex: '^✖ |checks? failed|\d+\.\d+\.\d+'}

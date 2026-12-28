@@ -1,0 +1,140 @@
+﻿2026-10-09T18:52:08.1158660Z Current runner version: '2.337.0'
+2026-10-09T18:52:08.1183716Z ##[group]Runner Image Provisioner
+2026-10-09T18:52:08.1184682Z Hosted Compute Agent
+2026-10-09T18:52:08.1185289Z Version: 20261002.596
+2026-10-09T18:52:08.1186036Z Commit: c3d12f3313a95f25162a1503be624f3b0617f8c0
+2026-10-09T18:52:08.1186783Z Build Date: 2026-10-02T22:28:27Z
+2026-10-09T18:52:08.1187468Z Worker ID: {36251725-e71c-4a74-84ea-c70f311ea951}
+2026-10-09T18:52:08.1188220Z Region: westus
+2026-10-09T18:52:09.6418554Z ##[group]Run actions/checkout@v7
+2026-10-09T18:52:09.6419947Z with:
+2026-10-09T18:52:09.6420980Z   path: target
+2026-10-09T18:52:09.6422283Z   repository: cloudposse-terraform-components/aws-datadog-logs-archive
+2026-10-09T18:52:09.6432516Z   token: ***
+2026-10-09T18:52:09.6433438Z   ssh-strict: true
+2026-10-09T18:52:09.6450690Z ##[endgroup]
+2026-10-09T18:52:10.5378564Z ##[group]Run actions/checkout@v7
+2026-10-09T18:52:10.5379578Z with:
+2026-10-09T18:52:10.5380643Z   repository: cloudposse-terraform-components/aws-account-map
+2026-10-09T18:52:10.5382176Z   path: aws-account-map
+2026-10-09T18:52:10.5383073Z   fetch-depth: 1
+2026-10-09T18:52:10.5392092Z   token: ***
+2026-10-09T18:52:10.5408268Z ##[endgroup]
+2026-10-09T18:52:12.0702465Z ##[group]Run # Copy the account-map module twice to support both cases referencing the module
+2026-10-09T18:52:12.0703252Z [36;1m# Copy the account-map module twice to support both cases referencing the module[0m
+2026-10-09T18:52:12.0703753Z [36;1m# ../account-map and ../../account-map[0m
+2026-10-09T18:52:12.0704194Z [36;1m# The standalone repo has modules under src/, so we map src/ -> account-map/[0m
+2026-10-09T18:52:12.0704653Z [36;1mcp -r aws-account-map/src ./account-map[0m
+2026-10-09T18:52:12.0705011Z [36;1mcp -r aws-account-map/src ./target/account-map[0m
+2026-10-09T18:52:12.0989917Z ##[endgroup]
+2026-10-09T18:52:12.1338493Z ##[group]Run hashicorp/setup-terraform@v4
+2026-10-09T18:52:12.1338851Z with:
+2026-10-09T18:52:12.1339141Z   cli_config_credentials_hostname: app.terraform.io
+2026-10-09T18:52:12.1339483Z   terraform_version: latest
+2026-10-09T18:52:12.1339743Z   terraform_wrapper: true
+2026-10-09T18:52:12.1339972Z env:
+2026-10-09T18:52:12.1341749Z ##[endgroup]
+2026-10-09T18:52:13.3093039Z ##[group]Run terraform init
+2026-10-09T18:52:13.3107533Z [36;1mterraform init[0m
+2026-10-09T18:52:13.3107815Z [36;1mterraform providers[0m
+2026-10-09T18:52:13.3171253Z shell: /usr/bin/bash -e {0}
+2026-10-09T18:52:13.3171513Z env:
+2026-10-09T18:52:13.3171957Z   TFLINT_PLUGIN_DIR: /home/runner/work/aws-datadog-logs-archive/aws-datadog-logs-archive/.tflint.d/plugins
+2026-10-09T18:52:13.3173538Z ##[endgroup]
+2026-10-09T18:52:21.8356142Z Downloading registry.terraform.io/cloudposse/label/null 0.25.0 for archive_bucket.this...
+2026-10-09T18:52:21.8413091Z - archive_bucket.this in .terraform/modules/archive_bucket.this
+2026-10-09T18:52:21.8419238Z Downloading registry.terraform.io/cloudposse/label/null 0.25.0 for datadog_configuration.iam_roles.account_map.always...
+2026-10-09T18:52:21.8481294Z - datadog_configuration.iam_roles.account_map.always in .terraform/modules/datadog_configuration.iam_roles.account_map.always
+2026-10-09T18:52:21.8511856Z Downloading registry.terraform.io/cloudposse/label/null 0.25.0 for cloudtrail_access_log_bucket.s3_user.this...
+2026-10-09T18:52:21.8584259Z - cloudtrail_access_log_bucket.s3_user.this in .terraform/modules/cloudtrail_access_log_bucket.s3_user.this
+2026-10-09T18:52:21.8629859Z Downloading registry.terraform.io/cloudposse/iam-system-user/aws 1.0.0 for cloudtrail_access_log_bucket.s3_user.s3_user...
+2026-10-09T18:52:22.6324393Z - cloudtrail_access_log_bucket.s3_user.s3_user in .terraform/modules/cloudtrail_access_log_bucket.s3_user.s3_user
+2026-10-09T18:52:22.6339846Z Downloading registry.terraform.io/cloudposse/iam-system-user/aws 1.0.0 for cloudtrail_s3_bucket.s3_user.s3_user...
+2026-10-09T18:52:22.6384924Z - cloudtrail_s3_bucket.s3_user.s3_user in .terraform/modules/cloudtrail_s3_bucket.s3_user.s3_user
+2026-10-09T18:52:22.6391333Z Downloading registry.terraform.io/cloudposse/label/null 0.25.0 for cloudtrail_s3_bucket.s3_user.this...
+2026-10-09T18:52:22.6456975Z - cloudtrail_s3_bucket.s3_user.this in .terraform/modules/cloudtrail_s3_bucket.s3_user.this
+2026-10-09T18:52:22.6466563Z Downloading registry.terraform.io/cloudposse/label/null 0.25.0 for archive_bucket.s3_user.this...
+2026-10-09T18:52:22.6526612Z - archive_bucket.s3_user.this in .terraform/modules/archive_bucket.s3_user.this
+2026-10-09T18:52:22.6531909Z Downloading registry.terraform.io/cloudposse/iam-system-user/aws 1.0.0 for archive_bucket.s3_user.s3_user...
+2026-10-09T18:52:22.6574395Z - archive_bucket.s3_user.s3_user in .terraform/modules/archive_bucket.s3_user.s3_user
+2026-10-09T18:52:22.6591581Z Downloading registry.terraform.io/cloudposse/label/null 0.25.0 for cloudtrail_access_log_bucket.s3_user.s3_user.this...
+2026-10-09T18:52:22.6651217Z - cloudtrail_access_log_bucket.s3_user.s3_user.this in .terraform/modules/cloudtrail_access_log_bucket.s3_user.s3_user.this
+2026-10-09T18:52:22.6692851Z Downloading registry.terraform.io/cloudposse/label/null 0.25.0 for cloudtrail_s3_bucket.s3_user.s3_user.this...
+2026-10-09T18:52:22.6754386Z - cloudtrail_s3_bucket.s3_user.s3_user.this in .terraform/modules/cloudtrail_s3_bucket.s3_user.s3_user.this
+2026-10-09T18:52:22.6815794Z Downloading registry.terraform.io/cloudposse/ssm-parameter-store/aws 0.10.0 for cloudtrail_access_log_bucket.s3_user.s3_user.store_write...
+2026-10-09T18:52:23.4500834Z - cloudtrail_access_log_bucket.s3_user.s3_user.store_write in .terraform/modules/cloudtrail_access_log_bucket.s3_user.s3_user.store_write
+2026-10-09T18:52:23.4512730Z Downloading registry.terraform.io/cloudposse/label/null 0.25.0 for archive_bucket.s3_user.s3_user.this...
+2026-10-09T18:52:23.4595157Z - archive_bucket.s3_user.s3_user.this in .terraform/modules/archive_bucket.s3_user.s3_user.this
+2026-10-09T18:52:23.4599771Z Downloading registry.terraform.io/cloudposse/ssm-parameter-store/aws 0.10.0 for cloudtrail_s3_bucket.s3_user.s3_user.store_write...
+2026-10-09T18:52:23.4662732Z - cloudtrail_s3_bucket.s3_user.s3_user.store_write in .terraform/modules/cloudtrail_s3_bucket.s3_user.s3_user.store_write
+2026-10-09T18:52:23.4675821Z Downloading registry.terraform.io/cloudposse/ssm-parameter-store/aws 0.10.0 for archive_bucket.s3_user.s3_user.store_write...
+2026-10-09T18:52:23.4715694Z - archive_bucket.s3_user.s3_user.store_write in .terraform/modules/archive_bucket.s3_user.s3_user.store_write
+2026-10-09T18:52:23.4742044Z Downloading registry.terraform.io/cloudposse/label/null 0.25.0 for cloudtrail_access_log_bucket.s3_user.s3_user.store_write.this...
+2026-10-09T18:52:23.4813175Z - cloudtrail_access_log_bucket.s3_user.s3_user.store_write.this in .terraform/modules/cloudtrail_access_log_bucket.s3_user.s3_user.store_write.this
+2026-10-09T18:52:23.4820515Z Downloading registry.terraform.io/cloudposse/label/null 0.25.0 for cloudtrail_s3_bucket.s3_user.s3_user.store_write.this...
+2026-10-09T18:52:23.4897165Z - cloudtrail_s3_bucket.s3_user.s3_user.store_write.this in .terraform/modules/cloudtrail_s3_bucket.s3_user.s3_user.store_write.this
+2026-10-09T18:52:23.4913779Z Downloading registry.terraform.io/cloudposse/label/null 0.25.0 for archive_bucket.s3_user.s3_user.store_write.this...
+2026-10-09T18:52:23.5025043Z - archive_bucket.s3_user.s3_user.store_write.this in .terraform/modules/archive_bucket.s3_user.s3_user.store_write.this
+2026-10-09T18:52:23.5047611Z 
+2026-10-09T18:52:23.5987276Z [0m[1mInitializing provider plugins...[0m
+2026-10-09T18:52:23.5989131Z - terraform.io/builtin/terraform is built in to Terraform
+2026-10-09T18:52:23.5989872Z - Finding hashicorp/time versions matching ">= 0.7.0"...
+2026-10-09T18:52:23.6100033Z - Finding cloudposse/awsutils versions matching ">= 0.16.0"...
+2026-10-09T18:52:23.6199077Z - Finding datadog/datadog versions matching ">= 4.13.0"...
+2026-10-09T18:52:23.6323126Z - Finding cloudposse/utils versions matching ">= 1.7.1, >= 2.0.0, < 2.0.0, < 3.0.0"...
+2026-10-09T18:52:23.6429434Z - Finding hashicorp/local versions matching ">= 1.3.0"...
+2026-10-09T18:52:23.6513262Z - Finding hashicorp/external versions matching ">= 2.0.0"...
+2026-10-09T18:52:23.6612650Z - Finding hashicorp/aws versions matching ">= 2.0.0, >= 3.0.0, >= 4.0.0, >= 4.9.0, < 6.0.0"...
+2026-10-09T18:52:23.6755246Z - Finding hashicorp/http versions matching ">= 2.1.0, >= 3.0.0"...
+2026-10-09T18:52:23.7459077Z - Installing hashicorp/time v0.14.2...
+2026-10-09T18:52:23.9239224Z - Installed hashicorp/time v0.14.2 (signed by HashiCorp)
+2026-10-09T18:52:24.2882016Z - Installing cloudposse/awsutils v0.20.1...
+2026-10-09T18:52:26.0516742Z - Installed cloudposse/awsutils v0.20.1 (self-signed, key ID [0m[1m7B22D099488F3D11[0m)[0m
+2026-10-09T18:52:26.1484923Z - Installing datadog/datadog v4.25.0...
+2026-10-09T18:52:26.9675646Z - Installed datadog/datadog v4.25.0 (signed by a HashiCorp partner, key ID [0m[1m00A128F57B9D6229[0m)[0m
+2026-10-09T18:52:27.0177381Z - Installing hashicorp/local v2.9.1...
+2026-10-09T18:52:27.1942555Z - Installed hashicorp/local v2.9.1 (signed by HashiCorp)
+2026-10-09T18:52:27.2344881Z - Installing hashicorp/external v2.4.2...
+2026-10-09T18:52:27.4318777Z - Installed hashicorp/external v2.4.2 (signed by HashiCorp)
+2026-10-09T18:52:27.4842463Z - Installing hashicorp/aws v5.100.0...
+2026-10-09T18:52:31.1883390Z - Installed hashicorp/aws v5.100.0 (signed by HashiCorp)
+2026-10-09T18:52:31.2379286Z - Installing hashicorp/http v3.6.2...
+2026-10-09T18:52:31.4243033Z - Installed hashicorp/http v3.6.2 (signed by HashiCorp)
+2026-10-09T18:52:31.4243920Z Partner and community providers are signed by their developers.
+2026-10-09T18:52:31.4245046Z [31m╷[0m[0m
+2026-10-09T18:52:31.4245532Z If you'd like to know more about provider signing, you can read about it here:
+2026-10-09T18:52:31.4246450Z [31m│[0m [0m[1m[31mError: [0m[0m[1mFailed to query available provider packages[0m
+2026-10-09T18:52:31.4247302Z [31m│[0m [0m
+2026-10-09T18:52:31.4247786Z [31m│[0m [0m[0mCould not retrieve the list of available versions for provider
+2026-10-09T18:52:31.4248556Z [31m│[0m [0mcloudposse/utils: no available releases match the given constraints >=
+2026-10-09T18:52:31.4249163Z [31m│[0m [0m1.7.1, >= 2.0.0, < 2.0.0, < 3.0.0
+2026-10-09T18:52:31.4249528Z [31m│[0m [0m
+2026-10-09T18:52:31.4250033Z [31m│[0m [0mTo see which modules are currently depending on cloudposse/utils and what
+2026-10-09T18:52:31.4250717Z [31m│[0m [0mversions are specified, run the following command:
+2026-10-09T18:52:31.4251772Z [31m│[0m [0m    terraform providers
+2026-10-09T18:52:31.4252142Z [31m╵[0m[0m
+2026-10-09T18:52:31.4252744Z https://developer.hashicorp.com/terraform/cli/plugins/signing
+2026-10-09T18:52:31.4318632Z ##[error]Terraform exited with code 1.
+2026-10-09T18:52:31.4382980Z ##[error]Process completed with exit code 1.
+2026-10-09T18:52:31.4505611Z Post job cleanup.
+2026-10-09T18:52:31.5427742Z Post job cleanup.
+2026-10-09T18:52:31.6258749Z [command]/usr/bin/git version
+2026-10-09T18:52:31.6295801Z git version 2.55.0
+2026-10-09T18:52:31.6340309Z Temporarily overriding HOME='/home/runner/work/_temp/6e92c7a7-6b7e-4ea1-bdaa-bcc8c84d379b' before making global git config changes
+2026-10-09T18:52:31.6341559Z Adding repository directory to the temporary git global config as a safe directory
+2026-10-09T18:52:31.6348384Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/aws-datadog-logs-archive/aws-datadog-logs-archive/target
+2026-10-09T18:52:31.6382490Z Removing SSH command configuration
+2026-10-09T18:52:31.6391391Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-10-09T18:52:31.6429740Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-10-09T18:52:31.6675944Z Removing HTTP extra header
+2026-10-09T18:52:31.6681743Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-10-09T18:52:31.6718107Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-10-09T18:52:31.6958047Z Removing includeIf entries pointing to credentials config files
+2026-10-09T18:52:31.6966628Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-10-09T18:52:31.6995150Z includeif.gitdir:/home/runner/work/aws-datadog-logs-archive/aws-datadog-logs-archive/target/.git.path
+2026-10-09T18:52:31.7198662Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/target/.git/worktrees/*.path
+2026-10-09T18:52:31.7223644Z /github/runner_temp/git-credentials-32d86aaa-71c9-4e4c-ac6f-d7539fe9b50c.config
+2026-10-09T18:52:31.7232922Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/target/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-32d86aaa\-71c9\-4e4c\-ac6f\-d7539fe9b50c\.config
+2026-10-09T18:52:31.7264010Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-10-09T18:52:31.7476956Z Removing credentials config '/home/runner/work/_temp/git-credentials-32d86aaa-71c9-4e4c-ac6f-d7539fe9b50c.config'
+2026-10-09T18:52:31.7611748Z Cleaning up orphan processes

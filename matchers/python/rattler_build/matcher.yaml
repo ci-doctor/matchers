@@ -1,0 +1,16 @@
+schema: 1
+id: rattler_build
+description: >-
+  rattler-build, the conda package builder, as run by conda-forge feedstocks - a recipe whose
+  dependencies cannot be resolved, or whose build or test script failed.
+role: tool
+tags: [python, conda, build]
+variants:
+  resolve:
+    match: {regex: '^Error:\s+× Failed to resolve dependencies'}
+    window:
+      while: {regex: '^\s+\S'}
+      max_lines: 40
+  script:  # the script's own output is above
+    match: {regex: '^[\s│]*× error Script failed with status \d+'}
+    window: {before: 15}

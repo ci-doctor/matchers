@@ -1,0 +1,884 @@
+﻿2026-12-24T22:36:18.5005480Z Current runner version: '2.338.2'
+2026-12-24T22:36:18.5029092Z ##[group]Runner Image Provisioner
+2026-12-24T22:36:18.5029885Z Hosted Compute Agent
+2026-12-24T22:36:18.5030489Z Version: 20261111.635
+2026-12-24T22:36:18.5031120Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-24T22:36:18.5032121Z Build Date: 2026-11-11T01:49:01Z
+2026-12-24T22:36:18.5032868Z Worker ID: {dd7a0941-105d-4d48-8cf8-d031e736406a}
+2026-12-24T22:36:18.5033551Z Region: us-east-1
+2026-12-24T22:36:37.0270133Z ##[group]Run elixir scripts/ci/dependency_audit.exs
+2026-12-24T22:36:37.0270488Z [36;1melixir scripts/ci/dependency_audit.exs[0m
+2026-12-24T22:36:37.0298310Z shell: /usr/bin/bash -e {0}
+2026-12-24T22:36:37.0298656Z env:
+2026-12-24T22:36:37.0298861Z   MIX_ENV: test
+2026-12-24T22:36:37.0299079Z   MIX_TARGET: host
+2026-12-24T22:36:37.0299341Z   BEAM_CACHE_PROFILE: deep-quality-test
+2026-12-24T22:36:37.0299655Z   INSTALL_DIR_FOR_OTP: /home/runner/work/_temp/.setup-beam/otp
+2026-12-24T22:36:37.0300031Z   INSTALL_DIR_FOR_ELIXIR: /home/runner/work/_temp/.setup-beam/elixir
+2026-12-24T22:36:37.0300336Z ##[endgroup]
+2026-12-24T22:36:37.6164547Z dependency-audit starting graph=.
+2026-12-24T22:36:37.6261559Z dependency-audit fetching graph=.
+2026-12-24T22:36:38.6055854Z dependency-audit auditing graph=.
+2026-12-24T22:36:40.0215462Z dependency-audit starting graph=examples/phoenix_meilisearch
+2026-12-24T22:36:40.0217143Z dependency-audit fetching graph=examples/phoenix_meilisearch
+2026-12-24T22:36:49.1078196Z     Uploaded files can be read by every local user (Plug.Upload temporary directory)
+2026-12-24T22:36:49.1078734Z     https://osv.dev/vulnerability/EEF-CVE-2026-155471
+2026-12-24T22:36:49.1078984Z 
+2026-12-24T22:36:49.1079116Z     EEF-CVE-2026-135639 (HIGH)
+2026-12-24T22:36:49.1079461Z     aka: CVE-2026-135639, GHSA-6r8m-cqfq-8qpg
+2026-12-24T22:36:49.1080098Z     Unlimited number of header lines per multipart part in Plug.Parsers.MULTIPART allows memory exhaustion
+2026-12-24T22:36:49.1080674Z     https://osv.dev/vulnerability/EEF-CVE-2026-135639
+2026-12-24T22:36:49.1080941Z 
+2026-12-24T22:36:49.1081051Z     EEF-CVE-2026-130409 (HIGH)
+2026-12-24T22:36:49.1081379Z     aka: CVE-2026-130409, GHSA-5jv6-8w5h-28gw
+2026-12-24T22:36:49.1081951Z     Memory exhaustion from deeply nested parameter keys in Plug.Conn.Query
+2026-12-24T22:36:49.1082489Z     https://osv.dev/vulnerability/EEF-CVE-2026-130409
+2026-12-24T22:36:49.1082891Z   plug_crypto 2.2.1
+2026-12-24T22:36:49.1083189Z   postgrex 0.22.4 VULNERABLE!
+2026-12-24T22:36:49.1083538Z     EEF-CVE-2026-139965 (LOW)
+2026-12-24T22:36:49.1083869Z     aka: CVE-2026-139965
+2026-12-24T22:36:49.1084283Z     CPU exhaustion via a large decimal exponent in Postgrex numeric encoding
+2026-12-24T22:36:49.1084982Z     https://osv.dev/vulnerability/EEF-CVE-2026-139965
+2026-12-24T22:36:49.1085343Z   req 0.7.5
+2026-12-24T22:36:49.1085600Z   statistex 1.1.1
+2026-12-24T22:36:49.1085898Z   stream_data 1.4.0
+2026-12-24T22:36:49.1086165Z   telemetry 1.4.3
+2026-12-24T22:36:49.1086518Z Found packages with security advisories, see above for details
+2026-12-24T22:36:49.1086978Z All dependencies have been fetched
+2026-12-24T22:36:49.1087302Z Advisories:
+2026-12-24T22:36:49.1087686Z   postgrex 0.22.4 - EEF-CVE-2026-139965 (LOW)
+2026-12-24T22:36:49.1088043Z     aka: CVE-2026-139965
+2026-12-24T22:36:49.1088437Z     CPU exhaustion via a large decimal exponent in Postgrex numeric encoding
+2026-12-24T22:36:49.1088953Z     https://osv.dev/vulnerability/EEF-CVE-2026-139965
+2026-12-24T22:36:49.1089208Z 
+2026-12-24T22:36:49.1089344Z   hpax 1.1.0 - EEF-CVE-2026-129527 (MEDIUM)
+2026-12-24T22:36:49.1089723Z     aka: GHSA-7989-xcgc-c464, CVE-2026-129527
+2026-12-24T22:36:49.1090432Z     `:never_store` headers already in the HPACK table are encoded as indexed fields, leaking their values through block size
+2026-12-24T22:36:49.1091086Z     https://osv.dev/vulnerability/EEF-CVE-2026-129527
+2026-12-24T22:36:49.1091351Z 
+2026-12-24T22:36:49.1091531Z   hpax 1.1.0 - EEF-CVE-2026-139970 (MEDIUM)
+2026-12-24T22:36:49.1091908Z     aka: GHSA-q77q-96f5-6mh9, CVE-2026-139970
+2026-12-24T22:36:49.1092453Z     Peer-chosen HPACK encoder table size makes header encoding cost grow with every message
+2026-12-24T22:36:49.1093015Z     https://osv.dev/vulnerability/EEF-CVE-2026-139970
+2026-12-24T22:36:49.1093703Z 
+2026-12-24T22:36:49.1093857Z   hpax 1.1.0 - EEF-CVE-2026-144493 (MEDIUM)
+2026-12-24T22:36:49.1094267Z     aka: GHSA-w8f2-6855-r9xf, CVE-2026-144493
+2026-12-24T22:36:49.1094943Z     HPACK dynamic table entries keep whole socket reads alive, exhausting memory
+2026-12-24T22:36:49.1095502Z     https://osv.dev/vulnerability/EEF-CVE-2026-144493
+2026-12-24T22:36:49.1095786Z 
+2026-12-24T22:36:49.1095914Z   plug 1.20.4 - EEF-CVE-2026-155471 (LOW)
+2026-12-24T22:36:49.1096312Z     aka: CVE-2026-155471, GHSA-98gh-x2cw-f3v8
+2026-12-24T22:36:49.1096844Z     Uploaded files can be read by every local user (Plug.Upload temporary directory)
+2026-12-24T22:36:49.1097365Z     https://osv.dev/vulnerability/EEF-CVE-2026-155471
+2026-12-24T22:36:49.1097610Z 
+2026-12-24T22:36:49.1097767Z   plug 1.20.4 - EEF-CVE-2026-135639 (HIGH)
+2026-12-24T22:36:49.1098192Z     aka: CVE-2026-135639, GHSA-6r8m-cqfq-8qpg
+2026-12-24T22:36:49.1098890Z     Unlimited number of header lines per multipart part in Plug.Parsers.MULTIPART allows memory exhaustion
+2026-12-24T22:36:49.1099483Z     https://osv.dev/vulnerability/EEF-CVE-2026-135639
+2026-12-24T22:36:49.1099759Z 
+2026-12-24T22:36:49.1099892Z   plug 1.20.4 - EEF-CVE-2026-130409 (HIGH)
+2026-12-24T22:36:49.1226872Z     aka: CVE-2026-130409, GHSA-5jv6-8w5h-28gw
+2026-12-24T22:36:49.1227497Z     Memory exhaustion from deeply nested parameter keys in Plug.Conn.Query
+2026-12-24T22:36:49.1227979Z     https://osv.dev/vulnerability/EEF-CVE-2026-130409
+2026-12-24T22:36:49.1228204Z 
+2026-12-24T22:36:49.1228329Z   mint 1.11.0 - EEF-CVE-2026-134902 (MEDIUM)
+2026-12-24T22:36:49.1228605Z     aka: CVE-2026-134902, GHSA-jcq9-7987-wwqq
+2026-12-24T22:36:49.1228899Z     Quadratic HTTP/1 response-line reparsing results in resource exhaustion
+2026-12-24T22:36:49.1229204Z     https://osv.dev/vulnerability/EEF-CVE-2026-134902
+2026-12-24T22:36:49.1229364Z 
+2026-12-24T22:36:49.1229454Z   mint 1.11.0 - EEF-CVE-2026-144982 (CRITICAL)
+2026-12-24T22:36:49.1229803Z     aka: CVE-2026-144982, GHSA-7hwx-r6jm-pwgw
+2026-12-24T22:36:49.1230223Z     Default partial_chain handler skips the hostname check when the trust store holds an end-entity certificate
+2026-12-24T22:36:49.1230624Z     https://osv.dev/vulnerability/EEF-CVE-2026-144982
+2026-12-24T22:36:49.1230782Z 
+2026-12-24T22:36:49.1230872Z   mint 1.11.0 - EEF-CVE-2026-144881 (MEDIUM)
+2026-12-24T22:36:49.1231086Z     aka: CVE-2026-144881, GHSA-qvvf-x7rf-h74h
+2026-12-24T22:36:49.1231371Z     Repeated HTTP/1 connection and transfer-encoding headers cost quadratic CPU
+2026-12-24T22:36:49.1231679Z     https://osv.dev/vulnerability/EEF-CVE-2026-144881
+2026-12-24T22:36:49.1231833Z 
+2026-12-24T22:36:49.1231917Z   mint 1.11.0 - EEF-CVE-2026-143856 (MEDIUM)
+2026-12-24T22:36:49.1232133Z     aka: CVE-2026-143856, GHSA-vw3q-mhhx-gfrp
+2026-12-24T22:36:49.1232445Z     HTTP/2 PING acknowledgements block the client indefinitely when the server stops reading
+2026-12-24T22:36:49.1232778Z     https://osv.dev/vulnerability/EEF-CVE-2026-143856
+2026-12-24T22:36:49.1232936Z 
+2026-12-24T22:36:49.1233020Z   mint 1.11.0 - EEF-CVE-2026-142018 (MEDIUM)
+2026-12-24T22:36:49.1233229Z     aka: CVE-2026-142018, GHSA-c7px-qp85-wqm6
+2026-12-24T22:36:49.1233575Z     Large HTTP/2 content-length values cost quadratic CPU when the body length doesn't match
+2026-12-24T22:36:49.1233941Z     https://osv.dev/vulnerability/EEF-CVE-2026-142018
+2026-12-24T22:36:49.1234095Z 
+2026-12-24T22:36:49.1234184Z   mint 1.11.0 - EEF-CVE-2026-140329 (HIGH)
+2026-12-24T22:36:49.1234679Z     aka: CVE-2026-140329, GHSA-3c5g-5rm7-34j5
+2026-12-24T22:36:49.1235047Z     HTTP/2 CONTINUATION fragments keep whole socket reads alive past the header-list limit, exhausting client memory
+2026-12-24T22:36:49.1235427Z     https://osv.dev/vulnerability/EEF-CVE-2026-140329
+2026-12-24T22:36:49.1235583Z 
+2026-12-24T22:36:49.1235671Z   decimal 3.2.0 - EEF-CVE-2026-137152 (MEDIUM)
+2026-12-24T22:36:49.1235902Z     aka: CVE-2026-137152, GHSA-qmqp-j3wm-3563
+2026-12-24T22:36:49.1236274Z     SystemLimitError and CPU exhaustion in decimal Decimal.parse/1 on a long run of fraction zeros enables DoS
+2026-12-24T22:36:49.1236816Z     https://osv.dev/vulnerability/EEF-CVE-2026-137152
+2026-12-24T22:36:49.1236980Z 
+2026-12-24T22:36:49.1237079Z Found packages with security advisories
+2026-12-24T22:36:49.1238314Z dependency-audit graph=examples/phoenix_meilisearch status=affected source_sha=d3272506019d68e79a547a8d05227aadc4951be7 lock_sha_before=55bb5cf7d5fdf27595980d02f7e1bdedff26c7c71e8988d969d8ed9a2aad812c lock_sha_after=55bb5cf7d5fdf27595980d02f7e1bdedff26c7c71e8988d969d8ed9a2aad812c hex=2.5.1 fetch_status=ok fetch_ms=1122 audit_status=failed audit_ms=1499 ignore_advisories_source=default ignore_advisories_values=[] ignore_retirements_source=default ignore_retirements_values=[]
+2026-12-24T22:36:49.1239703Z dependency-audit graph_error=examples/phoenix_meilisearch: Hex audit reported active advisories or retired packages
+2026-12-24T22:36:49.1240243Z dependency-audit graph_error=examples/phoenix_meilisearch: Hex audit exited 1
+2026-12-24T22:36:49.1240593Z Resolving Hex dependencies...
+2026-12-24T22:36:49.1240806Z Resolution completed in 0.077s
+2026-12-24T22:36:49.1240994Z Unchanged:
+2026-12-24T22:36:49.1241147Z   bandit 1.15.0
+2026-12-24T22:36:49.1241309Z   db_connection 2.10.3
+2026-12-24T22:36:49.1241490Z   decimal 3.2.0 VULNERABLE!
+2026-12-24T22:36:49.1241690Z     EEF-CVE-2026-137152 (MEDIUM)
+2026-12-24T22:36:49.1241893Z     aka: CVE-2026-137152, GHSA-qmqp-j3wm-3563
+2026-12-24T22:36:49.1242257Z     SystemLimitError and CPU exhaustion in decimal Decimal.parse/1 on a long run of fraction zeros enables DoS
+2026-12-24T22:36:49.1242628Z     https://osv.dev/vulnerability/EEF-CVE-2026-137152
+2026-12-24T22:36:49.1242844Z   dns_cluster 0.3.1
+2026-12-24T22:36:49.1242996Z   ecto 3.14.3
+2026-12-24T22:36:49.1243153Z   ecto_sql 3.14.0
+2026-12-24T22:36:49.1243306Z   finch 0.24.0
+2026-12-24T22:36:49.1243464Z   hpax 1.1.0 VULNERABLE!
+2026-12-24T22:36:49.1243643Z     EEF-CVE-2026-129527 (MEDIUM)
+2026-12-24T22:36:49.1243844Z     aka: GHSA-7989-xcgc-c464, CVE-2026-129527
+2026-12-24T22:36:49.1244223Z     `:never_store` headers already in the HPACK table are encoded as indexed fields, leaking their values through block size
+2026-12-24T22:36:49.1244792Z     https://osv.dev/vulnerability/EEF-CVE-2026-129527
+2026-12-24T22:36:49.1244973Z 
+2026-12-24T22:36:49.1245055Z     EEF-CVE-2026-139970 (MEDIUM)
+2026-12-24T22:36:49.1245254Z     aka: GHSA-q77q-96f5-6mh9, CVE-2026-139970
+2026-12-24T22:36:49.1269712Z Please ensure :scrypath_demo exists or remove the configuration.
+2026-12-24T22:36:49.1269887Z 
+2026-12-24T22:36:49.1270031Z You have configured application :phoenix in your configuration file,
+2026-12-24T22:36:49.1270298Z but the application is not available.
+2026-12-24T22:36:49.1270423Z 
+2026-12-24T22:36:49.1270496Z This usually means one of:
+2026-12-24T22:36:49.1270601Z 
+2026-12-24T22:36:49.1270733Z   1. You have not added the application as a dependency in a mix.exs file.
+2026-12-24T22:36:49.1270927Z 
+2026-12-24T22:36:49.1271054Z   2. You are configuring an application that does not really exist.
+2026-12-24T22:36:49.1271223Z 
+2026-12-24T22:36:49.1271347Z Please ensure :phoenix exists or remove the configuration.
+2026-12-24T22:36:49.1271505Z 
+2026-12-24T22:36:49.1271653Z You have configured application :scrypath_demo in your configuration file,
+2026-12-24T22:36:49.1271925Z but the application is not available.
+2026-12-24T22:36:49.1272055Z 
+2026-12-24T22:36:49.1272128Z This usually means one of:
+2026-12-24T22:36:49.1272230Z 
+2026-12-24T22:36:49.1272364Z   1. You have not added the application as a dependency in a mix.exs file.
+2026-12-24T22:36:49.1272543Z 
+2026-12-24T22:36:49.1272664Z   2. You are configuring an application that does not really exist.
+2026-12-24T22:36:49.1272831Z 
+2026-12-24T22:36:49.1272964Z Please ensure :scrypath_demo exists or remove the configuration.
+2026-12-24T22:36:49.1273142Z 
+2026-12-24T22:36:49.1273210Z Advisories:
+2026-12-24T22:36:49.1273386Z   decimal 3.2.0 - EEF-CVE-2026-137152 (MEDIUM)
+2026-12-24T22:36:49.1273619Z     aka: CVE-2026-137152, GHSA-qmqp-j3wm-3563
+2026-12-24T22:36:49.1273973Z     SystemLimitError and CPU exhaustion in decimal Decimal.parse/1 on a long run of fraction zeros enables DoS
+2026-12-24T22:36:49.1274494Z     https://osv.dev/vulnerability/EEF-CVE-2026-137152
+2026-12-24T22:36:49.1274679Z 
+2026-12-24T22:36:49.1274779Z   phoenix 1.8.17 - EEF-CVE-2026-121807 (HIGH)
+2026-12-24T22:36:49.1275061Z     aka: CVE-2026-121807, GHSA-mp48-9ff3-7rrv
+2026-12-24T22:36:49.1275288Z     Excessive memory use when decoding socket messages
+2026-12-24T22:36:49.1275533Z     https://osv.dev/vulnerability/EEF-CVE-2026-121807
+2026-12-24T22:36:49.1275688Z 
+2026-12-24T22:36:49.1275771Z   plug 1.20.4 - EEF-CVE-2026-155471 (LOW)
+2026-12-24T22:36:49.1275974Z     aka: CVE-2026-155471, GHSA-98gh-x2cw-f3v8
+2026-12-24T22:36:49.1276261Z     Uploaded files can be read by every local user (Plug.Upload temporary directory)
+2026-12-24T22:36:49.1276572Z     https://osv.dev/vulnerability/EEF-CVE-2026-155471
+2026-12-24T22:36:49.1276731Z 
+2026-12-24T22:36:49.1276810Z   plug 1.20.4 - EEF-CVE-2026-135639 (HIGH)
+2026-12-24T22:36:49.1277012Z     aka: CVE-2026-135639, GHSA-6r8m-cqfq-8qpg
+2026-12-24T22:36:49.1277351Z     Unlimited number of header lines per multipart part in Plug.Parsers.MULTIPART allows memory exhaustion
+2026-12-24T22:36:49.1277746Z     https://osv.dev/vulnerability/EEF-CVE-2026-135639
+2026-12-24T22:36:49.1277899Z 
+2026-12-24T22:36:49.1277979Z   plug 1.20.4 - EEF-CVE-2026-130409 (HIGH)
+2026-12-24T22:36:49.1278178Z     aka: CVE-2026-130409, GHSA-5jv6-8w5h-28gw
+2026-12-24T22:36:49.1278436Z     Memory exhaustion from deeply nested parameter keys in Plug.Conn.Query
+2026-12-24T22:36:49.1278720Z     https://osv.dev/vulnerability/EEF-CVE-2026-130409
+2026-12-24T22:36:49.1278870Z 
+2026-12-24T22:36:49.1278956Z   postgrex 0.22.4 - EEF-CVE-2026-139965 (LOW)
+2026-12-24T22:36:49.1279147Z     aka: CVE-2026-139965
+2026-12-24T22:36:49.1279380Z     CPU exhaustion via a large decimal exponent in Postgrex numeric encoding
+2026-12-24T22:36:49.1279664Z     https://osv.dev/vulnerability/EEF-CVE-2026-139965
+2026-12-24T22:36:49.1279811Z 
+2026-12-24T22:36:49.1279886Z   hpax 1.1.0 - EEF-CVE-2026-129527 (MEDIUM)
+2026-12-24T22:36:49.1280091Z     aka: GHSA-7989-xcgc-c464, CVE-2026-129527
+2026-12-24T22:36:49.1280461Z     `:never_store` headers already in the HPACK table are encoded as indexed fields, leaking their values through block size
+2026-12-24T22:36:49.1280852Z     https://osv.dev/vulnerability/EEF-CVE-2026-129527
+2026-12-24T22:36:49.1280994Z 
+2026-12-24T22:36:49.1281077Z   hpax 1.1.0 - EEF-CVE-2026-139970 (MEDIUM)
+2026-12-24T22:36:49.1281285Z     aka: GHSA-q77q-96f5-6mh9, CVE-2026-139970
+2026-12-24T22:36:49.1281581Z     Peer-chosen HPACK encoder table size makes header encoding cost grow with every message
+2026-12-24T22:36:49.1281941Z     https://osv.dev/vulnerability/EEF-CVE-2026-139970
+2026-12-24T22:36:49.1282103Z 
+2026-12-24T22:36:49.1282189Z   hpax 1.1.0 - EEF-CVE-2026-144493 (MEDIUM)
+2026-12-24T22:36:49.1282410Z     aka: GHSA-w8f2-6855-r9xf, CVE-2026-144493
+2026-12-24T22:36:49.1282689Z     HPACK dynamic table entries keep whole socket reads alive, exhausting memory
+2026-12-24T22:36:49.1282997Z     https://osv.dev/vulnerability/EEF-CVE-2026-144493
+2026-12-24T22:36:49.1283153Z 
+2026-12-24T22:36:49.1283236Z   mint 1.11.0 - EEF-CVE-2026-134902 (MEDIUM)
+2026-12-24T22:36:49.1283455Z     aka: CVE-2026-134902, GHSA-jcq9-7987-wwqq
+2026-12-24T22:36:49.1283730Z     Quadratic HTTP/1 response-line reparsing results in resource exhaustion
+2026-12-24T22:36:49.1284034Z     https://osv.dev/vulnerability/EEF-CVE-2026-134902
+2026-12-24T22:36:49.1284184Z 
+2026-12-24T22:36:49.1284274Z   mint 1.11.0 - EEF-CVE-2026-144982 (CRITICAL)
+2026-12-24T22:36:49.1284634Z     aka: CVE-2026-144982, GHSA-7hwx-r6jm-pwgw
+2026-12-24T22:36:49.1284982Z     Default partial_chain handler skips the hostname check when the trust store holds an end-entity certificate
+2026-12-24T22:36:49.1285367Z     https://osv.dev/vulnerability/EEF-CVE-2026-144982
+2026-12-24T22:36:49.1285531Z 
+2026-12-24T22:36:49.1285610Z   mint 1.11.0 - EEF-CVE-2026-144881 (MEDIUM)
+2026-12-24T22:36:49.1285831Z     aka: CVE-2026-144881, GHSA-qvvf-x7rf-h74h
+2026-12-24T22:36:49.1286106Z     Repeated HTTP/1 connection and transfer-encoding headers cost quadratic CPU
+2026-12-24T22:36:49.1286408Z     https://osv.dev/vulnerability/EEF-CVE-2026-144881
+2026-12-24T22:36:49.1286561Z 
+2026-12-24T22:36:49.1286641Z   mint 1.11.0 - EEF-CVE-2026-143856 (MEDIUM)
+2026-12-24T22:36:49.1286920Z     aka: CVE-2026-143856, GHSA-vw3q-mhhx-gfrp
+2026-12-24T22:36:49.1287239Z     HTTP/2 PING acknowledgements block the client indefinitely when the server stops reading
+2026-12-24T22:36:49.1287580Z     https://osv.dev/vulnerability/EEF-CVE-2026-143856
+2026-12-24T22:36:49.1287730Z 
+2026-12-24T22:36:49.1287814Z   mint 1.11.0 - EEF-CVE-2026-142018 (MEDIUM)
+2026-12-24T22:36:49.1288029Z     aka: CVE-2026-142018, GHSA-c7px-qp85-wqm6
+2026-12-24T22:36:49.1288346Z     Large HTTP/2 content-length values cost quadratic CPU when the body length doesn't match
+2026-12-24T22:36:49.1288680Z     https://osv.dev/vulnerability/EEF-CVE-2026-142018
+2026-12-24T22:36:49.1288836Z 
+2026-12-24T22:36:49.1288915Z   mint 1.11.0 - EEF-CVE-2026-140329 (HIGH)
+2026-12-24T22:36:49.1289123Z     aka: CVE-2026-140329, GHSA-3c5g-5rm7-34j5
+2026-12-24T22:36:49.1289529Z     HTTP/2 CONTINUATION fragments keep whole socket reads alive past the header-list limit, exhausting client memory
+2026-12-24T22:36:49.1289921Z     https://osv.dev/vulnerability/EEF-CVE-2026-140329
+2026-12-24T22:36:49.1290068Z 
+2026-12-24T22:36:49.1290172Z Found packages with security advisories
+2026-12-24T22:36:49.1291335Z dependency-audit graph=examples/scrypath_ecommerce status=affected source_sha=d3272506019d68e79a547a8d05227aadc4951be7 lock_sha_before=40e32d64204684965fd335b51cef69341f2900d205f3971d709e85da682f00bb lock_sha_after=40e32d64204684965fd335b51cef69341f2900d205f3971d709e85da682f00bb hex=2.5.1 fetch_status=ok fetch_ms=1664 audit_status=failed audit_ms=1569 ignore_advisories_source=default ignore_advisories_values=[] ignore_retirements_source=default ignore_retirements_values=[]
+2026-12-24T22:36:49.1292661Z dependency-audit graph_error=examples/scrypath_ecommerce: Hex audit reported active advisories or retired packages
+2026-12-24T22:36:49.1293130Z dependency-audit graph_error=examples/scrypath_ecommerce: Hex audit exited 1
+2026-12-24T22:36:49.1293435Z Resolving Hex dependencies...
+2026-12-24T22:36:49.1293646Z Resolution completed in 0.154s
+2026-12-24T22:36:49.1293838Z Unchanged:
+2026-12-24T22:36:49.1294001Z   bandit 1.15.0
+2026-12-24T22:36:49.1294172Z   castore 1.0.22
+2026-12-24T22:36:49.1294469Z   cc_precompiler 0.1.11
+2026-12-24T22:36:49.1294658Z   db_connection 2.10.3
+2026-12-24T22:36:49.1294834Z   decimal 3.2.0 VULNERABLE!
+2026-12-24T22:36:49.1295026Z     EEF-CVE-2026-137152 (MEDIUM)
+2026-12-24T22:36:49.1295240Z     aka: CVE-2026-137152, GHSA-qmqp-j3wm-3563
+2026-12-24T22:36:49.1295604Z     SystemLimitError and CPU exhaustion in decimal Decimal.parse/1 on a long run of fraction zeros enables DoS
+2026-12-24T22:36:49.1295985Z     https://osv.dev/vulnerability/EEF-CVE-2026-137152
+2026-12-24T22:36:49.1296215Z   dns_cluster 0.3.1
+2026-12-24T22:36:49.1296389Z   ecto 3.14.3
+2026-12-24T22:36:49.1296540Z   ecto_sql 3.14.0
+2026-12-24T22:36:49.1296729Z   elixir_make 0.10.1
+2026-12-24T22:36:49.1296886Z   esbuild 0.10.1
+2026-12-24T22:36:49.1297036Z   expo 1.1.1
+2026-12-24T22:36:49.1297185Z   file_system 1.1.1
+2026-12-24T22:36:49.1297339Z   finch 0.24.0
+2026-12-24T22:36:49.1297485Z   fine 0.2.0
+2026-12-24T22:36:49.1297664Z   gettext 1.0.2
+2026-12-24T22:36:49.1306454Z     https://osv.dev/vulnerability/EEF-CVE-2026-143856
+2026-12-24T22:36:49.1306604Z 
+2026-12-24T22:36:49.1306691Z     EEF-CVE-2026-142018 (MEDIUM)
+2026-12-24T22:36:49.1306899Z     aka: CVE-2026-142018, GHSA-c7px-qp85-wqm6
+2026-12-24T22:36:49.1307221Z     Large HTTP/2 content-length values cost quadratic CPU when the body length doesn't match
+2026-12-24T22:36:49.1307564Z     https://osv.dev/vulnerability/EEF-CVE-2026-142018
+2026-12-24T22:36:49.1307726Z 
+2026-12-24T22:36:49.1307805Z     EEF-CVE-2026-140329 (HIGH)
+2026-12-24T22:36:49.1308081Z     aka: CVE-2026-140329, GHSA-3c5g-5rm7-34j5
+2026-12-24T22:36:49.1308466Z     HTTP/2 CONTINUATION fragments keep whole socket reads alive past the header-list limit, exhausting client memory
+2026-12-24T22:36:49.1308869Z     https://osv.dev/vulnerability/EEF-CVE-2026-140329
+2026-12-24T22:36:49.1309103Z   nimble_options 1.2.0
+2026-12-24T22:36:49.1309288Z   nimble_pool 1.1.0
+2026-12-24T22:36:49.1309458Z   oban 2.24.2
+2026-12-24T22:36:49.1309633Z   phoenix 1.8.17 VULNERABLE!
+2026-12-24T22:36:49.1309832Z     EEF-CVE-2026-121807 (HIGH)
+2026-12-24T22:36:49.1310049Z     aka: CVE-2026-121807, GHSA-mp48-9ff3-7rrv
+2026-12-24T22:36:49.1310297Z     Excessive memory use when decoding socket messages
+2026-12-24T22:36:49.1310559Z     https://osv.dev/vulnerability/EEF-CVE-2026-121807
+2026-12-24T22:36:49.1310794Z   phoenix_ecto 4.7.0
+2026-12-24T22:36:49.1310969Z   phoenix_html 4.4.0
+2026-12-24T22:36:49.1311246Z   phoenix_live_dashboard 0.9.1
+2026-12-24T22:36:49.1311457Z   phoenix_live_reload 1.7.0
+2026-12-24T22:36:49.1311667Z   phoenix_live_view 1.1.34 VULNERABLE!
+2026-12-24T22:36:49.1311897Z     EEF-CVE-2026-144442 (MEDIUM)
+2026-12-24T22:36:49.1312113Z     aka: CVE-2026-144442, GHSA-j3px-pm98-mpw3
+2026-12-24T22:36:49.1312458Z     Cross-site scripting in Phoenix.Component.dynamic_tag/1 via attribute injection in the tag name
+2026-12-24T22:36:49.1312833Z     https://osv.dev/vulnerability/EEF-CVE-2026-144442
+2026-12-24T22:36:49.1312996Z 
+2026-12-24T22:36:49.1313074Z     EEF-CVE-2026-147458 (MEDIUM)
+2026-12-24T22:36:49.1313314Z     aka: CVE-2026-147458, GHSA-2q9v-377w-w77r
+2026-12-24T22:36:49.1313665Z     Swapped session and static tokens skip `live_session` `on_mount` hooks in Phoenix.LiveView.Session
+2026-12-24T22:36:49.1314169Z     https://osv.dev/vulnerability/EEF-CVE-2026-147458
+2026-12-24T22:36:49.1314488Z 
+2026-12-24T22:36:49.1314588Z     EEF-CVE-2026-144882 (LOW)
+2026-12-24T22:36:49.1314802Z     aka: CVE-2026-144882, GHSA-f9gv-6744-g3xg
+2026-12-24T22:36:49.1315141Z     phoenix_live_view: client-supplied sticky join parameter skips shutdown on push_navigate/2
+2026-12-24T22:36:49.1315505Z     https://osv.dev/vulnerability/EEF-CVE-2026-144882
+2026-12-24T22:36:49.1315670Z 
+2026-12-24T22:36:49.1315745Z     EEF-CVE-2026-134907 (HIGH)
+2026-12-24T22:36:49.1315951Z     aka: CVE-2026-134907, GHSA-f5hf-p5g8-367m
+2026-12-24T22:36:49.1316360Z     phoenix_live_view: quadratic upload entry registration in Phoenix.LiveView.UploadConfig allows CPU and memory exhaustion
+2026-12-24T22:36:49.1316804Z     https://osv.dev/vulnerability/EEF-CVE-2026-134907
+2026-12-24T22:36:49.1317038Z   phoenix_pubsub 2.4.1
+2026-12-24T22:36:49.1317279Z   phoenix_template 1.1.0
+2026-12-24T22:36:49.1317481Z   plug 1.20.4 VULNERABLE!
+2026-12-24T22:36:49.1317678Z     EEF-CVE-2026-155471 (LOW)
+2026-12-24T22:36:49.1317887Z     aka: CVE-2026-155471, GHSA-98gh-x2cw-f3v8
+2026-12-24T22:36:49.1318194Z     Uploaded files can be read by every local user (Plug.Upload temporary directory)
+2026-12-24T22:36:49.1318538Z     https://osv.dev/vulnerability/EEF-CVE-2026-155471
+2026-12-24T22:36:49.1318691Z 
+2026-12-24T22:36:49.1318782Z     EEF-CVE-2026-135639 (HIGH)
+2026-12-24T22:36:49.1318983Z     aka: CVE-2026-135639, GHSA-6r8m-cqfq-8qpg
+2026-12-24T22:36:49.1319338Z     Unlimited number of header lines per multipart part in Plug.Parsers.MULTIPART allows memory exhaustion
+2026-12-24T22:36:49.1319720Z     https://osv.dev/vulnerability/EEF-CVE-2026-135639
+2026-12-24T22:36:49.1319883Z 
+2026-12-24T22:36:49.1319961Z     EEF-CVE-2026-130409 (HIGH)
+2026-12-24T22:36:49.1320180Z     aka: CVE-2026-130409, GHSA-5jv6-8w5h-28gw
+2026-12-24T22:36:49.1320468Z     Memory exhaustion from deeply nested parameter keys in Plug.Conn.Query
+2026-12-24T22:36:49.1320778Z     https://osv.dev/vulnerability/EEF-CVE-2026-130409
+2026-12-24T22:36:49.1321007Z   plug_crypto 2.2.1
+2026-12-24T22:36:49.1321196Z   postgrex 0.22.4 VULNERABLE!
+2026-12-24T22:36:49.1321394Z     EEF-CVE-2026-139965 (LOW)
+2026-12-24T22:36:49.1321584Z     aka: CVE-2026-139965
+2026-12-24T22:36:49.1321841Z     CPU exhaustion via a large decimal exponent in Postgrex numeric encoding
+2026-12-24T22:36:49.1322163Z     https://osv.dev/vulnerability/EEF-CVE-2026-139965
+2026-12-24T22:36:49.1322388Z   req 0.7.5
+2026-12-24T22:36:49.1322555Z   tailwind 0.5.2
+2026-12-24T22:36:49.1322730Z   telemetry 1.4.3
+2026-12-24T22:36:49.1322904Z   telemetry_metrics 1.2.0
+2026-12-24T22:36:49.1323093Z   telemetry_poller 1.3.0
+2026-12-24T22:36:49.1323280Z   thousand_island 1.6.0
+2026-12-24T22:36:49.1323459Z   websock 0.5.3
+2026-12-24T22:36:49.1341197Z Please ensure :scrypath_ecommerce exists or remove the configuration.
+2026-12-24T22:36:49.1341390Z 
+2026-12-24T22:36:49.1341585Z You have configured application :phoenix_live_view in your configuration file,
+2026-12-24T22:36:49.1341882Z but the application is not available.
+2026-12-24T22:36:49.1342008Z 
+2026-12-24T22:36:49.1342091Z This usually means one of:
+2026-12-24T22:36:49.1342193Z 
+2026-12-24T22:36:49.1342322Z   1. You have not added the application as a dependency in a mix.exs file.
+2026-12-24T22:36:49.1342503Z 
+2026-12-24T22:36:49.1342630Z   2. You are configuring an application that does not really exist.
+2026-12-24T22:36:49.1342816Z 
+2026-12-24T22:36:49.1342956Z Please ensure :phoenix_live_view exists or remove the configuration.
+2026-12-24T22:36:49.1343151Z 
+2026-12-24T22:36:49.1343288Z You have configured application :phoenix in your configuration file,
+2026-12-24T22:36:49.1343567Z but the application is not available.
+2026-12-24T22:36:49.1343690Z 
+2026-12-24T22:36:49.1343774Z This usually means one of:
+2026-12-24T22:36:49.1343877Z 
+2026-12-24T22:36:49.1344016Z   1. You have not added the application as a dependency in a mix.exs file.
+2026-12-24T22:36:49.1344206Z 
+2026-12-24T22:36:49.1344444Z   2. You are configuring an application that does not really exist.
+2026-12-24T22:36:49.1344640Z 
+2026-12-24T22:36:49.1344763Z Please ensure :phoenix exists or remove the configuration.
+2026-12-24T22:36:49.1344936Z 
+2026-12-24T22:36:49.1345016Z Advisories:
+2026-12-24T22:36:49.1345300Z   phoenix_live_view 1.1.34 - EEF-CVE-2026-144442 (MEDIUM)
+2026-12-24T22:36:49.1345558Z     aka: CVE-2026-144442, GHSA-j3px-pm98-mpw3
+2026-12-24T22:36:49.1345906Z     Cross-site scripting in Phoenix.Component.dynamic_tag/1 via attribute injection in the tag name
+2026-12-24T22:36:49.1346338Z     https://osv.dev/vulnerability/EEF-CVE-2026-144442
+2026-12-24T22:36:49.1346530Z 
+2026-12-24T22:36:49.1346664Z   phoenix_live_view 1.1.34 - EEF-CVE-2026-147458 (MEDIUM)
+2026-12-24T22:36:49.1346918Z     aka: CVE-2026-147458, GHSA-2q9v-377w-w77r
+2026-12-24T22:36:49.1347252Z     Swapped session and static tokens skip `live_session` `on_mount` hooks in Phoenix.LiveView.Session
+2026-12-24T22:36:49.1347607Z     https://osv.dev/vulnerability/EEF-CVE-2026-147458
+2026-12-24T22:36:49.1347767Z 
+2026-12-24T22:36:49.1347915Z   phoenix_live_view 1.1.34 - EEF-CVE-2026-144882 (LOW)
+2026-12-24T22:36:49.1348167Z     aka: CVE-2026-144882, GHSA-f9gv-6744-g3xg
+2026-12-24T22:36:49.1348488Z     phoenix_live_view: client-supplied sticky join parameter skips shutdown on push_navigate/2
+2026-12-24T22:36:49.1348840Z     https://osv.dev/vulnerability/EEF-CVE-2026-144882
+2026-12-24T22:36:49.1348989Z 
+2026-12-24T22:36:49.1349096Z   phoenix_live_view 1.1.34 - EEF-CVE-2026-134907 (HIGH)
+2026-12-24T22:36:49.1349325Z     aka: CVE-2026-134907, GHSA-f5hf-p5g8-367m
+2026-12-24T22:36:49.1349711Z     phoenix_live_view: quadratic upload entry registration in Phoenix.LiveView.UploadConfig allows CPU and memory exhaustion
+2026-12-24T22:36:49.1350118Z     https://osv.dev/vulnerability/EEF-CVE-2026-134907
+2026-12-24T22:36:49.1350269Z 
+2026-12-24T22:36:49.1350348Z   plug 1.20.4 - EEF-CVE-2026-155471 (LOW)
+2026-12-24T22:36:49.1350568Z     aka: CVE-2026-155471, GHSA-98gh-x2cw-f3v8
+2026-12-24T22:36:49.1350915Z     Uploaded files can be read by every local user (Plug.Upload temporary directory)
+2026-12-24T22:36:49.1351232Z     https://osv.dev/vulnerability/EEF-CVE-2026-155471
+2026-12-24T22:36:49.1351382Z 
+2026-12-24T22:36:49.1351463Z   plug 1.20.4 - EEF-CVE-2026-135639 (HIGH)
+2026-12-24T22:36:49.1351671Z     aka: CVE-2026-135639, GHSA-6r8m-cqfq-8qpg
+2026-12-24T22:36:49.1352011Z     Unlimited number of header lines per multipart part in Plug.Parsers.MULTIPART allows memory exhaustion
+2026-12-24T22:36:49.1352378Z     https://osv.dev/vulnerability/EEF-CVE-2026-135639
+2026-12-24T22:36:49.1352524Z 
+2026-12-24T22:36:49.1352611Z   plug 1.20.4 - EEF-CVE-2026-130409 (HIGH)
+2026-12-24T22:36:49.1352822Z     aka: CVE-2026-130409, GHSA-5jv6-8w5h-28gw
+2026-12-24T22:36:49.1353092Z     Memory exhaustion from deeply nested parameter keys in Plug.Conn.Query
+2026-12-24T22:36:49.1353381Z     https://osv.dev/vulnerability/EEF-CVE-2026-130409
+2026-12-24T22:36:49.1353537Z 
+2026-12-24T22:36:49.1353656Z   hpax 1.1.0 - EEF-CVE-2026-129527 (MEDIUM)
+2026-12-24T22:36:49.1353883Z     aka: GHSA-7989-xcgc-c464, CVE-2026-129527
+2026-12-24T22:36:49.1354253Z     `:never_store` headers already in the HPACK table are encoded as indexed fields, leaking their values through block size
+2026-12-24T22:36:49.1354807Z     https://osv.dev/vulnerability/EEF-CVE-2026-129527
+2026-12-24T22:36:49.1354957Z 
+2026-12-24T22:36:49.1355048Z   hpax 1.1.0 - EEF-CVE-2026-139970 (MEDIUM)
+2026-12-24T22:36:49.1355261Z     aka: GHSA-q77q-96f5-6mh9, CVE-2026-139970
+2026-12-24T22:36:49.1355573Z     Peer-chosen HPACK encoder table size makes header encoding cost grow with every message
+2026-12-24T22:36:49.1355907Z     https://osv.dev/vulnerability/EEF-CVE-2026-139970
+2026-12-24T22:36:49.1356059Z 
+2026-12-24T22:36:49.1356154Z   hpax 1.1.0 - EEF-CVE-2026-144493 (MEDIUM)
+2026-12-24T22:36:49.1356367Z     aka: GHSA-w8f2-6855-r9xf, CVE-2026-144493
+2026-12-24T22:36:49.1356653Z     HPACK dynamic table entries keep whole socket reads alive, exhausting memory
+2026-12-24T22:36:49.1356960Z     https://osv.dev/vulnerability/EEF-CVE-2026-144493
+2026-12-24T22:36:49.1357115Z 
+2026-12-24T22:36:49.1357198Z   mint 1.11.0 - EEF-CVE-2026-134902 (MEDIUM)
+2026-12-24T22:36:49.1357407Z     aka: CVE-2026-134902, GHSA-jcq9-7987-wwqq
+2026-12-24T22:36:49.1357686Z     Quadratic HTTP/1 response-line reparsing results in resource exhaustion
+2026-12-24T22:36:49.1357979Z     https://osv.dev/vulnerability/EEF-CVE-2026-134902
+2026-12-24T22:36:49.1358125Z 
+2026-12-24T22:36:49.1358214Z   mint 1.11.0 - EEF-CVE-2026-144982 (CRITICAL)
+2026-12-24T22:36:49.1358423Z     aka: CVE-2026-144982, GHSA-7hwx-r6jm-pwgw
+2026-12-24T22:36:49.1358770Z     Default partial_chain handler skips the hostname check when the trust store holds an end-entity certificate
+2026-12-24T22:36:49.1359140Z     https://osv.dev/vulnerability/EEF-CVE-2026-144982
+2026-12-24T22:36:49.1359295Z 
+2026-12-24T22:36:49.1359382Z   mint 1.11.0 - EEF-CVE-2026-144881 (MEDIUM)
+2026-12-24T22:36:49.1359593Z     aka: CVE-2026-144881, GHSA-qvvf-x7rf-h74h
+2026-12-24T22:36:49.1359880Z     Repeated HTTP/1 connection and transfer-encoding headers cost quadratic CPU
+2026-12-24T22:36:49.1360192Z     https://osv.dev/vulnerability/EEF-CVE-2026-144881
+2026-12-24T22:36:49.1360342Z 
+2026-12-24T22:36:49.1360422Z   mint 1.11.0 - EEF-CVE-2026-143856 (MEDIUM)
+2026-12-24T22:36:49.1360633Z     aka: CVE-2026-143856, GHSA-vw3q-mhhx-gfrp
+2026-12-24T22:36:49.1360950Z     HTTP/2 PING acknowledgements block the client indefinitely when the server stops reading
+2026-12-24T22:36:49.1361283Z     https://osv.dev/vulnerability/EEF-CVE-2026-143856
+2026-12-24T22:36:49.1361433Z 
+2026-12-24T22:36:49.1361519Z   mint 1.11.0 - EEF-CVE-2026-142018 (MEDIUM)
+2026-12-24T22:36:49.1361731Z     aka: CVE-2026-142018, GHSA-c7px-qp85-wqm6
+2026-12-24T22:36:49.1362036Z     Large HTTP/2 content-length values cost quadratic CPU when the body length doesn't match
+2026-12-24T22:36:49.1362360Z     https://osv.dev/vulnerability/EEF-CVE-2026-142018
+2026-12-24T22:36:49.1362513Z 
+2026-12-24T22:36:49.1362602Z   mint 1.11.0 - EEF-CVE-2026-140329 (HIGH)
+2026-12-24T22:36:49.1362881Z     aka: CVE-2026-140329, GHSA-3c5g-5rm7-34j5
+2026-12-24T22:36:49.1363242Z     HTTP/2 CONTINUATION fragments keep whole socket reads alive past the header-list limit, exhausting client memory
+2026-12-24T22:36:49.1363626Z     https://osv.dev/vulnerability/EEF-CVE-2026-140329
+2026-12-24T22:36:49.1363781Z 
+2026-12-24T22:36:49.1363866Z   phoenix 1.8.17 - EEF-CVE-2026-121807 (HIGH)
+2026-12-24T22:36:49.1364084Z     aka: CVE-2026-121807, GHSA-mp48-9ff3-7rrv
+2026-12-24T22:36:49.1364426Z     Excessive memory use when decoding socket messages
+2026-12-24T22:36:49.1364704Z     https://osv.dev/vulnerability/EEF-CVE-2026-121807
+2026-12-24T22:36:49.1364853Z 
+2026-12-24T22:36:49.1364948Z   decimal 3.2.0 - EEF-CVE-2026-137152 (MEDIUM)
+2026-12-24T22:36:49.1365170Z     aka: CVE-2026-137152, GHSA-qmqp-j3wm-3563
+2026-12-24T22:36:49.1365519Z     SystemLimitError and CPU exhaustion in decimal Decimal.parse/1 on a long run of fraction zeros enables DoS
+2026-12-24T22:36:49.1365945Z     https://osv.dev/vulnerability/EEF-CVE-2026-137152
+2026-12-24T22:36:49.1366108Z 
+2026-12-24T22:36:49.1366202Z   postgrex 0.22.4 - EEF-CVE-2026-139965 (LOW)
+2026-12-24T22:36:49.1366402Z     aka: CVE-2026-139965
+2026-12-24T22:36:49.1366642Z     CPU exhaustion via a large decimal exponent in Postgrex numeric encoding
+2026-12-24T22:36:49.1366935Z     https://osv.dev/vulnerability/EEF-CVE-2026-139965
+2026-12-24T22:36:49.1367087Z 
+2026-12-24T22:36:49.1367179Z Found packages with security advisories
+2026-12-24T22:36:49.1368305Z dependency-audit graph=scrypath_ops status=affected source_sha=d3272506019d68e79a547a8d05227aadc4951be7 lock_sha_before=f56488a29b951bea33779afc91e549c512b1534f02b940383a7f0f61336d0efc lock_sha_after=f56488a29b951bea33779afc91e549c512b1534f02b940383a7f0f61336d0efc hex=2.5.1 fetch_status=ok fetch_ms=1602 audit_status=failed audit_ms=1619 ignore_advisories_source=default ignore_advisories_values=[] ignore_retirements_source=default ignore_retirements_values=[]
+2026-12-24T22:36:49.1369594Z dependency-audit graph_error=scrypath_ops: Hex audit reported active advisories or retired packages
+2026-12-24T22:36:49.1369999Z dependency-audit graph_error=scrypath_ops: Hex audit exited 1
+2026-12-24T22:36:49.1370274Z Resolving Hex dependencies...
+2026-12-24T22:36:49.1370483Z Resolution completed in 0.162s
+2026-12-24T22:36:49.1370666Z Unchanged:
+2026-12-24T22:36:49.1370817Z   argon2_elixir 4.1.3
+2026-12-24T22:36:49.1370985Z   asn1_compiler 0.1.1
+2026-12-24T22:36:49.1371151Z   bandit 1.15.0
+2026-12-24T22:36:49.1371301Z   castore 1.0.22
+2026-12-24T22:36:49.1371448Z   cbor 1.0.2
+2026-12-24T22:36:49.1371601Z   cc_precompiler 0.1.11
+2026-12-24T22:36:49.1371774Z   cloak 1.1.4 VULNERABLE!
+2026-12-24T22:36:49.1371949Z     EEF-CVE-2026-95105 (HIGH)
+2026-12-24T22:36:49.1372126Z     aka: CVE-2026-95105
+2026-12-24T22:36:49.1372444Z     Cloak AES-CTR cipher lacks ciphertext authentication, allowing chosen-plaintext forgery by bit flipping
+2026-12-24T22:36:49.1372831Z     https://osv.dev/vulnerability/EEF-CVE-2026-95105
+2026-12-24T22:36:49.1373058Z   cloak_ecto 1.3.0 VULNERABLE!
+2026-12-24T22:36:49.1373241Z     EEF-CVE-2026-94206 (MEDIUM)
+2026-12-24T22:36:49.1373418Z     aka: CVE-2026-94206
+2026-12-24T22:36:49.1373680Z     Cloak PBKDF2 field ignores the configured iteration count and runs only :size rounds
+2026-12-24T22:36:49.1373998Z     https://osv.dev/vulnerability/EEF-CVE-2026-94206
+2026-12-24T22:36:49.1374211Z   comeonin 5.5.1
+2026-12-24T22:36:49.1374476Z   db_connection 2.10.3
+2026-12-24T22:36:49.1374660Z   decimal 3.2.0 VULNERABLE!
+2026-12-24T22:36:49.1374843Z     EEF-CVE-2026-137152 (MEDIUM)
+2026-12-24T22:36:49.1375048Z     aka: CVE-2026-137152, GHSA-qmqp-j3wm-3563
+2026-12-24T22:36:49.1375410Z     SystemLimitError and CPU exhaustion in decimal Decimal.parse/1 on a long run of fraction zeros enables DoS
+2026-12-24T22:36:49.1375792Z     https://osv.dev/vulnerability/EEF-CVE-2026-137152
+2026-12-24T22:36:49.1376014Z   dns_cluster 0.3.1
+2026-12-24T22:36:49.1376170Z   ecto 3.14.3
+2026-12-24T22:36:49.1376330Z   ecto_sql 3.14.0
+2026-12-24T22:36:49.1376544Z   elixir_make 0.10.1
+2026-12-24T22:36:49.1376703Z   esbuild 0.10.1
+2026-12-24T22:36:49.1376851Z   expo 1.1.1
+2026-12-24T22:36:49.1377001Z   file_system 1.1.1
+2026-12-24T22:36:49.1377153Z   finch 0.24.0
+2026-12-24T22:36:49.1377299Z   fine 0.2.0
+2026-12-24T22:36:49.1377440Z   flop 0.26.7
+2026-12-24T22:36:49.1377588Z   flop_phoenix 0.26.3
+2026-12-24T22:36:49.1377751Z   gettext 1.0.2
+2026-12-24T22:36:49.1377900Z   heroicons 0.5.7
+2026-12-24T22:36:49.1378057Z   hpax 1.1.0 VULNERABLE!
+2026-12-24T22:36:49.1378232Z     EEF-CVE-2026-129527 (MEDIUM)
+2026-12-24T22:36:49.1378429Z     aka: GHSA-7989-xcgc-c464, CVE-2026-129527
+2026-12-24T22:36:49.1378801Z     `:never_store` headers already in the HPACK table are encoded as indexed fields, leaking their values through block size
+2026-12-24T22:36:49.1379196Z     https://osv.dev/vulnerability/EEF-CVE-2026-129527
+2026-12-24T22:36:49.1379353Z 
+2026-12-24T22:36:49.1379433Z     EEF-CVE-2026-139970 (MEDIUM)
+2026-12-24T22:36:49.1379669Z     aka: GHSA-q77q-96f5-6mh9, CVE-2026-139970
+2026-12-24T22:36:49.1379986Z     Peer-chosen HPACK encoder table size makes header encoding cost grow with every message
+2026-12-24T22:36:49.1380311Z     https://osv.dev/vulnerability/EEF-CVE-2026-139970
+2026-12-24T22:36:49.1380470Z 
+2026-12-24T22:36:49.1380544Z     EEF-CVE-2026-144493 (MEDIUM)
+2026-12-24T22:36:49.1380741Z     aka: GHSA-w8f2-6855-r9xf, CVE-2026-144493
+2026-12-24T22:36:49.1381027Z     HPACK dynamic table entries keep whole socket reads alive, exhausting memory
+2026-12-24T22:36:49.1381342Z     https://osv.dev/vulnerability/EEF-CVE-2026-144493
+2026-12-24T22:36:49.1381554Z   jason 1.4.5
+2026-12-24T22:36:49.1381704Z   lazy_html 0.1.14
+2026-12-24T22:36:49.1381859Z   makeup 1.2.3
+2026-12-24T22:36:49.1382011Z   makeup_eex 2.0.2
+2026-12-24T22:36:49.1382165Z   makeup_elixir 1.0.1
+2026-12-24T22:36:49.1382327Z   makeup_html 0.2.0
+2026-12-24T22:36:49.1382486Z   mdex 0.14.7 VULNERABLE!
+2026-12-24T22:36:49.1382667Z     EEF-CVE-2026-135775 (MEDIUM)
+2026-12-24T22:36:49.1382846Z     aka: CVE-2026-135775
+2026-12-24T22:36:49.1383141Z     Quadratic CPU consumption in mdex auto-close trimming of trailing parentheses after bare URLs
+2026-12-24T22:36:49.1383487Z     https://osv.dev/vulnerability/EEF-CVE-2026-135775
+2026-12-24T22:36:49.1383637Z 
+2026-12-24T22:36:49.1383707Z     EEF-CVE-2026-131906 (MEDIUM)
+2026-12-24T22:36:49.1383879Z     aka: CVE-2026-131906
+2026-12-24T22:36:49.1384149Z     Cubic-time nested block quote rendering in MDEx to_slack enables CPU denial of service
+2026-12-24T22:36:49.1384606Z     https://osv.dev/vulnerability/EEF-CVE-2026-131906
+2026-12-24T22:36:49.1384757Z 
+2026-12-24T22:36:49.1384835Z     EEF-CVE-2026-134915 (MEDIUM)
+2026-12-24T22:36:49.1385017Z     aka: CVE-2026-134915
+2026-12-24T22:36:49.1385309Z     Quadratic HTML tag tracking in MDEx.stream/2 allows CPU exhaustion via unmatched closing tags
+2026-12-24T22:36:49.1385654Z     https://osv.dev/vulnerability/EEF-CVE-2026-134915
+2026-12-24T22:36:49.1385815Z 
+2026-12-24T22:36:49.1385892Z     EEF-CVE-2026-134916 (MEDIUM)
+2026-12-24T22:36:49.1386087Z     aka: CVE-2026-134916
+2026-12-24T22:36:49.1386347Z     Quadratic CPU consumption in MDEx Quill Delta conversion of nested block quotes
+2026-12-24T22:36:49.1386664Z     https://osv.dev/vulnerability/EEF-CVE-2026-134916
+2026-12-24T22:36:49.1386812Z 
+2026-12-24T22:36:49.1386896Z     EEF-CVE-2026-135699 (LOW)
+2026-12-24T22:36:49.1387073Z     aka: CVE-2026-135699
+2026-12-24T22:36:49.1387355Z     Quadratic regular expression scans in MDEx auto_close text policy allow CPU denial of service
+2026-12-24T22:36:49.1387697Z     https://osv.dev/vulnerability/EEF-CVE-2026-135699
+2026-12-24T22:36:49.1387852Z 
+2026-12-24T22:36:49.1388005Z     EEF-CVE-2026-136129 (LOW)
+2026-12-24T22:36:49.1388188Z     aka: CVE-2026-136129
+2026-12-24T22:36:49.1388453Z     Dangerous URL filter bypass via control characters in MDEx Quill Delta output (XSS)
+2026-12-24T22:36:49.1388769Z     https://osv.dev/vulnerability/EEF-CVE-2026-136129
+2026-12-24T22:36:49.1388923Z 
+2026-12-24T22:36:49.1389000Z     EEF-CVE-2026-136130 (LOW)
+2026-12-24T22:36:49.1389243Z     aka: CVE-2026-136130
+2026-12-24T22:36:49.1389488Z     Slack mention injection through link destinations in MDEx.to_slack/2
+2026-12-24T22:36:49.1389778Z     https://osv.dev/vulnerability/EEF-CVE-2026-136130
+2026-12-24T22:36:49.1389924Z 
+2026-12-24T22:36:49.1390008Z     EEF-CVE-2026-136268 (MEDIUM)
+2026-12-24T22:36:49.1390190Z     aka: CVE-2026-136268
+2026-12-24T22:36:49.1390451Z     Code block fence breakout in MDEx to_slack/2 allows Slack mention and link injection
+2026-12-24T22:36:49.1390764Z     https://osv.dev/vulnerability/EEF-CVE-2026-136268
+2026-12-24T22:36:49.1390920Z 
+2026-12-24T22:36:49.1390992Z     EEF-CVE-2026-137162 (LOW)
+2026-12-24T22:36:49.1391179Z     aka: CVE-2026-137162
+2026-12-24T22:36:49.1391423Z     Quadratic CPU consumption in mdex auto-close block quote prefix expansion
+2026-12-24T22:36:49.1391724Z     https://osv.dev/vulnerability/EEF-CVE-2026-137162
+2026-12-24T22:36:49.1391869Z 
+2026-12-24T22:36:49.1391979Z     EEF-CVE-2026-129522 (LOW)
+2026-12-24T22:36:49.1392158Z     aka: CVE-2026-129522
+2026-12-24T22:36:49.1392414Z     Quadratic rescanning in MDEx auto-close link scanner allows CPU denial of service
+2026-12-24T22:36:49.1392725Z     https://osv.dev/vulnerability/EEF-CVE-2026-129522
+2026-12-24T22:36:49.1392937Z   mdex_native 0.3.2
+2026-12-24T22:36:49.1393082Z   mime 2.0.7
+2026-12-24T22:36:49.1393234Z   mint 1.11.0 VULNERABLE!
+2026-12-24T22:36:49.1393409Z     EEF-CVE-2026-134902 (MEDIUM)
+2026-12-24T22:36:49.1393605Z     aka: CVE-2026-134902, GHSA-jcq9-7987-wwqq
+2026-12-24T22:36:49.1393881Z     Quadratic HTTP/1 response-line reparsing results in resource exhaustion
+2026-12-24T22:36:49.1394173Z     https://osv.dev/vulnerability/EEF-CVE-2026-134902
+2026-12-24T22:36:49.1394446Z 
+2026-12-24T22:36:49.1394547Z     EEF-CVE-2026-144982 (CRITICAL)
+2026-12-24T22:36:49.1394759Z     aka: CVE-2026-144982, GHSA-7hwx-r6jm-pwgw
+2026-12-24T22:36:49.1395123Z     Default partial_chain handler skips the hostname check when the trust store holds an end-entity certificate
+2026-12-24T22:36:49.1395504Z     https://osv.dev/vulnerability/EEF-CVE-2026-144982
+2026-12-24T22:36:49.1395661Z 
+2026-12-24T22:36:49.1395736Z     EEF-CVE-2026-144881 (MEDIUM)
+2026-12-24T22:36:49.1395935Z     aka: CVE-2026-144881, GHSA-qvvf-x7rf-h74h
+2026-12-24T22:36:49.1396231Z     Repeated HTTP/1 connection and transfer-encoding headers cost quadratic CPU
+2026-12-24T22:36:49.1396538Z     https://osv.dev/vulnerability/EEF-CVE-2026-144881
+2026-12-24T22:36:49.1396684Z 
+2026-12-24T22:36:49.1396764Z     EEF-CVE-2026-143856 (MEDIUM)
+2026-12-24T22:36:49.1396961Z     aka: CVE-2026-143856, GHSA-vw3q-mhhx-gfrp
+2026-12-24T22:36:49.1397276Z     HTTP/2 PING acknowledgements block the client indefinitely when the server stops reading
+2026-12-24T22:36:49.1397612Z     https://osv.dev/vulnerability/EEF-CVE-2026-143856
+2026-12-24T22:36:49.1397770Z 
+2026-12-24T22:36:49.1397855Z     EEF-CVE-2026-142018 (MEDIUM)
+2026-12-24T22:36:49.1398055Z     aka: CVE-2026-142018, GHSA-c7px-qp85-wqm6
+2026-12-24T22:36:49.1398370Z     Large HTTP/2 content-length values cost quadratic CPU when the body length doesn't match
+2026-12-24T22:36:49.1398706Z     https://osv.dev/vulnerability/EEF-CVE-2026-142018
+2026-12-24T22:36:49.1398860Z 
+2026-12-24T22:36:49.1398934Z     EEF-CVE-2026-140329 (HIGH)
+2026-12-24T22:36:49.1399130Z     aka: CVE-2026-140329, GHSA-3c5g-5rm7-34j5
+2026-12-24T22:36:49.1399499Z     HTTP/2 CONTINUATION fragments keep whole socket reads alive past the header-list limit, exhausting client memory
+2026-12-24T22:36:49.1399886Z     https://osv.dev/vulnerability/EEF-CVE-2026-140329
+2026-12-24T22:36:49.1400109Z   nimble_options 1.2.0
+2026-12-24T22:36:49.1400279Z   nimble_parsec 1.4.2
+2026-12-24T22:36:49.1400442Z   nimble_pool 1.1.0
+2026-12-24T22:36:49.1400599Z   nimble_totp 1.0.0
+2026-12-24T22:36:49.1400762Z   phoenix 1.8.17 VULNERABLE!
+2026-12-24T22:36:49.1400941Z     EEF-CVE-2026-121807 (HIGH)
+2026-12-24T22:36:49.1401128Z     aka: CVE-2026-121807, GHSA-mp48-9ff3-7rrv
+2026-12-24T22:36:49.1401368Z     Excessive memory use when decoding socket messages
+2026-12-24T22:36:49.1401682Z     https://osv.dev/vulnerability/EEF-CVE-2026-121807
+2026-12-24T22:36:49.1401908Z   phoenix_ecto 4.7.0
+2026-12-24T22:36:49.1402081Z   phoenix_html 4.4.0
+2026-12-24T22:36:49.1402258Z   phoenix_live_dashboard 0.9.1
+2026-12-24T22:36:49.1402448Z   phoenix_live_reload 1.7.0
+2026-12-24T22:36:49.1402644Z   phoenix_live_view 1.1.34 VULNERABLE!
+2026-12-24T22:36:49.1402849Z     EEF-CVE-2026-144442 (MEDIUM)
+2026-12-24T22:36:49.1403060Z     aka: CVE-2026-144442, GHSA-j3px-pm98-mpw3
+2026-12-24T22:36:49.1403404Z     Cross-site scripting in Phoenix.Component.dynamic_tag/1 via attribute injection in the tag name
+2026-12-24T22:36:49.1403759Z     https://osv.dev/vulnerability/EEF-CVE-2026-144442
+2026-12-24T22:36:49.1403917Z 
+2026-12-24T22:36:49.1403994Z     EEF-CVE-2026-147458 (MEDIUM)
+2026-12-24T22:36:49.1404196Z     aka: CVE-2026-147458, GHSA-2q9v-377w-w77r
+2026-12-24T22:36:49.1404734Z     Swapped session and static tokens skip `live_session` `on_mount` hooks in Phoenix.LiveView.Session
+2026-12-24T22:36:49.1405107Z     https://osv.dev/vulnerability/EEF-CVE-2026-147458
+2026-12-24T22:36:49.1405258Z 
+2026-12-24T22:36:49.1405338Z     EEF-CVE-2026-144882 (LOW)
+2026-12-24T22:36:49.1405531Z     aka: CVE-2026-144882, GHSA-f9gv-6744-g3xg
+2026-12-24T22:36:49.1405854Z     phoenix_live_view: client-supplied sticky join parameter skips shutdown on push_navigate/2
+2026-12-24T22:36:49.1406199Z     https://osv.dev/vulnerability/EEF-CVE-2026-144882
+2026-12-24T22:36:49.1406356Z 
+2026-12-24T22:36:49.1406429Z     EEF-CVE-2026-134907 (HIGH)
+2026-12-24T22:36:49.1406630Z     aka: CVE-2026-134907, GHSA-f5hf-p5g8-367m
+2026-12-24T22:36:49.1407032Z     phoenix_live_view: quadratic upload entry registration in Phoenix.LiveView.UploadConfig allows CPU and memory exhaustion
+2026-12-24T22:36:49.1407452Z     https://osv.dev/vulnerability/EEF-CVE-2026-134907
+2026-12-24T22:36:49.1407674Z   phoenix_pubsub 2.4.1
+2026-12-24T22:36:49.1407851Z   phoenix_storybook 1.5.0
+2026-12-24T22:36:49.1408033Z   phoenix_template 1.1.0
+2026-12-24T22:36:49.1408212Z   plug 1.20.4 VULNERABLE!
+2026-12-24T22:36:49.1408391Z     EEF-CVE-2026-155471 (LOW)
+2026-12-24T22:36:49.1408598Z     aka: CVE-2026-155471, GHSA-98gh-x2cw-f3v8
+2026-12-24T22:36:49.1408897Z     Uploaded files can be read by every local user (Plug.Upload temporary directory)
+2026-12-24T22:36:49.1409211Z     https://osv.dev/vulnerability/EEF-CVE-2026-155471
+2026-12-24T22:36:49.1409359Z 
+2026-12-24T22:36:49.1409436Z     EEF-CVE-2026-135639 (HIGH)
+2026-12-24T22:36:49.1409627Z     aka: CVE-2026-135639, GHSA-6r8m-cqfq-8qpg
+2026-12-24T22:36:49.1410005Z     Unlimited number of header lines per multipart part in Plug.Parsers.MULTIPART allows memory exhaustion
+2026-12-24T22:36:49.1410371Z     https://osv.dev/vulnerability/EEF-CVE-2026-135639
+2026-12-24T22:36:49.1410526Z 
+2026-12-24T22:36:49.1410607Z     EEF-CVE-2026-130409 (HIGH)
+2026-12-24T22:36:49.1410797Z     aka: CVE-2026-130409, GHSA-5jv6-8w5h-28gw
+2026-12-24T22:36:49.1411075Z     Memory exhaustion from deeply nested parameter keys in Plug.Conn.Query
+2026-12-24T22:36:49.1411372Z     https://osv.dev/vulnerability/EEF-CVE-2026-130409
+2026-12-24T22:36:49.1411588Z   plug_crypto 2.2.1
+2026-12-24T22:36:49.1411761Z   postgrex 0.22.4 VULNERABLE!
+2026-12-24T22:36:49.1411941Z     EEF-CVE-2026-139965 (LOW)
+2026-12-24T22:36:49.1412125Z     aka: CVE-2026-139965
+2026-12-24T22:36:49.1412366Z     CPU exhaustion via a large decimal exponent in Postgrex numeric encoding
+2026-12-24T22:36:49.1412658Z     https://osv.dev/vulnerability/EEF-CVE-2026-139965
+2026-12-24T22:36:49.1412866Z   req 0.7.5
+2026-12-24T22:36:49.1413023Z   rustler_precompiled 0.10.1
+2026-12-24T22:36:49.1413202Z   sigra 1.20.0 RETIRED!
+2026-12-24T22:36:49.1413723Z [33m    (invalid) Retired: use the supported ~> 1.5.0 requirement instead.[0m
+2026-12-24T22:36:49.1413996Z   tailwind 0.5.2
+2026-12-24T22:36:49.1414156Z   telemetry 1.4.3
+2026-12-24T22:36:49.1436774Z but the application is not available.
+2026-12-24T22:36:49.1436903Z 
+2026-12-24T22:36:49.1436980Z This usually means one of:
+2026-12-24T22:36:49.1437091Z 
+2026-12-24T22:36:49.1437219Z   1. You have not added the application as a dependency in a mix.exs file.
+2026-12-24T22:36:49.1437414Z 
+2026-12-24T22:36:49.1437539Z   2. You are configuring an application that does not really exist.
+2026-12-24T22:36:49.1437707Z 
+2026-12-24T22:36:49.1437830Z Please ensure :phoenix exists or remove the configuration.
+2026-12-24T22:36:49.1437991Z 
+2026-12-24T22:36:49.1438148Z You have configured application :scrypath_ops in your configuration file,
+2026-12-24T22:36:49.1438422Z but the application is not available.
+2026-12-24T22:36:49.1438552Z 
+2026-12-24T22:36:49.1438628Z This usually means one of:
+2026-12-24T22:36:49.1438737Z 
+2026-12-24T22:36:49.1438874Z   1. You have not added the application as a dependency in a mix.exs file.
+2026-12-24T22:36:49.1439113Z 
+2026-12-24T22:36:49.1439241Z   2. You are configuring an application that does not really exist.
+2026-12-24T22:36:49.1439411Z 
+2026-12-24T22:36:49.1439552Z Please ensure :scrypath_ops exists or remove the configuration.
+2026-12-24T22:36:49.1439736Z 
+2026-12-24T22:36:49.1439802Z Retired:
+2026-12-24T22:36:49.1440040Z   sigra 1.20.0 - (invalid) Retired: use the supported ~> 1.5.0 requirement instead.
+2026-12-24T22:36:49.1440254Z 
+2026-12-24T22:36:49.1440329Z Advisories:
+2026-12-24T22:36:49.1440522Z   phoenix_live_view 1.1.34 - EEF-CVE-2026-144442 (MEDIUM)
+2026-12-24T22:36:49.1440775Z     aka: CVE-2026-144442, GHSA-j3px-pm98-mpw3
+2026-12-24T22:36:49.1441117Z     Cross-site scripting in Phoenix.Component.dynamic_tag/1 via attribute injection in the tag name
+2026-12-24T22:36:49.1441481Z     https://osv.dev/vulnerability/EEF-CVE-2026-144442
+2026-12-24T22:36:49.1441643Z 
+2026-12-24T22:36:49.1441782Z   phoenix_live_view 1.1.34 - EEF-CVE-2026-147458 (MEDIUM)
+2026-12-24T22:36:49.1442024Z     aka: CVE-2026-147458, GHSA-2q9v-377w-w77r
+2026-12-24T22:36:49.1442359Z     Swapped session and static tokens skip `live_session` `on_mount` hooks in Phoenix.LiveView.Session
+2026-12-24T22:36:49.1442712Z     https://osv.dev/vulnerability/EEF-CVE-2026-147458
+2026-12-24T22:36:49.1442861Z 
+2026-12-24T22:36:49.1442969Z   phoenix_live_view 1.1.34 - EEF-CVE-2026-144882 (LOW)
+2026-12-24T22:36:49.1443200Z     aka: CVE-2026-144882, GHSA-f9gv-6744-g3xg
+2026-12-24T22:36:49.1443525Z     phoenix_live_view: client-supplied sticky join parameter skips shutdown on push_navigate/2
+2026-12-24T22:36:49.1443866Z     https://osv.dev/vulnerability/EEF-CVE-2026-144882
+2026-12-24T22:36:49.1444020Z 
+2026-12-24T22:36:49.1444130Z   phoenix_live_view 1.1.34 - EEF-CVE-2026-134907 (HIGH)
+2026-12-24T22:36:49.1444471Z     aka: CVE-2026-134907, GHSA-f5hf-p5g8-367m
+2026-12-24T22:36:49.1444872Z     phoenix_live_view: quadratic upload entry registration in Phoenix.LiveView.UploadConfig allows CPU and memory exhaustion
+2026-12-24T22:36:49.1445288Z     https://osv.dev/vulnerability/EEF-CVE-2026-134907
+2026-12-24T22:36:49.1445445Z 
+2026-12-24T22:36:49.1445532Z   postgrex 0.22.4 - EEF-CVE-2026-139965 (LOW)
+2026-12-24T22:36:49.1445735Z     aka: CVE-2026-139965
+2026-12-24T22:36:49.1445991Z     CPU exhaustion via a large decimal exponent in Postgrex numeric encoding
+2026-12-24T22:36:49.1446298Z     https://osv.dev/vulnerability/EEF-CVE-2026-139965
+2026-12-24T22:36:49.1446451Z 
+2026-12-24T22:36:49.1446541Z   mdex 0.14.7 - EEF-CVE-2026-135775 (MEDIUM)
+2026-12-24T22:36:49.1446744Z     aka: CVE-2026-135775
+2026-12-24T22:36:49.1447031Z     Quadratic CPU consumption in mdex auto-close trimming of trailing parentheses after bare URLs
+2026-12-24T22:36:49.1447375Z     https://osv.dev/vulnerability/EEF-CVE-2026-135775
+2026-12-24T22:36:49.1447532Z 
+2026-12-24T22:36:49.1447618Z   mdex 0.14.7 - EEF-CVE-2026-131906 (MEDIUM)
+2026-12-24T22:36:49.1447814Z     aka: CVE-2026-131906
+2026-12-24T22:36:49.1448094Z     Cubic-time nested block quote rendering in MDEx to_slack enables CPU denial of service
+2026-12-24T22:36:49.1448425Z     https://osv.dev/vulnerability/EEF-CVE-2026-131906
+2026-12-24T22:36:49.1448581Z 
+2026-12-24T22:36:49.1448659Z   mdex 0.14.7 - EEF-CVE-2026-134915 (MEDIUM)
+2026-12-24T22:36:49.1448860Z     aka: CVE-2026-134915
+2026-12-24T22:36:49.1449144Z     Quadratic HTML tag tracking in MDEx.stream/2 allows CPU exhaustion via unmatched closing tags
+2026-12-24T22:36:49.1449492Z     https://osv.dev/vulnerability/EEF-CVE-2026-134915
+2026-12-24T22:36:49.1449638Z 
+2026-12-24T22:36:49.1449725Z   mdex 0.14.7 - EEF-CVE-2026-134916 (MEDIUM)
+2026-12-24T22:36:49.1449922Z     aka: CVE-2026-134916
+2026-12-24T22:36:49.1450176Z     Quadratic CPU consumption in MDEx Quill Delta conversion of nested block quotes
+2026-12-24T22:36:49.1450488Z     https://osv.dev/vulnerability/EEF-CVE-2026-134916
+2026-12-24T22:36:49.1450639Z 
+2026-12-24T22:36:49.1450719Z   mdex 0.14.7 - EEF-CVE-2026-135699 (LOW)
+2026-12-24T22:36:49.1450924Z     aka: CVE-2026-135699
+2026-12-24T22:36:49.1451260Z     Quadratic regular expression scans in MDEx auto_close text policy allow CPU denial of service
+2026-12-24T22:36:49.1451601Z     https://osv.dev/vulnerability/EEF-CVE-2026-135699
+2026-12-24T22:36:49.1451747Z 
+2026-12-24T22:36:49.1451832Z   mdex 0.14.7 - EEF-CVE-2026-136129 (LOW)
+2026-12-24T22:36:49.1452028Z     aka: CVE-2026-136129
+2026-12-24T22:36:49.1452287Z     Dangerous URL filter bypass via control characters in MDEx Quill Delta output (XSS)
+2026-12-24T22:36:49.1452605Z     https://osv.dev/vulnerability/EEF-CVE-2026-136129
+2026-12-24T22:36:49.1452757Z 
+2026-12-24T22:36:49.1452841Z   mdex 0.14.7 - EEF-CVE-2026-136130 (LOW)
+2026-12-24T22:36:49.1453033Z     aka: CVE-2026-136130
+2026-12-24T22:36:49.1453269Z     Slack mention injection through link destinations in MDEx.to_slack/2
+2026-12-24T22:36:49.1453562Z     https://osv.dev/vulnerability/EEF-CVE-2026-136130
+2026-12-24T22:36:49.1453714Z 
+2026-12-24T22:36:49.1453794Z   mdex 0.14.7 - EEF-CVE-2026-136268 (MEDIUM)
+2026-12-24T22:36:49.1454029Z     aka: CVE-2026-136268
+2026-12-24T22:36:49.1454306Z     Code block fence breakout in MDEx to_slack/2 allows Slack mention and link injection
+2026-12-24T22:36:49.1454736Z     https://osv.dev/vulnerability/EEF-CVE-2026-136268
+2026-12-24T22:36:49.1454882Z 
+2026-12-24T22:36:49.1454966Z   mdex 0.14.7 - EEF-CVE-2026-137162 (LOW)
+2026-12-24T22:36:49.1455158Z     aka: CVE-2026-137162
+2026-12-24T22:36:49.1455404Z     Quadratic CPU consumption in mdex auto-close block quote prefix expansion
+2026-12-24T22:36:49.1455710Z     https://osv.dev/vulnerability/EEF-CVE-2026-137162
+2026-12-24T22:36:49.1455862Z 
+2026-12-24T22:36:49.1455949Z   mdex 0.14.7 - EEF-CVE-2026-129522 (LOW)
+2026-12-24T22:36:49.1456145Z     aka: CVE-2026-129522
+2026-12-24T22:36:49.1456408Z     Quadratic rescanning in MDEx auto-close link scanner allows CPU denial of service
+2026-12-24T22:36:49.1456759Z     https://osv.dev/vulnerability/EEF-CVE-2026-129522
+2026-12-24T22:36:49.1456913Z 
+2026-12-24T22:36:49.1456998Z   hpax 1.1.0 - EEF-CVE-2026-129527 (MEDIUM)
+2026-12-24T22:36:49.1457206Z     aka: GHSA-7989-xcgc-c464, CVE-2026-129527
+2026-12-24T22:36:49.1457566Z     `:never_store` headers already in the HPACK table are encoded as indexed fields, leaking their values through block size
+2026-12-24T22:36:49.1457959Z     https://osv.dev/vulnerability/EEF-CVE-2026-129527
+2026-12-24T22:36:49.1458103Z 
+2026-12-24T22:36:49.1458190Z   hpax 1.1.0 - EEF-CVE-2026-139970 (MEDIUM)
+2026-12-24T22:36:49.1458412Z     aka: GHSA-q77q-96f5-6mh9, CVE-2026-139970
+2026-12-24T22:36:49.1458729Z     Peer-chosen HPACK encoder table size makes header encoding cost grow with every message
+2026-12-24T22:36:49.1459052Z     https://osv.dev/vulnerability/EEF-CVE-2026-139970
+2026-12-24T22:36:49.1459204Z 
+2026-12-24T22:36:49.1459283Z   hpax 1.1.0 - EEF-CVE-2026-144493 (MEDIUM)
+2026-12-24T22:36:49.1459502Z     aka: GHSA-w8f2-6855-r9xf, CVE-2026-144493
+2026-12-24T22:36:49.1459652Z     HPACK dynamic table entries keep whole socket reads alive, exhausting memory
+2026-12-24T22:36:49.1459759Z     https://osv.dev/vulnerability/EEF-CVE-2026-144493
+2026-12-24T22:36:49.1459769Z 
+2026-12-24T22:36:49.1459861Z   phoenix 1.8.17 - EEF-CVE-2026-121807 (HIGH)
+2026-12-24T22:36:49.1459943Z     aka: CVE-2026-121807, GHSA-mp48-9ff3-7rrv
+2026-12-24T22:36:49.1460049Z     Excessive memory use when decoding socket messages
+2026-12-24T22:36:49.1460145Z     https://osv.dev/vulnerability/EEF-CVE-2026-121807
+2026-12-24T22:36:49.1460152Z 
+2026-12-24T22:36:49.1460251Z   cloak_ecto 1.3.0 - EEF-CVE-2026-94206 (MEDIUM)
+2026-12-24T22:36:49.1460329Z     aka: CVE-2026-94206
+2026-12-24T22:36:49.1460492Z     Cloak PBKDF2 field ignores the configured iteration count and runs only :size rounds
+2026-12-24T22:36:49.1460598Z     https://osv.dev/vulnerability/EEF-CVE-2026-94206
+2026-12-24T22:36:49.1460605Z 
+2026-12-24T22:36:49.1460685Z   cloak 1.1.4 - EEF-CVE-2026-95105 (HIGH)
+2026-12-24T22:36:49.1460762Z     aka: CVE-2026-95105
+2026-12-24T22:36:49.1460984Z     Cloak AES-CTR cipher lacks ciphertext authentication, allowing chosen-plaintext forgery by bit flipping
+2026-12-24T22:36:49.1461138Z     https://osv.dev/vulnerability/EEF-CVE-2026-95105
+2026-12-24T22:36:49.1461145Z 
+2026-12-24T22:36:49.1461235Z   mint 1.11.0 - EEF-CVE-2026-134902 (MEDIUM)
+2026-12-24T22:36:49.1461326Z     aka: CVE-2026-134902, GHSA-jcq9-7987-wwqq
+2026-12-24T22:36:49.1461469Z     Quadratic HTTP/1 response-line reparsing results in resource exhaustion
+2026-12-24T22:36:49.1461577Z     https://osv.dev/vulnerability/EEF-CVE-2026-134902
+2026-12-24T22:36:49.1461583Z 
+2026-12-24T22:36:49.1461669Z   mint 1.11.0 - EEF-CVE-2026-144982 (CRITICAL)
+2026-12-24T22:36:49.1461762Z     aka: CVE-2026-144982, GHSA-7hwx-r6jm-pwgw
+2026-12-24T22:36:49.1461990Z     Default partial_chain handler skips the hostname check when the trust store holds an end-entity certificate
+2026-12-24T22:36:49.1462087Z     https://osv.dev/vulnerability/EEF-CVE-2026-144982
+2026-12-24T22:36:49.1462094Z 
+2026-12-24T22:36:49.1462180Z   mint 1.11.0 - EEF-CVE-2026-144881 (MEDIUM)
+2026-12-24T22:36:49.1462309Z     aka: CVE-2026-144881, GHSA-qvvf-x7rf-h74h
+2026-12-24T22:36:49.1462464Z     Repeated HTTP/1 connection and transfer-encoding headers cost quadratic CPU
+2026-12-24T22:36:49.1462570Z     https://osv.dev/vulnerability/EEF-CVE-2026-144881
+2026-12-24T22:36:49.1462576Z 
+2026-12-24T22:36:49.1462657Z   mint 1.11.0 - EEF-CVE-2026-143856 (MEDIUM)
+2026-12-24T22:36:49.1462747Z     aka: CVE-2026-143856, GHSA-vw3q-mhhx-gfrp
+2026-12-24T22:36:49.1462929Z     HTTP/2 PING acknowledgements block the client indefinitely when the server stops reading
+2026-12-24T22:36:49.1463025Z     https://osv.dev/vulnerability/EEF-CVE-2026-143856
+2026-12-24T22:36:49.1463032Z 
+2026-12-24T22:36:49.1463117Z   mint 1.11.0 - EEF-CVE-2026-142018 (MEDIUM)
+2026-12-24T22:36:49.1463205Z     aka: CVE-2026-142018, GHSA-c7px-qp85-wqm6
+2026-12-24T22:36:49.1463375Z     Large HTTP/2 content-length values cost quadratic CPU when the body length doesn't match
+2026-12-24T22:36:49.1463472Z     https://osv.dev/vulnerability/EEF-CVE-2026-142018
+2026-12-24T22:36:49.1463480Z 
+2026-12-24T22:36:49.1463558Z   mint 1.11.0 - EEF-CVE-2026-140329 (HIGH)
+2026-12-24T22:36:49.1463642Z     aka: CVE-2026-140329, GHSA-3c5g-5rm7-34j5
+2026-12-24T22:36:49.1463878Z     HTTP/2 CONTINUATION fragments keep whole socket reads alive past the header-list limit, exhausting client memory
+2026-12-24T22:36:49.1463974Z     https://osv.dev/vulnerability/EEF-CVE-2026-140329
+2026-12-24T22:36:49.1463980Z 
+2026-12-24T22:36:49.1464066Z   plug 1.20.4 - EEF-CVE-2026-155471 (LOW)
+2026-12-24T22:36:49.1464156Z     aka: CVE-2026-155471, GHSA-98gh-x2cw-f3v8
+2026-12-24T22:36:49.1464310Z     Uploaded files can be read by every local user (Plug.Upload temporary directory)
+2026-12-24T22:36:49.1464537Z     https://osv.dev/vulnerability/EEF-CVE-2026-155471
+2026-12-24T22:36:49.1464546Z 
+2026-12-24T22:36:49.1464627Z   plug 1.20.4 - EEF-CVE-2026-135639 (HIGH)
+2026-12-24T22:36:49.1464715Z     aka: CVE-2026-135639, GHSA-6r8m-cqfq-8qpg
+2026-12-24T22:36:49.1464938Z     Unlimited number of header lines per multipart part in Plug.Parsers.MULTIPART allows memory exhaustion
+2026-12-24T22:36:49.1465037Z     https://osv.dev/vulnerability/EEF-CVE-2026-135639
+2026-12-24T22:36:49.1465043Z 
+2026-12-24T22:36:49.1465131Z   plug 1.20.4 - EEF-CVE-2026-130409 (HIGH)
+2026-12-24T22:36:49.1465214Z     aka: CVE-2026-130409, GHSA-5jv6-8w5h-28gw
+2026-12-24T22:36:49.1465362Z     Memory exhaustion from deeply nested parameter keys in Plug.Conn.Query
+2026-12-24T22:36:49.1465466Z     https://osv.dev/vulnerability/EEF-CVE-2026-130409
+2026-12-24T22:36:49.1465472Z 
+2026-12-24T22:36:49.1465559Z   decimal 3.2.0 - EEF-CVE-2026-137152 (MEDIUM)
+2026-12-24T22:36:49.1465649Z     aka: CVE-2026-137152, GHSA-qmqp-j3wm-3563
+2026-12-24T22:36:49.1465875Z     SystemLimitError and CPU exhaustion in decimal Decimal.parse/1 on a long run of fraction zeros enables DoS
+2026-12-24T22:36:49.1465972Z     https://osv.dev/vulnerability/EEF-CVE-2026-137152
+2026-12-24T22:36:49.1465978Z 
+2026-12-24T22:36:49.1466070Z Found retired packages
+2026-12-24T22:36:49.1466162Z Found packages with security advisories
+2026-12-24T22:36:49.1475076Z ##[error]Process completed with exit code 1.
+2026-12-24T22:36:49.1525868Z ##[group]Run mix run --no-start -e 'Mix.Tasks.Verify.Capability.run_deep_quality_without_audit()'
+2026-12-24T22:36:49.1526089Z [36;1mmix run --no-start -e 'Mix.Tasks.Verify.Capability.run_deep_quality_without_audit()'[0m
+2026-12-24T22:36:49.1553304Z shell: /usr/bin/bash -e {0}
+2026-12-24T22:36:49.1553369Z env:
+2026-12-24T22:36:49.1553444Z   MIX_ENV: test
+2026-12-24T22:36:49.1553513Z   MIX_TARGET: host
+2026-12-24T22:36:49.1553603Z   BEAM_CACHE_PROFILE: deep-quality-test
+2026-12-24T22:36:49.1553743Z   INSTALL_DIR_FOR_OTP: /home/runner/work/_temp/.setup-beam/otp
+2026-12-24T22:36:49.1553872Z   INSTALL_DIR_FOR_ELIXIR: /home/runner/work/_temp/.setup-beam/elixir
+2026-12-24T22:36:49.1553939Z ##[endgroup]
+2026-12-24T22:36:49.6029224Z ==> earmark_parser
+2026-12-24T22:36:49.6039060Z Compiling 2 files (.xrl)
+2026-12-24T22:36:49.6224474Z Compiling 1 file (.yrl)
+2026-12-24T22:36:49.6432160Z Compiling 3 files (.erl)
+2026-12-24T22:36:49.7608454Z Compiling 32 files (.ex)
+2026-12-24T22:36:50.2433878Z Generated earmark_parser app
+2026-12-24T22:36:50.3009558Z ==> file_system
+2026-12-24T22:36:50.3010245Z Compiling 7 files (.ex)
+2026-12-24T22:36:50.4201320Z Generated file_system app
+2026-12-24T22:36:50.4338533Z ==> stream_data
+2026-12-24T22:36:50.4338812Z Compiling 3 files (.ex)
+2026-12-24T22:36:50.8758697Z Generated stream_data app
+2026-12-24T22:36:50.8864044Z ==> mime
+2026-12-24T22:39:31.3873031Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-24T22:39:31.3889561Z /github/runner_temp/git-credentials-149a3c5f-6b8f-4dd2-9150-d734a94ef5df.config
+2026-12-24T22:39:31.3925096Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-149a3c5f\-6b8f\-4dd2\-9150\-d734a94ef5df\.config
+2026-12-24T22:39:31.3949351Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-24T22:39:31.4093781Z Removing credentials config '/home/runner/work/_temp/git-credentials-149a3c5f-6b8f-4dd2-9150-d734a94ef5df.config'
+2026-12-24T22:39:31.4200662Z Cleaning up orphan processes

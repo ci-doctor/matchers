@@ -1,0 +1,294 @@
+﻿2026-12-08T03:11:45.6686431Z Current runner version: '2.338.2'
+2026-12-08T03:11:45.6708177Z ##[group]Runner Image Provisioner
+2026-12-08T03:11:45.6709033Z Hosted Compute Agent
+2026-12-08T03:11:45.6709928Z Version: 20261111.635
+2026-12-08T03:11:45.6710463Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-08T03:11:45.6711096Z Build Date: 2026-11-11T01:49:01Z
+2026-12-08T03:11:45.6711665Z Worker ID: {491a5e12-7a65-470d-a96b-e050417c5adb}
+2026-12-08T03:11:45.6712238Z Region: westus2
+2026-12-08T03:11:53.6870819Z ##[group]Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+2026-12-08T03:11:53.6871410Z with:
+2026-12-08T03:11:53.6871610Z   persist-credentials: false
+2026-12-08T03:11:53.6871854Z   repository: home-assistant/android
+2026-12-08T03:11:53.6874073Z   token: ***
+2026-12-08T03:11:53.6874260Z   ssh-strict: true
+2026-12-08T03:11:53.6876499Z ##[endgroup]
+2026-12-08T03:11:58.8369984Z ##[group]Run home-assistant/android/.github/actions/setup-build-env@2ec8f5f1b35ac5a4d8d0937b1db348e0e26e1f5d
+2026-12-08T03:11:58.8370444Z with:
+2026-12-08T03:11:58.8370769Z   cache-encryption-key: ***
+2026-12-08T03:11:58.8370991Z   mock-google-services: true
+2026-12-08T03:11:58.8371200Z   cache-disabled: false
+2026-12-08T03:11:58.8371390Z ##[endgroup]
+2026-12-08T03:11:58.8417543Z ##[start-action display=Mock google-services.json;id=__self.__run]
+2026-12-08T03:11:58.8463266Z ##[group]Run cp .github/mock-google-services.json app/google-services.json
+2026-12-08T03:11:58.8463835Z [36;1mcp .github/mock-google-services.json app/google-services.json[0m
+2026-12-08T03:11:58.8464254Z [36;1mcp .github/mock-google-services.json wear/google-services.json[0m
+2026-12-08T03:11:58.8464702Z [36;1mcp .github/mock-google-services.json automotive/google-services.json[0m
+2026-12-08T03:11:58.8496963Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-08T03:11:58.8497358Z ##[endgroup]
+2026-12-08T03:11:58.8621524Z ##[end-action id=__self.__run;outcome=success;conclusion=success;duration_ms=20]
+2026-12-08T03:11:58.8623995Z ##[start-action display=Set up JDK 25;id=__self.__actions_setup-java]
+2026-12-08T03:11:58.8729143Z ##[group]Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+2026-12-08T03:11:58.8729467Z with:
+2026-12-08T03:11:58.8729774Z   distribution: temurin
+2026-12-08T03:11:58.8729955Z   java-version: 25
+2026-12-08T03:11:58.8730120Z   java-package: jdk
+2026-12-08T03:11:58.8730291Z   check-latest: false
+2026-12-08T03:11:58.8734871Z ##[endgroup]
+2026-12-08T03:11:58.9662064Z ##[end-action id=__self.__actions_setup-java;outcome=success;conclusion=success;duration_ms=103]
+2026-12-08T03:11:58.9664880Z ##[start-action display=Setup Gradle;id=__self.__gradle_actions]
+2026-12-08T03:11:58.9757618Z ##[group]Run gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c
+2026-12-08T03:11:58.9757993Z with:
+2026-12-08T03:11:58.9758184Z   cache-provider: basic
+2026-12-08T03:11:58.9758381Z   cache-disabled: false
+2026-12-08T03:11:58.9758659Z   cache-encryption-key: ***
+2026-12-08T03:11:58.9758872Z   cache-read-only: true
+2026-12-08T03:11:58.9766248Z ##[endgroup]
+2026-12-08T03:12:28.2139358Z ##[end-action id=__self.__gradle_actions;outcome=success;conclusion=success;duration_ms=29247]
+2026-12-08T03:12:28.2181663Z ##[group]Run ./gradlew lint --continue
+2026-12-08T03:12:28.2182099Z [36;1m./gradlew lint --continue[0m
+2026-12-08T03:12:28.2216653Z shell: /usr/bin/bash -e {0}
+2026-12-08T03:12:28.2216892Z env:
+2026-12-08T03:12:28.2217160Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/25.0.5-2/x64
+2026-12-08T03:12:28.2217575Z   JAVA_HOME_25_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/25.0.5-2/x64
+2026-12-08T03:12:28.2220723Z ##[endgroup]
+2026-12-08T03:17:22.0334955Z                 read and observe the current locale for situations where it may change, you
+2026-12-08T03:17:22.0335700Z                 should read from the composition local LocalLocale.
+2026-12-08T03:17:22.0336395Z                 If you are in a composable function, call LocalLocale.current instead.
+2026-12-08T03:17:22.0337157Z                 If you are not in a composable function, pass through the locale down to this usage
+2026-12-08T03:17:22.0337984Z                 from an observable source, and ensure that the usage is invalidated correctly if
+2026-12-08T03:17:22.0338640Z                 the locale changes.
+2026-12-08T03:17:22.0345521Z w: file:///home/runner/work/android/android/app/src/main/kotlin/io/homeassistant/companion/android/util/icondialog/IconDialogSearch.kt:27:5 'fun TextField(value: String, onValueChange: (String) -> Unit, modifier: Modifier = ..., enabled: Boolean = ..., readOnly: Boolean = ..., textStyle: TextStyle = ..., label: ComposableFunction0<Unit>? = ..., placeholder: ComposableFunction0<Unit>? = ..., leadingIcon: ComposableFunction0<Unit>? = ..., trailingIcon: ComposableFunction0<Unit>? = ..., isError: Boolean = ..., visualTransformation: VisualTransformation = ..., keyboardOptions: KeyboardOptions = ..., keyboardActions: KeyboardActions = ..., singleLine: Boolean = ..., maxLines: Int = ..., minLines: Int = ..., interactionSource: MutableInteractionSource? = ..., shape: Shape = ..., colors: TextFieldColors = ...): Unit' is deprecated. Use the TextField(state: TextFieldState, ...) overload instead. To migrate: create a TextFieldState via rememberTextFieldState(initialText) in composition or TextFieldState(initialText) in a state holder; read text from state.text and update it programmatically via state.edit { ... } or state.setTextAndPlaceCursorAtEnd(text); observe text changes for side effects via snapshotFlow { state.text }.collect { ... }; and replace onValueChange input filtering with InputTransformation, visualTransformation with OutputTransformation (or SecureTextField for passwords), singleLine/maxLines/minLines with TextFieldLineLimits, and keyboardActions with KeyboardActionHandler. See https://developer.android.com/develop/ui/compose/text/migrate-state-based for full migration guidance.
+2026-12-08T03:17:22.0354261Z w: file:///home/runner/work/android/android/app/src/main/kotlin/io/homeassistant/companion/android/util/icondialog/IconDialogSearch.kt:53:5 'fun HomeAssistantAppTheme(content: ComposableFunction0<Unit>): Unit' is deprecated. Uses Material Design 2. Use HATheme (Material Design 3) instead. Kept until remaining call sites are migrated.
+2026-12-08T03:17:22.0357144Z w: file:///home/runner/work/android/android/app/src/main/kotlin/io/homeassistant/companion/android/vehicle/BaseVehicleScreen.kt:18:19 'val currentCarUxRestrictions: CarUxRestrictions!' is deprecated. Deprecated in Java.
+2026-12-08T03:17:22.0359200Z w: file:///home/runner/work/android/android/app/src/main/kotlin/io/homeassistant/companion/android/vehicle/BaseVehicleScreen.kt:34:40 'fun unregisterListener(): Unit' is deprecated. Deprecated in Java.
+2026-12-08T03:17:22.0361432Z w: file:///home/runner/work/android/android/app/src/main/kotlin/io/homeassistant/companion/android/vehicle/BaseVehicleScreen.kt:54:36 'fun registerListener(p0: CarUxRestrictionsManager.OnUxRestrictionsChangedListener!): Unit' is deprecated. Deprecated in Java.
+2026-12-08T03:17:22.0381401Z w: file:///home/runner/work/android/android/app/src/main/kotlin/io/homeassistant/companion/android/widgets/assist/AssistShortcutActivity.kt:31:13 'fun HomeAssistantAppTheme(content: ComposableFunction0<Unit>): Unit' is deprecated. Uses Material Design 2. Use HATheme (Material Design 3) instead. Kept until remaining call sites are migrated.
+2026-12-08T03:17:22.0389876Z w: file:///home/runner/work/android/android/app/src/main/kotlin/io/homeassistant/companion/android/widgets/assist/AssistShortcutView.kt:71:17 'fun TextField(value: String, onValueChange: (String) -> Unit, modifier: Modifier = ..., enabled: Boolean = ..., readOnly: Boolean = ..., textStyle: TextStyle = ..., label: ComposableFunction0<Unit>? = ..., placeholder: ComposableFunction0<Unit>? = ..., leadingIcon: ComposableFunction0<Unit>? = ..., trailingIcon: ComposableFunction0<Unit>? = ..., isError: Boolean = ..., visualTransformation: VisualTransformation = ..., keyboardOptions: KeyboardOptions = ..., keyboardActions: KeyboardActions = ..., singleLine: Boolean = ..., maxLines: Int = ..., minLines: Int = ..., interactionSource: MutableInteractionSource? = ..., shape: Shape = ..., colors: TextFieldColors = ...): Unit' is deprecated. Use the TextField(state: TextFieldState, ...) overload instead. To migrate: create a TextFieldState via rememberTextFieldState(initialText) in composition or TextFieldState(initialText) in a state holder; read text from state.text and update it programmatically via state.edit { ... } or state.setTextAndPlaceCursorAtEnd(text); observe text changes for side effects via snapshotFlow { state.text }.collect { ... }; and replace onValueChange input filtering with InputTransformation, visualTransformation with OutputTransformation (or SecureTextField for passwords), singleLine/maxLines/minLines with TextFieldLineLimits, and keyboardActions with KeyboardActionHandler. See https://developer.android.com/develop/ui/compose/text/migrate-state-based for full migration guidance.
+2026-12-08T03:17:25.2562705Z 
+2026-12-08T03:17:25.2590748Z > Task :wear:generateDebugAndroidTestLintModel
+2026-12-08T03:17:26.2571164Z > Task :wear:generateDebugLintReportModel
+2026-12-08T03:17:26.3573725Z > Task :wear:generateDebugUnitTestLintModel
+2026-12-08T03:17:28.6562661Z > Task :wear:lintAnalyzeDebugAndroidTest
+2026-12-08T03:17:32.6580150Z 
+2026-12-08T03:17:32.6610397Z > Task :common:lintReportDebug
+2026-12-08T03:17:32.6680764Z Lint found no new issues (and 10 errors and 4 hints filtered by baseline lint-baseline.xml)
+2026-12-08T03:17:32.6681272Z 
+2026-12-08T03:17:32.6681396Z > Task :common:lintDebug
+2026-12-08T03:17:32.6681723Z > Task :common:lint
+2026-12-08T03:17:32.6682025Z > Task :wear:lintAnalyzeDebugUnitTest
+2026-12-08T03:17:32.7570136Z > Task :automotive:compileFullDebugJavaWithJavac
+2026-12-08T03:17:32.7627348Z > Task :automotive:hiltCollectClassesFullDebug
+2026-12-08T03:17:32.7682344Z > Task :app:compileFullDebugJavaWithJavac
+2026-12-08T03:17:32.7704499Z > Task :app:hiltCollectClassesFullDebug
+2026-12-08T03:17:33.7580743Z > Task :automotive:hiltAggregateDepsFullDebug
+2026-12-08T03:17:33.9590800Z > Task :app:hiltAggregateDepsFullDebug FROM-CACHE
+2026-12-08T03:17:35.6584778Z > Task :app:generateFullDebugLintReportModel
+2026-12-08T03:17:36.1570910Z > Task :automotive:generateFullDebugLintReportModel
+2026-12-08T03:17:45.2564693Z > Task :app:hiltJavaCompileFullDebug
+2026-12-08T03:17:45.5580716Z > Task :app:bundleFullDebugClassesToCompileJar
+2026-12-08T03:17:45.7570195Z > Task :app:generateFullDebugAndroidTestLintModel
+2026-12-08T03:17:45.8580794Z > Task :app:generateFullDebugUnitTestLintModel
+2026-12-08T03:17:47.5580853Z > Task :automotive:hiltJavaCompileFullDebug
+2026-12-08T03:17:51.7570836Z > Task :app:lintAnalyzeFullDebugAndroidTest
+2026-12-08T03:17:52.1569285Z > Task :automotive:bundleFullDebugClassesToCompileJar
+2026-12-08T03:17:52.3621057Z > Task :automotive:generateFullDebugAndroidTestLintModel
+2026-12-08T03:17:52.4591296Z > Task :automotive:generateFullDebugUnitTestLintModel
+2026-12-08T03:18:02.6570721Z > Task :wear:lintAnalyzeDebug
+2026-12-08T03:18:05.6570680Z > Task :app:lintAnalyzeFullDebug
+2026-12-08T03:18:14.6562426Z > Task :automotive:lintAnalyzeFullDebugAndroidTest
+2026-12-08T03:18:15.3564008Z > Task :automotive:lintAnalyzeFullDebugUnitTest
+2026-12-08T03:18:15.5580287Z 
+2026-12-08T03:18:15.5610625Z > Task :wear:lintReportDebug
+2026-12-08T03:18:15.5640998Z Lint found no new issues (and 45 errors filtered by baseline lint-baseline.xml)
+2026-12-08T03:18:15.5700148Z 
+2026-12-08T03:18:15.5741555Z > Task :wear:lintDebug
+2026-12-08T03:18:15.5800608Z > Task :wear:lint
+2026-12-08T03:18:17.5581090Z > Task :app:lintAnalyzeFullDebugUnitTest
+2026-12-08T03:18:22.4564166Z > Task :automotive:lintAnalyzeFullDebug
+2026-12-08T03:19:28.9564774Z 
+2026-12-08T03:19:28.9565407Z > Task :app:lintReportFullDebug
+2026-12-08T03:19:28.9566274Z Wrote HTML report to file:///home/runner/work/android/android/app/build/reports/lint-results-fullDebug.html
+2026-12-08T03:19:28.9567282Z Wrote SARIF report to file:///home/runner/work/android/android/app/build/reports/lint-results-fullDebug.sarif
+2026-12-08T03:19:28.9568201Z Lint found 2 errors (and 105 errors and 13 hints filtered by baseline lint-baseline.xml)
+2026-12-08T03:19:28.9568827Z Lint found 2 errors. First failure:
+2026-12-08T03:19:28.9570066Z src/main/kotlin/io/homeassistant/companion/android/BaseActivity.kt:81: Error: The resource @anim/abc_slide_in_bottom is marked as private in androidx.appcompat:appcompat:1.8.0 [PrivateResource]
+2026-12-08T03:19:28.9571251Z             androidx.appcompat.R.anim.abc_slide_in_bottom,
+2026-12-08T03:19:28.9571733Z             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+2026-12-08T03:19:28.9572044Z 
+2026-12-08T03:19:28.9572618Z 
+2026-12-08T03:19:28.9572977Z > Task :app:lintFullDebug FAILED
+2026-12-08T03:19:28.9573755Z lint-baseline.xml: Hint: 105 errors and 13 hints were filtered out because they are listed in the baseline file, lint-baseline.xml [LintBaseline]
+2026-12-08T03:19:28.9575846Z src/main/kotlin/io/homeassistant/companion/android/BaseActivity.kt:81: Error: The resource @anim/abc_slide_in_bottom is marked as private in androidx.appcompat:appcompat:1.8.0 [PrivateResource]
+2026-12-08T03:19:28.9577067Z             androidx.appcompat.R.anim.abc_slide_in_bottom,
+2026-12-08T03:19:28.9577543Z             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+2026-12-08T03:19:28.9578635Z src/main/kotlin/io/homeassistant/companion/android/BaseActivity.kt:82: Error: The resource @anim/abc_slide_in_bottom is marked as private in androidx.appcompat:appcompat:1.8.0 [PrivateResource]
+2026-12-08T03:19:28.9579919Z             androidx.appcompat.R.anim.abc_slide_in_bottom,
+2026-12-08T03:19:28.9580393Z             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+2026-12-08T03:19:28.9580707Z 
+2026-12-08T03:19:28.9581350Z    Explanation for issues of type "PrivateResource":
+2026-12-08T03:19:28.9584560Z    Private resources should not be referenced; the may not be present
+2026-12-08T03:19:28.9586372Z    everywhere, and even where they are they may disappear without notice.
+2026-12-08T03:19:28.9587648Z 
+2026-12-08T03:19:28.9588221Z    To fix this, copy the resource into your own project instead.
+2026-12-08T03:19:28.9588780Z 
+2026-12-08T03:19:28.9589218Z 2 errors (and 105 errors, 13 hints filtered by baseline lint-baseline.xml)
+2026-12-08T03:19:35.5580175Z 
+2026-12-08T03:19:35.5585123Z > Task :automotive:lintReportFullDebug
+2026-12-08T03:19:35.5592410Z Wrote HTML report to file:///home/runner/work/android/android/automotive/build/reports/lint-results-fullDebug.html
+2026-12-08T03:19:35.5596533Z Wrote SARIF report to file:///home/runner/work/android/android/automotive/build/reports/lint-results-fullDebug.sarif
+2026-12-08T03:19:35.5605531Z Lint found 2 errors (and 186 errors and 13 hints filtered by baseline lint-baseline.xml)
+2026-12-08T03:19:35.5614891Z Lint found 2 errors. First failure:
+2026-12-08T03:19:35.5617622Z ../app/src/main/kotlin/io/homeassistant/companion/android/BaseActivity.kt:81: Error: The resource @anim/abc_slide_in_bottom is marked as private in androidx.appcompat:appcompat:1.8.0 [PrivateResource]
+2026-12-08T03:19:35.5620906Z             androidx.appcompat.R.anim.abc_slide_in_bottom,
+2026-12-08T03:19:35.5621478Z             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+2026-12-08T03:19:35.5621795Z 
+2026-12-08T03:19:35.5621950Z 
+2026-12-08T03:19:35.5622218Z > Task :automotive:lintFullDebug FAILED
+2026-12-08T03:19:35.5623090Z lint-baseline.xml: Hint: 186 errors and 13 hints were filtered out because they are listed in the baseline file, lint-baseline.xml [LintBaseline]
+2026-12-08T03:19:35.5624530Z ../app/src/main/kotlin/io/homeassistant/companion/android/BaseActivity.kt:81: Error: The resource @anim/abc_slide_in_bottom is marked as private in androidx.appcompat:appcompat:1.8.0 [PrivateResource]
+2026-12-08T03:19:35.5625653Z             androidx.appcompat.R.anim.abc_slide_in_bottom,
+2026-12-08T03:19:35.5626197Z             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+2026-12-08T03:19:35.5627273Z ../app/src/main/kotlin/io/homeassistant/companion/android/BaseActivity.kt:82: Error: The resource @anim/abc_slide_in_bottom is marked as private in androidx.appcompat:appcompat:1.8.0 [PrivateResource]
+2026-12-08T03:19:35.5628368Z             androidx.appcompat.R.anim.abc_slide_in_bottom,
+2026-12-08T03:19:35.5628948Z             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+2026-12-08T03:19:35.5629335Z 
+2026-12-08T03:19:35.5629794Z    Explanation for issues of type "PrivateResource":
+2026-12-08T03:19:35.5630497Z    Private resources should not be referenced; the may not be present
+2026-12-08T03:19:35.5631364Z    everywhere, and even where they are they may disappear without notice.
+2026-12-08T03:19:35.5631896Z 
+2026-12-08T03:19:35.5632238Z    To fix this, copy the resource into your own project instead.
+2026-12-08T03:19:35.5632716Z 
+2026-12-08T03:19:35.5633116Z 2 errors (and 186 errors, 13 hints filtered by baseline lint-baseline.xml)
+2026-12-08T03:19:35.6570253Z 
+2026-12-08T03:19:35.6571129Z gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1796699556817.json
+2026-12-08T03:19:35.6571933Z 
+2026-12-08T03:19:35.6572409Z FAILURE: Build completed with 2 failures.
+2026-12-08T03:19:35.6573134Z [Incubating] Problems report is available at: file:///home/runner/work/android/android/build/reports/problems/problems-report.html
+2026-12-08T03:19:35.6573963Z 
+2026-12-08T03:19:35.6574121Z 294 actionable tasks: 238 executed, 56 from cache
+2026-12-08T03:19:35.6574698Z 1: Task failed with an exception.
+2026-12-08T03:19:35.6575189Z -----------
+2026-12-08T03:19:35.6575568Z * What went wrong:
+2026-12-08T03:19:35.6576353Z Execution failed for task ':app:lintFullDebug' (registered by plugin 'com.android.internal.application').
+2026-12-08T03:19:35.6577151Z > Lint found errors in the project; aborting build.
+2026-12-08T03:19:35.6577655Z   
+2026-12-08T03:19:35.6578302Z   Fix the issues identified by lint, or add the issues to the lint baseline via `gradlew updateLintBaseline`.
+2026-12-08T03:19:35.6579173Z   For more details, see https://developer.android.com/studio/write/lint#snapshot
+2026-12-08T03:19:35.6579909Z   
+2026-12-08T03:19:35.6580660Z   lint-baseline.xml: Hint: 105 errors and 13 hints were filtered out because they are listed in the baseline file, lint-baseline.xml [LintBaseline]
+2026-12-08T03:19:35.6582131Z   src/main/kotlin/io/homeassistant/companion/android/BaseActivity.kt:81: Error: The resource @anim/abc_slide_in_bottom is marked as private in androidx.appcompat:appcompat:1.8.0 [PrivateResource]
+2026-12-08T03:19:35.6583786Z               androidx.appcompat.R.anim.abc_slide_in_bottom,
+2026-12-08T03:19:35.6584346Z               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+2026-12-08T03:19:35.6585451Z   src/main/kotlin/io/homeassistant/companion/android/BaseActivity.kt:82: Error: The resource @anim/abc_slide_in_bottom is marked as private in androidx.appcompat:appcompat:1.8.0 [PrivateResource]
+2026-12-08T03:19:35.6586581Z               androidx.appcompat.R.anim.abc_slide_in_bottom,
+2026-12-08T03:19:35.6587139Z               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+2026-12-08T03:19:35.6587612Z   
+2026-12-08T03:19:35.6588032Z      Explanation for issues of type "PrivateResource":
+2026-12-08T03:19:35.6588645Z      Private resources should not be referenced; the may not be present
+2026-12-08T03:19:35.6589838Z      everywhere, and even where they are they may disappear without notice.
+2026-12-08T03:19:35.6590414Z   
+2026-12-08T03:19:35.6590858Z      To fix this, copy the resource into your own project instead.
+2026-12-08T03:19:35.6591414Z   
+2026-12-08T03:19:35.6591908Z   2 errors (and 105 errors, 13 hints filtered by baseline lint-baseline.xml)
+2026-12-08T03:19:35.6592628Z 
+2026-12-08T03:19:35.6592862Z * Try:
+2026-12-08T03:19:35.6593292Z > Run with --stacktrace option to get the stack trace.
+2026-12-08T03:19:35.6593871Z > Run with --info or --debug option to get more log output.
+2026-12-08T03:19:35.6594568Z > Run with --scan to get full insights from a Build Scan (powered by Develocity).
+2026-12-08T03:19:35.6595218Z > Get more help at https://help.gradle.org.
+2026-12-08T03:19:35.6595740Z ==============================================================================
+2026-12-08T03:19:35.6596145Z 
+2026-12-08T03:19:35.6596397Z 2: Task failed with an exception.
+2026-12-08T03:19:35.6596837Z -----------
+2026-12-08T03:19:35.6597201Z * What went wrong:
+2026-12-08T03:19:35.6597911Z Execution failed for task ':automotive:lintFullDebug' (registered by plugin 'com.android.internal.application').
+2026-12-08T03:19:35.6598732Z > Lint found errors in the project; aborting build.
+2026-12-08T03:19:35.6599221Z   
+2026-12-08T03:19:35.6599962Z   Fix the issues identified by lint, or add the issues to the lint baseline via `gradlew updateLintBaseline`.
+2026-12-08T03:19:35.6600814Z   For more details, see https://developer.android.com/studio/write/lint#snapshot
+2026-12-08T03:19:35.6601672Z   
+2026-12-08T03:19:35.6602413Z   lint-baseline.xml: Hint: 186 errors and 13 hints were filtered out because they are listed in the baseline file, lint-baseline.xml [LintBaseline]
+2026-12-08T03:19:35.6603908Z   ../app/src/main/kotlin/io/homeassistant/companion/android/BaseActivity.kt:81: Error: The resource @anim/abc_slide_in_bottom is marked as private in androidx.appcompat:appcompat:1.8.0 [PrivateResource]
+2026-12-08T03:19:35.6605047Z               androidx.appcompat.R.anim.abc_slide_in_bottom,
+2026-12-08T03:19:35.6605591Z               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+2026-12-08T03:19:35.6606708Z   ../app/src/main/kotlin/io/homeassistant/companion/android/BaseActivity.kt:82: Error: The resource @anim/abc_slide_in_bottom is marked as private in androidx.appcompat:appcompat:1.8.0 [PrivateResource]
+2026-12-08T03:19:35.6607816Z               androidx.appcompat.R.anim.abc_slide_in_bottom,
+2026-12-08T03:19:35.6608341Z               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+2026-12-08T03:19:35.6608811Z   
+2026-12-08T03:19:35.6609206Z      Explanation for issues of type "PrivateResource":
+2026-12-08T03:19:35.6609950Z      Private resources should not be referenced; the may not be present
+2026-12-08T03:19:35.6610652Z      everywhere, and even where they are they may disappear without notice.
+2026-12-08T03:19:35.6611228Z   
+2026-12-08T03:19:35.6611680Z      To fix this, copy the resource into your own project instead.
+2026-12-08T03:19:35.6612204Z   
+2026-12-08T03:19:35.6612676Z   2 errors (and 186 errors, 13 hints filtered by baseline lint-baseline.xml)
+2026-12-08T03:19:35.6613161Z 
+2026-12-08T03:19:35.6613395Z * Try:
+2026-12-08T03:19:35.6614038Z > Run with --stacktrace option to get the stack trace.
+2026-12-08T03:19:35.6614620Z > Run with --info or --debug option to get more log output.
+2026-12-08T03:19:35.6615279Z > Run with --scan to get full insights from a Build Scan (powered by Develocity).
+2026-12-08T03:19:35.6615899Z > Get more help at https://help.gradle.org.
+2026-12-08T03:19:35.6616403Z ==============================================================================
+2026-12-08T03:19:35.6616809Z 
+2026-12-08T03:19:35.6617359Z BUILD FAILED in 7m 7s
+2026-12-08T03:19:35.7562390Z Configuration cache entry stored.
+2026-12-08T03:19:36.1632396Z ##[error]Process completed with exit code 1.
+2026-12-08T03:19:36.1725213Z ##[group]Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+2026-12-08T03:19:36.1725726Z with:
+2026-12-08T03:19:36.1725984Z   name: lint-reports
+2026-12-08T03:19:36.1726289Z   path: **/build/reports/lint-results-*.html
+2026-12-08T03:19:36.1726652Z   if-no-files-found: warn
+2026-12-08T03:19:36.1726943Z   compression-level: 6
+2026-12-08T03:19:36.1727215Z   overwrite: false
+2026-12-08T03:19:36.1727481Z   include-hidden-files: false
+2026-12-08T03:19:36.1727784Z   archive: true
+2026-12-08T03:19:36.1728023Z env:
+2026-12-08T03:19:36.1728379Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/25.0.5-2/x64
+2026-12-08T03:19:36.1733049Z ##[endgroup]
+2026-12-08T03:19:39.4068582Z ##[group]Run home-assistant/android/.github/actions/upload-sarif-results@2ec8f5f1b35ac5a4d8d0937b1db348e0e26e1f5d
+2026-12-08T03:19:39.4069031Z with:
+2026-12-08T03:19:39.4085477Z   category: Android Lint
+2026-12-08T03:19:39.4085712Z env:
+2026-12-08T03:19:39.4085986Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/25.0.5-2/x64
+2026-12-08T03:19:39.4086426Z   JAVA_HOME_25_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/25.0.5-2/x64
+2026-12-08T03:19:39.4089270Z ##[endgroup]
+2026-12-08T03:19:39.4115670Z ##[start-action display=Merge Android Lint report into one;id=__self_2.__run]
+2026-12-08T03:19:40.9158955Z ##[group]Run python3 ./.github/scripts/merge_sarif.py
+2026-12-08T03:19:40.9159618Z [36;1mpython3 ./.github/scripts/merge_sarif.py[0m
+2026-12-08T03:19:40.9247319Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-08T03:19:40.9247775Z env:
+2026-12-08T03:19:40.9248174Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/25.0.5-2/x64
+2026-12-08T03:19:40.9248812Z   JAVA_HOME_25_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/25.0.5-2/x64
+2026-12-08T03:19:40.9253050Z ##[endgroup]
+2026-12-08T03:19:41.0975012Z ##[end-action id=__self_2.__run;outcome=success;conclusion=success;duration_ms=1685]
+2026-12-08T03:19:41.0977610Z ##[start-action display=Upload SARIF results;id=__self_2.__actions_upload-artifact]
+2026-12-08T03:19:41.1545829Z ##[group]Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+2026-12-08T03:19:41.1546359Z with:
+2026-12-08T03:19:41.1546632Z   name: Android Lint_sarif_results
+2026-12-08T03:19:41.1546987Z   path: merged_results.sarif
+2026-12-08T03:19:41.1547323Z   if-no-files-found: warn
+2026-12-08T03:19:41.1547636Z   compression-level: 6
+2026-12-08T03:19:41.1555185Z ##[endgroup]
+2026-12-08T03:19:42.5556344Z ##[end-action id=__self_2.__actions_upload-artifact;outcome=success;conclusion=success;duration_ms=1457]
+2026-12-08T03:19:42.5562521Z ##[start-action display=Upload Android Lint reports (SARIF);id=__self_2.__github_codeql-action]
+2026-12-08T03:19:42.6122902Z ##[group]Run github/codeql-action/upload-sarif@915412ff23e8b7659517e607487dbeae018f2934
+2026-12-08T03:19:42.6123293Z with:
+2026-12-08T03:19:42.6123485Z   sarif_file: ./merged_results.sarif
+2026-12-08T03:19:42.6123743Z   category: Android Lint
+2026-12-08T03:19:42.6124001Z   checkout_path: /home/runner/work/android/android
+2026-12-08T03:19:42.6126123Z   token: ***
+2026-12-08T03:19:42.6130449Z ##[endgroup]
+2026-12-08T03:19:49.9474616Z ##[end-action id=__self_2.__github_codeql-action;outcome=success;conclusion=success;duration_ms=7391]
+2026-12-08T03:19:49.9562188Z ##[start-action display=Upload Android Lint reports (SARIF);id=__10aedcfe-bf76-4c21-b84e-4ead7ab079d2.__github_codeql-action]
+2026-12-08T03:19:50.2244459Z ##[end-action id=__10aedcfe-bf76-4c21-b84e-4ead7ab079d2.__github_codeql-action;outcome=success;conclusion=success;duration_ms=268]
+2026-12-08T03:19:50.2303661Z ##[start-action display=Setup Gradle;id=__79215988-3158-44be-a161-169fceb9e3de.__gradle_actions]
+2026-12-08T03:19:50.4926989Z ##[end-action id=__79215988-3158-44be-a161-169fceb9e3de.__gradle_actions;outcome=success;conclusion=success;duration_ms=262]
+2026-12-08T03:19:50.4929437Z ##[start-action display=Set up JDK 25;id=__79215988-3158-44be-a161-169fceb9e3de.__actions_setup-java]
+2026-12-08T03:19:50.5716380Z ##[end-action id=__79215988-3158-44be-a161-169fceb9e3de.__actions_setup-java;outcome=success;conclusion=success;duration_ms=78]
+2026-12-08T03:19:50.7202176Z Removing includeIf entries pointing to credentials config files
+2026-12-08T03:19:50.7207522Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-08T03:19:50.7275436Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-08T03:19:50.7683346Z Cleaning up orphan processes
+2026-12-08T03:19:50.8159080Z Terminate orphan process: pid (2483) (java)
+2026-12-08T03:19:50.8187895Z Terminate orphan process: pid (2656) (java)

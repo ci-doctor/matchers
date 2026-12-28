@@ -1,0 +1,195 @@
+﻿2026-12-08T02:58:00.2899476Z Current runner version: '2.338.2'
+2026-12-08T02:58:00.2916438Z ##[group]Runner Image Provisioner
+2026-12-08T02:58:00.2917102Z Hosted Compute Agent
+2026-12-08T02:58:00.2917568Z Version: 20261111.635
+2026-12-08T02:58:00.2918000Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-08T02:58:00.2918546Z Build Date: 2026-11-11T01:49:01Z
+2026-12-08T02:58:00.2919016Z Worker ID: {21ec99ad-9e59-4e05-8b9b-7b2bdb9707cf}
+2026-12-08T02:58:00.2919511Z Region: us-west-2
+2026-12-08T02:58:03.5712044Z ##[group]Run actions/checkout@v7
+2026-12-08T02:58:03.5712506Z with:
+2026-12-08T02:58:03.5712810Z   repository: attakei-lab/bulma-themes
+2026-12-08T02:58:03.5714587Z   token: ***
+2026-12-08T02:58:03.5715182Z   ssh-strict: true
+2026-12-08T02:58:03.5715415Z   ssh-user: git
+2026-12-08T02:58:03.5718432Z ##[endgroup]
+2026-12-08T02:58:07.0225271Z ##[group]Run atsphinx/.github/actions/setup-aqua@main
+2026-12-08T02:58:07.0225601Z with:
+2026-12-08T02:58:07.0225842Z   aqua_config_path: ./aqua.yaml
+2026-12-08T02:58:07.0226218Z   aqua_version: v2.55.0
+2026-12-08T02:58:07.0226522Z ##[endgroup]
+2026-12-08T02:58:07.0271112Z ##[start-action display=Run actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830;id=__atsphinx__github.__actions_cache]
+2026-12-08T02:58:07.0787441Z ##[group]Run actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830
+2026-12-08T02:58:07.0787800Z with:
+2026-12-08T02:58:07.0788065Z   path: ~/.local/share/aquaproj-aqua
+2026-12-08T02:58:07.0788511Z   key: v2-aqua-installer-Linux-X64-00000000000000000000000000000000
+2026-12-08T02:58:07.0789034Z   restore-keys: v2-aqua-installer-Linux-X64-
+
+2026-12-08T02:58:07.0790472Z ##[endgroup]
+2026-12-08T02:58:14.7448893Z ##[end-action id=__atsphinx__github.__actions_cache;outcome=success;conclusion=success;duration_ms=7717]
+2026-12-08T02:58:14.7456701Z ##[start-action display=Run aquaproj/aqua-installer@a0f344b9b469334c1b4341f706abbd9ef1b99ca1;id=__atsphinx__github.__aquaproj_aqua-installer]
+2026-12-08T02:58:14.7528782Z ##[group]Run aquaproj/aqua-installer@a0f344b9b469334c1b4341f706abbd9ef1b99ca1
+2026-12-08T02:58:14.7529152Z with:
+2026-12-08T02:58:14.7529354Z   aqua_version: v2.55.0
+2026-12-08T02:58:14.7531202Z   github_token: ***
+2026-12-08T02:58:14.7531427Z   enable_aqua_install: true
+2026-12-08T02:58:14.7531703Z   aqua_opts: -l
+2026-12-08T02:58:14.7532684Z ##[endgroup]
+2026-12-08T02:58:14.7540976Z ##[start-action display=Run echo "::error ::aqua_version is required. https://github.com/aquaproj/aqua-installer";id=__atsphinx__github.__aquaproj_aqua-installer.__run]
+2026-12-08T02:58:14.7555663Z ##[end-action id=__atsphinx__github.__aquaproj_aqua-installer.__run;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-12-08T02:58:14.7558059Z ##[start-action display=Run echo "${AQUA_ROOT_DIR:-${XDG_DATA_HOME:-$HOME/.local/share}/aquaproj-aqua}/bin" >> $GITHUB_PATH;id=__atsphinx__github.__aquaproj_aqua-installer.__run_2]
+2026-12-08T02:58:14.7590030Z ##[group]Run echo "${AQUA_ROOT_DIR:-${XDG_DATA_HOME:-$HOME/.local/share}/aquaproj-aqua}/bin" >> $GITHUB_PATH
+2026-12-08T02:58:14.7590721Z [36;1mecho "${AQUA_ROOT_DIR:-${XDG_DATA_HOME:-$HOME/.local/share}/aquaproj-aqua}/bin" >> $GITHUB_PATH[0m
+2026-12-08T02:58:14.7613777Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-08T02:58:14.7614278Z env:
+2026-12-08T02:58:14.7614620Z   AQUA_CONFIG: ./aqua.yaml
+2026-12-08T02:58:14.7615159Z ##[endgroup]
+2026-12-08T02:58:14.7679349Z ##[end-action id=__atsphinx__github.__aquaproj_aqua-installer.__run_2;outcome=success;conclusion=success;duration_ms=12]
+2026-12-08T02:58:14.7681803Z ##[start-action display=Run echo "${AQUA_ROOT_DIR:-$HOME/AppData/Local/aquaproj-aqua}/bin" >> $GITHUB_PATH;id=__atsphinx__github.__aquaproj_aqua-installer.__run_3]
+2026-12-08T02:58:14.7685964Z ##[end-action id=__atsphinx__github.__aquaproj_aqua-installer.__run_3;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-12-08T02:58:14.7688355Z ##[start-action display=Run $(if($env:AQUA_ROOT_DIR) {echo $env:AQUA_ROOT_DIR} else {echo "$HOME/AppData/Local/aquaproj-aqua/bin"}) | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append;id=__atsphinx__github.__aquaproj_aqua-installer.__run_4]
+2026-12-08T02:58:14.7692264Z ##[end-action id=__atsphinx__github.__aquaproj_aqua-installer.__run_4;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-12-08T02:58:14.7694987Z ##[start-action display=Run if [ "${SKIP_INSTALL_AQUA:-}" = true %5D && command -v aqua >/dev/null%3B then;id=__atsphinx__github.__aquaproj_aqua-installer.__run_5]
+2026-12-08T02:58:14.7711687Z ##[group]Run if [ "${SKIP_INSTALL_AQUA:-}" = true ] && command -v aqua >/dev/null; then
+2026-12-08T02:58:14.7712170Z [36;1mif [ "${SKIP_INSTALL_AQUA:-}" = true ] && command -v aqua >/dev/null; then[0m
+2026-12-08T02:58:14.7712562Z [36;1m  echo "[INFO] Installing aqua is skipped" >&2[0m
+2026-12-08T02:58:14.7712888Z [36;1m  exit 0[0m
+2026-12-08T02:58:14.7713108Z [36;1mfi[0m
+2026-12-08T02:58:14.7713385Z [36;1m"${GITHUB_ACTION_PATH}/aqua-installer" -v "$AQUA_VERSION"[0m
+2026-12-08T02:58:14.7733813Z ##[endgroup]
+2026-12-08T02:58:15.1760253Z 100  8.55M 100  8.55M   0      0 22.18M      0                              0
+2026-12-08T02:58:15.1760748Z 100  8.55M 100  8.55M   0      0 22.18M      0                              0
+2026-12-08T02:58:15.1761237Z 100  8.55M 100  8.55M   0      0 22.18M      0                              0
+2026-12-08T02:58:15.1780837Z [INFO] Verifying checksum of aqua v2.55.1 ...
+2026-12-08T02:58:15.1871195Z aqua_linux_amd64.tar.gz: OK
+2026-12-08T02:58:15.2793608Z [INFO] /tmp/tmp.31VK5hAnv0/aqua update-aqua v2.55.0
+2026-12-08T02:58:15.2848366Z [INFO] aqua is installed into /home/runner/.local/share/aquaproj-aqua/bin/aqua
+2026-12-08T02:58:15.2848635Z 
+2026-12-08T02:58:15.2849026Z ===============================================================
+2026-12-08T02:58:15.2849530Z [INFO] Please add the path to the environment variable "PATH"
+2026-12-08T02:58:15.2850104Z [INFO] export PATH=${AQUA_ROOT_DIR:-${XDG_DATA_HOME:-$HOME/.local/share}/aquaproj-aqua}/bin:$PATH
+2026-12-08T02:58:15.2850642Z ===============================================================
+2026-12-08T02:58:15.2850878Z 
+2026-12-08T02:58:15.2889120Z aqua version 2.55.0
+2026-12-08T02:58:15.2954521Z ##[end-action id=__atsphinx__github.__aquaproj_aqua-installer.__run_5;outcome=success;conclusion=success;duration_ms=525]
+2026-12-08T02:58:15.2957314Z ##[start-action display=Run aqua policy allow;id=__atsphinx__github.__aquaproj_aqua-installer.__run_6]
+2026-12-08T02:58:15.2961288Z ##[end-action id=__atsphinx__github.__aquaproj_aqua-installer.__run_6;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-12-08T02:58:15.2963468Z ##[start-action display=Run aqua policy allow "$POLICY_FILE";id=__atsphinx__github.__aquaproj_aqua-installer.__run_7]
+2026-12-08T02:58:15.2968183Z ##[end-action id=__atsphinx__github.__aquaproj_aqua-installer.__run_7;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-12-08T02:58:15.2970473Z ##[start-action display=Run aqua i $AQUA_OPTS;id=__atsphinx__github.__aquaproj_aqua-installer.__run_8]
+2026-12-08T02:58:15.2988341Z ##[group]Run aqua i $AQUA_OPTS
+2026-12-08T02:58:15.2988646Z [36;1maqua i $AQUA_OPTS[0m
+2026-12-08T02:58:15.3003130Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-08T02:58:15.3003474Z env:
+2026-12-08T02:58:15.3003702Z   AQUA_CONFIG: ./aqua.yaml
+2026-12-08T02:58:15.3003972Z   AQUA_OPTS: -l
+2026-12-08T02:58:15.3006253Z   GITHUB_TOKEN: ***
+2026-12-08T02:58:15.3006507Z ##[endgroup]
+2026-12-08T02:58:15.3486247Z ##[end-action id=__atsphinx__github.__aquaproj_aqua-installer.__run_8;outcome=success;conclusion=success;duration_ms=51]
+2026-12-08T02:58:15.3495531Z ##[end-action id=__atsphinx__github.__aquaproj_aqua-installer;outcome=success;conclusion=success;duration_ms=603]
+2026-12-08T02:58:15.3518626Z ##[group]Run bun install
+2026-12-08T02:58:15.3518879Z [36;1mbun install[0m
+2026-12-08T02:58:15.3532666Z shell: /usr/bin/bash -e {0}
+2026-12-08T02:58:15.3532955Z ##[endgroup]
+2026-12-08T02:58:15.3659835Z bun install v1.4.5 (a7733435c)
+2026-12-08T02:58:15.8313622Z 
+2026-12-08T02:58:15.8314336Z + @biomejs/biome@2.5.0
+2026-12-08T02:58:15.8314857Z + @types/bun@1.3.14
+2026-12-08T02:58:15.8315300Z + stylelint@18.2.0
+2026-12-08T02:58:15.8315663Z + stylelint-config-standard-scss@17.0.0
+2026-12-08T02:58:15.8316047Z + stylelint-scss@7.2.0
+2026-12-08T02:58:15.8316353Z + typescript@5.9.3
+2026-12-08T02:58:15.8316534Z 
+2026-12-08T02:58:15.8316661Z 230 packages installed [466.00ms]
+2026-12-08T02:58:15.8368341Z ##[group]Run lefthook run pre-commit --all-files
+2026-12-08T02:58:15.8368718Z [36;1mlefthook run pre-commit --all-files[0m
+2026-12-08T02:58:15.8386557Z shell: /usr/bin/bash -e {0}
+2026-12-08T02:58:15.8386860Z ##[endgroup]
+2026-12-08T02:58:15.8561654Z [38;2;56;56;56m╭─────────────────────────────────────────╮[m
+2026-12-08T02:58:15.8562392Z [38;2;56;56;56m│[m 🥊 lefthook  v2.2.4   hook:  [1mpre-commit[m [38;2;56;56;56m│[m
+2026-12-08T02:58:15.8563101Z [38;2;56;56;56m╰─────────────────────────────────────────╯[m
+2026-12-08T02:58:15.8645671Z sync hooks: ✔️(pre-commit)
+2026-12-08T02:58:15.8885729Z ┃  Oxfmt ❯ 
+2026-12-08T02:58:15.8896234Z Finished in 1ms on 10 files using 4 threads.
+2026-12-08T02:58:15.8896714Z 
+2026-12-08T02:58:16.4500982Z ┃  actionlint ❯ 
+2026-12-08T02:58:16.4501261Z 
+2026-12-08T02:58:18.0404817Z ┃  Biome ❯ 
+2026-12-08T02:58:18.0405475Z Checked 5 files in 12ms. No fixes applied.
+2026-12-08T02:58:18.0406001Z 
+2026-12-08T02:58:18.9062917Z ┃  Stylelint ❯ 
+2026-12-08T02:58:18.9063359Z 
+2026-12-08T02:58:18.9063474Z apps/website/assets/custom.css
+2026-12-08T02:58:18.9064132Z   1:1  ✖  Unknown rule declaration-block-single-line-max-declarations  declaration-block-single-line-max-declarations
+2026-12-08T02:58:18.9064524Z 
+2026-12-08T02:58:18.9064622Z packages/themes/entry.scss
+2026-12-08T02:58:18.9065308Z   1:1  ✖  Unknown rule declaration-block-single-line-max-declarations  declaration-block-single-line-max-declarations
+2026-12-08T02:58:18.9065673Z 
+2026-12-08T02:58:18.9065825Z packages/themes/src/attakei/_variables.scss
+2026-12-08T02:58:18.9066503Z   1:1  ✖  Unknown rule declaration-block-single-line-max-declarations  declaration-block-single-line-max-declarations
+2026-12-08T02:58:18.9066892Z 
+2026-12-08T02:58:18.9067031Z packages/themes/src/brite/_variables.scss
+2026-12-08T02:58:18.9067552Z   1:1  ✖  Unknown rule declaration-block-single-line-max-declarations  declaration-block-single-line-max-declarations
+2026-12-08T02:58:18.9067917Z 
+2026-12-08T02:58:18.9068044Z packages/themes/src/cosmo/_variables.scss
+2026-12-08T02:58:18.9068586Z   1:1  ✖  Unknown rule declaration-block-single-line-max-declarations  declaration-block-single-line-max-declarations
+2026-12-08T02:58:18.9068964Z 
+2026-12-08T02:58:18.9069077Z packages/themes/src/lumen/_variables.scss
+2026-12-08T02:58:18.9069601Z   1:1  ✖  Unknown rule declaration-block-single-line-max-declarations  declaration-block-single-line-max-declarations
+2026-12-08T02:58:18.9069962Z 
+2026-12-08T02:58:18.9070060Z packages/themes/src/pulse/_variables.scss
+2026-12-08T02:58:18.9070629Z   1:1  ✖  Unknown rule declaration-block-single-line-max-declarations  declaration-block-single-line-max-declarations
+2026-12-08T02:58:18.9071494Z 
+2026-12-08T02:58:18.9071634Z packages/themes/src/sandstone/_variables.scss
+2026-12-08T02:58:18.9072141Z   1:1  ✖  Unknown rule declaration-block-single-line-max-declarations  declaration-block-single-line-max-declarations
+2026-12-08T02:58:18.9072520Z 
+2026-12-08T02:58:18.9072662Z packages/themes/src/solarized/_variables.scss
+2026-12-08T02:58:18.9073172Z   1:1  ✖  Unknown rule declaration-block-single-line-max-declarations  declaration-block-single-line-max-declarations
+2026-12-08T02:58:18.9073556Z 
+2026-12-08T02:58:18.9073667Z packages/themes/src/united/_variables.scss
+2026-12-08T02:58:18.9074161Z   1:1  ✖  Unknown rule declaration-block-single-line-max-declarations  declaration-block-single-line-max-declarations
+2026-12-08T02:58:18.9074523Z 
+2026-12-08T02:58:18.9074653Z packages/themes/src/yeti/_variables.scss
+2026-12-08T02:58:18.9075322Z   1:1  ✖  Unknown rule declaration-block-single-line-max-declarations  declaration-block-single-line-max-declarations
+2026-12-08T02:58:18.9075690Z 
+2026-12-08T02:58:18.9075822Z ✖ 11 problems (11 errors, 0 warnings)
+2026-12-08T02:58:18.9076019Z 
+2026-12-08T02:58:18.9076151Z error: "stylelint" exited with code 2
+2026-12-08T02:58:18.9076296Z 
+2026-12-08T02:58:18.9076402Z exit status 2
+2026-12-08T02:58:22.0173360Z ┃  yamllint ❯ 
+2026-12-08T02:58:22.0173550Z 
+2026-12-08T02:58:22.0209349Z [38;2;56;56;56m  ────────────────────────────────────[m
+2026-12-08T02:58:22.0209782Z summary: (done in 6.16 seconds)
+2026-12-08T02:58:22.0210120Z ✔️ Oxfmt (0.02 seconds)
+2026-12-08T02:58:22.0210395Z ✔️ actionlint (0.57 seconds)
+2026-12-08T02:58:22.0210659Z ✔️ Biome (2.17 seconds)
+2026-12-08T02:58:22.0210923Z ✔️ yamllint (6.15 seconds)
+2026-12-08T02:58:22.0211241Z 🥊 Stylelint (3.04 seconds)
+2026-12-08T02:58:22.0230768Z ##[error]Process completed with exit code 1.
+2026-12-08T02:58:22.0311752Z Post job cleanup.
+2026-12-08T02:58:22.0316137Z ##[start-action display=Run actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830;id=__a80c1b96-52a8-477a-b753-9904da02909d.__actions_cache]
+2026-12-08T02:58:22.0318555Z ##[end-action id=__a80c1b96-52a8-477a-b753-9904da02909d.__actions_cache;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-12-08T02:58:22.0374156Z Post job cleanup.
+2026-12-08T02:58:22.1093792Z [command]/usr/bin/git version
+2026-12-08T02:58:22.1114067Z git version 2.56.1
+2026-12-08T02:58:22.1138740Z Temporarily overriding HOME='/home/runner/work/_temp/146460a0-2abe-4478-8871-ff7ba1190166' before making global git config changes
+2026-12-08T02:58:22.1139770Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-08T02:58:22.1140718Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/bulma-themes/bulma-themes
+2026-12-08T02:58:22.1164526Z Removing SSH command configuration
+2026-12-08T02:58:22.1169402Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-08T02:58:22.1194302Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-08T02:58:22.1388888Z Removing HTTP extra header
+2026-12-08T02:58:22.1389667Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-08T02:58:22.1409992Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-08T02:58:22.1620976Z Removing includeIf entries pointing to credentials config files
+2026-12-08T02:58:22.1624904Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-08T02:58:22.1639575Z includeif.gitdir:/home/runner/work/bulma-themes/bulma-themes/.git.path
+2026-12-08T02:58:22.1640353Z includeif.gitdir:/home/runner/work/bulma-themes/bulma-themes/.git/worktrees/*.path
+2026-12-08T02:58:22.1641350Z includeif.gitdir:/github/workspace/.git.path
+2026-12-08T02:58:22.1812621Z /github/runner_temp/git-credentials-89811439-1721-45cd-a93d-172bc855e702.config
+2026-12-08T02:58:22.1817673Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-89811439\-1721\-45cd\-a93d\-172bc855e702\.config
+2026-12-08T02:58:22.1841688Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-08T02:58:22.2009808Z Removing credentials config '/home/runner/work/_temp/git-credentials-89811439-1721-45cd-a93d-172bc855e702.config'
+2026-12-08T02:58:22.2112994Z Cleaning up orphan processes
+2026-12-08T02:58:22.2344474Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

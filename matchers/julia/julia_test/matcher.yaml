@@ -1,0 +1,19 @@
+schema: 1
+id: julia_test
+description: >-
+  Julia's Test stdlib - each `Test Failed at file.jl:12` or `Error During Test`, with the
+  expression, what it evaluated to or the exception, then the Test Summary table by test set.
+tags: [julia, test]
+variants:
+  test:
+    match: {regex: '(^|: )(Log )?(Test Failed|Error During Test|Unexpected Pass) at \S+:\d+$'}
+    window:
+      while: {regex: '^\s|^Stacktrace:|^end$'}
+      max_lines: 25  # past the first frames a stack is Test and package internals
+      condense: {regex: '(Test Failed|Error During Test) at |^\s*(Expression|Evaluated|Expected|Thrown|Got exception)|Error: |test/\S+\.jl:\d+'}
+  summary:
+    match: {regex: '^Test Summary: .*\| .*(Fail|Error)\b'}
+    window:
+      while: {regex: ' \| |^Test Summary: |^ERROR: LoadError: Some tests did not pass: |^RNG of the outermost'}
+      max_lines: 100
+      condense: {regex: 'Test Summary: |Some tests did not pass'}

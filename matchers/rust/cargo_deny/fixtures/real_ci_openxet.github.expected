@@ -1,0 +1,89 @@
+… [145 lines elided] …
+error[vulnerability]: `libsqlite3-sys` via C SQLite CVE-2026-119375
+    ┌─ /github/workspace/Cargo.lock:238:1
+    │
+238 │ libsqlite3-sys 0.30.1 registry+https://github.com/rust-lang/crates.io-index
+    │ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ security vulnerability detected
+    │
+    ├ ID: RUSTSEC-2026-0459
+    ├ Advisory: https://rustsec.org/advisories/RUSTSEC-2026-0459
+    ├ SQLite versions before 3.54.0 can return uninitialized page-cache memory when a process opens a database file together with a sibling write-ahead-log (`-wal`) file whose page size differs from the database's. A crafted pair of files can make ordinary queries return stale bytes from the process's memory. The attack vector is local and needs the victim to open the files.
+      As `libsqlite3-sys` bundles SQLite when it is built from its bundled source (the `bundled` feature, which `rusqlite`'s `bundled` feature enables), it is susceptible to the vulnerability. The releases `0.6.0` to `0.38.2` bundle SQLite `3.13.0` to `3.53.2` and are affected; the earlier releases contain no SQLite source. `libsqlite3-sys` was updated to bundle the patched version of SQLite in `0.39.0` (SQLite `3.54.0`) and `0.39.1` (SQLite `3.54.1`), released with [`rusqlite` 0.41](https://github.com/rusqlite/rusqlite/releases/tag/v0.41.0). `libsqlite3-sys` `0.39` declares Rust 1.88 and `rusqlite` `0.41` declares Rust 1.89.
+      Only a process that opens a database file, with its `-wal`, that a less trusted party could have written is exposed. A build that links a system SQLite instead of the bundled source is not affected by the copy in this crate; its exposure is that of the system library's version. The `bundled-sqlcipher` feature builds SQLCipher instead of SQLite; in `0.39.0` and `0.39.1` it depends on `sqlcipher-src =419.0.6`, which bundles SQLite `3.53.4` and is affected.
+    ├ Announcement: https://nvd.nist.gov/vuln/detail/CVE-2026-119375
+    ├ 1 dependent has version requirements that preclude updating:
+    ├ sqlx-sqlite = 0.9.0
+    ├   - libsqlite3-sys = '>=0.30.1, <0.38.0'
+    ├ libsqlite3-sys v0.30.1
+… [24 lines elided] …
+error[unmaintained]: humantime is unmaintained
+    ┌─ /github/workspace/Cargo.lock:193:1
+    │
+193 │ humantime 2.4.0 registry+https://github.com/rust-lang/crates.io-index
+    │ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ unmaintained advisory detected
+    │
+    ├ ID: RUSTSEC-2026-0542
+    ├ Advisory: https://rustsec.org/advisories/RUSTSEC-2026-0542
+    ├ Because chrono is now unmaintained and humantime wraps chrono, it is also unmaintained; all
+      versions are affected.
+    ├ Announcement: https://github.com/chronotope/chrono/issues/1768
+    ├ Solution: No safe upgrade is available!
+    ├ humantime v2.4.0
+… [43 lines elided] …
+error[vulnerability]: Stack overflow in `Url::origin()` on nested `blob:` URLs
+    ┌─ /github/workspace/Cargo.lock:445:1
+    │
+445 │ url 2.5.8 registry+https://github.com/rust-lang/crates.io-index
+    │ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ security vulnerability detected
+    │
+    ├ ID: RUSTSEC-2026-0592
+    ├ Advisory: https://rustsec.org/advisories/RUSTSEC-2026-0592
+    ├ In `url` 2.5.8 and earlier, `Url::origin()` handled a `blob:` URL by parsing its path as another URL and calling itself on the result. It did so regardless of the inner URL's scheme, `blob` included. Each `blob:` prefix cost one stack frame, with no limit on nesting depth. `Url::parse()` accepts a URL with 10,000 `blob:` prefixes followed by `https://example.com/` (50,020 bytes in total); calling `Url::origin()` on it overflowed the default 2 MiB stack of a spawned thread.
+      A stack overflow aborts the whole process, and `catch_unwind()` does not catch it. One such URL crashes any program that calls `Url::origin()` on untrusted input. `url::quirks::origin()` also calls `Url::origin()`. For example, Servo's `URL.origin` DOM getter calls `url::quirks::origin()`, so a script on a page can trigger the overflow.
+      `url` 2.5.9 follows the URL Standard: `Url::origin()` takes the origin of the inner URL only when its scheme is `http`, `https`, or `file`, returns an opaque origin otherwise, and never calls itself. A `blob:` URL with another inner scheme that previously produced a tuple origin, such as `blob:ws://...` or `blob:blob:https://...`, now returns an opaque origin.
+    ├ Announcement: https://github.com/servo/rust-url/pull/1186
+    ├ Solution: Upgrade to >=2.5.9 (try `cargo update -p url`)
+    ├ url v2.5.8
+… [77 lines elided] …
+error[vulnerability]: Scalar Multiplication Arithmetic Bug in AVX-512 Backend
+   ┌─ /github/workspace/Cargo.lock:88:1
+   │
+88 │ curve25519-dalek 5.0.0 registry+https://github.com/rust-lang/crates.io-index
+   │ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ security vulnerability detected
+   │
+   ├ ID: RUSTSEC-2026-0620
+   ├ Advisory: https://rustsec.org/advisories/RUSTSEC-2026-0620
+   ├ ## Summary
+     Any user using the AVX-512 backend of `curve25519-dalek` could have produced incorrect outputs on computations involving a scalar multiplication on an attacker-chosen Edwards or Ristretto point. This affects all versions of `curve25519-dalek` in the range `1.1.0–5.0.0`, inclusive. No other backends are affected: `serial`, `fiat`, and `simd` (AVX2) are all fine.
+     ## Who Is Affected
+     Anyone who used `curve25519-dalek` with the AVX-512 backend. Here is how that would happen, based on crate version:
+     |Version|How AVX-512 backend is enabled|
+     |-------|----------------------|
+     |`5.0.0` | The crate must be compiled with `--cfg curve25519_dalek_backend="avx512"` or built with `target_feature=+avx512ifma,+avx512vl` (or `-C target-cpu=native` on an AVX-512 target) on `rustc` ≥ 1.89 or nightly. In addition, the CPU it's being run on must have those features (runtime selection) |
+     |`4.2.0–5.0.0-rc.1` | The crate must be compiled with `--cfg curve25519_dalek_backend="unstable_avx512"` on nightly. |
+     |`4.0.0–4.1.3` | The crate must be compiled with nightly and the CPU it's being run on must have `avx512ifma` and `avx512vl` (i.e., runtime backend selection). |
+     |`1.1.0–3.2.1` | The nightly-only `simd_backend` feature must be set and the build must have `target_feature=+avx512ifma` |
+     ## Impact
+     On the AVX-512 backend, Edwards or Ristretto computations including scalar multiplication with an attacker-chosen point could be made to be incorrect. No other backends are affected. x-only multiplication used in `x25519-dalek` is unaffected. `ed25519-dalek` _may_ be affected, though, in the worst case, a valid signature under an attacker-chosen public key would appear as invalid.
+     ## Workaround
+     The workaround depends on the version you're using:
+     |Version|Workaround|
+     |-------|----------|
+     |`5.0.0` | Do not compile with `--cfg curve25519_dalek_backend="avx512"` and do not build with `target_feature=+avx512ifma,+avx512vl` or `-C target-cpu=native` on an AVX-512 target. You can set `--cfg curve25519_dalek_backend="simd"` instead. |
+     |`4.2.0–5.0.0-rc.1` | Do not set `--cfg curve25519_dalek_backend="unstable_avx512"`. Or compile on stable. |
+     |`4.0.0–4.1.3` | Override the backend to `--cfg curve25519_dalek_backend="serial"`, or compile on stable. |
+     |`1.1.0–3.2.1` | Do not set the `simd_backend` feature. Or do not set `target_feature=+avx512ifma` or `-C target-cpu=native` on an AVX-512 target in the build. |
+     ## More Details
+     A more complete writeup can be found at https://github.com/dalek-cryptography/curve25519-dalek/issues/934
+   ├ Announcement: https://github.com/dalek-cryptography/curve25519-dalek/issues/934
+   ├ Solution: Upgrade to >=5.1.0 (try `cargo update -p curve25519-dalek`)
+   ├ curve25519-dalek v5.0.0
+… [16 lines elided] …
+error[yanked]: detected yanked crate (try `cargo update -p pin-project-lite`)
+    ┌─ /github/workspace/Cargo.lock:307:1
+    │
+307 │ pin-project-lite 0.2.17 registry+https://github.com/rust-lang/crates.io-index
+    │ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ yanked version
+    │
+    ├ pin-project-lite v0.2.17
+… [36 lines elided] …

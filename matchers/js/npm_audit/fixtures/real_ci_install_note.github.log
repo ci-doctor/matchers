@@ -1,0 +1,185 @@
+﻿2026-12-23T19:09:14.9242280Z Current runner version: '2.338.2'
+2026-12-23T19:09:14.9260770Z ##[group]Runner Image Provisioner
+2026-12-23T19:09:14.9261390Z Hosted Compute Agent
+2026-12-23T19:09:14.9261910Z Version: 20261207.648
+2026-12-23T19:09:14.9262410Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+2026-12-23T19:09:14.9262990Z Build Date: 2026-12-07T12:11:09Z
+2026-12-23T19:09:14.9263440Z Worker ID: {ca279d84-5704-4fdb-a306-cb76500ad339}
+2026-12-23T19:09:14.9263940Z Region: westus
+2026-12-23T19:09:20.1045000Z ##[group]Setting up auth for fetching submodules
+2026-12-23T19:09:20.1046800Z [command]/opt/homebrew/bin/git config --file /Users/runner/work/_temp/git-credentials-ca116bb6-a594-46c0-a207-046ad0c5a449.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-23T19:09:20.1141220Z [command]/opt/homebrew/bin/git config --global include.path /Users/runner/work/_temp/git-credentials-ca116bb6-a594-46c0-a207-046ad0c5a449.config
+2026-12-23T19:09:20.1237830Z [command]/opt/homebrew/bin/git config --global --unset-all url.https://github.com/.insteadOf
+2026-12-23T19:09:20.1333060Z [command]/opt/homebrew/bin/git config --global --add url.https://github.com/.insteadOf git@github.com:
+2026-12-23T19:09:20.1417880Z [command]/opt/homebrew/bin/git config --global --add url.https://github.com/.insteadOf user@example.com:
+2026-12-23T19:09:20.1510410Z ##[endgroup]
+2026-12-23T19:09:20.1511810Z ##[group]Fetching submodules
+2026-12-23T19:09:20.1513960Z [command]/opt/homebrew/bin/git submodule sync --recursive
+2026-12-23T19:09:20.2864890Z [command]/opt/homebrew/bin/git -c protocol.version=2 submodule update --init --force --depth=1 --recursive
+2026-12-23T19:09:20.4467180Z Submodule 'test/fixtures/cache-tests' (https://github.com/http-tests/cache-tests) registered for path 'test/fixtures/cache-tests'
+2026-12-23T19:09:20.4486270Z Submodule 'test/web-platform-tests/wpt' (https://github.com/web-platform-tests/wpt.git) registered for path 'test/web-platform-tests/wpt'
+2026-12-23T19:09:20.4691950Z Cloning into '/Users/runner/work/undici/undici/test/fixtures/cache-tests'...
+2026-12-23T19:09:21.8828890Z Cloning into '/Users/runner/work/undici/undici/test/web-platform-tests/wpt'...
+2026-12-23T19:09:38.4630970Z From https://github.com/http-tests/cache-tests
+2026-12-23T19:09:38.4664270Z  * branch            1000acb7071ed401a654160f13d27c2a8a0139cc -> FETCH_HEAD
+2026-12-23T19:09:38.5472310Z Submodule path 'test/fixtures/cache-tests': checked out '1000acb7071ed401a654160f13d27c2a8a0139cc'
+2026-12-23T19:09:43.8916520Z From https://github.com/web-platform-tests/wpt
+2026-12-23T19:09:43.9024410Z  * branch                250a471e25c3d6f977f6117d65f1852216118e63 -> FETCH_HEAD
+2026-12-23T19:10:16.3663320Z Submodule path 'test/web-platform-tests/wpt': checked out '250a471e25c3d6f977f6117d65f1852216118e63'
+2026-12-23T19:10:16.4435640Z [command]/opt/homebrew/bin/git submodule foreach --recursive git config --local gc.auto 0
+2026-12-23T19:10:16.5875700Z Entering 'test/fixtures/cache-tests'
+2026-12-23T19:10:16.6243510Z Entering 'test/web-platform-tests/wpt'
+2026-12-23T19:10:16.6575450Z ##[endgroup]
+2026-12-23T19:10:16.6711710Z [command]/opt/homebrew/bin/git log -1 --format=%H
+2026-12-23T19:10:16.6798360Z 2b7027704fe329e6586dd22604558fd8adc99cca
+2026-12-23T19:10:16.6836320Z ##[group]Removing auth
+2026-12-23T19:10:16.6837120Z Removing SSH command configuration
+2026-12-23T19:10:16.6840630Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-23T19:10:16.6928270Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-23T19:10:16.8216040Z Entering 'test/fixtures/cache-tests'
+2026-12-23T19:10:16.8475930Z Entering 'test/web-platform-tests/wpt'
+2026-12-23T19:10:16.8852940Z Removing HTTP extra header
+2026-12-23T19:10:16.8860390Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-23T19:10:16.8944660Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-23T19:10:17.0218340Z Entering 'test/fixtures/cache-tests'
+2026-12-23T19:10:17.0546000Z Entering 'test/web-platform-tests/wpt'
+2026-12-23T19:10:17.0971720Z Removing includeIf entries pointing to credentials config files
+2026-12-23T19:10:17.0973700Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-23T19:10:17.1044470Z includeif.gitdir:/Users/runner/work/undici/undici/.git.path
+2026-12-23T19:10:17.1044990Z includeif.gitdir:/Users/runner/work/undici/undici/.git/worktrees/*.path
+2026-12-23T19:10:17.1045620Z includeif.gitdir:/github/workspace/.git.path
+2026-12-23T19:10:17.1046040Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-23T19:10:17.1061070Z [command]/opt/homebrew/bin/git config --local --get-all includeif.gitdir:/Users/runner/work/undici/undici/.git.path
+2026-12-23T19:10:17.1130190Z /Users/runner/work/_temp/git-credentials-ca116bb6-a594-46c0-a207-046ad0c5a449.config
+2026-12-23T19:10:17.1146170Z [command]/opt/homebrew/bin/git config --local --unset includeif.gitdir:/Users/runner/work/undici/undici/.git.path \/Users\/runner\/work\/_temp\/git\-credentials\-ca116bb6\-a594\-46c0\-a207\-046ad0c5a449\.config
+2026-12-23T19:10:17.1240380Z [command]/opt/homebrew/bin/git config --local --get-all includeif.gitdir:/Users/runner/work/undici/undici/.git/worktrees/*.path
+2026-12-23T19:10:17.1294980Z /Users/runner/work/_temp/git-credentials-ca116bb6-a594-46c0-a207-046ad0c5a449.config
+2026-12-23T19:10:17.1310580Z [command]/opt/homebrew/bin/git config --local --unset includeif.gitdir:/Users/runner/work/undici/undici/.git/worktrees/*.path \/Users\/runner\/work\/_temp\/git\-credentials\-ca116bb6\-a594\-46c0\-a207\-046ad0c5a449\.config
+2026-12-23T19:10:17.1388180Z [command]/opt/homebrew/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+2026-12-23T19:10:17.1462410Z /github/runner_temp/git-credentials-ca116bb6-a594-46c0-a207-046ad0c5a449.config
+2026-12-23T19:10:17.1468070Z [command]/opt/homebrew/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-ca116bb6\-a594\-46c0\-a207\-046ad0c5a449\.config
+2026-12-23T19:10:17.1541360Z [command]/opt/homebrew/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-23T19:10:17.1602810Z /github/runner_temp/git-credentials-ca116bb6-a594-46c0-a207-046ad0c5a449.config
+2026-12-23T19:10:17.1619800Z [command]/opt/homebrew/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-ca116bb6\-a594\-46c0\-a207\-046ad0c5a449\.config
+2026-12-23T19:10:17.1697910Z [command]/opt/homebrew/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-23T19:10:17.3821580Z Entering 'test/fixtures/cache-tests'
+2026-12-23T19:10:17.4023880Z file:/Users/runner/work/undici/undici/.git/modules/test/fixtures/cache-tests/config	remote.origin.url
+2026-12-23T19:10:17.4117850Z Entering 'test/web-platform-tests/wpt'
+2026-12-23T19:10:17.4241190Z file:/Users/runner/work/undici/undici/.git/modules/test/web-platform-tests/wpt/config	remote.origin.url
+2026-12-23T19:10:17.4573890Z [command]/opt/homebrew/bin/git config --file /Users/runner/work/undici/undici/.git/modules/test/fixtures/cache-tests/config --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-23T19:10:17.4644670Z [command]/opt/homebrew/bin/git config --file /Users/runner/work/undici/undici/.git/modules/test/web-platform-tests/wpt/config --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-23T19:10:17.4717780Z Removing credentials config '/Users/runner/work/_temp/git-credentials-ca116bb6-a594-46c0-a207-046ad0c5a449.config'
+2026-12-23T19:10:17.4735620Z ##[endgroup]
+2026-12-23T19:10:17.5294790Z ##[group]Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+2026-12-23T19:10:17.5295220Z with:
+2026-12-23T19:10:17.5295410Z   node-version: 24
+2026-12-23T19:10:17.5295660Z   check-latest: false
+2026-12-23T19:10:17.5297840Z   token: ***
+2026-12-23T19:10:17.5298070Z   package-manager-cache: true
+2026-12-23T19:10:17.5298360Z ##[endgroup]
+2026-12-23T19:10:17.7751650Z Found in cache @ /Users/runner/hostedtoolcache/node/24.24.0/arm64
+2026-12-23T19:10:17.9112490Z ##[group]Environment details
+2026-12-23T19:10:18.3695690Z node: v24.24.0
+2026-12-23T19:10:18.3735490Z npm: 11.21.3
+2026-12-23T19:10:18.3750300Z yarn: 1.22.22
+2026-12-23T19:10:18.3750900Z ##[endgroup]
+2026-12-23T19:10:18.3836470Z ##[group]Run echo OS: $(node -p "os.version()")
+2026-12-23T19:10:18.3836880Z [36;1mecho OS: $(node -p "os.version()")[0m
+2026-12-23T19:10:18.3837130Z [36;1mecho Node.js: $(node --version)[0m
+2026-12-23T19:10:18.3837750Z [36;1mecho "Node.js built-in dependencies: $(node -p "'\r\n' + (Object.entries(process.versions).map(([k, v], i, arr) => (i !== arr.length - 1 ? '├──' : '└──') + k + '@' + v)).join('\r\n')")"[0m
+2026-12-23T19:10:18.3838350Z [36;1mecho npm: $(npm --version)[0m
+2026-12-23T19:10:18.3838590Z [36;1mecho git: $(git --version)[0m
+2026-12-23T19:10:18.6368270Z shell: /bin/bash -e {0}
+2026-12-23T19:10:18.6368840Z ##[endgroup]
+2026-12-23T19:10:18.7303740Z OS: Darwin Kernel Version 25.6.0: Mon Oct 12 00:39:04 PDT 2026; root:xnu-12377.161.15.701.48~2/RELEASE_ARM64_VMAPPLE
+2026-12-23T19:10:18.7501430Z Node.js: v24.24.0
+2026-12-23T19:10:18.7863800Z Node.js built-in dependencies: 
+2026-12-23T19:10:18.7866370Z ├──node@24.24.0
+2026-12-23T19:10:18.7866660Z ├──acorn@8.19.0
+2026-12-23T19:10:18.7866980Z ├──ada@4.0.0
+2026-12-23T19:10:18.7867150Z ├──amaro@1.1.11
+2026-12-23T19:10:18.7867380Z ├──ares@1.34.9
+2026-12-23T19:10:18.7867550Z ├──brotli@1.2.1
+2026-12-23T19:10:18.7867720Z ├──cldr@48.0
+2026-12-23T19:10:18.7867890Z ├──icu@78.3
+2026-12-23T19:10:18.7868070Z ├──llhttp@9.5.0
+2026-12-23T19:10:18.7868250Z ├──merve@1.2.2
+2026-12-23T19:10:18.7868410Z ├──modules@137
+2026-12-23T19:10:18.7868580Z ├──napi@10
+2026-12-23T19:10:18.7868740Z ├──nbytes@0.1.5
+2026-12-23T19:10:18.7868910Z ├──ncrypto@0.0.1
+2026-12-23T19:10:18.7869150Z ├──nghttp2@1.71.0
+2026-12-23T19:10:18.7869360Z ├──nghttp3@
+2026-12-23T19:10:18.7869590Z ├──ngtcp2@
+2026-12-23T19:10:18.7869790Z ├──openssl@3.5.10
+2026-12-23T19:10:18.7870010Z ├──simdjson@5.3.0
+2026-12-23T19:10:18.7870830Z ├──simdutf@6.4.0
+2026-12-23T19:10:18.7871070Z ├──sqlite@3.54.1
+2026-12-23T19:10:18.7871270Z ├──tz@2026e
+2026-12-23T19:10:18.7871450Z ├──undici@7.30.4
+2026-12-23T19:10:18.7871680Z ├──unicode@17.0
+2026-12-23T19:10:18.7871860Z ├──uv@1.52.1
+2026-12-23T19:10:18.7872060Z ├──uvwasi@0.0.23
+2026-12-23T19:10:18.7872340Z ├──v8@13.6.233.17-node.66
+2026-12-23T19:10:18.7872650Z ├──zlib@1.4-02826db
+2026-12-23T19:10:18.7872850Z └──zstd@1.6.0
+2026-12-23T19:10:18.8892630Z npm: 11.21.3
+2026-12-23T19:10:18.8979630Z git: git version 2.56.1
+2026-12-23T19:10:18.9094400Z ##[group]Run npm ci
+2026-12-23T19:10:18.9094650Z [36;1mnpm ci[0m
+2026-12-23T19:10:18.9131090Z shell: /bin/bash -e {0}
+2026-12-23T19:10:18.9131370Z ##[endgroup]
+2026-12-23T19:10:23.8884660Z npm warn deprecated glob@10.5.0: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
+2026-12-23T19:11:31.5594930Z 
+2026-12-23T19:11:31.5601620Z > undici@8.14.1 prepare
+2026-12-23T19:11:31.5603360Z > husky && node ./scripts/platform-shell.js
+2026-12-23T19:11:31.5603680Z 
+2026-12-23T19:11:31.8083380Z 
+2026-12-23T19:11:31.8086580Z added 586 packages, and audited 587 packages in 1m
+2026-12-23T19:11:31.8087370Z 
+2026-12-23T19:11:31.8088220Z 134 packages are looking for funding
+2026-12-23T19:11:31.8089220Z   run `npm fund` for details
+2026-12-23T19:11:32.0820850Z npm warn install-scripts 3 packages have install scripts not yet covered by allowScripts:
+2026-12-23T19:11:32.0821380Z 
+2026-12-23T19:11:32.0824320Z npm warn install-scripts   @metcoder95/https-pem@1.0.1 (postinstall: node install.js)
+2026-12-23T19:11:32.0825100Z npm warn install-scripts   @parcel/watcher@2.6.0 (install: node scripts/build-from-source.js)
+2026-12-23T19:11:32.0825760Z npm warn install-scripts   unrs-resolver@1.12.2 (postinstall: node postinstall.js)
+2026-12-23T19:11:32.0826480Z npm warn install-scripts
+2026-12-23T19:11:32.0827300Z npm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow.
+2026-12-23T19:11:32.0830570Z 27 moderate severity vulnerabilities
+2026-12-23T19:11:32.0830850Z 
+2026-12-23T19:11:32.0831040Z To address issues that do not require attention, run:
+2026-12-23T19:11:32.0831410Z   npm audit fix
+2026-12-23T19:11:32.0831590Z 
+2026-12-23T19:11:32.0831860Z Some issues need review, and may require choosing
+2026-12-23T19:11:32.0832230Z a different dependency.
+2026-12-23T19:11:32.0832410Z 
+2026-12-23T19:11:32.0832580Z Run `npm audit` for details.
+2026-12-23T19:11:32.3247700Z ##[group]Run npm ls --all
+2026-12-23T19:11:32.3249540Z [36;1mnpm ls --all[0m
+2026-12-23T19:11:32.3984730Z shell: /bin/bash -e {0}
+2026-12-23T19:11:32.3985240Z ##[endgroup]
+2026-12-23T19:11:34.0531670Z undici@8.14.1 /Users/runner/work/undici/undici
+2026-12-23T19:11:34.0643830Z ├── @fastify/busboy@3.2.7
+2026-12-23T19:11:34.0677520Z ├── @matteo.collina/tspl@0.2.0
+2026-12-23T19:11:34.0678170Z ├─┬ @metcoder95/https-pem@1.0.1
+2026-12-23T19:11:34.0678650Z │ └─┬ selfsigned@3.0.1
+2026-12-23T19:11:34.0681970Z │   └── node-forge@1.4.5 deduped
+2026-12-23T19:11:34.0682600Z ├─┬ @sinonjs/fake-timers@12.0.0
+2026-12-23T19:11:34.0683120Z │ └─┬ @sinonjs/commons@3.0.1
+2026-12-23T19:11:34.0683520Z │   └── type-detect@4.0.8
+2026-12-23T19:11:34.0683960Z ├─┬ @types/node@22.19.17
+2026-12-23T19:11:34.0684840Z │ └── undici-types@6.21.0
+2026-12-23T19:11:34.0743750Z ├─┬ abort-controller@3.0.0
+2026-12-23T19:11:34.0747700Z │ └── event-target-shim@5.0.1
+2026-12-23T19:11:34.0748960Z ├─┬ borp@1.0.1
+2026-12-23T19:11:34.0750400Z │ ├─┬ @reporters/github@1.12.0
+2026-12-23T19:11:34.0751430Z │ │ ├─┬ @actions/core@2.0.3
+2026-12-23T19:11:34.0752560Z │ │ │ ├─┬ @actions/exec@2.0.0
+2026-12-23T19:11:34.0753840Z │ │ │ │ └── @actions/io@2.0.0
+2026-12-23T19:13:33.1331850Z file:/Users/runner/work/undici/undici/.git/modules/test/fixtures/cache-tests/config	remote.origin.url
+2026-12-23T19:13:33.1586420Z Entering 'test/web-platform-tests/wpt'
+2026-12-23T19:13:33.1832270Z file:/Users/runner/work/undici/undici/.git/modules/test/web-platform-tests/wpt/config	remote.origin.url
+2026-12-23T19:13:33.2201370Z [command]/opt/homebrew/bin/git config --file /Users/runner/work/undici/undici/.git/modules/test/fixtures/cache-tests/config --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-23T19:13:33.2367050Z [command]/opt/homebrew/bin/git config --file /Users/runner/work/undici/undici/.git/modules/test/web-platform-tests/wpt/config --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-23T19:13:33.2638540Z Cleaning up orphan processes

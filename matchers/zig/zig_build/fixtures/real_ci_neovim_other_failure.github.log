@@ -1,0 +1,377 @@
+﻿2026-12-23T16:28:54.8906393Z Current runner version: '2.338.2'
+2026-12-23T16:28:54.8926732Z ##[group]Runner Image Provisioner
+2026-12-23T16:28:54.8927486Z Hosted Compute Agent
+2026-12-23T16:28:54.8928004Z Version: 20261111.635
+2026-12-23T16:28:54.8928559Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-23T16:28:54.8929199Z Build Date: 2026-11-11T01:49:01Z
+2026-12-23T16:28:54.8929769Z Worker ID: {c2f0fae5-0559-4b87-87e9-ac270d97c030}
+2026-12-23T16:28:54.8930465Z Region: westus2
+2026-12-23T16:28:54.8930944Z Cloud: Azure
+2026-12-23T16:28:54.8931426Z ##[endgroup]
+2026-12-23T16:28:54.8932564Z ##[group]Operating System
+2026-12-23T16:28:54.8933083Z Ubuntu
+2026-12-23T16:28:54.8933498Z 24.04.5
+2026-12-23T16:28:54.8934177Z LTS
+2026-12-23T16:28:54.8934652Z ##[endgroup]
+2026-12-23T16:28:54.8935143Z ##[group]Runner Image
+2026-12-23T16:28:54.8935656Z Image: ubuntu-24.04
+2026-12-23T16:28:54.8936151Z Version: 20261129.29.1
+2026-12-23T16:28:54.8937221Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+2026-12-23T16:28:54.8938498Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+2026-12-23T16:28:54.8939326Z ##[endgroup]
+2026-12-23T16:28:54.8940242Z ##[group]GITHUB_TOKEN Permissions
+2026-12-23T16:28:54.8941827Z Contents: read
+2026-12-23T16:28:54.8942304Z Metadata: read
+2026-12-23T16:28:54.8942863Z ##[endgroup]
+2026-12-23T16:28:54.8944702Z Secret source: None
+2026-12-23T16:28:54.8945552Z Cache mode: write
+2026-12-23T16:28:54.8946350Z Prepare workflow directory
+2026-12-23T16:28:54.9389791Z Prepare all required actions
+2026-12-23T16:28:54.9452682Z Getting action download info
+2026-12-23T16:28:55.4142103Z Download action repository 'actions/checkout@v7.0.1' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+2026-12-23T16:28:55.5439972Z Download action repository 'neovim/neovim@87dbbc9876c2af7d37cb5fbf35f09212531b678e' (SHA:87dbbc9876c2af7d37cb5fbf35f09212531b678e)
+2026-12-23T16:28:57.2113061Z Getting action download info
+2026-12-23T16:28:57.4634971Z Download action repository 'mlugg/setup-zig@d1434d08867e3ee9daa34448df10607b98908d29' (SHA:d1434d08867e3ee9daa34448df10607b98908d29)
+2026-12-23T16:28:59.3726186Z Download action repository 'actions/cache@v6.1.0' (SHA:55cc8345863c7cc4c66a329aec7e433d2d1c52a9)
+2026-12-23T16:28:59.5729059Z Complete job name: ubuntu asan clang functionaltest
+2026-12-23T16:28:59.6306202Z ##[group]Run actions/checkout@v7.0.1
+2026-12-23T16:28:59.6306642Z with:
+2026-12-23T16:28:59.6306830Z   persist-credentials: false
+2026-12-23T16:28:59.6307061Z   repository: neovim/neovim
+2026-12-23T16:28:59.6309171Z   token: ***
+2026-12-23T16:28:59.6309351Z   ssh-strict: true
+2026-12-23T16:28:59.6309519Z   ssh-user: git
+2026-12-23T16:28:59.6309677Z   clean: true
+2026-12-23T16:28:59.6309855Z   sparse-checkout-cone-mode: true
+2026-12-23T16:28:59.6310080Z   fetch-depth: 1
+2026-12-23T16:28:59.6310245Z   fetch-tags: false
+2026-12-23T16:28:59.6310414Z   show-progress: true
+2026-12-23T16:28:59.6310584Z   lfs: false
+2026-12-23T16:28:59.6310739Z   submodules: false
+2026-12-23T16:28:59.6310922Z   set-safe-directory: true
+2026-12-23T16:28:59.6311122Z   allow-unsafe-pr-checkout: false
+2026-12-23T16:28:59.6311456Z env:
+2026-12-23T16:28:59.6311861Z   ASAN_OPTIONS: detect_leaks=1:check_initialization_order=1:log_path=/home/runner/work/neovim/neovim/build/log/asan:intercept_tls_get_addr=0
+2026-12-23T16:28:59.6312381Z   BIN_DIR: /home/runner/work/neovim/neovim/.deps/bin
+2026-12-23T16:28:59.6312634Z   BUILD_DIR: /home/runner/work/neovim/neovim/build
+2026-12-23T16:28:59.6312924Z   INSTALL_PREFIX: /home/runner/work/neovim/neovim/nvim-install
+2026-12-23T16:28:59.6313210Z   LOG_DIR: /home/runner/work/neovim/neovim/build/log
+2026-12-23T16:28:59.6313486Z   NVIM_LOG_FILE: /home/runner/work/neovim/neovim/build/nvim.log
+2026-12-23T16:28:59.6313823Z   TSAN_OPTIONS: log_path=/home/runner/work/neovim/neovim/build/log/tsan
+2026-12-23T16:28:59.6314461Z   VALGRIND_LOG: /home/runner/work/neovim/neovim/build/log/valgrind-%p.log
+2026-12-23T16:28:59.6314758Z   CC: clang
+2026-12-23T16:28:59.6315171Z   GEM_HOME: /home/runner/work/neovim/neovim/.deps/ruby
+2026-12-23T16:28:59.6315404Z   NVIM_TEST_INTEG: 0
+2026-12-23T16:30:06.6769377Z Selecting previously unselected package libsoftware-license-perl.
+2026-12-23T16:30:06.6888516Z Preparing to unpack .../74-libsoftware-license-perl_0.104006-1_all.deb ...
+2026-12-23T16:30:06.6921057Z Unpacking libsoftware-license-perl (0.104006-1) ...
+2026-12-23T16:30:06.7421236Z Selecting previously unselected package libtype-tiny-xs-perl:amd64.
+2026-12-23T16:30:06.7543858Z Preparing to unpack .../75-libtype-tiny-xs-perl_0.025-1build3_amd64.deb ...
+2026-12-23T16:30:06.7549063Z Unpacking libtype-tiny-xs-perl:amd64 (0.025-1build3) ...
+2026-12-23T16:30:06.7743461Z Selecting previously unselected package libunicode-utf8-perl.
+2026-12-23T16:30:06.7864270Z Preparing to unpack .../76-libunicode-utf8-perl_0.62-2build3_amd64.deb ...
+2026-12-23T16:30:06.7869323Z Unpacking libunicode-utf8-perl (0.62-2build3) ...
+2026-12-23T16:30:06.8795171Z Selecting previously unselected package xsel.
+2026-12-23T16:30:06.8925786Z Preparing to unpack .../77-xsel_1.2.1-1_amd64.deb ...
+2026-12-23T16:30:06.8932653Z Unpacking xsel (1.2.1-1) ...
+2026-12-23T16:30:06.9187786Z Selecting previously unselected package libattr1-dev:amd64.
+2026-12-23T16:30:06.9312035Z Preparing to unpack .../78-libattr1-dev_1%3a2.5.2-1ubuntu0.1_amd64.deb ...
+2026-12-23T16:30:06.9317908Z Unpacking libattr1-dev:amd64 (1:2.5.2-1ubuntu0.1) ...
+2026-12-23T16:30:06.9776788Z Selecting previously unselected package libc6-dbg:amd64.
+2026-12-23T16:30:06.9900082Z Preparing to unpack .../79-libc6-dbg_2.39-0ubuntu8.13_amd64.deb ...
+2026-12-23T16:30:06.9906047Z Unpacking libc6-dbg:amd64 (2.39-0ubuntu8.13) ...
+2026-12-23T16:30:07.1274237Z Selecting previously unselected package locales-all.
+2026-12-23T16:30:07.1404676Z Preparing to unpack .../80-locales-all_2.39-0ubuntu8.13_amd64.deb ...
+2026-12-23T16:30:07.1412573Z Unpacking locales-all (2.39-0ubuntu8.13) ...
+2026-12-23T16:30:09.7233071Z Setting up xsel (1.2.1-1) ...
+2026-12-23T16:30:09.7264853Z Setting up libinotifytools0:amd64 (3.22.6.0-4) ...
+2026-12-23T16:30:09.7285532Z Setting up libfile-slurp-perl (9999.32-2) ...
+2026-12-23T16:30:09.7662335Z Setting up libmodule-cpanfile-perl (1.1004-2) ...
+2026-12-23T16:30:09.7691586Z Setting up libunicode-utf8-perl (0.62-2build3) ...
+2026-12-23T16:30:09.7708492Z Setting up libdynaloader-functions-perl (0.003-3) ...
+2026-12-23T16:30:09.7726727Z Setting up libclass-method-modifiers-perl (2.15-1) ...
+2026-12-23T16:30:09.7742186Z Setting up libref-util-xs-perl (0.117-2build4) ...
+2026-12-23T16:30:09.7767864Z Setting up libfile-pushd-perl (1.016-2) ...
+2026-12-23T16:30:09.7787427Z Setting up attr (1:2.5.2-1ubuntu0.1) ...
+2026-12-23T16:30:09.7803177Z Setting up libsub-identify-perl (0.14-3build3) ...
+2026-12-23T16:30:09.7820002Z Setting up libio-stringy-perl (2.111-3) ...
+2026-12-23T16:30:09.7834649Z Setting up libtry-tiny-perl (0.31-2) ...
+2026-12-23T16:30:09.7851996Z Setting up locales (2.39-0ubuntu8.13) ...
+2026-12-23T16:30:10.1972136Z locales-all installed, skipping locales generation
+2026-12-23T16:30:10.2229287Z Setting up libany-uri-escape-perl (0.01-4) ...
+2026-12-23T16:30:10.2243661Z Setting up libstring-shellquote-perl (1.04-3) ...
+2026-12-23T16:30:10.2257395Z Setting up libclass-c3-xs-perl (0.15-1build6) ...
+2026-12-23T16:30:10.2273559Z Setting up locales-all (2.39-0ubuntu8.13) ...
+2026-12-23T16:30:10.2313363Z Setting up libsource-highlight-common (3.1.9-4.3build1) ...
+2026-12-23T16:30:10.2338875Z Setting up libsub-install-perl (0.929-1) ...
+2026-12-23T16:30:10.2354768Z Setting up libc6-dbg:amd64 (2.39-0ubuntu8.13) ...
+2026-12-23T16:30:10.2371663Z Setting up libmodule-build-perl (0.423400-2) ...
+2026-12-23T16:30:10.2385898Z Setting up libreadonly-perl (2.050-3) ...
+2026-12-23T16:30:10.2404552Z Setting up libpackage-stash-xs-perl:amd64 (0.30-1build4) ...
+2026-12-23T16:30:10.2420963Z Setting up libalgorithm-c3-perl (0.11-2) ...
+2026-12-23T16:30:10.2461016Z Setting up libmodule-signature-perl (0.88-3) ...
+2026-12-23T16:30:10.2481046Z Setting up libref-util-perl (0.204-2) ...
+2026-12-23T16:30:10.2559037Z Setting up libvariable-magic-perl (0.63-1build3) ...
+2026-12-23T16:30:10.2623336Z Setting up libidn12:amd64 (1.42-1ubuntu0.1) ...
+2026-12-23T16:30:10.2643936Z Setting up libtext-template-perl (1.61-1) ...
+2026-12-23T16:30:10.2658749Z Setting up libb-hooks-op-check-perl:amd64 (0.22-3build1) ...
+2026-12-23T16:30:10.2682017Z Setting up liblist-moreutils-xs-perl (0.430-3build5) ...
+2026-12-23T16:30:10.2695978Z Setting up libbabeltrace1:amd64 (1.5.11-3build3) ...
+2026-12-23T16:30:10.2721192Z Setting up libparams-util-perl (1.102-2build3) ...
+2026-12-23T16:30:10.4137629Z Setting up libcpan-distnameinfo-perl (0.12-3) ...
+2026-12-23T16:30:10.4156847Z Setting up libsub-exporter-progressive-perl (0.001013-3) ...
+2026-12-23T16:30:10.4173155Z Setting up libsub-name-perl:amd64 (0.27-1build3) ...
+2026-12-23T16:30:10.4186968Z Setting up libtype-tiny-xs-perl:amd64 (0.025-1build3) ...
+2026-12-23T16:30:10.4241808Z Setting up inotify-tools (3.22.6.0-4) ...
+2026-12-23T16:30:10.4257675Z Setting up liburi-escape-xs-perl (0.14-2build4) ...
+2026-12-23T16:30:10.4275798Z Setting up libcpan-meta-check-perl (0.017-1) ...
+2026-12-23T16:30:10.4290871Z Setting up libparse-pmfile-perl (0.45-1) ...
+2026-12-23T16:30:10.4308196Z Setting up libpath-tiny-perl (0.144-1) ...
+2026-12-23T16:30:10.4325968Z Setting up librole-tiny-perl (2.002004-1) ...
+2026-12-23T16:30:10.4340869Z Setting up libc6-i386 (2.39-0ubuntu8.13) ...
+2026-12-23T16:30:10.4379331Z Setting up libstrictures-perl (2.000006-1) ...
+2026-12-23T16:30:10.4395478Z Setting up libsub-quote-perl (2.006008-1ubuntu1) ...
+2026-12-23T16:30:10.4415748Z Setting up libclass-xsaccessor-perl (1.19-4build4) ...
+2026-12-23T16:30:10.4432366Z Setting up libexporter-tiny-perl (1.006002-1) ...
+2026-12-23T16:30:10.4449751Z Setting up libc-dev-bin (2.39-0ubuntu8.13) ...
+2026-12-23T16:30:10.4464824Z Setting up fish-common (3.7.0-1) ...
+2026-12-23T16:30:10.4487190Z Setting up libpod-markdown-perl (3.400000-1) ...
+2026-12-23T16:30:10.4503150Z Setting up liblist-moreutils-perl (0.430-2) ...
+2026-12-23T16:30:10.4533753Z Setting up libtype-tiny-perl (2.004000-1) ...
+2026-12-23T16:30:10.4550029Z Setting up libsource-highlight4t64:amd64 (3.1.9-4.3build1) ...
+2026-12-23T16:30:10.4566235Z Setting up libclass-c3-perl (0.35-2) ...
+2026-12-23T16:30:10.4580046Z Setting up libdevel-callchecker-perl:amd64 (0.008-2build3) ...
+2026-12-23T16:30:10.4594071Z Setting up liblocal-lib-perl (2.000029-1) ...
+2026-12-23T16:30:10.4612291Z Setting up gdb (15.1-1ubuntu1~24.04.1) ...
+2026-12-23T16:30:10.4633060Z Setting up libnet-libidn-perl (0.12.ds-4build4) ...
+2026-12-23T16:30:10.4649838Z Setting up libdata-optlist-perl (0.114-1) ...
+2026-12-23T16:30:10.4663525Z Setting up libc6-dev:amd64 (2.39-0ubuntu8.13) ...
+2026-12-23T16:30:10.4784600Z Setting up fish (3.7.0-1) ...
+2026-12-23T16:30:10.5023259Z Setting up libmro-compat-perl (0.15-2) ...
+2026-12-23T16:30:10.6635097Z Setting up libsub-exporter-perl (0.990-1) ...
+2026-12-23T16:30:10.6652506Z Setting up libattr1-dev:amd64 (1:2.5.2-1ubuntu0.1) ...
+2026-12-23T16:30:10.6670225Z Setting up libparams-classify-perl:amd64 (0.015-2build5) ...
+2026-12-23T16:30:10.6701495Z Setting up cpanminus (1.7047-1) ...
+2026-12-23T16:30:10.6717621Z Setting up libmodule-runtime-perl (0.016-2) ...
+2026-12-23T16:30:10.6749900Z Setting up libdata-section-perl (0.200008-1) ...
+2026-12-23T16:30:10.6765979Z Setting up libmodule-implementation-perl (0.09-2) ...
+2026-12-23T16:30:10.6788784Z Setting up libpackage-stash-perl (0.40-1) ...
+2026-12-23T16:30:10.6807456Z Setting up libimport-into-perl (1.002005-2) ...
+2026-12-23T16:30:10.6826272Z Setting up libmoo-perl (2.005005-1) ...
+2026-12-23T16:30:10.6841639Z Setting up libdata-perl-perl (0.002011-2) ...
+2026-12-23T16:30:10.6857310Z Setting up libcpan-changes-perl (0.500003-1) ...
+2026-12-23T16:30:10.6880368Z Setting up libsoftware-license-perl (0.104006-1) ...
+2026-12-23T16:30:10.6898280Z Setting up libparams-validate-perl:amd64 (1.31-2build3) ...
+2026-12-23T16:30:10.6924799Z Setting up libb-hooks-endofscope-perl (0.28-1) ...
+2026-12-23T16:30:10.6941223Z Setting up libmoox-handlesvia-perl (0.001009-2) ...
+2026-12-23T16:30:10.6959999Z Setting up libnamespace-clean-perl (0.27-2) ...
+2026-12-23T16:30:10.6979502Z Setting up libgetopt-long-descriptive-perl (0.111-1) ...
+2026-12-23T16:30:10.7001070Z Setting up libnamespace-autoclean-perl (0.29-2) ...
+2026-12-23T16:30:10.7454330Z Setting up libpod-readme-perl (1.2.3-1) ...
+2026-12-23T16:30:10.7474263Z Processing triggers for man-db (2.12.0-4build2) ...
+2026-12-23T16:30:10.7490280Z Not building database; man-db/auto-update is not 'true'.
+2026-12-23T16:30:10.7498377Z Processing triggers for libc-bin (2.39-0ubuntu8.13) ...
+2026-12-23T16:30:11.2500681Z 
+2026-12-23T16:30:11.2501303Z Running kernel seems to be up-to-date.
+2026-12-23T16:30:11.2501618Z 
+2026-12-23T16:30:11.2501728Z Restarting services...
+2026-12-23T16:30:11.3817995Z  systemctl restart chrony.service containerd.service cron.service haveged.service hv-kvp-daemon.service multipathd.service packagekit.service php8.3-fpm.service polkit.service rsyslog.service systemd-journald.service systemd-networkd.service systemd-resolved.service systemd-udevd.service udisks2.service
+2026-12-23T16:30:11.6878182Z 
+2026-12-23T16:30:11.6878733Z Service restarts being deferred:
+2026-12-23T16:30:11.6879926Z  systemctl restart ModemManager.service
+2026-12-23T16:30:11.6880398Z  /etc/needrestart/restart.d/dbus.service
+2026-12-23T16:30:11.6880820Z  systemctl restart docker.service
+2026-12-23T16:30:11.6881204Z  systemctl restart getty@tty1.service
+2026-12-23T16:30:11.6881567Z  systemctl restart hosted-compute-agent.service
+2026-12-23T16:30:11.6881963Z  systemctl restart networkd-dispatcher.service
+2026-12-23T16:30:11.6882340Z  systemctl restart serial-getty@ttyS0.service
+2026-12-23T16:30:11.6882706Z  systemctl restart systemd-logind.service
+2026-12-23T16:30:11.6883049Z  systemctl restart walinuxagent.service
+2026-12-23T16:30:11.6883273Z 
+2026-12-23T16:30:11.6883388Z No containers need to be restarted.
+2026-12-23T16:30:11.6883598Z 
+2026-12-23T16:30:11.6883743Z User sessions running outdated binaries:
+2026-12-23T16:30:11.6884261Z  runner @ user manager service: systemd[1084]
+2026-12-23T16:30:11.7421665Z 
+2026-12-23T16:30:11.7422123Z No VM guests are running outdated hypervisor (qemu) binaries on this host.
+2026-12-23T16:30:17.0497542Z 
+2026-12-23T16:30:17.0498078Z added 31 packages in 2s
+2026-12-23T16:30:17.0498337Z 
+2026-12-23T16:30:17.0498469Z 2 packages are looking for funding
+2026-12-23T16:30:17.0498812Z   run `npm fund` for details
+2026-12-23T16:30:17.3002080Z 
+2026-12-23T16:30:17.3002614Z added 1 package in 172ms
+2026-12-23T16:30:17.3099007Z ##[end-action id=__self.__run_4;outcome=success;conclusion=success;duration_ms=75875]
+2026-12-23T16:30:17.3101962Z ##[start-action display=Run mlugg/setup-zig@d1434d08867e3ee9daa34448df10607b98908d29;id=__self.__mlugg_setup-zig]
+2026-12-23T16:30:17.3140600Z ##[group]Run mlugg/setup-zig@d1434d08867e3ee9daa34448df10607b98908d29
+2026-12-23T16:30:17.3140912Z with:
+2026-12-23T16:30:17.3141072Z   use-cache: false
+2026-12-23T16:30:17.3141461Z   cache-size-limit: 2048
+2026-12-23T16:30:17.3141644Z env:
+2026-12-23T16:30:17.3142051Z   ASAN_OPTIONS: detect_leaks=1:check_initialization_order=1:log_path=/home/runner/work/neovim/neovim/build/log/asan:intercept_tls_get_addr=0
+2026-12-23T16:30:17.3142557Z   BIN_DIR: /home/runner/work/neovim/neovim/.deps/bin
+2026-12-23T16:30:17.3142818Z   BUILD_DIR: /home/runner/work/neovim/neovim/build
+2026-12-23T16:30:17.3143104Z   INSTALL_PREFIX: /home/runner/work/neovim/neovim/nvim-install
+2026-12-23T16:30:17.3143402Z   LOG_DIR: /home/runner/work/neovim/neovim/build/log
+2026-12-23T16:30:17.3143680Z   NVIM_LOG_FILE: /home/runner/work/neovim/neovim/build/nvim.log
+2026-12-23T16:30:17.3144213Z   TSAN_OPTIONS: log_path=/home/runner/work/neovim/neovim/build/log/tsan
+2026-12-23T16:30:17.3144573Z   VALGRIND_LOG: /home/runner/work/neovim/neovim/build/log/valgrind-%p.log
+2026-12-23T16:30:17.3144860Z   CC: clang
+2026-12-23T16:30:17.3145051Z   GEM_HOME: /home/runner/work/neovim/neovim/.deps/ruby
+2026-12-23T16:30:17.3145291Z   NVIM_TEST_INTEG: 0
+2026-12-23T16:30:17.3145530Z   PERL5LIB: /home/runner/work/neovim/neovim/.deps/perl5/lib/perl5
+2026-12-23T16:30:17.3145793Z ##[endgroup]
+2026-12-23T16:30:17.5039424Z Using tool-cache: false
+2026-12-23T16:30:17.5089035Z Fetching zig-x86_64-linux-0.17.1.tar.xz
+2026-12-23T16:30:17.7667842Z Cache hit for: setup-zig-tarball-zig-x86_64-linux-0.17.1
+2026-12-23T16:30:19.0583648Z Received 20971520 of 57413921 (36.5%), 20.0 MBs/sec
+2026-12-23T16:30:19.3341775Z Received 57413921 of 57413921 (100.0%), 42.9 MBs/sec
+2026-12-23T16:30:19.3344393Z Cache Size: ~55 MB (57413921 B)
+2026-12-23T16:30:19.3399945Z [command]/usr/bin/tar -xf /home/runner/work/_temp/732567d6-f7cd-49c9-955a-d39bbbf544a0/cache.tzst -P -C /home/runner/work/neovim/neovim --use-compress-program unzstd
+2026-12-23T16:30:19.4082920Z Cache restored successfully
+2026-12-23T16:30:19.4111660Z Fetch took 1903 ms
+2026-12-23T16:30:19.4112025Z Extracting tarball zig-x86_64-linux-0.17.1.tar.xz
+2026-12-23T16:30:19.4191814Z [command]/usr/bin/tar xJ --warning=no-unknown-keyword --overwrite -C /home/runner/work/_temp/f1345783-f31b-4746-ab5d-1b724fc14816 -f /home/runner/work/_temp/zig-x86_64-linux-0.17.1.tar.xz
+2026-12-23T16:30:22.4641370Z Extract took 3052 ms
+2026-12-23T16:30:22.4658531Z [command]/home/runner/work/_temp/f1345783-f31b-4746-ab5d-1b724fc14816/zig-x86_64-linux-0.17.1/zig version
+2026-12-23T16:38:58.4541363Z [1mSkipped 1 NVIM_TEST_INTEG test(s) (not listed)
+2026-12-23T16:38:58.4541745Z [0m
+2026-12-23T16:38:58.4542026Z  [1m2[0m SKIPPED TESTS
+2026-12-23T16:38:58.4542206Z 
+2026-12-23T16:38:58.4542760Z [32m[2m========[0m[0m [1m143[0m tests from [1m7[0m test files of [36mtest/functional/provider[0m ran. [2m(14127.17 ms total)[0m
+2026-12-23T16:38:58.4543453Z [1m[32mPASSED  [0m[0m [1m142[0m tests.
+2026-12-23T16:38:58.4543917Z [1m[33mSKIPPED [0m[0m [1m1[0m test, listed below:
+2026-12-23T16:38:58.4544504Z [1mSkipped 1 N/A test(s) (not listed)
+2026-12-23T16:38:58.4544846Z [0m
+2026-12-23T16:38:58.4545106Z  [1m1[0m SKIPPED TEST
+2026-12-23T16:38:58.4545278Z 
+2026-12-23T16:38:58.4545797Z [32m[2m========[0m[0m [1m121[0m tests from [1m4[0m test files of [36mtest/functional/script[0m ran. [2m(567.58 ms total)[0m
+2026-12-23T16:38:58.4546495Z [1m[32mPASSED  [0m[0m [1m121[0m tests.
+2026-12-23T16:38:58.4546730Z 
+2026-12-23T16:38:58.4547238Z [32m[2m========[0m[0m [1m290[0m tests from [1m9[0m test files of [36mtest/functional/shada[0m ran. [2m(26587.93 ms total)[0m
+2026-12-23T16:38:58.4547923Z [1m[32mPASSED  [0m[0m [1m290[0m tests.
+2026-12-23T16:38:58.4548143Z 
+2026-12-23T16:38:58.4548681Z [32m[2m========[0m[0m [1m557[0m tests from [1m16[0m test files of [36mtest/functional/terminal[0m ran. [2m(178343.17 ms total)[0m
+2026-12-23T16:38:58.4549375Z [1m[32mPASSED  [0m[0m [1m554[0m tests.
+2026-12-23T16:38:58.4549812Z [1m[33mSKIPPED [0m[0m [1m2[0m tests, listed below:
+2026-12-23T16:38:58.4550818Z [1m[33mSKIPPED [0m[0m [36m...Xtest_xdg_terminal/test/functional/terminal/tui_spec.lua[0m @ [36m4548[0m: [1mTUI 't_Co' (terminal colors) TERM=interix uses 8 colors[0m
+2026-12-23T16:38:58.4551685Z [1mSkipped 1 N/A test(s) (not listed)
+2026-12-23T16:38:58.4552124Z [0m[1m[35mFAILED  [0m[0m [1m1[0m test, listed below:
+2026-12-23T16:38:58.4553257Z [1m[35mFAILED  [0m[0m [36m...Xtest_xdg_terminal/test/functional/terminal/tui_spec.lua[0m @ [36m5278[0m: [1mTUI client :restart! works when connecting to remote instance (with its own TUI)[0m
+2026-12-23T16:38:58.4554817Z ...Xtest_xdg_terminal/test/functional/terminal/tui_spec.lua:5278: Row 2 did not match.
+2026-12-23T16:38:58.4555329Z Expected:
+2026-12-23T16:38:58.4555671Z   |^                         │                        |
+2026-12-23T16:38:58.4556138Z   |*{100:~                        }│{100:~}                       |
+2026-12-23T16:38:58.4556624Z   |*{100:~                        }│{100:~}                       |
+2026-12-23T16:38:58.4557084Z   |*{100:~                        }│{100:~}                       |
+2026-12-23T16:38:58.4557493Z   |{3:[No Name]                 }{2:[No Name]               }|
+2026-12-23T16:38:58.4557885Z   |                                                  |
+2026-12-23T16:38:58.4558432Z   |{5:-- TERMINAL --}                                    |
+2026-12-23T16:38:58.4558803Z Actual:
+2026-12-23T16:38:58.4559114Z   |^                         │                        |
+2026-12-23T16:38:58.4561703Z   |*{100:~}                        │{100:~}                       |
+2026-12-23T16:38:58.4562313Z   |*{100:~}                        │{100:~}                       |
+2026-12-23T16:38:58.4562781Z   |*{100:~}                        │{100:~}                       |
+2026-12-23T16:38:58.4563199Z   |{3:[No Name]                 }{2:[No Name]               }|
+2026-12-23T16:38:58.4563587Z   |                                                  |
+2026-12-23T16:38:58.4564168Z   |{5:-- TERMINAL --}                                    |
+2026-12-23T16:38:58.4564438Z 
+2026-12-23T16:38:58.4564683Z To print the expect() call that would assert the current screen state, use
+2026-12-23T16:38:58.4565260Z screen:snapshot_util(). In case of non-deterministic failures, use
+2026-12-23T16:38:58.4565798Z screen:redraw_debug() to show all intermediate screen states.
+2026-12-23T16:38:58.4566111Z 
+2026-12-23T16:38:58.4566221Z Snapshot:
+2026-12-23T16:38:58.4566456Z screen:expect([[
+2026-12-23T16:38:58.4566803Z   ^                         │                        |
+2026-12-23T16:38:58.4567309Z   {100:~}                        │{100:~}                       |*3
+2026-12-23T16:38:58.4567723Z   {3:[No Name]                 }{2:[No Name]               }|
+2026-12-23T16:38:58.4568100Z                                                     |
+2026-12-23T16:38:58.4568482Z   {5:-- TERMINAL --}                                    |
+2026-12-23T16:38:58.4568833Z ]])
+2026-12-23T16:38:58.4569063Z stack traceback:
+2026-12-23T16:38:58.4569504Z 	.../runner/work/neovim/neovim/test/functional/ui/screen.lua:918: in function '_wait'
+2026-12-23T16:38:58.4570209Z 	.../runner/work/neovim/neovim/test/functional/ui/screen.lua:541: in function 'expect'
+2026-12-23T16:38:58.4571170Z 	...Xtest_xdg_terminal/test/functional/terminal/tui_spec.lua:5278: in function <...Xtest_xdg_terminal/test/functional/terminal/tui_spec.lua:5250>
+2026-12-23T16:38:58.4571808Z 
+2026-12-23T16:38:58.4571957Z  [1m2[0m SKIPPED TESTS
+2026-12-23T16:38:58.4572277Z  [1m1[0m FAILED TEST
+2026-12-23T16:38:58.4572657Z ------------------------------------------------------------------------------
+2026-12-23T16:38:58.4573209Z $NVIM_LOG_FILE: /home/runner/work/neovim/neovim/build/nvim.log_terminal
+2026-12-23T16:38:58.4573657Z (empty)
+2026-12-23T16:38:58.4574157Z ------------------------------------------------------------------------------
+2026-12-23T16:38:58.4574483Z 
+2026-12-23T16:38:58.4575062Z [32m[2m========[0m[0m [1m193[0m tests from [1m10[0m test files of [36mtest/functional/treesitter[0m ran. [2m(28277.97 ms total)[0m
+2026-12-23T16:38:58.4575785Z [1m[32mPASSED  [0m[0m [1m192[0m tests.
+2026-12-23T16:38:58.4576227Z [1m[33mSKIPPED [0m[0m [1m1[0m test, listed below:
+2026-12-23T16:38:58.4576668Z [1mSkipped 1 N/A test(s) (not listed)
+2026-12-23T16:38:58.4576994Z [0m
+2026-12-23T16:38:58.4577264Z  [1m1[0m SKIPPED TEST
+2026-12-23T16:38:58.4577430Z 
+2026-12-23T16:38:58.4577951Z [32m[2m========[0m[0m [1m2131[0m tests from [1m41[0m test files of [36mtest/functional/ui[0m ran. [2m(278761.99 ms total)[0m
+2026-12-23T16:38:58.4578722Z [1m[32mPASSED  [0m[0m [1m2126[0m tests.
+2026-12-23T16:38:58.4579181Z [1m[33mSKIPPED [0m[0m [1m5[0m tests, listed below:
+2026-12-23T16:38:58.4580187Z [1m[33mSKIPPED [0m[0m [36m...vim/build/Xtest_xdg_ui/test/functional/ui/bufhl_spec.lua[0m @ [36m451[0m: [1mBuffer highlighting prioritizes latest added highlight[0m
+2026-12-23T16:38:58.4581550Z [1m[33mSKIPPED [0m[0m [36m...ild/Xtest_xdg_ui/test/functional/ui/decorations_spec.lua[0m @ [36m9105[0m: [1mdecorations: window scoped sign_text[0m
+2026-12-23T16:38:58.4583093Z [1m[33mSKIPPED [0m[0m [36m...vim/build/Xtest_xdg_ui/test/functional/ui/float_spec.lua[0m @ [36m5119[0m: [1mfloat window with ext_multigrid and actual mouse grid supports second UI without multigrid[0m
+2026-12-23T16:38:58.4585075Z [1m[33mSKIPPED [0m[0m [36m...vim/build/Xtest_xdg_ui/test/functional/ui/float_spec.lua[0m @ [36m5119[0m: [1mfloat window with ext_multigrid and mouse grid 0 supports second UI without multigrid[0m
+2026-12-23T16:38:58.4586204Z [1mSkipped 1 N/A test(s) (not listed)
+2026-12-23T16:38:58.4586541Z [0m
+2026-12-23T16:38:58.4586798Z  [1m5[0m SKIPPED TESTS
+2026-12-23T16:38:58.4586977Z 
+2026-12-23T16:38:58.4587527Z [32m[2m========[0m[0m [1m655[0m tests from [1m44[0m test files of [36mtest/functional/vimscript[0m ran. [2m(41597.77 ms total)[0m
+2026-12-23T16:38:58.4588295Z [1m[32mPASSED  [0m[0m [1m644[0m tests.
+2026-12-23T16:38:58.4588752Z [1m[33mSKIPPED [0m[0m [1m11[0m tests, listed below:
+2026-12-23T16:38:58.4589848Z [1m[33mSKIPPED [0m[0m [36m...st_xdg_vimscript/test/functional/vimscript/eval_spec.lua[0m @ [36m113[0m: [1mList support code does not actually allows interrupting with just got_int[0m
+2026-12-23T16:38:58.4591507Z [1m[33mSKIPPED [0m[0m [36m...imscript/test/functional/vimscript/screenrowcol_spec.lua[0m @ [36m17[0m: [1mscreenrow() and screencol() function with ext_multigrid works in floating window[0m
+2026-12-23T16:38:58.4593173Z [1m[33mSKIPPED [0m[0m [36m...imscript/test/functional/vimscript/screenrowcol_spec.lua[0m @ [36m38[0m: [1mscreenrow() and screencol() function with ext_multigrid works in vertical split[0m
+2026-12-23T16:38:58.4595028Z [1m[33mSKIPPED [0m[0m [36m...imscript/test/functional/vimscript/screenrowcol_spec.lua[0m @ [36m48[0m: [1mscreenrow() and screencol() function with ext_multigrid works in horizontal split[0m
+2026-12-23T16:38:58.4596711Z [1m[33mSKIPPED [0m[0m [36m...imscript/test/functional/vimscript/screenrowcol_spec.lua[0m @ [36m17[0m: [1mscreenrow() and screencol() function without ext_multigrid works in floating window[0m
+2026-12-23T16:38:58.4598401Z [1m[33mSKIPPED [0m[0m [36m...imscript/test/functional/vimscript/screenrowcol_spec.lua[0m @ [36m38[0m: [1mscreenrow() and screencol() function without ext_multigrid works in vertical split[0m
+2026-12-23T16:38:58.4600077Z [1m[33mSKIPPED [0m[0m [36m...imscript/test/functional/vimscript/screenrowcol_spec.lua[0m @ [36m48[0m: [1mscreenrow() and screencol() function without ext_multigrid works in horizontal split[0m
+2026-12-23T16:38:58.4601076Z [1mSkipped 4 N/A test(s) (not listed)
+2026-12-23T16:38:58.4601417Z [0m
+2026-12-23T16:38:58.4601679Z  [1m11[0m SKIPPED TESTS
+2026-12-23T16:38:58.4601862Z 
+2026-12-23T16:38:58.4602217Z ======== 10648 tests from 18 test groups ran. PASSED 10584, SKIPPED 63, FAILED 1, ERROR 0 (483025.10 ms total)
+2026-12-23T16:38:58.4602801Z Failed test groups: terminal
+2026-12-23T16:38:58.4844864Z CMake Error at /home/runner/work/neovim/neovim/cmake/RunTests.cmake:47 (message):
+2026-12-23T16:38:58.4845776Z   functional tests failed with error: 1
+2026-12-23T16:38:58.4846182Z 
+2026-12-23T16:38:58.4846301Z 
+2026-12-23T16:38:58.4852169Z FAILED: [code=1] test/CMakeFiles/functionaltest /home/runner/work/neovim/neovim/build/test/CMakeFiles/functionaltest 
+2026-12-23T16:38:58.4854458Z cd /home/runner/work/neovim/neovim/build/test && /usr/local/bin/cmake -D TEST_TYPE=functional -D BUILD_DIR=/home/runner/work/neovim/neovim/build -D NVIM_PRG=/home/runner/work/neovim/neovim/build/bin/nvim -D TEST_DIR=/home/runner/work/neovim/neovim/test -D ROOT_DIR=/home/runner/work/neovim/neovim -P /home/runner/work/neovim/neovim/cmake/RunTests.cmake
+2026-12-23T16:38:58.4856416Z ninja: build stopped: subcommand failed.
+2026-12-23T16:38:58.4891558Z ##[error]Process completed with exit code 1.
+2026-12-23T16:38:58.4953462Z ##[group]Run cat $(find "$LOG_DIR" -type f)
+2026-12-23T16:38:58.4953877Z [36;1mcat $(find "$LOG_DIR" -type f)[0m
+2026-12-23T16:38:58.5005358Z shell: /usr/bin/bash -e {0}
+2026-12-23T16:38:58.5005655Z env:
+2026-12-23T16:38:58.5006319Z   ASAN_OPTIONS: detect_leaks=1:check_initialization_order=1:log_path=/home/runner/work/neovim/neovim/build/log/asan:intercept_tls_get_addr=0
+2026-12-23T16:38:58.5007109Z   BIN_DIR: /home/runner/work/neovim/neovim/.deps/bin
+2026-12-23T16:38:58.5007516Z   BUILD_DIR: /home/runner/work/neovim/neovim/build
+2026-12-23T16:38:58.5007980Z   INSTALL_PREFIX: /home/runner/work/neovim/neovim/nvim-install
+2026-12-23T16:38:58.5008441Z   LOG_DIR: /home/runner/work/neovim/neovim/build/log
+2026-12-23T16:38:58.5008891Z   NVIM_LOG_FILE: /home/runner/work/neovim/neovim/build/nvim.log
+2026-12-23T16:38:58.5009410Z   TSAN_OPTIONS: log_path=/home/runner/work/neovim/neovim/build/log/tsan
+2026-12-23T16:38:58.5010015Z   VALGRIND_LOG: /home/runner/work/neovim/neovim/build/log/valgrind-%p.log
+2026-12-23T16:38:58.5010591Z   CC: clang
+2026-12-23T16:38:58.5010884Z   GEM_HOME: /home/runner/work/neovim/neovim/.deps/ruby
+2026-12-23T16:38:58.5011254Z   NVIM_TEST_INTEG: 0
+2026-12-23T16:38:58.5011611Z   PERL5LIB: /home/runner/work/neovim/neovim/.deps/perl5/lib/perl5
+2026-12-23T16:38:58.5012130Z   ZIG_GLOBAL_CACHE_DIR: /home/runner/work/neovim/neovim/.zig-cache
+2026-12-23T16:38:58.5012631Z   ZIG_LOCAL_CACHE_DIR: /home/runner/work/neovim/neovim/.zig-cache
+2026-12-23T16:38:58.5013654Z   CACHE_KEY: posix-Object-functionaltest-ubuntu-24.04-ubuntu-asan-clang--D ENABLE_ASAN_UBSAN=ON-20261129.29.1-934b0ab4f32498c9fffd0c5a76a8a62294e914f83078004d3ba0e5e55b6d7f16
+2026-12-23T16:38:58.5014720Z   CACHE_HIT: true
+2026-12-23T16:38:58.5014970Z ##[endgroup]
+2026-12-23T16:38:58.5200443Z Post job cleanup.
+2026-12-23T16:38:58.5204451Z ##[start-action display=Run mlugg/setup-zig@d1434d08867e3ee9daa34448df10607b98908d29;id=__2a2d73cd-fc4e-4ef2-b64c-a0c5045c19dc.__mlugg_setup-zig]
+2026-12-23T16:38:58.5239984Z Post job cleanup.
+2026-12-23T16:38:58.7624862Z ##[end-action id=__2a2d73cd-fc4e-4ef2-b64c-a0c5045c19dc.__mlugg_setup-zig;outcome=success;conclusion=success;duration_ms=241]
+2026-12-23T16:38:58.7705508Z Post job cleanup.
+2026-12-23T16:38:58.8736734Z Cleaning up orphan processes
+2026-12-23T16:38:58.9232361Z Terminate orphan process: pid (13355) (nvim)
+2026-12-23T16:38:58.9283736Z Terminate orphan process: pid (76906) (nvim)
+2026-12-23T16:38:58.9313078Z Terminate orphan process: pid (76955) (nvim)
+2026-12-23T16:38:58.9354117Z Terminate orphan process: pid (81761) (nvim)
+2026-12-23T16:38:58.9373832Z Terminate orphan process: pid (81763) (nvim)
+2026-12-23T16:38:58.9412774Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: mlugg/setup-zig@d1434d08867e3ee9daa34448df10607b98908d29. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

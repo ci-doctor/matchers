@@ -1,0 +1,11 @@
+schema: 1
+id: commitlint
+role: gate
+description: >-
+  commitlint rejecting a commit message or pull request title, with the rule broken in [brackets].
+  The code is fine - reword the message and force-push, or edit the title.
+tags: [js, lint, git]
+match: {regex: '✖\s+found [1-9]\d* problems?, \d+ warnings?$'}
+window:
+  from: {regex: '^⧗\s+(input:|--- input ---)', within: 100}
+  condense: {regex: '^[⧗✖⚠]'}

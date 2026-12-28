@@ -1,0 +1,58 @@
+… [141 lines elided] …
+==150589==ERROR: AddressSanitizer: heap-use-after-free on address 0x7b88b37ed3f0 at pc 0x5634f34bfc13 bp 0x7fffc7f2b560 sp 0x7fffc7f2b550
+READ of size 8 at 0x7b88b37ed3f0 thread T0
+    #0 0x5634f34bfc12 in objectGetRefcount /home/runner/work/valkey/valkey/src/object.c:73
+    #1 0x5634f34bfc12 in decrRefCount /home/runner/work/valkey/valkey/src/object.c:773
+    #2 0x5634f3571e54 in pendingUncommittedKeyDestructor /home/runner/work/valkey/valkey/src/uncommitted_keys.c:58
+    #3 0x5634f3219c5e in listEmpty /home/runner/work/valkey/valkey/src/adlist.c:66
+    #4 0x5634f3219c5e in listRelease /home/runner/work/valkey/valkey/src/adlist.c:78
+    #5 0x5634f35736a8 in uncommittedKeysCleanupPending /home/runner/work/valkey/valkey/src/uncommitted_keys.c:320
+    #6 0x5634f356e050 in replyBlockingCleanup /home/runner/work/valkey/valkey/src/reply_blocking.c:1162
+    #7 0x5634f2f77436 in FullReplyBlockingTest::TearDown() /home/runner/work/valkey/valkey/src/unit/test_reply_blocking.cpp:723
+    #8 0x5634f37aada6 in void testing::internal::HandleExceptionsInMethodIfSupported<testing::Test, void>(testing::Test*, void (testing::Test::*)(), char const*) (/home/runner/work/valkey/valkey/src/unit/valkey-unit-gtests+0xf8dda6) (BuildId: fe98f427d2e334928fba58f58bc87950af6380c3)
+    #9 0x5634f3792094 in testing::TestInfo::Run() (/home/runner/work/valkey/valkey/src/unit/valkey-unit-gtests+0xf75094) (BuildId: fe98f427d2e334928fba58f58bc87950af6380c3)
+    #10 0x5634f379cd46 in testing::TestSuite::Run() (/home/runner/work/valkey/valkey/src/unit/valkey-unit-gtests+0xf7fd46) (BuildId: fe98f427d2e334928fba58f58bc87950af6380c3)
+    #11 0x5634f37a1b9b in testing::internal::UnitTestImpl::RunAllTests() (/home/runner/work/valkey/valkey/src/unit/valkey-unit-gtests+0xf84b9b) (BuildId: fe98f427d2e334928fba58f58bc87950af6380c3)
+    #12 0x5634f37ab446 in bool testing::internal::HandleExceptionsInMethodIfSupported<testing::internal::UnitTestImpl, bool>(testing::internal::UnitTestImpl*, bool (testing::internal::UnitTestImpl::*)(), char const*) (/home/runner/work/valkey/valkey/src/unit/valkey-unit-gtests+0xf8e446) (BuildId: fe98f427d2e334928fba58f58bc87950af6380c3)
+    #13 0x5634f379211d in testing::UnitTest::Run() (/home/runner/work/valkey/valkey/src/unit/valkey-unit-gtests+0xf7511d) (BuildId: fe98f427d2e334928fba58f58bc87950af6380c3)
+    #14 0x5634f2a8eb03 in RUN_ALL_TESTS() /usr/include/gtest/gtest.h:2334
+    #15 0x5634f2a8e9fa in main /home/runner/work/valkey/valkey/src/unit/main.cpp:90
+    #16 0x7f68b442a8c0  (/usr/lib/x86_64-linux-gnu/libc.so.6+0x2a8c0) (BuildId: 59404906d6b64e1a5560431434746ec88c2237dc)
+    #17 0x7f68b442a9d7 in __libc_start_main (/usr/lib/x86_64-linux-gnu/libc.so.6+0x2a9d7) (BuildId: 59404906d6b64e1a5560431434746ec88c2237dc)
+    #18 0x5634f2a7a2f4 in _start (/home/runner/work/valkey/valkey/src/unit/valkey-unit-gtests+0x25d2f4) (BuildId: fe98f427d2e334928fba58f58bc87950af6380c3)
+0x7b88b37ed3f0 is located 0 bytes inside of 16-byte region [0x7b88b37ed3f0,0x7b88b37ed400)
+freed by thread T0 here:
+    #0 0x7f68b4d28bcf in free ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:51
+    #1 0x5634f2f67489 in FullReplyBlockingTest_AllOffsetConsumersUseDataWriteOffsetWhenEphemeralAhead_Test::TestBody() /home/runner/work/valkey/valkey/src/unit/test_reply_blocking.cpp:2408
+    #2 0x5634f37aada6 in void testing::internal::HandleExceptionsInMethodIfSupported<testing::Test, void>(testing::Test*, void (testing::Test::*)(), char const*) (/home/runner/work/valkey/valkey/src/unit/valkey-unit-gtests+0xf8dda6) (BuildId: fe98f427d2e334928fba58f58bc87950af6380c3)
+    #3 0x5634f3791f0d in testing::Test::Run() (/home/runner/work/valkey/valkey/src/unit/valkey-unit-gtests+0xf74f0d) (BuildId: fe98f427d2e334928fba58f58bc87950af6380c3)
+    #4 0x5634f3792094 in testing::TestInfo::Run() (/home/runner/work/valkey/valkey/src/unit/valkey-unit-gtests+0xf75094) (BuildId: fe98f427d2e334928fba58f58bc87950af6380c3)
+    #5 0x5634f379cd46 in testing::TestSuite::Run() (/home/runner/work/valkey/valkey/src/unit/valkey-unit-gtests+0xf7fd46) (BuildId: fe98f427d2e334928fba58f58bc87950af6380c3)
+    #6 0x5634f37a1b9b in testing::internal::UnitTestImpl::RunAllTests() (/home/runner/work/valkey/valkey/src/unit/valkey-unit-gtests+0xf84b9b) (BuildId: fe98f427d2e334928fba58f58bc87950af6380c3)
+    #7 0x5634f37ab446 in bool testing::internal::HandleExceptionsInMethodIfSupported<testing::internal::UnitTestImpl, bool>(testing::internal::UnitTestImpl*, bool (testing::internal::UnitTestImpl::*)(), char const*) (/home/runner/work/valkey/valkey/src/unit/valkey-unit-gtests+0xf8e446) (BuildId: fe98f427d2e334928fba58f58bc87950af6380c3)
+    #8 0x5634f379211d in testing::UnitTest::Run() (/home/runner/work/valkey/valkey/src/unit/valkey-unit-gtests+0xf7511d) (BuildId: fe98f427d2e334928fba58f58bc87950af6380c3)
+    #9 0x5634f2a8eb03 in RUN_ALL_TESTS() /usr/include/gtest/gtest.h:2334
+    #10 0x5634f2a8e9fa in main /home/runner/work/valkey/valkey/src/unit/main.cpp:90
+    #11 0x7f68b442a8c0  (/usr/lib/x86_64-linux-gnu/libc.so.6+0x2a8c0) (BuildId: 59404906d6b64e1a5560431434746ec88c2237dc)
+    #12 0x7f68b442a9d7 in __libc_start_main (/usr/lib/x86_64-linux-gnu/libc.so.6+0x2a9d7) (BuildId: 59404906d6b64e1a5560431434746ec88c2237dc)
+    #13 0x5634f2a7a2f4 in _start (/home/runner/work/valkey/valkey/src/unit/valkey-unit-gtests+0x25d2f4) (BuildId: fe98f427d2e334928fba58f58bc87950af6380c3)
+previously allocated by thread T0 here:
+    #0 0x7f68b4d29ddf in malloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:67
+    #1 0x5634f3730788 in ztrymalloc_usable_internal /home/runner/work/valkey/valkey/src/zmalloc.c:183
+    #2 0x5634f3730788 in zmalloc_usable /home/runner/work/valkey/valkey/src/zmalloc.c:279
+    #3 0x5634f34b99bc in createEmbeddedStringObjectWithKeyAndExpire /home/runner/work/valkey/valkey/src/object.c:307
+    #4 0x5634f2f66ed9 in FullReplyBlockingTest_AllOffsetConsumersUseDataWriteOffsetWhenEphemeralAhead_Test::TestBody() /home/runner/work/valkey/valkey/src/unit/test_reply_blocking.cpp:2393
+    #5 0x5634f37aada6 in void testing::internal::HandleExceptionsInMethodIfSupported<testing::Test, void>(testing::Test*, void (testing::Test::*)(), char const*) (/home/runner/work/valkey/valkey/src/unit/valkey-unit-gtests+0xf8dda6) (BuildId: fe98f427d2e334928fba58f58bc87950af6380c3)
+    #6 0x5634f3791f0d in testing::Test::Run() (/home/runner/work/valkey/valkey/src/unit/valkey-unit-gtests+0xf74f0d) (BuildId: fe98f427d2e334928fba58f58bc87950af6380c3)
+    #7 0x5634f3792094 in testing::TestInfo::Run() (/home/runner/work/valkey/valkey/src/unit/valkey-unit-gtests+0xf75094) (BuildId: fe98f427d2e334928fba58f58bc87950af6380c3)
+    #8 0x5634f379cd46 in testing::TestSuite::Run() (/home/runner/work/valkey/valkey/src/unit/valkey-unit-gtests+0xf7fd46) (BuildId: fe98f427d2e334928fba58f58bc87950af6380c3)
+    #9 0x5634f37a1b9b in testing::internal::UnitTestImpl::RunAllTests() (/home/runner/work/valkey/valkey/src/unit/valkey-unit-gtests+0xf84b9b) (BuildId: fe98f427d2e334928fba58f58bc87950af6380c3)
+    #10 0x5634f37ab446 in bool testing::internal::HandleExceptionsInMethodIfSupported<testing::internal::UnitTestImpl, bool>(testing::internal::UnitTestImpl*, bool (testing::internal::UnitTestImpl::*)(), char const*) (/home/runner/work/valkey/valkey/src/unit/valkey-unit-gtests+0xf8e446) (BuildId: fe98f427d2e334928fba58f58bc87950af6380c3)
+    #11 0x5634f379211d in testing::UnitTest::Run() (/home/runner/work/valkey/valkey/src/unit/valkey-unit-gtests+0xf7511d) (BuildId: fe98f427d2e334928fba58f58bc87950af6380c3)
+    #12 0x5634f2a8eb03 in RUN_ALL_TESTS() /usr/include/gtest/gtest.h:2334
+    #13 0x5634f2a8e9fa in main /home/runner/work/valkey/valkey/src/unit/main.cpp:90
+    #14 0x7f68b442a8c0  (/usr/lib/x86_64-linux-gnu/libc.so.6+0x2a8c0) (BuildId: 59404906d6b64e1a5560431434746ec88c2237dc)
+    #15 0x7f68b442a9d7 in __libc_start_main (/usr/lib/x86_64-linux-gnu/libc.so.6+0x2a9d7) (BuildId: 59404906d6b64e1a5560431434746ec88c2237dc)
+    #16 0x5634f2a7a2f4 in _start (/home/runner/work/valkey/valkey/src/unit/valkey-unit-gtests+0x25d2f4) (BuildId: fe98f427d2e334928fba58f58bc87950af6380c3)
+SUMMARY: AddressSanitizer: heap-use-after-free /home/runner/work/valkey/valkey/src/object.c:73 in objectGetRefcount
+… [36 lines elided] …

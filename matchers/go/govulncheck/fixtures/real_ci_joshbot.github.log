@@ -1,0 +1,252 @@
+﻿2026-12-16T04:33:23.6170184Z Current runner version: '2.338.2'
+2026-12-16T04:33:23.6191242Z ##[group]Runner Image Provisioner
+2026-12-16T04:33:23.6192292Z Hosted Compute Agent
+2026-12-16T04:33:23.6192802Z Version: 20261111.635
+2026-12-16T04:33:23.6193375Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-16T04:33:23.6193961Z Build Date: 2026-11-11T01:49:01Z
+2026-12-16T04:33:23.6194544Z Worker ID: {39020a91-40f9-4cfa-9079-ba0cf80e69d1}
+2026-12-16T04:33:23.6195155Z Region: eastus2
+2026-12-16T04:33:24.7193618Z hint: 	git branch -m <name>
+2026-12-16T04:33:24.7194457Z hint:
+2026-12-16T04:33:24.7195416Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-16T04:33:24.7197685Z Initialized empty Git repository in /home/runner/work/joshbot/joshbot/.git/
+2026-12-16T04:33:24.7201557Z [command]/usr/bin/git remote add origin https://github.com/bigknoxy/joshbot
+2026-12-16T04:33:24.7286103Z ##[endgroup]
+2026-12-16T04:33:24.7287338Z ##[group]Disabling automatic garbage collection
+2026-12-16T04:33:24.7288295Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-16T04:33:24.7321550Z ##[endgroup]
+2026-12-16T04:33:24.7323207Z ##[group]Setting up auth
+2026-12-16T04:33:24.7324222Z Removing SSH command configuration
+2026-12-16T04:33:24.7325633Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-16T04:33:24.7358540Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-16T04:33:24.7785422Z Removing HTTP extra header
+2026-12-16T04:33:24.7789810Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-16T04:33:24.7819570Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-16T04:33:24.8128718Z Removing includeIf entries pointing to credentials config files
+2026-12-16T04:33:24.8129663Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-16T04:33:24.8165559Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-16T04:33:24.8442868Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-c81abc25-342c-4f5d-aa7c-6aad8ce05e30.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-16T04:33:24.8484704Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/joshbot/joshbot/.git.path /home/runner/work/_temp/git-credentials-c81abc25-342c-4f5d-aa7c-6aad8ce05e30.config
+2026-12-16T04:33:24.8518170Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/joshbot/joshbot/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-c81abc25-342c-4f5d-aa7c-6aad8ce05e30.config
+2026-12-16T04:33:24.8567603Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-c81abc25-342c-4f5d-aa7c-6aad8ce05e30.config
+2026-12-16T04:33:24.8599240Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-c81abc25-342c-4f5d-aa7c-6aad8ce05e30.config
+2026-12-16T04:33:24.8627161Z ##[endgroup]
+2026-12-16T04:33:24.8628423Z ##[group]Fetching the repository
+2026-12-16T04:33:24.8634081Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +190f506dc3e0465357f5dbe1f62fd6aa3d7fd729:refs/remotes/pull/545/merge
+2026-12-16T04:33:25.3813943Z From https://github.com/bigknoxy/joshbot
+2026-12-16T04:33:25.3815961Z  * [new ref]         190f506dc3e0465357f5dbe1f62fd6aa3d7fd729 -> pull/545/merge
+2026-12-16T04:33:25.3821114Z ##[endgroup]
+2026-12-16T04:33:25.3822607Z ##[group]Determining the checkout info
+2026-12-16T04:33:25.3824079Z ##[endgroup]
+2026-12-16T04:33:25.3824946Z [command]/usr/bin/git sparse-checkout disable
+2026-12-16T04:33:25.3874567Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-16T04:33:25.3902015Z ##[group]Checking out the ref
+2026-12-16T04:33:25.3904904Z [command]/usr/bin/git checkout --progress --force refs/remotes/pull/545/merge
+2026-12-16T04:33:25.4386502Z Note: switching to 'refs/remotes/pull/545/merge'.
+2026-12-16T04:33:25.4387355Z 
+2026-12-16T04:33:25.4387994Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-16T04:33:25.4389442Z changes and commit them, and you can discard any commits you make in this
+2026-12-16T04:33:25.4390921Z state without impacting any branches by switching back to a branch.
+2026-12-16T04:33:25.4391963Z 
+2026-12-16T04:33:25.4392759Z If you want to create a new branch to retain commits you create, you may
+2026-12-16T04:33:25.4394101Z do so (now or later) by using -c with the switch command. Example:
+2026-12-16T04:33:25.4394849Z 
+2026-12-16T04:33:25.4395223Z   git switch -c <new-branch-name>
+2026-12-16T04:33:25.4395830Z 
+2026-12-16T04:33:25.4396435Z Or undo this operation with:
+2026-12-16T04:33:25.4397145Z 
+2026-12-16T04:33:25.4397691Z   git switch -
+2026-12-16T04:33:25.4398326Z 
+2026-12-16T04:33:25.4399743Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-16T04:33:25.4401074Z 
+2026-12-16T04:33:25.4402697Z HEAD is now at 190f506 Merge a9744f6de7574011196005660d0f7e4c9a27ff75 into a6fdd6610bef1d8f4cb0a752bfa1607f0e1c467c
+2026-12-16T04:33:25.4406620Z ##[endgroup]
+2026-12-16T04:33:25.4446353Z [command]/usr/bin/git log -1 --format=%H
+2026-12-16T04:33:25.4472219Z 190f506dc3e0465357f5dbe1f62fd6aa3d7fd729
+2026-12-16T04:33:25.4802565Z ##[group]Run actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5
+2026-12-16T04:33:25.4803912Z with:
+2026-12-16T04:33:25.4804632Z   go-version-file: go.mod
+2026-12-16T04:33:25.4805464Z   cache: true
+2026-12-16T04:33:25.4806193Z   check-latest: false
+2026-12-16T04:33:25.4814046Z   token: ***
+2026-12-16T04:33:25.4814771Z ##[endgroup]
+2026-12-16T04:33:25.5769093Z ##[group]Installed version
+2026-12-16T04:33:25.5770181Z Setup go version spec 1.26.11
+2026-12-16T04:33:25.5779503Z Found in cache @ /opt/hostedtoolcache/go/1.26.11/x64
+2026-12-16T04:33:25.5781059Z Added go to the path
+2026-12-16T04:33:25.5782329Z Successfully set up Go version 1.26.11
+2026-12-16T04:33:25.5784293Z ##[endgroup]
+2026-12-16T04:33:26.4652958Z [command]/opt/hostedtoolcache/go/1.26.11/x64/bin/go env GOMODCACHE
+2026-12-16T04:33:26.4682729Z [command]/opt/hostedtoolcache/go/1.26.11/x64/bin/go env GOCACHE
+2026-12-16T04:33:26.4708794Z /home/runner/go/pkg/mod
+2026-12-16T04:33:26.4726343Z /home/runner/.cache/go-build
+2026-12-16T04:33:26.5703689Z Cache hit for: setup-go-Linux-x64-ubuntu26-go-1.26.11-a100a9312210a64a8de8ba2577e90fb3ce09f5197bb1749eae9231dc517e25e9
+2026-12-16T04:33:27.1098747Z Received 82748360 of 82748360 (100.0%), 166.5 MBs/sec
+2026-12-16T04:33:27.1099261Z Cache Size: ~79 MB (82748360 B)
+2026-12-16T04:33:27.1186703Z [command]/usr/bin/tar -xf /home/runner/work/_temp/08093a51-f16e-43b7-a84a-aab8312fa795/cache.tzst -P -C /home/runner/work/joshbot/joshbot --use-compress-program unzstd
+2026-12-16T04:33:27.6061504Z Cache restored successfully
+2026-12-16T04:33:27.6097142Z Cache restored from key: setup-go-Linux-x64-ubuntu26-go-1.26.11-00000000000000000000000000000000
+2026-12-16T04:33:27.6118430Z go version go1.26.11 linux/amd64
+2026-12-16T04:33:27.6118610Z 
+2026-12-16T04:33:27.6118879Z ##[group]go env
+2026-12-16T04:33:27.6197475Z AR='ar'
+2026-12-16T04:33:27.6197873Z CC='gcc'
+2026-12-16T04:33:27.6198256Z CGO_CFLAGS='-O2 -g'
+2026-12-16T04:33:27.6198614Z CGO_CPPFLAGS=''
+2026-12-16T04:33:27.6199045Z CGO_CXXFLAGS='-O2 -g'
+2026-12-16T04:33:27.6199379Z CGO_ENABLED='1'
+2026-12-16T04:33:27.6200026Z CGO_FFLAGS='-O2 -g'
+2026-12-16T04:33:27.6200291Z CGO_LDFLAGS='-O2 -g'
+2026-12-16T04:33:27.6200624Z CXX='g++'
+2026-12-16T04:33:27.6200878Z GCCGO='gccgo'
+2026-12-16T04:33:27.6201180Z GO111MODULE=''
+2026-12-16T04:33:27.6201661Z GOAMD64='v1'
+2026-12-16T04:33:27.6201970Z GOARCH='amd64'
+2026-12-16T04:33:27.6203757Z GOAUTH='netrc'
+2026-12-16T04:33:27.6204020Z GOBIN=''
+2026-12-16T04:33:27.6204297Z GOCACHE='/home/runner/.cache/go-build'
+2026-12-16T04:33:27.6204761Z GOCACHEPROG=''
+2026-12-16T04:33:27.6205048Z GODEBUG=''
+2026-12-16T04:33:27.6205367Z GOENV='/home/runner/.config/go/env'
+2026-12-16T04:33:27.6205780Z GOEXE=''
+2026-12-16T04:33:27.6206014Z GOEXPERIMENT=''
+2026-12-16T04:33:27.6206276Z GOFIPS140='off'
+2026-12-16T04:33:27.6206508Z GOFLAGS=''
+2026-12-16T04:33:27.6207358Z GOGCCFLAGS='-fPIC -m64 -pthread -Wl,--no-gc-sections -fmessage-length=0 -ffile-prefix-map=/tmp/go-build2791216611=/tmp/go-build -gno-record-gcc-switches'
+2026-12-16T04:33:27.6208186Z GOHOSTARCH='amd64'
+2026-12-16T04:33:27.6208472Z GOHOSTOS='linux'
+2026-12-16T04:33:27.6208723Z GOINSECURE=''
+2026-12-16T04:33:27.6209096Z GOMOD='/home/runner/work/joshbot/joshbot/go.mod'
+2026-12-16T04:33:27.6209488Z GOMODCACHE='/home/runner/go/pkg/mod'
+2026-12-16T04:33:27.6209815Z GONOPROXY=''
+2026-12-16T04:33:27.6210056Z GONOSUMDB=''
+2026-12-16T04:33:27.6210277Z GOOS='linux'
+2026-12-16T04:33:27.6210523Z GOPATH='/home/runner/go'
+2026-12-16T04:33:27.6210817Z GOPRIVATE=''
+2026-12-16T04:33:27.6211135Z GOPROXY='https://proxy.golang.org,direct'
+2026-12-16T04:33:27.6211688Z GOROOT='/opt/hostedtoolcache/go/1.26.11/x64'
+2026-12-16T04:33:27.6212073Z GOSUMDB='sum.golang.org'
+2026-12-16T04:33:27.6212358Z GOTELEMETRY='local'
+2026-12-16T04:33:27.6212680Z GOTELEMETRYDIR='/home/runner/.config/go/telemetry'
+2026-12-16T04:33:27.6213039Z GOTMPDIR=''
+2026-12-16T04:33:27.6213267Z GOTOOLCHAIN='local'
+2026-12-16T04:33:27.6213979Z GOTOOLDIR='/opt/hostedtoolcache/go/1.26.11/x64/pkg/tool/linux_amd64'
+2026-12-16T04:33:27.6214441Z GOVCS=''
+2026-12-16T04:33:27.6214693Z GOVERSION='go1.26.11'
+2026-12-16T04:33:27.6214969Z GOWORK=''
+2026-12-16T04:33:27.6215231Z PKG_CONFIG='pkg-config'
+2026-12-16T04:33:27.6215401Z 
+2026-12-16T04:33:27.6215739Z ##[endgroup]
+2026-12-16T04:33:27.6365953Z ##[group]Run go install golang.org/x/vuln/cmd/govulncheck@v1.8.0
+2026-12-16T04:33:27.6366611Z [36;1mgo install golang.org/x/vuln/cmd/govulncheck@v1.8.0[0m
+2026-12-16T04:33:27.6367063Z [36;1mgovulncheck ./...[0m
+2026-12-16T04:33:27.6407488Z shell: /usr/bin/bash -e {0}
+2026-12-16T04:33:27.6407723Z env:
+2026-12-16T04:33:27.6407897Z   GOTOOLCHAIN: local
+2026-12-16T04:33:27.6408090Z ##[endgroup]
+2026-12-16T04:33:39.8256111Z === Symbol Results ===
+2026-12-16T04:33:39.8256373Z 
+2026-12-16T04:33:39.8256510Z Vulnerability #1: GO-2026-7052
+2026-12-16T04:33:39.8256892Z     Excessive CPU usage in ReverseProxy when forwarding many trailers in
+2026-12-16T04:33:39.8257222Z     net/http/httputil
+2026-12-16T04:33:39.8257496Z   More info: https://pkg.go.dev/vuln/GO-2026-7052
+2026-12-16T04:33:39.8257780Z   Module: golang.org/x/net
+2026-12-16T04:33:39.8258056Z     Found in: golang.org/x/net@v0.62.0
+2026-12-16T04:33:39.8258316Z     Fixed in: golang.org/x/net@v0.64.0
+2026-12-16T04:33:39.8258458Z 
+2026-12-16T04:33:39.8258607Z   Standard library
+2026-12-16T04:33:39.8258820Z     Found in: net/http@go1.26.11
+2026-12-16T04:33:39.8259055Z     Fixed in: net/http@go1.26.12
+2026-12-16T04:33:39.8259399Z     Example traces found:
+2026-12-16T04:33:39.8277468Z ##[error]      #1: internal/providers/litellm.go:476:24: providers.ListModels calls http.Client.Do, which eventually calls http.http2responseWriterState.declareTrailer
+2026-12-16T04:33:39.8284587Z ##[error]      #2: internal/providers/litellm.go:476:24: providers.ListModels calls http.Client.Do, which eventually calls http.http2responseWriterState.declareTrailer
+2026-12-16T04:33:39.8286206Z ##[error]      #3: internal/heartbeat/heartbeat.go:434:13: heartbeat.Summary calls fmt.Fprintf, which eventually calls http.http2responseWriterState.writeChunk
+2026-12-16T04:33:39.8287609Z ##[error]      #4: internal/heartbeat/heartbeat.go:434:13: heartbeat.Summary calls fmt.Fprintf, which eventually calls http.http2responseWriterState.writeChunk
+2026-12-16T04:33:39.8288668Z 
+2026-12-16T04:33:39.8288769Z Vulnerability #2: GO-2026-7051
+2026-12-16T04:33:39.8289092Z     Excessive CPU consumption in IDNA processing in net/http
+2026-12-16T04:33:39.8289432Z   More info: https://pkg.go.dev/vuln/GO-2026-7051
+2026-12-16T04:33:39.8289704Z   Module: golang.org/x/net
+2026-12-16T04:33:39.8289955Z     Found in: golang.org/x/net@v0.62.0
+2026-12-16T04:33:39.8290213Z     Fixed in: golang.org/x/net@v0.64.0
+2026-12-16T04:33:39.8290371Z 
+2026-12-16T04:33:39.8290456Z   Standard library
+2026-12-16T04:33:39.8290670Z     Found in: net/http@go1.26.11
+2026-12-16T04:33:39.8290909Z     Fixed in: net/http@go1.26.12
+2026-12-16T04:33:39.8291164Z     Example traces found:
+2026-12-16T04:33:39.8292294Z ##[error]      #1: internal/channels/discord.go:287:24: channels.DiscordChannel.Start calls discordgo.Session.Open, which eventually calls http.Request.write
+2026-12-16T04:33:39.8294114Z ##[error]      #2: internal/channels/discord.go:287:24: channels.DiscordChannel.Start calls discordgo.Session.Open, which eventually calls http.Request.write
+2026-12-16T04:33:39.8295473Z ##[error]      #3: internal/providers/litellm.go:476:24: providers.ListModels calls http.Client.Do, which eventually calls http.http2authorityAddr
+2026-12-16T04:33:39.8296727Z ##[error]      #4: internal/providers/litellm.go:476:24: providers.ListModels calls http.Client.Do, which eventually calls http.http2authorityAddr
+2026-12-16T04:33:39.8297990Z ##[error]      #5: internal/providers/litellm.go:476:24: providers.ListModels calls http.Client.Do, which eventually calls http.idnaASCII
+2026-12-16T04:33:39.8299200Z ##[error]      #6: internal/providers/litellm.go:476:24: providers.ListModels calls http.Client.Do, which eventually calls http.idnaASCII
+2026-12-16T04:33:39.8300525Z ##[error]      #7: internal/providers/litellm.go:476:24: providers.ListModels calls http.Client.Do, which eventually calls httpcommon.EncodeHeaders
+2026-12-16T04:33:39.8302263Z ##[error]      #8: internal/providers/litellm.go:476:24: providers.ListModels calls http.Client.Do, which eventually calls httpcommon.EncodeHeaders
+2026-12-16T04:33:39.8303005Z 
+2026-12-16T04:33:39.8303104Z Vulnerability #3: GO-2026-7049
+2026-12-16T04:33:39.8303461Z     HTTPS proxy HTTP/2 connection pooled under target authority in net/http
+2026-12-16T04:33:39.8303841Z   More info: https://pkg.go.dev/vuln/GO-2026-7049
+2026-12-16T04:33:39.8304101Z   Standard library
+2026-12-16T04:33:39.8304316Z     Found in: net/http@go1.26.11
+2026-12-16T04:33:39.8304551Z     Fixed in: net/http@go1.26.12
+2026-12-16T04:33:39.8304773Z     Example traces found:
+2026-12-16T04:33:39.8305288Z ##[error]      #1: internal/providers/litellm.go:476:24: providers.ListModels calls http.Client.Do
+2026-12-16T04:33:39.8306579Z ##[error]      #2: internal/channels/telegram_stream.go:286:33: channels.TelegramStreamer.Status calls telebot.Bot.Edit, which eventually calls http.Client.Post
+2026-12-16T04:33:39.8307749Z ##[error]      #3: cmd/joshbot/main.go:6376:24: joshbot.validateProviderCredentials calls http.Get
+2026-12-16T04:33:39.8308342Z 
+2026-12-16T04:33:39.8308438Z Vulnerability #4: GO-2026-7039
+2026-12-16T04:33:39.8308795Z     Small field names can pin large Content-Disposition headers in memory in
+2026-12-16T04:33:39.8309118Z     mime/multipart
+2026-12-16T04:33:39.8309356Z   More info: https://pkg.go.dev/vuln/GO-2026-7039
+2026-12-16T04:33:39.8309616Z   Standard library
+2026-12-16T04:33:39.8309834Z     Found in: mime/multipart@go1.26.11
+2026-12-16T04:33:39.8310092Z     Fixed in: mime/multipart@go1.26.12
+2026-12-16T04:33:39.8310325Z     Example traces found:
+2026-12-16T04:33:39.8310807Z ##[error]      #1: internal/api/audio.go:140:28: api.readAudioUpload calls multipart.Part.FileName
+2026-12-16T04:33:39.8311993Z ##[error]      #2: internal/api/audio.go:122:23: api.readAudioUpload calls multipart.Part.FormName
+2026-12-16T04:33:39.8312600Z 
+2026-12-16T04:33:39.8312695Z Vulnerability #5: GO-2026-7037
+2026-12-16T04:33:39.8313192Z     Excessive allocations in media type parsing in net/http, net/http/httputil,
+2026-12-16T04:33:39.8313537Z     and mime/multipart
+2026-12-16T04:33:39.8313779Z   More info: https://pkg.go.dev/vuln/GO-2026-7037
+2026-12-16T04:33:39.8314027Z   Standard library
+2026-12-16T04:33:39.8314236Z     Found in: net/http@go1.26.11
+2026-12-16T04:33:39.8314467Z     Fixed in: net/http@go1.26.12
+2026-12-16T04:33:39.8314697Z     Example traces found:
+2026-12-16T04:33:39.8315214Z ##[error]      #1: internal/api/audio.go:110:30: api.readAudioUpload calls http.Request.MultipartReader
+2026-12-16T04:33:39.8316172Z ##[error]      #2: internal/api/audio.go:140:28: api.readAudioUpload calls multipart.Part.FileName
+2026-12-16T04:33:39.8317104Z ##[error]      #3: internal/api/audio.go:122:23: api.readAudioUpload calls multipart.Part.FormName
+2026-12-16T04:33:39.8317695Z 
+2026-12-16T04:33:39.8317866Z Your code is affected by 5 vulnerabilities from the Go standard library.
+2026-12-16T04:33:39.8318426Z This scan found no other vulnerabilities in packages you import or modules you
+2026-12-16T04:33:39.8318739Z require.
+2026-12-16T04:33:39.8318926Z Use '-show verbose' for more details.
+2026-12-16T04:33:39.9076269Z ##[error]Process completed with exit code 3.
+2026-12-16T04:33:39.9193694Z Post job cleanup.
+2026-12-16T04:33:39.9921485Z [command]/usr/bin/git version
+2026-12-16T04:33:39.9960611Z git version 2.56.1
+2026-12-16T04:33:39.9991914Z Temporarily overriding HOME='/home/runner/work/_temp/bfd4e0c1-8c6c-4eba-adc2-6f767ec423ff' before making global git config changes
+2026-12-16T04:33:39.9992971Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-16T04:33:39.9996352Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/joshbot/joshbot
+2026-12-16T04:33:40.0040766Z Removing SSH command configuration
+2026-12-16T04:33:40.0048334Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-16T04:33:40.0077231Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-16T04:33:40.0369506Z Removing HTTP extra header
+2026-12-16T04:33:40.0371279Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-16T04:33:40.0408958Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-16T04:33:40.0702094Z Removing includeIf entries pointing to credentials config files
+2026-12-16T04:33:40.0703049Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-16T04:33:40.0725090Z includeif.gitdir:/home/runner/work/joshbot/joshbot/.git.path
+2026-12-16T04:33:40.0725654Z includeif.gitdir:/home/runner/work/joshbot/joshbot/.git/worktrees/*.path
+2026-12-16T04:33:40.0726604Z includeif.gitdir:/github/workspace/.git.path
+2026-12-16T04:33:40.0727281Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-16T04:33:40.0734284Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/joshbot/joshbot/.git.path
+2026-12-16T04:33:40.0756573Z /home/runner/work/_temp/git-credentials-c81abc25-342c-4f5d-aa7c-6aad8ce05e30.config
+2026-12-16T04:33:40.0765609Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/joshbot/joshbot/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-c81abc25\-342c\-4f5d\-aa7c\-6aad8ce05e30\.config
+2026-12-16T04:33:40.0821611Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/joshbot/joshbot/.git/worktrees/*.path
+2026-12-16T04:33:40.0936419Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-16T04:33:40.0957245Z /github/runner_temp/git-credentials-c81abc25-342c-4f5d-aa7c-6aad8ce05e30.config
+2026-12-16T04:33:40.0963011Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-c81abc25\-342c\-4f5d\-aa7c\-6aad8ce05e30\.config
+2026-12-16T04:33:40.0992235Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-16T04:33:40.1229452Z Removing credentials config '/home/runner/work/_temp/git-credentials-c81abc25-342c-4f5d-aa7c-6aad8ce05e30.config'
+2026-12-16T04:33:40.1372126Z Cleaning up orphan processes

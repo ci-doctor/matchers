@@ -1,0 +1,24 @@
+… [37 lines elided] …
+ FAIL  NOTES.txt output	traefik/tests/notes_test.yaml
+	- should display warning when using an ea version just above max
+		- asserts[0] `equalRaw` fail
+			Template:	traefik/templates/NOTES.txt
+			Expected to equal:
+				|
+				  RELEASE-NAME with docker.io/traefik:v3.8.0-ea.1 has been deployed successfully on NAMESPACE namespace!
+				  ⚠️ WARNING: You are using a non-standard image tag (v3.8.0-ea.1). Non-standard versions can
+				  be unstable, may contain breaking changes, and are NOT recommended for production use.
+				  This version is not officially supported by this chart. Use at your own risk. ⚠️
+			Actual:
+				|
+				  RELEASE-NAME with docker.io/traefik:v3.8.0-ea.1 has been deployed successfully on NAMESPACE namespace!
+			Diff:
+				--- Expected
+				+++ Actual
+				@@ -3,5 +3 @@
+				-  ⚠️ WARNING: You are using a non-standard image tag (v3.8.0-ea.1). Non-standard versions can
+				-  be unstable, may contain breaking changes, and are NOT recommended for production use.
+				-  This version is not officially supported by this chart. Use at your own risk. ⚠️
+				-
+ PASS  Traefik configuration for OCI Marketplace	traefik/tests/oci-config_test.yaml
+… [33 lines elided] …

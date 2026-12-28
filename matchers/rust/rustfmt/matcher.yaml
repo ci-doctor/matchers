@@ -1,0 +1,16 @@
+schema: 1
+id: rustfmt
+role: gate
+description: >-
+  rustfmt (`cargo fmt --check`) refusing unformatted Rust - `Diff in <file>.rs:<line>:` and the
+  diff it wants. A formatting gate, not a code bug; running cargo fmt fixes every file.
+tags: [rust, format]
+match:
+  all:
+    - regex: '^(##\[error\])?Diff in \S.*\.rs(:\d+:| at line \d+:)$'
+    # The first diff of a run stands for the rest: one cargo fmt fixes them all.
+    - not: {preceded_by: {regex: '^(##\[error\])?Diff in \S.*\.rs(:\d+:| at line \d+:)$', within: 500}}
+window:
+  while: {regex: '^[ +-]|^\s*$|^Diff in '}
+  max_lines: 50
+  condense: {regex: '^(##\[error\])?Diff in |^[+-]'}

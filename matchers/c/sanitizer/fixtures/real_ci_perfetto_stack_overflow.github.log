@@ -1,0 +1,240 @@
+﻿2026-12-25T00:55:16.0689936Z Current runner version: '2.338.2'
+2026-12-25T00:55:16.0734038Z Runner name: 'ci-us-west1-7tcm-0'
+2026-12-25T00:55:16.0735143Z Runner group name: 'Default'
+2026-12-25T00:55:16.0736616Z Machine name: 'ci-us-west1-7tcm-0'
+2026-12-25T00:55:16.0740965Z ##[group]GITHUB_TOKEN Permissions
+2026-12-25T00:55:16.0743619Z Actions: read
+2026-12-25T00:55:16.0744545Z Metadata: read
+2026-12-25T00:55:16.0745389Z PullRequests: write
+2026-12-25T01:12:22.5421700Z ##[group]Run # Don't run benchmarks under x86 (running out of address space because
+2026-12-25T01:12:22.5422661Z [36;1m# Don't run benchmarks under x86 (running out of address space because[0m
+2026-12-25T01:12:22.5423411Z [36;1m# of 4GB) limit or debug (too slow and pointless).[0m
+2026-12-25T01:12:22.5424401Z [36;1mHOST_CPU="$(tools/gn args --short --list=host_cpu out/dist | awk '{print $3}' | sed -e 's/^"//' -e 's/"$//')"[0m
+2026-12-25T01:12:22.5425648Z [36;1mTARGET_CPU="$(tools/gn args --short --list=target_cpu out/dist | awk '{print $3}' | sed -e 's/^"//' -e 's/"$//')"[0m
+2026-12-25T01:12:22.5427056Z [36;1mIS_DEBUG="$(tools/gn args --short --list=is_debug out/dist | awk '{print $3}')"[0m
+2026-12-25T01:12:22.5428059Z [36;1mif [[ !("$TARGET_CPU" == "x86" || ("$TARGET_CPU" == "" && "$HOST_CPU" == "x86")) && "$IS_DEBUG" == "false" ]]; then[0m
+2026-12-25T01:12:22.5429044Z [36;1m  # Most benchmarks ignore the env var, so also cap per-benchmark time.[0m
+2026-12-25T01:12:22.5429969Z [36;1m  BENCHMARK_FUNCTIONAL_TEST_ONLY=true out/dist/perfetto_benchmarks \[0m
+2026-12-25T01:12:22.5430658Z [36;1m    --benchmark_min_time=0.001[0m
+2026-12-25T01:12:22.5431092Z [36;1mfi[0m
+2026-12-25T01:12:22.5447527Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-25T01:12:22.5448059Z env:
+2026-12-25T01:12:22.5448371Z   PERFETTO_CACHE_DIR: /tmp/cache
+2026-12-25T01:12:22.5448811Z   PERFETTO_ARTIFACTS_ROOT: /tmp/artifacts
+2026-12-25T01:12:28.8261500Z [817.366] ng_service_impl.cc:3266 Tracing session 82 ended, total sessions:0
+2026-12-25T01:12:28.8262336Z BM_Shlib_TeCustomProto                                                 1773 ns         1773 ns          669
+2026-12-25T01:12:28.8264264Z [817.366] ng_service_impl.cc:1397 Configured tracing session 83, #sources:1, duration:0 ms, #buffers:1, total buffer size:1024 KB, total sessions:1, uid:0 session name: ""
+2026-12-25T01:12:28.8269699Z [817.367] ng_service_impl.cc:3266 Tracing session 83 ended, total sessions:0
+2026-12-25T01:12:28.8273260Z [817.367] ng_service_impl.cc:1397 Configured tracing session 84, #sources:1, duration:0 ms, #buffers:1, total buffer size:1024 KB, total sessions:1, uid:0 session name: ""
+2026-12-25T01:12:28.8277801Z [817.368] ng_service_impl.cc:3266 Tracing session 84 ended, total sessions:0
+2026-12-25T01:12:28.8281067Z [817.368] ng_service_impl.cc:1397 Configured tracing session 85, #sources:1, duration:0 ms, #buffers:1, total buffer size:1024 KB, total sessions:1, uid:0 session name: ""
+2026-12-25T01:12:28.8285413Z [817.368] ng_service_impl.cc:3266 Tracing session 85 ended, total sessions:0
+2026-12-25T01:12:28.8288302Z [817.369] ng_service_impl.cc:1397 Configured tracing session 86, #sources:1, duration:0 ms, #buffers:1, total buffer size:1024 KB, total sessions:1, uid:0 session name: ""
+2026-12-25T01:12:28.8310744Z [817.371] ng_service_impl.cc:3266 Tracing session 86 ended, total sessions:0
+2026-12-25T01:12:28.8314029Z [817.371] ng_service_impl.cc:1397 Configured tracing session 87, #sources:1, duration:0 ms, #buffers:1, total buffer size:1024 KB, total sessions:1, uid:0 session name: ""
+2026-12-25T01:12:28.8363331Z BM_Shlib_TeNestedThreadTrack                                           1414 ns         1414 ns          958
+2026-12-25T01:12:28.8364242Z [817.376] ng_service_impl.cc:3266 Tracing session 87 ended, total sessions:0
+2026-12-25T01:12:28.8366555Z [817.376] ng_service_impl.cc:1397 Configured tracing session 88, #sources:1, duration:0 ms, #buffers:1, total buffer size:1024 KB, total sessions:1, uid:0 session name: ""
+2026-12-25T01:12:28.8370974Z [817.377] ng_service_impl.cc:3266 Tracing session 88 ended, total sessions:0
+2026-12-25T01:12:28.8374662Z [817.377] ng_service_impl.cc:1397 Configured tracing session 89, #sources:1, duration:0 ms, #buffers:1, total buffer size:1024 KB, total sessions:1, uid:0 session name: ""
+2026-12-25T01:12:28.8379613Z [817.378] ng_service_impl.cc:3266 Tracing session 89 ended, total sessions:0
+2026-12-25T01:12:28.8382249Z [817.378] ng_service_impl.cc:1397 Configured tracing session 90, #sources:1, duration:0 ms, #buffers:1, total buffer size:1024 KB, total sessions:1, uid:0 session name: ""
+2026-12-25T01:12:28.8389617Z [817.379] ng_service_impl.cc:3266 Tracing session 90 ended, total sessions:0
+2026-12-25T01:12:28.8392335Z [817.379] ng_service_impl.cc:1397 Configured tracing session 91, #sources:1, duration:0 ms, #buffers:1, total buffer size:1024 KB, total sessions:1, uid:0 session name: ""
+2026-12-25T01:12:28.8404584Z [817.380] ng_service_impl.cc:3266 Tracing session 91 ended, total sessions:0
+2026-12-25T01:12:28.8407766Z [817.380] ng_service_impl.cc:1397 Configured tracing session 92, #sources:1, duration:0 ms, #buffers:1, total buffer size:1024 KB, total sessions:1, uid:0 session name: ""
+2026-12-25T01:12:28.8423371Z [817.382] ng_service_impl.cc:3266 Tracing session 92 ended, total sessions:0
+2026-12-25T01:12:28.8424210Z BM_Shlib_TeDynamicCategory                                             1657 ns         1657 ns          806
+2026-12-25T01:12:28.8427441Z [817.382] ng_service_impl.cc:1397 Configured tracing session 93, #sources:1, duration:0 ms, #buffers:1, total buffer size:1024 KB, total sessions:1, uid:0 session name: ""
+2026-12-25T01:12:28.8431900Z [817.383] ng_service_impl.cc:3266 Tracing session 93 ended, total sessions:0
+2026-12-25T01:12:28.8434923Z [817.383] ng_service_impl.cc:1397 Configured tracing session 94, #sources:1, duration:0 ms, #buffers:1, total buffer size:1024 KB, total sessions:1, uid:0 session name: ""
+2026-12-25T01:12:28.8528016Z [817.393] ng_service_impl.cc:3266 Tracing session 94 ended, total sessions:0
+2026-12-25T01:12:28.8528879Z BM_Shlib_TeEightCategories                                           583285 ns       583313 ns           10
+2026-12-25T01:12:28.8531629Z [817.393] ng_service_impl.cc:1397 Configured tracing session 95, #sources:1, duration:0 ms, #buffers:1, total buffer size:1024 KB, total sessions:1, uid:0 session name: ""
+2026-12-25T01:12:28.8536806Z [817.393] ng_service_impl.cc:3266 Tracing session 95 ended, total sessions:0
+2026-12-25T01:12:28.8540215Z [817.394] ng_service_impl.cc:1397 Configured tracing session 96, #sources:1, duration:0 ms, #buffers:1, total buffer size:1024 KB, total sessions:1, uid:0 session name: ""
+2026-12-25T01:12:28.8546756Z [817.394] ng_service_impl.cc:3266 Tracing session 96 ended, total sessions:0
+2026-12-25T01:12:28.8548093Z [817.394] ng_service_impl.cc:1397 Configured tracing session 97, #sources:1, duration:0 ms, #buffers:1, total buffer size:1024 KB, total sessions:1, uid:0 session name: ""
+2026-12-25T01:12:28.8566080Z [817.395] ng_service_impl.cc:3266 Tracing session 97 ended, total sessions:0
+2026-12-25T01:12:28.8569926Z [817.395] ng_service_impl.cc:1397 Configured tracing session 98, #sources:1, duration:0 ms, #buffers:1, total buffer size:1024 KB, total sessions:1, uid:0 session name: ""
+2026-12-25T01:12:28.8571228Z [817.397] ng_service_impl.cc:3266 Tracing session 98 ended, total sessions:0
+2026-12-25T01:12:28.8572511Z [817.397] ng_service_impl.cc:1397 Configured tracing session 99, #sources:1, duration:0 ms, #buffers:1, total buffer size:1024 KB, total sessions:1, uid:0 session name: ""
+2026-12-25T01:12:28.8586290Z [817.398] ng_service_impl.cc:3266 Tracing session 99 ended, total sessions:0
+2026-12-25T01:12:28.8587124Z BM_Shlib_TeLlBasic                                                     1366 ns         1366 ns          990
+2026-12-25T01:12:28.8589402Z [817.399] ng_service_impl.cc:1397 Configured tracing session 100, #sources:1, duration:0 ms, #buffers:1, total buffer size:1024 KB, total sessions:1, uid:0 session name: ""
+2026-12-25T01:12:28.8593561Z [817.399] ng_service_impl.cc:3266 Tracing session 100 ended, total sessions:0
+2026-12-25T01:12:28.8596404Z [817.399] ng_service_impl.cc:1397 Configured tracing session 101, #sources:1, duration:0 ms, #buffers:1, total buffer size:1024 KB, total sessions:1, uid:0 session name: ""
+2026-12-25T01:12:28.8601528Z [817.400] ng_service_impl.cc:3266 Tracing session 101 ended, total sessions:0
+2026-12-25T01:12:28.8603683Z [817.400] ng_service_impl.cc:1397 Configured tracing session 102, #sources:1, duration:0 ms, #buffers:1, total buffer size:1024 KB, total sessions:1, uid:0 session name: ""
+2026-12-25T01:12:28.8609320Z [817.401] ng_service_impl.cc:3266 Tracing session 102 ended, total sessions:0
+2026-12-25T01:12:28.8612024Z [817.401] ng_service_impl.cc:1397 Configured tracing session 103, #sources:1, duration:0 ms, #buffers:1, total buffer size:1024 KB, total sessions:1, uid:0 session name: ""
+2026-12-25T01:12:28.8625346Z [817.402] ng_service_impl.cc:3266 Tracing session 103 ended, total sessions:0
+2026-12-25T01:12:28.8628332Z [817.403] ng_service_impl.cc:1397 Configured tracing session 104, #sources:1, duration:0 ms, #buffers:1, total buffer size:1024 KB, total sessions:1, uid:0 session name: ""
+2026-12-25T01:12:28.8643360Z [817.404] ng_service_impl.cc:3266 Tracing session 104 ended, total sessions:0
+2026-12-25T01:12:28.8644135Z BM_Shlib_TeLlBasicNoIntern                                             1166 ns         1166 ns         1082
+2026-12-25T01:12:28.8646479Z [817.404] ng_service_impl.cc:1397 Configured tracing session 105, #sources:1, duration:0 ms, #buffers:1, total buffer size:1024 KB, total sessions:1, uid:0 session name: ""
+2026-12-25T01:12:28.8676594Z [817.405] ng_service_impl.cc:3266 Tracing session 105 ended, total sessions:0
+2026-12-25T01:12:28.8677999Z [817.405] ng_service_impl.cc:1397 Configured tracing session 106, #sources:1, duration:0 ms, #buffers:1, total buffer size:1024 KB, total sessions:1, uid:0 session name: ""
+2026-12-25T01:12:28.8679390Z [817.406] ng_service_impl.cc:3266 Tracing session 106 ended, total sessions:0
+2026-12-25T01:12:28.8680816Z [817.406] ng_service_impl.cc:1397 Configured tracing session 107, #sources:1, duration:0 ms, #buffers:1, total buffer size:1024 KB, total sessions:1, uid:0 session name: ""
+2026-12-25T01:12:28.8682144Z [817.406] ng_service_impl.cc:3266 Tracing session 107 ended, total sessions:0
+2026-12-25T01:12:28.8683601Z [817.407] ng_service_impl.cc:1397 Configured tracing session 108, #sources:1, duration:0 ms, #buffers:1, total buffer size:1024 KB, total sessions:1, uid:0 session name: ""
+2026-12-25T01:12:28.8684969Z BM_Shlib_TeLlDebugAnnotations                                          1680 ns         1680 ns          654
+2026-12-25T01:12:28.8686087Z [817.408] ng_service_impl.cc:3266 Tracing session 108 ended, total sessions:0
+2026-12-25T01:12:28.8687355Z [817.408] ng_service_impl.cc:1397 Configured tracing session 109, #sources:1, duration:0 ms, #buffers:1, total buffer size:1024 KB, total sessions:1, uid:0 session name: ""
+2026-12-25T01:12:28.8691123Z [817.409] ng_service_impl.cc:3266 Tracing session 109 ended, total sessions:0
+2026-12-25T01:12:28.8694200Z [817.409] ng_service_impl.cc:1397 Configured tracing session 110, #sources:1, duration:0 ms, #buffers:1, total buffer size:1024 KB, total sessions:1, uid:0 session name: ""
+2026-12-25T01:12:28.8699694Z [817.410] ng_service_impl.cc:3266 Tracing session 110 ended, total sessions:0
+2026-12-25T01:12:28.8702382Z [817.410] ng_service_impl.cc:1397 Configured tracing session 111, #sources:1, duration:0 ms, #buffers:1, total buffer size:1024 KB, total sessions:1, uid:0 session name: ""
+2026-12-25T01:12:28.8708682Z [817.411] ng_service_impl.cc:3266 Tracing session 111 ended, total sessions:0
+2026-12-25T01:12:28.8711146Z [817.411] ng_service_impl.cc:1397 Configured tracing session 112, #sources:1, duration:0 ms, #buffers:1, total buffer size:1024 KB, total sessions:1, uid:0 session name: ""
+2026-12-25T01:12:28.8725331Z [817.412] ng_service_impl.cc:3266 Tracing session 112 ended, total sessions:0
+2026-12-25T01:12:28.8726766Z BM_Shlib_TeLlCustomProto                                               1651 ns         1616 ns          710
+2026-12-25T01:12:28.9577954Z BM_TraceProcessor_CreateInstance                                   81492670 ns     76402690 ns            1
+2026-12-25T01:12:28.9581035Z BM_StringPoolIntern/0                                            ERROR OCCURRED: 'Test strings missing. Googlers: download go/perfetto-benchmark-trace-strings and save into /tmp/trace_strings'
+2026-12-25T01:12:28.9612485Z BM_StringPoolIntern/1                                            ERROR OCCURRED: 'Test strings missing. Googlers: download go/perfetto-benchmark-trace-strings and save into /tmp/trace_strings'
+2026-12-25T01:12:28.9615439Z BM_StringPoolInternAlreadyExist/0                                ERROR OCCURRED: 'Test strings missing. Googlers: download go/perfetto-benchmark-trace-strings and save into /tmp/trace_strings'
+2026-12-25T01:12:28.9620045Z BM_StringPoolInternAlreadyExist/1                                ERROR OCCURRED: 'Test strings missing. Googlers: download go/perfetto-benchmark-trace-strings and save into /tmp/trace_strings'
+2026-12-25T01:12:28.9623725Z BM_StringPoolGet                                                 ERROR OCCURRED: 'Test strings missing. Googlers: download go/perfetto-benchmark-trace-strings and save into /tmp/trace_strings'
+2026-12-25T01:12:28.9828590Z BM_ArgsTrackerCommit/0                                                 1271 ns         1271 ns         1063 items_per_second=787.015k/s
+2026-12-25T01:12:28.9971172Z BM_ArgsTrackerCommit/1                                                  723 ns          723 ns         1824 items_per_second=1.38298M/s
+2026-12-25T01:12:29.0212191Z BM_ClockTrackerToTraceTimeCacheHit                                     34.6 ns         34.6 ns        39998
+2026-12-25T01:12:29.0472668Z BM_ClockTrackerConvertCacheHit                                         33.2 ns         33.2 ns        43969
+2026-12-25T01:12:29.0595719Z BM_SliceTrackerBeginEnd                                            10174345 ns     10173987 ns            1 items_per_second=1.61038M/s
+2026-12-25T01:12:29.0674414Z BM_SliceTrackerMultiTrack                                           5768047 ns      5767351 ns            1 items_per_second=2.84082M/s
+2026-12-25T01:12:29.0826328Z BM_SliceTrackerBeginEndArgs                                        12829793 ns     12829903 ns            1 items_per_second=1.27702M/s
+2026-12-25T01:12:29.0923192Z BM_SliceTrackerNested                                               7568426 ns      7567960 ns            1 items_per_second=2.16492M/s
+2026-12-25T01:12:29.1043788Z BM_ProtoToArgsParser/0/0                                               2930 ns         2930 ns          372 items_per_second=341.271k/s
+2026-12-25T01:12:29.1119823Z BM_ProtoToArgsParser/0/16                                              8379 ns         8381 ns          146 items_per_second=119.319k/s
+2026-12-25T01:12:29.1253843Z BM_ProtoToArgsParser/3/4                                             195500 ns       195522 ns            6 items_per_second=5.11451k/s
+2026-12-25T01:12:29.1501865Z BM_ProtoToArgsParser/5/8                                           22119939 ns     22072744 ns            1 items_per_second=45.3047/s
+2026-12-25T01:12:29.1739635Z BM_SortedEqualRange/1                                               1453380 ns      1374433 ns            1 items_per_second=745.034k/s
+2026-12-25T01:12:29.1814915Z BM_SortedEqualRange/4                                               1342929 ns      1342553 ns            1 items_per_second=762.726k/s
+2026-12-25T01:12:29.1954605Z BM_SortedEqualRange/16                                              1356519 ns      1355993 ns            1 items_per_second=755.166k/s
+2026-12-25T01:12:29.2097964Z BM_SortedEqualRange/64                                              1414709 ns      1414382 ns            1 items_per_second=723.991k/s
+2026-12-25T01:12:29.2199175Z BM_SortedEqualRange/256                                             1404400 ns      1403803 ns            1 items_per_second=729.447k/s
+2026-12-25T01:12:29.2298354Z BM_SortedEqualRange/1024                                            1305719 ns      1305582 ns            1 items_per_second=784.325k/s
+2026-12-25T01:12:29.2520613Z BM_SortedEqualRange/4096                                             776050 ns       775696 ns            2 items_per_second=1.3201M/s
+2026-12-25T01:12:29.2711896Z BM_SortedEqualRange/16384                                            546785 ns       546732 ns            2 items_per_second=1.87295M/s
+2026-12-25T01:12:29.2949023Z BM_SortedEqualRange/65536                                            449543 ns       449445 ns            3 items_per_second=2.27837M/s
+2026-12-25T01:12:29.3219096Z BM_SetIdSortedEqualRange/1                                            68755 ns        68731 ns           17 items_per_second=14.8986M/s
+2026-12-25T01:12:29.3512504Z BM_SetIdSortedEqualRange/4                                            94192 ns        94144 ns           15 items_per_second=10.8769M/s
+2026-12-25T01:12:29.3807232Z BM_SetIdSortedEqualRange/16                                          124206 ns       124125 ns           11 items_per_second=8.24976M/s
+2026-12-25T01:12:29.4107867Z BM_SetIdSortedEqualRange/64                                          157945 ns       157890 ns            9 items_per_second=6.48551M/s
+2026-12-25T01:12:29.4303980Z BM_SetIdSortedEqualRange/256                                         222986 ns       222887 ns            5 items_per_second=4.59426M/s
+2026-12-25T01:12:29.4506359Z BM_SetIdSortedEqualRange/1024                                        251675 ns       251591 ns            4 items_per_second=4.07009M/s
+2026-12-25T01:12:29.4731919Z BM_SetIdSortedEqualRange/4096                                        263210 ns       263009 ns            5 items_per_second=3.89341M/s
+2026-12-25T01:12:29.4877216Z BM_SetIdSortedEqualRange/16384                                       228620 ns       228477 ns            5 items_per_second=4.48186M/s
+2026-12-25T01:12:29.5104326Z BM_SetIdSortedEqualRange/65536                                       258998 ns       258911 ns            5 items_per_second=3.95503M/s
+2026-12-25T01:12:29.5124604Z BM_ExprIntAdd                                                       1454539 ns      1454623 ns            1 items_per_second=720.858M/s
+2026-12-25T01:12:29.5154298Z BM_ExprIntMul                                                       2612749 ns      2612657 ns            1 items_per_second=401.345M/s
+2026-12-25T01:12:29.5207788Z BM_ExprIntDiv                                                       4877888 ns      4877944 ns            1 items_per_second=214.963M/s
+2026-12-25T01:12:29.5227250Z BM_ExprIntAddNullable                                               1515459 ns      1515462 ns            1 items_per_second=691.918M/s
+2026-12-25T01:12:29.5308425Z BM_ExprIntDivNullable                                               4903078 ns      4902905 ns            1 items_per_second=213.868M/s
+2026-12-25T01:12:29.5380977Z BM_ExprDoubleAdd                                                    2715249 ns      2715205 ns            1 items_per_second=386.187M/s
+2026-12-25T01:12:29.5382405Z BM_ExprDoubleMul                                                    2734699 ns      2734595 ns            1 items_per_second=383.448M/s
+2026-12-25T01:12:29.5411110Z BM_ExprIntEq                                                        1324849 ns      1324643 ns            1 items_per_second=791.591M/s
+2026-12-25T01:12:29.5454982Z BM_ExprIntNe                                                        1726779 ns      1726651 ns            1 items_per_second=607.289M/s
+2026-12-25T01:12:29.5495058Z BM_ExprIntLt                                                        1324379 ns      1324443 ns            1 items_per_second=791.711M/s
+2026-12-25T01:12:29.5536546Z BM_ExprIntGt                                                        1261019 ns      1261114 ns            1 items_per_second=831.468M/s
+2026-12-25T01:12:29.5599130Z BM_ExprIntLtNullable                                                1402079 ns      1402003 ns            1 items_per_second=747.913M/s
+2026-12-25T01:12:29.5639138Z BM_ExprDoubleLt                                                     1287159 ns      1286972 ns            1 items_per_second=814.762M/s
+2026-12-25T01:12:29.5679320Z BM_ExprDoubleGe                                                     1322659 ns      1322583 ns            1 items_per_second=792.824M/s
+2026-12-25T01:12:29.5719057Z BM_ExprStringEq                                                     1310539 ns      1310114 ns            1 items_per_second=800.37M/s
+2026-12-25T01:12:29.5764799Z BM_ExprStringNe                                                     1719299 ns      1719082 ns            1 items_per_second=609.963M/s
+2026-12-25T01:12:29.6118908Z BM_ExprStringLt                                                    32587784 ns     32588699 ns            1 items_per_second=32.1761M/s
+2026-12-25T01:12:29.6206213Z BM_ExprGlobSuffix                                                   6022287 ns      6022089 ns            1 items_per_second=174.122M/s
+2026-12-25T01:12:29.6326389Z BM_ExprGlobSuffixNullable                                           7106587 ns      7106853 ns            1 items_per_second=147.544M/s
+2026-12-25T01:12:29.6915686Z BM_ExprGlobNoRepeats                                                3214658 ns      3213623 ns            1 items_per_second=20.3932M/s
+2026-12-25T01:12:29.6952911Z BM_ExprIsNull                                                       1219389 ns      1219074 ns            1 items_per_second=860.141M/s
+2026-12-25T01:12:29.7030516Z BM_ExprIsNotNull                                                     798525 ns       798481 ns            2 items_per_second=1.31321G/s
+2026-12-25T01:12:29.7138761Z BM_ExprIsNullNoNulls                                                 962235 ns       962189 ns            2 items_per_second=1089.78M/s
+2026-12-25T01:12:29.7201584Z BM_ExprCoalesceInt                                                  3663128 ns      3663211 ns            1 items_per_second=286.245M/s
+2026-12-25T01:12:29.7265872Z BM_ExprCoalesceString                                               3787248 ns      3787321 ns            1 items_per_second=276.865M/s
+2026-12-25T01:12:29.7332902Z BM_ExprCoalesceNoNulls                                               276610 ns       276595 ns            5 items_per_second=3.79102G/s
+2026-12-25T01:12:29.7389788Z BM_ExprIifInt                                                       3089858 ns      3089834 ns            1 items_per_second=339.363M/s
+2026-12-25T01:12:29.7482751Z BM_ExprIifIntNullable                                               4408778 ns      4408717 ns            1 items_per_second=237.842M/s
+2026-12-25T01:12:29.7542439Z BM_ExprIifString                                                    3322939 ns      3322772 ns            1 items_per_second=315.573M/s
+2026-12-25T01:12:29.7606529Z BM_ExprIifStringNullable                                            4023908 ns      4023899 ns            1 items_per_second=260.587M/s
+2026-12-25T01:12:29.7836539Z BM_ExecFilterEqUint32                                               1719760 ns      1719051 ns            1 items_per_second=609.974M/s
+2026-12-25T01:12:29.7858870Z BM_ExecFilterLtInt64                                                2222269 ns      2222378 ns            1 items_per_second=471.826M/s
+2026-12-25T01:12:29.7880415Z BM_ExecFilterEqNullable                                             1954809 ns      1954970 ns            1 items_per_second=536.364M/s
+2026-12-25T01:12:29.7892205Z BM_ExecFilterEqString                                               1191900 ns      1191944 ns            1 items_per_second=879.719M/s
+2026-12-25T01:12:29.7927236Z =================================================================
+2026-12-25T01:12:29.7928411Z ==22084==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7fffffffac20 at pc 0x55555618e5bc bp 0x7fffffffa8b0 sp 0x7fffffffa8a8
+2026-12-25T01:12:29.7929852Z READ of size 8 at 0x7fffffffac20 thread T0
+2026-12-25T01:12:30.1160087Z     #0 0x55555618e5bb in perfetto::trace_processor::core::ChunkBits::change(unsigned long, bool) /tmp/github-action-runner/_work/perfetto/perfetto/out/dist/../../src/trace_processor/core/util/bit_vector.h:355:23
+2026-12-25T01:12:30.1165422Z     #1 0x55555618e5bb in perfetto::trace_processor::core::exec::(anonymous namespace)::BM_GroupBy(benchmark::State&) /tmp/github-action-runner/_work/perfetto/perfetto/out/dist/../../src/trace_processor/core/exec/grouping_benchmark.cc:80:11
+2026-12-25T01:12:30.1168996Z     #2 0x5555562b7c91 in benchmark::internal::BenchmarkInstance::Run(unsigned long, int, benchmark::internal::ThreadTimer*, benchmark::internal::ThreadManager*, benchmark::internal::PerfCountersMeasurement*) const /tmp/github-action-runner/_work/perfetto/perfetto/out/dist/../../buildtools/benchmark/src/benchmark_api_internal.cc:89:14
+2026-12-25T01:12:30.1173477Z     #3 0x5555562c16ce in benchmark::internal::(anonymous namespace)::RunInThread(benchmark::internal::BenchmarkInstance const*, unsigned long, int, benchmark::internal::ThreadManager*, benchmark::internal::PerfCountersMeasurement*) /tmp/github-action-runner/_work/perfetto/perfetto/out/dist/../../buildtools/benchmark/src/benchmark_runner.cc:126:10
+2026-12-25T01:12:30.1176826Z     #4 0x5555562c0a97 in benchmark::internal::BenchmarkRunner::DoNIterations() /tmp/github-action-runner/_work/perfetto/perfetto/out/dist/../../buildtools/benchmark/src/benchmark_runner.cc:191:3
+2026-12-25T01:12:30.1179075Z     #5 0x5555562c214c in benchmark::internal::BenchmarkRunner::DoOneRepetition() /tmp/github-action-runner/_work/perfetto/perfetto/out/dist/../../buildtools/benchmark/src/benchmark_runner.cc:283:9
+2026-12-25T01:12:30.1182500Z     #6 0x5555562ac5d9 in benchmark::internal::(anonymous namespace)::RunBenchmarks(std::__Cr::vector<benchmark::internal::BenchmarkInstance, std::__Cr::allocator<benchmark::internal::BenchmarkInstance>> const&, benchmark::BenchmarkReporter*, benchmark::BenchmarkReporter*) /tmp/github-action-runner/_work/perfetto/perfetto/out/dist/../../buildtools/benchmark/src/benchmark.cc:350:14
+2026-12-25T01:12:30.1186212Z     #7 0x5555562ac5d9 in benchmark::RunSpecifiedBenchmarks(benchmark::BenchmarkReporter*, benchmark::BenchmarkReporter*) /tmp/github-action-runner/_work/perfetto/perfetto/out/dist/../../buildtools/benchmark/src/benchmark.cc:496:5
+2026-12-25T01:12:30.1188288Z     #8 0x555556221ad9 in main /tmp/github-action-runner/_work/perfetto/perfetto/out/dist/../../test/benchmark_main.cc:17:1
+2026-12-25T01:12:30.1189607Z     #9 0x7ffff79c3d8f  (/lib/x86_64-linux-gnu/libc.so.6+0x29d8f) (BuildId: 095c7ba148aeca81668091f718047078d57efddb)
+2026-12-25T01:12:30.1190942Z     #10 0x7ffff79c3e3f in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x29e3f) (BuildId: 095c7ba148aeca81668091f718047078d57efddb)
+2026-12-25T01:12:30.1192666Z     #11 0x55555602de64 in _start (/tmp/github-action-runner/_work/perfetto/perfetto/out/dist/perfetto_benchmarks+0xad9e64) (BuildId: 3c8be6b8ae12d1cd3947fd9d49976113bde63a6d)
+2026-12-25T01:12:30.1193748Z 
+2026-12-25T01:12:30.1194098Z Address 0x7fffffffac20 is located in stack of thread T0 at offset 608 in frame
+2026-12-25T01:12:30.1196188Z     #0 0x55555618c7cf in perfetto::trace_processor::core::exec::(anonymous namespace)::BM_GroupBy(benchmark::State&) /tmp/github-action-runner/_work/perfetto/perfetto/out/dist/../../src/trace_processor/core/exec/grouping_benchmark.cc:53
+2026-12-25T01:12:30.1197620Z 
+2026-12-25T01:12:30.1197761Z   This frame has 18 object(s):
+2026-12-25T01:12:30.1198135Z     [32, 40) 'agg.tmp'
+2026-12-25T01:12:30.1198467Z     [64, 72) 'agg.tmp'
+2026-12-25T01:12:30.1198783Z     [96, 104) 'agg.tmp'
+2026-12-25T01:12:30.1199104Z     [128, 136) 'agg.tmp'
+2026-12-25T01:12:30.1199487Z     [160, 168) 'agg.tmp'
+2026-12-25T01:12:30.1199811Z     [192, 200) 'agg.tmp'
+2026-12-25T01:12:30.1200130Z     [224, 248) 'ref.tmp'
+2026-12-25T01:12:30.1200466Z     [288, 312) 'arena' (line 54)
+2026-12-25T01:12:30.1201168Z     [352, 608) 'valid' (line 64) <== Memory access at offset 608 overflows this variable
+2026-12-25T01:12:30.1201799Z     [672, 5672) 'ref.tmp' (line 69)
+2026-12-25T01:12:30.1202195Z     [5936, 5960) 'batches' (line 82)
+2026-12-25T01:12:30.1202593Z     [6000, 6032) 'ref.tmp' (line 88)
+2026-12-25T01:12:30.1202979Z     [6064, 6096) 'ref.tmp' (line 92)
+2026-12-25T01:12:30.1203364Z     [6128, 6160) 'ref.tmp' (line 96)
+2026-12-25T01:12:30.1203747Z     [6192, 6224) 'ref.tmp' (line 98)
+2026-12-25T01:12:30.1204138Z     [6256, 6288) 'ref.tmp' (line 102)
+2026-12-25T01:12:30.1204540Z     [6320, 6352) 'ref.tmp' (line 106)
+2026-12-25T01:12:30.1204938Z     [6384, 10992) 'run' (line 115)
+2026-12-25T01:12:30.1205712Z HINT: this may be a false positive if your program uses some custom stack unwind mechanism, swapcontext or vfork
+2026-12-25T01:12:30.1206726Z       (longjmp and C++ exceptions *are* supported)
+2026-12-25T01:12:30.1208539Z SUMMARY: AddressSanitizer: stack-buffer-overflow /tmp/github-action-runner/_work/perfetto/perfetto/out/dist/../../src/trace_processor/core/util/bit_vector.h:355:23 in perfetto::trace_processor::core::ChunkBits::change(unsigned long, bool)
+2026-12-25T01:12:30.1210220Z Shadow bytes around the buggy address:
+2026-12-25T01:12:30.1210754Z   0x7fffffffa980: 00 00 00 00 00 00 00 00 f1 f1 f1 f1 f8 f2 f2 f2
+2026-12-25T01:12:30.1211398Z   0x7fffffffaa00: f8 f2 f2 f2 f8 f2 f2 f2 f8 f2 f2 f2 f8 f2 f2 f2
+2026-12-25T01:12:30.1212066Z   0x7fffffffaa80: f8 f2 f2 f2 f8 f8 f8 f2 f2 f2 f2 f2 00 00 00 f2
+2026-12-25T01:12:30.1212700Z   0x7fffffffab00: f2 f2 f2 f2 00 00 00 00 00 00 00 00 00 00 00 00
+2026-12-25T01:12:30.1213315Z   0x7fffffffab80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+2026-12-25T01:12:30.1213942Z =>0x7fffffffac00: 00 00 00 00[f2]f2 f2 f2 f2 f2 f2 f2 f8 f8 f8 f8
+2026-12-25T01:12:30.1214581Z   0x7fffffffac80: f8 f8 f8 f8 f8 f8 f8 f8 f8 f8 f8 f8 f8 f8 f8 f8
+2026-12-25T01:12:30.1215217Z   0x7fffffffad00: f8 f8 f8 f8 f8 f8 f8 f8 f8 f8 f8 f8 f8 f8 f8 f8
+2026-12-25T01:12:30.1215864Z   0x7fffffffad80: f8 f8 f8 f8 f8 f8 f8 f8 f8 f8 f8 f8 f8 f8 f8 f8
+2026-12-25T01:12:30.1216691Z   0x7fffffffae00: f8 f8 f8 f8 f8 f8 f8 f8 f8 f8 f8 f8 f8 f8 f8 f8
+2026-12-25T01:12:30.1217333Z   0x7fffffffae80: f8 f8 f8 f8 f8 f8 f8 f8 f8 f8 f8 f8 f8 f8 f8 f8
+2026-12-25T01:12:30.1218029Z Shadow byte legend (one shadow byte represents 8 application bytes):
+2026-12-25T01:12:30.1218615Z   Addressable:           00
+2026-12-25T01:12:30.1219016Z   Partially addressable: 01 02 03 04 05 06 07 
+2026-12-25T01:12:30.1219537Z   Heap left redzone:       fa
+2026-12-25T01:12:30.1219917Z   Freed heap region:       fd
+2026-12-25T01:12:30.1220292Z   Stack left redzone:      f1
+2026-12-25T01:12:30.1220661Z   Stack mid redzone:       f2
+2026-12-25T01:12:30.1221038Z   Stack right redzone:     f3
+2026-12-25T01:12:30.1221412Z   Stack after return:      f5
+2026-12-25T01:12:30.1221785Z   Stack use after scope:   f8
+2026-12-25T01:12:30.1222156Z   Global redzone:          f9
+2026-12-25T01:12:30.1222523Z   Global init order:       f6
+2026-12-25T01:12:30.1222906Z   Poisoned by user:        f7
+2026-12-25T01:12:30.1223277Z   Container overflow:      fc
+2026-12-25T01:12:30.1223646Z   Array cookie:            ac
+2026-12-25T01:12:30.1224011Z   Intra object redzone:    bb
+2026-12-25T01:12:30.1224485Z   ASan internal:           fe
+2026-12-25T01:12:30.1224857Z   Left alloca redzone:     ca
+2026-12-25T01:12:30.2581197Z ##[error]Process completed with exit code 1.
+2026-12-25T01:12:32.2038069Z http.https://github.com/.extraheader
+2026-12-25T01:12:32.2051136Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-25T01:12:32.2088737Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-25T01:12:32.2427296Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-25T01:12:32.2470795Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-25T01:12:32.3020499Z Cleaning up orphan processes

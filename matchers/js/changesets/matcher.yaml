@@ -1,0 +1,9 @@
+schema: 1
+id: changesets
+role: gate
+description: >-
+  Changesets (npm release notes tool) refusing a branch that changes a package without a changeset
+  file. The code is fine - run changeset add, or changeset add --empty when nothing is released.
+tags: [js, release]
+match: {regex: '^(🦋\s+error )?Some packages have been changed but no changesets were found'}  # v3.1 dropped the prefix
+window: {after: 1}

@@ -1,0 +1,10 @@
+schema: 1
+id: swift_testing
+description: >-
+  A failed Swift Testing (@Test) test - the test's name, File.swift:line:col and the #expect
+  expression that did not hold, with the values it saw.
+tags: [swift, ios, test]
+match: {regex: '^\s*(✘|􀢄|\[x\])\s+(Test|Suite) .+ (recorded an issue|failed after) '}
+window:
+  while: {regex: '^\s*(↳|􀄵)'}
+  max_lines: 12

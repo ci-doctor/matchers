@@ -1,0 +1,1222 @@
+﻿2026-11-25T06:29:41.0357736Z Current runner version: '2.338.2'
+2026-11-25T06:29:41.0378453Z ##[group]Runner Image Provisioner
+2026-11-25T06:29:41.0379190Z Hosted Compute Agent
+2026-11-25T06:29:41.0379657Z Version: 20261111.635
+2026-11-25T06:29:41.0380282Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-11-25T06:29:41.0380883Z Build Date: 2026-11-11T01:49:01Z
+2026-11-25T06:29:41.0381476Z Worker ID: {e4f88458-d489-4b67-b4c1-570b1bde2c4d}
+2026-11-25T06:29:41.0382062Z Region: centralus
+		17 |           image: nginx:latest
+		18 |           securityContext:
+		19 |             privileged: true
+		20 |             runAsNonRoot: false
+		21 |             allowPrivilegeEscalation: true
+		22 |           ports:
+		23 |             - containerPort: 80
+
+Check: CKV_K8S_22: "Use read-only filesystem for containers where possible"
+	FAILED for resource: Deployment.default.webapp-insecure
+	File: /kubernetes/deployment-bad.yaml:1-23
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/kubernetes-policies/kubernetes-policy-index/bc-k8s-21
+
+		1  | apiVersion: apps/v1
+		2  | kind: Deployment
+		3  | metadata:
+		4  |   name: webapp-insecure
+		5  | spec:
+		6  |   replicas: 1
+		7  |   selector:
+		8  |     matchLabels:
+		9  |       app: webapp
+		10 |   template:
+		11 |     metadata:
+		12 |       labels:
+		13 |         app: webapp
+		14 |     spec:
+		15 |       containers:
+		16 |         - name: webapp
+		17 |           image: nginx:latest
+		18 |           securityContext:
+		19 |             privileged: true
+		20 |             runAsNonRoot: false
+		21 |             allowPrivilegeEscalation: true
+		22 |           ports:
+		23 |             - containerPort: 80
+
+Check: CKV_K8S_13: "Memory limits should be set"
+	FAILED for resource: Deployment.default.webapp-insecure
+	File: /kubernetes/deployment-bad.yaml:1-23
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/kubernetes-policies/kubernetes-policy-index/bc-k8s-12
+
+		1  
+2026-11-25T06:30:02.0527506Z ##[endgroup]
+2026-11-25T06:30:02.0563810Z ##[command]/usr/bin/docker run --name ghcriobridgecrewiocheckov3410_5ca24c --label e56721 --workdir /github/workspace --rm -e "CHECKOV_RESULTS" -e "INPUT_DIRECTORY" -e "INPUT_FRAMEWORK" -e "INPUT_OUTPUT_FORMAT" -e "INPUT_OUTPUT_FILE_PATH" -e "INPUT_SOFT_FAIL" -e "INPUT_FILE" -e "INPUT_CHECK" -e "INPUT_SKIP_CHECK" -e "INPUT_COMPACT" -e "INPUT_QUIET" -e "INPUT_API-KEY" -e "INPUT_OUTPUT_BC_IDS" -e "INPUT_USE_ENFORCEMENT_RULES" -e "INPUT_SKIP_RESULTS_UPLOAD" -e "INPUT_SKIP_FRAMEWORK" -e "INPUT_EXTERNAL_CHECKS_DIRS" -e "INPUT_EXTERNAL_CHECKS_REPOS" -e "INPUT_DOWNLOAD_EXTERNAL_MODULES" -e "INPUT_ENABLE_SECRETS_SCAN_ALL_FILES" -e "INPUT_LOG_LEVEL" -e "INPUT_CONFIG_FILE" -e "INPUT_BASELINE" -e "INPUT_SOFT_FAIL_ON" -e "INPUT_HARD_FAIL_ON" -e "INPUT_CONTAINER_USER" -e "INPUT_DOCKER_IMAGE" -e "INPUT_DOCKERFILE_PATH" -e "INPUT_VAR_FILE" -e "INPUT_GITHUB_PAT" -e "INPUT_TFC_TOKEN" -e "INPUT_TF_REGISTRY_TOKEN" -e "INPUT_CKV_VALIDATE_SECRETS" -e "INPUT_VCS_BASE_URL" -e "INPUT_VCS_USERNAME" -e "INPUT_VCS_TOKEN" -e "INPUT_BITBUCKET_TOKEN" -e "INPUT_BITBUCKET_APP_PASSWORD" -e "INPUT_BITBUCKET_USERNAME" -e "INPUT_REPO_ROOT_FOR_PLAN_ENRICHMENT" -e "INPUT_DEEP_ANALYSIS" -e "INPUT_POLICY_METADATA_FILTER" -e "INPUT_POLICY_METADATA_FILTER_EXCEPTION" -e "INPUT_SKIP_PATH" -e "INPUT_SKIP_CVE_PACKAGE" -e "INPUT_SKIP_DOWNLOAD" -e "INPUT_PRISMA-API-URL" -e "API_KEY_VARIABLE" -e "GITHUB_PAT" -e "TFC_TOKEN" -e "TF_REGISTRY_TOKEN" -e "VCS_USERNAME" -e "VCS_BASE_URL" -e "VCS_TOKEN" -e "BITBUCKET_TOKEN" -e "BITBUCKET_USERNAME" -e "BITBUCKET_APP_PASSWORD" -e "PRISMA_API_URL" -e "CKV_VALIDATE_SECRETS" -e "HOME" -e "GITHUB_JOB" -e "GITHUB_REF" -e "GITHUB_SHA" -e "GITHUB_REPOSITORY" -e "GITHUB_REPOSITORY_OWNER" -e "GITHUB_REPOSITORY_OWNER_ID" -e "GITHUB_RUN_ID" -e "GITHUB_RUN_NUMBER" -e "GITHUB_RETENTION_DAYS" -e "GITHUB_RUN_ATTEMPT" -e "GITHUB_ACTOR_ID" -e "GITHUB_ACTOR" -e "GITHUB_WORKFLOW" -e "GITHUB_HEAD_REF" -e "GITHUB_BASE_REF" -e "GITHUB_EVENT_NAME" -e "GITHUB_SERVER_URL" -e "GITHUB_API_URL" -e "GITHUB_GRAPHQL_URL" -e "GITHUB_REF_NAME" -e "GITHUB_REF_PROTECTED" -e "GITHUB_REF_TYPE" -e "GITHUB_WORKFLOW_REF" -e "GITHUB_WORKFLOW_SHA" -e "GITHUB_REPOSITORY_ID" -e "GITHUB_TRIGGERING_ACTOR" -e "GITHUB_WORKSPACE" -e "GITHUB_ACTION" -e "GITHUB_EVENT_PATH" -e "GITHUB_ACTION_REPOSITORY" -e "GITHUB_ACTION_REF" -e "GITHUB_PATH" -e "GITHUB_ENV" -e "GITHUB_STEP_SUMMARY" -e "GITHUB_STATE" -e "GITHUB_OUTPUT" -e "GITHUB_ARTIFACTS" -e "GITHUB_ARTIFACTS_LIST" -e "RUNNER_OS" -e "RUNNER_ARCH" -e "RUNNER_NAME" -e "RUNNER_ENVIRONMENT" -e "RUNNER_TOOL_CACHE" -e "RUNNER_TEMP" -e "RUNNER_WORKSPACE" -e "ACTIONS_RUNTIME_URL" -e "ACTIONS_RUNTIME_TOKEN" -e "ACTIONS_CACHE_URL" -e "ACTIONS_RESULTS_URL" -e "ACTIONS_CACHE_MODE" -e "ACTIONS_ORCHESTRATION_ID" -e GITHUB_ACTIONS=true -e CI=true -v "/var/run/docker.sock":"/var/run/docker.sock" -v "/home/runner/work/_temp":"/github/runner_temp" -v "/home/runner/work/_temp/_github_home":"/github/home" -v "/home/runner/work/_temp/_github_workflow":"/github/workflow" -v "/home/runner/work/_temp/_runner_file_commands":"/github/file_commands" -v "/home/runner/work/lab-devsecops-checkov/lab-devsecops-checkov":"/github/workspace" ghcr.io/bridgecrewio/checkov:3.4.10  "" "dockerfile/" "" "" "" "" "true" "" "" "" "dockerfile" "" "" "" "cli,sarif" "console,checkov-dockerfile.sarif" "" "" "WARNING" "" "" "" "" "" "" "" "" "" "" "" "" "" "" "--user 0"
+2026-11-25T06:30:02.2262208Z running checkov on directory: dockerfile/
+2026-11-25T06:30:02.2278113Z BC_FROM_BRANCH=feature/insecure-config
+2026-11-25T06:30:02.2278497Z BC_TO_BRANCH=main
+2026-11-25T06:30:02.2297613Z BC_PR_ID=1
+2026-11-25T06:30:02.2298527Z BC_PR_URL=https://github.com/rizkyardiansyah123/lab-devsecops-checkov/pull/1
+2026-11-25T06:30:02.2299621Z BC_COMMIT_HASH=698e84c3d1b0f95e1615e49c6655cc8533122bf9
+2026-11-25T06:30:02.2301037Z BC_COMMIT_URL=https://github.com/rizkyardiansyah123/lab-devsecops-checkov/commit/698e84c3d1b0f95e1615e49c6655cc8533122bf9
+2026-11-25T06:30:02.2302918Z BC_AUTHOR_NAME=rizkyardiansyah123
+2026-11-25T06:30:02.2303745Z BC_AUTHOR_URL=https://github.com/rizkyardiansyah123
+2026-11-25T06:30:02.2304314Z BC_RUN_ID=2
+2026-11-25T06:30:02.2305053Z BC_RUN_URL=https://github.com/rizkyardiansyah123/lab-devsecops-checkov/actions/runs/45560994758
+2026-11-25T06:30:02.2306061Z BC_REPOSITORY_URL=https://github.com/rizkyardiansyah123/lab-devsecops-checkov
+2026-11-25T06:30:02.2307306Z checkov -d dockerfile/ --output-file-path console\,checkov-dockerfile.sarif --soft-fail --framework dockerfile --output cli --output sarif
+2026-11-25T06:30:04.8743833Z 
+2026-11-25T06:30:04.8744346Z        _               _
+2026-11-25T06:30:04.8744737Z    ___| |__   ___  ___| | _______   __
+2026-11-25T06:30:04.8745084Z   / __| '_ \ / _ \/ __| |/ / _ \ \ / /
+2026-11-25T06:30:04.8745404Z  | (__| | | |  __/ (__|   < (_) \ V /
+2026-11-25T06:30:04.8745731Z   \___|_| |_|\___|\___|_|\_\___/ \_/
+2026-11-25T06:30:04.8745942Z 
+2026-11-25T06:30:04.8746071Z By Prisma Cloud | version: 3.4.10 
+2026-11-25T06:30:04.8746333Z 
+2026-11-25T06:30:04.8746446Z dockerfile scan results:
+2026-11-25T06:30:04.8746634Z 
+2026-11-25T06:30:04.8746813Z Passed checks: 82, Failed checks: 3, Skipped checks: 0
+2026-11-25T06:30:04.8747091Z 
+2026-11-25T06:30:04.8747410Z Check: CKV_DOCKER_7: "Ensure the base image uses a non latest version tag"
+2026-11-25T06:30:04.8747983Z 	PASSED for resource: /Dockerfile.good.FROM
+2026-11-25T06:30:04.8748333Z 	File: /Dockerfile.good:1-1
+2026-11-25T06:30:04.8749233Z 	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-the-base-image-uses-a-non-latest-version-tag
+2026-11-25T06:30:04.8750506Z Check: CKV_DOCKER_11: "Ensure From Alias are unique for multistage builds."
+2026-11-25T06:30:04.8750980Z 	PASSED for resource: /Dockerfile.good.
+2026-11-25T06:30:04.8751321Z 	File: /Dockerfile.good:1-19
+2026-11-25T06:30:04.8752221Z 	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-from-alias-is-unique-for-multistage-builds
+2026-11-25T06:30:04.8753446Z Check: CKV_DOCKER_8: "Ensure the last USER is not root"
+2026-11-25T06:30:04.8753860Z 	PASSED for resource: /Dockerfile.good.USER
+2026-11-25T06:30:04.8754221Z 	File: /Dockerfile.good:14-14
+2026-11-25T06:30:04.8754999Z 	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-the-last-user-is-not-root
+2026-11-25T06:30:04.8755865Z Check: CKV_DOCKER_9: "Ensure that APT isn't used"
+2026-11-25T06:30:04.8756227Z 	PASSED for resource: /Dockerfile.good.
+2026-11-25T06:30:04.8756552Z 	File: /Dockerfile.good:1-19
+2026-11-25T06:30:04.8757310Z 	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-apt-is-not-used
+2026-11-25T06:30:04.8758449Z Check: CKV_DOCKER_5: "Ensure update instructions are not use alone in the Dockerfile"
+2026-11-25T06:30:04.8758972Z 	PASSED for resource: /Dockerfile.good.
+2026-11-25T06:30:04.8759314Z 	File: /Dockerfile.good:1-19
+2026-11-25T06:30:04.8760286Z 	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-update-instructions-are-not-used-alone-in-the-dockerfile
+2026-11-25T06:30:04.8761448Z Check: CKV_DOCKER_10: "Ensure that WORKDIR values are absolute paths"
+2026-11-25T06:30:04.8761920Z 	PASSED for resource: /Dockerfile.good.
+2026-11-25T06:30:04.8762274Z 	File: /Dockerfile.good:1-19
+2026-11-25T06:30:04.8763642Z 	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-workdir-values-are-absolute-paths
+2026-11-25T06:30:04.8764638Z Check: CKV_DOCKER_1: "Ensure port 22 is not exposed"
+2026-11-25T06:30:04.8765034Z 	PASSED for resource: /Dockerfile.good.
+2026-11-25T06:30:04.8765377Z 	File: /Dockerfile.good:1-19
+2026-11-25T06:30:04.8766144Z 	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-port-22-is-not-exposed
+2026-11-25T06:30:04.8767358Z Check: CKV_DOCKER_2: "Ensure that HEALTHCHECK instructions have been added to container images"
+2026-11-25T06:30:04.8768055Z 	PASSED for resource: /Dockerfile.good.HEALTHCHECK
+2026-11-25T06:30:04.8768457Z 	File: /Dockerfile.good:16-16
+2026-11-25T06:30:04.8769528Z 	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-that-healthcheck-instructions-have-been-added-to-container-images
+2026-11-25T06:30:04.8770316Z Check: CKV_DOCKER_3: "Ensure that a user for the container has been created"
+2026-11-25T06:30:04.8770671Z 	PASSED for resource: /Dockerfile.good.USER
+2026-11-25T06:30:04.8770917Z 	File: /Dockerfile.good:14-14
+2026-11-25T06:30:04.8771801Z 	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-that-a-user-for-the-container-has-been-created
+2026-11-25T06:30:04.8773150Z Check: CKV_DOCKER_11: "Ensure From Alias are unique for multistage builds."
+2026-11-25T06:30:04.8773677Z 	PASSED for resource: /Dockerfile.bad.
+2026-11-25T06:30:04.8774024Z 	File: /Dockerfile.bad:1-8
+2026-11-25T06:30:04.8774910Z 	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-from-alias-is-unique-for-multistage-builds
+2026-11-25T06:30:04.8775823Z Check: CKV_DOCKER_9: "Ensure that APT isn't used"
+2026-11-25T06:30:04.8776219Z 	PASSED for resource: /Dockerfile.bad.
+2026-11-25T06:30:04.8776572Z 	File: /Dockerfile.bad:1-8
+2026-11-25T06:30:04.8777362Z 	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-apt-is-not-used
+2026-11-25T06:30:04.8778390Z Check: CKV_DOCKER_5: "Ensure update instructions are not use alone in the Dockerfile"
+2026-11-25T06:30:04.8778937Z 	PASSED for resource: /Dockerfile.bad.
+2026-11-25T06:30:04.8779278Z 	File: /Dockerfile.bad:1-8
+2026-11-25T06:30:04.8780247Z 	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-update-instructions-are-not-used-alone-in-the-dockerfile
+2026-11-25T06:30:04.8781391Z Check: CKV_DOCKER_10: "Ensure that WORKDIR values are absolute paths"
+2026-11-25T06:30:04.8781856Z 	PASSED for resource: /Dockerfile.bad.
+2026-11-25T06:30:04.8782191Z 	File: /Dockerfile.bad:1-8
+2026-11-25T06:30:04.8783802Z 	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-workdir-values-are-absolute-paths
+2026-11-25T06:30:04.8784824Z Check: CKV_DOCKER_1: "Ensure port 22 is not exposed"
+2026-11-25T06:30:04.8785235Z 	PASSED for resource: /Dockerfile.bad.
+2026-11-25T06:30:04.8785593Z 	File: /Dockerfile.bad:1-8
+2026-11-25T06:30:04.8786388Z 	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-port-22-is-not-exposed
+2026-11-25T06:30:04.8787264Z Check: CKV2_DOCKER_1: "Ensure that sudo isn't used"
+2026-11-25T06:30:04.8787674Z 	PASSED for resource: /Dockerfile.good.RUN
+2026-11-25T06:30:04.8788019Z 	File: /Dockerfile.good:3-4
+2026-11-25T06:30:04.8788757Z 	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-dont-use-sudo
+2026-11-25T06:30:04.8789590Z Check: CKV2_DOCKER_1: "Ensure that sudo isn't used"
+2026-11-25T06:30:04.8789989Z 	PASSED for resource: /Dockerfile.good.RUN
+2026-11-25T06:30:04.8790344Z 	File: /Dockerfile.good:9-10
+2026-11-25T06:30:04.8791225Z 	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-dont-use-sudo
+2026-11-25T06:30:04.8792086Z Check: CKV2_DOCKER_1: "Ensure that sudo isn't used"
+2026-11-25T06:30:04.8792485Z 	PASSED for resource: /Dockerfile.bad.RUN
+2026-11-25T06:30:04.8793022Z 	File: /Dockerfile.bad:2-3
+2026-11-25T06:30:04.8793737Z 	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-dont-use-sudo
+2026-11-25T06:30:04.8794581Z Check: CKV2_DOCKER_1: "Ensure that sudo isn't used"
+2026-11-25T06:30:04.8794841Z 	PASSED for resource: /Dockerfile.bad.RUN
+2026-11-25T06:30:04.8795068Z 	File: /Dockerfile.bad:6-6
+2026-11-25T06:30:04.8795598Z 	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-dont-use-sudo
+2026-11-25T06:30:04.8796676Z Check: CKV2_DOCKER_12: "Ensure that certificate validation isn't disabled for npm via the 'NPM_CONFIG_STRICT_SSL' environment variable"
+2026-11-25T06:30:04.8797325Z 	PASSED for resource: /Dockerfile.good.RUN
+2026-11-25T06:30:04.8797661Z 	File: /Dockerfile.good:3-4
+2026-11-25T06:30:04.8798348Z 	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-npm-strict-ssl
+2026-11-25T06:30:04.8799453Z Check: CKV2_DOCKER_12: "Ensure that certificate validation isn't disabled for npm via the 'NPM_CONFIG_STRICT_SSL' environment variable"
+2026-11-25T06:30:04.8800175Z 	PASSED for resource: /Dockerfile.good.RUN
+2026-11-25T06:30:04.8800507Z 	File: /Dockerfile.good:9-10
+2026-11-25T06:30:04.8801209Z 	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-npm-strict-ssl
+2026-11-25T06:30:04.8802263Z Check: CKV2_DOCKER_12: "Ensure that certificate validation isn't disabled for npm via the 'NPM_CONFIG_STRICT_SSL' environment variable"
+2026-11-25T06:30:04.8803704Z 	PASSED for resource: /Dockerfile.bad.RUN
+2026-11-25T06:30:04.8804028Z 	File: /Dockerfile.bad:2-3
+2026-11-25T06:30:04.8804773Z 	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-npm-strict-ssl
+2026-11-25T06:30:04.8805923Z Check: CKV2_DOCKER_12: "Ensure that certificate validation isn't disabled for npm via the 'NPM_CONFIG_STRICT_SSL' environment variable"
+2026-11-25T06:30:04.8806576Z 	PASSED for resource: /Dockerfile.bad.RUN
+2026-11-25T06:30:04.8806888Z 	File: /Dockerfile.bad:6-6
+2026-11-25T06:30:04.8807551Z 	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-npm-strict-ssl
+2026-11-25T06:30:04.8808598Z Check: CKV2_DOCKER_6: "Ensure that certificate validation isn't disabled with the NODE_TLS_REJECT_UNAUTHORIZED environment variable"
+2026-11-25T06:30:04.8809259Z 	PASSED for resource: /Dockerfile.good.RUN
+2026-11-25T06:30:04.8809584Z 	File: /Dockerfile.good:3-4
+2026-11-25T06:30:04.8810284Z 	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-node-tls-secure
+2026-11-25T06:30:04.8811126Z Check: CKV2_DOCKER_6: "Ensure that certificate validation isn't disabled with the NODE_TLS_REJECT_UNAUTHORIZED environment variable"
+2026-11-25T06:30:04.8811603Z 	PASSED for resource: /Dockerfile.good.RUN
+2026-11-25T06:30:04.8811945Z 	File: /Dockerfile.good:9-10
+2026-11-25T06:30:04.8812435Z 	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-node-tls-secure
+2026-11-25T06:30:04.8813526Z Check: CKV2_DOCKER_6: "Ensure that certificate validation isn't disabled with the NODE_TLS_REJECT_UNAUTHORIZED environment variable"
+2026-11-25T06:30:04.8814064Z 	PASSED for resource: /Dockerfile.bad.RUN
+2026-11-25T06:30:04.8814297Z 	File: /Dockerfile.bad:2-3
+2026-11-25T06:30:04.8815114Z 	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-node-tls-secure
+2026-11-25T06:30:04.8816114Z Check: CKV2_DOCKER_6: "Ensure that certificate validation isn't disabled with the NODE_TLS_REJECT_UNAUTHORIZED environment variable"
+2026-11-25T06:30:04.8816858Z 	PASSED for resource: /Dockerfile.bad.RUN
+2026-11-25T06:30:04.8817110Z 	File: /Dockerfile.bad:6-6
+2026-11-25T06:30:04.8817693Z 	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-node-tls-secure
+2026-11-25T06:30:04.8818752Z Check: CKV2_DOCKER_15: "Ensure that the yum and dnf package managers are not configured to disable SSL certificate validation via the 'sslverify' configuration option"
+2026-11-25T06:30:04.8819396Z 	PASSED for resource: /Dockerfile.good.RUN
+2026-11-25T06:30:04.8819679Z 	File: /Dockerfile.good:3-4
+2026-11-25T06:30:04.8820376Z 	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-yum-ssl
+2026-11-25T06:30:04.8821304Z Check: CKV2_DOCKER_15: "Ensure that the yum and dnf package managers are not configured to disable SSL certificate validation via the 'sslverify' configuration option"
+2026-11-25T06:30:04.8821883Z 	PASSED for resource: /Dockerfile.good.RUN
+2026-11-25T06:30:04.8822196Z 	File: /Dockerfile.good:9-10
+2026-11-25T06:30:04.8822834Z 	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-yum-ssl
+2026-11-25T06:30:04.8823715Z Check: CKV2_DOCKER_15: "Ensure that the yum and dnf package managers are not configured to disable SSL certificate validation via the 'sslverify' configuration option"
+2026-11-25T06:30:04.8824313Z 	PASSED for resource: /Dockerfile.bad.RUN
+2026-11-25T06:30:04.8824552Z 	File: /Dockerfile.bad:2-3
+2026-11-25T06:30:04.8825036Z 	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-yum-ssl
+2026-11-25T06:30:04.8826088Z Check: CKV2_DOCKER_15: "Ensure that the yum and dnf package managers are not configured to disable SSL certificate validation via the 'sslverify' configuration option"
+2026-11-25T06:30:04.8826670Z 	PASSED for resource: /Dockerfile.bad.RUN
+2026-11-25T06:30:04.8826920Z 	File: /Dockerfile.bad:6-6
+2026-11-25T06:30:04.8827367Z 	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-yum-ssl
+2026-11-25T06:30:04.8828022Z Check: CKV2_DOCKER_17: "Ensure that 'chpasswd' is not used to set or remove passwords"
+2026-11-25T06:30:04.8828456Z 	PASSED for resource: /Dockerfile.good.RUN
+2026-11-25T06:30:04.8828687Z 	File: /Dockerfile.good:3-4
+2026-11-25T06:30:04.8829209Z 	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/bc-docker-2-17
+2026-11-25T06:30:04.8829801Z Check: CKV2_DOCKER_17: "Ensure that 'chpasswd' is not used to set or remove passwords"
+2026-11-25T06:30:04.8830193Z 	PASSED for resource: /Dockerfile.good.RUN
+2026-11-25T06:30:04.8830422Z 	File: /Dockerfile.good:9-10
+2026-11-25T06:30:04.8830950Z 	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/bc-docker-2-17
+2026-11-25T06:30:04.8831633Z Check: CKV2_DOCKER_17: "Ensure that 'chpasswd' is not used to set or remove passwords"
+2026-11-25T06:30:04.8841921Z 	PASSED for resource: /Dockerfile.bad.RUN
+2026-11-25T06:30:04.8842194Z 	File: /Dockerfile.bad:2-3
+2026-11-25T06:30:04.8842962Z 	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/bc-docker-2-17
+2026-11-25T06:30:04.8843861Z Check: CKV2_DOCKER_17: "Ensure that 'chpasswd' is not used to set or remove passwords"
+2026-11-25T06:30:04.8844380Z 	PASSED for resource: /Dockerfile.bad.RUN
+2026-11-25T06:30:04.8844628Z 	File: /Dockerfile.bad:6-6
+2026-11-25T06:30:04.8845074Z 	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/bc-docker-2-17
+2026-11-25T06:30:04.8846184Z Check: CKV2_DOCKER_14: "Ensure that certificate validation isn't disabled for git by setting the environment variable 'GIT_SSL_NO_VERIFY' to any value"
+2026-11-25T06:30:04.8846899Z 	PASSED for resource: /Dockerfile.good.RUN
+2026-11-25T06:30:04.8847265Z 	File: /Dockerfile.good:3-4
+2026-11-25T06:30:04.8848024Z 	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-git-ssl
+2026-11-25T06:30:04.8849220Z Check: CKV2_DOCKER_14: "Ensure that certificate validation isn't disabled for git by setting the environment variable 'GIT_SSL_NO_VERIFY' to any value"
+2026-11-25T06:30:04.8850115Z 	PASSED for resource: /Dockerfile.good.RUN
+2026-11-25T06:30:04.8850355Z 	File: /Dockerfile.good:9-10
+2026-11-25T06:30:04.8850989Z 	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-git-ssl
+2026-11-25T06:30:04.8852003Z Check: CKV2_DOCKER_14: "Ensure that certificate validation isn't disabled for git by setting the environment variable 'GIT_SSL_NO_VERIFY' to any value"
+2026-11-25T06:30:04.8852849Z 	PASSED for resource: /Dockerfile.bad.RUN
+2026-11-25T06:30:04.8853174Z 	File: /Dockerfile.bad:2-3
+2026-11-25T06:30:04.8853901Z 	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-git-ssl
+2026-11-25T06:30:04.8854945Z Check: CKV2_DOCKER_14: "Ensure that certificate validation isn't disabled for git by setting the environment variable 'GIT_SSL_NO_VERIFY' to any value"
+2026-11-25T06:30:04.8855755Z 	PASSED for resource: /Dockerfile.bad.RUN
+2026-11-25T06:30:04.8856117Z 	File: /Dockerfile.bad:6-6
+2026-11-25T06:30:04.8856855Z 	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-git-ssl
+2026-11-25T06:30:04.8858033Z Check: CKV2_DOCKER_5: "Ensure that certificate validation isn't disabled with the PYTHONHTTPSVERIFY environment variable"
+2026-11-25T06:30:04.8858802Z 	PASSED for resource: /Dockerfile.good.RUN
+2026-11-25T06:30:04.8859203Z 	File: /Dockerfile.good:3-4
+2026-11-25T06:30:04.8859977Z 	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-PYTHONHTTPSVERIFY-secure
+2026-11-25T06:30:04.8860900Z Check: CKV2_DOCKER_5: "Ensure that certificate validation isn't disabled with the PYTHONHTTPSVERIFY environment variable"
+2026-11-25T06:30:04.8861637Z 	PASSED for resource: /Dockerfile.good.RUN
+2026-11-25T06:30:04.8861956Z 	File: /Dockerfile.good:9-10
+2026-11-25T06:30:04.8862849Z 	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-PYTHONHTTPSVERIFY-secure
+2026-11-25T06:30:04.8863867Z Check: CKV2_DOCKER_5: "Ensure that certificate validation isn't disabled with the PYTHONHTTPSVERIFY environment variable"
+2026-11-25T06:30:04.8864379Z 	PASSED for resource: /Dockerfile.bad.RUN
+2026-11-25T06:30:04.8864603Z 	File: /Dockerfile.bad:2-3
+2026-11-25T06:30:04.8865194Z 	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-PYTHONHTTPSVERIFY-secure
+2026-11-25T06:30:04.8866181Z Check: CKV2_DOCKER_5: "Ensure that certificate validation isn't disabled with the PYTHONHTTPSVERIFY environment variable"
+2026-11-25T06:30:04.8866758Z 	PASSED for resource: /Dockerfile.bad.RUN
+2026-11-25T06:30:04.8867110Z 	File: /Dockerfile.bad:6-6
+2026-11-25T06:30:04.8867888Z 	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-PYTHONHTTPSVERIFY-secure
+2026-11-25T06:30:04.8869184Z Check: CKV2_DOCKER_7: "Ensure that packages with untrusted or missing signatures are not used by apk via the '--allow-untrusted' option"
+2026-11-25T06:30:04.8869902Z 	PASSED for resource: /Dockerfile.good.RUN
+2026-11-25T06:30:04.8870259Z 	File: /Dockerfile.good:3-4
+2026-11-25T06:30:04.8871140Z 	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-apk-trusted
+2026-11-25T06:30:04.8872283Z Check: CKV2_DOCKER_7: "Ensure that packages with untrusted or missing signatures are not used by apk via the '--allow-untrusted' option"
+2026-11-25T06:30:04.8873189Z 	PASSED for resource: /Dockerfile.good.RUN
+2026-11-25T06:30:04.8873548Z 	File: /Dockerfile.good:9-10
+2026-11-25T06:30:04.8874318Z 	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-apk-trusted
+2026-11-25T06:30:04.8875644Z Check: CKV2_DOCKER_7: "Ensure that packages with untrusted or missing signatures are not used by apk via the '--allow-untrusted' option"
+2026-11-25T06:30:04.8876382Z 	PASSED for resource: /Dockerfile.bad.RUN
+2026-11-25T06:30:04.8876729Z 	File: /Dockerfile.bad:2-3
+2026-11-25T06:30:04.8877453Z 	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-apk-trusted
+2026-11-25T06:30:04.8878539Z Check: CKV2_DOCKER_7: "Ensure that packages with untrusted or missing signatures are not used by apk via the '--allow-untrusted' option"
+2026-11-25T06:30:04.8879229Z 	PASSED for resource: /Dockerfile.bad.RUN
+2026-11-25T06:30:04.8879573Z 	File: /Dockerfile.bad:6-6
+2026-11-25T06:30:04.8880307Z 	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-apk-trusted
+2026-11-25T06:30:04.8881209Z Check: CKV2_DOCKER_2: "Ensure that certificate validation isn't disabled with curl"
+2026-11-25T06:30:04.8881734Z 	PASSED for resource: /Dockerfile.good.RUN
+2026-11-25T06:30:04.8882081Z 	File: /Dockerfile.good:3-4
+2026-11-25T06:30:04.8883048Z 	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-curl-secure
+2026-11-25T06:30:04.8883985Z Check: CKV2_DOCKER_2: "Ensure that certificate validation isn't disabled with curl"
+2026-11-25T06:30:04.8884509Z 	PASSED for resource: /Dockerfile.good.RUN
+2026-11-25T06:30:04.8884870Z 	File: /Dockerfile.good:9-10
+2026-11-25T06:30:04.8885636Z 	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-curl-secure
+2026-11-25T06:30:04.8886550Z Check: CKV2_DOCKER_2: "Ensure that certificate validation isn't disabled with curl"
+2026-11-25T06:30:04.8887055Z 	PASSED for resource: /Dockerfile.bad.RUN
+2026-11-25T06:30:04.8887381Z 	File: /Dockerfile.bad:2-3
+2026-11-25T06:30:04.8888063Z 	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-curl-secure
+2026-11-25T06:30:04.8888995Z Check: CKV2_DOCKER_2: "Ensure that certificate validation isn't disabled with curl"
+2026-11-25T06:30:04.8889507Z 	PASSED for resource: /Dockerfile.bad.RUN
+2026-11-25T06:30:04.8889852Z 	File: /Dockerfile.bad:6-6
+2026-11-25T06:30:04.8890565Z 	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-curl-secure
+2026-11-25T06:30:04.8891693Z Check: CKV2_DOCKER_16: "Ensure that certificate validation isn't disabled with pip via the 'PIP_TRUSTED_HOST' environment variable"
+2026-11-25T06:30:04.8892427Z 	PASSED for resource: /Dockerfile.good.RUN
+2026-11-25T06:30:04.8892891Z 	File: /Dockerfile.good:3-4
+2026-11-25T06:30:04.8893702Z 	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-pip-trusted-host
+2026-11-25T06:30:04.8894655Z Check: CKV2_DOCKER_16: "Ensure that certificate validation isn't disabled with pip via the 'PIP_TRUSTED_HOST' environment variable"
+2026-11-25T06:30:04.8895248Z 	PASSED for resource: /Dockerfile.good.RUN
+2026-11-25T06:30:04.8895487Z 	File: /Dockerfile.good:9-10
+2026-11-25T06:30:04.8896094Z 	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-pip-trusted-host
+2026-11-25T06:30:04.8897141Z Check: CKV2_DOCKER_16: "Ensure that certificate validation isn't disabled with pip via the 'PIP_TRUSTED_HOST' environment variable"
+2026-11-25T06:30:04.8897706Z 	PASSED for resource: /Dockerfile.bad.RUN
+2026-11-25T06:30:04.8897953Z 	File: /Dockerfile.bad:2-3
+2026-11-25T06:30:04.8898537Z 	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-pip-trusted-host
+2026-11-25T06:30:04.8899368Z Check: CKV2_DOCKER_16: "Ensure that certificate validation isn't disabled with pip via the 'PIP_TRUSTED_HOST' environment variable"
+2026-11-25T06:30:04.8899976Z 	PASSED for resource: /Dockerfile.bad.RUN
+2026-11-25T06:30:04.8900291Z 	File: /Dockerfile.bad:6-6
+2026-11-25T06:30:04.8900780Z 	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-pip-trusted-host
+2026-11-25T06:30:04.8901755Z Check: CKV2_DOCKER_10: "Ensure that packages with untrusted or missing signatures are not used by rpm via the '--nodigest', '--nosignature', '--noverify', or '--nofiledigest' options"
+2026-11-25T06:30:04.8902360Z 	PASSED for resource: /Dockerfile.good.RUN
+2026-11-25T06:30:04.8902799Z 	File: /Dockerfile.good:3-4
+2026-11-25T06:30:04.8903261Z 	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-rpm-signed
+2026-11-25T06:30:04.8904150Z Check: CKV2_DOCKER_10: "Ensure that packages with untrusted or missing signatures are not used by rpm via the '--nodigest', '--nosignature', '--noverify', or '--nofiledigest' options"
+2026-11-25T06:30:04.8904809Z 	PASSED for resource: /Dockerfile.good.RUN
+2026-11-25T06:30:04.8905107Z 	File: /Dockerfile.good:9-10
+2026-11-25T06:30:04.8905612Z 	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-rpm-signed
+2026-11-25T06:30:04.8906480Z Check: CKV2_DOCKER_10: "Ensure that packages with untrusted or missing signatures are not used by rpm via the '--nodigest', '--nosignature', '--noverify', or '--nofiledigest' options"
+2026-11-25T06:30:04.8907114Z 	PASSED for resource: /Dockerfile.bad.RUN
+2026-11-25T06:30:04.8907355Z 	File: /Dockerfile.bad:2-3
+2026-11-25T06:30:04.8907878Z 	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-rpm-signed
+2026-11-25T06:30:04.8908767Z Check: CKV2_DOCKER_10: "Ensure that packages with untrusted or missing signatures are not used by rpm via the '--nodigest', '--nosignature', '--noverify', or '--nofiledigest' options"
+2026-11-25T06:30:04.8909414Z 	PASSED for resource: /Dockerfile.bad.RUN
+2026-11-25T06:30:04.8909644Z 	File: /Dockerfile.bad:6-6
+2026-11-25T06:30:04.8910164Z 	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-rpm-signed
+2026-11-25T06:30:04.8910803Z Check: CKV2_DOCKER_3: "Ensure that certificate validation isn't disabled with wget"
+2026-11-25T06:30:04.8911134Z 	PASSED for resource: /Dockerfile.good.RUN
+2026-11-25T06:30:04.8911467Z 	File: /Dockerfile.good:3-4
+2026-11-25T06:30:04.8911926Z 	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-wget-secure
+2026-11-25T06:30:04.8912763Z Check: CKV2_DOCKER_3: "Ensure that certificate validation isn't disabled with wget"
+2026-11-25T06:30:04.8913108Z 	PASSED for resource: /Dockerfile.good.RUN
+2026-11-25T06:30:04.8913341Z 	File: /Dockerfile.good:9-10
+2026-11-25T06:30:04.8913904Z 	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-wget-secure
+2026-11-25T06:30:04.8914615Z Check: CKV2_DOCKER_3: "Ensure that certificate validation isn't disabled with wget"
+2026-11-25T06:30:04.8915115Z 	PASSED for resource: /Dockerfile.bad.RUN
+2026-11-25T06:30:04.8915470Z 	File: /Dockerfile.bad:2-3
+2026-11-25T06:30:04.8916244Z 	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-wget-secure
+2026-11-25T06:30:04.8917402Z Check: CKV2_DOCKER_3: "Ensure that certificate validation isn't disabled with wget"
+2026-11-25T06:30:04.8917926Z 	PASSED for resource: /Dockerfile.bad.RUN
+2026-11-25T06:30:04.8918274Z 	File: /Dockerfile.bad:6-6
+2026-11-25T06:30:04.8918951Z 	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-wget-secure
+2026-11-25T06:30:04.8920167Z Check: CKV2_DOCKER_11: "Ensure that the '--force-yes' option is not used, as it disables signature validation and allows packages to be downgraded which can leave the system in a broken or inconsistent state"
+2026-11-25T06:30:04.8921368Z 	PASSED for resource: /Dockerfile.good.RUN
+2026-11-25T06:30:04.8921739Z 	File: /Dockerfile.good:3-4
+2026-11-25T06:30:04.8922518Z 	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-apt-force
+2026-11-25T06:30:04.8924075Z Check: CKV2_DOCKER_11: "Ensure that the '--force-yes' option is not used, as it disables signature validation and allows packages to be downgraded which can leave the system in a broken or inconsistent state"
+2026-11-25T06:30:04.8925090Z 	PASSED for resource: /Dockerfile.good.RUN
+2026-11-25T06:30:04.8925478Z 	File: /Dockerfile.good:9-10
+2026-11-25T06:30:04.8926081Z 	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-apt-force
+2026-11-25T06:30:04.8927344Z Check: CKV2_DOCKER_11: "Ensure that the '--force-yes' option is not used, as it disables signature validation and allows packages to be downgraded which can leave the system in a broken or inconsistent state"
+2026-11-25T06:30:04.8928269Z 	PASSED for resource: /Dockerfile.bad.RUN
+2026-11-25T06:30:04.8928631Z 	File: /Dockerfile.bad:2-3
+2026-11-25T06:30:04.8929271Z 	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-apt-force
+2026-11-25T06:30:04.8930566Z Check: CKV2_DOCKER_11: "Ensure that the '--force-yes' option is not used, as it disables signature validation and allows packages to be downgraded which can leave the system in a broken or inconsistent state"
+2026-11-25T06:30:04.8931357Z 	PASSED for resource: /Dockerfile.bad.RUN
+2026-11-25T06:30:04.8931721Z 	File: /Dockerfile.bad:6-6
+2026-11-25T06:30:04.8932419Z 	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-apt-force
+2026-11-25T06:30:04.8933487Z Check: CKV2_DOCKER_4: "Ensure that certificate validation isn't disabled with the pip '--trusted-host' option"
+2026-11-25T06:30:04.8933895Z 	PASSED for resource: /Dockerfile.good.RUN
+2026-11-25T06:30:04.8934225Z 	File: /Dockerfile.good:3-4
+2026-11-25T06:30:04.8934711Z 	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-pip-secure
+2026-11-25T06:30:04.8935340Z Check: CKV2_DOCKER_4: "Ensure that certificate validation isn't disabled with the pip '--trusted-host' option"
+2026-11-25T06:30:04.8935735Z 	PASSED for resource: /Dockerfile.good.RUN
+2026-11-25T06:30:04.8935961Z 	File: /Dockerfile.good:9-10
+2026-11-25T06:30:04.8936398Z 	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-pip-secure
+2026-11-25T06:30:04.8937014Z Check: CKV2_DOCKER_4: "Ensure that certificate validation isn't disabled with the pip '--trusted-host' option"
+2026-11-25T06:30:04.8937410Z 	PASSED for resource: /Dockerfile.bad.RUN
+2026-11-25T06:30:04.8937629Z 	File: /Dockerfile.bad:2-3
+2026-11-25T06:30:04.8938070Z 	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-pip-secure
+2026-11-25T06:30:04.8938679Z Check: CKV2_DOCKER_4: "Ensure that certificate validation isn't disabled with the pip '--trusted-host' option"
+2026-11-25T06:30:04.8939343Z 	PASSED for resource: /Dockerfile.bad.RUN
+2026-11-25T06:30:04.8939677Z 	File: /Dockerfile.bad:6-6
+2026-11-25T06:30:04.8940653Z 	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-pip-secure
+2026-11-25T06:30:04.8941949Z Check: CKV2_DOCKER_8: "Ensure that packages with untrusted or missing signatures are not used by apt-get via the '--allow-unauthenticated' option"
+2026-11-25T06:30:04.8942896Z 	PASSED for resource: /Dockerfile.good.RUN
+2026-11-25T06:30:04.8943247Z 	File: /Dockerfile.good:3-4
+2026-11-25T06:30:04.8944007Z 	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-apt-authenticated
+2026-11-25T06:30:04.8945378Z Check: CKV2_DOCKER_8: "Ensure that packages with untrusted or missing signatures are not used by apt-get via the '--allow-unauthenticated' option"
+2026-11-25T06:30:04.8946146Z 	PASSED for resource: /Dockerfile.good.RUN
+2026-11-25T06:30:04.8946507Z 	File: /Dockerfile.good:9-10
+2026-11-25T06:30:04.8947279Z 	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-apt-authenticated
+2026-11-25T06:30:04.8948502Z Check: CKV2_DOCKER_8: "Ensure that packages with untrusted or missing signatures are not used by apt-get via the '--allow-unauthenticated' option"
+2026-11-25T06:30:04.8949255Z 	PASSED for resource: /Dockerfile.bad.RUN
+2026-11-25T06:30:04.8949598Z 	File: /Dockerfile.bad:2-3
+2026-11-25T06:30:04.8950352Z 	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-apt-authenticated
+2026-11-25T06:30:04.8951593Z Check: CKV2_DOCKER_8: "Ensure that packages with untrusted or missing signatures are not used by apt-get via the '--allow-unauthenticated' option"
+2026-11-25T06:30:04.8952367Z 	PASSED for resource: /Dockerfile.bad.RUN
+2026-11-25T06:30:04.8953332Z 	File: /Dockerfile.bad:6-6
+2026-11-25T06:30:04.8954214Z 	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-apt-authenticated
+2026-11-25T06:30:04.8955492Z Check: CKV2_DOCKER_9: "Ensure that packages with untrusted or missing GPG signatures are not used by dnf, tdnf, or yum via the '--nogpgcheck' option"
+2026-11-25T06:30:04.8956283Z 	PASSED for resource: /Dockerfile.good.RUN
+2026-11-25T06:30:04.8956621Z 	File: /Dockerfile.good:3-4
+2026-11-25T06:30:04.8957316Z 	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-yum-signed
+2026-11-25T06:30:04.8958452Z Check: CKV2_DOCKER_9: "Ensure that packages with untrusted or missing GPG signatures are not used by dnf, tdnf, or yum via the '--nogpgcheck' option"
+2026-11-25T06:30:04.8959232Z 	PASSED for resource: /Dockerfile.good.RUN
+2026-11-25T06:30:04.8959466Z 	File: /Dockerfile.good:9-10
+2026-11-25T06:30:04.8960003Z 	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-yum-signed
+2026-11-25T06:30:04.8960950Z Check: CKV2_DOCKER_9: "Ensure that packages with untrusted or missing GPG signatures are not used by dnf, tdnf, or yum via the '--nogpgcheck' option"
+2026-11-25T06:30:04.8961470Z 	PASSED for resource: /Dockerfile.bad.RUN
+2026-11-25T06:30:04.8961781Z 	File: /Dockerfile.bad:2-3
+2026-11-25T06:30:04.8962227Z 	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-yum-signed
+2026-11-25T06:30:04.8963443Z Check: CKV2_DOCKER_9: "Ensure that packages with untrusted or missing GPG signatures are not used by dnf, tdnf, or yum via the '--nogpgcheck' option"
+2026-11-25T06:30:04.8963935Z 	PASSED for resource: /Dockerfile.bad.RUN
+2026-11-25T06:30:04.8964258Z 	File: /Dockerfile.bad:6-6
+2026-11-25T06:30:04.8964717Z 	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-yum-signed
+2026-11-25T06:30:04.8965577Z Check: CKV2_DOCKER_13: "Ensure that certificate validation isn't disabled for npm or yarn by setting the option strict-ssl to false"
+2026-11-25T06:30:04.8966247Z 	PASSED for resource: /Dockerfile.good.RUN
+2026-11-25T06:30:04.8966557Z 	File: /Dockerfile.good:3-4
+2026-11-25T06:30:04.8967029Z 	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-npm-strict-ssl2
+2026-11-25T06:30:04.8967825Z Check: CKV2_DOCKER_13: "Ensure that certificate validation isn't disabled for npm or yarn by setting the option strict-ssl to false"
+2026-11-25T06:30:04.8968380Z 	PASSED for resource: /Dockerfile.good.RUN
+2026-11-25T06:30:04.8968761Z 	File: /Dockerfile.good:9-10
+2026-11-25T06:30:04.8969280Z 	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-npm-strict-ssl2
+2026-11-25T06:30:04.8970218Z Check: CKV2_DOCKER_13: "Ensure that certificate validation isn't disabled for npm or yarn by setting the option strict-ssl to false"
+2026-11-25T06:30:04.8970891Z 	PASSED for resource: /Dockerfile.bad.RUN
+2026-11-25T06:30:04.8971264Z 	File: /Dockerfile.bad:2-3
+2026-11-25T06:30:04.8972042Z 	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-npm-strict-ssl2
+2026-11-25T06:30:04.8973318Z Check: CKV2_DOCKER_13: "Ensure that certificate validation isn't disabled for npm or yarn by setting the option strict-ssl to false"
+2026-11-25T06:30:04.8974012Z 	PASSED for resource: /Dockerfile.bad.RUN
+2026-11-25T06:30:04.8974362Z 	File: /Dockerfile.bad:6-6
+2026-11-25T06:30:04.8975090Z 	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-npm-strict-ssl2
+2026-11-25T06:30:04.8976071Z Check: CKV_DOCKER_7: "Ensure the base image uses a non latest version tag"
+2026-11-25T06:30:04.8976576Z 	FAILED for resource: /Dockerfile.bad.FROM
+2026-11-25T06:30:04.8977711Z ##[error]	File: /Dockerfile.bad:1-1
+2026-11-25T06:30:04.8979167Z 	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-the-base-image-uses-a-non-latest-version-tag
+2026-11-25T06:30:04.8979956Z 
+2026-11-25T06:30:04.8980066Z 		1 | FROM ubuntu:latest
+2026-11-25T06:30:04.8980259Z 
+2026-11-25T06:30:04.8980613Z Check: CKV_DOCKER_2: "Ensure that HEALTHCHECK instructions have been added to container images"
+2026-11-25T06:30:04.8981195Z 	FAILED for resource: /Dockerfile.bad.
+2026-11-25T06:30:04.8981942Z ##[error]	File: /Dockerfile.bad:1-8
+2026-11-25T06:30:04.8983692Z 	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-that-healthcheck-instructions-have-been-added-to-container-images
+2026-11-25T06:30:04.8984700Z 
+2026-11-25T06:30:04.8984821Z 		1 | FROM ubuntu:latest
+2026-11-25T06:30:04.8985116Z 		2 | RUN apt-get update && \
+2026-11-25T06:30:04.8985507Z 		3 |     apt-get install -y curl wget python3 python3-pip
+2026-11-25T06:30:04.8985902Z 		4 | WORKDIR /app
+2026-11-25T06:30:04.8986156Z 		5 | COPY . .
+2026-11-25T06:30:04.8986426Z 		6 | RUN pip3 install -r requirements.txt
+2026-11-25T06:30:04.8986757Z 		7 | EXPOSE 5000
+2026-11-25T06:30:04.8987019Z 		8 | CMD ["python3", "app.py"]
+2026-11-25T06:30:04.8987452Z Check: CKV_DOCKER_3: "Ensure that a user for the container has been created"
+2026-11-25T06:30:04.8987970Z 	FAILED for resource: /Dockerfile.bad.
+2026-11-25T06:30:04.8988684Z ##[error]	File: /Dockerfile.bad:1-8
+2026-11-25T06:30:04.8989593Z 	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-that-a-user-for-the-container-has-been-created
+2026-11-25T06:30:04.8990247Z 
+2026-11-25T06:30:04.8990371Z 		1 | FROM ubuntu:latest
+2026-11-25T06:30:04.8990637Z 		2 | RUN apt-get update && \
+2026-11-25T06:30:04.8990881Z 		3 |     apt-get install -y curl wget python3 python3-pip
+2026-11-25T06:30:04.8991133Z 		4 | WORKDIR /app
+2026-11-25T06:30:04.8991300Z 		5 | COPY . .
+2026-11-25T06:30:04.8991487Z 		6 | RUN pip3 install -r requirements.txt
+2026-11-25T06:30:04.8991706Z 		7 | EXPOSE 5000
+2026-11-25T06:30:04.8991896Z 		8 | CMD ["python3", "app.py"]
+2026-11-25T06:30:05.0480361Z ##[group]Run github/codeql-action/upload-sarif@v3
+2026-11-25T06:30:05.0480623Z with:
+2026-11-25T06:30:05.0480802Z   sarif_file: checkov-terraform.sarif
+2026-11-25T06:30:05.0481038Z   category: checkov-terraform
+2026-11-25T06:30:05.0481341Z   checkout_path: /home/runner/work/lab-devsecops-checkov/lab-devsecops-checkov
+2026-11-25T06:30:05.0483624Z   token: ***
+2026-11-25T06:30:05.0483799Z   matrix: null
+2026-11-25T06:30:05.0483986Z   wait-for-processing: true
+2026-11-25T06:30:05.0484373Z env:
+2026-11-25T06:30:05.0555980Z   CHECKOV_RESULTS: 
+       _               _
+   ___| |__   ___  ___| | _______   __
+  / __| '_ \ / _ \/ __| |/ / _ \ \ / /
+ | (__| | | |  __/ (__|   < (_) \ V /
+  \___|_| |_|\___|\___|_|\_\___/ \_/
+
+By Prisma Cloud | version: 3.4.10 
+
+dockerfile scan results:
+
+Passed checks: 82, Failed checks: 3, Skipped checks: 0
+
+Check: CKV_DOCKER_7: "Ensure the base image uses a non latest version tag"
+	PASSED for resource: /Dockerfile.good.FROM
+	File: /Dockerfile.good:1-1
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-the-base-image-uses-a-non-latest-version-tag
+Check: CKV_DOCKER_11: "Ensure From Alias are unique for multistage builds."
+	PASSED for resource: /Dockerfile.good.
+	File: /Dockerfile.good:1-19
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-from-alias-is-unique-for-multistage-builds
+Check: CKV_DOCKER_8: "Ensure the last USER is not root"
+	PASSED for resource: /Dockerfile.good.USER
+	File: /Dockerfile.good:14-14
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-the-last-user-is-not-root
+Check: CKV_DOCKER_9: "Ensure that APT isn't used"
+	PASSED for resource: /Dockerfile.good.
+	File: /Dockerfile.good:1-19
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-apt-is-not-used
+Check: CKV_DOCKER_5: "Ensure update instructions are not use alone in the Dockerfile"
+	PASSED for resource: /Dockerfile.good.
+	File: /Dockerfile.good:1-19
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-update-instructions-are-not-used-alone-in-the-dockerfile
+Check: CKV_DOCKER_10: "Ensure that WORKDIR values are absolute paths"
+	PASSED for resource: /Dockerfile.good.
+	File: /Dockerfile.good:1-19
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-workdir-values-are-absolute-paths
+Check: CKV_DOCKER_1: "Ensure port 22 is not exposed"
+	PASSED for resource: /Dockerfile.good.
+	File: /Dockerfile.good:1-19
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-port-22-is-not-exposed
+Check: CKV_DOCKER_2: "Ensure that HEALTHCHECK instructions have been added to container images"
+	PASSED for resource: /Dockerfile.good.HEALTHCHECK
+	File: /Dockerfile.good:16-16
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-that-healthcheck-instructions-have-been-added-to-container-images
+Check: CKV_DOCKER_3: "Ensure that a user for the container has been created"
+	PASSED for resource: /Dockerfile.good.USER
+	File: /Dockerfile.good:14-14
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-that-a-user-for-the-container-has-been-created
+Check: CKV_DOCKER_11: "Ensure From Alias are unique for multistage builds."
+	PASSED for resource: /Dockerfile.bad.
+	File: /Dockerfile.bad:1-8
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-from-alias-is-unique-for-multistage-builds
+Check: CKV_DOCKER_9: "Ensure that APT isn't used"
+	PASSED for resource: /Dockerfile.bad.
+	File: /Dockerfile.bad:1-8
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-apt-is-not-used
+Check: CKV_DOCKER_5: "Ensure update instructions are not use alone in the Dockerfile"
+	PASSED for resource: /Dockerfile.bad.
+	File: /Dockerfile.bad:1-8
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-update-instructions-are-not-used-alone-in-the-dockerfile
+Check: CKV_DOCKER_10: "Ensure that WORKDIR values are absolute paths"
+	PASSED for resource: /Dockerfile.bad.
+	File: /Dockerfile.bad:1-8
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-workdir-values-are-absolute-paths
+Check: CKV_DOCKER_1: "Ensure port 22 is not exposed"
+	PASSED for resource: /Dockerfile.bad.
+	File: /Dockerfile.bad:1-8
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-port-22-is-not-exposed
+Check: CKV2_DOCKER_1: "Ensure that sudo isn't used"
+	PASSED for resource: /Dockerfile.good.RUN
+	File: /Dockerfile.good:3-4
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-dont-use-sudo
+Check: CKV2_DOCKER_1: "Ensure that sudo isn't used"
+	PASSED for resource: /Dockerfile.good.RUN
+	File: /Dockerfile.good:9-10
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-dont-use-sudo
+Check: CKV2_DOCKER_1: "Ensure that sudo isn't used"
+	PASSED for resource: /Dockerfile.bad.RUN
+	File: /Dockerfile.bad:2-3
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-dont-use-sudo
+Check: CKV2_DOCKER_1: "Ensure that sudo isn't used"
+	PASSED for resource: /Dockerfile.bad.RUN
+	File: /Dockerfile.bad:6-6
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-dont-use-sudo
+Check: CKV2_DOCKER_12: "Ensure that certificate validation isn't disabled for npm via the 'NPM_CONFIG_STRICT_SSL' environment variable"
+	PASSED for resource: /Dockerfile.good.RUN
+	File: /Dockerfile.good:3-4
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-npm-strict-ssl
+Check: CKV2_DOCKER_12: "Ensure that certificate validation isn't disabled for npm via the 'NPM_CONFIG_STRICT_SSL' environment variable"
+	PASSED for resource: /Dockerfile.good.RUN
+	File: /Dockerfile.good:9-10
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-npm-strict-ssl
+Check: CKV2_DOCKER_12: "Ensure that certificate validation isn't disabled for npm via the 'NPM_CONFIG_STRICT_SSL' environment variable"
+	PASSED for resource: /Dockerfile.bad.RUN
+	File: /Dockerfile.bad:2-3
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-npm-strict-ssl
+Check: CKV2_DOCKER_12: "Ensure that certificate validation isn't disabled for npm via the 'NPM_CONFIG_STRICT_SSL' environment variable"
+	PASSED for resource: /Dockerfile.bad.RUN
+	File: /Dockerfile.bad:6-6
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-npm-strict-ssl
+Check: CKV2_DOCKER_6: "Ensure that certificate validation isn't disabled with the NODE_TLS_REJECT_UNAUTHORIZED environment variable"
+	PASSED for resource: /Dockerfile.good.RUN
+	File: /Dockerfile.good:3-4
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-node-tls-secure
+Check: CKV2_DOCKER_6: "Ensure that certificate validation isn't disabled with the NODE_TLS_REJECT_UNAUTHORIZED environment variable"
+	PASSED for resource: /Dockerfile.good.RUN
+	File: /Dockerfile.good:9-10
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-node-tls-secure
+Check: CKV2_DOCKER_6: "Ensure that certificate validation isn't disabled with the NODE_TLS_REJECT_UNAUTHORIZED environment variable"
+	PASSED for resource: /Dockerfile.bad.RUN
+	File: /Dockerfile.bad:2-3
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-node-tls-secure
+Check: CKV2_DOCKER_6: "Ensure that certificate validation isn't disabled with the NODE_TLS_REJECT_UNAUTHORIZED environment variable"
+	PASSED for resource: /Dockerfile.bad.RUN
+	File: /Dockerfile.bad:6-6
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-node-tls-secure
+Check: CKV2_DOCKER_15: "Ensure that the yum and dnf package managers are not configured to disable SSL certificate validation via the 'sslverify' configuration option"
+	PASSED for resource: /Dockerfile.good.RUN
+	File: /Dockerfile.good:3-4
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-yum-ssl
+Check: CKV2_DOCKER_15: "Ensure that the yum and dnf package managers are not configured to disable SSL certificate validation via the 'sslverify' configuration option"
+	PASSED for resource: /Dockerfile.good.RUN
+	File: /Dockerfile.good:9-10
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-yum-ssl
+Check: CKV2_DOCKER_15: "Ensure that the yum and dnf package managers are not configured to disable SSL certificate validation via the 'sslverify' configuration option"
+	PASSED for resource: /Dockerfile.bad.RUN
+	File: /Dockerfile.bad:2-3
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-yum-ssl
+Check: CKV2_DOCKER_15: "Ensure that the yum and dnf package managers are not configured to disable SSL certificate validation via the 'sslverify' configuration option"
+	PASSED for resource: /Dockerfile.bad.RUN
+	File: /Dockerfile.bad:6-6
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-yum-ssl
+Check: CKV2_DOCKER_17: "Ensure that 'chpasswd' is not used to set or remove passwords"
+	PASSED for resource: /Dockerfile.good.RUN
+	File: /Dockerfile.good:3-4
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/bc-docker-2-17
+Check: CKV2_DOCKER_17: "Ensure that 'chpasswd' is not used to set or remove passwords"
+	PASSED for resource: /Dockerfile.good.RUN
+	File: /Dockerfile.good:9-10
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/bc-docker-2-17
+Check: CKV2_DOCKER_17: "Ensure that 'chpasswd' is not used to set or remove passwords"
+	PASSED for resource: /Dockerfile.bad.RUN
+	File: /Dockerfile.bad:2-3
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/bc-docker-2-17
+Check: CKV2_DOCKER_17: "Ensure that 'chpasswd' is not used to set or remove passwords"
+	PASSED for resource: /Dockerfile.bad.RUN
+	File: /Dockerfile.bad:6-6
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/bc-docker-2-17
+Check: CKV2_DOCKER_14: "Ensure that certificate validation isn't disabled for git by setting the environment variable 'GIT_SSL_NO_VERIFY' to any value"
+	PASSED for resource: /Dockerfile.good.RUN
+	File: /Dockerfile.good:3-4
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-git-ssl
+Check: CKV2_DOCKER_14: "Ensure that certificate validation isn't disabled for git by setting the environment variable 'GIT_SSL_NO_VERIFY' to any value"
+	PASSED for resource: /Dockerfile.good.RUN
+	File: /Dockerfile.good:9-10
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-git-ssl
+Check: CKV2_DOCKER_14: "Ensure that certificate validation isn't disabled for git by setting the environment variable 'GIT_SSL_NO_VERIFY' to any value"
+	PASSED for resource: /Dockerfile.bad.RUN
+	File: /Dockerfile.bad:2-3
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-git-ssl
+Check: CKV2_DOCKER_14: "Ensure that certificate validation isn't disabled for git by setting the environment variable 'GIT_SSL_NO_VERIFY' to any value"
+	PASSED for resource: /Dockerfile.bad.RUN
+	File: /Dockerfile.bad:6-6
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-git-ssl
+Check: CKV2_DOCKER_5: "Ensure that certificate validation isn't disabled with the PYTHONHTTPSVERIFY environment variable"
+	PASSED for resource: /Dockerfile.good.RUN
+	File: /Dockerfile.good:3-4
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-PYTHONHTTPSVERIFY-secure
+Check: CKV2_DOCKER_5: "Ensure that certificate validation isn't disabled with the PYTHONHTTPSVERIFY environment variable"
+	PASSED for resource: /Dockerfile.good.RUN
+	File: /Dockerfile.good:9-10
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-PYTHONHTTPSVERIFY-secure
+Check: CKV2_DOCKER_5: "Ensure that certificate validation isn't disabled with the PYTHONHTTPSVERIFY environment variable"
+	PASSED for resource: /Dockerfile.bad.RUN
+	File: /Dockerfile.bad:2-3
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-PYTHONHTTPSVERIFY-secure
+Check: CKV2_DOCKER_5: "Ensure that certificate validation isn't disabled with the PYTHONHTTPSVERIFY environment variable"
+	PASSED for resource: /Dockerfile.bad.RUN
+	File: /Dockerfile.bad:6-6
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-PYTHONHTTPSVERIFY-secure
+Check: CKV2_DOCKER_7: "Ensure that packages with untrusted or missing signatures are not used by apk via the '--allow-untrusted' option"
+	PASSED for resource: /Dockerfile.good.RUN
+	File: /Dockerfile.good:3-4
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-apk-trusted
+Check: CKV2_DOCKER_7: "Ensure that packages with untrusted or missing signatures are not used by apk via the '--allow-untrusted' option"
+	PASSED for resource: /Dockerfile.good.RUN
+	File: /Dockerfile.good:9-10
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-apk-trusted
+Check: CKV2_DOCKER_7: "Ensure that packages with untrusted or missing signatures are not used by apk via the '--allow-untrusted' option"
+	PASSED for resource: /Dockerfile.bad.RUN
+	File: /Dockerfile.bad:2-3
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-apk-trusted
+Check: CKV2_DOCKER_7: "Ensure that packages with untrusted or missing signatures are not used by apk via the '--allow-untrusted' option"
+	PASSED for resource: /Dockerfile.bad.RUN
+	File: /Dockerfile.bad:6-6
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-apk-trusted
+Check: CKV2_DOCKER_2: "Ensure that certificate validation isn't disabled with curl"
+	PASSED for resource: /Dockerfile.good.RUN
+	File: /Dockerfile.good:3-4
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-curl-secure
+Check: CKV2_DOCKER_2: "Ensure that certificate validation isn't disabled with curl"
+	PASSED for resource: /Dockerfile.good.RUN
+	File: /Dockerfile.good:9-10
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-curl-secure
+Check: CKV2_DOCKER_2: "Ensure that certificate validation isn't disabled with curl"
+	PASSED for resource: /Dockerfile.bad.RUN
+	File: /Dockerfile.bad:2-3
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-curl-secure
+Check: CKV2_DOCKER_2: "Ensure that certificate validation isn't disabled with curl"
+	PASSED for resource: /Dockerfile.bad.RUN
+	File: /Dockerfile.bad:6-6
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-curl-secure
+Check: CKV2_DOCKER_16: "Ensure that certificate validation isn't disabled with pip via the 'PIP_TRUSTED_HOST' environment variable"
+	PASSED for resource: /Dockerfile.good.RUN
+	File: /Dockerfile.good:3-4
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-pip-trusted-host
+Check: CKV2_DOCKER_16: "Ensure that certificate validation isn't disabled with pip via the 'PIP_TRUSTED_HOST' environment variable"
+	PASSED for resource: /Dockerfile.good.RUN
+	File: /Dockerfile.good:9-10
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-pip-trusted-host
+Check: CKV2_DOCKER_16: "Ensure that certificate validation isn't disabled with pip via the 'PIP_TRUSTED_HOST' environment variable"
+	PASSED for resource: /Dockerfile.bad.RUN
+	File: /Dockerfile.bad:2-3
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-pip-trusted-host
+Check: CKV2_DOCKER_16: "Ensure that certificate validation isn't disabled with pip via the 'PIP_TRUSTED_HOST' environment variable"
+	PASSED for resource: /Dockerfile.bad.RUN
+	File: /Dockerfile.bad:6-6
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-pip-trusted-host
+Check: CKV2_DOCKER_10: "Ensure that packages with untrusted or missing signatures are not used by rpm via the '--nodigest', '--nosignature', '--noverify', or '--nofiledigest' options"
+	PASSED for resource: /Dockerfile.good.RUN
+	File: /Dockerfile.good:3-4
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-rpm-signed
+Check: CKV2_DOCKER_10: "Ensure that packages with untrusted or missing signatures are not used by rpm via the '--nodigest', '--nosignature', '--noverify', or '--nofiledigest' options"
+	PASSED for resource: /Dockerfile.good.RUN
+	File: /Dockerfile.good:9-10
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-rpm-signed
+Check: CKV2_DOCKER_10: "Ensure that packages with untrusted or missing signatures are not used by rpm via the '--nodigest', '--nosignature', '--noverify', or '--nofiledigest' options"
+	PASSED for resource: /Dockerfile.bad.RUN
+	File: /Dockerfile.bad:2-3
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-rpm-signed
+Check: CKV2_DOCKER_10: "Ensure that packages with untrusted or missing signatures are not used by rpm via the '--nodigest', '--nosignature', '--noverify', or '--nofiledigest' options"
+	PASSED for resource: /Dockerfile.bad.RUN
+	File: /Dockerfile.bad:6-6
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-rpm-signed
+Check: CKV2_DOCKER_3: "Ensure that certificate validation isn't disabled with wget"
+	PASSED for resource: /Dockerfile.good.RUN
+	File: /Dockerfile.good:3-4
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-wget-secure
+Check: CKV2_DOCKER_3: "Ensure that certificate validation isn't disabled with wget"
+	PASSED for resource: /Dockerfile.good.RUN
+	File: /Dockerfile.good:9-10
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-wget-secure
+Check: CKV2_DOCKER_3: "Ensure that certificate validation isn't disabled with wget"
+	PASSED for resource: /Dockerfile.bad.RUN
+	File: /Dockerfile.bad:2-3
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-wget-secure
+Check: CKV2_DOCKER_3: "Ensure that certificate validation isn't disabled with wget"
+	PASSED for resource: /Dockerfile.bad.RUN
+	File: /Dockerfile.bad:6-6
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-wget-secure
+Check: CKV2_DOCKER_11: "Ensure that the '--force-yes' option is not used, as it disables signature validation and allows packages to be downgraded which can leave the system in a broken or inconsistent state"
+	PASSED for resource: /Dockerfile.good.RUN
+	File: /Dockerfile.good:3-4
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-apt-force
+Check: CKV2_DOCKER_11: "Ensure that the '--force-yes' option is not used, as it disables signature validation and allows packages to be downgraded which can leave the system in a broken or inconsistent state"
+	PASSED for resource: /Dockerfile.good.RUN
+	File: /Dockerfile.good:9-10
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-apt-force
+Check: CKV2_DOCKER_11: "Ensure that the '--force-yes' option is not used, as it disables signature validation and allows packages to be downgraded which can leave the system in a broken or inconsistent state"
+	PASSED for resource: /Dockerfile.bad.RUN
+	File: /Dockerfile.bad:2-3
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-apt-force
+Check: CKV2_DOCKER_11: "Ensure that the '--force-yes' option is not used, as it disables signature validation and allows packages to be downgraded which can leave the system in a broken or inconsistent state"
+	PASSED for resource: /Dockerfile.bad.RUN
+	File: /Dockerfile.bad:6-6
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-apt-force
+Check: CKV2_DOCKER_4: "Ensure that certificate validation isn't disabled with the pip '--trusted-host' option"
+	PASSED for resource: /Dockerfile.good.RUN
+	File: /Dockerfile.good:3-4
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-pip-secure
+Check: CKV2_DOCKER_4: "Ensure that certificate validation isn't disabled with the pip '--trusted-host' option"
+	PASSED for resource: /Dockerfile.good.RUN
+	File: /Dockerfile.good:9-10
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-pip-secure
+Check: CKV2_DOCKER_4: "Ensure that certificate validation isn't disabled with the pip '--trusted-host' option"
+	PASSED for resource: /Dockerfile.bad.RUN
+	File: /Dockerfile.bad:2-3
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-pip-secure
+Check: CKV2_DOCKER_4: "Ensure that certificate validation isn't disabled with the pip '--trusted-host' option"
+	PASSED for resource: /Dockerfile.bad.RUN
+	File: /Dockerfile.bad:6-6
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-pip-secure
+Check: CKV2_DOCKER_8: "Ensure that packages with untrusted or missing signatures are not used by apt-get via the '--allow-unauthenticated' option"
+	PASSED for resource: /Dockerfile.good.RUN
+	File: /Dockerfile.good:3-4
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-apt-authenticated
+Check: CKV2_DOCKER_8: "Ensure that packages with untrusted or missing signatures are not used by apt-get via the '--allow-unauthenticated' option"
+	PASSED for resource: /Dockerfile.good.RUN
+	File: /Dockerfile.good:9-10
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-apt-authenticated
+Check: CKV2_DOCKER_8: "Ensure that packages with untrusted or missing signatures are not used by apt-get via the '--allow-unauthenticated' option"
+	PASSED for resource: /Dockerfile.bad.RUN
+	File: /Dockerfile.bad:2-3
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-apt-authenticated
+Check: CKV2_DOCKER_8: "Ensure that packages with untrusted or missing signatures are not used by apt-get via the '--allow-unauthenticated' option"
+	PASSED for resource: /Dockerfile.bad.RUN
+	File: /Dockerfile.bad:6-6
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-apt-authenticated
+Check: CKV2_DOCKER_9: "Ensure that packages with untrusted or missing GPG signatures are not used by dnf, tdnf, or yum via the '--nogpgcheck' option"
+	PASSED for resource: /Dockerfile.good.RUN
+	File: /Dockerfile.good:3-4
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-yum-signed
+Check: CKV2_DOCKER_9: "Ensure that packages with untrusted or missing GPG signatures are not used by dnf, tdnf, or yum via the '--nogpgcheck' option"
+	PASSED for resource: /Dockerfile.good.RUN
+	File: /Dockerfile.good:9-10
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-yum-signed
+Check: CKV2_DOCKER_9: "Ensure that packages with untrusted or missing GPG signatures are not used by dnf, tdnf, or yum via the '--nogpgcheck' option"
+	PASSED for resource: /Dockerfile.bad.RUN
+	File: /Dockerfile.bad:2-3
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-yum-signed
+Check: CKV2_DOCKER_9: "Ensure that packages with untrusted or missing GPG signatures are not used by dnf, tdnf, or yum via the '--nogpgcheck' option"
+	PASSED for resource: /Dockerfile.bad.RUN
+	File: /Dockerfile.bad:6-6
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-yum-signed
+Check: CKV2_DOCKER_13: "Ensure that certificate validation isn't disabled for npm or yarn by setting the option strict-ssl to false"
+	PASSED for resource: /Dockerfile.good.RUN
+	File: /Dockerfile.good:3-4
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-npm-strict-ssl2
+Check: CKV2_DOCKER_13: "Ensure that certificate validation isn't disabled for npm or yarn by setting the option strict-ssl to false"
+	PASSED for resource: /Dockerfile.good.RUN
+	File: /Dockerfile.good:9-10
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-npm-strict-ssl2
+Check: CKV2_DOCKER_13: "Ensure that certificate validation isn't disabled for npm or yarn by setting the option strict-ssl to false"
+	PASSED for resource: /Dockerfile.bad.RUN
+	File: /Dockerfile.bad:2-3
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-npm-strict-ssl2
+Check: CKV2_DOCKER_13: "Ensure that certificate validation isn't disabled for npm or yarn by setting the option strict-ssl to false"
+	PASSED for resource: /Dockerfile.bad.RUN
+	File: /Dockerfile.bad:6-6
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-npm-strict-ssl2
+Check: CKV_DOCKER_7: "Ensure the base image uses a non latest version tag"
+	FAILED for resource: /Dockerfile.bad.FROM
+	File: /Dockerfile.bad:1-1
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-the-base-image-uses-a-non-latest-version-tag
+
+		1 | FROM ubuntu:latest
+
+Check: CKV_DOCKER_2: "Ensure that HEALTHCHECK instructions have been added to container images"
+	FAILED for resource: /Dockerfile.bad.
+	File: /Dockerfile.bad:1-8
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-that-healthcheck-instructions-have-been-added-to-container-images
+
+		1 | FROM ubuntu:latest
+		2 | RUN apt-get update && \
+		3 |     apt-get install -y curl wget python3 python3-pip
+		4 | WORKDIR /app
+		5 | COPY . .
+		6 | RUN pip3 install -r requirements.txt
+		7 | EXPOSE 5000
+		8 | CMD ["python3", "app.py"]
+Check: CKV_DOCKER_3: "Ensure that a user for the container has been created"
+	FAILED for resource: /Dockerfile.bad.
+	File: /Dockerfile.bad:1-8
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-that-a-user-for-the-container-has-been-created
+
+		1 | FROM ubuntu:latest
+		2 | RUN apt-get update && \
+		3 |     apt-get install -y curl wget python3 python3-pip
+		4 | WORKDIR /app
+		5 | COPY . .
+		6 | RUN pip3 install -r requirements.txt
+		7 | EXPOSE 5000
+		8 | CMD ["python3", "app.py"]
+2026-11-25T06:30:05.0627604Z ##[endgroup]
+2026-11-25T06:30:05.3081962Z Job run UUID is 97796858-1ba1-47d8-a486-b79d8050738a.
+2026-11-25T06:30:05.3121866Z ##[warning]CodeQL Action v3 will be deprecated in December 2026. Please update all occurrences of the CodeQL Action in your workflow files to v4. For more information, see https://github.blog/changelog/2025-10-28-upcoming-deprecation-of-codeql-action-v3/
+2026-11-25T06:30:06.1353873Z Post-processing sarif files: ["checkov-terraform.sarif"]
+2026-11-25T06:30:06.1358015Z Validating checkov-terraform.sarif
+2026-11-25T06:30:06.1720659Z Adding fingerprints to SARIF file. See https://docs.github.com/en/code-security/reference/code-scanning/sarif-support-for-code-scanning#data-for-preventing-duplicated-alerts for more information.
+2026-11-25T06:30:06.1875349Z ##[group]Uploading code scanning results
+2026-11-25T06:30:06.2057466Z Uploading results
+2026-11-25T06:30:07.3553381Z Successfully uploaded results
+2026-11-25T06:30:07.3553936Z ##[endgroup]
+2026-11-25T06:30:07.3557616Z ##[group]Waiting for processing to finish
+2026-11-25T06:30:12.6792004Z Analysis upload status is complete.
+2026-11-25T06:30:12.6792985Z ##[endgroup]
+2026-11-25T06:30:12.9696290Z ##[group]Run echo "Checkov menemukan pelanggaran keamanan pada Terraform!"
+2026-11-25T06:30:12.9696789Z [36;1mecho "Checkov menemukan pelanggaran keamanan pada Terraform!"[0m
+2026-11-25T06:30:12.9697192Z [36;1mecho "Periksa log job atau tab Security -> Code scanning untuk detail."[0m
+2026-11-25T06:30:12.9697504Z [36;1mexit 1[0m
+2026-11-25T06:30:12.9731723Z shell: /usr/bin/bash -e {0}
+2026-11-25T06:30:12.9731938Z env:
+2026-11-25T06:30:12.9803912Z   CHECKOV_RESULTS: 
+       _               _
+   ___| |__   ___  ___| | _______   __
+  / __| '_ \ / _ \/ __| |/ / _ \ \ / /
+ | (__| | | |  __/ (__|   < (_) \ V /
+  \___|_| |_|\___|\___|_|\_\___/ \_/
+
+By Prisma Cloud | version: 3.4.10 
+
+dockerfile scan results:
+
+Passed checks: 82, Failed checks: 3, Skipped checks: 0
+
+Check: CKV_DOCKER_7: "Ensure the base image uses a non latest version tag"
+	PASSED for resource: /Dockerfile.good.FROM
+	File: /Dockerfile.good:1-1
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-the-base-image-uses-a-non-latest-version-tag
+Check: CKV_DOCKER_11: "Ensure From Alias are unique for multistage builds."
+	PASSED for resource: /Dockerfile.good.
+	File: /Dockerfile.good:1-19
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-from-alias-is-unique-for-multistage-builds
+Check: CKV_DOCKER_8: "Ensure the last USER is not root"
+	PASSED for resource: /Dockerfile.good.USER
+	File: /Dockerfile.good:14-14
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-the-last-user-is-not-root
+Check: CKV_DOCKER_9: "Ensure that APT isn't used"
+	PASSED for resource: /Dockerfile.good.
+	File: /Dockerfile.good:1-19
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-apt-is-not-used
+Check: CKV_DOCKER_5: "Ensure update instructions are not use alone in the Dockerfile"
+	PASSED for resource: /Dockerfile.good.
+	File: /Dockerfile.good:1-19
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-update-instructions-are-not-used-alone-in-the-dockerfile
+Check: CKV_DOCKER_10: "Ensure that WORKDIR values are absolute paths"
+	PASSED for resource: /Dockerfile.good.
+	File: /Dockerfile.good:1-19
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-workdir-values-are-absolute-paths
+Check: CKV_DOCKER_1: "Ensure port 22 is not exposed"
+	PASSED for resource: /Dockerfile.good.
+	File: /Dockerfile.good:1-19
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-port-22-is-not-exposed
+Check: CKV_DOCKER_2: "Ensure that HEALTHCHECK instructions have been added to container images"
+	PASSED for resource: /Dockerfile.good.HEALTHCHECK
+	File: /Dockerfile.good:16-16
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-that-healthcheck-instructions-have-been-added-to-container-images
+Check: CKV_DOCKER_3: "Ensure that a user for the container has been created"
+	PASSED for resource: /Dockerfile.good.USER
+	File: /Dockerfile.good:14-14
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-that-a-user-for-the-container-has-been-created
+Check: CKV_DOCKER_11: "Ensure From Alias are unique for multistage builds."
+	PASSED for resource: /Dockerfile.bad.
+	File: /Dockerfile.bad:1-8
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-from-alias-is-unique-for-multistage-builds
+Check: CKV_DOCKER_9: "Ensure that APT isn't used"
+	PASSED for resource: /Dockerfile.bad.
+	File: /Dockerfile.bad:1-8
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-apt-is-not-used
+Check: CKV_DOCKER_5: "Ensure update instructions are not use alone in the Dockerfile"
+	PASSED for resource: /Dockerfile.bad.
+	File: /Dockerfile.bad:1-8
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-update-instructions-are-not-used-alone-in-the-dockerfile
+Check: CKV_DOCKER_10: "Ensure that WORKDIR values are absolute paths"
+	PASSED for resource: /Dockerfile.bad.
+	File: /Dockerfile.bad:1-8
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-workdir-values-are-absolute-paths
+Check: CKV_DOCKER_1: "Ensure port 22 is not exposed"
+	PASSED for resource: /Dockerfile.bad.
+	File: /Dockerfile.bad:1-8
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-port-22-is-not-exposed
+Check: CKV2_DOCKER_1: "Ensure that sudo isn't used"
+	PASSED for resource: /Dockerfile.good.RUN
+	File: /Dockerfile.good:3-4
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-dont-use-sudo
+Check: CKV2_DOCKER_1: "Ensure that sudo isn't used"
+	PASSED for resource: /Dockerfile.good.RUN
+	File: /Dockerfile.good:9-10
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-dont-use-sudo
+Check: CKV2_DOCKER_1: "Ensure that sudo isn't used"
+	PASSED for resource: /Dockerfile.bad.RUN
+	File: /Dockerfile.bad:2-3
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-dont-use-sudo
+Check: CKV2_DOCKER_1: "Ensure that sudo isn't used"
+	PASSED for resource: /Dockerfile.bad.RUN
+	File: /Dockerfile.bad:6-6
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-dont-use-sudo
+Check: CKV2_DOCKER_12: "Ensure that certificate validation isn't disabled for npm via the 'NPM_CONFIG_STRICT_SSL' environment variable"
+	PASSED for resource: /Dockerfile.good.RUN
+	File: /Dockerfile.good:3-4
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-npm-strict-ssl
+Check: CKV2_DOCKER_12: "Ensure that certificate validation isn't disabled for npm via the 'NPM_CONFIG_STRICT_SSL' environment variable"
+	PASSED for resource: /Dockerfile.good.RUN
+	File: /Dockerfile.good:9-10
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-npm-strict-ssl
+Check: CKV2_DOCKER_12: "Ensure that certificate validation isn't disabled for npm via the 'NPM_CONFIG_STRICT_SSL' environment variable"
+	PASSED for resource: /Dockerfile.bad.RUN
+	File: /Dockerfile.bad:2-3
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-npm-strict-ssl
+Check: CKV2_DOCKER_12: "Ensure that certificate validation isn't disabled for npm via the 'NPM_CONFIG_STRICT_SSL' environment variable"
+	PASSED for resource: /Dockerfile.bad.RUN
+	File: /Dockerfile.bad:6-6
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-npm-strict-ssl
+Check: CKV2_DOCKER_6: "Ensure that certificate validation isn't disabled with the NODE_TLS_REJECT_UNAUTHORIZED environment variable"
+	PASSED for resource: /Dockerfile.good.RUN
+	File: /Dockerfile.good:3-4
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-node-tls-secure
+Check: CKV2_DOCKER_6: "Ensure that certificate validation isn't disabled with the NODE_TLS_REJECT_UNAUTHORIZED environment variable"
+	PASSED for resource: /Dockerfile.good.RUN
+	File: /Dockerfile.good:9-10
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-node-tls-secure
+Check: CKV2_DOCKER_6: "Ensure that certificate validation isn't disabled with the NODE_TLS_REJECT_UNAUTHORIZED environment variable"
+	PASSED for resource: /Dockerfile.bad.RUN
+	File: /Dockerfile.bad:2-3
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-node-tls-secure
+Check: CKV2_DOCKER_6: "Ensure that certificate validation isn't disabled with the NODE_TLS_REJECT_UNAUTHORIZED environment variable"
+	PASSED for resource: /Dockerfile.bad.RUN
+	File: /Dockerfile.bad:6-6
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-node-tls-secure
+Check: CKV2_DOCKER_15: "Ensure that the yum and dnf package managers are not configured to disable SSL certificate validation via the 'sslverify' configuration option"
+	PASSED for resource: /Dockerfile.good.RUN
+	File: /Dockerfile.good:3-4
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-yum-ssl
+Check: CKV2_DOCKER_15: "Ensure that the yum and dnf package managers are not configured to disable SSL certificate validation via the 'sslverify' configuration option"
+	PASSED for resource: /Dockerfile.good.RUN
+	File: /Dockerfile.good:9-10
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-yum-ssl
+Check: CKV2_DOCKER_15: "Ensure that the yum and dnf package managers are not configured to disable SSL certificate validation via the 'sslverify' configuration option"
+	PASSED for resource: /Dockerfile.bad.RUN
+	File: /Dockerfile.bad:2-3
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-yum-ssl
+Check: CKV2_DOCKER_15: "Ensure that the yum and dnf package managers are not configured to disable SSL certificate validation via the 'sslverify' configuration option"
+	PASSED for resource: /Dockerfile.bad.RUN
+	File: /Dockerfile.bad:6-6
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-yum-ssl
+Check: CKV2_DOCKER_17: "Ensure that 'chpasswd' is not used to set or remove passwords"
+	PASSED for resource: /Dockerfile.good.RUN
+	File: /Dockerfile.good:3-4
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/bc-docker-2-17
+Check: CKV2_DOCKER_17: "Ensure that 'chpasswd' is not used to set or remove passwords"
+	PASSED for resource: /Dockerfile.good.RUN
+	File: /Dockerfile.good:9-10
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/bc-docker-2-17
+Check: CKV2_DOCKER_17: "Ensure that 'chpasswd' is not used to set or remove passwords"
+	PASSED for resource: /Dockerfile.bad.RUN
+	File: /Dockerfile.bad:2-3
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/bc-docker-2-17
+Check: CKV2_DOCKER_17: "Ensure that 'chpasswd' is not used to set or remove passwords"
+	PASSED for resource: /Dockerfile.bad.RUN
+	File: /Dockerfile.bad:6-6
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/bc-docker-2-17
+Check: CKV2_DOCKER_14: "Ensure that certificate validation isn't disabled for git by setting the environment variable 'GIT_SSL_NO_VERIFY' to any value"
+	PASSED for resource: /Dockerfile.good.RUN
+	File: /Dockerfile.good:3-4
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-git-ssl
+Check: CKV2_DOCKER_14: "Ensure that certificate validation isn't disabled for git by setting the environment variable 'GIT_SSL_NO_VERIFY' to any value"
+	PASSED for resource: /Dockerfile.good.RUN
+	File: /Dockerfile.good:9-10
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-git-ssl
+Check: CKV2_DOCKER_14: "Ensure that certificate validation isn't disabled for git by setting the environment variable 'GIT_SSL_NO_VERIFY' to any value"
+	PASSED for resource: /Dockerfile.bad.RUN
+	File: /Dockerfile.bad:2-3
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-git-ssl
+Check: CKV2_DOCKER_14: "Ensure that certificate validation isn't disabled for git by setting the environment variable 'GIT_SSL_NO_VERIFY' to any value"
+	PASSED for resource: /Dockerfile.bad.RUN
+	File: /Dockerfile.bad:6-6
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-git-ssl
+Check: CKV2_DOCKER_5: "Ensure that certificate validation isn't disabled with the PYTHONHTTPSVERIFY environment variable"
+	PASSED for resource: /Dockerfile.good.RUN
+	File: /Dockerfile.good:3-4
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-PYTHONHTTPSVERIFY-secure
+Check: CKV2_DOCKER_5: "Ensure that certificate validation isn't disabled with the PYTHONHTTPSVERIFY environment variable"
+	PASSED for resource: /Dockerfile.good.RUN
+	File: /Dockerfile.good:9-10
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-PYTHONHTTPSVERIFY-secure
+Check: CKV2_DOCKER_5: "Ensure that certificate validation isn't disabled with the PYTHONHTTPSVERIFY environment variable"
+	PASSED for resource: /Dockerfile.bad.RUN
+	File: /Dockerfile.bad:2-3
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-PYTHONHTTPSVERIFY-secure
+Check: CKV2_DOCKER_5: "Ensure that certificate validation isn't disabled with the PYTHONHTTPSVERIFY environment variable"
+	PASSED for resource: /Dockerfile.bad.RUN
+	File: /Dockerfile.bad:6-6
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-PYTHONHTTPSVERIFY-secure
+Check: CKV2_DOCKER_7: "Ensure that packages with untrusted or missing signatures are not used by apk via the '--allow-untrusted' option"
+	PASSED for resource: /Dockerfile.good.RUN
+	File: /Dockerfile.good:3-4
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-apk-trusted
+Check: CKV2_DOCKER_7: "Ensure that packages with untrusted or missing signatures are not used by apk via the '--allow-untrusted' option"
+	PASSED for resource: /Dockerfile.good.RUN
+	File: /Dockerfile.good:9-10
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-apk-trusted
+Check: CKV2_DOCKER_7: "Ensure that packages with untrusted or missing signatures are not used by apk via the '--allow-untrusted' option"
+	PASSED for resource: /Dockerfile.bad.RUN
+	File: /Dockerfile.bad:2-3
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-apk-trusted
+Check: CKV2_DOCKER_7: "Ensure that packages with untrusted or missing signatures are not used by apk via the '--allow-untrusted' option"
+	PASSED for resource: /Dockerfile.bad.RUN
+	File: /Dockerfile.bad:6-6
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-apk-trusted
+Check: CKV2_DOCKER_2: "Ensure that certificate validation isn't disabled with curl"
+	PASSED for resource: /Dockerfile.good.RUN
+	File: /Dockerfile.good:3-4
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-curl-secure
+Check: CKV2_DOCKER_2: "Ensure that certificate validation isn't disabled with curl"
+	PASSED for resource: /Dockerfile.good.RUN
+	File: /Dockerfile.good:9-10
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-curl-secure
+Check: CKV2_DOCKER_2: "Ensure that certificate validation isn't disabled with curl"
+	PASSED for resource: /Dockerfile.bad.RUN
+	File: /Dockerfile.bad:2-3
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-curl-secure
+Check: CKV2_DOCKER_2: "Ensure that certificate validation isn't disabled with curl"
+	PASSED for resource: /Dockerfile.bad.RUN
+	File: /Dockerfile.bad:6-6
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-curl-secure
+Check: CKV2_DOCKER_16: "Ensure that certificate validation isn't disabled with pip via the 'PIP_TRUSTED_HOST' environment variable"
+	PASSED for resource: /Dockerfile.good.RUN
+	File: /Dockerfile.good:3-4
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-pip-trusted-host
+Check: CKV2_DOCKER_16: "Ensure that certificate validation isn't disabled with pip via the 'PIP_TRUSTED_HOST' environment variable"
+	PASSED for resource: /Dockerfile.good.RUN
+	File: /Dockerfile.good:9-10
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-pip-trusted-host
+Check: CKV2_DOCKER_16: "Ensure that certificate validation isn't disabled with pip via the 'PIP_TRUSTED_HOST' environment variable"
+	PASSED for resource: /Dockerfile.bad.RUN
+	File: /Dockerfile.bad:2-3
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-pip-trusted-host
+Check: CKV2_DOCKER_16: "Ensure that certificate validation isn't disabled with pip via the 'PIP_TRUSTED_HOST' environment variable"
+	PASSED for resource: /Dockerfile.bad.RUN
+	File: /Dockerfile.bad:6-6
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-pip-trusted-host
+Check: CKV2_DOCKER_10: "Ensure that packages with untrusted or missing signatures are not used by rpm via the '--nodigest', '--nosignature', '--noverify', or '--nofiledigest' options"
+	PASSED for resource: /Dockerfile.good.RUN
+	File: /Dockerfile.good:3-4
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-rpm-signed
+Check: CKV2_DOCKER_10: "Ensure that packages with untrusted or missing signatures are not used by rpm via the '--nodigest', '--nosignature', '--noverify', or '--nofiledigest' options"
+	PASSED for resource: /Dockerfile.good.RUN
+	File: /Dockerfile.good:9-10
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-rpm-signed
+Check: CKV2_DOCKER_10: "Ensure that packages with untrusted or missing signatures are not used by rpm via the '--nodigest', '--nosignature', '--noverify', or '--nofiledigest' options"
+	PASSED for resource: /Dockerfile.bad.RUN
+	File: /Dockerfile.bad:2-3
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-rpm-signed
+Check: CKV2_DOCKER_10: "Ensure that packages with untrusted or missing signatures are not used by rpm via the '--nodigest', '--nosignature', '--noverify', or '--nofiledigest' options"
+	PASSED for resource: /Dockerfile.bad.RUN
+	File: /Dockerfile.bad:6-6
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-rpm-signed
+Check: CKV2_DOCKER_3: "Ensure that certificate validation isn't disabled with wget"
+	PASSED for resource: /Dockerfile.good.RUN
+	File: /Dockerfile.good:3-4
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-wget-secure
+Check: CKV2_DOCKER_3: "Ensure that certificate validation isn't disabled with wget"
+	PASSED for resource: /Dockerfile.good.RUN
+	File: /Dockerfile.good:9-10
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-wget-secure
+Check: CKV2_DOCKER_3: "Ensure that certificate validation isn't disabled with wget"
+	PASSED for resource: /Dockerfile.bad.RUN
+	File: /Dockerfile.bad:2-3
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-wget-secure
+Check: CKV2_DOCKER_3: "Ensure that certificate validation isn't disabled with wget"
+	PASSED for resource: /Dockerfile.bad.RUN
+	File: /Dockerfile.bad:6-6
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-wget-secure
+Check: CKV2_DOCKER_11: "Ensure that the '--force-yes' option is not used, as it disables signature validation and allows packages to be downgraded which can leave the system in a broken or inconsistent state"
+	PASSED for resource: /Dockerfile.good.RUN
+	File: /Dockerfile.good:3-4
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-apt-force
+Check: CKV2_DOCKER_11: "Ensure that the '--force-yes' option is not used, as it disables signature validation and allows packages to be downgraded which can leave the system in a broken or inconsistent state"
+	PASSED for resource: /Dockerfile.good.RUN
+	File: /Dockerfile.good:9-10
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-apt-force
+Check: CKV2_DOCKER_11: "Ensure that the '--force-yes' option is not used, as it disables signature validation and allows packages to be downgraded which can leave the system in a broken or inconsistent state"
+	PASSED for resource: /Dockerfile.bad.RUN
+	File: /Dockerfile.bad:2-3
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-apt-force
+Check: CKV2_DOCKER_11: "Ensure that the '--force-yes' option is not used, as it disables signature validation and allows packages to be downgraded which can leave the system in a broken or inconsistent state"
+	PASSED for resource: /Dockerfile.bad.RUN
+	File: /Dockerfile.bad:6-6
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-apt-force
+Check: CKV2_DOCKER_4: "Ensure that certificate validation isn't disabled with the pip '--trusted-host' option"
+	PASSED for resource: /Dockerfile.good.RUN
+	File: /Dockerfile.good:3-4
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-pip-secure
+Check: CKV2_DOCKER_4: "Ensure that certificate validation isn't disabled with the pip '--trusted-host' option"
+	PASSED for resource: /Dockerfile.good.RUN
+	File: /Dockerfile.good:9-10
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-pip-secure
+Check: CKV2_DOCKER_4: "Ensure that certificate validation isn't disabled with the pip '--trusted-host' option"
+	PASSED for resource: /Dockerfile.bad.RUN
+	File: /Dockerfile.bad:2-3
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-pip-secure
+Check: CKV2_DOCKER_4: "Ensure that certificate validation isn't disabled with the pip '--trusted-host' option"
+	PASSED for resource: /Dockerfile.bad.RUN
+	File: /Dockerfile.bad:6-6
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-pip-secure
+Check: CKV2_DOCKER_8: "Ensure that packages with untrusted or missing signatures are not used by apt-get via the '--allow-unauthenticated' option"
+	PASSED for resource: /Dockerfile.good.RUN
+	File: /Dockerfile.good:3-4
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-apt-authenticated
+Check: CKV2_DOCKER_8: "Ensure that packages with untrusted or missing signatures are not used by apt-get via the '--allow-unauthenticated' option"
+	PASSED for resource: /Dockerfile.good.RUN
+	File: /Dockerfile.good:9-10
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-apt-authenticated
+Check: CKV2_DOCKER_8: "Ensure that packages with untrusted or missing signatures are not used by apt-get via the '--allow-unauthenticated' option"
+	PASSED for resource: /Dockerfile.bad.RUN
+	File: /Dockerfile.bad:2-3
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-apt-authenticated
+Check: CKV2_DOCKER_8: "Ensure that packages with untrusted or missing signatures are not used by apt-get via the '--allow-unauthenticated' option"
+	PASSED for resource: /Dockerfile.bad.RUN
+	File: /Dockerfile.bad:6-6
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-apt-authenticated
+Check: CKV2_DOCKER_9: "Ensure that packages with untrusted or missing GPG signatures are not used by dnf, tdnf, or yum via the '--nogpgcheck' option"
+	PASSED for resource: /Dockerfile.good.RUN
+	File: /Dockerfile.good:3-4
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-yum-signed
+Check: CKV2_DOCKER_9: "Ensure that packages with untrusted or missing GPG signatures are not used by dnf, tdnf, or yum via the '--nogpgcheck' option"
+	PASSED for resource: /Dockerfile.good.RUN
+	File: /Dockerfile.good:9-10
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-yum-signed
+Check: CKV2_DOCKER_9: "Ensure that packages with untrusted or missing GPG signatures are not used by dnf, tdnf, or yum via the '--nogpgcheck' option"
+	PASSED for resource: /Dockerfile.bad.RUN
+	File: /Dockerfile.bad:2-3
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-yum-signed
+Check: CKV2_DOCKER_9: "Ensure that packages with untrusted or missing GPG signatures are not used by dnf, tdnf, or yum via the '--nogpgcheck' option"
+	PASSED for resource: /Dockerfile.bad.RUN
+	File: /Dockerfile.bad:6-6
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-yum-signed
+Check: CKV2_DOCKER_13: "Ensure that certificate validation isn't disabled for npm or yarn by setting the option strict-ssl to false"
+	PASSED for resource: /Dockerfile.good.RUN
+	File: /Dockerfile.good:3-4
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-npm-strict-ssl2
+Check: CKV2_DOCKER_13: "Ensure that certificate validation isn't disabled for npm or yarn by setting the option strict-ssl to false"
+	PASSED for resource: /Dockerfile.good.RUN
+	File: /Dockerfile.good:9-10
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-npm-strict-ssl2
+Check: CKV2_DOCKER_13: "Ensure that certificate validation isn't disabled for npm or yarn by setting the option strict-ssl to false"
+	PASSED for resource: /Dockerfile.bad.RUN
+	File: /Dockerfile.bad:2-3
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-npm-strict-ssl2
+Check: CKV2_DOCKER_13: "Ensure that certificate validation isn't disabled for npm or yarn by setting the option strict-ssl to false"
+	PASSED for resource: /Dockerfile.bad.RUN
+	File: /Dockerfile.bad:6-6
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-docker-npm-strict-ssl2
+Check: CKV_DOCKER_7: "Ensure the base image uses a non latest version tag"
+	FAILED for resource: /Dockerfile.bad.FROM
+	File: /Dockerfile.bad:1-1
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-the-base-image-uses-a-non-latest-version-tag
+
+		1 | FROM ubuntu:latest
+
+Check: CKV_DOCKER_2: "Ensure that HEALTHCHECK instructions have been added to container images"
+	FAILED for resource: /Dockerfile.bad.
+	File: /Dockerfile.bad:1-8
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-that-healthcheck-instructions-have-been-added-to-container-images
+
+		1 | FROM ubuntu:latest
+		2 | RUN apt-get update && \
+		3 |     apt-get install -y curl wget python3 python3-pip
+		4 | WORKDIR /app
+		5 | COPY . .
+		6 | RUN pip3 install -r requirements.txt
+		7 | EXPOSE 5000
+		8 | CMD ["python3", "app.py"]
+Check: CKV_DOCKER_3: "Ensure that a user for the container has been created"
+	FAILED for resource: /Dockerfile.bad.
+	File: /Dockerfile.bad:1-8
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-that-a-user-for-the-container-has-been-created
+
+		1 | FROM ubuntu:latest
+		2 | RUN apt-get update && \
+		3 |     apt-get install -y curl wget python3 python3-pip
+		4 | WORKDIR /app
+		5 | COPY . .
+		6 | RUN pip3 install -r requirements.txt
+		7 | EXPOSE 5000
+		8 | CMD ["python3", "app.py"]
+2026-11-25T06:30:13.3715194Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-11-25T06:30:13.3750034Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-25T06:30:13.4040030Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-25T06:30:13.4076363Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-11-25T06:30:13.4445186Z Cleaning up orphan processes
+2026-11-25T06:30:13.4740113Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, github/codeql-action/upload-sarif@v3. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

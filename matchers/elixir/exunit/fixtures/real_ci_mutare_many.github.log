@@ -1,0 +1,703 @@
+﻿2026-12-24T07:23:51.8450314Z Current runner version: '2.338.2'
+2026-12-24T07:23:51.8473108Z ##[group]Runner Image Provisioner
+2026-12-24T07:23:51.8474006Z Hosted Compute Agent
+2026-12-24T07:23:51.8474638Z Version: 20261111.635
+2026-12-24T07:23:51.8475173Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-24T07:23:51.8475855Z Build Date: 2026-11-11T01:49:01Z
+2026-12-24T07:23:51.8476431Z Worker ID: {131f035b-ce89-4a8e-970e-10231828a132}
+2026-12-24T07:23:51.8477006Z Region: westus2
+2026-12-24T07:24:50.5200823Z ##[group]Run mix test
+2026-12-24T07:24:50.5201042Z [36;1mmix test[0m
+2026-12-24T07:24:50.5240246Z shell: /usr/bin/bash -e {0}
+2026-12-24T07:24:50.5240476Z env:
+2026-12-24T07:24:50.5240640Z   MIX_ENV: test
+2026-12-24T07:24:50.5240830Z   MIX_LOCKFILE: mix-ecto-main.lock
+2026-12-24T07:24:50.5241043Z   ECTO_REQUIREMENT: 
+2026-12-24T07:24:50.5241222Z   ECTO_SQL_REQUIREMENT: 
+2026-12-24T07:24:50.5241430Z   ECTO_SQLITE3_REQUIREMENT: ~> 0.24.0
+2026-12-24T07:24:50.5241661Z   ECTO_GIT_BRANCH: master
+2026-12-24T07:24:50.5241849Z   MUTARE_TEST_POSTGRES: 1
+2026-12-24T07:24:50.5242028Z   PGHOST: localhost
+2026-12-24T07:24:50.5242201Z   PGPORT: 5432
+2026-12-24T07:24:50.5242364Z   PGUSER: postgres
+2026-12-24T07:24:50.5242532Z   PGPASSWORD: postgres
+2026-12-24T07:24:50.5242714Z   PGDATABASE: mutare_ecto_test
+2026-12-24T07:24:50.5242965Z   INSTALL_DIR_FOR_OTP: /home/runner/work/_temp/.setup-beam/otp
+2026-12-24T07:24:50.5243300Z   INSTALL_DIR_FOR_ELIXIR: /home/runner/work/_temp/.setup-beam/elixir
+2026-12-24T07:24:50.5243818Z ##[endgroup]
+2026-12-24T07:24:51.1485209Z Running ExUnit with seed: 124128, max_cases: 8
+2026-12-24T07:24:51.1486028Z 
+2026-12-24T07:25:25.8928900Z .......................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................
+2026-12-24T07:25:25.8931361Z 
+2026-12-24T07:25:25.8938498Z   1) test audit: repeated and association join delivery matches native SQL and rows (Mutare.Ecto.SemanticTest.SQLite)
+2026-12-24T07:25:25.8960480Z ##[error]     test/mutare/ecto/semantic_test.exs:14
+2026-12-24T07:25:25.8968220Z      match (=) failed
+2026-12-24T07:25:25.8968564Z      code:  assert {:runs, _, _} = native_outcome = outcome(repo, 0, &native.q/0)
+2026-12-24T07:25:25.8968897Z      left:  {:runs, _, _} = native_outcome
+2026-12-24T07:25:25.8969137Z      right: {:breaks, :plan}
+2026-12-24T07:25:25.8969350Z      stacktrace:
+2026-12-24T07:25:25.8969709Z        (mutare_ecto 0.4.3) test/support/semantic_harness.ex:54: Mutare.Ecto.SemanticHarness.assert_delivery/5
+2026-12-24T07:25:25.8970444Z        test/mutare/ecto/semantic_test.exs:14: anonymous fn/2 in Mutare.Ecto.SemanticTest.SQLite."test audit: repeated and association join delivery matches native SQL and rows"/1
+2026-12-24T07:25:25.8971060Z        (elixir 1.19.7) lib/enum.ex:2520: Enum."-reduce/3-lists^foldl/2-0-"/3
+2026-12-24T07:25:25.8971373Z        test/mutare/ecto/semantic_test.exs:14: (test)
+2026-12-24T07:25:25.8971540Z 
+2026-12-24T07:25:27.2301889Z .............
+2026-12-24T07:25:27.2302307Z 
+2026-12-24T07:25:27.2304205Z   2) test binding-reorder — swap two author-written binding refs (in place) swapping the two bindings reverses which self-join pairs match (Mutare.Ecto.SemanticTest.SQLite)
+2026-12-24T07:25:27.2306140Z ##[error]     test/mutare/ecto/semantic_test.exs:14
+2026-12-24T07:25:27.2307562Z      ** (FunctionClauseError) no function clause matching in anonymous fn/1 in Ecto.Adapters.SQLite3.Connection.join/2
+2026-12-24T07:25:27.2308039Z 
+2026-12-24T07:25:27.2308874Z      The following arguments were given to anonymous fn/1 in Ecto.Adapters.SQLite3.Connection.join/2:
+2026-12-24T07:25:27.2309328Z 
+2026-12-24T07:25:27.2309521Z          # 1
+2026-12-24T07:25:27.2310468Z          %Ecto.Query.JoinExpr{qual: :inner, source: {"posts", MyApp.Post}, on: %Ecto.Query.BooleanExpr{op: :and, expr: {:<, [], [{{:., [], [{:&, [], [0]}, :id]}, [], []}, {{:., [], [{:&, [], [1]}, :id]}, [], []}]}, file: "nofile", line: 42, params: nil, subqueries: []}, file: "nofile", line: 20, assoc: nil, as: nil, ix: 1, prefix: nil, params: nil, hints: []}
+2026-12-24T07:25:27.2311326Z 
+2026-12-24T07:25:27.2311621Z      code: use Mutare.Ecto.SemanticCases, repo: MyApp.Repo
+2026-12-24T07:25:27.2312004Z      stacktrace:
+2026-12-24T07:25:27.2312596Z        (ecto_sqlite3 0.24.1) lib/ecto/adapters/sqlite3/connection.ex:907: anonymous fn/1 in Ecto.Adapters.SQLite3.Connection.join/2
+2026-12-24T07:25:27.2313813Z        (elixir 1.19.7) lib/enum.ex:1688: Enum."-map/2-lists^map/1-1-"/2
+2026-12-24T07:25:27.2314763Z        (ecto_sqlite3 0.24.1) lib/ecto/adapters/sqlite3/connection.ex:180: Ecto.Adapters.SQLite3.Connection.all/2
+2026-12-24T07:25:27.2315826Z        (ecto_sqlite3 0.24.1) lib/ecto/adapters/sqlite3.ex:251: Ecto.Adapters.SQLite3.prepare/2
+2026-12-24T07:25:27.2316713Z        (ecto 3.15.0) lib/ecto/query/planner.ex:222: Ecto.Query.Planner.query_without_cache/4
+2026-12-24T07:25:27.2317842Z        (ecto 3.15.0) lib/ecto/query/planner.ex:190: Ecto.Query.Planner.query_prepare/6
+2026-12-24T07:25:27.2318726Z        (ecto 3.15.0) lib/ecto/query/planner.ex:163: Ecto.Query.Planner.query_with_cache/8
+2026-12-24T07:25:27.2319986Z        (ecto 3.15.0) lib/ecto/repo/queryable.ex:227: Ecto.Repo.Queryable.execute/4
+2026-12-24T07:25:27.2320784Z        (ecto 3.15.0) lib/ecto/repo/queryable.ex:19: Ecto.Repo.Queryable.all/3
+2026-12-24T07:25:27.2321511Z        (mutare 0.6.1) lib/mutare/test.ex:399: Mutare.Test.with_active_mutant/2
+2026-12-24T07:25:27.2322257Z        (mutare 0.6.1) lib/mutare/test.ex:423: Mutare.Test.observe_mutant/3
+2026-12-24T07:25:27.2323092Z        test/support/semantic_cases.ex:651: Mutare.Ecto.SemanticTest.SQLite.observe_ids/3
+2026-12-24T07:25:27.2324028Z        test/mutare/ecto/semantic_test.exs:14: (test)
+2026-12-24T07:25:27.2324504Z 
+2026-12-24T07:25:27.3840394Z ..
+2026-12-24T07:25:27.3841099Z 
+2026-12-24T07:25:27.3842860Z   3) test Regression — multi-condition join `on:` keeps a green baseline (BUG-multi-condition-join-on) an `assoc` join with an explicit `on:` — the baseline builds and runs (Mutare.Ecto.SemanticTest.SQLite)
+2026-12-24T07:25:27.3845710Z ##[error]     test/mutare/ecto/semantic_test.exs:14
+2026-12-24T07:25:27.3847426Z      ** (FunctionClauseError) no function clause matching in anonymous fn/1 in Ecto.Adapters.SQLite3.Connection.join/2
+2026-12-24T07:25:27.3848039Z 
+2026-12-24T07:25:27.3848492Z      The following arguments were given to anonymous fn/1 in Ecto.Adapters.SQLite3.Connection.join/2:
+2026-12-24T07:25:27.3849057Z 
+2026-12-24T07:25:27.3849289Z          # 1
+2026-12-24T07:25:27.3850817Z          %Ecto.Query.JoinExpr{qual: :inner, source: {"posts", MyApp.Post}, on: %Ecto.Query.BooleanExpr{op: :and, expr: {:and, [], [{:==, [], [{{:., [], [{:&, [], [1]}, :user_id]}, [], []}, {{:., [], [{:&, [], [0]}, :id]}, [], []}]}, {:==, [], [{{:., [], [{:&, [], [1]}, :published]}, [], []}, 1]}]}, file: "lib/ecto/association.ex", line: 864, params: nil, subqueries: []}, file: "lib/ecto/association.ex", line: 864, assoc: nil, as: nil, ix: 1, prefix: nil, params: nil, hints: []}
+2026-12-24T07:25:27.3852363Z 
+2026-12-24T07:25:27.3852691Z      code: use Mutare.Ecto.SemanticCases, repo: MyApp.Repo
+2026-12-24T07:25:27.3853202Z      stacktrace:
+2026-12-24T07:25:27.3854076Z        (ecto_sqlite3 0.24.1) lib/ecto/adapters/sqlite3/connection.ex:907: anonymous fn/1 in Ecto.Adapters.SQLite3.Connection.join/2
+2026-12-24T07:25:27.3854913Z        (elixir 1.19.7) lib/enum.ex:1688: Enum."-map/2-lists^map/1-1-"/2
+2026-12-24T07:25:27.3855678Z        (ecto_sqlite3 0.24.1) lib/ecto/adapters/sqlite3/connection.ex:180: Ecto.Adapters.SQLite3.Connection.all/2
+2026-12-24T07:25:27.3857004Z        (ecto_sqlite3 0.24.1) lib/ecto/adapters/sqlite3.ex:251: Ecto.Adapters.SQLite3.prepare/2
+2026-12-24T07:25:27.3857813Z        (ecto 3.15.0) lib/ecto/query/planner.ex:222: Ecto.Query.Planner.query_without_cache/4
+2026-12-24T07:25:27.3858540Z        (ecto 3.15.0) lib/ecto/query/planner.ex:190: Ecto.Query.Planner.query_prepare/6
+2026-12-24T07:25:27.3859256Z        (ecto 3.15.0) lib/ecto/query/planner.ex:163: Ecto.Query.Planner.query_with_cache/8
+2026-12-24T07:25:27.3859972Z        (ecto 3.15.0) lib/ecto/repo/queryable.ex:227: Ecto.Repo.Queryable.execute/4
+2026-12-24T07:25:27.3860648Z        (ecto 3.15.0) lib/ecto/repo/queryable.ex:19: Ecto.Repo.Queryable.all/3
+2026-12-24T07:25:27.3861298Z        (mutare 0.6.1) lib/mutare/test.ex:399: Mutare.Test.with_active_mutant/2
+2026-12-24T07:25:27.3861991Z        test/support/semantic_cases.ex:643: Mutare.Ecto.SemanticTest.SQLite.ids/2
+2026-12-24T07:25:27.3862599Z        test/mutare/ecto/semantic_test.exs:14: (test)
+2026-12-24T07:25:27.3862967Z 
+2026-12-24T07:25:28.1902265Z ...............
+2026-12-24T07:25:28.1902732Z 
+2026-12-24T07:25:28.1904589Z   4) test Regression — explicit `...` in a source rebind (baseline correctness) the baseline filters the binding the source `...` selects, not position 0 (Mutare.Ecto.SemanticTest.SQLite)
+2026-12-24T07:25:28.1906499Z ##[error]     test/mutare/ecto/semantic_test.exs:14
+2026-12-24T07:25:28.1907839Z      ** (FunctionClauseError) no function clause matching in anonymous fn/1 in Ecto.Adapters.SQLite3.Connection.join/2
+2026-12-24T07:25:28.1908702Z 
+2026-12-24T07:25:28.1909064Z      The following arguments were given to anonymous fn/1 in Ecto.Adapters.SQLite3.Connection.join/2:
+2026-12-24T07:25:28.1909472Z 
+2026-12-24T07:25:28.1909673Z          # 1
+2026-12-24T07:25:28.1910729Z          %Ecto.Query.JoinExpr{qual: :inner, source: {"users", MyApp.User}, on: %Ecto.Query.BooleanExpr{op: :and, expr: {:==, [], [{{:., [], [{:&, [], [1]}, :id]}, [], []}, {:+, [], [{{:., [], [{:&, [], [0]}, :id]}, [], []}, 1]}]}, file: "test/support/semantic_cases.ex", line: 2951, params: nil, subqueries: []}, file: "test/support/semantic_cases.ex", line: 2951, assoc: nil, as: nil, ix: 1, prefix: nil, params: nil, hints: []}
+2026-12-24T07:25:28.1911845Z 
+2026-12-24T07:25:28.1912109Z      code: use Mutare.Ecto.SemanticCases, repo: MyApp.Repo
+2026-12-24T07:25:28.1912509Z      stacktrace:
+2026-12-24T07:25:28.1913043Z        (ecto_sqlite3 0.24.1) lib/ecto/adapters/sqlite3/connection.ex:907: anonymous fn/1 in Ecto.Adapters.SQLite3.Connection.join/2
+2026-12-24T07:25:28.1913825Z        (elixir 1.19.7) lib/enum.ex:1688: Enum."-map/2-lists^map/1-1-"/2
+2026-12-24T07:25:28.1914734Z        (ecto_sqlite3 0.24.1) lib/ecto/adapters/sqlite3/connection.ex:180: Ecto.Adapters.SQLite3.Connection.all/2
+2026-12-24T07:25:28.1915501Z        (ecto_sqlite3 0.24.1) lib/ecto/adapters/sqlite3.ex:251: Ecto.Adapters.SQLite3.prepare/2
+2026-12-24T07:25:28.1915952Z        (ecto 3.15.0) lib/ecto/query/planner.ex:222: Ecto.Query.Planner.query_without_cache/4
+2026-12-24T07:25:28.1916368Z        (ecto 3.15.0) lib/ecto/query/planner.ex:190: Ecto.Query.Planner.query_prepare/6
+2026-12-24T07:25:28.1916991Z        (ecto 3.15.0) lib/ecto/query/planner.ex:163: Ecto.Query.Planner.query_with_cache/8
+2026-12-24T07:25:28.1917603Z        (ecto 3.15.0) lib/ecto/repo/queryable.ex:227: Ecto.Repo.Queryable.execute/4
+2026-12-24T07:25:28.1918191Z        (ecto 3.15.0) lib/ecto/repo/queryable.ex:19: Ecto.Repo.Queryable.all/3
+2026-12-24T07:25:28.1918668Z        test/mutare/ecto/semantic_test.exs:14: (test)
+2026-12-24T07:25:28.1918925Z 
+2026-12-24T07:25:28.2239668Z 
+2026-12-24T07:25:28.2240133Z 
+2026-12-24T07:25:28.2242306Z   5) test JoinType — left → inner (whole-`from`, narrowing) the inner-join mutant drops the orphan row the left join keeps (Mutare.Ecto.SemanticTest.SQLite)
+2026-12-24T07:25:28.2245039Z ##[error]     test/mutare/ecto/semantic_test.exs:14
+2026-12-24T07:25:28.2269605Z      ** (FunctionClauseError) no function clause matching in anonymous fn/1 in Ecto.Adapters.SQLite3.Connection.join/2
+2026-12-24T07:25:28.2270816Z 
+2026-12-24T07:25:28.2271433Z      The following arguments were given to anonymous fn/1 in Ecto.Adapters.SQLite3.Connection.join/2:
+2026-12-24T07:25:28.2272132Z 
+2026-12-24T07:25:28.2272413Z          # 1
+2026-12-24T07:25:28.2273383Z          %Ecto.Query.JoinExpr{qual: :left, source: {"users", MyApp.User}, on: %Ecto.Query.BooleanExpr{op: :and, expr: {:==, [], [{{:., [], [{:&, [], [1]}, :id]}, [], []}, {{:., [], [{:&, [], [0]}, :user_id]}, [], []}]}, file: "nofile", line: 61, params: nil, subqueries: []}, file: "nofile", line: 39, assoc: nil, as: nil, ix: 1, prefix: nil, params: nil, hints: []}
+2026-12-24T07:25:28.2274796Z 
+2026-12-24T07:25:28.2275029Z      code: use Mutare.Ecto.SemanticCases, repo: MyApp.Repo
+2026-12-24T07:25:28.2275434Z      stacktrace:
+2026-12-24T07:25:28.2275925Z        (ecto_sqlite3 0.24.1) lib/ecto/adapters/sqlite3/connection.ex:907: anonymous fn/1 in Ecto.Adapters.SQLite3.Connection.join/2
+2026-12-24T07:25:28.2276428Z        (elixir 1.19.7) lib/enum.ex:1688: Enum."-map/2-lists^map/1-1-"/2
+2026-12-24T07:25:28.2276868Z        (ecto_sqlite3 0.24.1) lib/ecto/adapters/sqlite3/connection.ex:180: Ecto.Adapters.SQLite3.Connection.all/2
+2026-12-24T07:25:28.2277365Z        (ecto_sqlite3 0.24.1) lib/ecto/adapters/sqlite3.ex:251: Ecto.Adapters.SQLite3.prepare/2
+2026-12-24T07:25:28.2277822Z        (ecto 3.15.0) lib/ecto/query/planner.ex:222: Ecto.Query.Planner.query_without_cache/4
+2026-12-24T07:25:28.2278227Z        (ecto 3.15.0) lib/ecto/query/planner.ex:190: Ecto.Query.Planner.query_prepare/6
+2026-12-24T07:25:28.2278816Z        (ecto 3.15.0) lib/ecto/query/planner.ex:163: Ecto.Query.Planner.query_with_cache/8
+2026-12-24T07:25:28.2279210Z        (ecto 3.15.0) lib/ecto/repo/queryable.ex:227: Ecto.Repo.Queryable.execute/4
+2026-12-24T07:25:28.2279574Z        (ecto 3.15.0) lib/ecto/repo/queryable.ex:19: Ecto.Repo.Queryable.all/3
+2026-12-24T07:25:28.2279929Z        (mutare 0.6.1) lib/mutare/test.ex:399: Mutare.Test.with_active_mutant/2
+2026-12-24T07:25:28.2280289Z        (mutare 0.6.1) lib/mutare/test.ex:423: Mutare.Test.observe_mutant/3
+2026-12-24T07:25:28.2280684Z        test/support/semantic_cases.ex:651: Mutare.Ecto.SemanticTest.SQLite.observe_ids/3
+2026-12-24T07:25:28.2281046Z        test/mutare/ecto/semantic_test.exs:14: (test)
+2026-12-24T07:25:28.2281209Z 
+2026-12-24T07:25:28.5142842Z .....
+2026-12-24T07:25:28.5143262Z 
+2026-12-24T07:25:28.5145456Z   6) test Regression — named source rebind + positional join (baseline correctness) the baseline reproduces the source query, not a join-at-position-0 corruption (Mutare.Ecto.SemanticTest.SQLite)
+2026-12-24T07:25:28.5148457Z ##[error]     test/mutare/ecto/semantic_test.exs:14
+2026-12-24T07:25:28.5173254Z      ** (FunctionClauseError) no function clause matching in anonymous fn/1 in Ecto.Adapters.SQLite3.Connection.join/2
+2026-12-24T07:25:28.5174176Z 
+2026-12-24T07:25:28.5174594Z      The following arguments were given to anonymous fn/1 in Ecto.Adapters.SQLite3.Connection.join/2:
+2026-12-24T07:25:28.5175104Z 
+2026-12-24T07:25:28.5175273Z          # 1
+2026-12-24T07:25:28.5176849Z          %Ecto.Query.JoinExpr{qual: :inner, source: {"users", MyApp.User}, on: %Ecto.Query.BooleanExpr{op: :and, expr: {:!=, [], [{{:., [], [{:&, [], [1]}, :id]}, [], []}, {{:., [], [{:&, [], [0]}, :id]}, [], []}]}, file: "test/support/semantic_cases.ex", line: 2900, params: nil, subqueries: []}, file: "test/support/semantic_cases.ex", line: 2900, assoc: nil, as: nil, ix: 1, prefix: nil, params: nil, hints: []}
+2026-12-24T07:25:28.5178324Z 
+2026-12-24T07:25:28.5178540Z      code: use Mutare.Ecto.SemanticCases, repo: MyApp.Repo
+2026-12-24T07:25:28.5178939Z      stacktrace:
+2026-12-24T07:25:28.5179567Z        (ecto_sqlite3 0.24.1) lib/ecto/adapters/sqlite3/connection.ex:907: anonymous fn/1 in Ecto.Adapters.SQLite3.Connection.join/2
+2026-12-24T07:25:28.5180386Z        (elixir 1.19.7) lib/enum.ex:1688: Enum."-map/2-lists^map/1-1-"/2
+2026-12-24T07:25:28.5181115Z        (ecto_sqlite3 0.24.1) lib/ecto/adapters/sqlite3/connection.ex:180: Ecto.Adapters.SQLite3.Connection.all/2
+2026-12-24T07:25:28.5182353Z        (ecto_sqlite3 0.24.1) lib/ecto/adapters/sqlite3.ex:251: Ecto.Adapters.SQLite3.prepare/2
+2026-12-24T07:25:28.5183068Z        (ecto 3.15.0) lib/ecto/query/planner.ex:222: Ecto.Query.Planner.query_without_cache/4
+2026-12-24T07:25:28.5183860Z        (ecto 3.15.0) lib/ecto/query/planner.ex:190: Ecto.Query.Planner.query_prepare/6
+2026-12-24T07:25:28.5184460Z        (ecto 3.15.0) lib/ecto/query/planner.ex:163: Ecto.Query.Planner.query_with_cache/8
+2026-12-24T07:25:28.5185095Z        (ecto 3.15.0) lib/ecto/repo/queryable.ex:227: Ecto.Repo.Queryable.execute/4
+2026-12-24T07:25:28.5185710Z        (ecto 3.15.0) lib/ecto/repo/queryable.ex:19: Ecto.Repo.Queryable.all/3
+2026-12-24T07:25:28.5186248Z        test/mutare/ecto/semantic_test.exs:14: (test)
+2026-12-24T07:25:28.5186502Z 
+2026-12-24T07:25:28.5590413Z .
+2026-12-24T07:25:28.5590870Z 
+2026-12-24T07:25:28.5593049Z   7) test Regression — a join written without `in` holds its binding position (baseline correctness) the baseline filters the named join, and its mutant is live (Mutare.Ecto.SemanticTest.SQLite)
+2026-12-24T07:25:28.5595143Z ##[error]     test/mutare/ecto/semantic_test.exs:14
+2026-12-24T07:25:28.5596666Z      ** (FunctionClauseError) no function clause matching in anonymous fn/1 in Ecto.Adapters.SQLite3.Connection.join/2
+2026-12-24T07:25:28.5597151Z 
+2026-12-24T07:25:28.5597507Z      The following arguments were given to anonymous fn/1 in Ecto.Adapters.SQLite3.Connection.join/2:
+2026-12-24T07:25:28.5597925Z 
+2026-12-24T07:25:28.5598468Z          # 1
+2026-12-24T07:25:28.5599793Z          %Ecto.Query.JoinExpr{qual: :inner, source: {"posts", MyApp.Post}, on: %Ecto.Query.BooleanExpr{op: :and, expr: {:==, [], [{{:., [], [{:&, [], [1]}, :user_id]}, [], []}, {{:., [], [{:&, [], [0]}, :id]}, [], []}]}, file: "lib/ecto/association.ex", line: 864, params: nil, subqueries: []}, file: "lib/ecto/association.ex", line: 864, assoc: nil, as: nil, ix: 1, prefix: nil, params: nil, hints: []}
+2026-12-24T07:25:28.5601068Z 
+2026-12-24T07:25:28.5601288Z      code: use Mutare.Ecto.SemanticCases, repo: MyApp.Repo
+2026-12-24T07:25:28.5601712Z      stacktrace:
+2026-12-24T07:25:28.5602323Z        (ecto_sqlite3 0.24.1) lib/ecto/adapters/sqlite3/connection.ex:907: anonymous fn/1 in Ecto.Adapters.SQLite3.Connection.join/2
+2026-12-24T07:25:28.5603143Z        (elixir 1.19.7) lib/enum.ex:1688: Enum."-map/2-lists^map/1-1-"/2
+2026-12-24T07:25:28.5603953Z        (ecto_sqlite3 0.24.1) lib/ecto/adapters/sqlite3/connection.ex:180: Ecto.Adapters.SQLite3.Connection.all/2
+2026-12-24T07:25:28.5604483Z        (ecto_sqlite3 0.24.1) lib/ecto/adapters/sqlite3.ex:251: Ecto.Adapters.SQLite3.prepare/2
+2026-12-24T07:25:28.5604934Z        (ecto 3.15.0) lib/ecto/query/planner.ex:222: Ecto.Query.Planner.query_without_cache/4
+2026-12-24T07:25:28.5605350Z        (ecto 3.15.0) lib/ecto/query/planner.ex:190: Ecto.Query.Planner.query_prepare/6
+2026-12-24T07:25:28.5605748Z        (ecto 3.15.0) lib/ecto/query/planner.ex:163: Ecto.Query.Planner.query_with_cache/8
+2026-12-24T07:25:28.5606150Z        (ecto 3.15.0) lib/ecto/repo/queryable.ex:227: Ecto.Repo.Queryable.execute/4
+2026-12-24T07:25:28.5606511Z        (ecto 3.15.0) lib/ecto/repo/queryable.ex:19: Ecto.Repo.Queryable.all/3
+2026-12-24T07:25:28.5606869Z        (mutare 0.6.1) lib/mutare/test.ex:399: Mutare.Test.with_active_mutant/2
+2026-12-24T07:25:28.5607219Z        (mutare 0.6.1) lib/mutare/test.ex:423: Mutare.Test.observe_mutant/3
+2026-12-24T07:25:28.5607628Z        test/support/semantic_cases.ex:651: Mutare.Ecto.SemanticTest.SQLite.observe_ids/3
+2026-12-24T07:25:28.5607996Z        test/mutare/ecto/semantic_test.exs:14: (test)
+2026-12-24T07:25:28.5608158Z 
+2026-12-24T07:25:28.6092802Z 
+2026-12-24T07:25:28.6093113Z 
+2026-12-24T07:25:28.6095383Z   8) test Exotic constructs — a CTE interior mutant is live the >= mutant inside the CTE admits the boundary post the > baseline excludes (Mutare.Ecto.SemanticTest.SQLite)
+2026-12-24T07:25:28.6097714Z ##[error]     test/mutare/ecto/semantic_test.exs:14
+2026-12-24T07:25:28.6108879Z      ** (FunctionClauseError) no function clause matching in anonymous fn/1 in Ecto.Adapters.SQLite3.Connection.join/2
+2026-12-24T07:25:28.6109499Z 
+2026-12-24T07:25:28.6109889Z      The following arguments were given to anonymous fn/1 in Ecto.Adapters.SQLite3.Connection.join/2:
+2026-12-24T07:25:28.6110365Z 
+2026-12-24T07:25:28.6110482Z          # 1
+2026-12-24T07:25:28.6111686Z          %Ecto.Query.JoinExpr{qual: :inner, source: {"popular", nil}, on: %Ecto.Query.BooleanExpr{op: :and, expr: {:==, [], [{{:., [], [{:&, [], [1]}, :id]}, [], []}, {{:., [], [{:&, [], [0]}, :id]}, [], []}]}, file: "nofile", line: 140, params: nil, subqueries: []}, file: "nofile", line: 119, assoc: nil, as: nil, ix: 1, prefix: nil, params: nil, hints: []}
+2026-12-24T07:25:28.6112834Z 
+2026-12-24T07:25:28.6112982Z      code: use Mutare.Ecto.SemanticCases, repo: MyApp.Repo
+2026-12-24T07:25:28.6113247Z      stacktrace:
+2026-12-24T07:25:28.6113848Z        (ecto_sqlite3 0.24.1) lib/ecto/adapters/sqlite3/connection.ex:907: anonymous fn/1 in Ecto.Adapters.SQLite3.Connection.join/2
+2026-12-24T07:25:28.6114615Z        (elixir 1.19.7) lib/enum.ex:1688: Enum."-map/2-lists^map/1-1-"/2
+2026-12-24T07:25:28.6115291Z        (ecto_sqlite3 0.24.1) lib/ecto/adapters/sqlite3/connection.ex:180: Ecto.Adapters.SQLite3.Connection.all/2
+2026-12-24T07:25:28.6116065Z        (ecto_sqlite3 0.24.1) lib/ecto/adapters/sqlite3.ex:251: Ecto.Adapters.SQLite3.prepare/2
+2026-12-24T07:25:28.6116697Z        (ecto 3.15.0) lib/ecto/query/planner.ex:222: Ecto.Query.Planner.query_without_cache/4
+2026-12-24T07:25:28.6117263Z        (ecto 3.15.0) lib/ecto/query/planner.ex:190: Ecto.Query.Planner.query_prepare/6
+2026-12-24T07:25:28.6117683Z        (ecto 3.15.0) lib/ecto/query/planner.ex:163: Ecto.Query.Planner.query_with_cache/8
+2026-12-24T07:25:28.6118106Z        (ecto 3.15.0) lib/ecto/repo/queryable.ex:227: Ecto.Repo.Queryable.execute/4
+2026-12-24T07:25:28.6118470Z        (ecto 3.15.0) lib/ecto/repo/queryable.ex:19: Ecto.Repo.Queryable.all/3
+2026-12-24T07:25:28.6118832Z        (mutare 0.6.1) lib/mutare/test.ex:399: Mutare.Test.with_active_mutant/2
+2026-12-24T07:25:28.6119178Z        (mutare 0.6.1) lib/mutare/test.ex:423: Mutare.Test.observe_mutant/3
+2026-12-24T07:25:28.6119587Z        test/support/semantic_cases.ex:651: Mutare.Ecto.SemanticTest.SQLite.observe_ids/3
+2026-12-24T07:25:28.6119978Z        test/mutare/ecto/semantic_test.exs:14: (test)
+2026-12-24T07:25:28.6120144Z 
+2026-12-24T07:25:28.8039796Z ...
+2026-12-24T07:25:28.8040236Z 
+2026-12-24T07:25:28.8042027Z   9) test Island sub-contract — a core mutant of a pin interior (dynamic-injected) an unnamed standalone join's root-pin on: carries a live inline-dynamic mutant (Mutare.Ecto.SemanticTest.SQLite)
+2026-12-24T07:25:28.8044725Z ##[error]     test/mutare/ecto/semantic_test.exs:14
+2026-12-24T07:25:28.8046208Z      ** (FunctionClauseError) no function clause matching in anonymous fn/1 in Ecto.Adapters.SQLite3.Connection.join/2
+2026-12-24T07:25:28.8046690Z 
+2026-12-24T07:25:28.8047060Z      The following arguments were given to anonymous fn/1 in Ecto.Adapters.SQLite3.Connection.join/2:
+2026-12-24T07:25:28.8047479Z 
+2026-12-24T07:25:28.8047685Z          # 1
+2026-12-24T07:25:28.8049096Z          %Ecto.Query.JoinExpr{qual: :inner, source: %Ecto.SubQuery{query: #Ecto.Query<from p0 in MyApp.Post, select: %{user_id: p0.user_id, views: p0.views}>, params: [], select: {:map, [user_id: {:value, :integer}, views: {:value, :integer}]}, cache: [:all, {:from, {"posts", MyApp.Post, 70898034, nil}, []}, {:select, {:%{}, [], [user_id: {{:., [], [{:&, [], [0]}, :user_id]}, [], []}, views: {{:., [], [{:&, [], [0]}, :views]}, [], []}]}}]}, on: %Ecto.Query.BooleanExpr{op: :and, expr: {:and, [], [{:==, [], [{{:., [], [{:&, [], [1]}, :user_id]}, [], []}, {{:., [], [{:&, [], [0]}, :id]}, [], []}]}, {:>, [], [{{:., [], [...]}, ...}, ...]}]}, ...}, ...}
+2026-12-24T07:25:28.8050492Z 
+2026-12-24T07:25:28.8050757Z      code: use Mutare.Ecto.SemanticCases, repo: MyApp.Repo
+2026-12-24T07:25:28.8051148Z      stacktrace:
+2026-12-24T07:25:28.8052003Z        (ecto_sqlite3 0.24.1) lib/ecto/adapters/sqlite3/connection.ex:907: anonymous fn/1 in Ecto.Adapters.SQLite3.Connection.join/2
+2026-12-24T07:25:28.8052644Z        (elixir 1.19.7) lib/enum.ex:1688: Enum."-map/2-lists^map/1-1-"/2
+2026-12-24T07:25:28.8053220Z        (ecto_sqlite3 0.24.1) lib/ecto/adapters/sqlite3/connection.ex:180: Ecto.Adapters.SQLite3.Connection.all/2
+2026-12-24T07:25:28.8054197Z        (ecto_sqlite3 0.24.1) lib/ecto/adapters/sqlite3.ex:251: Ecto.Adapters.SQLite3.prepare/2
+2026-12-24T07:25:28.8055115Z        (ecto 3.15.0) lib/ecto/query/planner.ex:222: Ecto.Query.Planner.query_without_cache/4
+2026-12-24T07:25:28.8055755Z        (ecto 3.15.0) lib/ecto/query/planner.ex:190: Ecto.Query.Planner.query_prepare/6
+2026-12-24T07:25:28.8056166Z        (ecto 3.15.0) lib/ecto/query/planner.ex:163: Ecto.Query.Planner.query_with_cache/8
+2026-12-24T07:25:28.8056569Z        (ecto 3.15.0) lib/ecto/repo/queryable.ex:227: Ecto.Repo.Queryable.execute/4
+2026-12-24T07:25:28.8057037Z        (ecto 3.15.0) lib/ecto/repo/queryable.ex:19: Ecto.Repo.Queryable.all/3
+2026-12-24T07:25:28.8057664Z        (mutare 0.6.1) lib/mutare/test.ex:399: Mutare.Test.with_active_mutant/2
+2026-12-24T07:25:28.8058207Z        (mutare 0.6.1) lib/mutare/test.ex:423: Mutare.Test.observe_mutant/3
+2026-12-24T07:25:28.8058811Z        test/support/semantic_cases.ex:651: Mutare.Ecto.SemanticTest.SQLite.observe_ids/3
+2026-12-24T07:25:28.8059365Z        test/mutare/ecto/semantic_test.exs:14: (test)
+2026-12-24T07:25:28.8059619Z 
+2026-12-24T07:25:28.9290819Z ..
+2026-12-24T07:25:28.9291567Z 
+2026-12-24T07:25:28.9292816Z  10) test Join `on:` — a hosted condition of a standalone join (keyword-option weave) the >= mutant of the on-condition admits the boundary post (Mutare.Ecto.SemanticTest.SQLite)
+2026-12-24T07:25:28.9294788Z ##[error]     test/mutare/ecto/semantic_test.exs:14
+2026-12-24T07:25:28.9296353Z      ** (FunctionClauseError) no function clause matching in anonymous fn/1 in Ecto.Adapters.SQLite3.Connection.join/2
+2026-12-24T07:25:28.9296993Z 
+2026-12-24T07:25:28.9297498Z      The following arguments were given to anonymous fn/1 in Ecto.Adapters.SQLite3.Connection.join/2:
+2026-12-24T07:25:28.9297984Z 
+2026-12-24T07:25:28.9298079Z          # 1
+2026-12-24T07:25:28.9298814Z          %Ecto.Query.JoinExpr{qual: :inner, source: {"posts", MyApp.Post}, on: %Ecto.Query.BooleanExpr{op: :and, expr: {:>, [], [{{:., [], [{:&, [], [1]}, :views]}, [], []}, 10]}, file: "nofile", line: 122, params: nil, subqueries: []}, file: "nofile", line: 92, assoc: nil, as: nil, ix: 1, prefix: nil, params: nil, hints: []}
+2026-12-24T07:25:28.9299585Z 
+2026-12-24T07:25:28.9299801Z      code: use Mutare.Ecto.SemanticCases, repo: MyApp.Repo
+2026-12-24T07:25:28.9300314Z      stacktrace:
+2026-12-24T07:25:28.9300853Z        (ecto_sqlite3 0.24.1) lib/ecto/adapters/sqlite3/connection.ex:907: anonymous fn/1 in Ecto.Adapters.SQLite3.Connection.join/2
+2026-12-24T07:25:28.9301456Z        (elixir 1.19.7) lib/enum.ex:1688: Enum."-map/2-lists^map/1-1-"/2
+2026-12-24T07:25:28.9302059Z        (ecto_sqlite3 0.24.1) lib/ecto/adapters/sqlite3/connection.ex:180: Ecto.Adapters.SQLite3.Connection.all/2
+2026-12-24T07:25:28.9317898Z        (ecto_sqlite3 0.24.1) lib/ecto/adapters/sqlite3.ex:251: Ecto.Adapters.SQLite3.prepare/2
+2026-12-24T07:25:28.9318553Z        (ecto 3.15.0) lib/ecto/query/planner.ex:222: Ecto.Query.Planner.query_without_cache/4
+2026-12-24T07:25:28.9319138Z        (ecto 3.15.0) lib/ecto/query/planner.ex:190: Ecto.Query.Planner.query_prepare/6
+2026-12-24T07:25:28.9319624Z        (ecto 3.15.0) lib/ecto/query/planner.ex:163: Ecto.Query.Planner.query_with_cache/8
+2026-12-24T07:25:28.9320052Z        (ecto 3.15.0) lib/ecto/repo/queryable.ex:227: Ecto.Repo.Queryable.execute/4
+2026-12-24T07:25:28.9320423Z        (ecto 3.15.0) lib/ecto/repo/queryable.ex:19: Ecto.Repo.Queryable.all/3
+2026-12-24T07:25:28.9320798Z        (mutare 0.6.1) lib/mutare/test.ex:399: Mutare.Test.with_active_mutant/2
+2026-12-24T07:25:28.9321178Z        (mutare 0.6.1) lib/mutare/test.ex:423: Mutare.Test.observe_mutant/3
+2026-12-24T07:25:28.9321854Z        test/support/semantic_cases.ex:651: Mutare.Ecto.SemanticTest.SQLite.observe_ids/3
+2026-12-24T07:25:28.9322228Z        test/mutare/ecto/semantic_test.exs:14: (test)
+2026-12-24T07:25:28.9322398Z 
+2026-12-24T07:25:29.0231824Z .
+2026-12-24T07:25:29.0232181Z 
+2026-12-24T07:25:29.0233897Z  11) test Regression — a function-call source rebind (composed query via a call, not a var) the baseline filters the appended join, not a hidden base binding (Mutare.Ecto.SemanticTest.SQLite)
+2026-12-24T07:25:29.0235884Z ##[error]     test/mutare/ecto/semantic_test.exs:14
+2026-12-24T07:25:29.0237257Z      ** (FunctionClauseError) no function clause matching in anonymous fn/1 in Ecto.Adapters.SQLite3.Connection.join/2
+2026-12-24T07:25:29.0237714Z 
+2026-12-24T07:25:29.0238049Z      The following arguments were given to anonymous fn/1 in Ecto.Adapters.SQLite3.Connection.join/2:
+2026-12-24T07:25:29.0238464Z 
+2026-12-24T07:25:29.0238656Z          # 1
+2026-12-24T07:25:29.0239583Z          %Ecto.Query.JoinExpr{qual: :inner, source: {"users", MyApp.User}, on: %Ecto.Query.BooleanExpr{op: :and, expr: {:==, [], [{{:., [], [{:&, [], [1]}, :id]}, [], []}, {:+, [], [{{:., [], [{:&, [], [0]}, :id]}, [], []}, 1]}]}, file: "nofile", line: 158, params: nil, subqueries: []}, file: "nofile", line: 127, assoc: nil, as: nil, ix: 1, prefix: nil, params: nil, hints: []}
+2026-12-24T07:25:29.0240470Z 
+2026-12-24T07:25:29.0240707Z      code: use Mutare.Ecto.SemanticCases, repo: MyApp.Repo
+2026-12-24T07:25:29.0241078Z      stacktrace:
+2026-12-24T07:25:29.0241596Z        (ecto_sqlite3 0.24.1) lib/ecto/adapters/sqlite3/connection.ex:907: anonymous fn/1 in Ecto.Adapters.SQLite3.Connection.join/2
+2026-12-24T07:25:29.0242607Z        (elixir 1.19.7) lib/enum.ex:1688: Enum."-map/2-lists^map/1-1-"/2
+2026-12-24T07:25:29.0243168Z        (ecto_sqlite3 0.24.1) lib/ecto/adapters/sqlite3/connection.ex:180: Ecto.Adapters.SQLite3.Connection.all/2
+2026-12-24T07:25:29.0244004Z        (ecto_sqlite3 0.24.1) lib/ecto/adapters/sqlite3.ex:251: Ecto.Adapters.SQLite3.prepare/2
+2026-12-24T07:25:29.0244918Z        (ecto 3.15.0) lib/ecto/query/planner.ex:222: Ecto.Query.Planner.query_without_cache/4
+2026-12-24T07:25:29.0245555Z        (ecto 3.15.0) lib/ecto/query/planner.ex:190: Ecto.Query.Planner.query_prepare/6
+2026-12-24T07:25:29.0245962Z        (ecto 3.15.0) lib/ecto/query/planner.ex:163: Ecto.Query.Planner.query_with_cache/8
+2026-12-24T07:25:29.0246370Z        (ecto 3.15.0) lib/ecto/repo/queryable.ex:227: Ecto.Repo.Queryable.execute/4
+2026-12-24T07:25:29.0246738Z        (ecto 3.15.0) lib/ecto/repo/queryable.ex:19: Ecto.Repo.Queryable.all/3
+2026-12-24T07:25:29.0247107Z        (mutare 0.6.1) lib/mutare/test.ex:399: Mutare.Test.with_active_mutant/2
+2026-12-24T07:25:29.0247492Z        test/support/semantic_cases.ex:643: Mutare.Ecto.SemanticTest.SQLite.ids/2
+2026-12-24T07:25:29.0247827Z        test/mutare/ecto/semantic_test.exs:14: (test)
+2026-12-24T07:25:29.0247999Z 
+2026-12-24T07:25:29.1681567Z ...
+2026-12-24T07:25:29.1681970Z 
+2026-12-24T07:25:29.1683796Z  12) test Binding declarations — Ecto's whole entry grammar re-declares faithfully a computed index is rebuilt whole-call: the baseline runs, and its mutant is live (Mutare.Ecto.SemanticTest.SQLite)
+2026-12-24T07:25:29.1686295Z ##[error]     test/mutare/ecto/semantic_test.exs:14
+2026-12-24T07:25:29.1688050Z      ** (FunctionClauseError) no function clause matching in anonymous fn/1 in Ecto.Adapters.SQLite3.Connection.join/2
+2026-12-24T07:25:29.1688757Z 
+2026-12-24T07:25:29.1689243Z      The following arguments were given to anonymous fn/1 in Ecto.Adapters.SQLite3.Connection.join/2:
+2026-12-24T07:25:29.1689859Z 
+2026-12-24T07:25:29.1690092Z          # 1
+2026-12-24T07:25:29.1691555Z          %Ecto.Query.JoinExpr{qual: :inner, source: {"users", MyApp.User}, on: %Ecto.Query.BooleanExpr{op: :and, expr: {:==, [], [{{:., [], [{:&, [], [1]}, :id]}, [], []}, {{:., [], [{:&, [], [0]}, :user_id]}, [], []}]}, file: "nofile", line: 44, params: nil, subqueries: []}, file: "nofile", line: 22, assoc: nil, as: nil, ix: 1, prefix: nil, params: nil, hints: []}
+2026-12-24T07:25:29.1693345Z 
+2026-12-24T07:25:29.1693901Z      code: use Mutare.Ecto.SemanticCases, repo: MyApp.Repo
+2026-12-24T07:25:29.1694498Z      stacktrace:
+2026-12-24T07:25:29.1695265Z        (ecto_sqlite3 0.24.1) lib/ecto/adapters/sqlite3/connection.ex:907: anonymous fn/1 in Ecto.Adapters.SQLite3.Connection.join/2
+2026-12-24T07:25:29.1696181Z        (elixir 1.19.7) lib/enum.ex:1688: Enum."-map/2-lists^map/1-1-"/2
+2026-12-24T07:25:29.1697065Z        (ecto_sqlite3 0.24.1) lib/ecto/adapters/sqlite3/connection.ex:180: Ecto.Adapters.SQLite3.Connection.all/2
+2026-12-24T07:25:29.1698108Z        (ecto_sqlite3 0.24.1) lib/ecto/adapters/sqlite3.ex:251: Ecto.Adapters.SQLite3.prepare/2
+2026-12-24T07:25:29.1698943Z        (ecto 3.15.0) lib/ecto/query/planner.ex:222: Ecto.Query.Planner.query_without_cache/4
+2026-12-24T07:25:29.1699654Z        (ecto 3.15.0) lib/ecto/query/planner.ex:190: Ecto.Query.Planner.query_prepare/6
+2026-12-24T07:25:29.1700393Z        (ecto 3.15.0) lib/ecto/query/planner.ex:163: Ecto.Query.Planner.query_with_cache/8
+2026-12-24T07:25:29.1701128Z        (ecto 3.15.0) lib/ecto/repo/queryable.ex:227: Ecto.Repo.Queryable.execute/4
+2026-12-24T07:25:29.1701773Z        (ecto 3.15.0) lib/ecto/repo/queryable.ex:19: Ecto.Repo.Queryable.all/3
+2026-12-24T07:25:29.1702402Z        (mutare 0.6.1) lib/mutare/test.ex:399: Mutare.Test.with_active_mutant/2
+2026-12-24T07:25:29.1703003Z        (mutare 0.6.1) lib/mutare/test.ex:423: Mutare.Test.observe_mutant/3
+2026-12-24T07:25:29.1703834Z        test/support/semantic_cases.ex:651: Mutare.Ecto.SemanticTest.SQLite.observe_ids/3
+2026-12-24T07:25:29.1704754Z        test/mutare/ecto/semantic_test.exs:14: (test)
+2026-12-24T07:25:29.1705106Z 
+2026-12-24T07:25:29.9087513Z .........
+2026-12-24T07:25:29.9087743Z 
+2026-12-24T07:25:29.9089058Z  13) test Regression — multi-condition join `on:` keeps a green baseline (BUG-multi-condition-join-on) two `on:` keys on one join — the baseline builds and runs (Mutare.Ecto.SemanticTest.SQLite)
+2026-12-24T07:25:29.9091244Z ##[error]     test/mutare/ecto/semantic_test.exs:14
+2026-12-24T07:25:29.9092666Z      ** (FunctionClauseError) no function clause matching in anonymous fn/1 in Ecto.Adapters.SQLite3.Connection.join/2
+2026-12-24T07:25:29.9093201Z 
+2026-12-24T07:25:29.9093438Z      The following arguments were given to anonymous fn/1 in Ecto.Adapters.SQLite3.Connection.join/2:
+2026-12-24T07:25:29.9093930Z 
+2026-12-24T07:25:29.9094025Z          # 1
+2026-12-24T07:25:29.9094917Z          %Ecto.Query.JoinExpr{qual: :inner, source: {"posts", MyApp.Post}, on: %Ecto.Query.BooleanExpr{op: :and, expr: {:and, [], [{:==, [], [{{:., [], [{:&, [], [1]}, :user_id]}, [], []}, {{:., [], [{:&, [], [0]}, :id]}, [], []}]}, {:==, [], [{{:., [], [{:&, [], [1]}, :published]}, [], []}, 1]}]}, file: "nofile", line: 43, params: nil, subqueries: []}, file: "nofile", line: 43, assoc: nil, as: nil, ix: 1, prefix: nil, params: nil, hints: []}
+2026-12-24T07:25:29.9095766Z 
+2026-12-24T07:25:29.9095902Z      code: use Mutare.Ecto.SemanticCases, repo: MyApp.Repo
+2026-12-24T07:25:29.9096164Z      stacktrace:
+2026-12-24T07:25:29.9096568Z        (ecto_sqlite3 0.24.1) lib/ecto/adapters/sqlite3/connection.ex:907: anonymous fn/1 in Ecto.Adapters.SQLite3.Connection.join/2
+2026-12-24T07:25:29.9097067Z        (elixir 1.19.7) lib/enum.ex:1688: Enum."-map/2-lists^map/1-1-"/2
+2026-12-24T07:25:29.9097506Z        (ecto_sqlite3 0.24.1) lib/ecto/adapters/sqlite3/connection.ex:180: Ecto.Adapters.SQLite3.Connection.all/2
+2026-12-24T07:25:29.9098007Z        (ecto_sqlite3 0.24.1) lib/ecto/adapters/sqlite3.ex:251: Ecto.Adapters.SQLite3.prepare/2
+2026-12-24T07:25:29.9098448Z        (ecto 3.15.0) lib/ecto/query/planner.ex:222: Ecto.Query.Planner.query_without_cache/4
+2026-12-24T07:25:29.9098850Z        (ecto 3.15.0) lib/ecto/query/planner.ex:190: Ecto.Query.Planner.query_prepare/6
+2026-12-24T07:25:29.9099243Z        (ecto 3.15.0) lib/ecto/query/planner.ex:163: Ecto.Query.Planner.query_with_cache/8
+2026-12-24T07:25:29.9099649Z        (ecto 3.15.0) lib/ecto/repo/queryable.ex:227: Ecto.Repo.Queryable.execute/4
+2026-12-24T07:25:29.9100338Z        (ecto 3.15.0) lib/ecto/repo/queryable.ex:19: Ecto.Repo.Queryable.all/3
+2026-12-24T07:25:29.9100713Z        (mutare 0.6.1) lib/mutare/test.ex:399: Mutare.Test.with_active_mutant/2
+2026-12-24T07:25:29.9101108Z        test/support/semantic_cases.ex:643: Mutare.Ecto.SemanticTest.SQLite.ids/2
+2026-12-24T07:25:29.9101455Z        test/mutare/ecto/semantic_test.exs:14: (test)
+2026-12-24T07:25:29.9101624Z 
+2026-12-24T07:25:30.3818343Z .......
+2026-12-24T07:25:30.3818539Z 
+2026-12-24T07:25:30.3819872Z  14) test Binding declarations — Ecto's whole entry grammar re-declares faithfully two entries over a literal source: the join lands on its own binding (Mutare.Ecto.SemanticTest.SQLite)
+2026-12-24T07:25:30.3822040Z ##[error]     test/mutare/ecto/semantic_test.exs:14
+2026-12-24T07:25:30.3823525Z      ** (FunctionClauseError) no function clause matching in anonymous fn/1 in Ecto.Adapters.SQLite3.Connection.join/2
+2026-12-24T07:25:30.3824237Z 
+2026-12-24T07:25:30.3824620Z      The following arguments were given to anonymous fn/1 in Ecto.Adapters.SQLite3.Connection.join/2:
+2026-12-24T07:25:30.3825080Z 
+2026-12-24T07:25:30.3825177Z          # 1
+2026-12-24T07:25:30.3826354Z          %Ecto.Query.JoinExpr{qual: :inner, source: {"posts", MyApp.Post}, on: %Ecto.Query.BooleanExpr{op: :and, expr: {:==, [], [{{:., [], [{:&, [], [1]}, :user_id]}, [], []}, {{:., [], [{:&, [], [0]}, :id]}, [], []}]}, file: "nofile", line: 64, params: nil, subqueries: []}, file: "nofile", line: 39, assoc: nil, as: nil, ix: 1, prefix: nil, params: nil, hints: []}
+2026-12-24T07:25:30.3827965Z 
+2026-12-24T07:25:30.3828157Z      code: use Mutare.Ecto.SemanticCases, repo: MyApp.Repo
+2026-12-24T07:25:30.3828538Z      stacktrace:
+2026-12-24T07:25:30.3829144Z        (ecto_sqlite3 0.24.1) lib/ecto/adapters/sqlite3/connection.ex:907: anonymous fn/1 in Ecto.Adapters.SQLite3.Connection.join/2
+2026-12-24T07:25:30.3829946Z        (elixir 1.19.7) lib/enum.ex:1688: Enum."-map/2-lists^map/1-1-"/2
+2026-12-24T07:25:30.3830634Z        (ecto_sqlite3 0.24.1) lib/ecto/adapters/sqlite3/connection.ex:180: Ecto.Adapters.SQLite3.Connection.all/2
+2026-12-24T07:25:30.3831409Z        (ecto_sqlite3 0.24.1) lib/ecto/adapters/sqlite3.ex:251: Ecto.Adapters.SQLite3.prepare/2
+2026-12-24T07:25:30.3832090Z        (ecto 3.15.0) lib/ecto/query/planner.ex:222: Ecto.Query.Planner.query_without_cache/4
+2026-12-24T07:25:30.3832723Z        (ecto 3.15.0) lib/ecto/query/planner.ex:190: Ecto.Query.Planner.query_prepare/6
+2026-12-24T07:25:30.3833365Z        (ecto 3.15.0) lib/ecto/query/planner.ex:163: Ecto.Query.Planner.query_with_cache/8
+2026-12-24T07:25:30.3833982Z        (ecto 3.15.0) lib/ecto/repo/queryable.ex:227: Ecto.Repo.Queryable.execute/4
+2026-12-24T07:25:30.3834490Z        (ecto 3.15.0) lib/ecto/repo/queryable.ex:19: Ecto.Repo.Queryable.all/3
+2026-12-24T07:25:30.3834912Z        (mutare 0.6.1) lib/mutare/test.ex:399: Mutare.Test.with_active_mutant/2
+2026-12-24T07:25:30.3835291Z        (mutare 0.6.1) lib/mutare/test.ex:423: Mutare.Test.observe_mutant/3
+2026-12-24T07:25:30.3835693Z        test/support/semantic_cases.ex:651: Mutare.Ecto.SemanticTest.SQLite.observe_ids/3
+2026-12-24T07:25:30.3836716Z        test/mutare/ecto/semantic_test.exs:14: anonymous fn/2 in Mutare.Ecto.SemanticTest.SQLite."test Binding declarations — Ecto's whole entry grammar re-declares faithfully two entries over a literal source: the join lands on its own binding"/1
+2026-12-24T07:25:30.3837475Z        (elixir 1.19.7) lib/enum.ex:2520: Enum."-reduce/3-lists^foldl/2-0-"/3
+2026-12-24T07:25:30.3837783Z        test/mutare/ecto/semantic_test.exs:14: (test)
+2026-12-24T07:25:30.3837959Z 
+2026-12-24T07:25:30.4660474Z .
+2026-12-24T07:25:30.4660697Z 
+2026-12-24T07:25:30.4662013Z  15) test Anonymous join slots — an unnamed join still occupies a binding position a standalone unnamed join: a written `[..., c]` still names the binding before it (Mutare.Ecto.SemanticTest.SQLite)
+2026-12-24T07:25:30.4664198Z ##[error]     test/mutare/ecto/semantic_test.exs:14
+2026-12-24T07:25:30.4666155Z      ** (FunctionClauseError) no function clause matching in anonymous fn/1 in Ecto.Adapters.SQLite3.Connection.join/2
+2026-12-24T07:25:30.4666712Z 
+2026-12-24T07:25:30.4667101Z      The following arguments were given to anonymous fn/1 in Ecto.Adapters.SQLite3.Connection.join/2:
+2026-12-24T07:25:30.4667584Z 
+2026-12-24T07:25:30.4667693Z          # 1
+2026-12-24T07:25:30.4668909Z          %Ecto.Query.JoinExpr{qual: :inner, source: {"comments", nil}, on: %Ecto.Query.BooleanExpr{op: :and, expr: {:==, [], [{{:., [], [{:&, [], [1]}, :post_id]}, [], []}, {{:., [], [{:&, [], [0]}, :id]}, [], []}]}, file: "nofile", line: 32, params: nil, subqueries: []}, file: "nofile", line: 10, assoc: nil, as: nil, ix: 1, prefix: nil, params: nil, hints: []}
+2026-12-24T07:25:30.4670129Z 
+2026-12-24T07:25:30.4670323Z      code: use Mutare.Ecto.SemanticCases, repo: MyApp.Repo
+2026-12-24T07:25:30.4670695Z      stacktrace:
+2026-12-24T07:25:30.4671271Z        (ecto_sqlite3 0.24.1) lib/ecto/adapters/sqlite3/connection.ex:907: anonymous fn/1 in Ecto.Adapters.SQLite3.Connection.join/2
+2026-12-24T07:25:30.4672056Z        (elixir 1.19.7) lib/enum.ex:1688: Enum."-map/2-lists^map/1-1-"/2
+2026-12-24T07:25:30.4672773Z        (ecto_sqlite3 0.24.1) lib/ecto/adapters/sqlite3/connection.ex:180: Ecto.Adapters.SQLite3.Connection.all/2
+2026-12-24T07:25:30.4673564Z        (ecto_sqlite3 0.24.1) lib/ecto/adapters/sqlite3.ex:251: Ecto.Adapters.SQLite3.prepare/2
+2026-12-24T07:25:30.4674446Z        (ecto 3.15.0) lib/ecto/query/planner.ex:222: Ecto.Query.Planner.query_without_cache/4
+2026-12-24T07:25:30.4675357Z        (ecto 3.15.0) lib/ecto/query/planner.ex:190: Ecto.Query.Planner.query_prepare/6
+2026-12-24T07:25:30.4676022Z        (ecto 3.15.0) lib/ecto/query/planner.ex:163: Ecto.Query.Planner.query_with_cache/8
+2026-12-24T07:25:30.4676652Z        (ecto 3.15.0) lib/ecto/repo/queryable.ex:227: Ecto.Repo.Queryable.execute/4
+2026-12-24T07:25:30.4677239Z        (ecto 3.15.0) lib/ecto/repo/queryable.ex:19: Ecto.Repo.Queryable.all/3
+2026-12-24T07:25:30.4677803Z        (mutare 0.6.1) lib/mutare/test.ex:399: Mutare.Test.with_active_mutant/2
+2026-12-24T07:25:30.4678322Z        (mutare 0.6.1) lib/mutare/test.ex:423: Mutare.Test.observe_mutant/3
+2026-12-24T07:25:30.4678962Z        test/support/semantic_cases.ex:651: Mutare.Ecto.SemanticTest.SQLite.observe_ids/3
+2026-12-24T07:25:30.4679552Z        test/mutare/ecto/semantic_test.exs:14: (test)
+2026-12-24T07:25:30.4679827Z 
+2026-12-24T07:25:31.0222376Z ...........
+2026-12-24T07:25:31.0222584Z 
+2026-12-24T07:25:31.0224158Z  16) test Regression — an implicit-anchor source rebind (BUG-named-binding-misresolution) the baseline filters the appended join, not a hidden base binding (Mutare.Ecto.SemanticTest.SQLite)
+2026-12-24T07:25:31.0226566Z ##[error]     test/mutare/ecto/semantic_test.exs:14
+2026-12-24T07:25:31.0228111Z      ** (FunctionClauseError) no function clause matching in anonymous fn/1 in Ecto.Adapters.SQLite3.Connection.join/2
+2026-12-24T07:25:31.0228645Z 
+2026-12-24T07:25:31.0229029Z      The following arguments were given to anonymous fn/1 in Ecto.Adapters.SQLite3.Connection.join/2:
+2026-12-24T07:25:31.0229495Z 
+2026-12-24T07:25:31.0229592Z          # 1
+2026-12-24T07:25:31.0230591Z          %Ecto.Query.JoinExpr{qual: :inner, source: {"users", MyApp.User}, on: %Ecto.Query.BooleanExpr{op: :and, expr: {:==, [], [{{:., [], [{:&, [], [1]}, :id]}, [], []}, {:+, [], [{{:., [], [{:&, [], [0]}, :id]}, [], []}, 1]}]}, file: "test/support/semantic_cases.ex", line: 3010, params: nil, subqueries: []}, file: "test/support/semantic_cases.ex", line: 3010, assoc: nil, as: nil, ix: 1, prefix: nil, params: nil, hints: []}
+2026-12-24T07:25:31.0231511Z 
+2026-12-24T07:25:31.0231650Z      code: use Mutare.Ecto.SemanticCases, repo: MyApp.Repo
+2026-12-24T07:25:31.0231917Z      stacktrace:
+2026-12-24T07:25:31.0232324Z        (ecto_sqlite3 0.24.1) lib/ecto/adapters/sqlite3/connection.ex:907: anonymous fn/1 in Ecto.Adapters.SQLite3.Connection.join/2
+2026-12-24T07:25:31.0232811Z        (elixir 1.19.7) lib/enum.ex:1688: Enum."-map/2-lists^map/1-1-"/2
+2026-12-24T07:25:31.0233778Z        (ecto_sqlite3 0.24.1) lib/ecto/adapters/sqlite3/connection.ex:180: Ecto.Adapters.SQLite3.Connection.all/2
+2026-12-24T07:25:31.0234415Z        (ecto_sqlite3 0.24.1) lib/ecto/adapters/sqlite3.ex:251: Ecto.Adapters.SQLite3.prepare/2
+2026-12-24T07:25:31.0234856Z        (ecto 3.15.0) lib/ecto/query/planner.ex:222: Ecto.Query.Planner.query_without_cache/4
+2026-12-24T07:25:31.0235271Z        (ecto 3.15.0) lib/ecto/query/planner.ex:190: Ecto.Query.Planner.query_prepare/6
+2026-12-24T07:25:31.0235680Z        (ecto 3.15.0) lib/ecto/query/planner.ex:163: Ecto.Query.Planner.query_with_cache/8
+2026-12-24T07:25:31.0236116Z        (ecto 3.15.0) lib/ecto/repo/queryable.ex:227: Ecto.Repo.Queryable.execute/4
+2026-12-24T07:25:31.0236513Z        (ecto 3.15.0) lib/ecto/repo/queryable.ex:19: Ecto.Repo.Queryable.all/3
+2026-12-24T07:25:31.0236964Z        test/mutare/ecto/semantic_test.exs:14: (test)
+2026-12-24T07:25:31.0237236Z 
+2026-12-24T07:25:31.3945137Z ..
+2026-12-24T07:25:31.3945383Z 
+2026-12-24T07:25:31.3946821Z  17) test Anonymous join slots — an unnamed join still occupies a binding position a literal source: the slot is counted from the front (`[p, _, c]`) (Mutare.Ecto.SemanticTest.SQLite)
+2026-12-24T07:25:31.3949315Z ##[error]     test/mutare/ecto/semantic_test.exs:14
+2026-12-24T07:25:31.3951103Z      ** (FunctionClauseError) no function clause matching in anonymous fn/1 in Ecto.Adapters.SQLite3.Connection.join/2
+2026-12-24T07:25:31.3951682Z 
+2026-12-24T07:25:31.3952057Z      The following arguments were given to anonymous fn/1 in Ecto.Adapters.SQLite3.Connection.join/2:
+2026-12-24T07:25:31.3953105Z 
+2026-12-24T07:25:31.3953218Z          # 1
+2026-12-24T07:25:31.3954523Z          %Ecto.Query.JoinExpr{qual: :cross, source: {"audit", nil}, on: %Ecto.Query.BooleanExpr{op: :and, expr: true, file: "nofile", line: 107, params: nil, subqueries: []}, file: "nofile", line: 107, assoc: nil, as: nil, ix: 1, prefix: nil, params: nil, hints: []}
+2026-12-24T07:25:31.3955575Z 
+2026-12-24T07:25:31.3955827Z      code: use Mutare.Ecto.SemanticCases, repo: MyApp.Repo
+2026-12-24T07:25:31.3956257Z      stacktrace:
+2026-12-24T07:25:31.3956908Z        (ecto_sqlite3 0.24.1) lib/ecto/adapters/sqlite3/connection.ex:907: anonymous fn/1 in Ecto.Adapters.SQLite3.Connection.join/2
+2026-12-24T07:25:31.3957749Z        (elixir 1.19.7) lib/enum.ex:1688: Enum."-map/2-lists^map/1-1-"/2
+2026-12-24T07:25:31.3958535Z        (ecto_sqlite3 0.24.1) lib/ecto/adapters/sqlite3/connection.ex:180: Ecto.Adapters.SQLite3.Connection.all/2
+2026-12-24T07:25:31.3959408Z        (ecto_sqlite3 0.24.1) lib/ecto/adapters/sqlite3.ex:251: Ecto.Adapters.SQLite3.prepare/2
+2026-12-24T07:25:31.3960189Z        (ecto 3.15.0) lib/ecto/query/planner.ex:222: Ecto.Query.Planner.query_without_cache/4
+2026-12-24T07:25:31.3960875Z        (ecto 3.15.0) lib/ecto/query/planner.ex:190: Ecto.Query.Planner.query_prepare/6
+2026-12-24T07:25:31.3961585Z        (ecto 3.15.0) lib/ecto/query/planner.ex:163: Ecto.Query.Planner.query_with_cache/8
+2026-12-24T07:25:31.3962293Z        (ecto 3.15.0) lib/ecto/repo/queryable.ex:227: Ecto.Repo.Queryable.execute/4
+2026-12-24T07:25:31.3962969Z        (ecto 3.15.0) lib/ecto/repo/queryable.ex:19: Ecto.Repo.Queryable.all/3
+2026-12-24T07:25:31.3963584Z        (mutare 0.6.1) lib/mutare/test.ex:399: Mutare.Test.with_active_mutant/2
+2026-12-24T07:25:31.3964390Z        (mutare 0.6.1) lib/mutare/test.ex:423: Mutare.Test.observe_mutant/3
+2026-12-24T07:25:31.3965046Z        test/support/semantic_cases.ex:651: Mutare.Ecto.SemanticTest.SQLite.observe_ids/3
+2026-12-24T07:25:31.3965891Z        test/support/semantic_cases.ex:1794: anonymous fn/3 in Mutare.Ecto.SemanticTest.SQLite.assert_anonymous_join_slots/1
+2026-12-24T07:25:31.3966675Z        (elixir 1.19.7) lib/enum.ex:2520: Enum."-reduce/3-lists^foldl/2-0-"/3
+2026-12-24T07:25:31.3967389Z        test/support/semantic_cases.ex:1784: Mutare.Ecto.SemanticTest.SQLite.assert_anonymous_join_slots/1
+2026-12-24T07:25:31.3968030Z        test/mutare/ecto/semantic_test.exs:14: (test)
+2026-12-24T07:25:31.3968303Z 
+2026-12-24T07:25:31.8045451Z .....
+2026-12-24T07:25:31.8046231Z 
+2026-12-24T07:25:31.8047667Z  18) test Binding declarations — Ecto's whole entry grammar re-declares faithfully an explicit index: the condition filters the binding the index names (Mutare.Ecto.SemanticTest.SQLite)
+2026-12-24T07:25:31.8050000Z ##[error]     test/mutare/ecto/semantic_test.exs:14
+2026-12-24T07:25:31.8051520Z      ** (FunctionClauseError) no function clause matching in anonymous fn/1 in Ecto.Adapters.SQLite3.Connection.join/2
+2026-12-24T07:25:31.8052089Z 
+2026-12-24T07:25:31.8052509Z      The following arguments were given to anonymous fn/1 in Ecto.Adapters.SQLite3.Connection.join/2:
+2026-12-24T07:25:31.8052995Z 
+2026-12-24T07:25:31.8053113Z          # 1
+2026-12-24T07:25:31.8054583Z          %Ecto.Query.JoinExpr{qual: :inner, source: {"users", MyApp.User}, on: %Ecto.Query.BooleanExpr{op: :and, expr: {:==, [], [{{:., [], [{:&, [], [1]}, :id]}, [], []}, {{:., [], [{:&, [], [0]}, :user_id]}, [], []}]}, file: "nofile", line: 42, params: nil, subqueries: []}, file: "nofile", line: 20, assoc: nil, as: nil, ix: 1, prefix: nil, params: nil, hints: []}
+2026-12-24T07:25:31.8055867Z 
+2026-12-24T07:25:31.8056074Z      code: use Mutare.Ecto.SemanticCases, repo: MyApp.Repo
+2026-12-24T07:25:31.8056493Z      stacktrace:
+2026-12-24T07:25:31.8057134Z        (ecto_sqlite3 0.24.1) lib/ecto/adapters/sqlite3/connection.ex:907: anonymous fn/1 in Ecto.Adapters.SQLite3.Connection.join/2
+2026-12-24T07:25:31.8057963Z        (elixir 1.19.7) lib/enum.ex:1688: Enum."-map/2-lists^map/1-1-"/2
+2026-12-24T07:25:31.8059006Z        (ecto_sqlite3 0.24.1) lib/ecto/adapters/sqlite3/connection.ex:180: Ecto.Adapters.SQLite3.Connection.all/2
+2026-12-24T07:25:31.8059796Z        (ecto_sqlite3 0.24.1) lib/ecto/adapters/sqlite3.ex:251: Ecto.Adapters.SQLite3.prepare/2
+2026-12-24T07:25:31.8060497Z        (ecto 3.15.0) lib/ecto/query/planner.ex:222: Ecto.Query.Planner.query_without_cache/4
+2026-12-24T07:25:31.8061222Z        (ecto 3.15.0) lib/ecto/query/planner.ex:190: Ecto.Query.Planner.query_prepare/6
+2026-12-24T07:25:31.8061907Z        (ecto 3.15.0) lib/ecto/query/planner.ex:163: Ecto.Query.Planner.query_with_cache/8
+2026-12-24T07:25:31.8062572Z        (ecto 3.15.0) lib/ecto/repo/queryable.ex:227: Ecto.Repo.Queryable.execute/4
+2026-12-24T07:25:31.8063204Z        (ecto 3.15.0) lib/ecto/repo/queryable.ex:19: Ecto.Repo.Queryable.all/3
+2026-12-24T07:25:31.8063974Z        (mutare 0.6.1) lib/mutare/test.ex:399: Mutare.Test.with_active_mutant/2
+2026-12-24T07:25:31.8064559Z        (mutare 0.6.1) lib/mutare/test.ex:423: Mutare.Test.observe_mutant/3
+2026-12-24T07:25:31.8065245Z        test/support/semantic_cases.ex:651: Mutare.Ecto.SemanticTest.SQLite.observe_ids/3
+2026-12-24T07:25:31.8065868Z        test/mutare/ecto/semantic_test.exs:14: (test)
+2026-12-24T07:25:31.8066134Z 
+2026-12-24T07:25:32.5061324Z ..........
+2026-12-24T07:25:32.5061620Z 
+2026-12-24T07:25:32.5062999Z  19) test JoinType — full → left (whole-`from`, narrowing, portable) the left-join mutant drops the post-less users the full join keeps (Mutare.Ecto.SemanticTest.SQLite)
+2026-12-24T07:25:32.5064923Z ##[error]     test/mutare/ecto/semantic_test.exs:14
+2026-12-24T07:25:32.5066564Z      ** (FunctionClauseError) no function clause matching in anonymous fn/1 in Ecto.Adapters.SQLite3.Connection.join/2
+2026-12-24T07:25:32.5067103Z 
+2026-12-24T07:25:32.5067344Z      The following arguments were given to anonymous fn/1 in Ecto.Adapters.SQLite3.Connection.join/2:
+2026-12-24T07:25:32.5067678Z 
+2026-12-24T07:25:32.5067779Z          # 1
+2026-12-24T07:25:32.5068600Z          %Ecto.Query.JoinExpr{qual: :full, source: {"users", MyApp.User}, on: %Ecto.Query.BooleanExpr{op: :and, expr: {:==, [], [{{:., [], [{:&, [], [1]}, :id]}, [], []}, {{:., [], [{:&, [], [0]}, :user_id]}, [], []}]}, file: "nofile", line: 61, params: nil, subqueries: []}, file: "nofile", line: 39, assoc: nil, as: nil, ix: 1, prefix: nil, params: nil, hints: []}
+2026-12-24T07:25:32.5069558Z 
+2026-12-24T07:25:32.5069794Z      code: use Mutare.Ecto.SemanticCases, repo: MyApp.Repo
+2026-12-24T07:25:32.5070198Z      stacktrace:
+2026-12-24T07:25:32.5071165Z        (ecto_sqlite3 0.24.1) lib/ecto/adapters/sqlite3/connection.ex:907: anonymous fn/1 in Ecto.Adapters.SQLite3.Connection.join/2
+2026-12-24T07:25:32.5071948Z        (elixir 1.19.7) lib/enum.ex:1688: Enum."-map/2-lists^map/1-1-"/2
+2026-12-24T07:25:32.5072630Z        (ecto_sqlite3 0.24.1) lib/ecto/adapters/sqlite3/connection.ex:180: Ecto.Adapters.SQLite3.Connection.all/2
+2026-12-24T07:25:32.5073424Z        (ecto_sqlite3 0.24.1) lib/ecto/adapters/sqlite3.ex:251: Ecto.Adapters.SQLite3.prepare/2
+2026-12-24T07:25:32.5074248Z        (ecto 3.15.0) lib/ecto/query/planner.ex:222: Ecto.Query.Planner.query_without_cache/4
+2026-12-24T07:25:32.5074883Z        (ecto 3.15.0) lib/ecto/query/planner.ex:190: Ecto.Query.Planner.query_prepare/6
+2026-12-24T07:25:32.5075503Z        (ecto 3.15.0) lib/ecto/query/planner.ex:163: Ecto.Query.Planner.query_with_cache/8
+2026-12-24T07:25:32.5076110Z        (ecto 3.15.0) lib/ecto/repo/queryable.ex:227: Ecto.Repo.Queryable.execute/4
+2026-12-24T07:25:32.5076675Z        (ecto 3.15.0) lib/ecto/repo/queryable.ex:19: Ecto.Repo.Queryable.all/3
+2026-12-24T07:25:32.5077129Z        (mutare 0.6.1) lib/mutare/test.ex:399: Mutare.Test.with_active_mutant/2
+2026-12-24T07:25:32.5077487Z        (mutare 0.6.1) lib/mutare/test.ex:423: Mutare.Test.observe_mutant/3
+2026-12-24T07:25:32.5077884Z        test/support/semantic_cases.ex:651: Mutare.Ecto.SemanticTest.SQLite.observe_ids/3
+2026-12-24T07:25:32.5078241Z        test/mutare/ecto/semantic_test.exs:14: (test)
+2026-12-24T07:25:32.5078558Z 
+2026-12-24T07:25:32.7459485Z ....
+2026-12-24T07:25:32.7464719Z 
+2026-12-24T07:25:32.7466393Z  20) test Join `on:` — a hosted condition of a standalone join (keyword-option weave) an empty binding list still weaves the on-condition, tail-anchoring the joined binding (Mutare.Ecto.SemanticTest.SQLite)
+2026-12-24T07:25:32.7468775Z ##[error]     test/mutare/ecto/semantic_test.exs:14
+2026-12-24T07:25:32.7470267Z      ** (FunctionClauseError) no function clause matching in anonymous fn/1 in Ecto.Adapters.SQLite3.Connection.join/2
+2026-12-24T07:25:32.7470763Z 
+2026-12-24T07:25:32.7471068Z      The following arguments were given to anonymous fn/1 in Ecto.Adapters.SQLite3.Connection.join/2:
+2026-12-24T07:25:32.7471479Z 
+2026-12-24T07:25:32.7471586Z          # 1
+2026-12-24T07:25:32.7472656Z          %Ecto.Query.JoinExpr{qual: :inner, source: {"posts", MyApp.Post}, on: %Ecto.Query.BooleanExpr{op: :and, expr: {:>, [], [{{:., [], [{:&, [], [1]}, :views]}, [], []}, 10]}, file: "nofile", line: 122, params: nil, subqueries: []}, file: "nofile", line: 92, assoc: nil, as: nil, ix: 1, prefix: nil, params: nil, hints: []}
+2026-12-24T07:25:32.7473845Z 
+2026-12-24T07:25:32.7474045Z      code: use Mutare.Ecto.SemanticCases, repo: MyApp.Repo
+2026-12-24T07:25:32.7474414Z      stacktrace:
+2026-12-24T07:25:32.7474975Z        (ecto_sqlite3 0.24.1) lib/ecto/adapters/sqlite3/connection.ex:907: anonymous fn/1 in Ecto.Adapters.SQLite3.Connection.join/2
+2026-12-24T07:25:32.7475664Z        (elixir 1.19.7) lib/enum.ex:1688: Enum."-map/2-lists^map/1-1-"/2
+2026-12-24T07:25:32.7476170Z        (ecto_sqlite3 0.24.1) lib/ecto/adapters/sqlite3/connection.ex:180: Ecto.Adapters.SQLite3.Connection.all/2
+2026-12-24T07:25:32.7476675Z        (ecto_sqlite3 0.24.1) lib/ecto/adapters/sqlite3.ex:251: Ecto.Adapters.SQLite3.prepare/2
+2026-12-24T07:25:32.7477135Z        (ecto 3.15.0) lib/ecto/query/planner.ex:222: Ecto.Query.Planner.query_without_cache/4
+2026-12-24T07:25:32.7477570Z        (ecto 3.15.0) lib/ecto/query/planner.ex:190: Ecto.Query.Planner.query_prepare/6
+2026-12-24T07:25:32.7477984Z        (ecto 3.15.0) lib/ecto/query/planner.ex:163: Ecto.Query.Planner.query_with_cache/8
+2026-12-24T07:25:32.7478387Z        (ecto 3.15.0) lib/ecto/repo/queryable.ex:227: Ecto.Repo.Queryable.execute/4
+2026-12-24T07:25:32.7478750Z        (ecto 3.15.0) lib/ecto/repo/queryable.ex:19: Ecto.Repo.Queryable.all/3
+2026-12-24T07:25:32.7479109Z        (mutare 0.6.1) lib/mutare/test.ex:399: Mutare.Test.with_active_mutant/2
+2026-12-24T07:25:32.7479790Z        (mutare 0.6.1) lib/mutare/test.ex:423: Mutare.Test.observe_mutant/3
+2026-12-24T07:25:32.7480215Z        test/support/semantic_cases.ex:651: Mutare.Ecto.SemanticTest.SQLite.observe_ids/3
+2026-12-24T07:25:32.7480583Z        test/mutare/ecto/semantic_test.exs:14: (test)
+2026-12-24T07:25:32.7480750Z 
+2026-12-24T07:25:33.2626304Z ...
+2026-12-24T07:25:33.2626723Z 
+2026-12-24T07:25:33.2628402Z  21) test Anonymous join slots — an unnamed join still occupies a binding position a composed source: the slot is counted from the tail (`[p, ..., c, _]`) (Mutare.Ecto.SemanticTest.SQLite)
+2026-12-24T07:25:33.2630475Z ##[error]     test/mutare/ecto/semantic_test.exs:14
+2026-12-24T07:25:33.2632091Z      ** (FunctionClauseError) no function clause matching in anonymous fn/1 in Ecto.Adapters.SQLite3.Connection.join/2
+2026-12-24T07:25:33.2632863Z 
+2026-12-24T07:25:33.2633287Z      The following arguments were given to anonymous fn/1 in Ecto.Adapters.SQLite3.Connection.join/2:
+2026-12-24T07:25:33.2633894Z 
+2026-12-24T07:25:33.2634091Z          # 1
+2026-12-24T07:25:33.2635008Z          %Ecto.Query.JoinExpr{qual: :left, source: {"users", nil}, on: %Ecto.Query.BooleanExpr{op: :and, expr: {:==, [], [{{:., [], [{:&, [], [1]}, :id]}, [], []}, {{:., [], [{:&, [], [0]}, :user_id]}, [], []}]}, file: "nofile", line: 60, params: nil, subqueries: []}, file: "nofile", line: 38, assoc: nil, as: nil, ix: 1, prefix: nil, params: nil, hints: []}
+2026-12-24T07:25:33.2636203Z 
+2026-12-24T07:25:33.2636541Z      code: use Mutare.Ecto.SemanticCases, repo: MyApp.Repo
+2026-12-24T07:25:33.2637445Z      stacktrace:
+2026-12-24T07:25:33.2638211Z        (ecto_sqlite3 0.24.1) lib/ecto/adapters/sqlite3/connection.ex:907: anonymous fn/1 in Ecto.Adapters.SQLite3.Connection.join/2
+2026-12-24T07:25:33.2639093Z        (elixir 1.19.7) lib/enum.ex:1688: Enum."-map/2-lists^map/1-1-"/2
+2026-12-24T07:25:33.2639670Z        (ecto_sqlite3 0.24.1) lib/ecto/adapters/sqlite3/connection.ex:180: Ecto.Adapters.SQLite3.Connection.all/2
+2026-12-24T07:25:33.2640305Z        (ecto_sqlite3 0.24.1) lib/ecto/adapters/sqlite3.ex:251: Ecto.Adapters.SQLite3.prepare/2
+2026-12-24T07:25:33.2640873Z        (ecto 3.15.0) lib/ecto/query/planner.ex:222: Ecto.Query.Planner.query_without_cache/4
+2026-12-24T07:25:33.2641407Z        (ecto 3.15.0) lib/ecto/query/planner.ex:190: Ecto.Query.Planner.query_prepare/6
+2026-12-24T07:25:33.2641936Z        (ecto 3.15.0) lib/ecto/query/planner.ex:163: Ecto.Query.Planner.query_with_cache/8
+2026-12-24T07:25:33.2642466Z        (ecto 3.15.0) lib/ecto/repo/queryable.ex:227: Ecto.Repo.Queryable.execute/4
+2026-12-24T07:25:33.2642957Z        (ecto 3.15.0) lib/ecto/repo/queryable.ex:19: Ecto.Repo.Queryable.all/3
+2026-12-24T07:25:33.2643438Z        (mutare 0.6.1) lib/mutare/test.ex:399: Mutare.Test.with_active_mutant/2
+2026-12-24T07:25:33.2644156Z        (mutare 0.6.1) lib/mutare/test.ex:423: Mutare.Test.observe_mutant/3
+2026-12-24T07:25:33.2644698Z        test/support/semantic_cases.ex:651: Mutare.Ecto.SemanticTest.SQLite.observe_ids/3
+2026-12-24T07:25:33.2645381Z        test/support/semantic_cases.ex:1794: anonymous fn/3 in Mutare.Ecto.SemanticTest.SQLite.assert_anonymous_join_slots/1
+2026-12-24T07:25:33.2645986Z        (elixir 1.19.7) lib/enum.ex:2520: Enum."-reduce/3-lists^foldl/2-0-"/3
+2026-12-24T07:25:33.2646546Z        test/support/semantic_cases.ex:1784: Mutare.Ecto.SemanticTest.SQLite.assert_anonymous_join_slots/1
+2026-12-24T07:25:33.2647066Z        test/mutare/ecto/semantic_test.exs:14: (test)
+2026-12-24T07:25:33.2647354Z 
+2026-12-24T07:25:33.5131727Z .....
+2026-12-24T07:25:33.5132031Z 
+2026-12-24T07:25:33.5133598Z  22) test Regression — multi-condition join `on:` keeps a green baseline (BUG-multi-condition-join-on) a standalone `assoc` join with an `on:` — the baseline builds and runs (Mutare.Ecto.SemanticTest.SQLite)
+2026-12-24T07:25:33.5135994Z ##[error]     test/mutare/ecto/semantic_test.exs:14
+2026-12-24T07:25:33.5137493Z      ** (FunctionClauseError) no function clause matching in anonymous fn/1 in Ecto.Adapters.SQLite3.Connection.join/2
+2026-12-24T07:25:33.5137965Z 
+2026-12-24T07:25:33.5138580Z      The following arguments were given to anonymous fn/1 in Ecto.Adapters.SQLite3.Connection.join/2:
+2026-12-24T07:25:33.5138877Z 
+2026-12-24T07:25:33.5138952Z          # 1
+2026-12-24T07:25:33.5139931Z          %Ecto.Query.JoinExpr{qual: :inner, source: {"posts", MyApp.Post}, on: %Ecto.Query.BooleanExpr{op: :and, expr: {:and, [], [{:==, [], [{{:., [], [{:&, [], [1]}, :user_id]}, [], []}, {{:., [], [{:&, [], [0]}, :id]}, [], []}]}, {:==, [], [{{:., [], [{:&, [], [1]}, :published]}, [], []}, 1]}]}, file: "lib/ecto/association.ex", line: 864, params: nil, subqueries: []}, file: "lib/ecto/association.ex", line: 864, assoc: nil, as: nil, ix: 1, prefix: nil, params: nil, hints: []}
+2026-12-24T07:25:33.5140895Z 
+2026-12-24T07:25:33.5141044Z      code: use Mutare.Ecto.SemanticCases, repo: MyApp.Repo
+2026-12-24T07:25:33.5141428Z      stacktrace:
+2026-12-24T07:25:33.5141862Z        (ecto_sqlite3 0.24.1) lib/ecto/adapters/sqlite3/connection.ex:907: anonymous fn/1 in Ecto.Adapters.SQLite3.Connection.join/2
+2026-12-24T07:25:33.5142384Z        (elixir 1.19.7) lib/enum.ex:1688: Enum."-map/2-lists^map/1-1-"/2
+2026-12-24T07:25:33.5142911Z        (ecto_sqlite3 0.24.1) lib/ecto/adapters/sqlite3/connection.ex:180: Ecto.Adapters.SQLite3.Connection.all/2
+2026-12-24T07:25:33.5143473Z        (ecto_sqlite3 0.24.1) lib/ecto/adapters/sqlite3.ex:251: Ecto.Adapters.SQLite3.prepare/2
+2026-12-24T07:25:33.5144298Z        (ecto 3.15.0) lib/ecto/query/planner.ex:222: Ecto.Query.Planner.query_without_cache/4
+2026-12-24T07:25:33.5145216Z        (ecto 3.15.0) lib/ecto/query/planner.ex:190: Ecto.Query.Planner.query_prepare/6
+2026-12-24T07:25:33.5145846Z        (ecto 3.15.0) lib/ecto/query/planner.ex:163: Ecto.Query.Planner.query_with_cache/8
+2026-12-24T07:25:33.5146473Z        (ecto 3.15.0) lib/ecto/repo/queryable.ex:227: Ecto.Repo.Queryable.execute/4
+2026-12-24T07:25:33.5147048Z        (ecto 3.15.0) lib/ecto/repo/queryable.ex:19: Ecto.Repo.Queryable.all/3
+2026-12-24T07:25:33.5147615Z        (mutare 0.6.1) lib/mutare/test.ex:399: Mutare.Test.with_active_mutant/2
+2026-12-24T07:25:33.5148217Z        test/support/semantic_cases.ex:643: Mutare.Ecto.SemanticTest.SQLite.ids/2
+2026-12-24T07:25:33.5148741Z        test/mutare/ecto/semantic_test.exs:14: (test)
+2026-12-24T07:25:33.5148999Z 
+2026-12-24T07:25:33.8888827Z .......
+2026-12-24T07:25:33.8889037Z 
+2026-12-24T07:25:33.8890088Z  23) test Same in both spellings — a join's `on:` condition the operator swap (Mutare.Ecto.SpellingTest.SQLite)
+2026-12-24T07:25:33.8891612Z ##[error]     test/mutare/ecto/semantic_test.exs:19
+2026-12-24T07:25:33.8892776Z      match (=) failed
+2026-12-24T07:25:33.8893075Z      code:  assert {:runs, _sql, _params} = first
+2026-12-24T07:25:33.8893337Z      left:  {:runs, _sql, _params}
+2026-12-24T07:25:33.8893558Z      right: {:breaks, :plan}
+2026-12-24T07:25:33.8894053Z      stacktrace:
+2026-12-24T07:25:33.8894568Z        test/support/spelling_cases.ex:82: Mutare.Ecto.SpellingTest.SQLite.spellings/2
+2026-12-24T07:25:33.8895057Z        test/mutare/ecto/semantic_test.exs:19: (test)
+2026-12-24T07:25:33.8895306Z 
+2026-12-24T07:25:34.3894791Z .......
+2026-12-24T07:25:34.3894997Z 
+2026-12-24T07:25:34.3896076Z  24) test Gap — a join, a `windows` and a `select` drop from a pipeline only each drops as a stage, never as a `from` key (Mutare.Ecto.SpellingTest.SQLite)
+2026-12-24T07:25:34.3897864Z ##[error]     test/mutare/ecto/semantic_test.exs:19
+2026-12-24T07:25:34.3899002Z      match (=) failed
+2026-12-24T07:25:34.3899294Z      code:  assert {:runs, _sql, _params} = first
+2026-12-24T07:25:34.3899776Z      left:  {:runs, _sql, _params}
+2026-12-24T07:25:34.3900100Z      right: {:breaks, :plan}
+2026-12-24T07:25:34.3900400Z      stacktrace:
+2026-12-24T07:25:34.3900850Z        test/support/spelling_cases.ex:82: Mutare.Ecto.SpellingTest.SQLite.spellings/2
+2026-12-24T07:25:34.3901463Z        test/mutare/ecto/semantic_test.exs:19: (test)
+2026-12-24T07:25:34.3901733Z 
+2026-12-24T07:25:34.5069214Z 
+2026-12-24T07:25:34.5069410Z 
+2026-12-24T07:25:34.5071378Z  25) test Same in both spellings — a join's kind `left_join:` and `join(q, :left, …)` both narrow to the inner join (Mutare.Ecto.SpellingTest.SQLite)
+2026-12-24T07:25:34.5072752Z ##[error]     test/mutare/ecto/semantic_test.exs:19
+2026-12-24T07:25:34.5073819Z      match (=) failed
+2026-12-24T07:25:34.5074087Z      code:  assert {:runs, _sql, _params} = first
+2026-12-24T07:25:34.5074342Z      left:  {:runs, _sql, _params}
+2026-12-24T07:25:34.5074558Z      right: {:breaks, :plan}
+2026-12-24T07:25:34.5074760Z      stacktrace:
+2026-12-24T07:25:34.5075080Z        test/support/spelling_cases.ex:82: Mutare.Ecto.SpellingTest.SQLite.spellings/2
+2026-12-24T07:25:34.5075442Z        test/mutare/ecto/semantic_test.exs:19: (test)
+2026-12-24T07:25:34.5075614Z 
+2026-12-24T07:25:35.4097987Z .........
+2026-12-24T07:25:35.4098421Z 
+2026-12-24T07:25:35.4099695Z  26) test Stage drop — a stage a later one requires drops to no query at all the `with_cte` a join reads from (Mutare.Ecto.SpellingTest.SQLite)
+2026-12-24T07:25:35.4101419Z ##[error]     test/mutare/ecto/semantic_test.exs:19
+2026-12-24T07:25:35.4102897Z      Assertion with == failed
+2026-12-24T07:25:35.4103331Z      code:  assert dropped(compiled, ~r/\|> with_cte\(/) == {:breaks, :run}
+2026-12-24T07:25:35.4103904Z      left:  {:breaks, :plan}
+2026-12-24T07:25:35.4104201Z      right: {:breaks, :run}
+2026-12-24T07:25:35.4104479Z      stacktrace:
+2026-12-24T07:25:35.4104764Z        test/mutare/ecto/semantic_test.exs:19: (test)
+2026-12-24T07:25:35.4105025Z 
+2026-12-24T07:25:36.2978586Z .........
+2026-12-24T07:25:36.2979562Z 
+2026-12-24T07:25:36.2980764Z  27) test Same in both spellings — a written binding list the transposition (Mutare.Ecto.SpellingTest.SQLite)
+2026-12-24T07:25:36.2982052Z ##[error]     test/mutare/ecto/semantic_test.exs:19
+2026-12-24T07:25:36.2983052Z      match (=) failed
+2026-12-24T07:25:36.2983389Z      code:  assert {:runs, _sql, _params} = first
+2026-12-24T07:25:36.2983972Z      left:  {:runs, _sql, _params}
+2026-12-24T07:25:36.2984350Z      right: {:breaks, :plan}
+2026-12-24T07:25:36.2984688Z      stacktrace:
+2026-12-24T07:25:36.2985129Z        test/support/spelling_cases.ex:82: Mutare.Ecto.SpellingTest.SQLite.spellings/2
+2026-12-24T07:25:36.2985618Z        test/mutare/ecto/semantic_test.exs:19: (test)
+2026-12-24T07:25:36.2985910Z 
+2026-12-24T07:25:50.6698849Z ........................................................................................................................................................................
+2026-12-24T07:25:50.6700494Z Finished in 59.5 seconds (33.8s async, 25.6s sync)
+2026-12-24T07:25:50.6701077Z 1456 tests, 27 failures
+2026-12-24T07:25:50.7030355Z ##[error]Process completed with exit code 2.
+2026-12-24T07:25:50.7127428Z Post job cleanup.
+2026-12-24T07:25:50.7915887Z [command]/usr/bin/git version
+2026-12-24T07:25:50.7954918Z git version 2.56.1
+2026-12-24T07:25:50.7982981Z Temporarily overriding HOME='/home/runner/work/_temp/40dfdc43-faf2-41af-9635-d2f86a9a820e' before making global git config changes
+2026-12-24T07:25:50.7983762Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-24T07:25:50.7987871Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/mutare_ecto/mutare_ecto
+2026-12-24T07:25:50.8021201Z Removing SSH command configuration
+2026-12-24T07:25:50.8026941Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-24T07:25:50.8061422Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-24T07:25:50.8274682Z Removing HTTP extra header
+2026-12-24T07:25:50.8279748Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-24T07:25:50.8315704Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-24T07:25:50.8525600Z Removing includeIf entries pointing to credentials config files
+2026-12-24T07:25:50.8531839Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-24T07:25:50.8564663Z includeif.gitdir:/home/runner/work/mutare_ecto/mutare_ecto/.git.path
+2026-12-24T07:25:50.8565554Z includeif.gitdir:/home/runner/work/mutare_ecto/mutare_ecto/.git/worktrees/*.path
+2026-12-24T07:25:50.8566177Z includeif.gitdir:/github/workspace/.git.path
+2026-12-24T07:25:50.8566719Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-24T07:25:50.8574862Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/mutare_ecto/mutare_ecto/.git.path
+2026-12-24T07:25:50.8612473Z /home/runner/work/_temp/git-credentials-3a337efa-98ac-4251-85a5-d7215a41b609.config
+2026-12-24T07:25:50.8622706Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/mutare_ecto/mutare_ecto/.git.path /home/runner/work/_temp/git-credentials-3a337efa-98ac-4251-85a5-d7215a41b609.config
+2026-12-24T07:25:50.8672474Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/mutare_ecto/mutare_ecto/.git/worktrees/*.path
+2026-12-24T07:25:50.8700767Z /home/runner/work/_temp/git-credentials-3a337efa-98ac-4251-85a5-d7215a41b609.config
+2026-12-24T07:25:50.8708971Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/mutare_ecto/mutare_ecto/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-3a337efa-98ac-4251-85a5-d7215a41b609.config
+2026-12-24T07:25:50.8744886Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+2026-12-24T07:25:50.8769846Z /github/runner_temp/git-credentials-3a337efa-98ac-4251-85a5-d7215a41b609.config
+2026-12-24T07:25:50.8776290Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-3a337efa-98ac-4251-85a5-d7215a41b609.config
+2026-12-24T07:25:50.8814129Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-24T07:25:50.8843452Z /github/runner_temp/git-credentials-3a337efa-98ac-4251-85a5-d7215a41b609.config
+2026-12-24T07:25:50.9484335Z ##[command]/usr/bin/docker rm --force 1b58d0ef83ff72ac3053d6c10be033680b2cd8439515fa15ee863bbead6872ed
+2026-12-24T07:25:51.1357020Z 1b58d0ef83ff72ac3053d6c10be033680b2cd8439515fa15ee863bbead6872ed
+2026-12-24T07:25:51.1392037Z Remove container network: github_network_10530e685cd34889af38377a9dfcfaca
+2026-12-24T07:25:51.1396456Z ##[command]/usr/bin/docker network rm github_network_10530e685cd34889af38377a9dfcfaca
+2026-12-24T07:25:51.2342131Z github_network_10530e685cd34889af38377a9dfcfaca
+2026-12-24T07:25:51.2422337Z Cleaning up orphan processes

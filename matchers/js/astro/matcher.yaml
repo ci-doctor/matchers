@@ -1,0 +1,15 @@
+schema: 1
+id: astro
+description: >-
+  The Astro site framework failing to build - [ERROR] [vite] or a plain message, then Location:
+  with the file:line it points at; config, content and prerender errors look the same.
+tags: [js, build]
+define:
+  PFX: '([\w@./-]+( [\w:.-]+)?: )?'
+match:
+  any:
+    - regex: '^%{PFX}\d\d:\d\d:\d\d \[ERROR\] \[(vite|build|check|content|config|router|types|astro\S*|@astrojs/\S+)\] '
+    - all:
+        - regex: '^%{PFX} {2}Location:$'
+        - followed_by: {regex: '^%{PFX} {2}Stack trace:$', within: 3}
+window: {before: 3, after: 6}

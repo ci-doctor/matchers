@@ -1,0 +1,11 @@
+schema: 1
+id: webdriverio
+description: >-
+  WebdriverIO end-to-end tests - `[0-0] Error in "suite.test"` names the worker and the failing
+  test, with the assertion or WebDriver error and stack under it.
+tags: [js, e2e]
+match: {regex: '^\[\d+-\d+\] [\w. ]*[Ee]rror in "'}
+window:
+  until: {regex: '^\[\d+-\d+\] |^-{20,}|^\s*$'}
+  max_lines: 30
+  condense: {regex: '^(\[\d+-\d+\] .*[Ee]rror in "|\S.*: |\s+at .*:\d+:\d+\)?$)'}

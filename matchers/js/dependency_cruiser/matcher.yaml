@@ -1,0 +1,16 @@
+schema: 1
+id: dependency_cruiser
+role: gate
+description: >-
+  dependency-cruiser enforcing import rules - `error <rule>: <file> -> <file>` is an import the project's
+  architecture rules forbid (a cycle, a layer boundary). The code may work; the import must change.
+tags: [js, lint, architecture]
+match:
+  any:
+    - regex: '^[^\w\s]? ?x? ?\d+ dependency violations \([1-9]\d* errors'
+    - all:
+        - regex: '^\s+error [\w@/.-]+: \S+'
+        - followed_by: {regex: '\d+ dependency violations \([1-9]', within: 400}
+window:
+  while: {regex: '^\s{4,}\S+( →)?$'}
+  max_lines: 20

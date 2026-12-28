@@ -1,0 +1,11 @@
+schema: 1
+id: nx_error
+description: >-
+  Nx stopping before it ran any task - a missing base commit for affected, a removed executor, a plugin
+  or project graph that fails to load, Nx Cloud access. A workspace or CI setup problem, not project code.
+tags: [js, build]
+match:
+  regex: '^\s*NX\s+(Unable to resolve \S+:\S+\.$|Command failed: git |Failed to process project graph|Failed to load \d+ Nx plugin|Failed to record run$|Nx Cloud: Workspace is unable to be authorized)'
+window:
+  until: {regex: '^Pass --verbose|^##\[|^Post job cleanup'}
+  max_lines: 25

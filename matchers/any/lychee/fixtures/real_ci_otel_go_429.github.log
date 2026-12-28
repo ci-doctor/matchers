@@ -1,0 +1,186 @@
+﻿2026-12-23T09:07:59.0680939Z Current runner version: '2.338.2'
+2026-12-23T09:07:59.0706709Z ##[group]Runner Image Provisioner
+2026-12-23T09:07:59.0707527Z Hosted Compute Agent
+2026-12-23T09:07:59.0708153Z Version: 20261207.648
+2026-12-23T09:07:59.0708854Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+2026-12-23T09:07:59.0709609Z Build Date: 2026-12-07T12:11:09Z
+2026-12-23T09:07:59.0710244Z Worker ID: {875994e6-8e8f-4a2a-b341-ada80f4e7176}
+2026-12-23T09:07:59.0710886Z Region: eastus3
+2026-12-23T09:08:02.1656781Z ##[group]Run lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8
+2026-12-23T09:08:02.1657352Z with:
+2026-12-23T09:08:02.1657893Z   args: --max-concurrency 1 --cache --max-cache-age 1d --cache-exclude-status 300..=599 .
+2026-12-23T09:08:02.1658483Z   debug: false
+2026-12-23T09:08:02.1658848Z   fail: true
+2026-12-23T09:08:02.1659223Z   failIfEmpty: true
+2026-12-23T09:08:02.1659580Z   format: markdown
+2026-12-23T09:08:02.1659925Z   jobSummary: true
+2026-12-23T09:08:02.1660351Z   lycheeVersion: v0.24.2
+2026-12-23T09:08:02.1660738Z   output: lychee/out.md
+2026-12-23T09:08:02.1661150Z   checkbox: true
+2026-12-23T09:08:02.1663937Z   token: ***
+2026-12-23T09:08:02.1664315Z   workingDirectory: .
+2026-12-23T09:08:02.1664686Z env:
+2026-12-23T09:08:02.1666953Z   GITHUB_TOKEN: ***
+2026-12-23T09:08:02.1667312Z ##[endgroup]
+2026-12-23T09:08:02.1729961Z ##[start-action display=Set up environment;id=lychee.__run]
+2026-12-23T09:08:02.1778387Z ##[group]Run # Install into $RUNNER_TEMP (not $HOME) so the install path is stable
+2026-12-23T09:08:02.1779212Z [36;1m# Install into $RUNNER_TEMP (not $HOME) so the install path is stable[0m
+2026-12-23T09:08:02.1779914Z [36;1m# across composite steps. On some runners $HOME is overridden per step[0m
+2026-12-23T09:08:02.1780561Z [36;1m# (e.g. actions/checkout temporarily sets it), which made the PATH[0m
+2026-12-23T09:08:02.1781168Z [36;1m# entry from one step and the install in another step diverge.[0m
+2026-12-23T09:08:02.1782294Z [36;1mecho "$RUNNER_TEMP/lychee/bin" >> "$GITHUB_PATH"[0m
+2026-12-23T09:08:02.1783027Z [36;1mmkdir -p "$RUNNER_TEMP/lychee/bin"[0m
+2026-12-23T09:08:02.1814143Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-23T09:08:02.1814823Z env:
+2026-12-23T09:08:02.1817228Z   GITHUB_TOKEN: ***
+2026-12-23T09:08:02.1817592Z ##[endgroup]
+2026-12-23T09:08:02.1937255Z ##[end-action id=lychee.__run;outcome=success;conclusion=success;duration_ms=20]
+2026-12-23T09:08:02.1942415Z ##[start-action display=Download and extract lychee in temp directory;id=lychee.lychee-setup]
+2026-12-23T09:08:02.1968553Z ##[group]Run # Create a temporary directory for downloads and extraction
+2026-12-23T09:08:02.1969266Z [36;1m# Create a temporary directory for downloads and extraction[0m
+2026-12-23T09:08:02.1969825Z [36;1mTEMP_DIR="${RUNNER_TEMP}/lychee-download"[0m
+2026-12-23T09:08:02.1970335Z [36;1mrm -rf "${TEMP_DIR}" && mkdir -p "${TEMP_DIR}"[0m
+2026-12-23T09:08:02.1970817Z [36;1mcd "${TEMP_DIR}"[0m
+2026-12-23T09:08:02.1971182Z [36;1m[0m
+2026-12-23T09:08:02.1971548Z [36;1mARCH=$(uname -m)[0m
+2026-12-23T09:08:02.1972295Z [36;1m# Determine filename and download URL based on version[0m
+2026-12-23T09:08:02.1972895Z [36;1mif [[ "${LYCHEE_VERSION}" =~ ^v0\.0|^v0\.1[0-5]\. ]]; then[0m
+2026-12-23T09:08:02.1973471Z [36;1m  FILENAME="lychee-${LYCHEE_VERSION}-${ARCH}-unknown-linux-gnu.tar.gz"[0m
+2026-12-23T09:08:02.1974276Z [36;1m  DOWNLOAD_URL="https://github.com/lycheeverse/lychee/releases/download/${LYCHEE_VERSION}/${FILENAME}"[0m
+2026-12-23T09:08:02.1974961Z [36;1melse[0m
+2026-12-23T09:08:02.1975363Z [36;1m  FILENAME="lychee-${ARCH}-unknown-linux-gnu.tar.gz"[0m
+2026-12-23T09:08:02.1975911Z [36;1m  if [[ "${LYCHEE_VERSION}" == 'nightly' ]]; then[0m
+2026-12-23T09:08:02.1976543Z [36;1m    DOWNLOAD_URL="https://github.com/lycheeverse/lychee/releases/download/nightly/${FILENAME}"[0m
+2026-12-23T09:08:02.1977241Z [36;1m  elif [[ "${LYCHEE_VERSION}" == 'latest' ]]; then[0m
+2026-12-23T09:08:02.1977888Z [36;1m    DOWNLOAD_URL="https://github.com/lycheeverse/lychee/releases/latest/download/${FILENAME}"[0m
+2026-12-23T09:08:02.1978454Z [36;1m  else[0m
+2026-12-23T09:08:02.1979110Z [36;1m    DOWNLOAD_URL="https://github.com/lycheeverse/lychee/releases/download/lychee-${LYCHEE_VERSION}/${FILENAME}"[0m
+2026-12-23T09:08:02.1979742Z [36;1m  fi[0m
+2026-12-23T09:08:02.1980083Z [36;1mfi[0m
+2026-12-23T09:08:02.1980435Z [36;1m[0m
+2026-12-23T09:08:02.1980841Z [36;1mecho "Downloading from: ${DOWNLOAD_URL}"[0m
+2026-12-23T09:08:02.1981468Z [36;1mcurl -sfLO "${DOWNLOAD_URL}"[0m
+2026-12-23T09:08:02.1982074Z [36;1m[0m
+2026-12-23T09:08:02.1982477Z [36;1mecho "Extracting ${FILENAME}"[0m
+2026-12-23T09:08:02.1982953Z [36;1mtar -xvzf "${FILENAME}"[0m
+2026-12-23T09:08:02.1983354Z [36;1mrm -rv "${FILENAME}"[0m
+2026-12-23T09:08:02.1983734Z [36;1m[0m
+2026-12-23T09:08:02.1984155Z [36;1m# Detect if lychee binary is in a subfolder within the tar.gz[0m
+2026-12-23T09:08:02.1984759Z [36;1mif ! [[ -f "${TEMP_DIR}/lychee" ]]; then[0m
+2026-12-23T09:08:02.1985373Z [36;1m  TEMP_DIR="$(echo "${TEMP_DIR}"/lychee-*)"  # need `echo` to evaluate glob[0m
+2026-12-23T09:08:02.1985922Z [36;1mfi[0m
+2026-12-23T09:08:02.1986289Z [36;1mif ! [[ -f "${TEMP_DIR}/lychee" ]]; then[0m
+2026-12-23T09:08:02.1986844Z [36;1m  echo "Cannot find lychee binary in $TEMP_DIR. Did the archive structure change?" >&2[0m
+2026-12-23T09:08:02.1987443Z [36;1m  exit 1[0m
+2026-12-23T09:08:02.1987818Z [36;1mfi[0m
+2026-12-23T09:08:02.1988148Z [36;1m[0m
+2026-12-23T09:08:02.1988536Z [36;1m# Output temp directory for use in later steps[0m
+2026-12-23T09:08:02.1989009Z [36;1mecho "temp_dir=${TEMP_DIR}" >> $GITHUB_OUTPUT[0m
+2026-12-23T09:08:02.2017006Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-23T09:08:02.2017627Z env:
+2026-12-23T09:08:02.2020182Z   GITHUB_TOKEN: ***
+2026-12-23T09:08:02.2020593Z   LYCHEE_VERSION: v0.24.2
+2026-12-23T09:08:02.2020966Z ##[endgroup]
+2026-12-23T09:08:02.2127445Z Downloading from: https://github.com/lycheeverse/lychee/releases/download/lychee-v0.24.2/lychee-x86_64-unknown-linux-gnu.tar.gz
+2026-12-23T09:08:02.3366996Z Extracting lychee-x86_64-unknown-linux-gnu.tar.gz
+2026-12-23T09:08:02.3392786Z lychee-x86_64-unknown-linux-gnu/
+2026-12-23T09:08:02.3393843Z lychee-x86_64-unknown-linux-gnu/README.md
+2026-12-23T09:08:02.3394497Z lychee-x86_64-unknown-linux-gnu/docs/
+2026-12-23T09:08:02.3395162Z lychee-x86_64-unknown-linux-gnu/docs/lychee.1
+2026-12-23T09:08:02.3395701Z lychee-x86_64-unknown-linux-gnu/docs/TROUBLESHOOTING.md
+2026-12-23T09:08:02.3396276Z lychee-x86_64-unknown-linux-gnu/docs/PRE_COMMIT.md
+2026-12-23T09:08:02.3396868Z lychee-x86_64-unknown-linux-gnu/complete/
+2026-12-23T09:08:02.3397603Z lychee-x86_64-unknown-linux-gnu/complete/_lychee.ps1
+2026-12-23T09:08:02.3398322Z lychee-x86_64-unknown-linux-gnu/complete/lychee.elv
+2026-12-23T09:08:02.3399062Z lychee-x86_64-unknown-linux-gnu/complete/lychee.fish
+2026-12-23T09:08:02.3399772Z lychee-x86_64-unknown-linux-gnu/complete/lychee.bash
+2026-12-23T09:08:02.3400583Z lychee-x86_64-unknown-linux-gnu/complete/_lychee
+2026-12-23T09:08:02.3401066Z lychee-x86_64-unknown-linux-gnu/lychee
+2026-12-23T09:08:02.4389580Z removed 'lychee-x86_64-unknown-linux-gnu.tar.gz'
+2026-12-23T09:08:02.4408175Z ##[end-action id=lychee.lychee-setup;outcome=success;conclusion=success;duration_ms=246]
+2026-12-23T09:08:02.4411507Z ##[start-action display=Install lychee;id=lychee.__run_2]
+2026-12-23T09:08:02.4515788Z ##[group]Run # Install lychee from the temporary directory
+2026-12-23T09:08:02.4516396Z [36;1m# Install lychee from the temporary directory[0m
+2026-12-23T09:08:02.4517185Z [36;1minstall -t "$RUNNER_TEMP/lychee/bin" -D "/home/runner/work/_temp/lychee-download/lychee-x86_64-unknown-linux-gnu/lychee"[0m
+2026-12-23T09:08:02.4543442Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-23T09:08:02.4543931Z env:
+2026-12-23T09:08:02.4546452Z   GITHUB_TOKEN: ***
+2026-12-23T09:08:02.4546830Z ##[endgroup]
+2026-12-23T09:08:02.4719493Z ##[end-action id=lychee.__run_2;outcome=success;conclusion=success;duration_ms=30]
+2026-12-23T09:08:02.4729605Z ##[start-action display=Run Lychee;id=lychee.run-lychee]
+2026-12-23T09:08:02.5011747Z ##[group]Run /home/runner/work/_actions/lycheeverse/lychee-action/e7477775783ea5526144ba13e8db5eec57747ce8/entrypoint.sh
+2026-12-23T09:08:02.5013039Z [36;1m/home/runner/work/_actions/lycheeverse/lychee-action/e7477775783ea5526144ba13e8db5eec57747ce8/entrypoint.sh[0m
+2026-12-23T09:08:02.5040362Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-23T09:08:02.5041105Z env:
+2026-12-23T09:08:02.5043796Z   GITHUB_TOKEN: ***
+2026-12-23T09:08:02.5046058Z   INPUT_TOKEN: ***
+2026-12-23T09:08:02.5046604Z   INPUT_ARGS: --max-concurrency 1 --cache --max-cache-age 1d --cache-exclude-status 300..=599 .
+2026-12-23T09:08:02.5047193Z   INPUT_DEBUG: false
+2026-12-23T09:08:02.5047601Z   INPUT_FAIL: true
+2026-12-23T09:08:02.5047973Z   INPUT_FAILIFEMPTY: true
+2026-12-23T09:08:02.5048391Z   INPUT_FORMAT: markdown
+2026-12-23T09:08:02.5048766Z   INPUT_JOBSUMMARY: true
+2026-12-23T09:08:02.5049190Z   INPUT_CHECKBOX: true
+2026-12-23T09:08:02.5049586Z   INPUT_OUTPUT: lychee/out.md
+2026-12-23T09:08:02.5050221Z   SUMMARY_URL: https://github.com/open-telemetry/opentelemetry-go/actions/runs/51294092197#summary-158452373391
+2026-12-23T09:08:02.5050872Z ##[endgroup]
+2026-12-23T09:08:02.8269481Z   [WARN] Cache is too old (age: 3d 23h 59m 53s, max age: 1d 0h 0m 0s). Discarding and recreating.
+2026-12-23T09:12:22.2794922Z Hint: Encountered rate limit responses. You might be able to work around this by adding `[hosts."pkg.go.dev"]` to the TOML config to adjust the `concurrency` and `request_interval` values.
+2026-12-23T09:12:22.2796787Z Hint: Followed 16 redirects. You might want to consider replacing redirecting URLs with the resolved URLs. Use verbose mode (`-v`/`-vv`) to see redirection details.
+2026-12-23T09:12:22.2798189Z Hint: You can configure accepted/rejected response codes with `-a` or `--accept`
+2026-12-23T09:12:22.2940260Z # Summary
+2026-12-23T09:12:22.2940603Z 
+2026-12-23T09:12:22.2941456Z | Status         | Count |
+2026-12-23T09:12:22.2942472Z |----------------|-------|
+2026-12-23T09:12:22.2943296Z | 🔍 Total       | 968   |
+2026-12-23T09:12:22.2943943Z | 🔗 Unique      | 771   |
+2026-12-23T09:12:22.2944688Z | ✅ Successful  | 957   |
+2026-12-23T09:12:22.2945583Z | ⏳ Timeouts    | 0     |
+2026-12-23T09:12:22.2946374Z | 🔀 Redirected  | 16    |
+2026-12-23T09:12:22.2946938Z | 👻 Excluded    | 8     |
+2026-12-23T09:12:22.2947525Z | ❓ Unknown     | 0     |
+2026-12-23T09:12:22.2948014Z | 🚫 Errors      | 3     |
+2026-12-23T09:12:22.2948528Z | ⛔ Unsupported | 0     |
+2026-12-23T09:12:22.2948818Z 
+2026-12-23T09:12:22.2949013Z ## Errors per input
+2026-12-23T09:12:22.2949280Z 
+2026-12-23T09:12:22.2949557Z ### Errors in ./sdk/trace/tracetest/README.md
+2026-12-23T09:12:22.2949895Z 
+2026-12-23T09:12:22.2950597Z * [429] <https://pkg.go.dev/go.opentelemetry.io/otel/sdk/trace/tracetest> (at 3:1) | Rejected status code: 429 Too Many Requests
+2026-12-23T09:12:22.2951304Z 
+2026-12-23T09:12:22.2951478Z ### Errors in ./semconv/v1.45.0/README.md
+2026-12-23T09:12:22.2952081Z 
+2026-12-23T09:12:22.2953292Z * [429] <https://pkg.go.dev/badge/go.opentelemetry.io/otel/semconv/v1.45.0> (at 3:2) | Rejected status code: 429 Too Many Requests
+2026-12-23T09:12:22.2954013Z 
+2026-12-23T09:12:22.2954290Z ### Errors in ./semconv/v1.7.0/README.md
+2026-12-23T09:12:22.2954632Z 
+2026-12-23T09:12:22.2955323Z * [429] <https://pkg.go.dev/go.opentelemetry.io/otel/semconv/v1.7.0> (at 3:1) | Rejected status code: 429 Too Many Requests
+2026-12-23T09:12:22.2956046Z 
+2026-12-23T09:12:22.2956714Z 
+2026-12-23T09:12:22.2989695Z ##[notice]Summary report available at: https://github.com/open-telemetry/opentelemetry-go/actions/runs/51294092197#summary-158452373391
+2026-12-23T09:12:22.2992460Z ##[error]Process completed with exit code 2.
+2026-12-23T09:12:22.3014222Z ##[end-action id=lychee.run-lychee;outcome=failure;conclusion=failure;duration_ms=259828]
+2026-12-23T09:12:22.3114415Z ##[group]Run actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+2026-12-23T09:12:22.3114899Z with:
+2026-12-23T09:12:22.3115210Z   path: .lycheecache
+2026-12-23T09:12:22.3115646Z   key: cache-lychee-00000000000000000000000000000000
+2026-12-23T09:12:22.3116208Z   enableCrossOsArchive: false
+2026-12-23T09:12:22.3116565Z ##[endgroup]
+2026-12-23T09:12:22.4367920Z [command]/usr/bin/tar --posix -cf cache.tzst --exclude cache.tzst -P -C /home/runner/work/opentelemetry-go/opentelemetry-go --files-from manifest.txt --use-compress-program zstdmt
+2026-12-23T09:12:22.5547196Z Failed to save: Unable to reserve cache with key cache-lychee-a8467500ce9dbacb236b03db0a7d9c1461466106, another job may be creating this cache.
+2026-12-23T09:12:22.5739247Z Post job cleanup.
+2026-12-23T09:12:22.6540520Z [command]/usr/bin/git version
+2026-12-23T09:12:22.6576596Z git version 2.56.1
+2026-12-23T09:12:22.6606549Z Temporarily overriding HOME='/home/runner/work/_temp/7eb69b6d-421a-4932-a0fa-8eeabeb46951' before making global git config changes
+2026-12-23T09:12:22.6608336Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-23T09:12:22.6611574Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/opentelemetry-go/opentelemetry-go
+2026-12-23T09:12:22.6643085Z Removing SSH command configuration
+2026-12-23T09:12:22.6649090Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-23T09:12:22.6681673Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-23T09:12:22.6915180Z Removing HTTP extra header
+2026-12-23T09:12:22.6920127Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-23T09:12:22.6953452Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-23T09:12:22.7181395Z Removing includeIf entries pointing to credentials config files
+2026-12-23T09:12:22.7189876Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-23T09:12:22.7220050Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-23T09:12:22.7604864Z Cleaning up orphan processes

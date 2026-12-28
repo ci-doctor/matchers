@@ -1,0 +1,24 @@
+… [12 lines elided] …
+  1) test a node started before distribution joins once it is connected (Kadex.Transport.DistributedErlangIntegrationTest)
+     test/kadex/transport/distributed_erlang_integration_test.exs:46
+     ** (MatchError) no match of right hand side value:
+         {:error,
+          {{:shutdown, {:failed_to_start_child, :net_kernel, {:EXIT, :nodistribution}}},
+           {:child, :undefined, :net_sup_dynamic,
+            {:erl_distribution, :start_link,
+             [
+               %{
+                 name: :"kadex-2629-2815@127.0.0.1",
+                 supervisor: :net_sup_dynamic,
+                 name_domain: :longnames,
+                 clean_halt: false
+               }
+             ]}, :permanent, false, 1000, :supervisor, [:erl_distribution]}}}
+     code: late = start_distribution(late)
+     stacktrace:
+       (kadex 0.1.0) test/support/erlang_cluster.ex:15: Kadex.ErlangCluster.start_distribution/1
+       test/kadex/transport/distributed_erlang_integration_test.exs:49: (test)
+… [1 lines elided] …
+Finished in 41.4 seconds (41.4s async, 0.00s sync)
+Result: 449/450 passed (9/9 doctests, 30/30 properties, 410/411 tests)
+Failed: 1 test

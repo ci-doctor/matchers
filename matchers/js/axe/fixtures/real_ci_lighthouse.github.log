@@ -1,0 +1,127 @@
+﻿2026-09-30T19:10:22.8433156Z Current runner version: '2.337.0'
+2026-09-30T19:10:22.8447705Z ##[group]Runner Image Provisioner
+2026-09-30T19:10:22.8448274Z Hosted Compute Agent
+2026-09-30T19:10:22.8448611Z Version: 20260828.587
+2026-09-30T19:10:22.8448970Z Commit: abac92662cab4cc7352de4f9f9d2e2419aad9c29
+2026-09-30T19:10:22.8449433Z Build Date: 2026-08-28T16:44:25Z
+2026-09-30T19:10:22.8449858Z Worker ID: {e31eccb9-2941-413a-b202-91b03cd44ccf}
+2026-09-30T19:10:22.8450289Z Azure Region: centralus
+2026-09-30T19:10:27.0077232Z ##[group]Run actions/checkout@v4
+2026-09-30T19:10:27.0077657Z with:
+2026-09-30T19:10:27.0077811Z   repository: OBLIQ-in/OBLIQ-Website
+2026-09-30T19:10:27.0079415Z   token: ***
+2026-09-30T19:10:27.0079556Z   ssh-strict: true
+2026-09-30T19:10:27.0079696Z   ssh-user: git
+2026-09-30T19:10:27.0081438Z ##[endgroup]
+2026-09-30T19:10:27.7633120Z ##[group]Run actions/setup-node@v4
+2026-09-30T19:10:27.7633321Z with:
+2026-09-30T19:10:27.7633474Z   node-version: 20
+2026-09-30T19:10:27.7633634Z   cache: npm
+2026-09-30T19:10:27.7633800Z   always-auth: false
+2026-09-30T19:10:27.7633962Z   check-latest: false
+2026-09-30T19:10:27.7635672Z ##[endgroup]
+2026-09-30T19:10:33.5950594Z ##[group]Run npm ci
+2026-09-30T19:10:33.5950775Z [36;1mnpm ci[0m
+2026-09-30T19:10:33.6175135Z shell: /usr/bin/bash -e {0}
+2026-09-30T19:10:33.6175307Z ##[endgroup]
+2026-09-30T19:10:38.7951829Z ##[group]Run npm run build
+2026-09-30T19:10:38.7952010Z [36;1mnpm run build[0m
+2026-09-30T19:10:38.8004741Z shell: /usr/bin/bash -e {0}
+2026-09-30T19:10:38.8004888Z env:
+2026-09-30T19:10:38.8005007Z   NEXT_TELEMETRY_DISABLED: 1
+2026-09-30T19:10:38.8005147Z ##[endgroup]
+2026-09-30T19:10:49.4323344Z ##[group]Run treosh/lighthouse-ci-action@v12
+2026-09-30T19:10:49.4323604Z with:
+2026-09-30T19:10:49.4323802Z   configPath: ./lighthouserc.json
+2026-09-30T19:10:49.4324075Z   uploadHandler: temporary-public-storage
+2026-09-30T19:10:49.4324336Z   summary: true
+2026-09-30T19:10:49.4324533Z   artifactName: lighthouse-results
+2026-09-30T19:10:49.4324788Z ##[endgroup]
+2026-09-30T19:11:19.8939796Z    - Local:        http://localhost:3000
+2026-09-30T19:11:19.8940097Z    - Network:      http://192.0.2.1:3000
+2026-09-30T19:11:19.8940261Z 
+2026-09-30T19:11:19.8940366Z  ✓ Starting...
+2026-09-30T19:11:19.8940572Z  ✓ Ready in 320ms
+2026-09-30T19:11:19.8941049Z 
+2026-09-30T19:11:19.8941055Z 
+2026-09-30T19:11:41.4444986Z Run #1...done.
+2026-09-30T19:11:52.6424011Z Run #2...done.
+2026-09-30T19:12:03.8776057Z Run #3...done.
+2026-09-30T19:12:03.8776530Z Running Lighthouse 3 time(s) on http://localhost:3000/about
+2026-09-30T19:12:56.9923702Z Run #1...done.
+2026-09-30T19:13:50.0977650Z Run #2...done.
+2026-09-30T19:14:43.2503661Z Run #3...done.
+2026-09-30T19:14:43.2503976Z Running Lighthouse 3 time(s) on http://localhost:3000/pricing
+2026-09-30T19:15:36.4621334Z Run #1...done.
+2026-09-30T19:16:29.7106581Z Run #2...done.
+2026-09-30T19:17:22.8760749Z Run #3...done.
+2026-09-30T19:17:22.9273096Z Done running Lighthouse!
+2026-09-30T19:17:22.9403030Z ##[endgroup]
+2026-09-30T19:17:22.9409903Z ##[group]Asserting
+2026-09-30T19:17:23.1248846Z Checking assertions against 3 URL(s), 9 total run(s)
+2026-09-30T19:17:23.1249062Z 
+2026-09-30T19:17:23.1295712Z 8 result(s) for [1mhttp://localhost:3000/[0m :
+2026-09-30T19:17:23.1295949Z 
+2026-09-30T19:17:23.1296652Z   [31m✘[0m  [1mcolor-contrast[0m failure for [1mminScore[0m assertion
+2026-09-30T19:17:23.1297171Z        Background and foreground colors do not have a sufficient contrast ratio.
+2026-09-30T19:17:23.1297787Z        https://dequeuniversity.com/rules/axe/4.10/color-contrast
+2026-09-30T19:17:23.1298010Z 
+2026-09-30T19:17:23.1298567Z         expected: >=[32m0.9[0m
+2026-09-30T19:17:23.1298841Z            found: [31m0[0m
+2026-09-30T19:17:23.1299112Z       [2mall values: 0, 0, 0[0m
+2026-09-30T19:17:23.1299263Z 
+2026-09-30T19:17:23.1299268Z 
+2026-09-30T19:17:23.1299608Z   [31m✘[0m  [1mlabel-content-name-mismatch[0m failure for [1mminScore[0m assertion
+2026-09-30T19:17:23.1300174Z        Elements with visible text labels do not have matching accessible names.
+2026-09-30T19:17:23.1300676Z        https://dequeuniversity.com/rules/axe/4.10/label-content-name-mismatch
+2026-09-30T19:17:23.1300948Z 
+2026-09-30T19:17:23.1301087Z         expected: >=[32m0.9[0m
+2026-09-30T19:17:23.1301354Z            found: [31m0[0m
+2026-09-30T19:17:23.1331169Z   ⚠️  [1mlegacy-javascript[0m warning for [1mmaxLength[0m assertion
+2026-09-30T19:17:23.1331416Z        Avoid serving legacy JavaScript to modern browsers
+2026-09-30T19:17:23.1331605Z        https://web.dev/baseline
+2026-09-30T19:17:23.1331697Z 
+2026-09-30T19:17:23.1331778Z         expected: <=[32m0[0m
+2026-09-30T19:17:23.1331931Z            found: [31m1[0m
+2026-09-30T19:17:23.1332094Z       [2mall values: 1, 1, 1[0m
+2026-09-30T19:17:23.1332186Z 
+2026-09-30T19:17:23.1332189Z 
+2026-09-30T19:17:23.1332356Z   ⚠️  [1mrender-blocking-insight[0m warning for [1mmaxLength[0m assertion
+2026-09-30T19:17:23.1332581Z        Render blocking requests
+2026-09-30T19:17:23.1332854Z        https://web.dev/learn/performance/understanding-the-critical-path#render-blocking_resources
+2026-09-30T19:17:23.1333070Z 
+2026-09-30T19:17:23.1333151Z         expected: <=[32m0[0m
+2026-09-30T19:17:23.1333304Z            found: [31m1[0m
+2026-09-30T19:17:23.1333466Z       [2mall values: 1, 1, 1[0m
+2026-09-30T19:17:23.1333557Z 
+2026-09-30T19:17:23.1333656Z Assertion failed. Exiting with status code 1.
+2026-09-30T19:17:23.1391275Z ##[endgroup]
+2026-09-30T19:17:23.1391753Z ##[group]Uploading
+2026-09-30T19:17:23.3103801Z Dumping 9 reports to disk at /home/runner/work/OBLIQ-Website/OBLIQ-Website/.lighthouseci...
+2026-09-30T19:17:23.6479013Z Done writing reports to disk.
+2026-09-30T19:17:23.6652785Z ##[endgroup]
+2026-09-30T19:17:23.6832148Z ##[error]8 results for http://localhost:3000/
+
+❌ `color-contrast` failure for `minScore` assertion (Background and foreground colors do not have a sufficient contrast ratio.: https://dequeuniversity.com/rules/axe/4.10/color-contrast )
+Expected >= 0.9, but found 0
+
+❌ `label-content-name-mismatch` failure for `minScore` assertion (Elements with visible text labels do not have matching accessible names.: https://dequeuniversity.com/rules/axe/4.10/label-content-name-mismatch )
+Expected >= 0.9, but found 0
+
+❌ `legacy-javascript-insight` failure for `minScore` assertion (Legacy JavaScript: https://web.dev/articles/baseline-and-polyfills )
+Expected >= 0.9, but found 0
+
+❌ `network-dependency-tree-insight` failure for `minScore` assertion (Network dependency tree: https://developer.chrome.com/docs/lighthouse/performance/critical-request-chains )
+Expected >= 0.9, but found 0
+
+❌ `unused-javascript` failure for `maxLength` assertion (Reduce unused JavaScript: https://developer.chrome.com/docs/lighthouse/performance/unused-javascript/ )
+2026-09-30T19:17:23.6850101Z ##[error]7 results for http://localhost:3000/about
+
+2026-09-30T19:17:23.6866843Z ##[error]7 results for http://localhost:3000/pricing
+
+2026-09-30T19:17:23.7937267Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-09-30T19:17:23.7966176Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-09-30T19:17:23.8168552Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-09-30T19:17:23.8199816Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-09-30T19:17:23.8495354Z Cleaning up orphan processes
+2026-09-30T19:17:23.8681726Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-node@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

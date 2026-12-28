@@ -1,0 +1,146 @@
+﻿2026-12-23T07:15:20.6869983Z Current runner version: '2.338.2'
+2026-12-23T07:15:20.6885540Z ##[group]Runner Image Provisioner
+2026-12-23T07:15:20.6886059Z Hosted Compute Agent
+2026-12-23T07:15:20.6886386Z Version: 20261207.648
+2026-12-23T07:15:20.6886843Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+2026-12-23T07:15:20.6887262Z Build Date: 2026-12-07T12:11:09Z
+2026-12-23T07:15:20.6887729Z Worker ID: {864bba5b-7347-468c-8f97-8a5d13603aa7}
+2026-12-23T07:15:20.6888142Z Region: southcentralus
+2026-12-23T07:15:22.2266085Z ##[group]Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+2026-12-23T07:15:22.2267006Z with:
+2026-12-23T07:15:22.2267490Z   persist-credentials: false
+2026-12-23T07:15:22.2268081Z   repository: drydocs/meridian
+2026-12-23T07:15:22.2272682Z   token: ***
+2026-12-23T07:15:22.2273161Z   ssh-strict: true
+2026-12-23T07:15:22.2279121Z ##[endgroup]
+2026-12-23T07:15:23.1584839Z ##[group]Run pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115
+2026-12-23T07:15:23.1585117Z with:
+2026-12-23T07:15:23.1585480Z   dest: ~/setup-pnpm
+2026-12-23T07:15:23.1585656Z   run_install: null
+2026-12-23T07:15:23.1585825Z   cache: false
+2026-12-23T07:15:23.1586007Z   cache_dependency_path: pnpm-lock.yaml
+2026-12-23T07:15:23.1586597Z ##[endgroup]
+2026-12-23T07:15:25.4940786Z ##[group]Run actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+2026-12-23T07:15:25.4941008Z with:
+2026-12-23T07:15:25.4941132Z   node-version-file: .node-version
+2026-12-23T07:15:25.4941282Z   cache: pnpm
+2026-12-23T07:15:25.4941399Z   check-latest: false
+2026-12-23T07:15:25.4941526Z   allow-alpha: false
+2026-12-23T07:15:25.4943570Z ##[endgroup]
+2026-12-23T07:15:31.0256539Z ##[group]Run pnpm install --frozen-lockfile
+2026-12-23T07:15:31.0256803Z [36;1mpnpm install --frozen-lockfile[0m
+2026-12-23T07:15:31.0307418Z shell: /usr/bin/bash -e {0}
+2026-12-23T07:15:31.0307565Z env:
+2026-12-23T07:15:31.0307719Z   PNPM_HOME: /home/runner/setup-pnpm/node_modules/.bin
+2026-12-23T07:15:31.0307899Z ##[endgroup]
+2026-12-23T07:15:33.7851436Z ##[group]Run pnpm --filter @meridian/web build
+2026-12-23T07:15:33.7851672Z [36;1mpnpm --filter @meridian/web build[0m
+2026-12-23T07:15:33.7881931Z shell: /usr/bin/bash -e {0}
+2026-12-23T07:15:33.7882072Z env:
+2026-12-23T07:15:33.7882214Z   PNPM_HOME: /home/runner/setup-pnpm/node_modules/.bin
+2026-12-23T07:15:33.7882395Z   STELLAR_NETWORK: testnet
+2026-12-23T07:15:33.7882531Z ##[endgroup]
+2026-12-23T07:15:39.8188211Z ##[group]Run pnpm --filter @meridian/web preview &
+2026-12-23T07:15:39.8188449Z [36;1mpnpm --filter @meridian/web preview &[0m
+2026-12-23T07:15:39.8219216Z shell: /usr/bin/bash -e {0}
+2026-12-23T07:15:39.8219362Z env:
+2026-12-23T07:15:39.8219509Z   PNPM_HOME: /home/runner/setup-pnpm/node_modules/.bin
+2026-12-23T07:15:39.8219708Z   STELLAR_NETWORK: testnet
+2026-12-23T07:15:39.8219847Z ##[endgroup]
+2026-12-23T07:15:40.2445936Z   - `__dirname` (vite.config.ts:8:24). Use `import.meta.dirname` instead
+2026-12-23T07:15:40.2446573Z Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.[39m
+2026-12-23T07:15:40.2583387Z   [32m➜[39m  [1mLocal[22m:   [36mhttp://localhost:[1m3000[22m/app/[39m
+2026-12-23T07:15:40.2584047Z [2m  [32m➜[39m  [1mNetwork[22m[2m: use [22m[1m--host[22m[2m to expose[22m
+2026-12-23T07:15:44.8304464Z ##[group]Run for i in $(seq 1 30); do
+2026-12-23T07:15:44.8304692Z [36;1mfor i in $(seq 1 30); do[0m
+2026-12-23T07:15:44.8304920Z [36;1m  if curl -sf http://localhost:3000/app/ > /dev/null 2>&1; then[0m
+2026-12-23T07:15:44.8305263Z [36;1m    echo "Preview server is up"[0m
+2026-12-23T07:15:44.8305418Z [36;1m    exit 0[0m
+2026-12-23T07:15:44.8305538Z [36;1m  fi[0m
+2026-12-23T07:15:44.8305667Z [36;1m  echo "Waiting ($i/30)..."[0m
+2026-12-23T07:15:44.8305816Z [36;1m  sleep 2[0m
+2026-12-23T07:15:44.8305936Z [36;1mdone[0m
+2026-12-23T07:15:44.8306098Z [36;1mecho "ERROR: preview server did not start in time" >&2[0m
+2026-12-23T07:15:44.8306288Z [36;1mexit 1[0m
+2026-12-23T07:15:44.8337270Z shell: /usr/bin/bash -e {0}
+2026-12-23T07:15:44.8337412Z env:
+2026-12-23T07:15:44.8337567Z   PNPM_HOME: /home/runner/setup-pnpm/node_modules/.bin
+2026-12-23T07:15:44.8337749Z ##[endgroup]
+2026-12-23T07:15:44.8541510Z Preview server is up
+2026-12-23T07:15:44.8560734Z ##[group]Run set -o pipefail
+2026-12-23T07:15:44.8560918Z [36;1mset -o pipefail[0m
+2026-12-23T07:15:44.8561163Z [36;1mnode apps/web/scripts/check-lighthouse.mjs http://localhost:3000/app/ \[0m
+2026-12-23T07:15:44.8561419Z [36;1m  2>&1 | tee /tmp/lighthouse-output.txt[0m
+2026-12-23T07:15:44.8561597Z [36;1mEXIT_CODE=${PIPESTATUS[0]}[0m
+2026-12-23T07:15:44.8561793Z [36;1m# Write median table and any failures to the job summary.[0m
+2026-12-23T07:15:44.8561987Z [36;1m{[0m
+2026-12-23T07:15:44.8562113Z [36;1m  echo "## Lighthouse Mobile Gate"[0m
+2026-12-23T07:15:44.8562267Z [36;1m  echo ""[0m
+2026-12-23T07:15:44.8562389Z [36;1m  echo '```'[0m
+2026-12-23T07:15:44.8562533Z [36;1m  cat /tmp/lighthouse-output.txt[0m
+2026-12-23T07:15:44.8562688Z [36;1m  echo '```'[0m
+2026-12-23T07:15:44.8562818Z [36;1m} >> "$GITHUB_STEP_SUMMARY"[0m
+2026-12-23T07:15:44.8562966Z [36;1mexit "$EXIT_CODE"[0m
+2026-12-23T07:15:44.8588708Z shell: /usr/bin/bash -e {0}
+2026-12-23T07:15:44.8588867Z env:
+2026-12-23T07:15:44.8589014Z   PNPM_HOME: /home/runner/setup-pnpm/node_modules/.bin
+2026-12-23T07:15:44.8589188Z ##[endgroup]
+2026-12-23T07:15:44.8835854Z Running Lighthouse 3× against http://localhost:3000/app/ (mobile, simulated throttling)...
+2026-12-23T07:15:44.8836153Z 
+2026-12-23T07:15:44.8836404Z   Run 1/3...
+2026-12-23T07:16:11.2915320Z   Run 2/3...
+2026-12-23T07:16:23.8219348Z   Run 3/3...
+2026-12-23T07:16:36.3692133Z 
+2026-12-23T07:16:36.3720572Z === Meridian Lighthouse Mobile Gate ===
+2026-12-23T07:16:36.3720878Z 
+2026-12-23T07:16:36.3721391Z Median scores:
+2026-12-23T07:16:36.3722285Z   performance          0.93  ✓
+2026-12-23T07:16:36.3722604Z   accessibility        0.98  ✓
+2026-12-23T07:16:36.3723316Z   best-practices       0.96  ✓
+2026-12-23T07:16:36.3723721Z   seo                  1.00  ✓
+2026-12-23T07:16:36.3724052Z 
+2026-12-23T07:16:36.3724210Z Median metrics:
+2026-12-23T07:16:36.3724372Z   LCP                  2258 ms  ✓
+2026-12-23T07:16:36.3724545Z   CLS                  0.109  ❌
+2026-12-23T07:16:36.3724745Z   TBT                  0 ms  ✓
+2026-12-23T07:16:36.3724903Z   FCP                  2104 ms  ✓
+2026-12-23T07:16:36.3725070Z   SI                   2104 ms  ✓
+2026-12-23T07:16:36.3725392Z   TTI                  2258 ms  ✓
+2026-12-23T07:16:36.3725484Z 
+2026-12-23T07:16:36.3725634Z ❌ LIGHTHOUSE GATE FAILED — thresholds not met:
+2026-12-23T07:16:36.3725846Z    • CLS: 0.109 > threshold 0.1
+2026-12-23T07:16:36.3725941Z 
+2026-12-23T07:16:36.3741162Z ##[error]Process completed with exit code 1.
+2026-12-23T07:16:36.3788678Z ##[group]Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+2026-12-23T07:16:36.3788900Z with:
+2026-12-23T07:16:36.3789023Z   name: lighthouse-reports
+2026-12-23T07:16:36.3789163Z   path: /tmp/meridian-lh-*/
+2026-12-23T07:16:36.3789301Z   if-no-files-found: ignore
+2026-12-23T07:16:36.3789441Z   compression-level: 6
+2026-12-23T07:16:36.3789562Z   overwrite: false
+2026-12-23T07:16:36.3789684Z   include-hidden-files: false
+2026-12-23T07:16:36.3789819Z   archive: true
+2026-12-23T07:16:36.3789934Z env:
+2026-12-23T07:16:36.3790070Z   PNPM_HOME: /home/runner/setup-pnpm/node_modules/.bin
+2026-12-23T07:16:36.3790252Z ##[endgroup]
+2026-12-23T07:16:36.4708914Z With the provided path, there will be 3 files uploaded
+2026-12-23T07:16:36.4710756Z Artifact name is valid!
+2026-12-23T07:16:36.4711140Z Root directory input is valid!
+2026-12-23T07:16:36.7468222Z Uploading artifact: lighthouse-reports.zip
+2026-12-23T07:16:36.7492063Z Beginning upload of artifact content to blob storage
+2026-12-23T07:16:37.0307249Z Uploaded bytes 220081
+2026-12-23T07:16:37.0684927Z Finished uploading artifact content to blob storage!
+2026-12-23T07:16:37.0686017Z SHA256 digest of uploaded artifact is 4836728fd6b47e9d9bc63b77b3103b4044789d73e73e33fb4b22a991161090f7
+2026-12-23T07:16:37.0686513Z Finalizing artifact upload
+2026-12-23T07:16:37.5093172Z Artifact lighthouse-reports successfully finalized. Artifact ID 17637921258
+2026-12-23T07:16:37.5093686Z Artifact lighthouse-reports has been successfully uploaded! Final size is 220081 bytes. Artifact ID is 17637921258
+2026-12-23T07:16:37.5096072Z Artifact download URL: https://github.com/drydocs/meridian/actions/runs/51273893208/artifacts/17637921258
+2026-12-23T07:16:37.5245351Z Post job cleanup.
+2026-12-23T07:16:37.6104016Z Pruning is unnecessary.
+2026-12-23T07:16:37.6222687Z Post job cleanup.
+2026-12-23T07:16:37.7464142Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-23T07:16:37.7492121Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-23T07:16:37.7804373Z Cleaning up orphan processes
+2026-12-23T07:16:37.8015301Z Terminate orphan process: pid (2479) (node)
+2026-12-23T07:16:37.8034506Z Terminate orphan process: pid (2498) (sh)
+2026-12-23T07:16:37.8068297Z Terminate orphan process: pid (2499) (node)

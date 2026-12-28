@@ -1,0 +1,110 @@
+﻿2026-12-23T02:12:19.5976406Z Current runner version: '2.338.2'
+2026-12-23T02:12:19.5998136Z ##[group]Runner Image Provisioner
+2026-12-23T02:12:19.5999079Z Hosted Compute Agent
+2026-12-23T02:12:19.5999598Z Version: 20261207.648
+2026-12-23T02:12:19.6000289Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+2026-12-23T02:12:19.6001298Z Build Date: 2026-12-07T12:11:09Z
+2026-12-23T02:12:19.6001950Z Worker ID: {26eb5705-0e22-4ba8-a8fe-e3a295b9dd33}
+2026-12-23T02:12:19.6002988Z Region: eastus
+2026-12-23T02:12:19.6003493Z Cloud: Azure
+2026-12-23T02:12:19.6003968Z ##[endgroup]
+2026-12-23T02:12:19.6005209Z ##[group]Operating System
+2026-12-23T02:12:19.6005787Z Ubuntu
+2026-12-23T02:12:19.6006663Z 26.04.1
+2026-12-23T02:12:19.6007190Z LTS
+2026-12-23T02:12:19.6007655Z ##[endgroup]
+2026-12-23T02:12:19.6008226Z ##[group]Runner Image
+2026-12-23T02:12:19.6008856Z Image: ubuntu-26.04
+2026-12-23T02:12:19.6009413Z Version: 20261214.36.1
+2026-12-23T02:12:19.6010598Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261214.36/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-23T02:12:19.6012351Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261214.36
+2026-12-23T02:12:19.6013262Z ##[endgroup]
+2026-12-23T02:12:19.6014323Z ##[group]GITHUB_TOKEN Permissions
+2026-12-23T02:12:19.6016414Z Issues: write
+2026-12-23T02:12:19.6017000Z Metadata: read
+2026-12-23T02:12:19.6017492Z ##[endgroup]
+2026-12-23T02:12:19.6019424Z Secret source: Actions
+2026-12-23T02:12:19.6020330Z Cache mode: read
+2026-12-23T02:12:19.6021524Z Prepare workflow directory
+2026-12-23T02:12:19.6333831Z Prepare all required actions
+2026-12-23T02:12:19.6383180Z Getting action download info
+2026-12-23T02:12:19.9032958Z Download action repository 'actions/github-script@v9' (SHA:3a2844b7e9c422d3c10d287c895573f7108da1b3)
+2026-12-23T02:12:20.1566506Z Complete job name: waiting-for-author
+2026-12-23T02:12:20.2105711Z ##[group]Run actions/github-script@v9
+2026-12-23T02:12:20.2106395Z with:
+2026-12-23T02:12:20.2107446Z   script: await github.rest.issues.addLabels({
+  owner: context.repo.owner,
+  repo: context.repo.repo,
+  issue_number: context.issue.number,
+  labels: ['status: waiting for author'],
+});
+
+2026-12-23T02:12:20.2111392Z   github-token: ***
+2026-12-23T02:12:20.2111865Z   debug: false
+2026-12-23T02:12:20.2112284Z   user-agent: actions/github-script
+2026-12-23T02:12:20.2112786Z   result-encoding: json
+2026-12-23T02:12:20.2113211Z   retries: 0
+2026-12-23T02:12:20.2113662Z   retry-exempt-status-codes: 400,401,403,404,422
+2026-12-23T02:12:20.2114373Z ##[endgroup]
+2026-12-23T02:12:20.5243437Z POST /repos/mochajs/mocha/issues/6544/labels - 403 with id D808:3B77B9:29E3EE7:7958536:6B2B2E04 in 236ms
+2026-12-23T02:12:20.5283713Z RequestError [HttpError]: Resource not accessible by integration - https://docs.github.com/rest/issues/labels#add-labels-to-an-issue
+2026-12-23T02:12:20.5319541Z ##[error]Unhandled error: HttpError: Resource not accessible by integration - https://docs.github.com/rest/issues/labels#add-labels-to-an-issue
+2026-12-23T02:12:20.5329824Z     at fetchWrapper (/home/runner/work/_actions/actions/github-script/v9/dist/index.js:61509:11)
+2026-12-23T02:12:20.5332725Z     at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+2026-12-23T02:12:20.5334882Z     at async eval (eval at callAsyncFunction (/home/runner/work/_actions/actions/github-script/v9/dist/index.js:64949:16), <anonymous>:3:1)
+2026-12-23T02:12:20.5337292Z     at async main (/home/runner/work/_actions/actions/github-script/v9/dist/index.js:65100:20) {
+2026-12-23T02:12:20.5338760Z   status: 403,
+2026-12-23T02:12:20.5339401Z   request: {
+2026-12-23T02:12:20.5340064Z     method: 'POST',
+2026-12-23T02:12:20.5341236Z     url: 'https://api.github.com/repos/mochajs/mocha/issues/6544/labels',
+2026-12-23T02:12:20.5342582Z     headers: {
+2026-12-23T02:12:20.5343852Z       accept: 'application/vnd.github.v3+json',
+2026-12-23T02:12:20.5346472Z       'user-agent': 'actions/github-script actions_orchestration_id/9920bce2-b9bc-8676-86e6-8f9b42c25fe2.waiting-for-author.__default octokit-core.js/7.0.6 Node.js/24',
+2026-12-23T02:12:20.5349320Z       authorization: 'bearer [REDACTED]',
+2026-12-23T02:12:20.5350429Z       'content-type': 'application/json; charset=utf-8'
+2026-12-23T02:12:20.5351675Z     },
+2026-12-23T02:12:20.5352474Z     body: [Object: null prototype] { labels: [Array] },
+2026-12-23T02:12:20.5353523Z     request: {
+2026-12-23T02:12:20.5354297Z       agent: [Agent],
+2026-12-23T02:12:20.5355301Z       fetch: [Function: proxyFetch],
+2026-12-23T02:12:20.5356498Z       hook: [Function: bound bound register]
+2026-12-23T02:12:20.5357663Z     }
+2026-12-23T02:12:20.5358528Z   },
+2026-12-23T02:12:20.5359418Z   response: {
+2026-12-23T02:12:20.5360666Z     url: 'https://api.github.com/repos/mochajs/mocha/issues/6544/labels',
+2026-12-23T02:12:20.5362368Z     status: 403,
+2026-12-23T02:12:20.5363350Z     headers: {
+2026-12-23T02:12:20.5364401Z       'access-control-allow-origin': '*',
+2026-12-23T02:12:20.5369170Z       'access-control-expose-headers': 'ETag, Link, Location, Retry-After, X-GitHub-OTP, X-RateLimit-Limit, X-RateLimit-Remaining, X-RateLimit-Used, X-RateLimit-Resource, X-RateLimit-Reset, X-OAuth-Scopes, X-Accepted-OAuth-Scopes, X-Poll-Interval, X-GitHub-Media-Type, X-GitHub-SSO, X-GitHub-Request-Id, Deprecation, Sunset, Warning',
+2026-12-23T02:12:20.5373989Z       'content-encoding': 'gzip',
+2026-12-23T02:12:20.5375216Z       'content-security-policy': "default-src 'none'",
+2026-12-23T02:12:20.5376702Z       'content-type': 'application/json; charset=utf-8',
+2026-12-23T02:12:20.5378180Z       date: 'Wed, 23 Dec 2026 02:12:20 GMT',
+2026-12-23T02:12:20.5379782Z       'referrer-policy': 'origin-when-cross-origin, strict-origin-when-cross-origin',
+2026-12-23T02:12:20.5381538Z       server: 'github.com',
+2026-12-23T02:12:20.5382965Z       'strict-transport-security': 'max-age=31536000; includeSubdomains; preload',
+2026-12-23T02:12:20.5384679Z       'transfer-encoding': 'chunked',
+2026-12-23T02:12:20.5385940Z       vary: 'Accept-Encoding, Accept, X-Requested-With',
+2026-12-23T02:12:20.5387585Z       'x-accepted-github-permissions': 'issues=write; pull_requests=write',
+2026-12-23T02:12:20.5389121Z       'x-content-type-options': 'nosniff',
+2026-12-23T02:12:20.5390218Z       'x-frame-options': 'deny',
+2026-12-23T02:12:20.5391530Z       'x-github-api-version-selected': '2022-11-28',
+2026-12-23T02:12:20.5392747Z       'x-github-edge-region': 'iad',
+2026-12-23T02:12:20.5393889Z       'x-github-media-type': 'github.v3; format=json',
+2026-12-23T02:12:20.5395236Z       'x-github-request-id': 'D808:3B77B9:29E3EE7:7958536:6B2B2E04',
+2026-12-23T02:12:20.5396591Z       'x-ratelimit-limit': '5000',
+2026-12-23T02:12:20.5397607Z       'x-ratelimit-remaining': '4999',
+2026-12-23T02:12:20.5398683Z       'x-ratelimit-reset': '1797995540',
+2026-12-23T02:12:20.5399734Z       'x-ratelimit-resource': 'core',
+2026-12-23T02:12:20.5400769Z       'x-ratelimit-used': '1',
+2026-12-23T02:12:20.5401914Z       'x-xss-protection': '0'
+2026-12-23T02:12:20.5402842Z     },
+2026-12-23T02:12:20.5403604Z     data: {
+2026-12-23T02:12:20.5404527Z       message: 'Resource not accessible by integration',
+2026-12-23T02:12:20.5406208Z       documentation_url: 'https://docs.github.com/rest/issues/labels#add-labels-to-an-issue',
+2026-12-23T02:12:20.5407757Z       status: '403'
+2026-12-23T02:12:20.5408582Z     }
+2026-12-23T02:12:20.5409320Z   },
+2026-12-23T02:12:20.5410053Z   [cause]: undefined
+2026-12-23T02:12:20.5410903Z }
+2026-12-23T02:12:20.5618555Z Cleaning up orphan processes

@@ -1,0 +1,44 @@
+… [19 lines elided] …
+  1) test invalid task options shows integer usage for an invalid value (Igniter.Mix.TaskTest)
+##[error]     test/igniter/mix/task_test.exs:97
+     Assertion with =~ failed
+     code:  assert error.message =~ original.message
+     left:  "1 error found!\n--max-count : Expected type integer, got \"many\"\n\nSupported options:\n  --check, --no-check\n  --dry-run, --no-dry-run\n  --from-igniter-new, --no-from-igniter-new\n  --igniter-repeat, --no-igniter-repeat\n  --max-count INTEGER\n  --only STRING (may be given more than once)\n  --option STRING (alias: -o)\n  --runtime STRING\n  --scribe STRING\n  --verbose, --no-verbose\n  --yes, --no-yes\n  --yes-to-deps, --no-yes-to-deps\n\nUsage: --max-count <integer>\nRun `mix help task_test.example_task` for more information."
+     right: "1 error found!\n--max-count : Expected type integer, got \"many\"\n\nSupported options:\n  --max-count INTEGER\n  --option STRING (alias: -o)"
+     stacktrace:
+       test/igniter/mix/task_test.exs:119: Igniter.Mix.TaskTest.argument_error/1
+       test/igniter/mix/task_test.exs:98: (test)
+… [1 lines elided] …
+  2) test invalid task options shows the canonical option for an alias (Igniter.Mix.TaskTest)
+##[error]     test/igniter/mix/task_test.exs:101
+     Assertion with =~ failed
+     code:  assert error.message =~ original.message
+     left:  "1 error found!\n-o : Missing argument of type string\n\nSupported options:\n  --check, --no-check\n  --dry-run, --no-dry-run\n  --from-igniter-new, --no-from-igniter-new\n  --igniter-repeat, --no-igniter-repeat\n  --max-count INTEGER\n  --only STRING (may be given more than once)\n  --option STRING (alias: -o)\n  --runtime STRING\n  --scribe STRING\n  --verbose, --no-verbose\n  --yes, --no-yes\n  --yes-to-deps, --no-yes-to-deps\n\nUsage: --option <string>\nRun `mix help task_test.example_task` for more information."
+     right: "1 error found!\n-o : Missing argument of type string\n\nSupported options:\n  --max-count INTEGER\n  --option STRING (alias: -o)"
+     stacktrace:
+       test/igniter/mix/task_test.exs:119: Igniter.Mix.TaskTest.argument_error/1
+       test/igniter/mix/task_test.exs:102: (test)
+… [1 lines elided] …
+  3) test invalid task options shows string usage for a missing value (Igniter.Mix.TaskTest)
+##[error]     test/igniter/mix/task_test.exs:93
+     Assertion with =~ failed
+     code:  assert error.message =~ original.message
+     left:  "1 error found!\n--option : Missing argument of type string\n\nSupported options:\n  --check, --no-check\n  --dry-run, --no-dry-run\n  --from-igniter-new, --no-from-igniter-new\n  --igniter-repeat, --no-igniter-repeat\n  --max-count INTEGER\n  --only STRING (may be given more than once)\n  --option STRING (alias: -o)\n  --runtime STRING\n  --scribe STRING\n  --verbose, --no-verbose\n  --yes, --no-yes\n  --yes-to-deps, --no-yes-to-deps\n\nUsage: --option <string>\nRun `mix help task_test.example_task` for more information."
+     right: "1 error found!\n--option : Missing argument of type string\n\nSupported options:\n  --max-count INTEGER\n  --option STRING (alias: -o)"
+     stacktrace:
+       test/igniter/mix/task_test.exs:119: Igniter.Mix.TaskTest.argument_error/1
+       test/igniter/mix/task_test.exs:94: (test)
+… [1 lines elided] …
+  4) test invalid task options preserves the unknown option diagnostic without guessing a type (Igniter.Mix.TaskTest)
+##[error]     test/igniter/mix/task_test.exs:105
+     Assertion with =~ failed
+     code:  assert error.message =~ original.message
+     left:  "1 error found!\n--unknown : Unknown option\n\nSupported options:\n  --check, --no-check\n  --dry-run, --no-dry-run\n  --from-igniter-new, --no-from-igniter-new\n  --igniter-repeat, --no-igniter-repeat\n  --max-count INTEGER\n  --only STRING (may be given more than once)\n  --option STRING (alias: -o)\n  --runtime STRING\n  --scribe STRING\n  --verbose, --no-verbose\n  --yes, --no-yes\n  --yes-to-deps, --no-yes-to-deps\n\nRun `mix help task_test.example_task` for more information."
+     right: "1 error found!\n--unknown : Unknown option\n\nSupported options:\n  --max-count INTEGER\n  --option STRING (alias: -o)"
+     stacktrace:
+       test/igniter/mix/task_test.exs:119: Igniter.Mix.TaskTest.argument_error/1
+       test/igniter/mix/task_test.exs:106: (test)
+… [1 lines elided] …
+Finished in 103.5 seconds (0.6s async, 102.9s sync)
+Result: 508/512 passed (1/1 doctest, 507/511 tests)
+Failed: 4 tests

@@ -1,0 +1,26 @@
+ct lint --config .github/linters/ct.yaml
+shell: /usr/bin/bash -e {0}
+env:
+  pythonLocation: /opt/hostedtoolcache/Python/3.13.18/x64
+  PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib/pkgconfig
+  Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+  Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+  Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+  LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib
+  UV_PYTHON_INSTALL_DIR: /home/runner/work/_temp/uv-python-dir
+  UV_CACHE_DIR: /home/runner/work/_temp/setup-uv-cache
+  CT_CONFIG_DIR: /opt/hostedtoolcache/ct/3.15.0/amd64/etc
+  VIRTUAL_ENV: /opt/hostedtoolcache/ct/3.15.0/amd64/venv
+Linting charts...
+ prometheus-snmp-exporter => (version: "9.22.1", path: "charts/prometheus-snmp-exporter")
+Linting chart "prometheus-snmp-exporter => (version: \"9.22.1\", path: \"charts/prometheus-snmp-exporter\")"
+Checking chart "prometheus-snmp-exporter => (version: \"9.22.1\", path: \"charts/prometheus-snmp-exporter\")" for a version bump...
+Old chart version: 9.22.0
+New chart version: 9.22.1
+Chart version ok.
+Validating charts/prometheus-snmp-exporter/Chart.yaml...
+Validation success! 👍
+##[error]20:39 [new-line-at-end-of-file] no new line character at the end of file
+Error: failed linting charts: failed processing charts
+ ✖︎ prometheus-snmp-exporter => (version: "9.22.1", path: "charts/prometheus-snmp-exporter") > failed waiting for process: exit status 1
+… [1 lines elided] …

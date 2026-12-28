@@ -1,0 +1,677 @@
+﻿2026-12-23T12:26:41.9517200Z Current runner version: '2.338.2'
+2026-12-23T12:26:41.9546125Z ##[group]Runner Image Provisioner
+2026-12-23T12:26:41.9547194Z Hosted Compute Agent
+2026-12-23T12:26:41.9547883Z Version: 20261207.648
+2026-12-23T12:26:41.9548622Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+2026-12-23T12:26:41.9549568Z Build Date: 2026-12-07T12:11:09Z
+2026-12-23T12:26:41.9550324Z Worker ID: {3433b7c2-5822-490e-9811-155e6de91550}
+2026-12-23T12:26:41.9551110Z Region: northcentralus
+2026-12-23T12:27:10.4081204Z ##[group]Run govulncheck ./...
+2026-12-23T12:27:10.4081567Z [36;1mgovulncheck ./...[0m
+2026-12-23T12:27:10.4118560Z shell: /usr/bin/bash -e {0}
+2026-12-23T12:27:10.4118850Z env:
+2026-12-23T12:27:10.4119062Z   GOTOOLCHAIN: local
+2026-12-23T12:27:10.4119304Z ##[endgroup]
+2026-12-23T12:27:54.8141646Z === Symbol Results ===
+2026-12-23T12:27:54.8142003Z 
+2026-12-23T12:27:54.8142858Z Vulnerability #1: GO-2026-7052
+2026-12-23T12:27:54.8143854Z     Excessive CPU usage in ReverseProxy when forwarding many trailers in
+2026-12-23T12:27:54.8144597Z     net/http/httputil
+2026-12-23T12:27:54.8145155Z   More info: https://pkg.go.dev/vuln/GO-2026-7052
+2026-12-23T12:27:54.8145747Z   Module: golang.org/x/net
+2026-12-23T12:27:54.8146264Z     Found in: golang.org/x/net@v0.58.0
+2026-12-23T12:27:54.8146826Z     Fixed in: golang.org/x/net@v0.64.0
+2026-12-23T12:27:54.8147346Z     Example traces found:
+2026-12-23T12:27:54.8178476Z ##[error]      #1: pkg/engine/client/client.go:73:21: client.runnerClient.List calls client.client.List, which eventually calls http2.responseWriterState.declareTrailer
+2026-12-23T12:27:54.8191919Z ##[error]      #2: pkg/utils/diff/diff.go:69:38: diff.PrettyDiff calls difflib.GetUnifiedDiffString, which eventually calls http2.responseWriterState.writeChunk
+2026-12-23T12:27:54.8193916Z 
+2026-12-23T12:27:54.8194114Z   Standard library
+2026-12-23T12:27:54.8194589Z     Found in: net/http@go1.26
+2026-12-23T12:27:54.8195127Z     Fixed in: net/http@go1.26.12
+2026-12-23T12:27:54.8195629Z     Example traces found:
+2026-12-23T12:27:54.8197684Z ##[error]      #1: pkg/engine/client/client.go:73:21: client.runnerClient.List calls client.client.List, which eventually calls http.http2responseWriterState.declareTrailer
+2026-12-23T12:27:54.8201192Z ##[error]      #2: pkg/engine/client/client.go:73:21: client.runnerClient.List calls client.client.List, which eventually calls http.http2responseWriterState.declareTrailer
+2026-12-23T12:27:54.8205094Z ##[error]      #3: pkg/utils/diff/diff.go:69:38: diff.PrettyDiff calls difflib.GetUnifiedDiffString, which eventually calls http.http2responseWriterState.writeChunk
+2026-12-23T12:27:54.8208668Z ##[error]      #4: pkg/utils/diff/diff.go:69:38: diff.PrettyDiff calls difflib.GetUnifiedDiffString, which eventually calls http.http2responseWriterState.writeChunk
+2026-12-23T12:27:54.8210406Z 
+2026-12-23T12:27:54.8210600Z Vulnerability #2: GO-2026-7051
+2026-12-23T12:27:54.8211289Z     Excessive CPU consumption in IDNA processing in net/http
+2026-12-23T12:27:54.8212018Z   More info: https://pkg.go.dev/vuln/GO-2026-7051
+2026-12-23T12:27:54.8212603Z   Module: golang.org/x/net
+2026-12-23T12:27:54.8213131Z     Found in: golang.org/x/net@v0.58.0
+2026-12-23T12:27:54.8213889Z     Fixed in: golang.org/x/net@v0.64.0
+2026-12-23T12:27:54.8214411Z     Example traces found:
+2026-12-23T12:27:54.8216058Z ##[error]      #1: pkg/engine/client/client.go:73:21: client.runnerClient.List calls client.client.List, which eventually calls idna.ToASCII
+2026-12-23T12:27:54.8217693Z 
+2026-12-23T12:27:54.8217901Z   Standard library
+2026-12-23T12:27:54.8218364Z     Found in: net/http@go1.26
+2026-12-23T12:27:54.8218886Z     Fixed in: net/http@go1.26.12
+2026-12-23T12:27:54.8219400Z     Example traces found:
+2026-12-23T12:27:54.8221104Z ##[error]      #1: pkg/engine/client/client.go:73:21: client.runnerClient.List calls client.client.List, which eventually calls http.Request.write
+2026-12-23T12:27:54.8225395Z ##[error]      #2: pkg/engine/client/client.go:73:21: client.runnerClient.List calls client.client.List, which eventually calls http.Request.write
+2026-12-23T12:27:54.8228725Z ##[error]      #3: pkg/engine/client/client.go:73:21: client.runnerClient.List calls client.client.List, which eventually calls http.http2authorityAddr
+2026-12-23T12:27:54.8232074Z ##[error]      #4: pkg/engine/client/client.go:73:21: client.runnerClient.List calls client.client.List, which eventually calls http.http2authorityAddr
+2026-12-23T12:27:54.8235803Z ##[error]      #5: pkg/engine/client/client.go:73:21: client.runnerClient.List calls client.client.List, which eventually calls http.idnaASCII
+2026-12-23T12:27:54.8238956Z ##[error]      #6: pkg/engine/client/client.go:73:21: client.runnerClient.List calls client.client.List, which eventually calls http.idnaASCII
+2026-12-23T12:27:54.8242143Z ##[error]      #7: pkg/engine/client/client.go:73:21: client.runnerClient.List calls client.client.List, which eventually calls httpcommon.EncodeHeaders
+2026-12-23T12:27:54.8246055Z ##[error]      #8: pkg/engine/client/client.go:73:21: client.runnerClient.List calls client.client.List, which eventually calls httpcommon.EncodeHeaders
+2026-12-23T12:27:54.8247849Z 
+2026-12-23T12:27:54.8248054Z Vulnerability #3: GO-2026-7049
+2026-12-23T12:27:54.8249029Z     HTTPS proxy HTTP/2 connection pooled under target authority in net/http
+2026-12-23T12:27:54.8249861Z   More info: https://pkg.go.dev/vuln/GO-2026-7049
+2026-12-23T12:27:54.8250421Z   Standard library
+2026-12-23T12:27:54.8250871Z     Found in: net/http@go1.26
+2026-12-23T12:27:54.8251390Z     Fixed in: net/http@go1.26.12
+2026-12-23T12:27:54.8251924Z     Example traces found:
+2026-12-23T12:27:54.8254430Z ##[error]      #1: pkg/engine/client/client.go:73:21: client.runnerClient.List calls client.client.List, which eventually calls http.Client.Do
+2026-12-23T12:27:54.8258248Z ##[error]      #2: pkg/engine/clusters/cluster.go:45:19: clusters.fromKubeconfig.Config calls sync.OnceValues[*k8s.io/client-go/rest.Config, error], which eventually calls http.Client.PostForm
+2026-12-23T12:27:54.8261351Z ##[error]      #3: pkg/loaders/resource/load.go:85:23: resource.LoadFromURI calls getter.Client.Get, which eventually calls http.Get
+2026-12-23T12:27:54.8264629Z ##[error]      #4: pkg/loaders/resource/load.go:85:23: resource.LoadFromURI calls getter.Client.Get, which eventually calls http.Transport.CloseIdleConnections
+2026-12-23T12:27:54.8267763Z ##[error]      #5: pkg/loaders/resource/load.go:85:23: resource.LoadFromURI calls getter.Client.Get, which eventually calls http.Transport.RoundTrip
+2026-12-23T12:27:54.8269427Z 
+2026-12-23T12:27:54.8269626Z Vulnerability #4: GO-2026-6859
+2026-12-23T12:27:54.8270365Z     HTTP/1 server crash due to MaxBytesReader header race in net/http
+2026-12-23T12:27:54.8271153Z   More info: https://pkg.go.dev/vuln/GO-2026-6859
+2026-12-23T12:27:54.8271705Z   Standard library
+2026-12-23T12:27:54.8272148Z     Found in: net/http@go1.26
+2026-12-23T12:27:54.8272662Z     Fixed in: net/http@go1.26.11
+2026-12-23T12:27:54.8273177Z     Example traces found:
+2026-12-23T12:27:54.8274905Z ##[error]      #1: pkg/metrics/decode.go:15:25: metrics.Decode calls expfmt.NewDecoder, which eventually calls http.CanonicalHeaderKey
+2026-12-23T12:27:54.8277881Z ##[error]      #2: pkg/engine/client/client.go:73:21: client.runnerClient.List calls client.client.List, which eventually calls http.Client.Do
+2026-12-23T12:27:54.8281490Z ##[error]      #3: pkg/engine/clusters/cluster.go:45:19: clusters.fromKubeconfig.Config calls sync.OnceValues[*k8s.io/client-go/rest.Config, error], which eventually calls http.Client.PostForm
+2026-12-23T12:27:54.8284880Z ##[error]      #4: pkg/loaders/resource/load.go:85:23: resource.LoadFromURI calls getter.Client.Get, which eventually calls http.Get
+2026-12-23T12:27:54.8287568Z ##[error]      #5: pkg/loaders/resource/load.go:12:2: resource.init calls getter.init, which eventually calls http.HandleFunc
+2026-12-23T12:27:54.8290420Z ##[error]      #6: pkg/engine/client/client.go:73:21: client.runnerClient.List calls client.client.List, which eventually calls http.Header.Add
+2026-12-23T12:27:54.8293064Z ##[error]      #7: website/jp/main.go:19:13: jp.main calls fmt.Println, which eventually calls http.Header.Del
+2026-12-23T12:27:54.8295679Z ##[error]      #8: website/jp/main.go:19:13: jp.main calls fmt.Println, which eventually calls http.Header.Get
+2026-12-23T12:27:54.8298151Z ##[error]      #9: website/jp/main.go:19:13: jp.main calls fmt.Println, which eventually calls http.Header.Set
+2026-12-23T12:27:54.8301040Z ##[error]      #10: pkg/loaders/values/load.go:31:20: values.readFile calls io.ReadAll, which eventually calls http.Header.Values
+2026-12-23T12:27:54.8304046Z ##[error]      #11: pkg/client/simple/client.go:12:31: simple.New calls client.New, which eventually calls http.NewRequest
+2026-12-23T12:27:54.8307148Z ##[error]      #12: pkg/engine/client/client.go:73:21: client.runnerClient.List calls client.client.List, which eventually calls http.NewRequestWithContext
+2026-12-23T12:27:54.8310484Z ##[error]      #13: pkg/loaders/resource/load.go:85:23: resource.LoadFromURI calls getter.Client.Get, which eventually calls http.ParseTime
+2026-12-23T12:27:54.8314458Z ##[error]      #14: pkg/engine/clusters/cluster.go:45:19: clusters.fromKubeconfig.Config calls sync.OnceValues[*k8s.io/client-go/rest.Config, error], which eventually calls http.ProxyFromEnvironment
+2026-12-23T12:27:54.8317879Z ##[error]      #15: pkg/loaders/resource/load.go:85:23: resource.LoadFromURI calls getter.Client.Get, which eventually calls http.ReadRequest
+2026-12-23T12:27:54.8321482Z ##[error]      #16: pkg/engine/clusters/cluster.go:45:19: clusters.fromKubeconfig.Config calls sync.OnceValues[*k8s.io/client-go/rest.Config, error], which eventually calls http.ReadResponse
+2026-12-23T12:27:54.8325722Z ##[error]      #17: pkg/engine/clusters/cluster.go:45:19: clusters.fromKubeconfig.Config calls sync.OnceValues[*k8s.io/client-go/rest.Config, error], which eventually calls http.Request.SetBasicAuth
+2026-12-23T12:27:54.8329817Z ##[error]      #18: pkg/engine/clusters/cluster.go:45:19: clusters.fromKubeconfig.Config calls sync.OnceValues[*k8s.io/client-go/rest.Config, error], which eventually calls http.Request.UserAgent
+2026-12-23T12:27:54.8334044Z ##[error]      #19: pkg/engine/clusters/cluster.go:45:19: clusters.fromKubeconfig.Config calls sync.OnceValues[*k8s.io/client-go/rest.Config, error], which eventually calls http.Request.Write
+2026-12-23T12:27:54.8337456Z ##[error]      #20: pkg/loaders/resource/load.go:85:23: resource.LoadFromURI calls getter.Client.Get, which eventually calls http.Response.Write
+2026-12-23T12:27:54.8341155Z ##[error]      #21: pkg/engine/clusters/cluster.go:45:19: clusters.fromKubeconfig.Config calls sync.OnceValues[*k8s.io/client-go/rest.Config, error], which eventually calls http.Transport.Clone
+2026-12-23T12:27:54.8344937Z ##[error]      #22: pkg/loaders/resource/load.go:85:23: resource.LoadFromURI calls getter.Client.Get, which eventually calls http.Transport.CloseIdleConnections
+2026-12-23T12:27:54.8348178Z ##[error]      #23: pkg/loaders/resource/load.go:85:23: resource.LoadFromURI calls getter.Client.Get, which eventually calls http.Transport.RoundTrip
+2026-12-23T12:27:54.8350925Z ##[error]      #24: pkg/loaders/values/load.go:31:20: values.readFile calls io.ReadAll, which eventually calls http.body.Close
+2026-12-23T12:27:54.8353358Z ##[error]      #25: pkg/loaders/values/load.go:31:20: values.readFile calls io.ReadAll, which calls http.body.Read
+2026-12-23T12:27:54.8356514Z ##[error]      #26: pkg/loaders/values/load.go:31:20: values.readFile calls io.ReadAll, which eventually calls http.bodyEOFSignal.Close
+2026-12-23T12:27:54.8358992Z ##[error]      #27: pkg/loaders/values/load.go:31:20: values.readFile calls io.ReadAll, which calls http.bodyEOFSignal.Read
+2026-12-23T12:27:54.8361392Z ##[error]      #28: pkg/loaders/values/load.go:31:20: values.readFile calls io.ReadAll, which eventually calls http.bodyLocked.Read
+2026-12-23T12:27:54.8364338Z ##[error]      #29: pkg/logging/section.go:34:34: logging.ErrSection calls multierr.multiError.Error, which eventually calls http.bufioFlushWriter.Write
+2026-12-23T12:27:54.8383082Z ##[error]      #36: pkg/engine/operations/script/operation.go:130:16: script.operation.execute calls exec.Cmd.Run, which eventually calls http.persistConnWriter.ReadFrom
+2026-12-23T12:27:54.8386480Z ##[error]      #37: pkg/utils/diff/diff.go:69:38: diff.PrettyDiff calls difflib.GetUnifiedDiffString, which eventually calls http.persistConnWriter.Write
+2026-12-23T12:27:54.8389362Z ##[error]      #38: pkg/loaders/values/load.go:31:20: values.readFile calls io.ReadAll, which eventually calls http.readTrackingBody.Close
+2026-12-23T12:27:54.8391898Z ##[error]      #39: pkg/loaders/values/load.go:31:20: values.readFile calls io.ReadAll, which calls http.readTrackingBody.Read
+2026-12-23T12:27:54.8394619Z ##[error]      #40: pkg/loaders/values/load.go:31:20: values.readFile calls io.ReadAll, which calls http.readWriteCloserBody.Read
+2026-12-23T12:27:54.8397457Z ##[error]      #41: pkg/logging/section.go:34:34: logging.ErrSection calls multierr.multiError.Error, which eventually calls http.response.Write
+2026-12-23T12:27:54.8399838Z ##[error]      #42: pkg/logging/section.go:34:34: logging.ErrSection calls http.transportReadFromServerError.Error
+2026-12-23T12:27:54.8401204Z 
+2026-12-23T12:27:54.8401388Z Vulnerability #5: GO-2026-6809
+2026-12-23T12:27:54.8402112Z     Distrust compromised intermediate certificates in crypto/x509
+2026-12-23T12:27:54.8402932Z   More info: https://pkg.go.dev/vuln/GO-2026-6809
+2026-12-23T12:27:54.8403619Z   Standard library
+2026-12-23T12:27:54.8404064Z     Found in: crypto/x509@go1.26
+2026-12-23T12:27:54.8404595Z     Fixed in: crypto/x509@go1.26.10
+2026-12-23T12:27:54.8405079Z     Example traces found:
+2026-12-23T12:27:54.8406422Z ##[error]      #1: pkg/loaders/values/load.go:31:20: values.readFile calls io.ReadAll, which eventually calls x509.Certificate.Verify
+2026-12-23T12:27:54.8407832Z 
+2026-12-23T12:27:54.8408011Z Vulnerability #6: GO-2026-6617
+2026-12-23T12:27:54.8408638Z     HTTP/2 server crash due to HPACK encoder race in net/http
+2026-12-23T12:27:54.8409301Z   More info: https://pkg.go.dev/vuln/GO-2026-6617
+2026-12-23T12:27:54.8409836Z   Module: golang.org/x/net
+2026-12-23T12:27:54.8410311Z     Found in: golang.org/x/net@v0.58.0
+2026-12-23T12:27:54.8410829Z     Fixed in: golang.org/x/net@v0.60.0
+2026-12-23T12:27:54.8411304Z     Example traces found:
+2026-12-23T12:27:54.8412583Z ##[error]      #1: pkg/client/simple/client.go:12:31: simple.New calls client.New, which eventually calls http2.ConfigureTransports
+2026-12-23T12:27:54.8414953Z ##[error]      #2: pkg/logging/section.go:34:34: logging.ErrSection calls http2.ConnectionError.Error
+2026-12-23T12:27:54.8417007Z ##[error]      #3: pkg/engine/operations/internal/env.go:25:27: internal.RegisterEnvs calls http2.ErrCode.String
+2026-12-23T12:27:54.8419175Z ##[error]      #4: pkg/engine/operations/internal/env.go:25:27: internal.RegisterEnvs calls http2.FrameHeader.String
+2026-12-23T12:27:54.8421310Z ##[error]      #5: pkg/engine/operations/internal/env.go:25:27: internal.RegisterEnvs calls http2.FrameType.String
+2026-12-23T12:27:54.8424595Z ##[error]      #6: pkg/engine/clusters/cluster.go:45:19: clusters.fromKubeconfig.Config calls sync.OnceValues[*k8s.io/client-go/rest.Config, error], which eventually calls http2.Framer.ReadFrame
+2026-12-23T12:27:54.8428403Z ##[error]      #7: pkg/engine/clusters/cluster.go:45:19: clusters.fromKubeconfig.Config calls sync.OnceValues[*k8s.io/client-go/rest.Config, error], which eventually calls http2.Framer.ReadFrameForHeader
+2026-12-23T12:27:54.8432474Z ##[error]      #8: pkg/engine/clusters/cluster.go:45:19: clusters.fromKubeconfig.Config calls sync.OnceValues[*k8s.io/client-go/rest.Config, error], which eventually calls http2.Framer.ReadFrameHeader
+2026-12-23T12:27:54.8436549Z ##[error]      #9: pkg/engine/clusters/cluster.go:45:19: clusters.fromKubeconfig.Config calls sync.OnceValues[*k8s.io/client-go/rest.Config, error], which eventually calls http2.Framer.WriteContinuation
+2026-12-23T12:27:54.8440322Z ##[error]      #10: pkg/engine/clusters/cluster.go:45:19: clusters.fromKubeconfig.Config calls sync.OnceValues[*k8s.io/client-go/rest.Config, error], which eventually calls http2.Framer.WriteGoAway
+2026-12-23T12:27:54.8444481Z ##[error]      #11: pkg/engine/clusters/cluster.go:45:19: clusters.fromKubeconfig.Config calls sync.OnceValues[*k8s.io/client-go/rest.Config, error], which eventually calls http2.Framer.WriteHeaders
+2026-12-23T12:27:54.8448171Z ##[error]      #12: pkg/engine/clusters/cluster.go:45:19: clusters.fromKubeconfig.Config calls sync.OnceValues[*k8s.io/client-go/rest.Config, error], which eventually calls http2.Framer.WritePing
+2026-12-23T12:27:54.8452034Z ##[error]      #13: pkg/engine/clusters/cluster.go:45:19: clusters.fromKubeconfig.Config calls sync.OnceValues[*k8s.io/client-go/rest.Config, error], which eventually calls http2.Framer.WriteRSTStream
+2026-12-23T12:27:54.8456026Z ##[error]      #14: pkg/engine/clusters/cluster.go:45:19: clusters.fromKubeconfig.Config calls sync.OnceValues[*k8s.io/client-go/rest.Config, error], which eventually calls http2.Framer.WriteSettings
+2026-12-23T12:27:54.8459854Z ##[error]      #15: pkg/engine/clusters/cluster.go:45:19: clusters.fromKubeconfig.Config calls sync.OnceValues[*k8s.io/client-go/rest.Config, error], which eventually calls http2.Framer.WriteSettingsAck
+2026-12-23T12:27:54.8463783Z ##[error]      #16: pkg/engine/clusters/cluster.go:45:19: clusters.fromKubeconfig.Config calls sync.OnceValues[*k8s.io/client-go/rest.Config, error], which eventually calls http2.Framer.WriteWindowUpdate
+2026-12-23T12:27:54.8466398Z ##[error]      #17: pkg/logging/section.go:34:34: logging.ErrSection calls http2.GoAwayError.Error
+2026-12-23T12:27:54.8468416Z ##[error]      #18: pkg/engine/operations/internal/env.go:25:27: internal.RegisterEnvs calls http2.Setting.String
+2026-12-23T12:27:54.8470539Z ##[error]      #19: pkg/engine/operations/internal/env.go:25:27: internal.RegisterEnvs calls http2.SettingID.String
+2026-12-23T12:27:54.8515564Z ##[error]      #20: pkg/engine/clusters/cluster.go:45:19: clusters.fromKubeconfig.Config calls sync.OnceValues[*k8s.io/client-go/rest.Config, error], which eventually calls http2.SettingsFrame.ForeachSetting
+2026-12-23T12:27:54.8518400Z ##[error]      #21: pkg/logging/section.go:34:34: logging.ErrSection calls http2.StreamError.Error
+2026-12-23T12:27:54.8521074Z ##[error]      #22: pkg/engine/client/client.go:73:21: client.runnerClient.List calls client.client.List, which eventually calls http2.Transport.NewClientConn
+2026-12-23T12:27:54.8524209Z ##[error]      #23: pkg/engine/client/client.go:73:21: client.runnerClient.List calls client.client.List, which eventually calls http2.Transport.RoundTrip
+2026-12-23T12:27:54.8527522Z ##[error]      #24: pkg/utils/diff/diff.go:69:38: diff.PrettyDiff calls difflib.GetUnifiedDiffString, which eventually calls http2.bufferedWriterTimeoutWriter.Write
+2026-12-23T12:27:54.8530609Z ##[error]      #25: pkg/utils/diff/diff.go:69:38: diff.PrettyDiff calls difflib.GetUnifiedDiffString, which eventually calls http2.chunkWriter.Write
+2026-12-23T12:27:54.8533014Z ##[error]      #26: pkg/logging/section.go:34:34: logging.ErrSection calls http2.connError.Error
+2026-12-23T12:27:54.8535410Z ##[error]      #27: pkg/logging/section.go:34:34: logging.ErrSection calls http2.duplicatePseudoHeaderError.Error
+2026-12-23T12:27:54.8537785Z ##[error]      #28: pkg/loaders/values/load.go:31:20: values.readFile calls io.ReadAll, which eventually calls http2.gzipReader.Close
+2026-12-23T12:27:54.8540211Z ##[error]      #29: pkg/loaders/values/load.go:31:20: values.readFile calls io.ReadAll, which calls http2.gzipReader.Read
+2026-12-23T12:27:54.8542800Z ##[error]      #30: pkg/logging/section.go:34:34: logging.ErrSection calls http2.headerFieldNameError.Error
+2026-12-23T12:27:54.8545118Z ##[error]      #31: pkg/logging/section.go:34:34: logging.ErrSection calls http2.headerFieldValueError.Error
+2026-12-23T12:27:54.8922610Z ##[error]      #134: pkg/loaders/values/load.go:31:20: values.readFile calls io.ReadAll, which calls http.readTrackingBody.Read
+2026-12-23T12:27:54.8924618Z ##[error]      #135: pkg/loaders/values/load.go:31:20: values.readFile calls io.ReadAll, which calls http.readWriteCloserBody.Read
+2026-12-23T12:27:54.8926306Z ##[error]      #136: pkg/loaders/values/load.go:31:20: values.readFile calls io.ReadAll, which calls http.readWriteCloserBody.Read
+2026-12-23T12:27:54.8928037Z ##[error]      #137: pkg/logging/section.go:34:34: logging.ErrSection calls multierr.multiError.Error, which eventually calls http.response.Write
+2026-12-23T12:27:54.8929988Z ##[error]      #138: pkg/logging/section.go:34:34: logging.ErrSection calls multierr.multiError.Error, which eventually calls http.response.Write
+2026-12-23T12:27:54.8931551Z ##[error]      #139: pkg/logging/section.go:34:34: logging.ErrSection calls http.transportReadFromServerError.Error
+2026-12-23T12:27:54.8933011Z ##[error]      #140: pkg/logging/section.go:34:34: logging.ErrSection calls http.transportReadFromServerError.Error
+2026-12-23T12:27:54.8934157Z 
+2026-12-23T12:27:54.8934294Z Vulnerability #7: GO-2026-6613
+2026-12-23T12:27:54.8934786Z     HTTP/1 server connection desynchronization after 2xx CONNECT response in
+2026-12-23T12:27:54.8935212Z     net/http
+2026-12-23T12:27:54.8935619Z   More info: https://pkg.go.dev/vuln/GO-2026-6613
+2026-12-23T12:27:54.8935966Z   Standard library
+2026-12-23T12:27:54.8936234Z     Found in: net/http@go1.26
+2026-12-23T12:27:54.8936539Z     Fixed in: net/http@go1.26.9
+2026-12-23T12:27:54.8936848Z     Example traces found:
+2026-12-23T12:27:54.8937790Z ##[error]      #1: pkg/metrics/decode.go:15:25: metrics.Decode calls expfmt.NewDecoder, which eventually calls http.CanonicalHeaderKey
+2026-12-23T12:27:54.8939475Z ##[error]      #2: pkg/engine/client/client.go:73:21: client.runnerClient.List calls client.client.List, which eventually calls http.Client.Do
+2026-12-23T12:27:54.8941505Z ##[error]      #3: pkg/engine/clusters/cluster.go:45:19: clusters.fromKubeconfig.Config calls sync.OnceValues[*k8s.io/client-go/rest.Config, error], which eventually calls http.Client.PostForm
+2026-12-23T12:27:54.8943298Z ##[error]      #4: pkg/loaders/resource/load.go:85:23: resource.LoadFromURI calls getter.Client.Get, which eventually calls http.Get
+2026-12-23T12:27:54.8945109Z ##[error]      #5: pkg/loaders/resource/load.go:12:2: resource.init calls getter.init, which eventually calls http.HandleFunc
+2026-12-23T12:27:54.8946720Z ##[error]      #6: pkg/engine/client/client.go:73:21: client.runnerClient.List calls client.client.List, which eventually calls http.Header.Add
+2026-12-23T12:27:54.8948194Z ##[error]      #7: website/jp/main.go:19:13: jp.main calls fmt.Println, which eventually calls http.Header.Del
+2026-12-23T12:27:54.8949505Z ##[error]      #8: website/jp/main.go:19:13: jp.main calls fmt.Println, which eventually calls http.Header.Get
+2026-12-23T12:27:54.8950878Z ##[error]      #9: website/jp/main.go:19:13: jp.main calls fmt.Println, which eventually calls http.Header.Set
+2026-12-23T12:27:54.8952307Z ##[error]      #10: pkg/loaders/values/load.go:31:20: values.readFile calls io.ReadAll, which eventually calls http.Header.Values
+2026-12-23T12:27:54.8953964Z ##[error]      #11: pkg/client/simple/client.go:12:31: simple.New calls client.New, which eventually calls http.NewRequest
+2026-12-23T12:27:54.8955699Z ##[error]      #12: pkg/engine/client/client.go:73:21: client.runnerClient.List calls client.client.List, which eventually calls http.NewRequestWithContext
+2026-12-23T12:27:54.8957392Z ##[error]      #13: pkg/loaders/resource/load.go:85:23: resource.LoadFromURI calls getter.Client.Get, which eventually calls http.ParseTime
+2026-12-23T12:27:54.8959449Z ##[error]      #14: pkg/engine/clusters/cluster.go:45:19: clusters.fromKubeconfig.Config calls sync.OnceValues[*k8s.io/client-go/rest.Config, error], which eventually calls http.ProxyFromEnvironment
+2026-12-23T12:27:54.8961271Z ##[error]      #15: pkg/loaders/resource/load.go:85:23: resource.LoadFromURI calls getter.Client.Get, which eventually calls http.ReadRequest
+2026-12-23T12:27:54.8963423Z ##[error]      #16: pkg/engine/clusters/cluster.go:45:19: clusters.fromKubeconfig.Config calls sync.OnceValues[*k8s.io/client-go/rest.Config, error], which eventually calls http.ReadResponse
+2026-12-23T12:27:54.8965957Z ##[error]      #17: pkg/engine/clusters/cluster.go:45:19: clusters.fromKubeconfig.Config calls sync.OnceValues[*k8s.io/client-go/rest.Config, error], which eventually calls http.Request.SetBasicAuth
+2026-12-23T12:27:54.8968199Z ##[error]      #18: pkg/engine/clusters/cluster.go:45:19: clusters.fromKubeconfig.Config calls sync.OnceValues[*k8s.io/client-go/rest.Config, error], which eventually calls http.Request.UserAgent
+2026-12-23T12:27:54.8970564Z ##[error]      #19: pkg/engine/clusters/cluster.go:45:19: clusters.fromKubeconfig.Config calls sync.OnceValues[*k8s.io/client-go/rest.Config, error], which eventually calls http.Request.Write
+2026-12-23T12:27:54.8972404Z ##[error]      #20: pkg/loaders/resource/load.go:85:23: resource.LoadFromURI calls getter.Client.Get, which eventually calls http.Response.Write
+2026-12-23T12:27:54.8974682Z ##[error]      #21: pkg/engine/clusters/cluster.go:45:19: clusters.fromKubeconfig.Config calls sync.OnceValues[*k8s.io/client-go/rest.Config, error], which eventually calls http.Transport.Clone
+2026-12-23T12:27:54.8976750Z ##[error]      #22: pkg/loaders/resource/load.go:85:23: resource.LoadFromURI calls getter.Client.Get, which eventually calls http.Transport.CloseIdleConnections
+2026-12-23T12:27:54.8978522Z ##[error]      #23: pkg/loaders/resource/load.go:85:23: resource.LoadFromURI calls getter.Client.Get, which eventually calls http.Transport.RoundTrip
+2026-12-23T12:27:54.8980135Z ##[error]      #24: pkg/loaders/values/load.go:31:20: values.readFile calls io.ReadAll, which eventually calls http.body.Close
+2026-12-23T12:27:54.8981541Z ##[error]      #25: pkg/loaders/values/load.go:31:20: values.readFile calls io.ReadAll, which calls http.body.Read
+2026-12-23T12:27:54.8983031Z ##[error]      #26: pkg/loaders/values/load.go:31:20: values.readFile calls io.ReadAll, which eventually calls http.bodyEOFSignal.Close
+2026-12-23T12:27:54.8999359Z ##[error]      #36: pkg/engine/operations/script/operation.go:130:16: script.operation.execute calls exec.Cmd.Run, which eventually calls http.persistConnWriter.ReadFrom
+2026-12-23T12:27:54.9001233Z ##[error]      #37: pkg/utils/diff/diff.go:69:38: diff.PrettyDiff calls difflib.GetUnifiedDiffString, which eventually calls http.persistConnWriter.Write
+2026-12-23T12:27:54.9002910Z ##[error]      #38: pkg/loaders/values/load.go:31:20: values.readFile calls io.ReadAll, which eventually calls http.readTrackingBody.Close
+2026-12-23T12:27:54.9004843Z ##[error]      #39: pkg/loaders/values/load.go:31:20: values.readFile calls io.ReadAll, which calls http.readTrackingBody.Read
+2026-12-23T12:27:54.9006388Z ##[error]      #40: pkg/loaders/values/load.go:31:20: values.readFile calls io.ReadAll, which calls http.readWriteCloserBody.Read
+2026-12-23T12:27:54.9008044Z ##[error]      #41: pkg/logging/section.go:34:34: logging.ErrSection calls multierr.multiError.Error, which eventually calls http.response.Write
+2026-12-23T12:27:54.9009753Z ##[error]      #42: pkg/logging/section.go:34:34: logging.ErrSection calls http.transportReadFromServerError.Error
+2026-12-23T12:27:54.9010594Z 
+2026-12-23T12:27:54.9010724Z Vulnerability #8: GO-2026-6612
+2026-12-23T12:27:54.9011165Z     Double flow control refund on HTTP/2 server streams in net/http
+2026-12-23T12:27:54.9011619Z   More info: https://pkg.go.dev/vuln/GO-2026-6612
+2026-12-23T12:27:54.9011973Z   Module: golang.org/x/net
+2026-12-23T12:27:54.9012290Z     Found in: golang.org/x/net@v0.58.0
+2026-12-23T12:27:54.9012629Z     Fixed in: golang.org/x/net@v0.60.0
+2026-12-23T12:27:54.9012939Z     Example traces found:
+2026-12-23T12:27:54.9014032Z ##[error]      #1: pkg/client/simple/client.go:12:31: simple.New calls client.New, which eventually calls http2.ConfigureTransports
+2026-12-23T12:27:54.9015492Z ##[error]      #2: pkg/logging/section.go:34:34: logging.ErrSection calls http2.ConnectionError.Error
+2026-12-23T12:27:54.9016784Z ##[error]      #3: pkg/engine/operations/internal/env.go:25:27: internal.RegisterEnvs calls http2.ErrCode.String
+2026-12-23T12:27:54.9018138Z ##[error]      #4: pkg/engine/operations/internal/env.go:25:27: internal.RegisterEnvs calls http2.FrameHeader.String
+2026-12-23T12:27:54.9019489Z ##[error]      #5: pkg/engine/operations/internal/env.go:25:27: internal.RegisterEnvs calls http2.FrameType.String
+2026-12-23T12:27:54.9021423Z ##[error]      #6: pkg/engine/clusters/cluster.go:45:19: clusters.fromKubeconfig.Config calls sync.OnceValues[*k8s.io/client-go/rest.Config, error], which eventually calls http2.Framer.ReadFrame
+2026-12-23T12:27:54.9023895Z ##[error]      #7: pkg/engine/clusters/cluster.go:45:19: clusters.fromKubeconfig.Config calls sync.OnceValues[*k8s.io/client-go/rest.Config, error], which eventually calls http2.Framer.ReadFrameForHeader
+2026-12-23T12:27:54.9026239Z ##[error]      #8: pkg/engine/clusters/cluster.go:45:19: clusters.fromKubeconfig.Config calls sync.OnceValues[*k8s.io/client-go/rest.Config, error], which eventually calls http2.Framer.ReadFrameHeader
+2026-12-23T12:27:54.9028525Z ##[error]      #9: pkg/engine/clusters/cluster.go:45:19: clusters.fromKubeconfig.Config calls sync.OnceValues[*k8s.io/client-go/rest.Config, error], which eventually calls http2.Framer.WriteContinuation
+2026-12-23T12:27:54.9030769Z ##[error]      #10: pkg/engine/clusters/cluster.go:45:19: clusters.fromKubeconfig.Config calls sync.OnceValues[*k8s.io/client-go/rest.Config, error], which eventually calls http2.Framer.WriteGoAway
+2026-12-23T12:27:54.9032987Z ##[error]      #11: pkg/engine/clusters/cluster.go:45:19: clusters.fromKubeconfig.Config calls sync.OnceValues[*k8s.io/client-go/rest.Config, error], which eventually calls http2.Framer.WriteHeaders
+2026-12-23T12:27:54.9035470Z ##[error]      #12: pkg/engine/clusters/cluster.go:45:19: clusters.fromKubeconfig.Config calls sync.OnceValues[*k8s.io/client-go/rest.Config, error], which eventually calls http2.Framer.WritePing
+2026-12-23T12:27:54.9037708Z ##[error]      #13: pkg/engine/clusters/cluster.go:45:19: clusters.fromKubeconfig.Config calls sync.OnceValues[*k8s.io/client-go/rest.Config, error], which eventually calls http2.Framer.WriteRSTStream
+2026-12-23T12:27:54.9040022Z ##[error]      #14: pkg/engine/clusters/cluster.go:45:19: clusters.fromKubeconfig.Config calls sync.OnceValues[*k8s.io/client-go/rest.Config, error], which eventually calls http2.Framer.WriteSettings
+2026-12-23T12:27:54.9042441Z ##[error]      #15: pkg/engine/clusters/cluster.go:45:19: clusters.fromKubeconfig.Config calls sync.OnceValues[*k8s.io/client-go/rest.Config, error], which eventually calls http2.Framer.WriteSettingsAck
+2026-12-23T12:27:54.9045144Z ##[error]      #16: pkg/engine/clusters/cluster.go:45:19: clusters.fromKubeconfig.Config calls sync.OnceValues[*k8s.io/client-go/rest.Config, error], which eventually calls http2.Framer.WriteWindowUpdate
+2026-12-23T12:27:54.9046766Z ##[error]      #17: pkg/logging/section.go:34:34: logging.ErrSection calls http2.GoAwayError.Error
+2026-12-23T12:27:54.9048087Z ##[error]      #18: pkg/engine/operations/internal/env.go:25:27: internal.RegisterEnvs calls http2.Setting.String
+2026-12-23T12:27:54.9049632Z ##[error]      #19: pkg/engine/operations/internal/env.go:25:27: internal.RegisterEnvs calls http2.SettingID.String
+2026-12-23T12:27:54.9051673Z ##[error]      #20: pkg/engine/clusters/cluster.go:45:19: clusters.fromKubeconfig.Config calls sync.OnceValues[*k8s.io/client-go/rest.Config, error], which eventually calls http2.SettingsFrame.ForeachSetting
+2026-12-23T12:27:54.9053271Z ##[error]      #21: pkg/logging/section.go:34:34: logging.ErrSection calls http2.StreamError.Error
+2026-12-23T12:27:54.9055360Z ##[error]      #22: pkg/engine/client/client.go:73:21: client.runnerClient.List calls client.client.List, which eventually calls http2.Transport.NewClientConn
+2026-12-23T12:27:54.9057178Z ##[error]      #23: pkg/engine/client/client.go:73:21: client.runnerClient.List calls client.client.List, which eventually calls http2.Transport.RoundTrip
+2026-12-23T12:27:54.9059089Z ##[error]      #24: pkg/utils/diff/diff.go:69:38: diff.PrettyDiff calls difflib.GetUnifiedDiffString, which eventually calls http2.bufferedWriterTimeoutWriter.Write
+2026-12-23T12:27:54.9060914Z ##[error]      #25: pkg/utils/diff/diff.go:69:38: diff.PrettyDiff calls difflib.GetUnifiedDiffString, which eventually calls http2.chunkWriter.Write
+2026-12-23T12:27:54.9062303Z ##[error]      #26: pkg/logging/section.go:34:34: logging.ErrSection calls http2.connError.Error
+2026-12-23T12:27:54.9063862Z ##[error]      #27: pkg/logging/section.go:34:34: logging.ErrSection calls http2.duplicatePseudoHeaderError.Error
+2026-12-23T12:27:54.9065430Z ##[error]      #28: pkg/loaders/values/load.go:31:20: values.readFile calls io.ReadAll, which eventually calls http2.gzipReader.Close
+2026-12-23T12:27:54.9066909Z ##[error]      #29: pkg/loaders/values/load.go:31:20: values.readFile calls io.ReadAll, which calls http2.gzipReader.Read
+2026-12-23T12:27:54.9068346Z ##[error]      #30: pkg/logging/section.go:34:34: logging.ErrSection calls http2.headerFieldNameError.Error
+2026-12-23T12:27:54.9069696Z ##[error]      #31: pkg/logging/section.go:34:34: logging.ErrSection calls http2.headerFieldValueError.Error
+2026-12-23T12:27:54.9346488Z ##[error]      #134: pkg/loaders/values/load.go:31:20: values.readFile calls io.ReadAll, which calls http.readTrackingBody.Read
+2026-12-23T12:27:54.9347987Z ##[error]      #135: pkg/loaders/values/load.go:31:20: values.readFile calls io.ReadAll, which calls http.readWriteCloserBody.Read
+2026-12-23T12:27:54.9349505Z ##[error]      #136: pkg/loaders/values/load.go:31:20: values.readFile calls io.ReadAll, which calls http.readWriteCloserBody.Read
+2026-12-23T12:27:54.9351167Z ##[error]      #137: pkg/logging/section.go:34:34: logging.ErrSection calls multierr.multiError.Error, which eventually calls http.response.Write
+2026-12-23T12:27:54.9352870Z ##[error]      #138: pkg/logging/section.go:34:34: logging.ErrSection calls multierr.multiError.Error, which eventually calls http.response.Write
+2026-12-23T12:27:54.9354525Z ##[error]      #139: pkg/logging/section.go:34:34: logging.ErrSection calls http.transportReadFromServerError.Error
+2026-12-23T12:27:54.9355946Z ##[error]      #140: pkg/logging/section.go:34:34: logging.ErrSection calls http.transportReadFromServerError.Error
+2026-12-23T12:27:54.9356779Z 
+2026-12-23T12:27:54.9356908Z Vulnerability #9: GO-2026-6611
+2026-12-23T12:27:54.9357395Z     Excessive CPU consumption from repeated initial window changes in net/http
+2026-12-23T12:27:54.9357900Z   More info: https://pkg.go.dev/vuln/GO-2026-6611
+2026-12-23T12:27:54.9358257Z   Module: golang.org/x/net
+2026-12-23T12:27:54.9358563Z     Found in: golang.org/x/net@v0.58.0
+2026-12-23T12:27:54.9358900Z     Fixed in: golang.org/x/net@v0.60.0
+2026-12-23T12:27:54.9359212Z     Example traces found:
+2026-12-23T12:27:54.9360050Z ##[error]      #1: pkg/client/simple/client.go:12:31: simple.New calls client.New, which eventually calls http2.ConfigureTransports
+2026-12-23T12:27:54.9361575Z ##[error]      #2: pkg/logging/section.go:34:34: logging.ErrSection calls http2.ConnectionError.Error
+2026-12-23T12:27:54.9362910Z ##[error]      #3: pkg/engine/operations/internal/env.go:25:27: internal.RegisterEnvs calls http2.ErrCode.String
+2026-12-23T12:27:54.9364453Z ##[error]      #4: pkg/engine/operations/internal/env.go:25:27: internal.RegisterEnvs calls http2.FrameHeader.String
+2026-12-23T12:27:54.9365815Z ##[error]      #5: pkg/engine/operations/internal/env.go:25:27: internal.RegisterEnvs calls http2.FrameType.String
+2026-12-23T12:27:54.9367945Z ##[error]      #6: pkg/engine/clusters/cluster.go:45:19: clusters.fromKubeconfig.Config calls sync.OnceValues[*k8s.io/client-go/rest.Config, error], which eventually calls http2.Framer.ReadFrame
+2026-12-23T12:27:54.9370228Z ##[error]      #7: pkg/engine/clusters/cluster.go:45:19: clusters.fromKubeconfig.Config calls sync.OnceValues[*k8s.io/client-go/rest.Config, error], which eventually calls http2.Framer.ReadFrameForHeader
+2026-12-23T12:27:54.9372526Z ##[error]      #8: pkg/engine/clusters/cluster.go:45:19: clusters.fromKubeconfig.Config calls sync.OnceValues[*k8s.io/client-go/rest.Config, error], which eventually calls http2.Framer.ReadFrameHeader
+2026-12-23T12:27:54.9374957Z ##[error]      #9: pkg/engine/clusters/cluster.go:45:19: clusters.fromKubeconfig.Config calls sync.OnceValues[*k8s.io/client-go/rest.Config, error], which eventually calls http2.Framer.WriteContinuation
+2026-12-23T12:27:54.9377221Z ##[error]      #10: pkg/engine/clusters/cluster.go:45:19: clusters.fromKubeconfig.Config calls sync.OnceValues[*k8s.io/client-go/rest.Config, error], which eventually calls http2.Framer.WriteGoAway
+2026-12-23T12:27:54.9379485Z ##[error]      #11: pkg/engine/clusters/cluster.go:45:19: clusters.fromKubeconfig.Config calls sync.OnceValues[*k8s.io/client-go/rest.Config, error], which eventually calls http2.Framer.WriteHeaders
+2026-12-23T12:27:54.9381702Z ##[error]      #12: pkg/engine/clusters/cluster.go:45:19: clusters.fromKubeconfig.Config calls sync.OnceValues[*k8s.io/client-go/rest.Config, error], which eventually calls http2.Framer.WritePing
+2026-12-23T12:27:54.9384063Z ##[error]      #13: pkg/engine/clusters/cluster.go:45:19: clusters.fromKubeconfig.Config calls sync.OnceValues[*k8s.io/client-go/rest.Config, error], which eventually calls http2.Framer.WriteRSTStream
+2026-12-23T12:27:54.9386334Z ##[error]      #14: pkg/engine/clusters/cluster.go:45:19: clusters.fromKubeconfig.Config calls sync.OnceValues[*k8s.io/client-go/rest.Config, error], which eventually calls http2.Framer.WriteSettings
+2026-12-23T12:27:54.9388605Z ##[error]      #15: pkg/engine/clusters/cluster.go:45:19: clusters.fromKubeconfig.Config calls sync.OnceValues[*k8s.io/client-go/rest.Config, error], which eventually calls http2.Framer.WriteSettingsAck
+2026-12-23T12:27:54.9390888Z ##[error]      #16: pkg/engine/clusters/cluster.go:45:19: clusters.fromKubeconfig.Config calls sync.OnceValues[*k8s.io/client-go/rest.Config, error], which eventually calls http2.Framer.WriteWindowUpdate
+2026-12-23T12:27:54.9392505Z ##[error]      #17: pkg/logging/section.go:34:34: logging.ErrSection calls http2.GoAwayError.Error
+2026-12-23T12:27:54.9393981Z ##[error]      #18: pkg/engine/operations/internal/env.go:25:27: internal.RegisterEnvs calls http2.Setting.String
+2026-12-23T12:27:54.9395462Z ##[error]      #19: pkg/engine/operations/internal/env.go:25:27: internal.RegisterEnvs calls http2.SettingID.String
+2026-12-23T12:27:54.9397546Z ##[error]      #20: pkg/engine/clusters/cluster.go:45:19: clusters.fromKubeconfig.Config calls sync.OnceValues[*k8s.io/client-go/rest.Config, error], which eventually calls http2.SettingsFrame.ForeachSetting
+2026-12-23T12:27:54.9399160Z ##[error]      #21: pkg/logging/section.go:34:34: logging.ErrSection calls http2.StreamError.Error
+2026-12-23T12:27:54.9400795Z ##[error]      #22: pkg/engine/client/client.go:73:21: client.runnerClient.List calls client.client.List, which eventually calls http2.Transport.NewClientConn
+2026-12-23T12:27:54.9402754Z ##[error]      #23: pkg/engine/client/client.go:73:21: client.runnerClient.List calls client.client.List, which eventually calls http2.Transport.RoundTrip
+2026-12-23T12:27:54.9404870Z ##[error]      #24: pkg/utils/diff/diff.go:69:38: diff.PrettyDiff calls difflib.GetUnifiedDiffString, which eventually calls http2.bufferedWriterTimeoutWriter.Write
+2026-12-23T12:27:54.9406753Z ##[error]      #25: pkg/utils/diff/diff.go:69:38: diff.PrettyDiff calls difflib.GetUnifiedDiffString, which eventually calls http2.chunkWriter.Write
+2026-12-23T12:27:54.9408399Z ##[error]      #26: pkg/logging/section.go:34:34: logging.ErrSection calls http2.connError.Error
+2026-12-23T12:27:54.9409746Z ##[error]      #27: pkg/logging/section.go:34:34: logging.ErrSection calls http2.duplicatePseudoHeaderError.Error
+2026-12-23T12:27:54.9411241Z ##[error]      #28: pkg/loaders/values/load.go:31:20: values.readFile calls io.ReadAll, which eventually calls http2.gzipReader.Close
+2026-12-23T12:27:54.9412714Z ##[error]      #29: pkg/loaders/values/load.go:31:20: values.readFile calls io.ReadAll, which calls http2.gzipReader.Read
+2026-12-23T12:27:54.9414245Z ##[error]      #30: pkg/logging/section.go:34:34: logging.ErrSection calls http2.headerFieldNameError.Error
+2026-12-23T12:27:54.9415609Z ##[error]      #31: pkg/logging/section.go:34:34: logging.ErrSection calls http2.headerFieldValueError.Error
+2026-12-23T12:27:54.9692802Z ##[error]      #134: pkg/loaders/values/load.go:31:20: values.readFile calls io.ReadAll, which calls http.readTrackingBody.Read
+2026-12-23T12:27:54.9694458Z ##[error]      #135: pkg/loaders/values/load.go:31:20: values.readFile calls io.ReadAll, which calls http.readWriteCloserBody.Read
+2026-12-23T12:27:54.9696030Z ##[error]      #136: pkg/loaders/values/load.go:31:20: values.readFile calls io.ReadAll, which calls http.readWriteCloserBody.Read
+2026-12-23T12:27:54.9697698Z ##[error]      #137: pkg/logging/section.go:34:34: logging.ErrSection calls multierr.multiError.Error, which eventually calls http.response.Write
+2026-12-23T12:27:54.9699408Z ##[error]      #138: pkg/logging/section.go:34:34: logging.ErrSection calls multierr.multiError.Error, which eventually calls http.response.Write
+2026-12-23T12:27:54.9700915Z ##[error]      #139: pkg/logging/section.go:34:34: logging.ErrSection calls http.transportReadFromServerError.Error
+2026-12-23T12:27:54.9702367Z ##[error]      #140: pkg/logging/section.go:34:34: logging.ErrSection calls http.transportReadFromServerError.Error
+2026-12-23T12:27:54.9703189Z 
+2026-12-23T12:27:54.9703314Z Vulnerability #10: GO-2026-6610
+2026-12-23T12:27:54.9703896Z     HTTP/2 transport accepts malformed framing-related headers in net/http
+2026-12-23T12:27:54.9704390Z   More info: https://pkg.go.dev/vuln/GO-2026-6610
+2026-12-23T12:27:54.9704745Z   Module: golang.org/x/net
+2026-12-23T12:27:54.9705061Z     Found in: golang.org/x/net@v0.58.0
+2026-12-23T12:27:54.9705404Z     Fixed in: golang.org/x/net@v0.60.0
+2026-12-23T12:27:54.9705719Z     Example traces found:
+2026-12-23T12:27:54.9706759Z ##[error]      #1: pkg/engine/client/client.go:73:21: client.runnerClient.List calls client.client.List, which eventually calls http2.Transport.NewClientConn
+2026-12-23T12:27:54.9708594Z ##[error]      #2: pkg/engine/client/client.go:73:21: client.runnerClient.List calls client.client.List, which eventually calls http2.Transport.RoundTrip
+2026-12-23T12:27:54.9710493Z ##[error]      #3: pkg/engine/client/client.go:73:21: client.runnerClient.List calls client.client.List, which eventually calls http2.noDialH2RoundTripper.NewClientConn
+2026-12-23T12:27:54.9712417Z ##[error]      #4: pkg/engine/client/client.go:73:21: client.runnerClient.List calls client.client.List, which eventually calls http2.noDialH2RoundTripper.RoundTrip
+2026-12-23T12:27:54.9714469Z ##[error]      #5: pkg/engine/client/client.go:73:21: client.runnerClient.List calls client.client.List, which eventually calls http2.unencryptedTransport.RoundTrip
+2026-12-23T12:27:54.9715478Z 
+2026-12-23T12:27:54.9715602Z   Standard library
+2026-12-23T12:27:54.9715879Z     Found in: net/http@go1.26
+2026-12-23T12:27:54.9716179Z     Fixed in: net/http@go1.26.9
+2026-12-23T12:27:54.9716478Z     Example traces found:
+2026-12-23T12:27:54.9717389Z ##[error]      #1: pkg/engine/client/client.go:73:21: client.runnerClient.List calls client.client.List, which eventually calls http.Client.Do
+2026-12-23T12:27:54.9719115Z ##[error]      #2: pkg/engine/client/client.go:73:21: client.runnerClient.List calls client.client.List, which eventually calls http.Client.Do
+2026-12-23T12:27:54.9721313Z ##[error]      #3: pkg/engine/clusters/cluster.go:45:19: clusters.fromKubeconfig.Config calls sync.OnceValues[*k8s.io/client-go/rest.Config, error], which eventually calls http.Client.PostForm
+2026-12-23T12:27:54.9723662Z ##[error]      #4: pkg/engine/clusters/cluster.go:45:19: clusters.fromKubeconfig.Config calls sync.OnceValues[*k8s.io/client-go/rest.Config, error], which eventually calls http.Client.PostForm
+2026-12-23T12:27:54.9725674Z ##[error]      #5: pkg/loaders/resource/load.go:85:23: resource.LoadFromURI calls getter.Client.Get, which eventually calls http.Get
+2026-12-23T12:27:54.9727235Z ##[error]      #6: pkg/loaders/resource/load.go:85:23: resource.LoadFromURI calls getter.Client.Get, which eventually calls http.Get
+2026-12-23T12:27:54.9729018Z ##[error]      #7: pkg/loaders/resource/load.go:85:23: resource.LoadFromURI calls getter.Client.Get, which eventually calls http.Transport.CloseIdleConnections
+2026-12-23T12:27:54.9730905Z ##[error]      #8: pkg/loaders/resource/load.go:85:23: resource.LoadFromURI calls getter.Client.Get, which eventually calls http.Transport.CloseIdleConnections
+2026-12-23T12:27:54.9732703Z ##[error]      #9: pkg/loaders/resource/load.go:85:23: resource.LoadFromURI calls getter.Client.Get, which eventually calls http.Transport.RoundTrip
+2026-12-23T12:27:54.9734588Z ##[error]      #10: pkg/loaders/resource/load.go:85:23: resource.LoadFromURI calls getter.Client.Get, which eventually calls http.Transport.RoundTrip
+2026-12-23T12:27:54.9735544Z 
+2026-12-23T12:27:54.9735668Z Vulnerability #11: GO-2026-6608
+2026-12-23T12:27:54.9736111Z     Memory limit bypass when parsing MIME headers in net/textproto,
+2026-12-23T12:27:54.9736505Z     mime/multipart
+2026-12-23T12:27:54.9736816Z   More info: https://pkg.go.dev/vuln/GO-2026-6608
+2026-12-23T12:27:54.9737149Z   Standard library
+2026-12-23T12:27:54.9737426Z     Found in: net/textproto@go1.26
+2026-12-23T12:27:54.9737752Z     Fixed in: net/textproto@go1.26.9
+2026-12-23T12:27:54.9738059Z     Example traces found:
+2026-12-23T12:27:54.9738970Z ##[error]      #1: pkg/loaders/values/load.go:31:20: values.readFile calls io.ReadAll, which eventually calls textproto.Reader.ReadMIMEHeader
+2026-12-23T12:27:54.9739894Z 
+2026-12-23T12:27:54.9740008Z Vulnerability #12: GO-2026-6607
+2026-12-23T12:27:54.9740419Z     Reject malformed ECH outer extension references in crypto/tls
+2026-12-23T12:27:54.9740859Z   More info: https://pkg.go.dev/vuln/GO-2026-6607
+2026-12-23T12:27:54.9741186Z   Standard library
+2026-12-23T12:27:54.9741449Z     Found in: crypto/tls@go1.26
+2026-12-23T12:27:54.9741752Z     Fixed in: crypto/tls@go1.26.9
+2026-12-23T12:27:54.9742049Z     Example traces found:
+2026-12-23T12:27:54.9743301Z ##[error]      #1: pkg/engine/clusters/cluster.go:45:19: clusters.fromKubeconfig.Config calls sync.OnceValues[*k8s.io/client-go/rest.Config, error], which eventually calls tls.Conn.Handshake
+2026-12-23T12:27:54.9745366Z ##[error]      #2: pkg/engine/client/client.go:73:21: client.runnerClient.List calls client.client.List, which eventually calls tls.Conn.HandshakeContext
+2026-12-23T12:27:54.9746944Z ##[error]      #3: pkg/loaders/values/load.go:31:20: values.readFile calls io.ReadAll, which eventually calls tls.Conn.Read
+2026-12-23T12:27:54.9748641Z ##[error]      #4: pkg/engine/operations/internal/env.go:25:27: internal.RegisterEnvs calls semver.Version.String, which eventually calls tls.Conn.Write
+2026-12-23T12:27:54.9750396Z ##[error]      #5: pkg/engine/client/client.go:73:21: client.runnerClient.List calls client.client.List, which eventually calls tls.Dialer.DialContext
+2026-12-23T12:27:54.9751345Z 
+2026-12-23T12:27:54.9751466Z Vulnerability #13: GO-2026-6605
+2026-12-23T12:27:54.9751917Z     HTTP/1 client connection desynchronization after CONNECT rejection in
+2026-12-23T12:27:54.9752313Z     net/http
+2026-12-23T12:27:54.9752605Z   More info: https://pkg.go.dev/vuln/GO-2026-6605
+2026-12-23T12:27:54.9752939Z   Standard library
+2026-12-23T12:27:54.9753214Z     Found in: net/http@go1.26
+2026-12-23T12:27:54.9753624Z     Fixed in: net/http@go1.26.9
+2026-12-23T12:27:54.9754060Z     Example traces found:
+2026-12-23T12:27:54.9755006Z ##[error]      #1: pkg/engine/client/client.go:73:21: client.runnerClient.List calls client.client.List, which eventually calls http.Client.Do
+2026-12-23T12:27:54.9757067Z ##[error]      #2: pkg/engine/clusters/cluster.go:45:19: clusters.fromKubeconfig.Config calls sync.OnceValues[*k8s.io/client-go/rest.Config, error], which eventually calls http.Client.PostForm
+2026-12-23T12:27:54.9758998Z ##[error]      #3: pkg/loaders/resource/load.go:85:23: resource.LoadFromURI calls getter.Client.Get, which eventually calls http.Get
+2026-12-23T12:27:54.9760755Z ##[error]      #4: pkg/loaders/resource/load.go:85:23: resource.LoadFromURI calls getter.Client.Get, which eventually calls http.Transport.CloseIdleConnections
+2026-12-23T12:27:54.9762519Z ##[error]      #5: pkg/loaders/resource/load.go:85:23: resource.LoadFromURI calls getter.Client.Get, which eventually calls http.Transport.RoundTrip
+2026-12-23T12:27:54.9764382Z ##[error]      #6: pkg/loaders/resource/load.go:85:23: resource.LoadFromURI calls getter.Client.Get, which eventually calls httputil.DumpRequestOut
+2026-12-23T12:27:54.9765319Z 
+2026-12-23T12:27:54.9765441Z Vulnerability #14: GO-2026-6603
+2026-12-23T12:27:54.9765880Z     HTTP/2 server memory exhaustion due to Trailer headers in net/http
+2026-12-23T12:27:54.9766339Z   More info: https://pkg.go.dev/vuln/GO-2026-6603
+2026-12-23T12:27:54.9766682Z   Module: golang.org/x/net
+2026-12-23T12:27:54.9766994Z     Found in: golang.org/x/net@v0.58.0
+2026-12-23T12:27:54.9767324Z     Fixed in: golang.org/x/net@v0.60.0
+2026-12-23T12:27:54.9767627Z     Example traces found:
+2026-12-23T12:27:54.9768463Z ##[error]      #1: pkg/client/simple/client.go:12:31: simple.New calls client.New, which eventually calls http2.ConfigureTransports
+2026-12-23T12:27:54.9770045Z ##[error]      #2: pkg/logging/section.go:34:34: logging.ErrSection calls http2.ConnectionError.Error
+2026-12-23T12:27:54.9771352Z ##[error]      #3: pkg/engine/operations/internal/env.go:25:27: internal.RegisterEnvs calls http2.ErrCode.String
+2026-12-23T12:27:54.9772723Z ##[error]      #4: pkg/engine/operations/internal/env.go:25:27: internal.RegisterEnvs calls http2.FrameHeader.String
+2026-12-23T12:27:54.9774222Z ##[error]      #5: pkg/engine/operations/internal/env.go:25:27: internal.RegisterEnvs calls http2.FrameType.String
+2026-12-23T12:27:54.9776217Z ##[error]      #6: pkg/engine/clusters/cluster.go:45:19: clusters.fromKubeconfig.Config calls sync.OnceValues[*k8s.io/client-go/rest.Config, error], which eventually calls http2.Framer.ReadFrame
+2026-12-23T12:27:54.9778536Z ##[error]      #7: pkg/engine/clusters/cluster.go:45:19: clusters.fromKubeconfig.Config calls sync.OnceValues[*k8s.io/client-go/rest.Config, error], which eventually calls http2.Framer.ReadFrameForHeader
+2026-12-23T12:27:54.9780825Z ##[error]      #8: pkg/engine/clusters/cluster.go:45:19: clusters.fromKubeconfig.Config calls sync.OnceValues[*k8s.io/client-go/rest.Config, error], which eventually calls http2.Framer.ReadFrameHeader
+2026-12-23T12:27:54.9783101Z ##[error]      #9: pkg/engine/clusters/cluster.go:45:19: clusters.fromKubeconfig.Config calls sync.OnceValues[*k8s.io/client-go/rest.Config, error], which eventually calls http2.Framer.WriteContinuation
+2026-12-23T12:27:54.9785471Z ##[error]      #10: pkg/engine/clusters/cluster.go:45:19: clusters.fromKubeconfig.Config calls sync.OnceValues[*k8s.io/client-go/rest.Config, error], which eventually calls http2.Framer.WriteGoAway
+2026-12-23T12:27:54.9787703Z ##[error]      #11: pkg/engine/clusters/cluster.go:45:19: clusters.fromKubeconfig.Config calls sync.OnceValues[*k8s.io/client-go/rest.Config, error], which eventually calls http2.Framer.WriteHeaders
+2026-12-23T12:27:54.9789906Z ##[error]      #12: pkg/engine/clusters/cluster.go:45:19: clusters.fromKubeconfig.Config calls sync.OnceValues[*k8s.io/client-go/rest.Config, error], which eventually calls http2.Framer.WritePing
+2026-12-23T12:27:54.9792292Z ##[error]      #13: pkg/engine/clusters/cluster.go:45:19: clusters.fromKubeconfig.Config calls sync.OnceValues[*k8s.io/client-go/rest.Config, error], which eventually calls http2.Framer.WriteRSTStream
+2026-12-23T12:27:54.9794729Z ##[error]      #14: pkg/engine/clusters/cluster.go:45:19: clusters.fromKubeconfig.Config calls sync.OnceValues[*k8s.io/client-go/rest.Config, error], which eventually calls http2.Framer.WriteSettings
+2026-12-23T12:27:54.9797057Z ##[error]      #15: pkg/engine/clusters/cluster.go:45:19: clusters.fromKubeconfig.Config calls sync.OnceValues[*k8s.io/client-go/rest.Config, error], which eventually calls http2.Framer.WriteSettingsAck
+2026-12-23T12:27:54.9799532Z ##[error]      #16: pkg/engine/clusters/cluster.go:45:19: clusters.fromKubeconfig.Config calls sync.OnceValues[*k8s.io/client-go/rest.Config, error], which eventually calls http2.Framer.WriteWindowUpdate
+2026-12-23T12:27:54.9801114Z ##[error]      #17: pkg/logging/section.go:34:34: logging.ErrSection calls http2.GoAwayError.Error
+2026-12-23T12:27:54.9802401Z ##[error]      #18: pkg/engine/operations/internal/env.go:25:27: internal.RegisterEnvs calls http2.Setting.String
+2026-12-23T12:27:54.9803876Z ##[error]      #19: pkg/engine/operations/internal/env.go:25:27: internal.RegisterEnvs calls http2.SettingID.String
+2026-12-23T12:27:54.9805972Z ##[error]      #20: pkg/engine/clusters/cluster.go:45:19: clusters.fromKubeconfig.Config calls sync.OnceValues[*k8s.io/client-go/rest.Config, error], which eventually calls http2.SettingsFrame.ForeachSetting
+2026-12-23T12:27:54.9807611Z ##[error]      #21: pkg/logging/section.go:34:34: logging.ErrSection calls http2.StreamError.Error
+2026-12-23T12:27:54.9809231Z ##[error]      #22: pkg/engine/client/client.go:73:21: client.runnerClient.List calls client.client.List, which eventually calls http2.Transport.NewClientConn
+2026-12-23T12:27:54.9811039Z ##[error]      #23: pkg/engine/client/client.go:73:21: client.runnerClient.List calls client.client.List, which eventually calls http2.Transport.RoundTrip
+2026-12-23T12:27:54.9812949Z ##[error]      #24: pkg/utils/diff/diff.go:69:38: diff.PrettyDiff calls difflib.GetUnifiedDiffString, which eventually calls http2.bufferedWriterTimeoutWriter.Write
+2026-12-23T12:27:54.9814911Z ##[error]      #25: pkg/utils/diff/diff.go:69:38: diff.PrettyDiff calls difflib.GetUnifiedDiffString, which eventually calls http2.chunkWriter.Write
+2026-12-23T12:27:54.9816295Z ##[error]      #26: pkg/logging/section.go:34:34: logging.ErrSection calls http2.connError.Error
+2026-12-23T12:27:54.9817631Z ##[error]      #27: pkg/logging/section.go:34:34: logging.ErrSection calls http2.duplicatePseudoHeaderError.Error
+2026-12-23T12:27:54.9819113Z ##[error]      #28: pkg/loaders/values/load.go:31:20: values.readFile calls io.ReadAll, which eventually calls http2.gzipReader.Close
+2026-12-23T12:27:54.9820577Z ##[error]      #29: pkg/loaders/values/load.go:31:20: values.readFile calls io.ReadAll, which calls http2.gzipReader.Read
+2026-12-23T12:27:54.9821930Z ##[error]      #30: pkg/logging/section.go:34:34: logging.ErrSection calls http2.headerFieldNameError.Error
+2026-12-23T12:27:54.9823251Z ##[error]      #31: pkg/logging/section.go:34:34: logging.ErrSection calls http2.headerFieldValueError.Error
+2026-12-23T12:27:55.0100324Z ##[error]      #134: pkg/loaders/values/load.go:31:20: values.readFile calls io.ReadAll, which calls http.readTrackingBody.Read
+2026-12-23T12:27:55.0101830Z ##[error]      #135: pkg/loaders/values/load.go:31:20: values.readFile calls io.ReadAll, which calls http.readWriteCloserBody.Read
+2026-12-23T12:27:55.0103838Z ##[error]      #136: pkg/loaders/values/load.go:31:20: values.readFile calls io.ReadAll, which calls http.readWriteCloserBody.Read
+2026-12-23T12:27:55.0105647Z ##[error]      #137: pkg/logging/section.go:34:34: logging.ErrSection calls multierr.multiError.Error, which eventually calls http.response.Write
+2026-12-23T12:27:55.0107393Z ##[error]      #138: pkg/logging/section.go:34:34: logging.ErrSection calls multierr.multiError.Error, which eventually calls http.response.Write
+2026-12-23T12:27:55.0108931Z ##[error]      #139: pkg/logging/section.go:34:34: logging.ErrSection calls http.transportReadFromServerError.Error
+2026-12-23T12:27:55.0110353Z ##[error]      #140: pkg/logging/section.go:34:34: logging.ErrSection calls http.transportReadFromServerError.Error
+2026-12-23T12:27:55.0111193Z 
+2026-12-23T12:27:55.0111320Z Vulnerability #15: GO-2026-6218
+2026-12-23T12:27:55.0111729Z     Avoid quadratic complexity in resolvePath in net/url
+2026-12-23T12:27:55.0112391Z   More info: https://pkg.go.dev/vuln/GO-2026-6218
+2026-12-23T12:27:55.0112744Z   Standard library
+2026-12-23T12:27:55.0113008Z     Found in: net/url@go1.26
+2026-12-23T12:27:55.0113303Z     Fixed in: net/url@go1.26.6
+2026-12-23T12:27:55.0113840Z     Example traces found:
+2026-12-23T12:27:55.0114916Z ##[error]      #1: pkg/engine/client/client.go:73:21: client.runnerClient.List calls client.client.List, which eventually calls url.URL.Parse
+2026-12-23T12:27:55.0116790Z ##[error]      #2: pkg/loaders/values/load.go:31:20: values.readFile calls io.ReadAll, which eventually calls url.URL.ResolveReference
+2026-12-23T12:27:55.0117693Z 
+2026-12-23T12:27:55.0117816Z Vulnerability #16: GO-2026-6090
+2026-12-23T12:27:55.0118267Z     Limit handshake messages we are willing to accept post-handshake in
+2026-12-23T12:27:55.0118749Z     crypto/tls
+2026-12-23T12:27:55.0119172Z   More info: https://pkg.go.dev/vuln/GO-2026-6090
+2026-12-23T12:27:55.0119505Z   Standard library
+2026-12-23T12:27:55.0119773Z     Found in: crypto/tls@go1.26
+2026-12-23T12:27:55.0120092Z     Fixed in: crypto/tls@go1.26.6
+2026-12-23T12:27:55.0120391Z     Example traces found:
+2026-12-23T12:27:55.0121686Z ##[error]      #1: pkg/engine/clusters/cluster.go:45:19: clusters.fromKubeconfig.Config calls sync.OnceValues[*k8s.io/client-go/rest.Config, error], which eventually calls tls.Conn.Handshake
+2026-12-23T12:27:55.0123921Z ##[error]      #2: pkg/engine/client/client.go:73:21: client.runnerClient.List calls client.client.List, which eventually calls tls.Conn.HandshakeContext
+2026-12-23T12:27:55.0125617Z ##[error]      #3: pkg/loaders/values/load.go:31:20: values.readFile calls io.ReadAll, which eventually calls tls.Conn.Read
+2026-12-23T12:27:55.0127295Z ##[error]      #4: pkg/engine/operations/internal/env.go:25:27: internal.RegisterEnvs calls semver.Version.String, which eventually calls tls.Conn.Write
+2026-12-23T12:27:55.0129057Z ##[error]      #5: pkg/engine/client/client.go:73:21: client.runnerClient.List calls client.client.List, which eventually calls tls.Dialer.DialContext
+2026-12-23T12:27:55.0130005Z 
+2026-12-23T12:27:55.0130128Z Vulnerability #17: GO-2026-6088
+2026-12-23T12:27:55.0130521Z     Add recursion depth guard during decode in encoding/xml
+2026-12-23T12:27:55.0130946Z   More info: https://pkg.go.dev/vuln/GO-2026-6088
+2026-12-23T12:27:55.0131282Z   Standard library
+2026-12-23T12:27:55.0131556Z     Found in: encoding/xml@go1.26
+2026-12-23T12:27:55.0131878Z     Fixed in: encoding/xml@go1.26.6
+2026-12-23T12:27:55.0132191Z     Example traces found:
+2026-12-23T12:27:55.0133107Z ##[error]      #1: pkg/loaders/resource/load.go:85:23: resource.LoadFromURI calls getter.Client.Get, which eventually calls xml.Decoder.Decode
+2026-12-23T12:27:55.0134955Z ##[error]      #2: pkg/loaders/resource/load.go:85:23: resource.LoadFromURI calls getter.Client.Get, which eventually calls xml.Decoder.Skip
+2026-12-23T12:27:55.0136635Z ##[error]      #3: pkg/loaders/resource/load.go:85:23: resource.LoadFromURI calls getter.Client.Get, which eventually calls xml.Decoder.Token
+2026-12-23T12:27:55.0137550Z 
+2026-12-23T12:27:55.0137677Z Vulnerability #18: GO-2026-5972
+2026-12-23T12:27:55.0138049Z     Enforce maximum recursion depth in encoding/asn1
+2026-12-23T12:27:55.0138453Z   More info: https://pkg.go.dev/vuln/GO-2026-5972
+2026-12-23T12:27:55.0138783Z   Standard library
+2026-12-23T12:27:55.0139069Z     Found in: encoding/asn1@go1.26
+2026-12-23T12:27:55.0139390Z     Fixed in: encoding/asn1@go1.26.6
+2026-12-23T12:27:55.0139707Z     Example traces found:
+2026-12-23T12:27:55.0140942Z ##[error]      #1: pkg/engine/clusters/cluster.go:45:19: clusters.fromKubeconfig.Config calls sync.OnceValues[*k8s.io/client-go/rest.Config, error], which eventually calls asn1.Unmarshal
+2026-12-23T12:27:55.0142040Z 
+2026-12-23T12:27:55.0142156Z Vulnerability #19: GO-2026-5856
+2026-12-23T12:27:55.0142568Z     Invoking Encrypted Client Hello privacy leak in crypto/tls
+2026-12-23T12:27:55.0142747Z   More info: https://pkg.go.dev/vuln/GO-2026-5856
+2026-12-23T12:27:55.0142858Z   Standard library
+2026-12-23T12:27:55.0143166Z     Found in: crypto/tls@go1.26
+2026-12-23T12:27:55.0143323Z     Fixed in: crypto/tls@go1.26.5
+2026-12-23T12:27:55.0143575Z     Example traces found:
+2026-12-23T12:27:55.0144886Z ##[error]      #1: pkg/engine/clusters/cluster.go:45:19: clusters.fromKubeconfig.Config calls sync.OnceValues[*k8s.io/client-go/rest.Config, error], which eventually calls tls.Conn.Handshake
+2026-12-23T12:27:55.0146214Z ##[error]      #2: pkg/engine/client/client.go:73:21: client.runnerClient.List calls client.client.List, which eventually calls tls.Conn.HandshakeContext
+2026-12-23T12:27:55.0147435Z ##[error]      #3: pkg/loaders/values/load.go:31:20: values.readFile calls io.ReadAll, which eventually calls tls.Conn.Read
+2026-12-23T12:27:55.0148644Z ##[error]      #4: pkg/engine/operations/internal/env.go:25:27: internal.RegisterEnvs calls semver.Version.String, which eventually calls tls.Conn.Write
+2026-12-23T12:27:55.0149882Z ##[error]      #5: pkg/engine/client/client.go:73:21: client.runnerClient.List calls client.client.List, which eventually calls tls.Dialer.DialContext
+2026-12-23T12:27:55.0150290Z 
+2026-12-23T12:27:55.0150410Z Vulnerability #20: GO-2026-5039
+2026-12-23T12:27:55.0150676Z     Arbitrary inputs are included in errors without any escaping in
+2026-12-23T12:27:55.0150788Z     net/textproto
+2026-12-23T12:27:55.0150968Z   More info: https://pkg.go.dev/vuln/GO-2026-5039
+2026-12-23T12:27:55.0151073Z   Standard library
+2026-12-23T12:27:55.0151226Z     Found in: net/textproto@go1.26
+2026-12-23T12:27:55.0151378Z     Fixed in: net/textproto@go1.26.4
+2026-12-23T12:27:55.0151505Z     Example traces found:
+2026-12-23T12:27:55.0152265Z ##[error]      #1: pkg/loaders/values/load.go:31:20: values.readFile calls io.ReadAll, which eventually calls textproto.Reader.ReadMIMEHeader
+2026-12-23T12:27:55.0152677Z 
+2026-12-23T12:27:55.0152797Z Vulnerability #21: GO-2026-5038
+2026-12-23T12:27:55.0153042Z     Quadratic complexity in WordDecoder.DecodeHeader in mime
+2026-12-23T12:27:55.0153214Z   More info: https://pkg.go.dev/vuln/GO-2026-5038
+2026-12-23T12:27:55.0153331Z   Standard library
+2026-12-23T12:27:55.0153660Z     Found in: mime@go1.26
+2026-12-23T12:27:55.0153844Z     Fixed in: mime@go1.26.4
+2026-12-23T12:27:55.0153978Z     Example traces found:
+2026-12-23T12:27:55.0154929Z ##[error]      #1: pkg/engine/client/client.go:73:21: client.runnerClient.List calls client.client.List, which eventually calls mime.WordDecoder.DecodeHeader
+2026-12-23T12:27:55.0155401Z 
+2026-12-23T12:27:55.0155522Z Vulnerability #22: GO-2026-5037
+2026-12-23T12:27:55.0155743Z     Inefficient candidate hostname parsing in crypto/x509
+2026-12-23T12:27:55.0155920Z   More info: https://pkg.go.dev/vuln/GO-2026-5037
+2026-12-23T12:27:55.0156028Z   Standard library
+2026-12-23T12:27:55.0156168Z     Found in: crypto/x509@go1.26
+2026-12-23T12:27:55.0156314Z     Fixed in: crypto/x509@go1.26.4
+2026-12-23T12:27:55.0156444Z     Example traces found:
+2026-12-23T12:27:55.0157148Z ##[error]      #1: pkg/loaders/values/load.go:31:20: values.readFile calls io.ReadAll, which eventually calls x509.Certificate.Verify
+2026-12-23T12:27:55.0158294Z ##[error]      #2: pkg/loaders/values/load.go:31:20: values.readFile calls io.ReadAll, which eventually calls x509.Certificate.VerifyHostname
+2026-12-23T12:27:55.0159154Z ##[error]      #3: pkg/logging/section.go:34:34: logging.ErrSection calls x509.HostnameError.Error
+2026-12-23T12:27:55.0159557Z 
+2026-12-23T12:27:55.0159671Z Vulnerability #23: GO-2026-5026
+2026-12-23T12:27:55.0159974Z     Invoking failure to reject ASCII-only Punycode-encoded labels in
+2026-12-23T12:27:55.0160106Z     golang.org/x/net/idna
+2026-12-23T12:27:55.0160276Z   More info: https://pkg.go.dev/vuln/GO-2026-5026
+2026-12-23T12:27:55.0160388Z   Standard library
+2026-12-23T12:27:55.0160529Z     Found in: net/http@go1.26
+2026-12-23T12:27:55.0160664Z     Fixed in: net/http@go1.26.6
+2026-12-23T12:27:55.0160795Z     Example traces found:
+2026-12-23T12:27:55.0161705Z ##[error]      #1: pkg/engine/client/client.go:73:21: client.runnerClient.List calls client.client.List, which eventually calls http.Client.Do
+2026-12-23T12:27:55.0163276Z ##[error]      #2: pkg/engine/clusters/cluster.go:45:19: clusters.fromKubeconfig.Config calls sync.OnceValues[*k8s.io/client-go/rest.Config, error], which eventually calls http.Client.PostForm
+2026-12-23T12:27:55.0164523Z ##[error]      #3: pkg/loaders/resource/load.go:85:23: resource.LoadFromURI calls getter.Client.Get, which eventually calls http.Get
+2026-12-23T12:27:55.0166007Z ##[error]      #4: pkg/loaders/resource/load.go:85:23: resource.LoadFromURI calls getter.Client.Get, which eventually calls http.Transport.CloseIdleConnections
+2026-12-23T12:27:55.0174511Z ##[error]      #5: pkg/loaders/resource/load.go:85:23: resource.LoadFromURI calls getter.Client.Get, which eventually calls http.Transport.RoundTrip
+2026-12-23T12:27:55.0174998Z 
+2026-12-23T12:27:55.0175120Z Vulnerability #24: GO-2026-4986
+2026-12-23T12:27:55.0175391Z     Quadratic string concatentation in consumeComment in net/mail
+2026-12-23T12:27:55.0175570Z   More info: https://pkg.go.dev/vuln/GO-2026-4986
+2026-12-23T12:27:55.0175691Z   Standard library
+2026-12-23T12:27:55.0175829Z     Found in: net/mail@go1.26
+2026-12-23T12:27:55.0175961Z     Fixed in: net/mail@go1.26.3
+2026-12-23T12:27:55.0176092Z     Example traces found:
+2026-12-23T12:27:55.0176988Z ##[error]      #1: pkg/expressions/string_pointer.go:24:47: expressions.StringPointer calls compilers.Execute, which eventually calls mail.ParseAddress
+2026-12-23T12:27:55.0177457Z 
+2026-12-23T12:27:55.0177582Z Vulnerability #25: GO-2026-4977
+2026-12-23T12:27:55.0177834Z     Quadratic string concatenation in consumePhrase in net/mail
+2026-12-23T12:27:55.0178016Z   More info: https://pkg.go.dev/vuln/GO-2026-4977
+2026-12-23T12:27:55.0178128Z   Standard library
+2026-12-23T12:27:55.0178262Z     Found in: net/mail@go1.26
+2026-12-23T12:27:55.0178411Z     Fixed in: net/mail@go1.26.3
+2026-12-23T12:27:55.0178544Z     Example traces found:
+2026-12-23T12:27:55.0179394Z ##[error]      #1: pkg/expressions/string_pointer.go:24:47: expressions.StringPointer calls compilers.Execute, which eventually calls mail.ParseAddress
+2026-12-23T12:27:55.0179828Z 
+2026-12-23T12:27:55.0179948Z Vulnerability #26: GO-2026-4971
+2026-12-23T12:27:55.0180258Z     Panic in Dial and LookupPort when handling NUL byte on Windows in net
+2026-12-23T12:27:55.0180440Z   More info: https://pkg.go.dev/vuln/GO-2026-4971
+2026-12-23T12:27:55.0180556Z   Standard library
+2026-12-23T12:27:55.0180682Z     Found in: net@go1.26
+2026-12-23T12:27:55.0180819Z     Fixed in: net@go1.26.3
+2026-12-23T12:27:55.0180951Z     Example traces found:
+2026-12-23T12:27:55.0181735Z ##[error]      #1: pkg/engine/client/client.go:73:21: client.runnerClient.List calls client.client.List, which eventually calls net.Dialer.Dial
+2026-12-23T12:27:55.0183311Z ##[error]      #2: pkg/engine/clusters/cluster.go:45:19: clusters.fromKubeconfig.Config calls sync.OnceValues[*k8s.io/client-go/rest.Config, error], which eventually calls net.Dialer.DialContext
+2026-12-23T12:27:55.0184792Z ##[error]      #3: pkg/loaders/resource/load.go:85:23: resource.LoadFromURI calls getter.Client.Get, which eventually calls net.LookupHost
+2026-12-23T12:27:55.0186348Z ##[error]      #4: pkg/engine/clusters/cluster.go:45:19: clusters.fromKubeconfig.Config calls sync.OnceValues[*k8s.io/client-go/rest.Config, error], which eventually calls net.Resolver.LookupHost
+2026-12-23T12:27:55.0187962Z ##[error]      #5: pkg/engine/clusters/cluster.go:45:19: clusters.fromKubeconfig.Config calls sync.OnceValues[*k8s.io/client-go/rest.Config, error], which eventually calls net.Resolver.LookupSRV
+2026-12-23T12:27:55.0189510Z ##[error]      #6: pkg/engine/clusters/cluster.go:45:19: clusters.fromKubeconfig.Config calls sync.OnceValues[*k8s.io/client-go/rest.Config, error], which eventually calls net.Resolver.LookupTXT
+2026-12-23T12:27:55.0189923Z 
+2026-12-23T12:27:55.0190049Z Vulnerability #27: GO-2026-4947
+2026-12-23T12:27:55.0190276Z     Unexpected work during chain building in crypto/x509
+2026-12-23T12:27:55.0190451Z   More info: https://pkg.go.dev/vuln/GO-2026-4947
+2026-12-23T12:27:55.0190769Z   Standard library
+2026-12-23T12:27:55.0190928Z     Found in: crypto/x509@go1.26
+2026-12-23T12:27:55.0191111Z     Fixed in: crypto/x509@go1.26.2
+2026-12-23T12:27:55.0191244Z     Example traces found:
+2026-12-23T12:27:55.0191958Z ##[error]      #1: pkg/loaders/values/load.go:31:20: values.readFile calls io.ReadAll, which eventually calls x509.Certificate.Verify
+2026-12-23T12:27:55.0192400Z 
+2026-12-23T12:27:55.0192650Z Vulnerability #28: GO-2026-4946
+2026-12-23T12:27:55.0192843Z     Inefficient policy validation in crypto/x509
+2026-12-23T12:27:55.0193024Z   More info: https://pkg.go.dev/vuln/GO-2026-4946
+2026-12-23T12:27:55.0193135Z   Standard library
+2026-12-23T12:27:55.0193275Z     Found in: crypto/x509@go1.26
+2026-12-23T12:27:55.0193421Z     Fixed in: crypto/x509@go1.26.2
+2026-12-23T12:27:55.0193838Z     Example traces found:
+2026-12-23T12:27:55.0194595Z ##[error]      #1: pkg/loaders/values/load.go:31:20: values.readFile calls io.ReadAll, which eventually calls x509.Certificate.Verify
+2026-12-23T12:27:55.0195073Z 
+2026-12-23T12:27:55.0195188Z Vulnerability #29: GO-2026-4918
+2026-12-23T12:27:55.0195496Z     Infinite loop in HTTP/2 transport when given bad SETTINGS_MAX_FRAME_SIZE in
+2026-12-23T12:27:55.0195684Z     net/http/internal/http2 in golang.org/x/net
+2026-12-23T12:27:55.0195855Z   More info: https://pkg.go.dev/vuln/GO-2026-4918
+2026-12-23T12:27:55.0195968Z   Standard library
+2026-12-23T12:27:55.0196108Z     Found in: net/http@go1.26
+2026-12-23T12:27:55.0196245Z     Fixed in: net/http@go1.26.3
+2026-12-23T12:27:55.0196375Z     Example traces found:
+2026-12-23T12:27:55.0197143Z ##[error]      #1: pkg/engine/client/client.go:73:21: client.runnerClient.List calls client.client.List, which eventually calls http.Client.Do
+2026-12-23T12:27:55.0198675Z ##[error]      #2: pkg/engine/clusters/cluster.go:45:19: clusters.fromKubeconfig.Config calls sync.OnceValues[*k8s.io/client-go/rest.Config, error], which eventually calls http.Client.PostForm
+2026-12-23T12:27:55.0199765Z ##[error]      #3: pkg/loaders/resource/load.go:85:23: resource.LoadFromURI calls getter.Client.Get, which eventually calls http.Get
+2026-12-23T12:27:55.0201090Z ##[error]      #4: pkg/loaders/resource/load.go:85:23: resource.LoadFromURI calls getter.Client.Get, which eventually calls http.Transport.CloseIdleConnections
+2026-12-23T12:27:55.0202351Z ##[error]      #5: pkg/loaders/resource/load.go:85:23: resource.LoadFromURI calls getter.Client.Get, which eventually calls http.Transport.RoundTrip
+2026-12-23T12:27:55.0202766Z 
+2026-12-23T12:27:55.0202892Z Vulnerability #30: GO-2026-4870
+2026-12-23T12:27:55.0203204Z     Unauthenticated TLS 1.3 KeyUpdate record can cause persistent connection
+2026-12-23T12:27:55.0203354Z     retention and DoS in crypto/tls
+2026-12-23T12:27:55.0203655Z   More info: https://pkg.go.dev/vuln/GO-2026-4870
+2026-12-23T12:27:55.0203764Z   Standard library
+2026-12-23T12:27:55.0203906Z     Found in: crypto/tls@go1.26
+2026-12-23T12:27:55.0204052Z     Fixed in: crypto/tls@go1.26.2
+2026-12-23T12:27:55.0204183Z     Example traces found:
+2026-12-23T12:27:55.0205301Z ##[error]      #1: pkg/engine/clusters/cluster.go:45:19: clusters.fromKubeconfig.Config calls sync.OnceValues[*k8s.io/client-go/rest.Config, error], which eventually calls tls.Conn.Handshake
+2026-12-23T12:27:55.0206557Z ##[error]      #2: pkg/engine/client/client.go:73:21: client.runnerClient.List calls client.client.List, which eventually calls tls.Conn.HandshakeContext
+2026-12-23T12:27:55.0207575Z ##[error]      #3: pkg/loaders/values/load.go:31:20: values.readFile calls io.ReadAll, which eventually calls tls.Conn.Read
+2026-12-23T12:27:55.0208768Z ##[error]      #4: pkg/engine/operations/internal/env.go:25:27: internal.RegisterEnvs calls semver.Version.String, which eventually calls tls.Conn.Write
+2026-12-23T12:27:55.0209965Z ##[error]      #5: pkg/engine/client/client.go:73:21: client.runnerClient.List calls client.client.List, which eventually calls tls.Dialer.DialContext
+2026-12-23T12:27:55.0210359Z 
+2026-12-23T12:27:55.0210478Z Vulnerability #31: GO-2026-4869
+2026-12-23T12:27:55.0210862Z     Unbounded allocation for old GNU sparse in archive/tar
+2026-12-23T12:27:55.0211047Z   More info: https://pkg.go.dev/vuln/GO-2026-4869
+2026-12-23T12:27:55.0211160Z   Standard library
+2026-12-23T12:27:55.0211300Z     Found in: archive/tar@go1.26
+2026-12-23T12:27:55.0211445Z     Fixed in: archive/tar@go1.26.2
+2026-12-23T12:27:55.0211570Z     Example traces found:
+2026-12-23T12:27:55.0212428Z ##[error]      #1: pkg/loaders/resource/load.go:85:23: resource.LoadFromURI calls getter.Client.Get, which eventually calls tar.Reader.Next
+2026-12-23T12:27:55.0212857Z 
+2026-12-23T12:27:55.0212971Z Vulnerability #32: GO-2026-4866
+2026-12-23T12:27:55.0213268Z     Case-sensitive excludedSubtrees name constraints cause Auth Bypass in
+2026-12-23T12:27:55.0213380Z     crypto/x509
+2026-12-23T12:27:55.0213676Z   More info: https://pkg.go.dev/vuln/GO-2026-4866
+2026-12-23T12:27:55.0213788Z   Standard library
+2026-12-23T12:27:55.0213926Z     Found in: crypto/x509@go1.26
+2026-12-23T12:27:55.0214078Z     Fixed in: crypto/x509@go1.26.2
+2026-12-23T12:27:55.0214206Z     Example traces found:
+2026-12-23T12:27:55.0214893Z ##[error]      #1: pkg/loaders/values/load.go:31:20: values.readFile calls io.ReadAll, which eventually calls x509.Certificate.Verify
+2026-12-23T12:27:55.0215311Z 
+2026-12-23T12:27:55.0215422Z Vulnerability #33: GO-2026-4865
+2026-12-23T12:27:55.0215664Z     JsBraceDepth Context Tracking Bugs (XSS) in html/template
+2026-12-23T12:27:55.0215841Z   More info: https://pkg.go.dev/vuln/GO-2026-4865
+2026-12-23T12:27:55.0215946Z   Standard library
+2026-12-23T12:27:55.0216091Z     Found in: html/template@go1.26
+2026-12-23T12:27:55.0216240Z     Fixed in: html/template@go1.26.2
+2026-12-23T12:27:55.0216364Z     Example traces found:
+2026-12-23T12:27:55.0216818Z ##[error]      #1: pkg/logging/section.go:34:34: logging.ErrSection calls template.Error.Error
+2026-12-23T12:27:55.0218366Z ##[error]      #2: pkg/engine/clusters/cluster.go:45:19: clusters.fromKubeconfig.Config calls sync.OnceValues[*k8s.io/client-go/rest.Config, error], which eventually calls template.Template.Funcs
+2026-12-23T12:27:55.0219886Z ##[error]      #3: pkg/engine/clusters/cluster.go:45:19: clusters.fromKubeconfig.Config calls sync.OnceValues[*k8s.io/client-go/rest.Config, error], which eventually calls template.Template.Parse
+2026-12-23T12:27:55.0220817Z ##[error]      #4: pkg/engine/operations/internal/env.go:25:27: internal.RegisterEnvs calls template.context.String
+2026-12-23T12:27:55.0221237Z 
+2026-12-23T12:27:55.0221352Z Vulnerability #34: GO-2026-4601
+2026-12-23T12:27:55.0221567Z     Incorrect parsing of IPv6 host literals in net/url
+2026-12-23T12:27:55.0221745Z   More info: https://pkg.go.dev/vuln/GO-2026-4601
+2026-12-23T12:27:55.0221851Z   Standard library
+2026-12-23T12:27:55.0221992Z     Found in: net/url@go1.26
+2026-12-23T12:27:55.0222133Z     Fixed in: net/url@go1.26.1
+2026-12-23T12:27:55.0222258Z     Example traces found:
+2026-12-23T12:27:55.0223161Z ##[error]      #1: pkg/utils/rest/config.go:23:40: rest.load calls clientcmd.DeferredLoadingClientConfig.ClientConfig, which eventually calls url.Parse
+2026-12-23T12:27:55.0224220Z ##[error]      #2: pkg/runner/operations/helpers.go:50:34: operations.fileRefOrCheck calls url.ParseRequestURI
+2026-12-23T12:27:55.0225464Z ##[error]      #3: pkg/engine/client/client.go:73:21: client.runnerClient.List calls client.client.List, which eventually calls url.URL.Parse
+2026-12-23T12:27:55.0225867Z 
+2026-12-23T12:27:55.0225994Z Vulnerability #35: GO-2026-4600
+2026-12-23T12:27:55.0226311Z     Panic in name constraint checking for malformed certificates in crypto/x509
+2026-12-23T12:27:55.0226491Z   More info: https://pkg.go.dev/vuln/GO-2026-4600
+2026-12-23T12:27:55.0226596Z   Standard library
+2026-12-23T12:27:55.0226742Z     Found in: crypto/x509@go1.26
+2026-12-23T12:27:55.0226883Z     Fixed in: crypto/x509@go1.26.1
+2026-12-23T12:27:55.0227014Z     Example traces found:
+2026-12-23T12:27:55.0227840Z ##[error]      #1: pkg/loaders/values/load.go:31:20: values.readFile calls io.ReadAll, which eventually calls x509.Certificate.Verify
+2026-12-23T12:27:55.0228272Z 
+2026-12-23T12:27:55.0228396Z Vulnerability #36: GO-2026-4599
+2026-12-23T12:27:55.0228642Z     Incorrect enforcement of email constraints in crypto/x509
+2026-12-23T12:27:55.0228823Z   More info: https://pkg.go.dev/vuln/GO-2026-4599
+2026-12-23T12:27:55.0228933Z   Standard library
+2026-12-23T12:27:55.0229070Z     Found in: crypto/x509@go1.26
+2026-12-23T12:27:55.0229384Z     Fixed in: crypto/x509@go1.26.1
+2026-12-23T12:27:55.0229514Z     Example traces found:
+2026-12-23T12:27:55.0230208Z ##[error]      #1: pkg/loaders/values/load.go:31:20: values.readFile calls io.ReadAll, which eventually calls x509.Certificate.Verify
+2026-12-23T12:27:55.0230629Z 
+2026-12-23T12:27:55.0230857Z Your code is affected by 36 vulnerabilities from the Go standard library.
+2026-12-23T12:27:55.0231070Z This scan also found 19 vulnerabilities in packages you import and 5
+2026-12-23T12:27:55.0231315Z vulnerabilities in modules you require, but your code doesn't appear to call
+2026-12-23T12:27:55.0231464Z these vulnerabilities.
+2026-12-23T12:27:55.0231595Z Use '-show verbose' for more details.
+2026-12-23T12:27:55.4238070Z ##[error]Process completed with exit code 3.
+2026-12-23T12:27:55.4385609Z Post job cleanup.
+2026-12-23T12:27:55.5289580Z [command]/usr/bin/git version
+2026-12-23T12:27:55.5334821Z git version 2.56.1
+2026-12-23T12:27:55.5377397Z Temporarily overriding HOME='/home/runner/work/_temp/e86a1db9-e217-4501-9e45-0830f9260975' before making global git config changes
+2026-12-23T12:27:55.5378557Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-23T12:27:55.5381952Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/chainsaw/chainsaw
+2026-12-23T12:27:55.5418109Z Removing SSH command configuration
+2026-12-23T12:27:55.5424524Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-23T12:27:55.5461988Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-23T12:27:55.5760683Z Removing HTTP extra header
+2026-12-23T12:27:55.5767071Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-23T12:27:55.5807856Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-23T12:27:55.6082764Z Removing includeIf entries pointing to credentials config files
+2026-12-23T12:27:55.6089163Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-23T12:27:55.6126676Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-23T12:27:55.6549229Z Cleaning up orphan processes

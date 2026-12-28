@@ -1,0 +1,17 @@
+schema: 1
+id: sass
+description: >-
+  Dart Sass failing to compile a stylesheet, alone or inside webpack or Vite - the problem, the
+  boxed source line it points at, and the @use or call chain ending at the root stylesheet.
+tags: [css, build]
+match:
+  all:
+    # The box around the source line. Deprecation warnings draw it too, after a sass-lang.com link;
+    # Terraform's box has no line number inside.
+    - regex: '(^|\s)╷\s*$'
+    - followed_by: {regex: '(^|\s)\d+ +│', within: 1}
+    - not: {preceded_by: {regex: 'sass-lang\.com/d/|WARNING', within: 4}}
+window:
+  before: 4
+  until: {regex: 'root stylesheet\s*$'}
+  max_lines: 40

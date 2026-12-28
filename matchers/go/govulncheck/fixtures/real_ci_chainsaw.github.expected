@@ -1,0 +1,323 @@
+… [5 lines elided] …
+Vulnerability #1: GO-2026-7052
+    Excessive CPU usage in ReverseProxy when forwarding many trailers in
+    net/http/httputil
+  More info: https://pkg.go.dev/vuln/GO-2026-7052
+  Module: golang.org/x/net
+    Found in: golang.org/x/net@v0.58.0
+    Fixed in: golang.org/x/net@v0.64.0
+    Example traces found:
+##[error]      #1: pkg/engine/client/client.go:73:21: client.runnerClient.List calls client.client.List, which eventually calls http2.responseWriterState.declareTrailer
+… [9 lines elided] …
+Vulnerability #2: GO-2026-7051
+    Excessive CPU consumption in IDNA processing in net/http
+  More info: https://pkg.go.dev/vuln/GO-2026-7051
+  Module: golang.org/x/net
+    Found in: golang.org/x/net@v0.58.0
+    Fixed in: golang.org/x/net@v0.64.0
+    Example traces found:
+##[error]      #1: pkg/engine/client/client.go:73:21: client.runnerClient.List calls client.client.List, which eventually calls idna.ToASCII
+… [12 lines elided] …
+Vulnerability #3: GO-2026-7049
+    HTTPS proxy HTTP/2 connection pooled under target authority in net/http
+  More info: https://pkg.go.dev/vuln/GO-2026-7049
+  Standard library
+    Found in: net/http@go1.26
+    Fixed in: net/http@go1.26.12
+    Example traces found:
+##[error]      #1: pkg/engine/client/client.go:73:21: client.runnerClient.List calls client.client.List, which eventually calls http.Client.Do
+… [4 lines elided] …
+Vulnerability #4: GO-2026-6859
+    HTTP/1 server crash due to MaxBytesReader header race in net/http
+  More info: https://pkg.go.dev/vuln/GO-2026-6859
+  Standard library
+    Found in: net/http@go1.26
+    Fixed in: net/http@go1.26.11
+    Example traces found:
+##[error]      #1: pkg/metrics/decode.go:15:25: metrics.Decode calls expfmt.NewDecoder, which eventually calls http.CanonicalHeaderKey
+… [35 lines elided] …
+Vulnerability #5: GO-2026-6809
+    Distrust compromised intermediate certificates in crypto/x509
+  More info: https://pkg.go.dev/vuln/GO-2026-6809
+  Standard library
+    Found in: crypto/x509@go1.26
+    Fixed in: crypto/x509@go1.26.10
+    Example traces found:
+##[error]      #1: pkg/loaders/values/load.go:31:20: values.readFile calls io.ReadAll, which eventually calls x509.Certificate.Verify
+Vulnerability #6: GO-2026-6617
+    HTTP/2 server crash due to HPACK encoder race in net/http
+  More info: https://pkg.go.dev/vuln/GO-2026-6617
+  Module: golang.org/x/net
+    Found in: golang.org/x/net@v0.58.0
+    Fixed in: golang.org/x/net@v0.60.0
+    Example traces found:
+##[error]      #1: pkg/client/simple/client.go:12:31: simple.New calls client.New, which eventually calls http2.ConfigureTransports
+… [37 lines elided] …
+Vulnerability #7: GO-2026-6613
+    HTTP/1 server connection desynchronization after 2xx CONNECT response in
+    net/http
+  More info: https://pkg.go.dev/vuln/GO-2026-6613
+  Standard library
+    Found in: net/http@go1.26
+    Fixed in: net/http@go1.26.9
+    Example traces found:
+##[error]      #1: pkg/metrics/decode.go:15:25: metrics.Decode calls expfmt.NewDecoder, which eventually calls http.CanonicalHeaderKey
+… [32 lines elided] …
+Vulnerability #8: GO-2026-6612
+    Double flow control refund on HTTP/2 server streams in net/http
+  More info: https://pkg.go.dev/vuln/GO-2026-6612
+  Module: golang.org/x/net
+    Found in: golang.org/x/net@v0.58.0
+    Fixed in: golang.org/x/net@v0.60.0
+    Example traces found:
+##[error]      #1: pkg/client/simple/client.go:12:31: simple.New calls client.New, which eventually calls http2.ConfigureTransports
+… [37 lines elided] …
+Vulnerability #9: GO-2026-6611
+    Excessive CPU consumption from repeated initial window changes in net/http
+  More info: https://pkg.go.dev/vuln/GO-2026-6611
+  Module: golang.org/x/net
+    Found in: golang.org/x/net@v0.58.0
+    Fixed in: golang.org/x/net@v0.60.0
+    Example traces found:
+##[error]      #1: pkg/client/simple/client.go:12:31: simple.New calls client.New, which eventually calls http2.ConfigureTransports
+… [37 lines elided] …
+Vulnerability #10: GO-2026-6610
+    HTTP/2 transport accepts malformed framing-related headers in net/http
+  More info: https://pkg.go.dev/vuln/GO-2026-6610
+  Module: golang.org/x/net
+    Found in: golang.org/x/net@v0.58.0
+    Fixed in: golang.org/x/net@v0.60.0
+    Example traces found:
+##[error]      #1: pkg/engine/client/client.go:73:21: client.runnerClient.List calls client.client.List, which eventually calls http2.Transport.NewClientConn
+… [18 lines elided] …
+Vulnerability #11: GO-2026-6608
+    Memory limit bypass when parsing MIME headers in net/textproto,
+    mime/multipart
+  More info: https://pkg.go.dev/vuln/GO-2026-6608
+  Standard library
+    Found in: net/textproto@go1.26
+    Fixed in: net/textproto@go1.26.9
+    Example traces found:
+##[error]      #1: pkg/loaders/values/load.go:31:20: values.readFile calls io.ReadAll, which eventually calls textproto.Reader.ReadMIMEHeader
+Vulnerability #12: GO-2026-6607
+    Reject malformed ECH outer extension references in crypto/tls
+  More info: https://pkg.go.dev/vuln/GO-2026-6607
+  Standard library
+    Found in: crypto/tls@go1.26
+    Fixed in: crypto/tls@go1.26.9
+    Example traces found:
+##[error]      #1: pkg/engine/clusters/cluster.go:45:19: clusters.fromKubeconfig.Config calls sync.OnceValues[*k8s.io/client-go/rest.Config, error], which eventually calls tls.Conn.Handshake
+… [4 lines elided] …
+Vulnerability #13: GO-2026-6605
+    HTTP/1 client connection desynchronization after CONNECT rejection in
+    net/http
+  More info: https://pkg.go.dev/vuln/GO-2026-6605
+  Standard library
+    Found in: net/http@go1.26
+    Fixed in: net/http@go1.26.9
+    Example traces found:
+##[error]      #1: pkg/engine/client/client.go:73:21: client.runnerClient.List calls client.client.List, which eventually calls http.Client.Do
+… [5 lines elided] …
+Vulnerability #14: GO-2026-6603
+    HTTP/2 server memory exhaustion due to Trailer headers in net/http
+  More info: https://pkg.go.dev/vuln/GO-2026-6603
+  Module: golang.org/x/net
+    Found in: golang.org/x/net@v0.58.0
+    Fixed in: golang.org/x/net@v0.60.0
+    Example traces found:
+##[error]      #1: pkg/client/simple/client.go:12:31: simple.New calls client.New, which eventually calls http2.ConfigureTransports
+… [37 lines elided] …
+Vulnerability #15: GO-2026-6218
+    Avoid quadratic complexity in resolvePath in net/url
+  More info: https://pkg.go.dev/vuln/GO-2026-6218
+  Standard library
+    Found in: net/url@go1.26
+    Fixed in: net/url@go1.26.6
+    Example traces found:
+##[error]      #1: pkg/engine/client/client.go:73:21: client.runnerClient.List calls client.client.List, which eventually calls url.URL.Parse
+… [1 lines elided] …
+Vulnerability #16: GO-2026-6090
+    Limit handshake messages we are willing to accept post-handshake in
+    crypto/tls
+  More info: https://pkg.go.dev/vuln/GO-2026-6090
+  Standard library
+    Found in: crypto/tls@go1.26
+    Fixed in: crypto/tls@go1.26.6
+    Example traces found:
+##[error]      #1: pkg/engine/clusters/cluster.go:45:19: clusters.fromKubeconfig.Config calls sync.OnceValues[*k8s.io/client-go/rest.Config, error], which eventually calls tls.Conn.Handshake
+… [4 lines elided] …
+Vulnerability #17: GO-2026-6088
+    Add recursion depth guard during decode in encoding/xml
+  More info: https://pkg.go.dev/vuln/GO-2026-6088
+  Standard library
+    Found in: encoding/xml@go1.26
+    Fixed in: encoding/xml@go1.26.6
+    Example traces found:
+##[error]      #1: pkg/loaders/resource/load.go:85:23: resource.LoadFromURI calls getter.Client.Get, which eventually calls xml.Decoder.Decode
+… [2 lines elided] …
+Vulnerability #18: GO-2026-5972
+    Enforce maximum recursion depth in encoding/asn1
+  More info: https://pkg.go.dev/vuln/GO-2026-5972
+  Standard library
+    Found in: encoding/asn1@go1.26
+    Fixed in: encoding/asn1@go1.26.6
+    Example traces found:
+##[error]      #1: pkg/engine/clusters/cluster.go:45:19: clusters.fromKubeconfig.Config calls sync.OnceValues[*k8s.io/client-go/rest.Config, error], which eventually calls asn1.Unmarshal
+Vulnerability #19: GO-2026-5856
+    Invoking Encrypted Client Hello privacy leak in crypto/tls
+  More info: https://pkg.go.dev/vuln/GO-2026-5856
+  Standard library
+    Found in: crypto/tls@go1.26
+    Fixed in: crypto/tls@go1.26.5
+    Example traces found:
+##[error]      #1: pkg/engine/clusters/cluster.go:45:19: clusters.fromKubeconfig.Config calls sync.OnceValues[*k8s.io/client-go/rest.Config, error], which eventually calls tls.Conn.Handshake
+… [4 lines elided] …
+Vulnerability #20: GO-2026-5039
+    Arbitrary inputs are included in errors without any escaping in
+    net/textproto
+  More info: https://pkg.go.dev/vuln/GO-2026-5039
+  Standard library
+    Found in: net/textproto@go1.26
+    Fixed in: net/textproto@go1.26.4
+    Example traces found:
+##[error]      #1: pkg/loaders/values/load.go:31:20: values.readFile calls io.ReadAll, which eventually calls textproto.Reader.ReadMIMEHeader
+Vulnerability #21: GO-2026-5038
+    Quadratic complexity in WordDecoder.DecodeHeader in mime
+  More info: https://pkg.go.dev/vuln/GO-2026-5038
+  Standard library
+    Found in: mime@go1.26
+    Fixed in: mime@go1.26.4
+    Example traces found:
+##[error]      #1: pkg/engine/client/client.go:73:21: client.runnerClient.List calls client.client.List, which eventually calls mime.WordDecoder.DecodeHeader
+Vulnerability #22: GO-2026-5037
+    Inefficient candidate hostname parsing in crypto/x509
+  More info: https://pkg.go.dev/vuln/GO-2026-5037
+  Standard library
+    Found in: crypto/x509@go1.26
+    Fixed in: crypto/x509@go1.26.4
+    Example traces found:
+##[error]      #1: pkg/loaders/values/load.go:31:20: values.readFile calls io.ReadAll, which eventually calls x509.Certificate.Verify
+… [2 lines elided] …
+Vulnerability #23: GO-2026-5026
+    Invoking failure to reject ASCII-only Punycode-encoded labels in
+    golang.org/x/net/idna
+  More info: https://pkg.go.dev/vuln/GO-2026-5026
+  Standard library
+    Found in: net/http@go1.26
+    Fixed in: net/http@go1.26.6
+    Example traces found:
+##[error]      #1: pkg/engine/client/client.go:73:21: client.runnerClient.List calls client.client.List, which eventually calls http.Client.Do
+… [4 lines elided] …
+Vulnerability #24: GO-2026-4986
+    Quadratic string concatentation in consumeComment in net/mail
+  More info: https://pkg.go.dev/vuln/GO-2026-4986
+  Standard library
+    Found in: net/mail@go1.26
+    Fixed in: net/mail@go1.26.3
+    Example traces found:
+##[error]      #1: pkg/expressions/string_pointer.go:24:47: expressions.StringPointer calls compilers.Execute, which eventually calls mail.ParseAddress
+Vulnerability #25: GO-2026-4977
+    Quadratic string concatenation in consumePhrase in net/mail
+  More info: https://pkg.go.dev/vuln/GO-2026-4977
+  Standard library
+    Found in: net/mail@go1.26
+    Fixed in: net/mail@go1.26.3
+    Example traces found:
+##[error]      #1: pkg/expressions/string_pointer.go:24:47: expressions.StringPointer calls compilers.Execute, which eventually calls mail.ParseAddress
+Vulnerability #26: GO-2026-4971
+    Panic in Dial and LookupPort when handling NUL byte on Windows in net
+  More info: https://pkg.go.dev/vuln/GO-2026-4971
+  Standard library
+    Found in: net@go1.26
+    Fixed in: net@go1.26.3
+    Example traces found:
+##[error]      #1: pkg/engine/client/client.go:73:21: client.runnerClient.List calls client.client.List, which eventually calls net.Dialer.Dial
+… [5 lines elided] …
+Vulnerability #27: GO-2026-4947
+    Unexpected work during chain building in crypto/x509
+  More info: https://pkg.go.dev/vuln/GO-2026-4947
+  Standard library
+    Found in: crypto/x509@go1.26
+    Fixed in: crypto/x509@go1.26.2
+    Example traces found:
+##[error]      #1: pkg/loaders/values/load.go:31:20: values.readFile calls io.ReadAll, which eventually calls x509.Certificate.Verify
+Vulnerability #28: GO-2026-4946
+    Inefficient policy validation in crypto/x509
+  More info: https://pkg.go.dev/vuln/GO-2026-4946
+  Standard library
+    Found in: crypto/x509@go1.26
+    Fixed in: crypto/x509@go1.26.2
+    Example traces found:
+##[error]      #1: pkg/loaders/values/load.go:31:20: values.readFile calls io.ReadAll, which eventually calls x509.Certificate.Verify
+Vulnerability #29: GO-2026-4918
+    Infinite loop in HTTP/2 transport when given bad SETTINGS_MAX_FRAME_SIZE in
+    net/http/internal/http2 in golang.org/x/net
+  More info: https://pkg.go.dev/vuln/GO-2026-4918
+  Standard library
+    Found in: net/http@go1.26
+    Fixed in: net/http@go1.26.3
+    Example traces found:
+##[error]      #1: pkg/engine/client/client.go:73:21: client.runnerClient.List calls client.client.List, which eventually calls http.Client.Do
+… [4 lines elided] …
+Vulnerability #30: GO-2026-4870
+    Unauthenticated TLS 1.3 KeyUpdate record can cause persistent connection
+    retention and DoS in crypto/tls
+  More info: https://pkg.go.dev/vuln/GO-2026-4870
+  Standard library
+    Found in: crypto/tls@go1.26
+    Fixed in: crypto/tls@go1.26.2
+    Example traces found:
+##[error]      #1: pkg/engine/clusters/cluster.go:45:19: clusters.fromKubeconfig.Config calls sync.OnceValues[*k8s.io/client-go/rest.Config, error], which eventually calls tls.Conn.Handshake
+… [4 lines elided] …
+Vulnerability #31: GO-2026-4869
+    Unbounded allocation for old GNU sparse in archive/tar
+  More info: https://pkg.go.dev/vuln/GO-2026-4869
+  Standard library
+    Found in: archive/tar@go1.26
+    Fixed in: archive/tar@go1.26.2
+    Example traces found:
+##[error]      #1: pkg/loaders/resource/load.go:85:23: resource.LoadFromURI calls getter.Client.Get, which eventually calls tar.Reader.Next
+Vulnerability #32: GO-2026-4866
+    Case-sensitive excludedSubtrees name constraints cause Auth Bypass in
+    crypto/x509
+  More info: https://pkg.go.dev/vuln/GO-2026-4866
+  Standard library
+    Found in: crypto/x509@go1.26
+    Fixed in: crypto/x509@go1.26.2
+    Example traces found:
+##[error]      #1: pkg/loaders/values/load.go:31:20: values.readFile calls io.ReadAll, which eventually calls x509.Certificate.Verify
+Vulnerability #33: GO-2026-4865
+    JsBraceDepth Context Tracking Bugs (XSS) in html/template
+  More info: https://pkg.go.dev/vuln/GO-2026-4865
+  Standard library
+    Found in: html/template@go1.26
+    Fixed in: html/template@go1.26.2
+    Example traces found:
+##[error]      #1: pkg/logging/section.go:34:34: logging.ErrSection calls template.Error.Error
+… [3 lines elided] …
+Vulnerability #34: GO-2026-4601
+    Incorrect parsing of IPv6 host literals in net/url
+  More info: https://pkg.go.dev/vuln/GO-2026-4601
+  Standard library
+    Found in: net/url@go1.26
+    Fixed in: net/url@go1.26.1
+    Example traces found:
+##[error]      #1: pkg/utils/rest/config.go:23:40: rest.load calls clientcmd.DeferredLoadingClientConfig.ClientConfig, which eventually calls url.Parse
+… [2 lines elided] …
+Vulnerability #35: GO-2026-4600
+    Panic in name constraint checking for malformed certificates in crypto/x509
+  More info: https://pkg.go.dev/vuln/GO-2026-4600
+  Standard library
+    Found in: crypto/x509@go1.26
+    Fixed in: crypto/x509@go1.26.1
+    Example traces found:
+##[error]      #1: pkg/loaders/values/load.go:31:20: values.readFile calls io.ReadAll, which eventually calls x509.Certificate.Verify
+Vulnerability #36: GO-2026-4599
+    Incorrect enforcement of email constraints in crypto/x509
+  More info: https://pkg.go.dev/vuln/GO-2026-4599
+  Standard library
+    Found in: crypto/x509@go1.26
+    Fixed in: crypto/x509@go1.26.1
+    Example traces found:
+##[error]      #1: pkg/loaders/values/load.go:31:20: values.readFile calls io.ReadAll, which eventually calls x509.Certificate.Verify
+… [5 lines elided] …

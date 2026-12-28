@@ -1,0 +1,691 @@
+﻿2026-11-02T03:35:18.4671288Z Current runner version: '2.338.2'
+2026-11-02T03:35:18.4692736Z ##[group]Runner Image Provisioner
+2026-11-02T03:35:18.4693565Z Hosted Compute Agent
+2026-11-02T03:35:18.4694103Z Version: 20261021.618
+2026-11-02T03:35:18.4694666Z Commit: 21505ad2541d5be6135ed84fc33697146cf75b8e
+2026-11-02T03:35:18.4695336Z Build Date: 2026-10-21T00:45:21Z
+2026-11-02T03:35:18.4695909Z Worker ID: {1b2c5ab0-5b4d-4014-bc79-c9aff96a99fc}
+2026-11-02T03:35:18.4696597Z Region: westus3
+2026-11-02T03:35:21.3448245Z [36;1m    break[0m
+2026-11-02T03:35:21.3449088Z [36;1m  else[0m
+2026-11-02T03:35:21.3449786Z [36;1m    status=$?[0m
+2026-11-02T03:35:21.3450515Z [36;1m  fi[0m
+2026-11-02T03:35:21.3451441Z [36;1m  if [[ $attempt == 5 ]] || ! grep -Fq 'checksum failed for ' "$log" \[0m
+2026-11-02T03:35:21.3453087Z [36;1m      || ! grep -Fq 'this is likely due to an ongoing update of the official release server' "$log"; then[0m
+2026-11-02T03:35:21.3454500Z [36;1m    exit "$status"[0m
+2026-11-02T03:35:21.3455278Z [36;1m  fi[0m
+2026-11-02T03:35:21.3456384Z [36;1m  echo "Retrying rustup toolchain install in 30 seconds (retry $attempt of 4)" >&2[0m
+2026-11-02T03:35:21.3457670Z [36;1m  sleep 30[0m
+2026-11-02T03:35:21.3458384Z [36;1mdone[0m
+2026-11-02T03:35:21.3478198Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-11-02T03:35:21.3479374Z env:
+2026-11-02T03:35:21.3480041Z   CARGO_TERM_COLOR: always
+2026-11-02T03:35:21.3480870Z   CARGO_HOME: /home/runner/.cargo
+2026-11-02T03:35:21.3481695Z   toolchain: stable
+2026-11-02T03:35:21.3482387Z   targets: 
+2026-11-02T03:35:21.3483066Z   components: rustfmt
+2026-11-02T03:35:21.3483835Z   RUSTUP_PERMIT_COPY_RENAME: 1
+2026-11-02T03:35:21.3484627Z ##[endgroup]
+2026-11-02T03:35:21.6502614Z info: syncing channel updates for stable-x86_64-unknown-linux-gnu
+2026-11-02T03:35:21.8218634Z info: latest update on 2026-10-15 for version 1.99.1 (58cf8f9c3 2026-10-13)
+2026-11-02T03:35:21.8345255Z info: component rustfmt is up to date
+2026-11-02T03:35:21.8355116Z 
+2026-11-02T03:35:21.8433173Z   stable-x86_64-unknown-linux-gnu unchanged - rustc 1.99.1 (58cf8f9c3 2026-10-13)
+2026-11-02T03:35:21.8434260Z 
+2026-11-02T03:35:21.8494345Z ##[end-action id=__self.__dtolnay_rust-toolchain.__run_4;outcome=success;conclusion=success;duration_ms=509]
+2026-11-02T03:35:21.8504066Z ##[start-action display=rustup default stable;id=__self.__dtolnay_rust-toolchain.__run_5]
+2026-11-02T03:35:21.8540202Z ##[group]Run rustup default "$toolchain" --force-non-host
+2026-11-02T03:35:21.8541371Z [36;1mrustup default "$toolchain" --force-non-host[0m
+2026-11-02T03:35:21.8562258Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-11-02T03:35:21.8563274Z env:
+2026-11-02T03:35:21.8563938Z   CARGO_TERM_COLOR: always
+2026-11-02T03:35:21.8564736Z   CARGO_HOME: /home/runner/.cargo
+2026-11-02T03:35:21.8565553Z   toolchain: stable
+2026-11-02T03:35:21.8566261Z ##[endgroup]
+2026-11-02T03:35:21.8653734Z info: using existing install for stable-x86_64-unknown-linux-gnu
+2026-11-02T03:35:21.8662085Z info: default toolchain set to stable-x86_64-unknown-linux-gnu
+2026-11-02T03:35:21.8663026Z 
+2026-11-02T03:35:21.8736801Z   stable-x86_64-unknown-linux-gnu unchanged - rustc 1.99.1 (58cf8f9c3 2026-10-13)
+2026-11-02T03:35:21.8737945Z 
+2026-11-02T03:35:21.8759320Z ##[end-action id=__self.__dtolnay_rust-toolchain.__run_5;outcome=success;conclusion=success;duration_ms=25]
+2026-11-02T03:35:21.8766432Z ##[start-action display=Create cachekey;id=__self.__dtolnay_rust-toolchain.rustc-version]
+2026-11-02T03:35:21.8802632Z ##[group]Run DATE=$(rustc +"$toolchain" --version --verbose | sed -ne 's/^commit-date: \(20[0-9][0-9]\)-\([01][0-9]\)-\([0-3][0-9]\)$/\1\2\3/p')
+2026-11-02T03:35:21.8805021Z [36;1mDATE=$(rustc +"$toolchain" --version --verbose | sed -ne 's/^commit-date: \(20[0-9][0-9]\)-\([01][0-9]\)-\([0-3][0-9]\)$/\1\2\3/p')[0m
+2026-11-02T03:35:21.8806938Z [36;1mHASH=$(rustc +"$toolchain" --version --verbose | sed -ne 's/^commit-hash: //p')[0m
+2026-11-02T03:35:21.8808422Z [36;1mecho "cachekey=$(echo $DATE$HASH | head -c12)" >> $GITHUB_OUTPUT[0m
+2026-11-02T03:35:21.8829785Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-11-02T03:35:21.8830801Z env:
+2026-11-02T03:35:21.8831470Z   CARGO_TERM_COLOR: always
+2026-11-02T03:35:21.8832286Z   CARGO_HOME: /home/runner/.cargo
+2026-11-02T03:35:21.8833150Z   toolchain: stable
+2026-11-02T03:35:21.8833848Z ##[endgroup]
+2026-11-02T03:35:21.9180710Z ##[end-action id=__self.__dtolnay_rust-toolchain.rustc-version;outcome=success;conclusion=success;duration_ms=41]
+2026-11-02T03:35:21.9186698Z ##[start-action display=Disable incremental compilation;id=__self.__dtolnay_rust-toolchain.__run_6]
+2026-11-02T03:35:21.9242786Z ##[group]Run if [ -z "${CARGO_INCREMENTAL+set}" ]; then
+2026-11-02T03:35:21.9243873Z [36;1mif [ -z "${CARGO_INCREMENTAL+set}" ]; then[0m
+2026-11-02T03:35:21.9244886Z [36;1m  echo CARGO_INCREMENTAL=0 >> $GITHUB_ENV[0m
+2026-11-02T03:35:21.9245786Z [36;1mfi[0m
+2026-11-02T03:35:21.9266269Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-11-02T03:35:21.9267252Z env:
+2026-11-02T03:35:21.9267910Z   CARGO_TERM_COLOR: always
+2026-11-02T03:35:21.9268696Z   CARGO_HOME: /home/runner/.cargo
+2026-11-02T03:35:21.9269682Z ##[endgroup]
+2026-11-02T03:35:21.9329320Z ##[end-action id=__self.__dtolnay_rust-toolchain.__run_6;outcome=success;conclusion=success;duration_ms=14]
+2026-11-02T03:35:21.9334955Z ##[start-action display=Enable colors in Cargo output;id=__self.__dtolnay_rust-toolchain.__run_7]
+2026-11-02T03:35:21.9370973Z ##[group]Run if [ -z "${CARGO_TERM_COLOR+set}" ]; then
+2026-11-02T03:35:21.9372044Z [36;1mif [ -z "${CARGO_TERM_COLOR+set}" ]; then[0m
+2026-11-02T03:35:21.9373099Z [36;1m  echo CARGO_TERM_COLOR=always >> $GITHUB_ENV[0m
+2026-11-02T03:35:21.9374032Z [36;1mfi[0m
+2026-11-02T03:35:21.9394478Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-11-02T03:35:21.9395489Z env:
+2026-11-02T03:35:21.9396149Z   CARGO_TERM_COLOR: always
+2026-11-02T03:35:21.9397130Z   CARGO_HOME: /home/runner/.cargo
+2026-11-02T03:35:21.9397961Z   CARGO_INCREMENTAL: 0
+2026-11-02T03:35:21.9398673Z ##[endgroup]
+2026-11-02T03:35:21.9457125Z ##[end-action id=__self.__dtolnay_rust-toolchain.__run_7;outcome=success;conclusion=success;duration_ms=12]
+2026-11-02T03:35:21.9464327Z ##[start-action display=Enable Cargo sparse registry;id=__self.__dtolnay_rust-toolchain.__run_8]
+2026-11-02T03:35:21.9500172Z ##[group]Run # implemented in 1.66, stabilized in 1.68, made default in 1.70
+2026-11-02T03:35:21.9501601Z [36;1m# implemented in 1.66, stabilized in 1.68, made default in 1.70[0m
+2026-11-02T03:35:21.9503551Z [36;1mif [ -z "${CARGO_REGISTRIES_CRATES_IO_PROTOCOL+set}" -o -f "/home/runner/work/_temp"/.implicit_cargo_registries_crates_io_protocol ]; then[0m
+2026-11-02T03:35:21.9505640Z [36;1m  if rustc +"$toolchain" --version --verbose | grep -q '^release: 1\.6[89]\.'; then[0m
+2026-11-02T03:35:21.9507334Z [36;1m    touch "/home/runner/work/_temp"/.implicit_cargo_registries_crates_io_protocol || true[0m
+2026-11-02T03:35:21.9509065Z [36;1m    echo CARGO_REGISTRIES_CRATES_IO_PROTOCOL=sparse >> $GITHUB_ENV[0m
+2026-11-02T03:35:21.9510723Z [36;1m  elif rustc +"$toolchain" --version --verbose | grep -q '^release: 1\.6[67]\.'; then[0m
+2026-11-02T03:35:21.9513093Z [36;1m    touch "/home/runner/work/_temp"/.implicit_cargo_registries_crates_io_protocol || true[0m
+2026-11-02T03:35:21.9515404Z [36;1m    echo CARGO_REGISTRIES_CRATES_IO_PROTOCOL=git >> $GITHUB_ENV[0m
+2026-11-02T03:35:21.9516983Z [36;1m  fi[0m
+2026-11-02T03:35:21.9517894Z [36;1mfi[0m
+2026-11-02T03:35:21.9545700Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-11-02T03:35:21.9547213Z env:
+2026-11-02T03:35:21.9548164Z   CARGO_TERM_COLOR: always
+2026-11-02T03:35:21.9549520Z   CARGO_HOME: /home/runner/.cargo
+2026-11-02T03:35:21.9550757Z   CARGO_INCREMENTAL: 0
+2026-11-02T03:35:21.9551820Z   toolchain: stable
+2026-11-02T03:35:21.9552849Z ##[endgroup]
+2026-11-02T03:35:21.9878186Z ##[end-action id=__self.__dtolnay_rust-toolchain.__run_8;outcome=success;conclusion=success;duration_ms=41]
+2026-11-02T03:35:21.9889383Z ##[start-action display=Work around spurious network errors in curl 8.0;id=__self.__dtolnay_rust-toolchain.__run_9]
+2026-11-02T03:35:21.9941842Z ##[group]Run # https://rust-lang.zulipchat.com/#narrow/stream/246057-t-cargo/topic/timeout.20investigation
+2026-11-02T03:35:21.9945099Z [36;1m# https://rust-lang.zulipchat.com/#narrow/stream/246057-t-cargo/topic/timeout.20investigation[0m
+2026-11-02T03:35:21.9947908Z [36;1mif rustc +"$toolchain" --version --verbose | grep -q '^release: 1\.7[01]\.'; then[0m
+2026-11-02T03:35:21.9950276Z [36;1m  echo CARGO_HTTP_MULTIPLEXING=false >> $GITHUB_ENV[0m
+2026-11-02T03:35:21.9951830Z [36;1mfi[0m
+2026-11-02T03:35:21.9980755Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-11-02T03:35:21.9982222Z env:
+2026-11-02T03:35:21.9983136Z   CARGO_TERM_COLOR: always
+2026-11-02T03:35:21.9984269Z   CARGO_HOME: /home/runner/.cargo
+2026-11-02T03:35:21.9985470Z   CARGO_INCREMENTAL: 0
+2026-11-02T03:35:21.9986519Z   toolchain: stable
+2026-11-02T03:35:21.9987501Z ##[endgroup]
+2026-11-02T03:35:22.0184746Z ##[end-action id=__self.__dtolnay_rust-toolchain.__run_9;outcome=success;conclusion=success;duration_ms=29]
+2026-11-02T03:35:22.0193092Z ##[start-action display=rustc +stable --version --verbose;id=__self.__dtolnay_rust-toolchain.__run_10]
+2026-11-02T03:35:22.0229287Z ##[group]Run rustc +"$toolchain" --version --verbose
+2026-11-02T03:35:22.0230351Z [36;1mrustc +"$toolchain" --version --verbose[0m
+2026-11-02T03:35:22.0251038Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-11-02T03:35:22.0252020Z env:
+2026-11-02T03:35:22.0252666Z   CARGO_TERM_COLOR: always
+2026-11-02T03:35:22.0253453Z   CARGO_HOME: /home/runner/.cargo
+2026-11-02T03:35:22.0254267Z   CARGO_INCREMENTAL: 0
+2026-11-02T03:35:22.0254982Z   toolchain: stable
+2026-11-02T03:35:22.0255660Z ##[endgroup]
+2026-11-02T03:35:22.0413141Z rustc 1.99.1 (58cf8f9c3 2026-10-13)
+2026-11-02T03:35:22.0414911Z binary: rustc
+2026-11-02T03:35:22.0416053Z commit-hash: 58cf8f9c35b355199727627d07ae34a4e2846d67
+2026-11-02T03:35:22.0417182Z commit-date: 2026-10-13
+2026-11-02T03:35:22.0417968Z host: x86_64-unknown-linux-gnu
+2026-11-02T03:35:22.0418774Z release: 1.99.1
+2026-11-02T03:35:22.0419717Z LLVM version: 23.1.1
+2026-11-02T03:35:22.0448004Z ##[end-action id=__self.__dtolnay_rust-toolchain.__run_10;outcome=success;conclusion=success;duration_ms=25]
+2026-11-02T03:35:22.0484113Z ##[end-action id=__self.__dtolnay_rust-toolchain;outcome=success;conclusion=success;duration_ms=797]
+2026-11-02T03:35:22.0489460Z ##[start-action display=Run Swatinem/rust-cache@v2;id=__self.__Swatinem_rust-cache]
+2026-11-02T03:35:22.0498840Z ##[end-action id=__self.__Swatinem_rust-cache;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-11-02T03:35:22.0555065Z ##[group]Run cargo fmt -- --check
+2026-11-02T03:35:22.0555943Z [36;1mcargo fmt -- --check[0m
+2026-11-02T03:35:22.0576938Z shell: /usr/bin/bash -e {0}
+2026-11-02T03:35:22.0577691Z env:
+2026-11-02T03:35:22.0578334Z   CARGO_TERM_COLOR: always
+2026-11-02T03:35:22.0579264Z   CARGO_HOME: /home/runner/.cargo
+2026-11-02T03:35:22.0580075Z   CARGO_INCREMENTAL: 0
+2026-11-02T03:35:22.0580778Z ##[endgroup]
+2026-11-02T03:35:23.2567513Z Diff in /home/runner/work/arqfastrestore/arqfastrestore/src/crypto/arq5.rs:328:
+2026-11-02T03:35:23.2568203Z          ) {
+2026-11-02T03:35:23.2568548Z              (Ok(p), Ok(pw), Ok(b)) => (p, pw, b),
+2026-11-02T03:35:23.2569670Z              _ => {
+2026-11-02T03:35:23.2573428Z -                eprintln!(
+2026-11-02T03:35:23.2574039Z -                    "SKIP: set ARQ5_TEST_PATH, ARQ5_TEST_PASSWORD, ARQ5_TEST_BUCKET to run"
+2026-11-02T03:35:23.2574637Z -                );
+2026-11-02T03:35:23.2575311Z +                eprintln!("SKIP: set ARQ5_TEST_PATH, ARQ5_TEST_PASSWORD, ARQ5_TEST_BUCKET to run");
+2026-11-02T03:35:23.2575959Z                  return;
+2026-11-02T03:35:23.2576317Z              }
+2026-11-02T03:35:23.2576582Z          };
+2026-11-02T03:35:23.2836778Z Diff in /home/runner/work/arqfastrestore/arqfastrestore/src/restore/csv_restore.rs:132:
+2026-11-02T03:35:23.2837346Z          }
+2026-11-02T03:35:23.2837603Z          let fields = split_csv_line(line);
+2026-11-02T03:35:23.2837942Z  
+2026-11-02T03:35:23.2838246Z -        let get = |idx: usize| -> &str {
+2026-11-02T03:35:23.2838569Z -            fields
+2026-11-02T03:35:23.2839083Z -                .get(idx)
+2026-11-02T03:35:23.2839382Z -                .map(|s| s.trim_matches('"'))
+2026-11-02T03:35:23.2839730Z -                .unwrap_or("")
+2026-11-02T03:35:23.2840018Z -        };
+2026-11-02T03:35:23.2840567Z +        let get =
+2026-11-02T03:35:23.2840999Z +            |idx: usize| -> &str { fields.get(idx).map(|s| s.trim_matches('"')).unwrap_or("") };
+2026-11-02T03:35:23.2841491Z  
+2026-11-02T03:35:23.2841801Z          let action = get(idx_action).trim().to_lowercase();
+2026-11-02T03:35:23.2842179Z          if action != "restore" {
+2026-11-02T03:35:23.2842704Z Diff in /home/runner/work/arqfastrestore/arqfastrestore/src/restore/csv_restore.rs:351:
+2026-11-02T03:35:23.2843517Z      let bytes = blob_reader
+2026-11-02T03:35:23.2843936Z          .read_blob(loc)
+2026-11-02T03:35:23.2844614Z          .with_context(|| format!("reading tree blob '{tree_id}'"))?;
+2026-11-02T03:35:23.2845233Z -    let parsed =
+2026-11-02T03:35:23.2845777Z -        (parse_tree)(&bytes).with_context(|| format!("parsing tree blob '{tree_id}'"))?;
+2026-11-02T03:35:23.2846609Z +    let parsed = (parse_tree)(&bytes).with_context(|| format!("parsing tree blob '{tree_id}'"))?;
+2026-11-02T03:35:23.2847287Z  
+2026-11-02T03:35:23.2847621Z      if let Some(c) = cache {
+2026-11-02T03:35:23.2848030Z          c.put(tree_id, &parsed);
+2026-11-02T03:35:23.2848641Z Diff in /home/runner/work/arqfastrestore/arqfastrestore/src/restore/csv_restore.rs:428:
+2026-11-02T03:35:23.2849525Z      let rows = parse_csv(csv_path)?;
+2026-11-02T03:35:23.2850070Z  
+2026-11-02T03:35:23.2850501Z      if rows.is_empty() {
+2026-11-02T03:35:23.2852294Z -        bail!("No rows with action=restore found in {}", csv_path.display());
+2026-11-02T03:35:23.2852643Z +        bail!(
+2026-11-02T03:35:23.2852878Z +            "No rows with action=restore found in {}",
+2026-11-02T03:35:23.2853256Z +            csv_path.display()
+2026-11-02T03:35:23.2853533Z +        );
+2026-11-02T03:35:23.2853757Z      }
+2026-11-02T03:35:23.2854435Z  
+2026-11-02T03:35:23.2854666Z -    eprintln!(
+2026-11-02T03:35:23.2854892Z -        "csv-restore: {} row(s) with action=restore",
+2026-11-02T03:35:23.2855147Z -        rows.len()
+2026-11-02T03:35:23.2855423Z -    );
+2026-11-02T03:35:23.2855784Z +    eprintln!("csv-restore: {} row(s) with action=restore", rows.len());
+2026-11-02T03:35:23.2856220Z  
+2026-11-02T03:35:23.2859779Z      let mut requested_rows = Vec::new();
+2026-11-02T03:35:23.2860044Z  
+2026-11-02T03:35:23.2860615Z Diff in /home/runner/work/arqfastrestore/arqfastrestore/src/restore/csv_restore.rs:498:
+2026-11-02T03:35:23.2860996Z  
+2026-11-02T03:35:23.2861212Z          let relevant_rows: Vec<RequestedRow> = unresolved
+2026-11-02T03:35:23.2861475Z              .values()
+2026-11-02T03:35:23.2861763Z -            .filter(|row| row.candidate_uuids.iter().any(|candidate| candidate == &uuid))
+2026-11-02T03:35:23.2862098Z +            .filter(|row| {
+2026-11-02T03:35:23.2862313Z +                row.candidate_uuids
+2026-11-02T03:35:23.2862544Z +                    .iter()
+2026-11-02T03:35:23.2862775Z +                    .any(|candidate| candidate == &uuid)
+2026-11-02T03:35:23.2863011Z +            })
+2026-11-02T03:35:23.2863182Z              .cloned()
+2026-11-02T03:35:23.2863365Z              .collect();
+2026-11-02T03:35:23.2863545Z  
+2026-11-02T03:35:23.2863835Z Diff in /home/runner/work/arqfastrestore/arqfastrestore/src/restore/csv_restore.rs:665:
+2026-11-02T03:35:23.2864171Z          }
+2026-11-02T03:35:23.2864334Z      }
+2026-11-02T03:35:23.2864494Z  
+2026-11-02T03:35:23.2864847Z -    fn test_context_with_two_versions(old_sha: &str, new_sha: &str) -> (tempfile::TempDir, TreeCache, UuidContext) {
+2026-11-02T03:35:23.2865248Z +    fn test_context_with_two_versions(
+2026-11-02T03:35:23.2865483Z +        old_sha: &str,
+2026-11-02T03:35:23.2865666Z +        new_sha: &str,
+2026-11-02T03:35:23.2865889Z +    ) -> (tempfile::TempDir, TreeCache, UuidContext) {
+2026-11-02T03:35:23.2866151Z          let dir = tempdir().unwrap();
+2026-11-02T03:35:23.2866460Z          let cache = TreeCache::open(&dir.path().join("trees.redb")).unwrap();
+2026-11-02T03:35:23.2866762Z          cache.put(
+2026-11-02T03:35:23.2867060Z Diff in /home/runner/work/arqfastrestore/arqfastrestore/src/restore/csv_restore.rs:686:
+2026-11-02T03:35:23.2867407Z          let ctx = UuidContext {
+2026-11-02T03:35:23.2867637Z              storage_root: dir.path().to_path_buf(),
+2026-11-02T03:35:23.2867886Z              decrypt: None,
+2026-11-02T03:35:23.2868231Z -            parse_tree: std::sync::Arc::new(|_| anyhow::bail!("parse_tree should not be called in test")),
+2026-11-02T03:35:23.2868616Z +            parse_tree: std::sync::Arc::new(|_| {
+2026-11-02T03:35:23.2869074Z +                anyhow::bail!("parse_tree should not be called in test")
+2026-11-02T03:35:23.2869357Z +            }),
+2026-11-02T03:35:23.2871154Z  
+2026-11-02T03:35:23.2871456Z -        let (items, not_found) = items_from_csv(&csv_path, &dest_root, &contexts, Some(&cache)).unwrap();
+2026-11-02T03:35:23.2871815Z +        let (items, not_found) =
+2026-11-02T03:35:23.2872102Z +            items_from_csv(&csv_path, &dest_root, &contexts, Some(&cache)).unwrap();
+2026-11-02T03:35:23.2872409Z          assert!(not_found.is_empty());
+2026-11-02T03:35:23.2872634Z          assert_eq!(items.len(), 1);
+2026-11-02T03:35:23.2872924Z          assert_eq!(items[0].dest_path, dest_root.join("history/file-old.txt"));
+2026-11-02T03:35:23.2873328Z Diff in /home/runner/work/arqfastrestore/arqfastrestore/src/restore/csv_restore.rs:893:
+2026-11-02T03:35:23.2873691Z          contexts.insert("UUID1".to_string(), ctx);
+2026-11-02T03:35:23.2874106Z          let dest_root = dir.path().join("restore");
+2026-11-02T03:35:23.2874333Z  
+2026-11-02T03:35:23.2874613Z -        let (items, not_found) = items_from_csv(&csv_path, &dest_root, &contexts, Some(&cache)).unwrap();
+2026-11-02T03:35:23.2874960Z +        let (items, not_found) =
+2026-11-02T03:35:23.2875240Z +            items_from_csv(&csv_path, &dest_root, &contexts, Some(&cache)).unwrap();
+2026-11-02T03:35:23.2875662Z          assert!(not_found.is_empty());
+2026-11-02T03:35:23.2875895Z          assert_eq!(items.len(), 2);
+2026-11-02T03:35:23.2876106Z  
+2026-11-02T03:35:23.2876390Z Diff in /home/runner/work/arqfastrestore/arqfastrestore/src/restore/csv_restore.rs:905:
+2026-11-02T03:35:23.2876735Z                  .unwrap()
+2026-11-02T03:35:23.2876932Z                  .to_string_lossy()
+2026-11-02T03:35:23.2877148Z                  .replace('\\', "/");
+2026-11-02T03:35:23.2877501Z -            by_dest.insert(rel, (item.node.data_blob_locs[0].identifier.clone(), item.node.item_size));
+2026-11-02T03:35:23.2877857Z +            by_dest.insert(
+2026-11-02T03:35:23.2878056Z +                rel,
+2026-11-02T03:35:23.2878239Z +                (
+2026-11-02T03:35:23.2878459Z +                    item.node.data_blob_locs[0].identifier.clone(),
+2026-11-02T03:35:23.2878732Z +                    item.node.item_size,
+2026-11-02T03:35:23.2879118Z +                ),
+2026-11-02T03:35:23.2879292Z +            );
+2026-11-02T03:35:23.2879472Z          }
+2026-11-02T03:35:23.2879637Z  
+2026-11-02T03:35:23.2879884Z          assert_eq!(by_dest.get("file.txt"), Some(&(new_sha.to_string(), 20)));
+2026-11-02T03:35:23.2880327Z Diff in /home/runner/work/arqfastrestore/arqfastrestore/src/restore/csv_restore.rs:912:
+2026-11-02T03:35:23.2880771Z -        assert_eq!(by_dest.get("history/file-old.txt"), Some(&(old_sha.to_string(), 10)));
+2026-11-02T03:35:23.2881096Z +        assert_eq!(
+2026-11-02T03:35:23.2881368Z +            by_dest.get("history/file-old.txt"),
+2026-11-02T03:35:23.2881648Z +            Some(&(old_sha.to_string(), 10))
+2026-11-02T03:35:23.2881871Z +        );
+2026-11-02T03:35:23.2882035Z      }
+2026-11-02T03:35:23.2882197Z  
+2026-11-02T03:35:23.2882354Z      #[test]
+2026-11-02T03:35:23.2882638Z Diff in /home/runner/work/arqfastrestore/arqfastrestore/src/restore/csv_restore.rs:949:
+2026-11-02T03:35:23.2882991Z          let ctx_miss = UuidContext {
+2026-11-02T03:35:23.2883245Z              storage_root: dir.path().to_path_buf(),
+2026-11-02T03:35:23.2883496Z              decrypt: None,
+2026-11-02T03:35:23.2883830Z -            parse_tree: std::sync::Arc::new(|_| anyhow::bail!("parse_tree should not be called in test")),
+2026-11-02T03:35:23.2884194Z +            parse_tree: std::sync::Arc::new(|_| {
+2026-11-02T03:35:23.2884485Z +                anyhow::bail!("parse_tree should not be called in test")
+2026-11-02T03:35:23.2884754Z +            }),
+2026-11-02T03:35:23.2884946Z              records: vec![BackupRecord {
+2026-11-02T03:35:23.2885225Z                  timestamp: 200,
+2026-11-02T03:35:23.2885501Z                  root_tree_blob_loc: Some(test_blob_loc("root-miss")),
+2026-11-02T03:35:23.2885882Z Diff in /home/runner/work/arqfastrestore/arqfastrestore/src/restore/csv_restore.rs:961:
+2026-11-02T03:35:23.2886246Z          let ctx_hit = UuidContext {
+2026-11-02T03:35:23.2886484Z              storage_root: dir.path().to_path_buf(),
+2026-11-02T03:35:23.2886725Z              decrypt: None,
+2026-11-02T03:35:23.2887050Z -            parse_tree: std::sync::Arc::new(|_| anyhow::bail!("parse_tree should not be called in test")),
+2026-11-02T03:35:23.2887408Z +            parse_tree: std::sync::Arc::new(|_| {
+2026-11-02T03:35:23.2887682Z +                anyhow::bail!("parse_tree should not be called in test")
+2026-11-02T03:35:23.2887948Z +            }),
+2026-11-02T03:35:23.2888146Z              records: vec![BackupRecord {
+2026-11-02T03:35:23.2888375Z                  timestamp: 100,
+2026-11-02T03:35:23.2888625Z                  root_tree_blob_loc: Some(test_blob_loc("root-hit")),
+2026-11-02T03:35:23.2889282Z Diff in /home/runner/work/arqfastrestore/arqfastrestore/src/restore/csv_restore.rs:976:
+2026-11-02T03:35:23.2889661Z          contexts.insert("UUID_HIT".to_string(), ctx_hit);
+2026-11-02T03:35:23.2889946Z          let dest_root = dir.path().join("restore");
+2026-11-02T03:35:23.2890182Z  
+2026-11-02T03:35:23.2890486Z -        let (items, not_found) = items_from_csv(&csv_path, &dest_root, &contexts, Some(&cache)).unwrap();
+2026-11-02T03:35:23.2890944Z +        let (items, not_found) =
+2026-11-02T03:35:23.2891242Z +            items_from_csv(&csv_path, &dest_root, &contexts, Some(&cache)).unwrap();
+2026-11-02T03:35:23.2891559Z          assert!(not_found.is_empty());
+2026-11-02T03:35:23.2891789Z          assert_eq!(items.len(), 1);
+2026-11-02T03:35:23.2892074Z          assert_eq!(items[0].dest_path, dest_root.join("chosen/file.txt"));
+2026-11-02T03:35:23.3970413Z Diff in /home/runner/work/arqfastrestore/arqfastrestore/src/restore/engine.rs:334:
+2026-11-02T03:35:23.3971088Z                  .par_chunks(pack_concurrency)
+2026-11-02T03:35:23.3971511Z                  .flat_map_iter(|chunk| {
+2026-11-02T03:35:23.3971944Z                      chunk.iter().flat_map(|group| {
+2026-11-02T03:35:23.3972333Z -                        let pack_num = pack_idx_ref
+2026-11-02T03:35:23.3972842Z -                            .fetch_add(1, std::sync::atomic::Ordering::Relaxed)
+2026-11-02T03:35:23.3973265Z -                            + 1;
+2026-11-02T03:35:23.3973599Z +                        let pack_num =
+2026-11-02T03:35:23.3973949Z +                            pack_idx_ref.fetch_add(1, std::sync::atomic::Ordering::Relaxed) + 1;
+2026-11-02T03:35:23.3974332Z                          pb_ref.set_message(format!("{pack_num}/{total_packs}"));
+2026-11-02T03:35:23.3974644Z                          group.iter().map(move |item| {
+2026-11-02T03:35:23.3974927Z                              let stat = process_item(item, bw, dry_run);
+2026-11-02T03:35:23.3975304Z Diff in /home/runner/work/arqfastrestore/arqfastrestore/src/restore/engine.rs:343:
+2026-11-02T03:35:23.3975659Z                              pb_ref.inc(1);
+2026-11-02T03:35:23.3975901Z -                            bytes_ref.fetch_add(
+2026-11-02T03:35:23.3976149Z -                                stat.bytes,
+2026-11-02T03:35:23.3976413Z -                                std::sync::atomic::Ordering::Relaxed,
+2026-11-02T03:35:23.3976674Z -                            );
+2026-11-02T03:35:23.3976977Z +                            bytes_ref.fetch_add(stat.bytes, std::sync::atomic::Ordering::Relaxed);
+2026-11-02T03:35:23.3977301Z                              stat
+2026-11-02T03:35:23.3977500Z                          })
+2026-11-02T03:35:23.3977692Z                      })
+2026-11-02T03:35:23.3977977Z Diff in /home/runner/work/arqfastrestore/arqfastrestore/src/restore/mod.rs:1:
+2026-11-02T03:35:23.3978310Z  // SPDX-License-Identifier: MIT
+2026-11-02T03:35:23.3978534Z  //! Parallel restore engine.
+2026-11-02T03:35:23.3978741Z  
+2026-11-02T03:35:23.3979100Z +pub mod csv_restore;
+2026-11-02T03:35:23.3979643Z  mod engine;
+2026-11-02T03:35:23.3979973Z  mod tree_cache;
+2026-11-02T03:35:23.3980342Z  mod tree_walker;
+2026-11-02T03:35:23.3980747Z Diff in /home/runner/work/arqfastrestore/arqfastrestore/src/restore/mod.rs:7:
+2026-11-02T03:35:23.3981430Z -pub mod csv_restore;
+2026-11-02T03:35:23.3981930Z  
+2026-11-02T03:35:23.3982369Z  pub use engine::{RestoreEngine, RestoreStats};
+2026-11-02T03:35:23.3982952Z  pub use tree_cache::TreeCache;
+2026-11-02T03:35:23.3983647Z Diff in /home/runner/work/arqfastrestore/arqfastrestore/src/restore/tree_cache.rs:94:
+2026-11-02T03:35:23.3984360Z              return;
+2026-11-02T03:35:23.4033948Z          }
+2026-11-02T03:35:23.4034451Z          if let Err(e) = self.put_batch_inner(entries) {
+2026-11-02T03:35:23.4034993Z -            warn!("tree cache batch write failed ({} entries): {e:#}", entries.len());
+2026-11-02T03:35:23.4035354Z +            warn!(
+2026-11-02T03:35:23.4035605Z +                "tree cache batch write failed ({} entries): {e:#}",
+2026-11-02T03:35:23.4036214Z +                entries.len()
+2026-11-02T03:35:23.4036432Z +            );
+2026-11-02T03:35:23.4036618Z          }
+2026-11-02T03:35:23.4036893Z          self.misses.fetch_add(entries.len(), Ordering::Relaxed);
+2026-11-02T03:35:23.4037155Z      }
+2026-11-02T03:35:23.4037447Z Diff in /home/runner/work/arqfastrestore/arqfastrestore/src/restore/tree_cache.rs:114:
+2026-11-02T03:35:23.4037979Z                      .with_context(|| format!("inserting tree {tree_id} into cache"))?;
+2026-11-02T03:35:23.4038277Z              }
+2026-11-02T03:35:23.4038443Z          }
+2026-11-02T03:35:23.4038686Z -        txn.commit().context("committing cache batch write transaction")?;
+2026-11-02T03:35:23.4039214Z +        txn.commit()
+2026-11-02T03:35:23.4039454Z +            .context("committing cache batch write transaction")?;
+2026-11-02T03:35:23.4039714Z          Ok(())
+2026-11-02T03:35:23.4039873Z      }
+2026-11-02T03:35:23.4040038Z  
+2026-11-02T03:35:23.4040312Z Diff in /home/runner/work/arqfastrestore/arqfastrestore/src/restore/tree_cache.rs:149:
+2026-11-02T03:35:23.4040725Z                      .with_context(|| format!("inserting tree {tree_id} into cache"))?;
+2026-11-02T03:35:23.4041007Z              }
+2026-11-02T03:35:23.4041169Z          }
+2026-11-02T03:35:23.4041411Z -        txn.commit().context("committing cache raw batch write transaction")?;
+2026-11-02T03:35:23.4041707Z +        txn.commit()
+2026-11-02T03:35:23.4041953Z +            .context("committing cache raw batch write transaction")?;
+2026-11-02T03:35:23.4042219Z          Ok(())
+2026-11-02T03:35:23.4042378Z      }
+2026-11-02T03:35:23.4042528Z  
+2026-11-02T03:35:23.4235068Z Diff in /home/runner/work/arqfastrestore/arqfastrestore/src/crypto/arq5.rs:328:
+2026-11-02T03:35:23.4235653Z          ) {
+2026-11-02T03:35:23.4235947Z              (Ok(p), Ok(pw), Ok(b)) => (p, pw, b),
+2026-11-02T03:35:23.4236316Z              _ => {
+2026-11-02T03:35:23.4236584Z -                eprintln!(
+2026-11-02T03:35:23.4237049Z -                    "SKIP: set ARQ5_TEST_PATH, ARQ5_TEST_PASSWORD, ARQ5_TEST_BUCKET to run"
+2026-11-02T03:35:23.4237582Z -                );
+2026-11-02T03:35:23.4237944Z +                eprintln!("SKIP: set ARQ5_TEST_PATH, ARQ5_TEST_PASSWORD, ARQ5_TEST_BUCKET to run");
+2026-11-02T03:35:23.4238301Z                  return;
+2026-11-02T03:35:23.4238490Z              }
+2026-11-02T03:35:23.4238659Z          };
+2026-11-02T03:35:23.4562625Z Diff in /home/runner/work/arqfastrestore/arqfastrestore/src/main.rs:27:
+2026-11-02T03:35:23.4563588Z  /// - `password` provided → return it as-is
+2026-11-02T03:35:23.4564192Z  /// - `password_file` provided → read the file, split by newlines, trim each
+2026-11-02T03:35:23.4564830Z  ///   line, filter empty lines, join with `","`. Errors if the result is empty.
+2026-11-02T03:35:23.4565694Z -fn resolve_password(password: Option<String>, password_file: Option<String>) -> anyhow::Result<String> {
+2026-11-02T03:35:23.4566308Z +fn resolve_password(
+2026-11-02T03:35:23.4566580Z +    password: Option<String>,
+2026-11-02T03:35:23.4566830Z +    password_file: Option<String>,
+2026-11-02T03:35:23.4567073Z +) -> anyhow::Result<String> {
+2026-11-02T03:35:23.4567297Z      match (password, password_file) {
+2026-11-02T03:35:23.4567622Z          (Some(_), Some(_)) => bail!("cannot specify both --password and --password-file"),
+2026-11-02T03:35:23.4568041Z          (None, None) => bail!("one of --password or --password-file is required"),
+2026-11-02T03:35:23.4568437Z Diff in /home/runner/work/arqfastrestore/arqfastrestore/src/main.rs:49:
+2026-11-02T03:35:23.4568733Z      }
+2026-11-02T03:35:23.4569137Z  }
+2026-11-02T03:35:23.4569462Z  use format::arq5_adapter::{arq5_tree_to_tree, blob_key_to_blob_loc, strip_encrypted_prefix};
+2026-11-02T03:35:23.4570041Z -use format::{Arq5Commit, Arq5Tree, BackupRecord, PackIndexDb, list_all_backup_folders, read_arq5_computer_info, read_backup_config};
+2026-11-02T03:35:23.4570594Z -use restore::{RestoreEngine, RestoreStats, TreeCache, TreeParseFn};
+2026-11-02T03:35:23.4570886Z +use format::{
+2026-11-02T03:35:23.4571559Z +    Arq5Commit, Arq5Tree, BackupRecord, PackIndexDb, list_all_backup_folders,
+2026-11-02T03:35:23.4571904Z +    read_arq5_computer_info, read_backup_config,
+2026-11-02T03:35:23.4572141Z +};
+2026-11-02T03:35:23.4572360Z  use restore::csv_restore::{UuidContext, items_from_csv};
+2026-11-02T03:35:23.4572691Z +use restore::{RestoreEngine, RestoreStats, TreeCache, TreeParseFn};
+2026-11-02T03:35:23.4573002Z  use storage::{DecryptFn, LocalStorage};
+2026-11-02T03:35:23.4573335Z  
+2026-11-02T03:35:23.4573512Z  #[derive(Parser)]
+2026-11-02T03:35:23.4573780Z Diff in /home/runner/work/arqfastrestore/arqfastrestore/src/main.rs:369:
+2026-11-02T03:35:23.4574086Z                                      }
+2026-11-02T03:35:23.4574343Z                                      if let Some(ref root) = storage_override {
+2026-11-02T03:35:23.4574647Z                                          for (folder_uuid, _, _) in &folders {
+2026-11-02T03:35:23.4574985Z -                                            storage_root_map.insert(folder_uuid.clone(), root.clone());
+2026-11-02T03:35:23.4575333Z +                                            storage_root_map
+2026-11-02T03:35:23.4575631Z +                                                .insert(folder_uuid.clone(), root.clone());
+2026-11-02T03:35:23.4576014Z                                              // Arq5: each folder uses same parse_tree (bucket-aware closure).
+2026-11-02T03:35:23.4576431Z -                                            parse_tree_map.insert(folder_uuid.clone(), parse_tree.clone());
+2026-11-02T03:35:23.4576772Z +                                            parse_tree_map
+2026-11-02T03:35:23.4577070Z +                                                .insert(folder_uuid.clone(), parse_tree.clone());
+2026-11-02T03:35:23.4577356Z                                          }
+2026-11-02T03:35:23.4577575Z                                      }
+2026-11-02T03:35:23.4577811Z                                      all_folders.extend(folders);
+2026-11-02T03:35:23.4578135Z Diff in /home/runner/work/arqfastrestore/arqfastrestore/src/main.rs:387:
+2026-11-02T03:35:23.4578435Z                      }
+2026-11-02T03:35:23.4578619Z                  }
+2026-11-02T03:35:23.4578801Z                  if !found {
+2026-11-02T03:35:23.4579247Z -                    eprintln!("scan: skipping {uuid_name} (no matching password or unsupported format)");
+2026-11-02T03:35:23.4579603Z +                    eprintln!(
+2026-11-02T03:35:23.4579912Z +                        "scan: skipping {uuid_name} (no matching password or unsupported format)"
+2026-11-02T03:35:23.4580232Z +                    );
+2026-11-02T03:35:23.4580417Z                  }
+2026-11-02T03:35:23.4580592Z              }
+2026-11-02T03:35:23.4580758Z  
+2026-11-02T03:35:23.4581001Z Diff in /home/runner/work/arqfastrestore/arqfastrestore/src/main.rs:396:
+2026-11-02T03:35:23.4581314Z                  return Ok(());
+2026-11-02T03:35:23.4581512Z              }
+2026-11-02T03:35:23.4581676Z  
+2026-11-02T03:35:23.4581853Z -            let parse_tree = scan_parse_tree
+2026-11-02T03:35:23.4582257Z -                .context("no parse_tree function — all UUID dirs failed to open")?;
+2026-11-02T03:35:23.4582563Z +            let parse_tree =
+2026-11-02T03:35:23.4582940Z +                scan_parse_tree.context("no parse_tree function — all UUID dirs failed to open")?;
+2026-11-02T03:35:23.4583276Z  
+2026-11-02T03:35:23.4583492Z              let config = scan::ScanConfig {
+2026-11-02T03:35:23.4583729Z                  storage_root,
+2026-11-02T03:35:23.4584031Z Diff in /home/runner/work/arqfastrestore/arqfastrestore/src/main.rs:407:
+2026-11-02T03:35:23.4584343Z                  parse_tree_map,
+2026-11-02T03:35:23.4584560Z                  filter,
+2026-11-02T03:35:23.4584761Z                  files_only: true,
+2026-11-02T03:35:23.4585018Z -                tree_cache: open_tree_cache(false, None, false)?
+2026-11-02T03:35:23.4585299Z -                    .map(std::sync::Arc::new),
+2026-11-02T03:35:23.4585630Z +                tree_cache: open_tree_cache(false, None, false)?.map(std::sync::Arc::new),
+2026-11-02T03:35:23.4586070Z              };
+2026-11-02T03:35:23.4586242Z  
+2026-11-02T03:35:23.4586425Z              let stdout = std::io::stdout();
+2026-11-02T03:35:23.4586730Z Diff in /home/runner/work/arqfastrestore/arqfastrestore/src/main.rs:443:
+2026-11-02T03:35:23.4587029Z              match fmt {
+2026-11-02T03:35:23.4587243Z                  BackupFormat::Arq5(keys) => {
+2026-11-02T03:35:23.4587475Z                      restore_arq5(
+2026-11-02T03:35:23.4587872Z -                        &bp, keys, &dest, timestamp, dry_run, verbose, cache_path, no_cache,
+2026-11-02T03:35:23.4588184Z +                        &bp,
+2026-11-02T03:35:23.4588384Z +                        keys,
+2026-11-02T03:35:23.4588579Z +                        &dest,
+2026-11-02T03:35:23.4588784Z +                        timestamp,
+2026-11-02T03:35:23.4589113Z +                        dry_run,
+2026-11-02T03:35:23.4589311Z +                        verbose,
+2026-11-02T03:35:23.4589510Z +                        cache_path,
+2026-11-02T03:35:23.4589727Z +                        no_cache,
+2026-11-02T03:35:23.4589939Z                          pack_concurrency,
+2026-11-02T03:35:23.4590157Z                      )?;
+2026-11-02T03:35:23.4590341Z                  }
+2026-11-02T03:35:23.4590588Z Diff in /home/runner/work/arqfastrestore/arqfastrestore/src/main.rs:769:
+2026-11-02T03:35:23.4590883Z              }
+2026-11-02T03:35:23.4591050Z  
+2026-11-02T03:35:23.4591219Z              if contexts.is_empty() {
+2026-11-02T03:35:23.4591532Z -                bail!("no unencrypted backup folders found in {}", uuid_dir.display());
+2026-11-02T03:35:23.4591844Z +                bail!(
+2026-11-02T03:35:23.4592065Z +                    "no unencrypted backup folders found in {}",
+2026-11-02T03:35:23.4592327Z +                    uuid_dir.display()
+2026-11-02T03:35:23.4592539Z +                );
+2026-11-02T03:35:23.4592709Z              }
+2026-11-02T03:35:23.4592869Z  
+2026-11-02T03:35:23.4593026Z              Ok(contexts)
+2026-11-02T03:35:23.4593300Z Diff in /home/runner/work/arqfastrestore/arqfastrestore/src/main.rs:1146:
+2026-11-02T03:35:23.4593666Z              timestamp: commit.creation_date_ms.unwrap_or(0) / 1000,
+2026-11-02T03:35:23.4593963Z              root_tree_blob_loc: root_blob_loc,
+2026-11-02T03:35:23.4594206Z              local_path: local_path.clone(),
+2026-11-02T03:35:23.4594536Z -            arq_version: commit.arq_version.clone().unwrap_or_else(|| "arq5".to_owned()),
+2026-11-02T03:35:23.4594870Z +            arq_version: commit
+2026-11-02T03:35:23.4595073Z +                .arq_version
+2026-11-02T03:35:23.4595267Z +                .clone()
+2026-11-02T03:35:23.4595475Z +                .unwrap_or_else(|| "arq5".to_owned()),
+2026-11-02T03:35:23.4595728Z              is_complete: commit.is_complete,
+2026-11-02T03:35:23.4595950Z          };
+2026-11-02T03:35:23.4596114Z  
+2026-11-02T03:35:23.4596366Z Diff in /home/runner/work/arqfastrestore/arqfastrestore/src/main.rs:1226:
+2026-11-02T03:35:23.4596665Z          ) {
+2026-11-02T03:35:23.4596835Z              Ok(d) => d,
+2026-11-02T03:35:23.4597028Z              Err(e) => {
+2026-11-02T03:35:23.4597225Z -                tracing::warn!(
+2026-11-02T03:35:23.4597510Z -                    "bucket {bucket_uuid}: stopping chain walk at {parent_sha1}: {e:#}"
+2026-11-02T03:35:23.4597812Z -                );
+2026-11-02T03:35:23.4598110Z +                tracing::warn!("bucket {bucket_uuid}: stopping chain walk at {parent_sha1}: {e:#}");
+2026-11-02T03:35:23.4598446Z                  break;
+2026-11-02T03:35:23.4598624Z              }
+2026-11-02T03:35:23.4598798Z          };
+2026-11-02T03:35:23.4599133Z Diff in /home/runner/work/arqfastrestore/arqfastrestore/src/main.rs:1642:
+2026-11-02T03:35:23.4599437Z      Option<DecryptFn>,
+2026-11-02T03:35:23.4599621Z      TreeParseFn,
+2026-11-02T03:35:23.4599845Z      std::collections::HashMap<String, (String, String)>,
+2026-11-02T03:35:23.4600162Z -    Option<PathBuf>,  // per-UUID storage root override (Arq5)
+2026-11-02T03:35:23.4600480Z +    Option<PathBuf>, // per-UUID storage root override (Arq5)
+2026-11-02T03:35:23.4600857Z  );
+2026-11-02T03:35:23.4601015Z  
+2026-11-02T03:35:23.4601269Z  /// Build the folder list, decrypt function, tree-parse function, and plan
+2026-11-02T03:35:23.4601671Z Diff in /home/runner/work/arqfastrestore/arqfastrestore/src/main.rs:1649:
+2026-11-02T03:35:23.4601984Z  /// metadata map needed for a scan run.
+2026-11-02T03:35:23.4602208Z -fn build_scan_context(
+2026-11-02T03:35:23.4602394Z -    bp: &Path,
+2026-11-02T03:35:23.4602671Z -    backup_path: &str,
+2026-11-02T03:35:23.4602863Z -    fmt: BackupFormat,
+2026-11-02T03:35:23.4603053Z -) -> Result<ScanContext> {
+2026-11-02T03:35:23.4603420Z +fn build_scan_context(bp: &Path, backup_path: &str, fmt: BackupFormat) -> Result<ScanContext> {
+2026-11-02T03:35:23.4603809Z      // Plan UUID is the directory name of backup_path.
+2026-11-02T03:35:23.4604056Z      let plan_uuid = bp
+2026-11-02T03:35:23.4604249Z          .file_name()
+2026-11-02T03:35:23.4604516Z Diff in /home/runner/work/arqfastrestore/arqfastrestore/src/main.rs:1667:
+2026-11-02T03:35:23.4604902Z              let (computer_name, backup_name) = read_backup_config(&storage, "");
+2026-11-02T03:35:23.4605249Z              let mut plan_meta = std::collections::HashMap::new();
+2026-11-02T03:35:23.4605543Z              for (folder_uuid, _, _) in &folders {
+2026-11-02T03:35:23.4605896Z -                plan_meta.insert(folder_uuid.clone(), (computer_name.clone(), backup_name.clone()));
+2026-11-02T03:35:23.4606252Z +                plan_meta.insert(
+2026-11-02T03:35:23.4606470Z +                    folder_uuid.clone(),
+2026-11-02T03:35:23.4606720Z +                    (computer_name.clone(), backup_name.clone()),
+2026-11-02T03:35:23.4606972Z +                );
+2026-11-02T03:35:23.4607145Z              }
+2026-11-02T03:35:23.4607370Z              // Also store under plan_uuid itself for lookup convenience.
+2026-11-02T03:35:23.4607704Z              plan_meta.insert(plan_uuid, (computer_name, backup_name));
+2026-11-02T03:35:23.4608053Z Diff in /home/runner/work/arqfastrestore/arqfastrestore/src/main.rs:1684:
+2026-11-02T03:35:23.4608419Z              let (computer_name, backup_name) = read_backup_config(&storage, "");
+2026-11-02T03:35:23.4608758Z              let mut plan_meta = std::collections::HashMap::new();
+2026-11-02T03:35:23.4609119Z              for (folder_uuid, _, _) in &folders {
+2026-11-02T03:35:23.4609462Z -                plan_meta.insert(folder_uuid.clone(), (computer_name.clone(), backup_name.clone()));
+2026-11-02T03:35:23.4609823Z +                plan_meta.insert(
+2026-11-02T03:35:23.4610032Z +                    folder_uuid.clone(),
+2026-11-02T03:35:23.4610277Z +                    (computer_name.clone(), backup_name.clone()),
+2026-11-02T03:35:23.4610519Z +                );
+2026-11-02T03:35:23.4610687Z              }
+2026-11-02T03:35:23.4610908Z              plan_meta.insert(plan_uuid, (computer_name, backup_name));
+2026-11-02T03:35:23.4611193Z              use crate::format::arq7::Tree;
+2026-11-02T03:35:23.4611501Z Diff in /home/runner/work/arqfastrestore/arqfastrestore/src/main.rs:1699:
+2026-11-02T03:35:23.4611800Z              }
+2026-11-02T03:35:23.4611976Z  
+2026-11-02T03:35:23.4612242Z              // For Arq5, read computer name from the `computerinfo` plist in the plan root.
+2026-11-02T03:35:23.4612695Z -            let (computer_name, _user_name) = read_arq5_computer_info(&LocalStorage::new(backup_path));
+2026-11-02T03:35:23.4613186Z -            let computer_name = if computer_name.is_empty() { plan_uuid.clone() } else { computer_name };
+2026-11-02T03:35:23.4613554Z +            let (computer_name, _user_name) =
+2026-11-02T03:35:23.4613849Z +                read_arq5_computer_info(&LocalStorage::new(backup_path));
+2026-11-02T03:35:23.4614164Z +            let computer_name = if computer_name.is_empty() {
+2026-11-02T03:35:23.4614424Z +                plan_uuid.clone()
+2026-11-02T03:35:23.4614630Z +            } else {
+2026-11-02T03:35:23.4614822Z +                computer_name
+2026-11-02T03:35:23.4615014Z +            };
+2026-11-02T03:35:23.4615373Z              let backup_name = String::from("Arq5 backup");
+2026-11-02T03:35:23.4615666Z              let mut plan_meta = std::collections::HashMap::new();
+2026-11-02T03:35:23.4615939Z              for (folder_uuid, _, _) in &folders {
+2026-11-02T03:35:23.4616247Z Diff in /home/runner/work/arqfastrestore/arqfastrestore/src/main.rs:1707:
+2026-11-02T03:35:23.4616670Z -                plan_meta.insert(folder_uuid.clone(), (computer_name.clone(), backup_name.clone()));
+2026-11-02T03:35:23.4617114Z +                plan_meta.insert(
+2026-11-02T03:35:23.4617331Z +                    folder_uuid.clone(),
+2026-11-02T03:35:23.4617595Z +                    (computer_name.clone(), backup_name.clone()),
+2026-11-02T03:35:23.4617837Z +                );
+2026-11-02T03:35:23.4618007Z              }
+2026-11-02T03:35:23.4618255Z              plan_meta.insert(plan_uuid.clone(), (computer_name, backup_name));
+2026-11-02T03:35:23.4618545Z  
+2026-11-02T03:35:23.4618784Z Diff in /home/runner/work/arqfastrestore/arqfastrestore/src/main.rs:1752:
+2026-11-02T03:35:23.4619219Z                      all_blob_dbs.iter().zip(all_tree_dbs.iter())
+2026-11-02T03:35:23.4619467Z                  {
+2026-11-02T03:35:23.4619685Z                      match format::arq5_adapter::arq5_tree_to_tree(
+2026-11-02T03:35:23.4619942Z -                        &arq5_tree,
+2026-11-02T03:35:23.4620162Z -                        blob_db,
+2026-11-02T03:35:23.4620367Z -                        blob_dir,
+2026-11-02T03:35:23.4620575Z -                        tree_db,
+2026-11-02T03:35:23.4620770Z -                        tree_dir,
+2026-11-02T03:35:23.4621013Z +                        &arq5_tree, blob_db, blob_dir, tree_db, tree_dir,
+2026-11-02T03:35:23.4621274Z                      ) {
+2026-11-02T03:35:23.4621479Z                          Ok(tree) => return Ok(tree),
+2026-11-02T03:35:23.4621725Z                          Err(e) => last_err = e,
+2026-11-02T03:35:23.4622027Z Diff in /home/runner/work/arqfastrestore/arqfastrestore/src/main.rs:1767:
+2026-11-02T03:35:23.4622323Z  
+2026-11-02T03:35:23.4622599Z              // Arq5 storage root is the UUID dir itself (BlobLoc paths are relative to it).
+2026-11-02T03:35:23.4622955Z              let storage_root_override = Some(bp.to_path_buf());
+2026-11-02T03:35:23.4623294Z -            Ok((folders, decrypt, parse_tree, plan_meta, storage_root_override))
+2026-11-02T03:35:23.4623593Z +            Ok((
+2026-11-02T03:35:23.4623770Z +                folders,
+2026-11-02T03:35:23.4623962Z +                decrypt,
+2026-11-02T03:35:23.4624160Z +                parse_tree,
+2026-11-02T03:35:23.4624360Z +                plan_meta,
+2026-11-02T03:35:23.4624559Z +                storage_root_override,
+2026-11-02T03:35:23.4624774Z +            ))
+2026-11-02T03:35:23.4624951Z          }
+2026-11-02T03:35:23.4625117Z      }
+2026-11-02T03:35:23.4625277Z  }
+2026-11-02T03:35:23.4633344Z Diff in /home/runner/work/arqfastrestore/arqfastrestore/src/restore/csv_restore.rs:132:
+2026-11-02T03:35:23.4633894Z          }
+2026-11-02T03:35:23.4634159Z          let fields = split_csv_line(line);
+2026-11-02T03:35:23.4634502Z  
+2026-11-02T03:35:23.4634751Z -        let get = |idx: usize| -> &str {
+2026-11-02T03:35:23.4635074Z -            fields
+2026-11-02T03:35:23.4635260Z -                .get(idx)
+2026-11-02T03:35:23.4635488Z -                .map(|s| s.trim_matches('"'))
+2026-11-02T03:35:23.4635722Z -                .unwrap_or("")
+2026-11-02T03:35:23.4635919Z -        };
+2026-11-02T03:35:23.4636116Z +        let get =
+2026-11-02T03:35:23.4636417Z +            |idx: usize| -> &str { fields.get(idx).map(|s| s.trim_matches('"')).unwrap_or("") };
+2026-11-02T03:35:23.4636760Z  
+2026-11-02T03:35:23.4636962Z          let action = get(idx_action).trim().to_lowercase();
+2026-11-02T03:35:23.4637221Z          if action != "restore" {
+2026-11-02T03:35:23.4637553Z Diff in /home/runner/work/arqfastrestore/arqfastrestore/src/restore/csv_restore.rs:351:
+2026-11-02T03:35:23.4637895Z      let bytes = blob_reader
+2026-11-02T03:35:23.4638093Z          .read_blob(loc)
+2026-11-02T03:35:23.4638513Z          .with_context(|| format!("reading tree blob '{tree_id}'"))?;
+2026-11-02T03:35:23.4638786Z -    let parsed =
+2026-11-02T03:35:23.4639260Z -        (parse_tree)(&bytes).with_context(|| format!("parsing tree blob '{tree_id}'"))?;
+2026-11-02T03:35:23.4639707Z +    let parsed = (parse_tree)(&bytes).with_context(|| format!("parsing tree blob '{tree_id}'"))?;
+2026-11-02T03:35:23.4640043Z  
+2026-11-02T03:35:23.4640333Z      if let Some(c) = cache {
+2026-11-02T03:35:23.4640765Z          c.put(tree_id, &parsed);
+2026-11-02T03:35:23.4641157Z Diff in /home/runner/work/arqfastrestore/arqfastrestore/src/restore/csv_restore.rs:428:
+2026-11-02T03:35:23.4641522Z      let rows = parse_csv(csv_path)?;
+2026-11-02T03:35:23.4641738Z  
+2026-11-02T03:35:23.4641902Z      if rows.is_empty() {
+2026-11-02T03:35:23.4642174Z -        bail!("No rows with action=restore found in {}", csv_path.display());
+2026-11-02T03:35:23.4642466Z +        bail!(
+2026-11-02T03:35:23.4642681Z +            "No rows with action=restore found in {}",
+2026-11-02T03:35:23.4642934Z +            csv_path.display()
+2026-11-02T03:35:23.4643136Z +        );
+2026-11-02T03:35:23.4643295Z      }
+2026-11-02T03:35:23.4643450Z  
+2026-11-02T03:35:23.4643606Z -    eprintln!(
+2026-11-02T03:35:23.4643813Z -        "csv-restore: {} row(s) with action=restore",
+2026-11-02T03:35:23.4644053Z -        rows.len()
+2026-11-02T03:35:23.4644224Z -    );
+2026-11-02T03:35:23.4644493Z +    eprintln!("csv-restore: {} row(s) with action=restore", rows.len());
+2026-11-02T03:35:23.4644785Z  
+2026-11-02T03:35:23.4644978Z      let mut requested_rows = Vec::new();
+2026-11-02T03:35:23.4645195Z  
+2026-11-02T03:35:23.4645475Z Diff in /home/runner/work/arqfastrestore/arqfastrestore/src/restore/csv_restore.rs:498:
+2026-11-02T03:35:23.4645807Z  
+2026-11-02T03:35:23.4646007Z          let relevant_rows: Vec<RequestedRow> = unresolved
+2026-11-02T03:35:23.4646256Z              .values()
+2026-11-02T03:35:23.4646541Z -            .filter(|row| row.candidate_uuids.iter().any(|candidate| candidate == &uuid))
+2026-11-02T03:35:23.4646872Z +            .filter(|row| {
+2026-11-02T03:35:23.4647080Z +                row.candidate_uuids
+2026-11-02T03:35:23.4647294Z +                    .iter()
+2026-11-02T03:35:23.4647516Z +                    .any(|candidate| candidate == &uuid)
+2026-11-02T03:35:23.4647748Z +            })
+2026-11-02T03:35:23.4647916Z              .cloned()
+2026-11-02T03:35:23.4648096Z              .collect();
+2026-11-02T03:35:23.4648278Z  
+2026-11-02T03:35:23.4648558Z Diff in /home/runner/work/arqfastrestore/arqfastrestore/src/restore/csv_restore.rs:665:
+2026-11-02T03:35:23.4649079Z          }
+2026-11-02T03:35:23.4649275Z      }
+2026-11-02T03:35:23.4649436Z  
+2026-11-02T03:35:23.4649773Z -    fn test_context_with_two_versions(old_sha: &str, new_sha: &str) -> (tempfile::TempDir, TreeCache, UuidContext) {
+2026-11-02T03:35:23.4650173Z +    fn test_context_with_two_versions(
+2026-11-02T03:35:23.4650398Z +        old_sha: &str,
+2026-11-02T03:35:23.4650596Z +        new_sha: &str,
+2026-11-02T03:35:23.4650825Z +    ) -> (tempfile::TempDir, TreeCache, UuidContext) {
+2026-11-02T03:35:23.4651089Z          let dir = tempdir().unwrap();
+2026-11-02T03:35:23.4651388Z          let cache = TreeCache::open(&dir.path().join("trees.redb")).unwrap();
+2026-11-02T03:35:23.4651685Z          cache.put(
+2026-11-02T03:35:23.4651981Z Diff in /home/runner/work/arqfastrestore/arqfastrestore/src/restore/csv_restore.rs:686:
+2026-11-02T03:35:23.4652335Z          let ctx = UuidContext {
+2026-11-02T03:35:23.4652570Z              storage_root: dir.path().to_path_buf(),
+2026-11-02T03:35:23.4652811Z              decrypt: None,
+2026-11-02T03:35:23.4653151Z -            parse_tree: std::sync::Arc::new(|_| anyhow::bail!("parse_tree should not be called in test")),
+2026-11-02T03:35:23.4653525Z +            parse_tree: std::sync::Arc::new(|_| {
+2026-11-02T03:35:23.4653810Z +                anyhow::bail!("parse_tree should not be called in test")
+2026-11-02T03:35:23.4654109Z +            }),
+2026-11-02T03:35:23.6252381Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-11-02T03:35:23.6286336Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-02T03:35:23.6560039Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-02T03:35:23.6601940Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-11-02T03:35:23.6943742Z Cleaning up orphan processes
+2026-11-02T03:35:23.7278038Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

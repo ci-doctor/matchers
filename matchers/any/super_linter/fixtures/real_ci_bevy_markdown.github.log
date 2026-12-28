@@ -1,0 +1,702 @@
+﻿2026-12-23T00:14:18.1730792Z Current runner version: '2.338.2'
+2026-12-23T00:14:18.1752566Z ##[group]Runner Image Provisioner
+2026-12-23T00:14:18.1753307Z Hosted Compute Agent
+2026-12-23T00:14:18.1753787Z Version: 20261207.648
+2026-12-23T00:14:18.1754351Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+2026-12-23T00:14:18.1755102Z Build Date: 2026-12-07T12:11:09Z
+2026-12-23T00:14:18.1755693Z Worker ID: {a4bf117e-1af1-4429-953f-3aeeb90dabbe}
+2026-12-23T00:14:18.1756333Z Region: eastus2
+2026-12-23T00:14:18.1756818Z Cloud: Azure
+2026-12-23T00:14:18.1757284Z ##[endgroup]
+2026-12-23T00:14:18.1758387Z ##[group]Operating System
+2026-12-23T00:14:18.1758914Z Ubuntu
+2026-12-23T00:14:18.1759396Z 26.04.1
+2026-12-23T00:14:18.1759820Z LTS
+2026-12-23T00:14:18.1760257Z ##[endgroup]
+2026-12-23T00:14:18.1760750Z ##[group]Runner Image
+2026-12-23T00:14:18.1761267Z Image: ubuntu-26.04
+2026-12-23T00:14:18.1761748Z Version: 20261214.36.1
+2026-12-23T00:14:18.1762766Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261214.36/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-23T00:14:18.1764117Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261214.36
+2026-12-23T00:14:18.1765140Z ##[endgroup]
+2026-12-23T00:14:18.1766109Z ##[group]GITHUB_TOKEN Permissions
+2026-12-23T00:14:18.1767826Z Contents: read
+2026-12-23T00:14:18.1768413Z Metadata: read
+2026-12-23T00:14:18.1768904Z ##[endgroup]
+2026-12-23T00:14:18.1770551Z Secret source: None
+2026-12-23T00:14:18.1771342Z Cache mode: write
+2026-12-23T00:14:18.1772070Z Prepare workflow directory
+2026-12-23T00:14:18.2072713Z Prepare all required actions
+2026-12-23T00:14:18.2126377Z Getting action download info
+2026-12-23T00:14:18.4596216Z Download action repository 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+2026-12-23T00:14:18.6129932Z Download action repository 'super-linter/super-linter@2da136927bd4a73596db63044b504547c62cb854' (SHA:2da136927bd4a73596db63044b504547c62cb854)
+2026-12-23T00:14:18.9156666Z Complete job name: markdownlint
+2026-12-23T00:14:18.9591384Z ##[group]Pull down action image 'ghcr.io/super-linter/super-linter:slim-v9.0.0'
+2026-12-23T00:14:18.9645995Z ##[command]/usr/bin/docker pull ghcr.io/super-linter/super-linter:slim-v9.0.0
+2026-12-23T00:14:19.4312979Z slim-v9.0.0: Pulling from super-linter/super-linter
+2026-12-23T00:14:19.8516784Z e7fb2dd16ff9: Pulling fs layer
+2026-12-23T00:14:19.8518155Z a5dfa9da34e6: Pulling fs layer
+2026-12-23T00:14:19.8519076Z 75161c086940: Pulling fs layer
+2026-12-23T00:14:19.8519551Z f820d2e9c968: Pulling fs layer
+2026-12-23T00:14:19.8520146Z 132bc93beb66: Pulling fs layer
+2026-12-23T00:14:19.8520806Z 0b729ec7a162: Pulling fs layer
+2026-12-23T00:14:19.8521543Z d2c8c7980983: Pulling fs layer
+2026-12-23T00:14:19.8521944Z cf1b16926a1e: Pulling fs layer
+2026-12-23T00:14:19.8522514Z 920a25aba191: Pulling fs layer
+2026-12-23T00:14:19.8523026Z 8a4aeaf55202: Pulling fs layer
+2026-12-23T00:14:19.8523314Z 9c178822cfe4: Pulling fs layer
+2026-12-23T00:14:19.8523788Z 868d5e5f8ffc: Pulling fs layer
+2026-12-23T00:14:19.8524356Z aec4b2994f4b: Pulling fs layer
+2026-12-23T00:14:19.8524891Z 2bcb0e60b02d: Pulling fs layer
+2026-12-23T00:14:19.8525251Z b81deb11511a: Pulling fs layer
+2026-12-23T00:14:19.8525594Z 0641a5fca1fb: Pulling fs layer
+2026-12-23T00:14:19.8525920Z 1c9cb18abb27: Pulling fs layer
+2026-12-23T00:14:19.8526282Z 0f6fadf27ba6: Pulling fs layer
+2026-12-23T00:14:19.8526637Z 5eba63bcc4aa: Pulling fs layer
+2026-12-23T00:14:19.8527005Z 99f1ca71a2b5: Pulling fs layer
+2026-12-23T00:14:19.8527378Z c0d00e4948fe: Pulling fs layer
+2026-12-23T00:14:19.8527628Z 0756f3d3d948: Pulling fs layer
+2026-12-23T00:14:19.8527951Z 8c3b40e1c513: Pulling fs layer
+2026-12-23T00:14:19.8528287Z cb26735e912a: Pulling fs layer
+2026-12-23T00:14:19.8528535Z 831c77367a18: Pulling fs layer
+2026-12-23T00:14:19.8528800Z 5ec1712e63ff: Pulling fs layer
+2026-12-23T00:14:19.8529034Z 313cc9da25de: Pulling fs layer
+2026-12-23T00:14:19.8529271Z 5a07bb4fd223: Pulling fs layer
+2026-12-23T00:14:19.8529686Z 2f4f81eaacff: Pulling fs layer
+2026-12-23T00:14:19.8530427Z ba13fe9bc813: Pulling fs layer
+2026-12-23T00:14:19.8530828Z 961fb6ede3e8: Pulling fs layer
+2026-12-23T00:14:19.8531178Z 909d154310da: Pulling fs layer
+2026-12-23T00:14:19.8531420Z 5c3757d79772: Pulling fs layer
+2026-12-23T00:14:19.8531837Z 9a4a3cb5f4be: Pulling fs layer
+2026-12-23T00:14:19.8532151Z 933315752b90: Pulling fs layer
+2026-12-23T00:14:19.8532432Z f3692263e59d: Pulling fs layer
+2026-12-23T00:14:19.8532805Z 1efa6dd1b770: Pulling fs layer
+2026-12-23T00:14:19.8533196Z 0f70cc768e41: Pulling fs layer
+2026-12-23T00:14:19.8533532Z 5e6a5d1bfc46: Pulling fs layer
+2026-12-23T00:14:19.8533901Z 6be464a88e42: Pulling fs layer
+2026-12-23T00:14:19.8534305Z fa3e1a4db0e5: Pulling fs layer
+2026-12-23T00:14:19.8534915Z 60ad42dcb154: Pulling fs layer
+2026-12-23T00:14:19.8535300Z bb1fdd11b0bf: Pulling fs layer
+2026-12-23T00:14:19.8535657Z aa3c46623abf: Pulling fs layer
+2026-12-23T00:14:19.8536062Z be11a3b93653: Pulling fs layer
+2026-12-23T00:14:19.8536434Z 8dadf4db0bc3: Pulling fs layer
+2026-12-23T00:14:19.8536850Z ef7005fa9d95: Pulling fs layer
+2026-12-23T00:14:19.8537202Z cf9116f91b80: Pulling fs layer
+2026-12-23T00:14:19.8537569Z 638aaca5418f: Pulling fs layer
+2026-12-23T00:14:19.8537887Z c5f508a5a3e3: Pulling fs layer
+2026-12-23T00:14:19.8538190Z deecc13ebe98: Pulling fs layer
+2026-12-23T00:14:19.8538567Z 925282aa6965: Pulling fs layer
+2026-12-23T00:14:19.8538940Z eec4987c7bef: Pulling fs layer
+2026-12-23T00:14:19.8539318Z fb805f89705d: Pulling fs layer
+2026-12-23T00:14:19.8539682Z 6c7cf66cd356: Pulling fs layer
+2026-12-23T00:14:19.8540048Z a9e3d860d2db: Pulling fs layer
+2026-12-23T00:14:19.8540415Z 87a207f998f8: Pulling fs layer
+2026-12-23T00:14:19.8540780Z 8171148ef49e: Pulling fs layer
+2026-12-23T00:14:19.8541141Z 812ba100ef91: Pulling fs layer
+2026-12-23T00:14:19.8541520Z 631824e83fda: Pulling fs layer
+2026-12-23T00:14:19.8541892Z 4f4fb700ef54: Pulling fs layer
+2026-12-23T00:14:19.8542265Z 2a346c189901: Pulling fs layer
+2026-12-23T00:14:19.8542640Z 4354f189d2a4: Pulling fs layer
+2026-12-23T00:14:19.8543257Z a3d07cea4242: Pulling fs layer
+2026-12-23T00:14:19.8543500Z c03e1069e536: Pulling fs layer
+2026-12-23T00:14:19.8543829Z 480b20114ca2: Pulling fs layer
+2026-12-23T00:14:19.8544070Z 322ef7e92dc7: Pulling fs layer
+2026-12-23T00:14:19.8544438Z c0a9b9a64b3e: Pulling fs layer
+2026-12-23T00:14:19.8544947Z 8d2cc24cdd63: Pulling fs layer
+2026-12-23T00:14:19.8545318Z 1431245073d4: Pulling fs layer
+2026-12-23T00:14:19.8545673Z e080296bcb63: Pulling fs layer
+2026-12-23T00:14:19.8545971Z 41677a8d2f36: Pulling fs layer
+2026-12-23T00:14:19.8546201Z 47be42dae3b7: Pulling fs layer
+2026-12-23T00:14:19.8546590Z c4cbf2232238: Pulling fs layer
+2026-12-23T00:14:19.8546860Z d38b306f059e: Pulling fs layer
+2026-12-23T00:14:19.8547097Z 4f4fb700ef54: Pulling fs layer
+2026-12-23T00:14:19.9597514Z 4f4fb700ef54: Already exists
+2026-12-23T00:14:19.9876110Z 44136fa355b3: Already exists
+2026-12-23T00:14:20.0774031Z cf1b16926a1e: Download complete
+2026-12-23T00:14:20.0789508Z 0641a5fca1fb: Download complete
+2026-12-23T00:14:20.0806250Z aec4b2994f4b: Download complete
+2026-12-23T00:14:20.0827132Z 0b729ec7a162: Download complete
+2026-12-23T00:14:20.0849626Z 868d5e5f8ffc: Download complete
+2026-12-23T00:14:20.0875009Z a9e3d860d2db: Download complete
+2026-12-23T00:14:20.0943769Z 87a207f998f8: Download complete
+2026-12-23T00:14:20.0995453Z 5a07bb4fd223: Download complete
+2026-12-23T00:14:20.0995994Z b81deb11511a: Download complete
+2026-12-23T00:14:20.1012720Z e7fb2dd16ff9: Download complete
+2026-12-23T00:14:20.1024074Z 75161c086940: Download complete
+2026-12-23T00:14:20.1032847Z 99f1ca71a2b5: Download complete
+2026-12-23T00:14:20.1043109Z 961fb6ede3e8: Download complete
+2026-12-23T00:14:20.1063060Z be11a3b93653: Download complete
+2026-12-23T00:14:20.1089151Z 1b633ba8017d: Download complete
+2026-12-23T00:14:20.1106428Z 6be464a88e42: Download complete
+2026-12-23T00:14:20.1127839Z 812ba100ef91: Download complete
+2026-12-23T00:14:20.1143537Z fb805f89705d: Download complete
+2026-12-23T00:14:20.1166374Z c03e1069e536: Download complete
+2026-12-23T00:14:20.2511314Z 631824e83fda: Download complete
+2026-12-23T00:14:20.2531216Z 4354f189d2a4: Download complete
+2026-12-23T00:14:20.2546994Z 8d2cc24cdd63: Download complete
+2026-12-23T00:14:20.2565123Z 6c7cf66cd356: Download complete
+2026-12-23T00:14:20.2610625Z deecc13ebe98: Download complete
+2026-12-23T00:14:20.2662341Z 322ef7e92dc7: Download complete
+2026-12-23T00:14:20.2679648Z 47be42dae3b7: Download complete
+2026-12-23T00:14:20.2699279Z 8dadf4db0bc3: Download complete
+2026-12-23T00:14:20.2726026Z aa3c46623abf: Download complete
+2026-12-23T00:14:20.2744666Z 41677a8d2f36: Download complete
+2026-12-23T00:14:20.2746601Z cf9116f91b80: Download complete
+2026-12-23T00:14:20.2749963Z ba13fe9bc813: Download complete
+2026-12-23T00:14:20.2758476Z c0a9b9a64b3e: Download complete
+2026-12-23T00:14:20.2773121Z c4cbf2232238: Download complete
+2026-12-23T00:14:20.2783223Z 2a346c189901: Download complete
+2026-12-23T00:14:20.2792511Z 638aaca5418f: Download complete
+2026-12-23T00:14:20.3501654Z 5ec1712e63ff: Download complete
+2026-12-23T00:14:20.3505283Z cb26735e912a: Download complete
+2026-12-23T00:14:20.3508613Z f820d2e9c968: Download complete
+2026-12-23T00:14:20.6275237Z e7fb2dd16ff9: Pull complete
+2026-12-23T00:14:20.7094082Z fa3e1a4db0e5: Download complete
+2026-12-23T00:14:21.1578800Z 8c3b40e1c513: Download complete
+2026-12-23T00:14:21.3130102Z 933315752b90: Download complete
+2026-12-23T00:14:22.2611661Z 0756f3d3d948: Download complete
+2026-12-23T00:14:22.6509104Z 2bcb0e60b02d: Download complete
+2026-12-23T00:14:23.4504180Z 8171148ef49e: Download complete
+2026-12-23T00:14:23.7496963Z a3d07cea4242: Download complete
+2026-12-23T00:14:23.8532226Z c5f508a5a3e3: Download complete
+2026-12-23T00:14:23.8541344Z ef7005fa9d95: Download complete
+2026-12-23T00:14:23.8544224Z 5eba63bcc4aa: Download complete
+2026-12-23T00:14:24.0516179Z 1c9cb18abb27: Download complete
+2026-12-23T00:14:24.0524145Z 480b20114ca2: Download complete
+2026-12-23T00:14:24.0532497Z 0f6fadf27ba6: Download complete
+2026-12-23T00:14:24.0538730Z d38b306f059e: Download complete
+2026-12-23T00:14:24.0539066Z 132bc93beb66: Download complete
+2026-12-23T00:14:24.0560778Z 831c77367a18: Download complete
+2026-12-23T00:14:24.0562443Z 909d154310da: Download complete
+2026-12-23T00:14:24.0562887Z 0f70cc768e41: Download complete
+2026-12-23T00:14:24.0570888Z 8a4aeaf55202: Download complete
+2026-12-23T00:14:24.0572525Z 2f4f81eaacff: Download complete
+2026-12-23T00:14:24.0575097Z e080296bcb63: Download complete
+2026-12-23T00:14:24.0576718Z 5e6a5d1bfc46: Download complete
+2026-12-23T00:14:24.0580535Z 5c3757d79772: Download complete
+2026-12-23T00:14:24.1502383Z bb1fdd11b0bf: Download complete
+2026-12-23T00:14:24.2485395Z 9a4a3cb5f4be: Download complete
+2026-12-23T00:14:24.7488859Z 925282aa6965: Download complete
+2026-12-23T00:14:25.1495632Z 920a25aba191: Download complete
+2026-12-23T00:14:26.0489278Z 1efa6dd1b770: Download complete
+2026-12-23T00:14:26.5486049Z d2c8c7980983: Download complete
+2026-12-23T00:14:26.8494868Z f3692263e59d: Download complete
+2026-12-23T00:14:27.2491805Z 60ad42dcb154: Download complete
+2026-12-23T00:14:27.5482750Z 313cc9da25de: Download complete
+2026-12-23T00:14:27.8480558Z eec4987c7bef: Download complete
+2026-12-23T00:14:27.8481986Z 9c178822cfe4: Download complete
+2026-12-23T00:14:27.9478412Z c0d00e4948fe: Download complete
+2026-12-23T00:14:27.9479055Z a5dfa9da34e6: Download complete
+2026-12-23T00:14:28.0487811Z 1431245073d4: Download complete
+2026-12-23T00:14:28.3577976Z 75161c086940: Pull complete
+2026-12-23T00:14:28.3945445Z 132bc93beb66: Pull complete
+2026-12-23T00:14:28.4532628Z 0b729ec7a162: Pull complete
+2026-12-23T00:14:31.3824873Z a5dfa9da34e6: Pull complete
+2026-12-23T00:14:31.6682662Z 8d2cc24cdd63: Pull complete
+2026-12-23T00:14:31.6730299Z 47be42dae3b7: Pull complete
+2026-12-23T00:14:31.6807607Z c0a9b9a64b3e: Pull complete
+2026-12-23T00:14:31.6820097Z c4cbf2232238: Pull complete
+2026-12-23T00:14:31.6873006Z f820d2e9c968: Pull complete
+2026-12-23T00:14:31.7522672Z cf1b16926a1e: Pull complete
+2026-12-23T00:14:31.7828937Z 2a346c189901: Pull complete
+2026-12-23T00:14:31.7845775Z 5ec1712e63ff: Pull complete
+2026-12-23T00:14:32.5573575Z 5a07bb4fd223: Pull complete
+2026-12-23T00:14:32.5766883Z 41677a8d2f36: Pull complete
+2026-12-23T00:14:32.6027189Z e080296bcb63: Pull complete
+2026-12-23T00:14:32.8506613Z 0641a5fca1fb: Pull complete
+2026-12-23T00:14:32.8522677Z aec4b2994f4b: Pull complete
+2026-12-23T00:14:32.9151531Z 9c178822cfe4: Pull complete
+2026-12-23T00:14:32.9497785Z 868d5e5f8ffc: Pull complete
+2026-12-23T00:14:32.9689711Z 322ef7e92dc7: Pull complete
+2026-12-23T00:14:32.9807352Z 2bcb0e60b02d: Pull complete
+2026-12-23T00:14:32.9908841Z 0f6fadf27ba6: Pull complete
+2026-12-23T00:14:33.2805226Z 1c9cb18abb27: Pull complete
+2026-12-23T00:14:33.3799940Z 5eba63bcc4aa: Pull complete
+2026-12-23T00:14:44.0041532Z c0d00e4948fe: Pull complete
+2026-12-23T00:14:44.1672687Z 8dadf4db0bc3: Pull complete
+2026-12-23T00:14:44.1771348Z 8c3b40e1c513: Pull complete
+2026-12-23T00:14:44.4787141Z 8a4aeaf55202: Pull complete
+2026-12-23T00:14:45.0706918Z ba13fe9bc813: Pull complete
+2026-12-23T00:14:45.3926351Z 5c3757d79772: Pull complete
+2026-12-23T00:14:47.1983824Z f3692263e59d: Pull complete
+2026-12-23T00:14:47.5061270Z 5e6a5d1bfc46: Pull complete
+2026-12-23T00:14:47.8940145Z 9a4a3cb5f4be: Pull complete
+2026-12-23T00:14:48.3020490Z 60ad42dcb154: Pull complete
+2026-12-23T00:14:48.7028486Z 1efa6dd1b770: Pull complete
+2026-12-23T00:14:49.2039253Z d2c8c7980983: Pull complete
+2026-12-23T00:14:49.6026980Z 920a25aba191: Pull complete
+2026-12-23T00:14:50.2563360Z 99f1ca71a2b5: Pull complete
+2026-12-23T00:14:50.3007617Z 313cc9da25de: Pull complete
+2026-12-23T00:14:50.3738269Z fa3e1a4db0e5: Pull complete
+2026-12-23T00:14:50.4789937Z 0756f3d3d948: Pull complete
+2026-12-23T00:14:50.8757181Z 831c77367a18: Pull complete
+2026-12-23T00:14:51.1755374Z cb26735e912a: Pull complete
+2026-12-23T00:14:51.2857014Z d38b306f059e: Pull complete
+2026-12-23T00:14:51.4803561Z 2f4f81eaacff: Pull complete
+2026-12-23T00:14:51.5561193Z 961fb6ede3e8: Pull complete
+2026-12-23T00:14:51.5761694Z 933315752b90: Pull complete
+2026-12-23T00:14:51.7848743Z 0f70cc768e41: Pull complete
+2026-12-23T00:14:51.9561078Z be11a3b93653: Pull complete
+2026-12-23T00:14:51.9823537Z bb1fdd11b0bf: Pull complete
+2026-12-23T00:14:52.0800737Z c5f508a5a3e3: Pull complete
+2026-12-23T00:14:52.6797369Z eec4987c7bef: Pull complete
+2026-12-23T00:14:53.4716449Z 925282aa6965: Pull complete
+2026-12-23T00:14:53.8522961Z 87a207f998f8: Pull complete
+2026-12-23T00:14:53.8595806Z 631824e83fda: Pull complete
+2026-12-23T00:14:53.8628728Z 6c7cf66cd356: Pull complete
+2026-12-23T00:14:53.9611032Z 4354f189d2a4: Pull complete
+2026-12-23T00:14:53.9716166Z a3d07cea4242: Pull complete
+2026-12-23T00:14:54.5665083Z 480b20114ca2: Pull complete
+2026-12-23T00:15:03.8750250Z 1431245073d4: Pull complete
+2026-12-23T00:15:04.0553361Z 6be464a88e42: Pull complete
+2026-12-23T00:15:04.0614326Z aa3c46623abf: Pull complete
+2026-12-23T00:15:04.0678515Z 909d154310da: Pull complete
+2026-12-23T00:15:04.2642917Z ef7005fa9d95: Pull complete
+2026-12-23T00:15:04.3544241Z a9e3d860d2db: Pull complete
+2026-12-23T00:15:04.3589591Z fb805f89705d: Pull complete
+2026-12-23T00:15:04.3649395Z deecc13ebe98: Pull complete
+2026-12-23T00:15:04.3660039Z cf9116f91b80: Pull complete
+2026-12-23T00:15:04.3675328Z 638aaca5418f: Pull complete
+2026-12-23T00:15:04.4546447Z 8171148ef49e: Pull complete
+2026-12-23T00:15:04.5529012Z 812ba100ef91: Pull complete
+2026-12-23T00:15:04.6489512Z 4f4fb700ef54: Pull complete
+2026-12-23T00:15:04.7265566Z b81deb11511a: Pull complete
+2026-12-23T00:15:04.7283162Z c03e1069e536: Pull complete
+2026-12-23T00:15:04.7283892Z Digest: sha256:00000000000000000000000000000000
+2026-12-23T00:15:04.7285785Z Status: Downloaded newer image for ghcr.io/super-linter/super-linter:slim-v9.0.0
+2026-12-23T00:15:04.7315349Z ghcr.io/super-linter/super-linter:slim-v9.0.0
+2026-12-23T00:15:04.7347132Z ##[endgroup]
+2026-12-23T00:15:04.8698648Z ##[group]Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+2026-12-23T00:15:04.8699154Z with:
+2026-12-23T00:15:04.8699534Z   fetch-depth: 0
+2026-12-23T00:15:04.8699725Z   persist-credentials: false
+2026-12-23T00:15:04.8699937Z   repository: bevyengine/bevy
+2026-12-23T00:15:04.8702441Z   token: ***
+2026-12-23T00:15:04.8702625Z   ssh-strict: true
+2026-12-23T00:15:04.8702805Z   ssh-user: git
+2026-12-23T00:15:04.8702977Z   clean: true
+2026-12-23T00:15:04.8703157Z   sparse-checkout-cone-mode: true
+2026-12-23T00:15:04.8703373Z   fetch-tags: false
+2026-12-23T00:15:04.8703546Z   show-progress: true
+2026-12-23T00:15:04.8703719Z   lfs: false
+2026-12-23T00:15:04.8703874Z   submodules: false
+2026-12-23T00:15:04.8704046Z   set-safe-directory: true
+2026-12-23T00:15:04.8704249Z   allow-unsafe-pr-checkout: false
+2026-12-23T00:15:04.8704834Z env:
+2026-12-23T00:15:04.8704999Z   CARGO_TERM_COLOR: always
+2026-12-23T00:15:04.8705189Z   CARGO_INCREMENTAL: 0
+2026-12-23T00:15:04.8705426Z   CARGO_PROFILE_TEST_DEBUG: 0
+2026-12-23T00:15:04.8705629Z   CARGO_PROFILE_DEV_DEBUG: 0
+2026-12-23T00:15:04.8705887Z   RUSTFLAGS: -C debuginfo=0 -D warnings
+2026-12-23T00:15:04.8706114Z ##[endgroup]
+2026-12-23T00:15:04.9533484Z Syncing repository: bevyengine/bevy
+2026-12-23T00:15:04.9534963Z ##[group]Getting Git version info
+2026-12-23T00:15:04.9535259Z Working directory is '/home/runner/work/bevy/bevy'
+2026-12-23T00:15:04.9535719Z [command]/usr/bin/git version
+2026-12-23T00:15:04.9535927Z git version 2.56.1
+2026-12-23T00:15:04.9574693Z ##[endgroup]
+2026-12-23T00:15:04.9584235Z Temporarily overriding HOME='/home/runner/work/_temp/9b9caaec-fde5-4447-8478-a47ddb210f08' before making global git config changes
+2026-12-23T00:15:04.9585405Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-23T00:15:04.9589243Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/bevy/bevy
+2026-12-23T00:15:04.9715136Z Deleting the contents of '/home/runner/work/bevy/bevy'
+2026-12-23T00:15:04.9721028Z ##[group]Determining repository object format
+2026-12-23T00:15:04.9721615Z ##[endgroup]
+2026-12-23T00:15:04.9722053Z ##[group]Initializing the repository
+2026-12-23T00:15:04.9724099Z [command]/usr/bin/git init /home/runner/work/bevy/bevy
+2026-12-23T00:15:04.9927661Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-23T00:15:04.9928248Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-23T00:15:04.9928750Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-23T00:15:04.9929102Z hint: call:
+2026-12-23T00:15:04.9929267Z hint:
+2026-12-23T00:15:04.9929591Z hint: 	git config --global init.defaultBranch <name>
+2026-12-23T00:15:04.9930045Z hint:
+2026-12-23T00:15:04.9930503Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-23T00:15:04.9931219Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-23T00:15:04.9931554Z hint:
+2026-12-23T00:15:04.9931734Z hint: 	git branch -m <name>
+2026-12-23T00:15:04.9931924Z hint:
+2026-12-23T00:15:04.9932185Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-23T00:15:04.9936461Z Initialized empty Git repository in /home/runner/work/bevy/bevy/.git/
+2026-12-23T00:15:04.9946147Z [command]/usr/bin/git remote add origin https://github.com/bevyengine/bevy
+2026-12-23T00:15:05.0003403Z ##[endgroup]
+2026-12-23T00:15:05.0003748Z ##[group]Disabling automatic garbage collection
+2026-12-23T00:15:05.0007425Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-23T00:15:05.0152810Z ##[endgroup]
+2026-12-23T00:15:05.0153268Z ##[group]Setting up auth
+2026-12-23T00:15:05.0153609Z Removing SSH command configuration
+2026-12-23T00:15:05.0158165Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-23T00:15:05.0188872Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-23T00:15:05.0893146Z Removing HTTP extra header
+2026-12-23T00:15:05.0898302Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-23T00:15:05.0936258Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-23T00:15:05.1172710Z Removing includeIf entries pointing to credentials config files
+2026-12-23T00:15:05.1178088Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-23T00:15:05.1207266Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-23T00:15:05.1452331Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-7ce7d6bb-40ad-413e-ad6e-13d550734da3.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-23T00:15:05.1534771Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/bevy/bevy/.git.path /home/runner/work/_temp/git-credentials-7ce7d6bb-40ad-413e-ad6e-13d550734da3.config
+2026-12-23T00:15:05.1597091Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/bevy/bevy/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-7ce7d6bb-40ad-413e-ad6e-13d550734da3.config
+2026-12-23T00:15:05.1686054Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-7ce7d6bb-40ad-413e-ad6e-13d550734da3.config
+2026-12-23T00:15:05.1718705Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-7ce7d6bb-40ad-413e-ad6e-13d550734da3.config
+2026-12-23T00:15:05.1771501Z ##[endgroup]
+2026-12-23T00:15:05.1772122Z ##[group]Fetching the repository
+2026-12-23T00:15:05.1779072Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules origin +refs/heads/*:refs/remotes/origin/* +refs/tags/*:refs/tags/* +6503cc8b97501c7a379cb1f7406c6391c13abf20:refs/remotes/pull/27093/merge
+2026-12-23T00:15:12.6832426Z From https://github.com/bevyengine/bevy
+2026-12-23T00:15:12.6834973Z  * [new branch]          brp-unknown-method-continue -> origin/brp-unknown-method-continue
+2026-12-23T00:15:12.6835591Z  * [new branch]          color-input-swatch-ref -> origin/color-input-swatch-ref
+2026-12-23T00:15:12.6836161Z  * [new branch]          create-pull-request/patch -> origin/create-pull-request/patch
+2026-12-23T00:15:12.6836819Z  * [new branch]          dependabot/cargo/approx-0.7 -> origin/dependabot/cargo/approx-0.7
+2026-12-23T00:15:12.6837673Z  * [new branch]          dependabot/cargo/notify-debouncer-full-0.8.0 -> origin/dependabot/cargo/notify-debouncer-full-0.8.0
+2026-12-23T00:15:12.6838519Z  * [new branch]          dependabot/cargo/parley-0.14.0 -> origin/dependabot/cargo/parley-0.14.0
+2026-12-23T00:15:12.6839167Z  * [new branch]          dependabot/cargo/rodio-0.23 -> origin/dependabot/cargo/rodio-0.23
+2026-12-23T00:15:12.6839847Z  * [new branch]          dependabot/cargo/smol_str-0.3 -> origin/dependabot/cargo/smol_str-0.3
+2026-12-23T00:15:12.6842022Z  * [new branch]          dependabot/cargo/tera-2.4 -> origin/dependabot/cargo/tera-2.4
+2026-12-23T00:15:12.6842741Z  * [new branch]          dependabot/cargo/wgpu-e282de062a -> origin/dependabot/cargo/wgpu-e282de062a
+2026-12-23T00:15:12.6843688Z  * [new branch]          dependabot/github_actions/actions/setup-java-6.2.0 -> origin/dependabot/github_actions/actions/setup-java-6.2.0
+2026-12-23T00:15:12.6844951Z  * [new branch]          dependabot/github_actions/codeql-action-1a2b6da459 -> origin/dependabot/github_actions/codeql-action-1a2b6da459
+2026-12-23T00:15:12.6846075Z  * [new branch]          dependabot/github_actions/codeql-action-691d920fc0 -> origin/dependabot/github_actions/codeql-action-691d920fc0
+2026-12-23T00:15:12.6847488Z  * [new branch]          dependabot/github_actions/crate-ci/typos-1.52.0 -> origin/dependabot/github_actions/crate-ci/typos-1.52.0
+2026-12-23T00:15:12.6848538Z  * [new branch]          dependabot/github_actions/crate-ci/typos-1.52.2 -> origin/dependabot/github_actions/crate-ci/typos-1.52.2
+2026-12-23T00:15:12.6849765Z  * [new branch]          dependabot/github_actions/crate-ci/typos-1.53.0 -> origin/dependabot/github_actions/crate-ci/typos-1.53.0
+2026-12-23T00:15:12.6850924Z  * [new branch]          dependabot/github_actions/peter-evans/create-pull-request-8.1.2 -> origin/dependabot/github_actions/peter-evans/create-pull-request-8.1.2
+2026-12-23T00:15:12.6852211Z  * [new branch]          dependabot/github_actions/rust-lang/crates-io-auth-action-1.0.6 -> origin/dependabot/github_actions/rust-lang/crates-io-auth-action-1.0.6
+2026-12-23T00:15:12.6853365Z  * [new branch]          dependabot/github_actions/zizmorcore/zizmor-action-0.9.2 -> origin/dependabot/github_actions/zizmorcore/zizmor-action-0.9.2
+2026-12-23T00:15:12.6854207Z  * [new branch]          entity-names           -> origin/entity-names
+2026-12-23T00:15:12.6855031Z  * [new branch]          main                   -> origin/main
+2026-12-23T00:15:12.6855744Z  * [new branch]          more-ci-minutes        -> origin/more-ci-minutes
+2026-12-23T00:15:12.6856457Z  * [new branch]          number-input-chevron-stepping -> origin/number-input-chevron-stepping
+2026-12-23T00:15:12.6857168Z  * [new branch]          pan-orbit-cam-docs     -> origin/pan-orbit-cam-docs
+2026-12-23T00:15:12.6857703Z  * [new branch]          pr-25675               -> origin/pr-25675
+2026-12-23T00:15:12.6858214Z  * [new branch]          release-0.10.0         -> origin/release-0.10.0
+2026-12-23T00:15:12.6858761Z  * [new branch]          release-0.10.1         -> origin/release-0.10.1
+2026-12-23T00:15:12.6859282Z  * [new branch]          release-0.11.1         -> origin/release-0.11.1
+2026-12-23T00:15:12.6859782Z  * [new branch]          release-0.11.2         -> origin/release-0.11.2
+2026-12-23T00:15:12.6860288Z  * [new branch]          release-0.11.3         -> origin/release-0.11.3
+2026-12-23T00:15:12.6860824Z  * [new branch]          release-0.12.0         -> origin/release-0.12.0
+2026-12-23T00:15:12.6861353Z  * [new branch]          release-0.12.1         -> origin/release-0.12.1
+2026-12-23T00:15:12.6861861Z  * [new branch]          release-0.13.0         -> origin/release-0.13.0
+2026-12-23T00:15:12.6862368Z  * [new branch]          release-0.13.1         -> origin/release-0.13.1
+2026-12-23T00:15:12.6863016Z  * [new branch]          release-0.13.2         -> origin/release-0.13.2
+2026-12-23T00:15:12.6863525Z  * [new branch]          release-0.14.0         -> origin/release-0.14.0
+2026-12-23T00:15:12.6864028Z  * [new branch]          release-0.14.1         -> origin/release-0.14.1
+2026-12-23T00:15:12.6865883Z  * [new branch]          release-0.14.2         -> origin/release-0.14.2
+2026-12-23T00:15:12.6866513Z  * [new branch]          release-0.15.0         -> origin/release-0.15.0
+2026-12-23T00:15:12.6867050Z  * [new branch]          release-0.15.1         -> origin/release-0.15.1
+2026-12-23T00:15:12.6867532Z  * [new branch]          release-0.15.2         -> origin/release-0.15.2
+2026-12-23T00:15:12.6868036Z  * [new branch]          release-0.15.3         -> origin/release-0.15.3
+2026-12-23T00:15:12.6868543Z  * [new branch]          release-0.15.4         -> origin/release-0.15.4
+2026-12-23T00:15:12.6869039Z  * [new branch]          release-0.16.0         -> origin/release-0.16.0
+2026-12-23T00:15:12.6869558Z  * [new branch]          release-0.16.1         -> origin/release-0.16.1
+2026-12-23T00:15:12.6870078Z  * [new branch]          release-0.16.2         -> origin/release-0.16.2
+2026-12-23T00:15:12.6870592Z  * [new branch]          release-0.17.0         -> origin/release-0.17.0
+2026-12-23T00:15:12.6871095Z  * [new branch]          release-0.17.1         -> origin/release-0.17.1
+2026-12-23T00:15:12.6871600Z  * [new branch]          release-0.17.2         -> origin/release-0.17.2
+2026-12-23T00:15:12.6872333Z  * [new branch]          release-0.17.3         -> origin/release-0.17.3
+2026-12-23T00:15:12.6872863Z  * [new branch]          release-0.18.0         -> origin/release-0.18.0
+2026-12-23T00:15:12.6873513Z  * [new branch]          release-0.18.1         -> origin/release-0.18.1
+2026-12-23T00:15:12.6874016Z  * [new branch]          release-0.19.0         -> origin/release-0.19.0
+2026-12-23T00:15:12.6874686Z  * [new branch]          release-0.19.1         -> origin/release-0.19.1
+2026-12-23T00:15:12.6875202Z  * [new branch]          release-0.20.0         -> origin/release-0.20.0
+2026-12-23T00:15:12.6875711Z  * [new branch]          release-0.20.1         -> origin/release-0.20.1
+2026-12-23T00:15:12.6876220Z  * [new branch]          release-0.5.1          -> origin/release-0.5.1
+2026-12-23T00:15:12.6876720Z  * [new branch]          release-0.6.1          -> origin/release-0.6.1
+2026-12-23T00:15:12.6877237Z  * [new branch]          release-0.8.1          -> origin/release-0.8.1
+2026-12-23T00:15:12.6877729Z  * [new branch]          release-0.9.1          -> origin/release-0.9.1
+2026-12-23T00:15:12.6878194Z  * [new tag]             latest                 -> latest
+2026-12-23T00:15:12.6878611Z  * [new tag]             v0.10.0                -> v0.10.0
+2026-12-23T00:15:12.6879010Z  * [new tag]             v0.10.1                -> v0.10.1
+2026-12-23T00:15:12.6879410Z  * [new tag]             v0.11.0                -> v0.11.0
+2026-12-23T00:15:12.6879854Z  * [new tag]             v0.11.1                -> v0.11.1
+2026-12-23T00:15:12.6880310Z  * [new tag]             v0.11.2                -> v0.11.2
+2026-12-23T00:15:12.6880709Z  * [new tag]             v0.11.3                -> v0.11.3
+2026-12-23T00:15:12.6881104Z  * [new tag]             v0.12.0                -> v0.12.0
+2026-12-23T00:15:12.6881497Z  * [new tag]             v0.12.1                -> v0.12.1
+2026-12-23T00:15:12.6881895Z  * [new tag]             v0.13.0                -> v0.13.0
+2026-12-23T00:15:12.6882289Z  * [new tag]             v0.13.1                -> v0.13.1
+2026-12-23T00:15:12.6882677Z  * [new tag]             v0.13.2                -> v0.13.2
+2026-12-23T00:15:12.6883055Z  * [new tag]             v0.14.0                -> v0.14.0
+2026-12-23T00:15:12.6883478Z  * [new tag]             v0.14.0-rc.1           -> v0.14.0-rc.1
+2026-12-23T00:15:12.6883900Z  * [new tag]             v0.14.0-rc.2           -> v0.14.0-rc.2
+2026-12-23T00:15:12.6884312Z  * [new tag]             v0.14.0-rc.3           -> v0.14.0-rc.3
+2026-12-23T00:15:12.6884903Z  * [new tag]             v0.14.0-rc.4           -> v0.14.0-rc.4
+2026-12-23T00:15:12.6885293Z  * [new tag]             v0.14.1                -> v0.14.1
+2026-12-23T00:15:12.6885672Z  * [new tag]             v0.14.2                -> v0.14.2
+2026-12-23T00:15:12.6886064Z  * [new tag]             v0.15.0                -> v0.15.0
+2026-12-23T00:15:12.6886467Z  * [new tag]             v0.15.0-rc.1           -> v0.15.0-rc.1
+2026-12-23T00:15:12.6886882Z  * [new tag]             v0.15.0-rc.2           -> v0.15.0-rc.2
+2026-12-23T00:15:12.6887285Z  * [new tag]             v0.15.0-rc.3           -> v0.15.0-rc.3
+2026-12-23T00:15:12.6887682Z  * [new tag]             v0.15.1                -> v0.15.1
+2026-12-23T00:15:12.6888072Z  * [new tag]             v0.15.2                -> v0.15.2
+2026-12-23T00:15:12.6888466Z  * [new tag]             v0.15.3                -> v0.15.3
+2026-12-23T00:15:12.6888853Z  * [new tag]             v0.16.0                -> v0.16.0
+2026-12-23T00:15:12.6889261Z  * [new tag]             v0.16.0-rc.1           -> v0.16.0-rc.1
+2026-12-23T00:15:12.6889685Z  * [new tag]             v0.16.0-rc.2           -> v0.16.0-rc.2
+2026-12-23T00:15:12.6890104Z  * [new tag]             v0.16.0-rc.3           -> v0.16.0-rc.3
+2026-12-23T00:15:12.6890533Z  * [new tag]             v0.16.0-rc.4           -> v0.16.0-rc.4
+2026-12-23T00:15:12.6890949Z  * [new tag]             v0.16.0-rc.5           -> v0.16.0-rc.5
+2026-12-23T00:15:12.6891368Z  * [new tag]             v0.16.1                -> v0.16.1
+2026-12-23T00:15:12.6891962Z  * [new tag]             v0.17.0                -> v0.17.0
+2026-12-23T00:15:12.6892379Z  * [new tag]             v0.17.0-rc.1           -> v0.17.0-rc.1
+2026-12-23T00:15:12.6892915Z  * [new tag]             v0.17.0-rc.2           -> v0.17.0-rc.2
+2026-12-23T00:15:12.6893324Z  * [new tag]             v0.17.1                -> v0.17.1
+2026-12-23T00:15:12.6893714Z  * [new tag]             v0.17.2                -> v0.17.2
+2026-12-23T00:15:12.6894103Z  * [new tag]             v0.17.3                -> v0.17.3
+2026-12-23T00:15:12.6894499Z  * [new tag]             v0.18.0                -> v0.18.0
+2026-12-23T00:15:12.6895286Z  * [new tag]             v0.18.0-rc.1           -> v0.18.0-rc.1
+2026-12-23T00:15:12.6895707Z  * [new tag]             v0.18.0-rc.2           -> v0.18.0-rc.2
+2026-12-23T00:15:12.6896113Z  * [new tag]             v0.18.1                -> v0.18.1
+2026-12-23T00:15:12.6896502Z  * [new tag]             v0.19.0                -> v0.19.0
+2026-12-23T00:15:12.6896904Z  * [new tag]             v0.19.0-rc.1           -> v0.19.0-rc.1
+2026-12-23T00:15:12.6897307Z  * [new tag]             v0.19.0-rc.2           -> v0.19.0-rc.2
+2026-12-23T00:15:12.6897717Z  * [new tag]             v0.19.0-rc.3           -> v0.19.0-rc.3
+2026-12-23T00:15:12.6898164Z  * [new tag]             v0.19.1                -> v0.19.1
+2026-12-23T00:15:12.6898577Z  * [new tag]             v0.2.0                 -> v0.2.0
+2026-12-23T00:15:12.6898955Z  * [new tag]             v0.2.1                 -> v0.2.1
+2026-12-23T00:15:12.6899348Z  * [new tag]             v0.20.0                -> v0.20.0
+2026-12-23T00:15:12.6899734Z  * [new tag]             v0.20.0-rc.1           -> v0.20.0-rc.1
+2026-12-23T00:15:12.6900130Z  * [new tag]             v0.20.0-rc.2           -> v0.20.0-rc.2
+2026-12-23T00:15:12.6900526Z  * [new tag]             v0.20.1                -> v0.20.1
+2026-12-23T00:15:12.6900894Z  * [new tag]             v0.3.0                 -> v0.3.0
+2026-12-23T00:15:12.6901277Z  * [new tag]             v0.4.0                 -> v0.4.0
+2026-12-23T00:15:12.6901659Z  * [new tag]             v0.5.0                 -> v0.5.0
+2026-12-23T00:15:12.6902023Z  * [new tag]             v0.6.0                 -> v0.6.0
+2026-12-23T00:15:12.6902397Z  * [new tag]             v0.6.1                 -> v0.6.1
+2026-12-23T00:15:12.6902768Z  * [new tag]             v0.7.0                 -> v0.7.0
+2026-12-23T00:15:12.6903150Z  * [new tag]             v0.8.0                 -> v0.8.0
+2026-12-23T00:15:12.6903533Z  * [new tag]             v0.8.1                 -> v0.8.1
+2026-12-23T00:15:12.6903918Z  * [new tag]             v0.9.0                 -> v0.9.0
+2026-12-23T00:15:12.6904299Z  * [new tag]             v0.9.1                 -> v0.9.1
+2026-12-23T00:15:12.6905038Z  * [new ref]             6503cc8b97501c7a379cb1f7406c6391c13abf20 -> pull/27093/merge
+2026-12-23T00:15:12.6906720Z ##[endgroup]
+2026-12-23T00:15:12.6907216Z ##[group]Determining the checkout info
+2026-12-23T00:15:12.6907742Z ##[endgroup]
+2026-12-23T00:15:12.6908043Z [command]/usr/bin/git sparse-checkout disable
+2026-12-23T00:15:12.6908936Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-23T00:15:12.6928683Z ##[group]Checking out the ref
+2026-12-23T00:15:12.6932776Z [command]/usr/bin/git checkout --progress --force refs/remotes/pull/27093/merge
+2026-12-23T00:15:13.0493013Z Note: switching to 'refs/remotes/pull/27093/merge'.
+2026-12-23T00:15:13.0493369Z 
+2026-12-23T00:15:13.0493633Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-23T00:15:13.0494258Z changes and commit them, and you can discard any commits you make in this
+2026-12-23T00:15:13.0495019Z state without impacting any branches by switching back to a branch.
+2026-12-23T00:15:13.0495360Z 
+2026-12-23T00:15:13.0495581Z If you want to create a new branch to retain commits you create, you may
+2026-12-23T00:15:13.0496093Z do so (now or later) by using -c with the switch command. Example:
+2026-12-23T00:15:13.0496406Z 
+2026-12-23T00:15:13.0496541Z   git switch -c <new-branch-name>
+2026-12-23T00:15:13.0496997Z 
+2026-12-23T00:15:13.0497121Z Or undo this operation with:
+2026-12-23T00:15:13.0497320Z 
+2026-12-23T00:15:13.0497424Z   git switch -
+2026-12-23T00:15:13.0497740Z 
+2026-12-23T00:15:13.0498002Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-23T00:15:13.0498395Z 
+2026-12-23T00:15:13.0498854Z HEAD is now at 6503cc8b9 Merge a8be2f862d28c9ed9f88cd997f2cf3084f805cf3 into 640b444543059a94fe39fc14692c9cdb5bff29ff
+2026-12-23T00:15:13.0535088Z ##[endgroup]
+2026-12-23T00:15:13.0579996Z [command]/usr/bin/git log -1 --format=%H
+2026-12-23T00:15:13.0605761Z 6503cc8b97501c7a379cb1f7406c6391c13abf20
+2026-12-23T00:15:13.0620045Z ##[group]Removing auth
+2026-12-23T00:15:13.0620282Z Removing SSH command configuration
+2026-12-23T00:15:13.0620625Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-23T00:15:13.0648182Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-23T00:15:13.0888503Z Removing HTTP extra header
+2026-12-23T00:15:13.0891947Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-23T00:15:13.0920702Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-23T00:15:13.1156343Z Removing includeIf entries pointing to credentials config files
+2026-12-23T00:15:13.1160080Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-23T00:15:13.1182356Z includeif.gitdir:/home/runner/work/bevy/bevy/.git.path
+2026-12-23T00:15:13.1182819Z includeif.gitdir:/home/runner/work/bevy/bevy/.git/worktrees/*.path
+2026-12-23T00:15:13.1183331Z includeif.gitdir:/github/workspace/.git.path
+2026-12-23T00:15:13.1183820Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-23T00:15:13.1190961Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/bevy/bevy/.git.path
+2026-12-23T00:15:13.1212505Z /home/runner/work/_temp/git-credentials-7ce7d6bb-40ad-413e-ad6e-13d550734da3.config
+2026-12-23T00:15:13.1225952Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/bevy/bevy/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-7ce7d6bb\-40ad\-413e\-ad6e\-13d550734da3\.config
+2026-12-23T00:15:13.1261807Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/bevy/bevy/.git/worktrees/*.path
+2026-12-23T00:15:13.1283893Z /home/runner/work/_temp/git-credentials-7ce7d6bb-40ad-413e-ad6e-13d550734da3.config
+2026-12-23T00:15:13.1291156Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/bevy/bevy/.git/worktrees/*.path \/home\/runner\/work\/_temp\/git\-credentials\-7ce7d6bb\-40ad\-413e\-ad6e\-13d550734da3\.config
+2026-12-23T00:15:13.1321429Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+2026-12-23T00:15:13.1342258Z /github/runner_temp/git-credentials-7ce7d6bb-40ad-413e-ad6e-13d550734da3.config
+2026-12-23T00:15:13.1350507Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-7ce7d6bb\-40ad\-413e\-ad6e\-13d550734da3\.config
+2026-12-23T00:15:13.1379429Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-23T00:15:13.1399611Z /github/runner_temp/git-credentials-7ce7d6bb-40ad-413e-ad6e-13d550734da3.config
+2026-12-23T00:15:13.1406417Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-7ce7d6bb\-40ad\-413e\-ad6e\-13d550734da3\.config
+2026-12-23T00:15:13.1436330Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-23T00:15:13.1673547Z Removing credentials config '/home/runner/work/_temp/git-credentials-7ce7d6bb-40ad-413e-ad6e-13d550734da3.config'
+2026-12-23T00:15:13.1682506Z ##[endgroup]
+2026-12-23T00:15:13.1851159Z ##[group]Run super-linter/super-linter/slim@2da136927bd4a73596db63044b504547c62cb854
+2026-12-23T00:15:13.1851522Z env:
+2026-12-23T00:15:13.1851693Z   CARGO_TERM_COLOR: always
+2026-12-23T00:15:13.1851889Z   CARGO_INCREMENTAL: 0
+2026-12-23T00:15:13.1852074Z   CARGO_PROFILE_TEST_DEBUG: 0
+2026-12-23T00:15:13.1852275Z   CARGO_PROFILE_DEV_DEBUG: 0
+2026-12-23T00:15:13.1852499Z   RUSTFLAGS: -C debuginfo=0 -D warnings
+2026-12-23T00:15:13.1852717Z   MULTI_STATUS: false
+2026-12-23T00:15:13.1852898Z   VALIDATE_ALL_CODEBASE: false
+2026-12-23T00:15:13.1853093Z   VALIDATE_MARKDOWN: true
+2026-12-23T00:15:13.1853278Z   DEFAULT_BRANCH: main
+2026-12-23T00:15:13.1853486Z   ENABLE_GITHUB_PULL_REQUEST_SUMMARY_COMMENT: false
+2026-12-23T00:15:13.1853719Z ##[endgroup]
+2026-12-23T00:15:13.1930485Z ##[command]/usr/bin/docker run --name ghcriosuperlintersuperlinterslimv900_c74870 --label 4c7dc5 --workdir /github/workspace --rm -e "CARGO_TERM_COLOR" -e "CARGO_INCREMENTAL" -e "CARGO_PROFILE_TEST_DEBUG" -e "CARGO_PROFILE_DEV_DEBUG" -e "RUSTFLAGS" -e "MULTI_STATUS" -e "VALIDATE_ALL_CODEBASE" -e "VALIDATE_MARKDOWN" -e "DEFAULT_BRANCH" -e "ENABLE_GITHUB_PULL_REQUEST_SUMMARY_COMMENT" -e "HOME" -e "GITHUB_JOB" -e "GITHUB_REF" -e "GITHUB_SHA" -e "GITHUB_REPOSITORY" -e "GITHUB_REPOSITORY_OWNER" -e "GITHUB_REPOSITORY_OWNER_ID" -e "GITHUB_RUN_ID" -e "GITHUB_RUN_NUMBER" -e "GITHUB_RETENTION_DAYS" -e "GITHUB_RUN_ATTEMPT" -e "GITHUB_ACTOR_ID" -e "GITHUB_ACTOR" -e "GITHUB_WORKFLOW" -e "GITHUB_HEAD_REF" -e "GITHUB_BASE_REF" -e "GITHUB_EVENT_NAME" -e "GITHUB_SERVER_URL" -e "GITHUB_API_URL" -e "GITHUB_GRAPHQL_URL" -e "GITHUB_REF_NAME" -e "GITHUB_REF_PROTECTED" -e "GITHUB_REF_TYPE" -e "GITHUB_WORKFLOW_REF" -e "GITHUB_WORKFLOW_SHA" -e "GITHUB_REPOSITORY_ID" -e "GITHUB_TRIGGERING_ACTOR" -e "GITHUB_WORKSPACE" -e "GITHUB_ACTION" -e "GITHUB_EVENT_PATH" -e "GITHUB_ACTION_REPOSITORY" -e "GITHUB_ACTION_REF" -e "GITHUB_PATH" -e "GITHUB_ENV" -e "GITHUB_STEP_SUMMARY" -e "GITHUB_STATE" -e "GITHUB_OUTPUT" -e "GITHUB_ARTIFACTS" -e "GITHUB_ARTIFACTS_LIST" -e "RUNNER_OS" -e "RUNNER_ARCH" -e "RUNNER_NAME" -e "RUNNER_ENVIRONMENT" -e "RUNNER_TOOL_CACHE" -e "RUNNER_TEMP" -e "RUNNER_WORKSPACE" -e "ACTIONS_RUNTIME_URL" -e "ACTIONS_RUNTIME_TOKEN" -e "ACTIONS_CACHE_URL" -e "ACTIONS_RESULTS_URL" -e "ACTIONS_CACHE_MODE" -e "ACTIONS_ORCHESTRATION_ID" -e GITHUB_ACTIONS=true -e CI=true -v "/var/run/docker.sock":"/var/run/docker.sock" -v "/home/runner/work/_temp":"/github/runner_temp" -v "/home/runner/work/_temp/_github_home":"/github/home" -v "/home/runner/work/_temp/_github_workflow":"/github/workflow" -v "/home/runner/work/_temp/_runner_file_commands":"/github/file_commands" -v "/home/runner/work/bevy/bevy":"/github/workspace" ghcr.io/super-linter/super-linter:slim-v9.0.0
+2026-12-23T00:15:19.0222442Z ##[group]Super-Linter initialization
+2026-12-23T00:15:19.1702732Z 2026-12-23 00:15:19 [INFO]   --------------------------------------------------------------------------------
+2026-12-23T00:15:19.1703110Z 
+2026-12-23T00:15:19.1703240Z                               /@@#///////@@/(@//@%/(@.@(       @@
+2026-12-23T00:15:19.1703519Z                           @@//////////////////////////////#*  @@@
+2026-12-23T00:15:19.1703774Z                         @////@//(///////////@@@@@///@//@/@**//@@(
+2026-12-23T00:15:19.1704011Z                       @///////@///////////////@@@@    (           @,
+2026-12-23T00:15:19.1704262Z                      @/(&/@////////////////////                     @
+2026-12-23T00:15:19.1704508Z                     @////////////////////////@@                      @
+2026-12-23T00:15:19.1704997Z                   @%////////(//////////%/////&@            @@       *,@           ______________
+2026-12-23T00:15:19.1705315Z              @@@@@/@/#/////(&//////////////////                       .@         /              \
+2026-12-23T00:15:19.1705631Z         *@@@@@.    .%///(//@//////////////////&.   .@@,                 @%      / Don't mind me  \
+2026-12-23T00:15:19.1706372Z       @@%           .&@&&/@.@//&/////(//////////    @@@@@@@@@         .. &@    / I'm just looking \
+2026-12-23T00:15:19.1706849Z     @@%               @@@@@   @&/////////////////#   @/       V  @@/ ,@@@ @   <  for some trash... |
+2026-12-23T00:15:19.1707171Z @@@%                   @@@@        .%@@@@//////#@ @   @@         @     .,.     \__________________/
+2026-12-23T00:15:19.1707445Z                                           @@@/@(  (@@@@% @/\      %
+2026-12-23T00:15:19.1707677Z                                            @@@@(    .     .@@/\   #
+2026-12-23T00:15:19.1707904Z                                              @                  %@%
+2026-12-23T00:15:19.1708057Z 
+2026-12-23T00:15:19.1708190Z --------------------------------------------------------------------------------
+2026-12-23T00:15:19.1730470Z 2026-12-23 00:15:19 [INFO]   ---------------------------------------------
+2026-12-23T00:15:19.1759990Z 2026-12-23 00:15:19 [INFO]    Super-linter
+2026-12-23T00:15:19.1789298Z 2026-12-23 00:15:19 [INFO]    - Image Creation Date: 2026-10-01T14:41:32Z
+2026-12-23T00:15:19.1818893Z 2026-12-23 00:15:19 [INFO]    - Image Revision: 2da136927bd4a73596db63044b504547c62cb854
+2026-12-23T00:15:19.1850199Z 2026-12-23 00:15:19 [INFO]    - Image Version: 9.0.0
+2026-12-23T00:15:19.1880572Z 2026-12-23 00:15:19 [INFO]   ---------------------------------------------
+2026-12-23T00:15:19.1910563Z 2026-12-23 00:15:19 [INFO]   ---------------------------------------------
+2026-12-23T00:15:19.1940340Z 2026-12-23 00:15:19 [INFO]    Super-Linter source code can be found at:
+2026-12-23T00:15:19.1970226Z 2026-12-23 00:15:19 [INFO]    - https://github.com/super-linter/super-linter
+2026-12-23T00:15:19.1998595Z 2026-12-23 00:15:19 [INFO]   ---------------------------------------------
+2026-12-23T00:15:19.2027680Z 2026-12-23 00:15:19 [INFO]   - Validating changed files in code base...
+2026-12-23T00:15:19.2479610Z 2026-12-23 00:15:19 [INFO]   This version of Super-linter includes the following tools:
+2026-12-23T00:15:19.2480237Z [ANSIBLE] ansible-lint: 26.8.0
+2026-12-23T00:15:19.2480554Z [BASH] shellcheck: 0.11.0
+2026-12-23T00:15:19.2480840Z [BASH_EXEC] bash-exec: Version command not supported
+2026-12-23T00:15:19.2481105Z [BIOME_FORMAT] biome: 2.5.14
+2026-12-23T00:15:19.2481308Z [BIOME_LINT] biome: 2.5.14
+2026-12-23T00:15:19.2481512Z [CHECKOV] checkov: 3.3.19
+2026-12-23T00:15:19.2481713Z [CLANG_FORMAT] clang-format: 22.1.3
+2026-12-23T00:15:19.2481945Z [CLOJURE] clj-kondo: v2026.08.04
+2026-12-23T00:15:19.2482164Z [CLOUDFORMATION] cfn-lint: 1.56.3
+2026-12-23T00:15:19.2482379Z [COFFEESCRIPT] coffeelint: 5.2.11
+2026-12-23T00:15:19.2482582Z [CPP] cpplint: 2.0.2
+2026-12-23T00:15:19.2482765Z [CSS] stylelint: 17.15.0
+2026-12-23T00:15:19.2482967Z [CSS_PRETTIER] prettier: 3.9.8
+2026-12-23T00:15:19.2483166Z [DART] dart: 3.13.4
+2026-12-23T00:15:19.2483354Z [DOCKERFILE_HADOLINT] hadolint: 2.15.1
+2026-12-23T00:15:19.2483601Z [EDITORCONFIG] editorconfig-checker: v4.0.2
+2026-12-23T00:15:19.2507258Z [ENV] dotenv-linter: 4.0.0
+2026-12-23T00:15:19.2507527Z [GITHUB_ACTIONS] actionlint: 1.7.12
+2026-12-23T00:15:19.2507785Z [GITHUB_ACTIONS_ZIZMOR] zizmor: 1.30.1
+2026-12-23T00:15:19.2508029Z [GITLEAKS] gitleaks: v8.30.1
+2026-12-23T00:15:19.2508281Z [GIT_COMMITLINT] commitlint: @commitlint/cli@21.2.3
+2026-12-23T00:15:19.2508602Z [GIT_MERGE_CONFLICT_MARKERS] git-merge-conflict-markers: 1.0.0
+2026-12-23T00:15:19.2508915Z [GOOGLE_JAVA_FORMAT] google-java-format: 1.36.1
+2026-12-23T00:15:19.2509162Z [GO] golangci-lint: 2.13.2
+2026-12-23T00:15:19.2509369Z [GO_MODULES] golangci-lint: 2.13.2
+2026-12-23T00:15:19.2509596Z [GO_RELEASER] goreleaser: 2.18.2
+2026-12-23T00:15:19.2509831Z [GRAPHQL_PRETTIER] prettier: 3.9.8
+2026-12-23T00:15:19.2510052Z [GROOVY] npm-groovy-lint: 18.0.0
+2026-12-23T00:15:19.2510258Z [HTML] htmlhint: 1.9.2
+2026-12-23T00:15:19.2510454Z [HTML_PRETTIER] prettier: 3.9.8
+2026-12-23T00:15:19.2510671Z [JAVASCRIPT_ES] eslint: v9.39.4
+2026-12-23T00:15:19.2510899Z [JAVASCRIPT_PRETTIER] prettier: 3.9.8
+2026-12-23T00:15:19.2511130Z [JAVA] checkstyle: 14.1.0
+2026-12-23T00:15:19.2511324Z [JSCPD] jscpd: 5.3.0
+2026-12-23T00:15:19.2511512Z [JSONC] eslint: v9.39.4
+2026-12-23T00:15:19.2512056Z [JSONC_PRETTIER] prettier: 3.9.8
+2026-12-23T00:15:19.2512261Z [JSON] eslint: v9.39.4
+2026-12-23T00:15:19.2512464Z [JSON_PRETTIER] prettier: 3.9.8
+2026-12-23T00:15:19.2512662Z [JSX] eslint: v9.39.4
+2026-12-23T00:15:19.2512850Z [JSX_PRETTIER] prettier: 3.9.8
+2026-12-23T00:15:19.2513050Z [KOTLIN] ktlint: 1.8.0
+2026-12-23T00:15:19.2513251Z [KUBERNETES_KUBECONFORM] kubeconform: v0.8.0
+2026-12-23T00:15:19.2513488Z [LATEX] chktex: v1.7.10
+2026-12-23T00:15:19.2513672Z [LUA] lua: 5.4.8
+2026-12-23T00:15:19.2513851Z [MARKDOWN] markdownlint: 0.49.1
+2026-12-23T00:15:19.2514060Z [MARKDOWN_PRETTIER] prettier: 3.9.8
+2026-12-23T00:15:19.2514284Z [NATURAL_LANGUAGE] textlint: v15.8.0
+2026-12-23T00:15:19.2514504Z [OPENAPI] spectral: 6.16.3
+2026-12-23T00:15:19.2515013Z [PERL] perl: (v5.42.2)
+2026-12-23T00:15:19.2515205Z [PHP_BUILTIN] php: 8.5.11
+2026-12-23T00:15:19.2515400Z [PHP_PHPCS] phpcs: 4.0.4
+2026-12-23T00:15:19.2515598Z [PHP_PHPSTAN] phpstan: 2.2.16
+2026-12-23T00:15:19.2515872Z [PHP_PSALM] psalm: 6.18.1@79465b8dc674127f442ae31ea114c11bc4dd7ed6
+2026-12-23T00:15:19.2516168Z [PRE_COMMIT] pre-commit: 4.6.2
+2026-12-23T00:15:19.2516382Z [PROTOBUF] protolint: 0.57.0(6da4902)
+2026-12-23T00:15:19.2516600Z [PYTHON_BLACK] black: 26.5.1
+2026-12-23T00:15:19.2516800Z [PYTHON_FLAKE8] flake8: 7.3.0
+2026-12-23T00:15:19.2517002Z [PYTHON_ISORT] isort: 9.0.1
+2026-12-23T00:15:19.2517200Z [PYTHON_MYPY] mypy: 2.3.1
+2026-12-23T00:15:19.2517400Z [PYTHON_PYLINT] pylint: 4.0.8
+2026-12-23T00:15:19.2517597Z [PYTHON_RUFF] ruff: 0.16.8
+2026-12-23T00:15:19.2517791Z [PYTHON_RUFF_FORMAT] ruff: 0.16.8
+2026-12-23T00:15:19.2518027Z [RENOVATE] renovate-config-validator: 44.114.1
+2026-12-23T00:15:19.2518266Z [RUBY] rubocop: 1.91.0
+2026-12-23T00:15:19.2518439Z [R] R: 4.6.0
+2026-12-23T00:15:19.2518609Z [SCALAFMT] scalafmt: 3.11.5
+2026-12-23T00:15:19.2518803Z [SHELL_SHFMT] shfmt: v3.14.1
+2026-12-23T00:15:19.2519005Z [SNAKEMAKE_LINT] snakemake: 9.27.0
+2026-12-23T00:15:19.2519227Z [SNAKEMAKE_SNAKEFMT] snakefmt: 2.0.3
+2026-12-23T00:15:19.2519456Z [SPELL_CODESPELL] codespell: 2.4.3
+2026-12-23T00:15:19.2519675Z [SQLFLUFF] sqlfluff: 4.3.0
+2026-12-23T00:15:19.2519873Z [STATES] asl-validator: 4.0.0
+2026-12-23T00:15:19.2520073Z [TERRAFORM_FMT] terraform: 1.16.3
+2026-12-23T00:15:19.2520281Z [TERRAFORM_TFLINT] tflint: 0.64.0
+2026-12-23T00:15:19.2520488Z [TERRAGRUNT] terragrunt: v1.1.4
+2026-12-23T00:15:19.2520699Z [TRIVY] trivy: 0.74.0
+2026-12-23T00:15:19.2520883Z [TSX] eslint: v9.39.4
+2026-12-23T00:15:19.2521078Z [TYPESCRIPT_ES] eslint: v9.39.4
+2026-12-23T00:15:19.2521300Z [TYPESCRIPT_PRETTIER] prettier: 3.9.8
+2026-12-23T00:15:19.2521512Z [VUE] eslint: v9.39.4
+2026-12-23T00:15:19.2521694Z [VUE_PRETTIER] prettier: 3.9.8
+2026-12-23T00:15:19.2521895Z [XML] xmllint: 21309
+2026-12-23T00:15:19.2522074Z [YAML] yamllint: 1.38.0
+2026-12-23T00:15:19.2522265Z [YAML_PRETTIER] prettier: 3.9.8
+2026-12-23T00:15:19.2863842Z 2026-12-23 00:15:19 [INFO]   The default branch for this repository is set to: main
+2026-12-23T00:15:19.2969517Z 2026-12-23 00:15:19 [INFO]   The main branch doesn't exist in /github/workspace
+2026-12-23T00:15:19.3132615Z 2026-12-23 00:15:19 [INFO]   main doesn't exist, however origin/main exists. Setting DEFAULT_BRANCH to: origin/main
+2026-12-23T00:15:19.3219214Z 2026-12-23 00:15:19 [INFO]   Successfully found GITHUB_EVENT_PATH: /github/workflow/event.json]
+2026-12-23T00:15:19.3361195Z 2026-12-23 00:15:19 [INFO]   Successfully found GITHUB_SHA: 6503cc8b97501c7a379cb1f7406c6391c13abf20
+2026-12-23T00:15:19.5718352Z 2026-12-23 00:15:19 [WARN]   ENABLE_GITHUB_ACTIONS_STEP_SUMMARY is set to true, ENABLE_GITHUB_PULL_REQUEST_SUMMARY_COMMENT is set to false, but SAVE_SUPER_LINTER_SUMMARY is set to false. Set SAVE_SUPER_LINTER_SUMMARY to true if you set ENABLE_GITHUB_ACTIONS_STEP_SUMMARY or ENABLE_GITHUB_PULL_REQUEST_SUMMARY_COMMENT to true.
+2026-12-23T00:15:19.5908711Z 2026-12-23 00:15:19 [INFO]   --------------------------------------------
+2026-12-23T00:15:19.5937332Z 2026-12-23 00:15:19 [INFO]   Validating the configuration
+2026-12-23T00:15:20.6147969Z .git
+2026-12-23T00:15:21.3729659Z 2026-12-23 00:15:21 [INFO]   User-provided configuration file (/github/workspace/.github/linters/.markdown-lint.yml) exists
+2026-12-23T00:15:22.9521691Z 2026-12-23 00:15:22 [INFO]   Building the list of files and directories to check
+2026-12-23T00:15:23.3473601Z 2026-12-23 00:15:23 [INFO]   Successfully gathered list of files...
+2026-12-23T00:15:23.3635054Z ##[endgroup]
+2026-12-23T00:15:24.6150099Z 2026-12-23 00:15:24 [INFO]   ----------------------------------------------
+2026-12-23T00:15:24.6182254Z 2026-12-23 00:15:24 [INFO]   ----------------------------------------------
+2026-12-23T00:15:24.9059251Z ##[group]MARKDOWN
+2026-12-23T00:15:24.9124246Z 2026-12-23 00:15:24 [ERROR]   Errors found in MARKDOWN
+2026-12-23T00:15:24.9163588Z 2026-12-23 00:15:24 [ERROR]   Stderr contents for MARKDOWN:
+2026-12-23T00:15:24.9164012Z ------
+2026-12-23T00:15:24.9165179Z /github/workspace/_release-content/release-notes/ui_layout_extraction_and_retained_rendering.md:15:5 error MD060/table-column-style Table column style [Table pipe is missing space to the left for style "compact"]
+2026-12-23T00:15:24.9166933Z /github/workspace/_release-content/release-notes/ui_layout_extraction_and_retained_rendering.md:15:9 error MD060/table-column-style Table column style [Table pipe is missing space to the left for style "compact"]
+2026-12-23T00:15:24.9167980Z /github/workspace/_release-content/release-notes/ui_layout_extraction_and_retained_rendering.md:15:13 error MD060/table-column-style Table column style [Table pipe is missing space to the left for style "compact"]
+2026-12-23T00:15:24.9169138Z /github/workspace/_release-content/release-notes/ui_layout_extraction_and_retained_rendering.md:15:17 error MD060/table-column-style Table column style [Table pipe is missing space to the left for style "compact"]
+2026-12-23T00:15:24.9170190Z /github/workspace/_release-content/release-notes/ui_layout_extraction_and_retained_rendering.md:15:21 error MD060/table-column-style Table column style [Table pipe is missing space to the left for style "compact"]
+2026-12-23T00:15:24.9171249Z /github/workspace/_release-content/release-notes/ui_layout_extraction_and_retained_rendering.md:15:1 error MD060/table-column-style Table column style [Table pipe is missing space to the right for style "compact"]
+2026-12-23T00:15:24.9172312Z /github/workspace/_release-content/release-notes/ui_layout_extraction_and_retained_rendering.md:15:5 error MD060/table-column-style Table column style [Table pipe is missing space to the right for style "compact"]
+2026-12-23T00:15:24.9173332Z /github/workspace/_release-content/release-notes/ui_layout_extraction_and_retained_rendering.md:15:9 error MD060/table-column-style Table column style [Table pipe is missing space to the right for style "compact"]
+2026-12-23T00:15:24.9174354Z /github/workspace/_release-content/release-notes/ui_layout_extraction_and_retained_rendering.md:15:13 error MD060/table-column-style Table column style [Table pipe is missing space to the right for style "compact"]
+2026-12-23T00:15:24.9175644Z /github/workspace/_release-content/release-notes/ui_layout_extraction_and_retained_rendering.md:15:17 error MD060/table-column-style Table column style [Table pipe is missing space to the right for style "compact"]
+2026-12-23T00:15:24.9176288Z ------
+2026-12-23T00:15:24.9232529Z ##[endgroup]
+2026-12-23T00:15:25.1709868Z 2026-12-23 00:15:25 [ERROR]   Super-linter detected linting errors
+2026-12-23T00:15:25.6016450Z Post job cleanup.
+2026-12-23T00:15:25.6709302Z [command]/usr/bin/git version
+2026-12-23T00:15:25.6744177Z git version 2.56.1
+2026-12-23T00:15:25.6770593Z Temporarily overriding HOME='/home/runner/work/_temp/78744c9e-f475-4b76-84b3-8683ea8f2da0' before making global git config changes
+2026-12-23T00:15:25.6771536Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-23T00:15:25.6774022Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/bevy/bevy
+2026-12-23T00:15:25.6803093Z Removing SSH command configuration
+2026-12-23T00:15:25.6807875Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-23T00:15:25.6836741Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-23T00:15:25.7070686Z Removing HTTP extra header
+2026-12-23T00:15:25.7075249Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-23T00:15:25.7108905Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-23T00:15:25.7349504Z Removing includeIf entries pointing to credentials config files
+2026-12-23T00:15:25.7357388Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-23T00:15:25.7419483Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-23T00:15:25.7795690Z Cleaning up orphan processes

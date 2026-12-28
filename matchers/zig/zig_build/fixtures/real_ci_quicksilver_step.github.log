@@ -1,0 +1,189 @@
+﻿2026-12-25T00:01:05.3431963Z Current runner version: '2.338.2'
+2026-12-25T00:01:05.3448365Z ##[group]Runner Image Provisioner
+2026-12-25T00:01:05.3449062Z Hosted Compute Agent
+2026-12-25T00:01:05.3449459Z Version: 20261111.635
+2026-12-25T00:01:05.3449943Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-25T00:01:05.3450461Z Build Date: 2026-11-11T01:49:01Z
+2026-12-25T00:01:05.3450968Z Worker ID: {0e943be4-802c-47e4-91dd-d15999ed82ba}
+2026-12-25T00:01:05.3451475Z Region: us-west-2
+2026-12-25T00:01:18.4750374Z ##[group]Run test "$(zig version)" = 0.17.1
+2026-12-25T00:01:18.4750795Z [36;1mtest "$(zig version)" = 0.17.1[0m
+2026-12-25T00:01:18.4751144Z [36;1mscripts/ci/run-test scripts/check-license.sh[0m
+2026-12-25T00:01:18.4751505Z [36;1mif grep -rn "@cImport(" src/ packages/ build.zig; then[0m
+2026-12-25T00:01:18.4751875Z [36;1m  echo "ERROR: @cImport is forbidden in Zig 0.17.1"[0m
+2026-12-25T00:01:18.4752167Z [36;1m  exit 1[0m
+2026-12-25T00:01:18.4752407Z [36;1mfi[0m
+2026-12-25T00:01:18.4753189Z [36;1mscripts/ci/run-test scripts/check-workflow-pipefail.rb[0m
+2026-12-25T00:01:18.4753587Z [36;1mscripts/ci/run-test scripts/test-check-kernel-owners.py[0m
+2026-12-25T00:01:18.4753983Z [36;1mscripts/ci/run-test scripts/check-kernel-owners.py[0m
+2026-12-25T00:01:18.4754381Z [36;1mscripts/ci/run-test scripts/test-check-mlx-stock-metal.py[0m
+2026-12-25T00:01:18.4754801Z [36;1mscripts/ci/run-test scripts/check-mlx-stock-metal.py[0m
+2026-12-25T00:01:18.4755271Z [36;1mscripts/ci/run-test --isolated scripts/ci/test-gpu-nax-trigger.py -v[0m
+2026-12-25T00:01:18.4755753Z [36;1mscripts/ci/run-test --isolated scripts/ci/test-package-graph-trigger.py -v[0m
+2026-12-25T00:01:18.4756228Z [36;1mscripts/ci/run-test --isolated scripts/ci/test-ci-path-router.py -v[0m
+2026-12-25T00:02:52.9326048Z selftest stock_ref bad issue: caught: parity-stock-reference.tsv: expected a new id, issue #N, one sha256 and host:<ref>: 'mlx_add\t1471\t78c4be909055ea6530feaa764e654a65f5bbcc428eea12bc2c7d70291c962b39\thost:x'
+2026-12-25T00:02:52.9327118Z selftest stock_ref non-host ref: caught: parity-stock-reference.tsv: expected a new id, issue #N, one sha256 and host:<ref>: 'mlx_add\t#1471\t78c4be909055ea6530feaa764e654a65f5bbcc428eea12bc2c7d70291c962b39\tm5:stock'
+2026-12-25T00:02:52.9328146Z selftest stock_ref empty host ref: caught: parity-stock-reference.tsv: expected a new id, issue #N, one sha256 and host:<ref>: 'mlx_add\t#1471\t78c4be909055ea6530feaa764e654a65f5bbcc428eea12bc2c7d70291c962b39\thost:'
+2026-12-25T00:02:52.9328916Z selftest stock_ref unknown id: caught: parity-stock-reference.tsv: ids not in the table: ['no.such.row']
+2026-12-25T00:02:52.9329769Z selftest stock_ref duplicate id: caught: parity-stock-reference.tsv: expected a new id, issue #N, one sha256 and host:<ref>: 'mlx_add\t#1471\t78c4be909055ea6530feaa764e654a65f5bbcc428eea12bc2c7d70291c962b39\thost:x'
+2026-12-25T00:02:52.9331246Z selftest stock_ref overlap: caught: parity-stock-reference.tsv: ids overlap known-red: ['mlx_add']
+2026-12-25T00:02:52.9331832Z selftest unknown scope row: caught: scoped parity: unknown --scope-rows ids: ['nonexistent.row.id']
+2026-12-25T00:02:52.9332433Z selftest unknown scope export: caught: scoped parity: unknown --scope-exports symbols: ['mlx_not_a_real_export']
+2026-12-25T00:02:52.9333145Z selftest smoke symlink: caught: link.tsv: must be a regular file, not a symlink or missing
+2026-12-25T00:02:52.9333616Z selftest smoke bad header: caught: hdr.tsv: the header must be: id
+2026-12-25T00:02:52.9334124Z selftest smoke duplicate: caught: dup.tsv: duplicate smoke row id: mlx_add
+2026-12-25T00:02:52.9334597Z selftest smoke unknown id: caught: unk.tsv: smoke row id not in parity cases: no.such.row
+2026-12-25T00:02:52.9335034Z selftest scoped mode: pass (81 smoke rows, 157 rows for mlx_softmax_axis)
+2026-12-25T00:02:53.1274104Z PASS C04a current .github/ tree passes pipefail check (workflow-pipefail check: 8 workflow(s) compliant under /home/runner/work/quicksilver/quicksilver/.github)
+2026-12-25T00:02:53.1976352Z PASS C04b missing defaults.run.shell rejected
+2026-12-25T00:02:53.2678861Z PASS C04c step shell override without pipefail rejected
+2026-12-25T00:02:53.3376727Z PASS C04d job shell override without pipefail rejected
+2026-12-25T00:02:53.4079694Z PASS C04i step-level local uses rejected
+2026-12-25T00:02:53.4780310Z PASS C04j +o pipefail negation rejected
+2026-12-25T00:02:53.5477219Z PASS C04k +e negation rejected
+2026-12-25T00:02:53.6183509Z PASS C04l shell string differing from the allowlist rejected
+2026-12-25T00:02:53.6891771Z PASS C04m local uses outside .github/ rejected
+2026-12-25T00:02:53.7604099Z PASS C04n local uses .. traversal out of .github/ rejected
+2026-12-25T00:02:53.8294475Z PASS C04o nested .. traversal out of .github/ rejected
+2026-12-25T00:02:53.9052650Z PASS C04p job-level reusable workflow and allowlisted actions pass (workflow-pipefail check: 2 workflow(s) compliant under /tmp/vl-d-c04.YkQ4CO/good-reusable)
+2026-12-25T00:02:53.9760178Z PASS C04p2 unpinned actions/cache@v6 tag rejected
+2026-12-25T00:02:54.0459514Z PASS T1 expression defaults.run fails
+2026-12-25T00:02:54.1154228Z PASS T2 expression mapping key fails
+2026-12-25T00:02:54.1852929Z PASS T3 non-mapping job fails
+2026-12-25T00:02:54.2540966Z PASS T4 non-mapping step fails
+2026-12-25T00:02:54.3224822Z PASS T5 non-list steps fails
+2026-12-25T00:02:54.3925409Z PASS T6 extra key in defaults.run fails
+2026-12-25T00:02:54.4623244Z PASS T7 actions/github-script fails
+2026-12-25T00:02:54.5332458Z PASS T8 non-string uses fails
+2026-12-25T00:02:54.5989683Z PASS T9 symlinked .github argument fails
+2026-12-25T00:02:54.6638803Z PASS T10 symlinked workflows directory fails
+2026-12-25T00:02:54.7332414Z PASS T11 workflow subfolder entry fails
+2026-12-25T00:02:54.8034729Z PASS T12 non-yaml file in workflows fails
+2026-12-25T00:02:54.8681806Z PASS T13 symlinked workflow file fails
+2026-12-25T00:02:54.9384671Z PASS T14 dot-directory local action fails
+2026-12-25T00:02:55.0095302Z PASS R01 dir symlink action refused
+2026-12-25T00:02:55.0801729Z PASS R02 hidden action folder refused
+2026-12-25T00:02:55.1508891Z PASS R03 runs.using case composite refused
+2026-12-25T00:02:55.2216299Z PASS R05 generated local action refused
+2026-12-25T00:02:55.2928147Z PASS R06 matrix-expanded job shell refused
+2026-12-25T00:02:55.3640247Z PASS R07 repo path shell refused
+2026-12-25T00:02:55.4349315Z PASS R08 remote self-repo ref refused
+2026-12-25T00:02:55.5064598Z PASS R09 local docker action refused
+2026-12-25T00:02:55.5778192Z PASS R10 nested composite through dir symlink refused
+2026-12-25T00:02:55.6481262Z PASS R11 composite shell from input refused
+2026-12-25T00:02:55.7248307Z PASS R12 hidden workflow file checked
+2026-12-25T00:02:55.7962809Z PASS R13 absolute dir symlink action refused
+2026-12-25T00:02:55.8684025Z PASS R14 symlinked actions folder refused
+2026-12-25T00:02:55.9389898Z PASS R15 self-repository ref refused
+2026-12-25T00:02:56.0102090Z PASS N1 shell -c trick refused
+2026-12-25T00:02:56.0808463Z PASS N2 docker:// step refused
+2026-12-25T00:02:56.1514796Z PASS T15 shell on a step without run fails
+2026-12-25T00:02:56.2258225Z PASS T16 uses with extra characters after the sha fails (long)
+2026-12-25T00:02:56.2950607Z PASS T16 uses with extra characters after the sha fails (suffix)
+2026-12-25T00:02:56.3644388Z PASS T16 uses with newline after the sha fails
+2026-12-25T00:02:59.6877456Z PASS E1 48 step/job/workflow shell combinations (19 pass, 29 fail)
+2026-12-25T00:02:59.7577366Z PASS P1 job defaults.run without shell fails
+2026-12-25T00:02:59.8285612Z PASS P2 multi-document workflow fails
+2026-12-25T00:02:59.8976334Z PASS P2 empty workflow file fails
+2026-12-25T00:02:59.9679504Z PASS P4 empty job shell fails
+2026-12-25T00:03:00.0372193Z PASS P5 empty step shell fails
+2026-12-25T00:03:00.1057857Z PASS P6 empty workflow defaults fails
+2026-12-25T00:03:00.1105489Z PASS C04e old bash -e + head -n 5 masks qpk panic (bug reproduced)
+2026-12-25T00:03:00.1123929Z PASS C04f new snippet rejects panicking qpk
+2026-12-25T00:03:00.1141796Z PASS C04g new snippet rejects empty stdout
+2026-12-25T00:03:00.1196341Z PASS C04h new snippet passes 100-line stdout with 0 SIGPIPE
+2026-12-25T00:03:00.1961451Z PASS P5a unadmitted macOS fallback label macos-15 refused by workflow checker
+2026-12-25T00:03:00.2720099Z PASS P5b admitted macOS fallback label xcode-27 passes workflow checker (workflow-pipefail check: 2 workflow(s) compliant under /tmp/vl-d-c04.YkQ4CO/p5-admitted)
+2026-12-25T00:03:00.3494879Z PASS P5c expression-only lanes refused by workflow checker
+2026-12-25T00:03:00.4257080Z PASS P5d expression in lane profile refused by workflow checker
+2026-12-25T00:03:00.5012961Z PASS P5e missing with block on darkbloom-route caller refused
+2026-12-25T00:03:00.5775171Z PASS P5e2 non-string lanes value refused by workflow checker
+2026-12-25T00:03:00.6536721Z PASS P5f unknown lane profile refused by workflow checker
+2026-12-25T00:03:00.7298950Z PASS P5f2 comment line in lanes refused (mirrors route parser)
+2026-12-25T00:03:00.8065105Z PASS P5f3 2-field lane line without fallback label refused
+2026-12-25T00:03:00.8833437Z PASS P5g second lane with unadmitted fallback refused (kills first-line-only mutant)
+2026-12-25T00:03:00.9594833Z PASS P5h1 lane with count and placement fields passes when token 3 is admitted (workflow-pipefail check: 2 workflow(s) compliant under /tmp/vl-d-c04.YkQ4CO/p5-count-placement-ok)
+2026-12-25T00:03:01.0361963Z PASS P5h2 lane with count and placement fields refuses unadmitted token 3
+2026-12-25T00:03:01.1098691Z PASS P5i Linux runner-label row cannot admit a macOS lane
+2026-12-25T00:03:01.1812143Z PASS C05a .zig-cache refused in actions/cache
+2026-12-25T00:03:01.2525402Z PASS C05b packages/fsopen/.zig-cache refused in actions/cache
+2026-12-25T00:03:01.3243760Z PASS C05c ~/.cache/zig/o refused in actions/cache
+2026-12-25T00:03:01.3969287Z PASS C05d ~/.cache/zig/o/ refused in actions/cache
+2026-12-25T00:03:01.4698105Z PASS C05e bare o/ refused in actions/cache
+2026-12-25T00:03:01.5421867Z PASS C05f whole ~/.cache/zig refused in actions/cache (must be .../p)
+2026-12-25T00:03:01.6151538Z PASS C05g whole ZIG_GLOBAL_CACHE_DIR refused in actions/cache
+2026-12-25T00:03:01.6864071Z PASS C05h ~/.cache/zig/* wildcard refused in actions/cache
+2026-12-25T00:03:01.7581240Z PASS C05i broad ~/.cache parent dir refused in actions/cache
+2026-12-25T00:03:01.8310499Z PASS C05i2 repo root '.' refused in actions/cache
+2026-12-25T00:03:01.9027636Z PASS C05j zig-out refused in actions/cache
+2026-12-25T00:03:01.9752959Z PASS C05k actions/cache without with.path refused
+2026-12-25T00:03:02.0480835Z PASS C05l1 github.workspace expression refused in actions/cache
+2026-12-25T00:03:02.1212423Z PASS C05l2 GITHUB_WORKSPACE var refused in actions/cache
+2026-12-25T00:03:02.1937489Z PASS C05l3 ./. refused in actions/cache
+2026-12-25T00:03:02.2656768Z PASS C05l4 ~/.cache/z* glob refused in actions/cache
+2026-12-25T00:03:02.3372706Z PASS C05l5 ~/.cache/* glob refused in actions/cache
+2026-12-25T00:03:02.4093223Z PASS C05l6 XDG_CACHE_HOME/zig var refused in actions/cache
+2026-12-25T00:03:02.4813901Z PASS C05l7 env.XDG_CACHE_HOME/zig expr refused in actions/cache
+2026-12-25T00:03:02.5539940Z PASS C05l8 step output not set from fetch-pinned --cache-dir refused
+2026-12-25T00:03:02.6261504Z PASS C05l9 reassigned fetch-pinned cache_dir var refused
+2026-12-25T00:03:02.6987463Z PASS C05m ~/.cache/zig/p refused in actions/cache (no Zig cache paths allowed)
+2026-12-25T00:03:02.7711685Z PASS C05_ok proven fetch-pinned output and quicktok paths pass (workflow-pipefail check: 1 workflow(s) compliant under /tmp/vl-d-c04.YkQ4CO/c05-downloads-and-quicktok/github)
+2026-12-25T00:03:02.8423330Z PASS Y01 unquoted on:/true: job ids refused by qsyaml N2
+2026-12-25T00:03:02.9127094Z PASS Y02 unquoted yes:/true: job ids refused by qsyaml N2
+2026-12-25T00:03:02.9835317Z PASS Y03 unquoted off:/false: job ids refused by qsyaml N2
+2026-12-25T00:03:03.0538495Z PASS Y04 unquoted no:/false: job ids refused by qsyaml N2
+2026-12-25T00:03:03.1234003Z PASS Y05 unquoted y:/true: job ids refused by qsyaml N2
+2026-12-25T00:03:03.1929316Z PASS Y06 unquoted n:/false: job ids refused by qsyaml N2
+2026-12-25T00:03:03.2637385Z PASS Y07 unquoted 1:/01: job ids refused by qsyaml N2
+2026-12-25T00:03:03.3349764Z PASS Y08 duplicate job key refused by qsyaml
+2026-12-25T00:03:03.4053796Z PASS Y09 unquoted on: with quoted "on": refused by qsyaml
+2026-12-25T00:03:03.4755776Z PASS Y09b double-quoted "on": and single-quoted 'on': refused as DuplicateKey
+2026-12-25T00:03:03.5454865Z PASS Y10 duplicate shell key inside step refused by qsyaml
+2026-12-25T00:03:03.6161022Z PASS Y11 YAML anchors and merge keys refused by qsyaml
+2026-12-25T00:03:03.6857200Z PASS Y11b unanchored YAML merge key refused by qsyaml
+2026-12-25T00:03:03.7561310Z PASS Y12 explicit YAML tags refused by qsyaml
+2026-12-25T00:03:03.8274368Z PASS Y13 non-scalar mapping key refused by qsyaml
+2026-12-25T00:03:03.8984150Z PASS Y14 compliant workflows with quoted on/true/off/false job ids pass (workflow-pipefail check: 1 workflow(s) compliant under /tmp/vl-d-c04.YkQ4CO/y445-safe-quoted-bool-ids)
+2026-12-25T00:03:03.9697817Z PASS Y14b quoted "on": unsafe job with quoted "true": safe job caught
+2026-12-25T00:03:03.9707458Z PASS Y15 check-workflow-pipefail.rb contains no Ruby YAML/Psych parser
+2026-12-25T00:03:04.0078601Z PASS QSA1 qpk-source-archive.sh --check-workflow passes on repo release-qpk.yml via qsyaml
+2026-12-25T00:03:04.0118626Z PASS QSA1b qpk-source-archive.sh --print-packages returned 7 packages
+2026-12-25T00:03:04.0218640Z PASS QSA2 qpk-source-archive.sh refuses unquoted on: via qsyaml-to-json
+2026-12-25T00:03:04.0550849Z PASS QSA3 qpk-source-archive.sh catches missing package path via qsyaml-to-json
+2026-12-25T00:03:04.0880779Z PASS QSA3b qpk-source-archive.sh catches missing scripts/qpk-paths.tsv
+2026-12-25T00:03:04.1209395Z PASS QSA4 qpk-source-archive.sh parses flow-sequence on.push.paths via qsyaml-to-json
+2026-12-25T00:03:04.1217877Z PASS QSA5 qpk-source-archive.sh contains no awk workflow parser
+2026-12-25T00:03:04.1917935Z PASS TP1 identical pull_request.paths and push.paths pass (order-independent) (workflow-pipefail check: 1 workflow(s) compliant under /tmp/vl-d-c04.YkQ4CO/tp-equal-paths)
+2026-12-25T00:03:04.2633460Z PASS TP2 pull_request.paths omitting push.paths entries fails closed
+2026-12-25T00:03:04.3347071Z PASS TP3 pull_request.paths with pattern missing from push.paths fails closed
+2026-12-25T00:03:04.4056781Z PASS TP4 asymmetric pull_request.paths vs push without paths fails closed
+2026-12-25T00:03:04.4764551Z PASS TP5 quicktok.yml allowlisted push-only build.zig/build.zig.zon passes (workflow-pipefail check: 1 workflow(s) compliant under /tmp/vl-d-c04.YkQ4CO/tp-quicktok-allowed)
+2026-12-25T00:03:04.5476376Z PASS TP5b quicktok.yml non-allowlisted push-only path fails closed
+2026-12-25T00:03:04.6179095Z PASS TP5c stale ALLOWED_PUSH_ONLY_PATHS entry fails closed
+2026-12-25T00:03:04.6876891Z PASS TP6 duplicate path pattern in pull_request.paths fails closed
+2026-12-25T00:03:04.6877331Z VL-D C04 checks: 127 passed, 0 failed
+2026-12-25T00:04:39.8794011Z src/gpu_tests/mlx_compat.zig:16536:21: TO-1: forbidden name 'mlx_array_new_data' outside owner [decl test:gpu: #1506 shapeless compile mean, var, flatten+cumsum, same-shape reshape, double_const]
+2026-12-25T00:04:39.8796143Z zigcheck
+2026-12-25T00:04:39.8800843Z +- run exe zigcheck failure
+2026-12-25T00:04:39.8801143Z error: process exited with code 1
+2026-12-25T00:04:39.8801487Z failed command: ./.zig-cache/o/6988864e154372034f7f3276c3d50dc4/zigcheck ./.
+2026-12-25T00:04:39.8801785Z 
+2026-12-25T00:04:39.8801994Z Build Summary: 16/18 steps succeeded (1 failed); 94/94 tests passed
+2026-12-25T00:04:39.8802326Z zigcheck transitive failure
+2026-12-25T00:04:39.8802768Z +- run exe zigcheck failure
+2026-12-25T00:04:39.8803126Z 
+2026-12-25T00:04:39.8816793Z ##[error]Process completed with exit code 1.
+2026-12-25T00:04:39.8936538Z Post job cleanup.
+2026-12-25T00:04:39.9584697Z [command]/usr/bin/git version
+2026-12-25T00:04:39.9614234Z git version 2.56.1
+2026-12-25T00:04:39.9644740Z Temporarily overriding HOME='/home/runner/work/_temp/a0c720ca-65a7-457e-ab29-c3e5854dd853' before making global git config changes
+2026-12-25T00:04:39.9645484Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-25T00:04:39.9649288Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/quicksilver/quicksilver
+2026-12-25T00:04:39.9680780Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-25T00:04:39.9704927Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-25T00:04:39.9869295Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-25T00:04:39.9891686Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-25T00:04:40.0064361Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-25T00:04:40.0102161Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-25T00:04:40.0420549Z Cleaning up orphan processes
+2026-12-25T00:04:40.0681281Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@11d5960a326750d5838078e36cf38b85af677262. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

@@ -1,0 +1,12 @@
+schema: 1
+id: dart_format
+role: gate
+description: >-
+  dart format --set-exit-if-changed listing the Dart files it would reformat. Formatting only -
+  running dart format fixes it; no code is wrong.
+tags: [dart, flutter, format]
+match: {regex: '^(Changed|Formatted) \S.*\.dart$'}
+window:
+  until: {regex: '^Formatted \d+ files? \(\d+ changed\)'}
+  max_lines: 200
+  condense: {regex: '^(Changed|Formatted) '}

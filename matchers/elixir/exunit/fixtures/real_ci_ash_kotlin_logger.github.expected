@@ -1,0 +1,13 @@
+… [8 lines elided] …
+  1) test a non-map page logs nothing: a client mistake is stated once, not a server secret (AshKotlinMultiplatform.Rpc.RunnerRequestErrorTest)
+##[error]     test/ash_kotlin_multiplatform/rpc/runner_request_error_test.exs:106
+     Assertion with == failed
+     code:  assert log == ""
+     left:  "\n23:25:06.816 [error] RPC action :return_string on AshKotlinMultiplatform.Test.Fault failed; the error protocol answers unknown_error.\n** (Ash.Error.Unknown) \nBread Crumbs:\n  > Error returned from: AshKotlinMultiplatform.Test.Fault.return_string\n\nUnknown Error\n\n* Postgrex connection refused host=10.0.0.5 user=app\n  (ash 3.42.1) lib/ash/actions/action.ex:19: Ash.Actions.Action.run/3\n  (ash 3.42.1) lib/ash.ex:2361: Ash.run_action/2\n  (ash_introspection 0.7.0) lib/ash_introspection/rpc/pipeline.ex:586: AshIntrospection.Rpc.Pipeline.execute_generic_action/2\n  (ash_kotlin_multiplatform 0.3.0) lib/ash_kotlin_multiplatform/rpc/runner.ex:205: AshKotlinMultiplatform.Rpc.Runner.execute_action/7\n  (ash_kotlin_multiplatform 0.3.0) lib/ash_kotlin_multiplatform/phoenix/controller.ex:171: AshKotlinMultiplatform.Phoenix.Controller.handle_run/8\n  (ex_unit 1.18.4) lib/ex_unit/capture_log.ex:113: ExUnit.CaptureLog.with_log/2\n  test/ash_kotlin_multiplatform/phoenix/controller_test.exs:27: AshKotlinMultiplatform.Phoenix.ControllerTest.\"test get_context/1 hands its map to the error handlers from run/2\"/1\n  (ex_unit 1.18.4) lib/ex_unit/runner.ex:511: ExUnit.Runner.exec_test/2\n  (stdlib 6.2.2.6) timer.erl:595: :timer.tc/2\n  (ex_unit 1.18.4) lib/ex_unit/runner.ex:433: anonymous fn/6 in ExUnit.Runner.spawn_test_monitor/4\n\n"
+     right: ""
+     stacktrace:
+       test/ash_kotlin_multiplatform/rpc/runner_request_error_test.exs:112: (test)
+… [34 lines elided] …
+.................................
+Finished in 6.1 seconds (4.2s async, 1.8s sync)
+617 tests, 1 failure

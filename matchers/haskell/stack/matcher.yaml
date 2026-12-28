@@ -1,0 +1,11 @@
+schema: 1
+id: stack
+description: >-
+  Stack, the Haskell build tool - `Error: [S-NNNN]` and the reason under it: no build plan for
+  the snapshot, a missing GHC, or a package that failed to compile or whose test suite failed.
+tags: [haskell, build]
+match: {regex: '^(#\d+ )?([\d.]+ )?\s*Error: \[S-\d+\]$'}  # a docker build puts `#23 1.700 ` in front
+window:
+  before: 3
+  while: {regex: '^(#\d+ )?([\d.]+)?\s|^$'}
+  max_lines: 60

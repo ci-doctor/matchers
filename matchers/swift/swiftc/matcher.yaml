@@ -1,0 +1,15 @@
+schema: 1
+id: swiftc
+description: >-
+  A Swift compile error (swift build, swift test, xcodebuild) - File.swift:12:5: error: and the
+  message, with the source excerpt. The code does not compile, so no test ran.
+tags: [swift, ios, build]
+match:
+  all:
+    - regex: '^(❌\s+)?/?\S.*\.swift:\d+:\d+: (fatal )?error: '
+    # SwiftLint ends with its (rule_id); SwiftFormat starts with its (ruleName).
+    - not: {regex: ' error: (\(\w+\) |.*\(\w+\)$)'}
+window:
+  # xcodebuild prints other files' compile lines in between.
+  until: {regex: '`- error: |^\s*[~\s]*\^[~\s]*$|^Swift(Compile|Driver|EmitModule)|^\[\d+/\d+\] '}
+  max_lines: 14

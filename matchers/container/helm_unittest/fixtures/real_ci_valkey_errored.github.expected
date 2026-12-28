@@ -1,0 +1,183 @@
+… [73 lines elided] …
+ FAIL  credential checksums	tests/chart/auth_checksum_test.yaml
+	- should carry no credential checksum when auth is disabled, and the config checksums as annotations
+		Error: valkey/templates/deploy_valkey.yaml:24:8
+  executing "valkey/templates/deploy_valkey.yaml" at <include "valkey.podTemplate" .>:
+    error calling include:
+valkey/templates/_pod.tpl:33:14
+  executing "valkey.podTemplate" at <include "valkey.authSecretChecksum" .>:
+    error calling include:
+valkey/templates/_helpers.tpl:767:15
+  executing "valkey.authSecretChecksum" at <include (print .Template.BasePath "/secret.yaml") .>:
+    error calling include:
+template: no template "valkey/templates/secret.yaml" associated with template "gotpl"
+	- should hash the rendered Secret's data for inline passwords
+		Error: valkey/templates/deploy_valkey.yaml:24:8
+  executing "valkey/templates/deploy_valkey.yaml" at <include "valkey.podTemplate" .>:
+    error calling include:
+valkey/templates/_pod.tpl:33:14
+  executing "valkey.podTemplate" at <include "valkey.authSecretChecksum" .>:
+    error calling include:
+valkey/templates/_helpers.tpl:767:15
+  executing "valkey.authSecretChecksum" at <include (print .Template.BasePath "/secret.yaml") .>:
+    error calling include:
+template: no template "valkey/templates/secret.yaml" associated with template "gotpl"
+	- should change the hash when a password is rotated
+		Error: valkey/templates/deploy_valkey.yaml:24:8
+  executing "valkey/templates/deploy_valkey.yaml" at <include "valkey.podTemplate" .>:
+    error calling include:
+valkey/templates/_pod.tpl:33:14
+  executing "valkey.podTemplate" at <include "valkey.authSecretChecksum" .>:
+    error calling include:
+valkey/templates/_helpers.tpl:767:15
+  executing "valkey.authSecretChecksum" at <include (print .Template.BasePath "/secret.yaml") .>:
+    error calling include:
+template: no template "valkey/templates/secret.yaml" associated with template "gotpl"
+	- should hash the rendered Secret for an inline ACL configuration
+		Error: execution error at (valkey/templates/deploy_valkey.yaml:2:4): The 'default' user must be defined in auth.aclConfig when auth.aclUsers is empty. Without it, anyone can access the database without credentials.
+	- should render the existing Secret's mark verbatim
+		Error: valkey/templates/deploy_valkey.yaml:24:8
+  executing "valkey/templates/deploy_valkey.yaml" at <include "valkey.podTemplate" .>:
+    error calling include:
+valkey/templates/_pod.tpl:33:14
+  executing "valkey.podTemplate" at <include "valkey.authSecretChecksum" .>:
+    error calling include:
+valkey/templates/_helpers.tpl:767:15
+  executing "valkey.authSecretChecksum" at <include (print .Template.BasePath "/secret.yaml") .>:
+    error calling include:
+template: no template "valkey/templates/secret.yaml" associated with template "gotpl"
+	- should carry no mark for an existing Secret without one
+		Error: valkey/templates/deploy_valkey.yaml:24:8
+  executing "valkey/templates/deploy_valkey.yaml" at <include "valkey.podTemplate" .>:
+    error calling include:
+valkey/templates/_pod.tpl:33:14
+  executing "valkey.podTemplate" at <include "valkey.authSecretChecksum" .>:
+    error calling include:
+valkey/templates/_helpers.tpl:767:15
+  executing "valkey.authSecretChecksum" at <include (print .Template.BasePath "/secret.yaml") .>:
+    error calling include:
+template: no template "valkey/templates/secret.yaml" associated with template "gotpl"
+	- should carry both checksums with an existing Secret and inline passwords
+		Error: valkey/templates/deploy_valkey.yaml:24:8
+… [20 lines elided] …
+ FAIL  auth configuration validation	tests/chart/auth_validation_test.yaml
+	- should succeed with aclUsers and inline passwords only
+		Error: valkey/templates/deploy_valkey.yaml:24:8
+  executing "valkey/templates/deploy_valkey.yaml" at <include "valkey.podTemplate" .>:
+    error calling include:
+valkey/templates/_pod.tpl:33:14
+  executing "valkey.podTemplate" at <include "valkey.authSecretChecksum" .>:
+    error calling include:
+valkey/templates/_helpers.tpl:767:15
+  executing "valkey.authSecretChecksum" at <include (print .Template.BasePath "/secret.yaml") .>:
+    error calling include:
+template: no template "valkey/templates/secret.yaml" associated with template "gotpl"
+	- should succeed with aclUsers and usersExistingSecret only
+		Error: valkey/templates/deploy_valkey.yaml:24:8
+  executing "valkey/templates/deploy_valkey.yaml" at <include "valkey.podTemplate" .>:
+    error calling include:
+valkey/templates/_pod.tpl:33:14
+  executing "valkey.podTemplate" at <include "valkey.authSecretChecksum" .>:
+    error calling include:
+valkey/templates/_helpers.tpl:767:15
+  executing "valkey.authSecretChecksum" at <include (print .Template.BasePath "/secret.yaml") .>:
+    error calling include:
+template: no template "valkey/templates/secret.yaml" associated with template "gotpl"
+	- should succeed with mixed inline and existing secret passwords
+		Error: valkey/templates/deploy_valkey.yaml:24:8
+  executing "valkey/templates/deploy_valkey.yaml" at <include "valkey.podTemplate" .>:
+    error calling include:
+valkey/templates/_pod.tpl:33:14
+  executing "valkey.podTemplate" at <include "valkey.authSecretChecksum" .>:
+    error calling include:
+valkey/templates/_helpers.tpl:767:15
+  executing "valkey.authSecretChecksum" at <include (print .Template.BasePath "/secret.yaml") .>:
+    error calling include:
+template: no template "valkey/templates/secret.yaml" associated with template "gotpl"
+	- should succeed when auth enabled with aclConfig only
+		Error: execution error at (valkey/templates/deploy_valkey.yaml:2:4): The 'default' user must be defined in auth.aclConfig when auth.aclUsers is empty. Without it, anyone can access the database without credentials.
+	- should succeed with aclUsers and aclConfig combined
+		Error: valkey/templates/deploy_valkey.yaml:24:8
+  executing "valkey/templates/deploy_valkey.yaml" at <include "valkey.podTemplate" .>:
+    error calling include:
+valkey/templates/_pod.tpl:33:14
+  executing "valkey.podTemplate" at <include "valkey.authSecretChecksum" .>:
+    error calling include:
+valkey/templates/_helpers.tpl:767:15
+  executing "valkey.authSecretChecksum" at <include (print .Template.BasePath "/secret.yaml") .>:
+    error calling include:
+template: no template "valkey/templates/secret.yaml" associated with template "gotpl"
+	- should succeed when auth disabled
+		Error: valkey/templates/deploy_valkey.yaml:24:8
+  executing "valkey/templates/deploy_valkey.yaml" at <include "valkey.podTemplate" .>:
+    error calling include:
+valkey/templates/_pod.tpl:33:14
+  executing "valkey.podTemplate" at <include "valkey.authSecretChecksum" .>:
+    error calling include:
+valkey/templates/_helpers.tpl:767:15
+  executing "valkey.authSecretChecksum" at <include (print .Template.BasePath "/secret.yaml") .>:
+    error calling include:
+template: no template "valkey/templates/secret.yaml" associated with template "gotpl"
+ FAIL  deployment configuration	tests/chart/deployment_test.yaml
+… [112 lines elided] …
+ FAIL  init configuration	tests/chart/init_config_test.yaml
+	- should configure ACL file at /etc/valkey/users.acl with inline passwords
+		- asserts[1] `matchRegex` fail
+			Template:	valkey/templates/init_config.yaml
+			DocumentIndex:	0
+			ValuesIndex:	0
+			Path:	data["init.sh"]
+			Expected to match:
+				aclfile /etc/valkey/users\.acl
+			Actual:
+				#!/bin/sh
+				set -eu
+				# Default config paths
+				# The config lives on a memory backed emptyDir, not on the data volume: it
+				# carries the replication credentials in plain text, and CONFIG REWRITE puts
+				# them back on every failover even if this script never wrote them, so the
+				# file itself has to stay off persistent storage.
+				VALKEY_CONFIG=${VALKEY_CONFIG_PATH:-/valkey-conf/valkey.conf}
+				# The config is assembled in a temporary file and moved into place at the
+				# very end, so that an interrupted run can never leave a half written config
+				# behind. The restart logic below reads the previous config to decide the
+				# replication role, and a truncated file would make it read the wrong one.
+				VALKEY_CONFIG_TMP="${VALKEY_CONFIG}.tmp"
+				LOGFILE="/data/init.log"
+				DATA_DIR="$(dirname "$VALKEY_CONFIG")"
+				# Logging function (outputs to stderr and file)
+				log() {
+				  echo "$(date) $1" | tee -a "$LOGFILE" >&2
+				}
+				# Function to get password for a user
+				# Usage: get_user_password <username> [password_key]
+				# Returns: password via stdout, exits with error if not found
+				get_user_password() {
+				  username="$1"
+				  password_key="${2:-$username}"
+				  password=""
+				  # Use inline password only
+				  if [ -f "/valkey-auth-secret/${username}-password" ]; then
+				    *** "/valkey-auth-secret/${username}-password")
+				    log "Using inline password for user $username"
+				  else
+				    log "ERROR: No password found for user $username"
+				    return 1
+				  fi
+				  # An empty value in the secret would otherwise be hashed into the ACL,
+				  # and the hash of an empty password is the same everywhere, so the user
+				  # would be open to anyone who can reach the port.
+				  if [ -z "$password" ]; then
+				    log "ERROR: The password for user $username is empty"
+				    return 1
+				  fi
+				  printf '%s' "$password"
+				}
+				escape_config_arg() {
+				  printf '%s' "$1" | sed 's/\\/\\\\/g; s/"/\\"/g'
+				}
+				# Clean old log if requested
+				if [ "${KEEP_OLD_LOGS:-false}" != "true" ]; then
+				  rm -f "$LOGFILE"
+				fi
+… [513 lines elided] …

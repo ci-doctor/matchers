@@ -1,0 +1,972 @@
+﻿2026-12-06T21:15:03.5281669Z Current runner version: '2.338.2'
+2026-12-06T21:15:03.5286269Z Runner name: 'debian-cdck-kjsLOyRi'
+2026-12-06T21:15:03.5286814Z Runner group name: 'default'
+2026-12-06T21:15:03.5287422Z Machine name: 'debian-cdck'
+2026-12-06T21:15:03.5289132Z ##[group]GITHUB_TOKEN Permissions
+2026-12-06T21:15:03.5290804Z Contents: read
+2026-12-06T21:15:03.5291184Z Metadata: read
+2026-12-06T21:15:03.5291536Z ##[endgroup]
+2026-12-06T21:15:05.1922555Z ##[group]Run '/usr/local/bin/start-job.sh'
+2026-12-06T21:15:05.1932073Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-06T21:15:05.1933269Z ##[endgroup]
+2026-12-06T21:15:12.2455054Z ##[group]Run chown root:root .
+2026-12-06T21:15:12.2455370Z [36;1mchown root:root .[0m
+2026-12-06T21:15:12.2455917Z shell: bash --noprofile --norc -e -o pipefail {0}
+2026-12-06T21:15:12.2456150Z env:
+2026-12-06T21:15:12.2456333Z   PUBLISH_JS_DEPRECATION_REPORT: 
+2026-12-06T21:15:12.2456535Z   RAILS_ENV: test
+2026-12-06T21:15:12.2461597Z ##[endgroup]
+2026-12-06T21:15:12.3214823Z ##[group]Run if [ "themes" = "themes" ]; then
+2026-12-06T21:15:12.3215154Z [36;1mif [ "themes" = "themes" ]; then[0m
+2026-12-06T21:15:12.3215417Z [36;1m  echo "QUNIT_PARALLEL=2" >> $GITHUB_ENV[0m
+2026-12-06T21:15:12.3215653Z [36;1melse[0m
+2026-12-06T21:15:12.3215868Z [36;1m  echo "QUNIT_PARALLEL=$(($(nproc) / 2))" >> $GITHUB_ENV[0m
+2026-12-06T21:15:12.3216130Z [36;1mfi[0m
+2026-12-06T21:15:12.3222100Z ##[endgroup]
+2026-12-06T21:15:12.3972894Z ##[group]Run actions/checkout@v7
+2026-12-06T21:15:12.3973151Z with:
+2026-12-06T21:15:12.3973316Z   fetch-depth: 1
+2026-12-06T21:15:12.3973501Z   repository: discourse/discourse
+2026-12-06T21:15:12.3975793Z   token: ***
+2026-12-06T21:15:12.3975962Z   ssh-strict: true
+2026-12-06T21:15:12.3983817Z ##[endgroup]
+2026-12-06T21:15:22.2618742Z ##[group]Run LD_PRELOAD="$RUBY_ALLOCATOR" ruby --disable=gems -v -e 'puts "YJIT enabled: #{defined?(RubyVM::YJIT) ? RubyVM::YJIT.enabled? : false}"'
+2026-12-06T21:15:22.2619932Z [36;1mLD_PRELOAD="$RUBY_ALLOCATOR" ruby --disable=gems -v -e 'puts "YJIT enabled: #{defined?(RubyVM::YJIT) ? RubyVM::YJIT.enabled? : false}"'[0m
+2026-12-06T21:15:22.2620634Z shell: bash --noprofile --norc -e -o pipefail {0}
+2026-12-06T21:15:22.2620982Z env:
+2026-12-06T21:15:22.2621225Z   PUBLISH_JS_DEPRECATION_REPORT: 
+2026-12-06T21:15:22.2621528Z   RAILS_ENV: test
+2026-12-06T21:15:22.2635203Z ##[endgroup]
+2026-12-06T21:15:22.3381021Z ##[group]Run git config --global user.email "ci@ci.invalid"
+2026-12-06T21:15:22.3381550Z [36;1mgit config --global user.email "ci@ci.invalid"[0m
+2026-12-06T21:15:22.3381975Z [36;1mgit config --global user.name "Discourse CI"[0m
+2026-12-06T21:15:22.3382479Z shell: bash --noprofile --norc -e -o pipefail {0}
+2026-12-06T21:15:22.3382808Z env:
+2026-12-06T21:15:22.3383037Z   PUBLISH_JS_DEPRECATION_REPORT: 
+2026-12-06T21:15:22.3391200Z ##[endgroup]
+2026-12-06T21:15:22.4049508Z ##[group]Run redis-server /etc/redis/redis.conf --daemonize yes --logfile ""
+2026-12-06T21:15:22.4049921Z [36;1mredis-server /etc/redis/redis.conf --daemonize yes --logfile ""[0m
+2026-12-06T21:15:22.4050346Z shell: bash --noprofile --norc -e -o pipefail {0}
+2026-12-06T21:15:22.4050571Z env:
+2026-12-06T21:15:22.4050740Z   PUBLISH_JS_DEPRECATION_REPORT: 
+2026-12-06T21:15:22.4050941Z   RAILS_ENV: test
+2026-12-06T21:15:22.4056143Z ##[endgroup]
+2026-12-06T21:15:22.4799416Z ##[group]Run chown -R postgres /var/run/postgresql
+2026-12-06T21:15:22.4799741Z [36;1mchown -R postgres /var/run/postgresql[0m
+2026-12-06T21:15:22.4800016Z [36;1msudo -E -u postgres script/start_test_db.rb[0m
+2026-12-06T21:15:22.4800393Z [36;1msudo -u postgres psql -c "CREATE ROLE $PGUSER LOGIN SUPERUSER PASSWORD '$PGPASSWORD';"[0m
+2026-12-06T21:15:22.4800862Z shell: bash --noprofile --norc -e -o pipefail {0}
+2026-12-06T21:15:22.4801097Z env:
+2026-12-06T21:15:22.4814637Z ##[endgroup]
+2026-12-06T21:15:30.4794314Z ##[group]Run ln -s /var/www/discourse/vendor/bundle vendor/bundle
+2026-12-06T21:15:30.4794678Z [36;1mln -s /var/www/discourse/vendor/bundle vendor/bundle[0m
+2026-12-06T21:15:30.4802335Z shell: bash --noprofile --norc -e -o pipefail {0}
+2026-12-06T21:15:30.4802620Z env:
+2026-12-06T21:15:30.4802791Z   PUBLISH_JS_DEPRECATION_REPORT: 
+2026-12-06T21:15:30.4802996Z   RAILS_ENV: test
+2026-12-06T21:15:30.4808081Z ##[endgroup]
+2026-12-06T21:15:30.5528971Z ##[group]Run bundle config --local path vendor/bundle
+2026-12-06T21:15:30.5529294Z [36;1mbundle config --local path vendor/bundle[0m
+2026-12-06T21:15:30.5529558Z [36;1mbundle config --local deployment true[0m
+2026-12-06T21:15:30.5529806Z [36;1mbundle config --local without development[0m
+2026-12-06T21:15:30.5530052Z [36;1mbundle install --jobs $(($(nproc) - 1))[0m
+2026-12-06T21:15:30.5530277Z [36;1mbundle clean[0m
+2026-12-06T21:15:30.5536483Z ##[endgroup]
+2026-12-06T21:15:30.5596263Z ##[group]Run pnpm install --frozen-lockfile
+2026-12-06T21:15:30.5596540Z [36;1mpnpm install --frozen-lockfile[0m
+2026-12-06T21:15:30.5596838Z shell: bash --noprofile --norc -e -o pipefail {0}
+2026-12-06T21:15:30.5597072Z env:
+2026-12-06T21:15:30.5597244Z   PUBLISH_JS_DEPRECATION_REPORT: 
+2026-12-06T21:15:30.5597451Z   RAILS_ENV: test
+2026-12-06T21:15:30.5602626Z ##[endgroup]
+2026-12-06T21:15:42.6994642Z ##[group]Run bin/rake themes:clone_all_official themes:pull_compatible_all
+2026-12-06T21:15:42.6995394Z [36;1mbin/rake themes:clone_all_official themes:pull_compatible_all[0m
+2026-12-06T21:15:42.6995798Z shell: bash --noprofile --norc -e -o pipefail {0}
+2026-12-06T21:15:42.6996024Z env:
+2026-12-06T21:15:42.6996189Z   PUBLISH_JS_DEPRECATION_REPORT: 
+2026-12-06T21:15:42.6996387Z   RAILS_ENV: test
+2026-12-06T21:15:42.7002481Z ##[endgroup]
+2026-12-06T21:16:06.7016349Z ##[group]Run bin/rake db:create
+2026-12-06T21:16:06.7016933Z [36;1mbin/rake db:create[0m
+2026-12-06T21:16:06.7018006Z shell: bash --noprofile --norc -e -o pipefail {0}
+2026-12-06T21:16:06.7018358Z env:
+2026-12-06T21:16:06.7018598Z   PUBLISH_JS_DEPRECATION_REPORT: 
+2026-12-06T21:16:06.7018894Z   RAILS_ENV: test
+2026-12-06T21:16:06.7026574Z ##[endgroup]
+2026-12-06T21:16:09.2324375Z ##[group]Run bin/rake db:migrate
+2026-12-06T21:16:09.2324631Z [36;1mbin/rake db:migrate[0m
+2026-12-06T21:16:09.2324967Z shell: bash --noprofile --norc -e -o pipefail {0}
+2026-12-06T21:16:09.2325200Z env:
+2026-12-06T21:16:09.2325377Z   PUBLISH_JS_DEPRECATION_REPORT: 
+2026-12-06T21:16:09.2325576Z   RAILS_ENV: test
+2026-12-06T21:16:09.2330854Z ##[endgroup]
+2026-12-06T21:16:09.2384619Z ##[group]Run script/assemble_ember_build.rb
+2026-12-06T21:16:09.2384883Z [36;1mscript/assemble_ember_build.rb[0m
+2026-12-06T21:16:09.2385207Z shell: bash --noprofile --norc -e -o pipefail {0}
+2026-12-06T21:16:09.2385623Z env:
+2026-12-06T21:16:09.2385787Z   PUBLISH_JS_DEPRECATION_REPORT: 
+2026-12-06T21:16:09.2386089Z   RAILS_ENV: test
+2026-12-06T21:16:09.2391264Z ##[endgroup]
+2026-12-06T21:16:32.0133004Z ##[group]Run if [[ "frontend" == system ]]; then
+2026-12-06T21:16:32.0133292Z [36;1mif [[ "frontend" == system ]]; then[0m
+2026-12-06T21:16:32.0133545Z [36;1m  pnpm exec playwright install chromium[0m
+2026-12-06T21:16:32.0133774Z [36;1melse[0m
+2026-12-06T21:16:32.0133946Z [36;1m  pnpm playwright-install[0m
+2026-12-06T21:16:32.0134143Z [36;1mfi[0m
+2026-12-06T21:16:32.0140416Z ##[endgroup]
+2026-12-06T21:16:32.7819032Z ##[group]Run mkdir -p "$HOME/.pki/nssdb" "$HOME/.local/share/pki/nssdb"
+2026-12-06T21:16:32.7819539Z [36;1mmkdir -p "$HOME/.pki/nssdb" "$HOME/.local/share/pki/nssdb"[0m
+2026-12-06T21:16:32.7819932Z [36;1mdbus-daemon --system --fork 2>/dev/null || true[0m
+2026-12-06T21:16:32.7820356Z [36;1mbus_addr=$(dbus-daemon --session --fork --print-address 2>/dev/null)[0m
+2026-12-06T21:16:32.7820808Z [36;1mecho "DBUS_SESSION_BUS_ADDRESS=$bus_addr" >> "$GITHUB_ENV"[0m
+2026-12-06T21:16:32.7821286Z shell: bash --noprofile --norc -e -o pipefail {0}
+2026-12-06T21:16:32.7837751Z ##[endgroup]
+2026-12-06T21:16:32.8588948Z ##[group]Run DISCOURSE_DEV_DB=discourse_test bin/rake themes:qunit_all_official
+2026-12-06T21:16:32.8589367Z [36;1mDISCOURSE_DEV_DB=discourse_test bin/rake themes:qunit_all_official[0m
+2026-12-06T21:16:32.8589760Z shell: bash --noprofile --norc -e -o pipefail {0}
+2026-12-06T21:16:32.8590002Z env:
+2026-12-06T21:16:32.8590182Z   PUBLISH_JS_DEPRECATION_REPORT: 
+2026-12-06T21:16:32.8590382Z   RAILS_ENV: test
+2026-12-06T21:16:32.8595666Z ##[endgroup]
+2026-12-06T21:17:22.4651515Z [32m[39m[32mok 471 [4 ms] - Unformatted Code Detector - Unformatted Code Detector | with HTML: `counter *= 2`[39m
+2026-12-06T21:17:22.4652448Z [32m[39m[32mok 472 [4 ms] - Unformatted Code Detector - Unformatted Code Detector | with HTML: `\r`[39m
+2026-12-06T21:17:22.4653358Z [32m[39m[32mok 473 [4 ms] - Unformatted Code Detector - Unformatted Code Detector | ignore if too short: }[39m
+2026-12-06T21:17:22.4654900Z [32m[39m[32mok 474 [4 ms] - Unformatted Code Detector - Unformatted Code Detector | with HTML: myObj['prop'][39m
+2026-12-06T21:17:22.4655979Z [32m[39m[32mok 475 [4 ms] - Unformatted Code Detector - Unformatted Code Detector | with HTML: https://www.google.com?foo=bar[39m
+2026-12-06T21:17:22.4657096Z [32m[39m[32mok 476 [4 ms] - Unformatted Code Detector - Unformatted Code Detector | ignore if too short: {"a": "b","c": "d"}[39m
+2026-12-06T21:17:22.4658296Z [32m[39m[32mok 477 [4 ms] - Unformatted Code Detector - Unformatted Code Detector | ignore if too short: error\nat java.base/java.lang.Thread...[39m
+2026-12-06T21:17:22.4659387Z [32m[39m[32mok 478 [4 ms] - Unformatted Code Detector - Unformatted Code Detector | with HTML:     1 && 2[39m
+2026-12-06T21:17:22.4660506Z [32m[39m[32mok 479 [7 ms] - Unformatted Code Detector - Unformatted Code Detector | with HTML:     Double::Colons[39m
+2026-12-06T21:17:22.4661583Z [32m[39m[32mok 480 [4 ms] - Unformatted Code Detector - Unformatted Code Detector | with HTML: just some _plain old italics_[39m
+2026-12-06T21:17:22.4662716Z [32m[39m[32mok 481 [4 ms] - Unformatted Code Detector - Unformatted Code Detector | ignore if too long: 2021-05-17T13:40:52.845+01:00[39m
+2026-12-06T21:17:22.4663809Z [32m[39m[32mok 482 [4 ms] - Unformatted Code Detector - Unformatted Code Detector | with HTML: <empty with="attributes">[39m
+2026-12-06T21:17:22.4664784Z [32m[39m[32mok 483 [4 ms] - Unformatted Code Detector - Unformatted Code Detector | with HTML: \\[39m
+2026-12-06T21:17:22.4665663Z [32m[39m[32mok 484 [4 ms] - Unformatted Code Detector - Unformatted Code Detector | with HTML:     2021-05-17T13:40:52-01:00[39m
+2026-12-06T21:17:22.4666590Z [32m[39m[32mok 485 [5 ms] - Unformatted Code Detector - Unformatted Code Detector | with HTML:     maybeExists &&= definitelyExist...[39m
+2026-12-06T21:17:22.4667537Z [32m[39m[32mok 486 [4 ms] - Unformatted Code Detector - Unformatted Code Detector | ignore if too long: // www.google.com[39m
+2026-12-06T21:17:22.4668432Z [32m[39m[32mok 487 [4 ms] - Unformatted Code Detector - Unformatted Code Detector | ignore if too long: counter *= 2[39m
+2026-12-06T21:17:22.4669325Z [32m[39m[32mok 488 [4 ms] - Unformatted Code Detector - Unformatted Code Detector | with HTML:     this_is_snake_case[39m
+2026-12-06T21:17:22.4670169Z [32m[39m[32mok 489 [4 ms] - Unformatted Code Detector - Unformatted Code Detector | with HTML: oneArg(1)[39m
+2026-12-06T21:17:22.4671120Z [32m[39m[32mok 490 [4 ms] - Unformatted Code Detector - Unformatted Code Detector | randomize emoji gender: family: woman, woman, boy, boy[39m
+2026-12-06T21:17:22.4672242Z [32m[39m[32mok 491 [5 ms] - Unformatted Code Detector - Unformatted Code Detector | ignore if too long: some other stuff\n\n[quote="David_Bow...[39m
+2026-12-06T21:17:22.4673333Z [32m[39m[32mok 492 [4 ms] - Unformatted Code Detector - Unformatted Code Detector | ignore if too short: // www.google.com[39m
+2026-12-06T21:17:22.4674169Z [32m[39m[32mok 493 [4 ms] - Unformatted Code Detector - Unformatted Code Detector | with HTML:[39m
+2026-12-06T21:17:22.4675287Z [32m[39m[32mok 494 [4 ms] - Unformatted Code Detector - Unformatted Code Detector | with HTML:     2021-05-17T13:40:52.845Z[39m
+2026-12-06T21:17:22.4676170Z [32m[39m[32mok 495 [4 ms] - Unformatted Code Detector - Unformatted Code Detector | with HTML: \0[39m
+2026-12-06T21:17:22.4677009Z [32m[39m[32mok 496 [4 ms] - Unformatted Code Detector - Unformatted Code Detector | ignore if too long: \'[39m
+2026-12-06T21:17:24.1655117Z [32m[39m::endgroup::
+2026-12-06T21:17:24.1655372Z 1..496
+2026-12-06T21:17:24.1655530Z # tests 496
+2026-12-06T21:17:24.1655688Z # pass  496
+2026-12-06T21:17:24.1656145Z # skip  0
+2026-12-06T21:17:24.1656287Z # todo  0
+2026-12-06T21:17:24.1656426Z # fail  0
+2026-12-06T21:17:24.1656510Z 
+2026-12-06T21:17:24.1656567Z # ok
+2026-12-06T21:17:24.1656655Z 
+2026-12-06T21:17:24.1656759Z [Deprecation Counter] No deprecations logged
+2026-12-06T21:17:24.1656932Z 
+2026-12-06T21:17:31.4626004Z Warming up Rails server
+2026-12-06T21:17:31.4626408Z Rails server is warmed up
+2026-12-06T21:17:31.4626641Z 
+2026-12-06T21:17:31.4626840Z Running tests against Rails on localhost:4566
+2026-12-06T21:17:31.4627242Z   Load plugins: false
+2026-12-06T21:17:31.4627402Z 
+2026-12-06T21:17:32.2544588Z ##[group] Verbose QUnit test output
+2026-12-06T21:17:46.1458028Z [90m# Launcher: Chrome 156.0[39m
+2026-12-06T21:17:46.1462255Z [90m[39m[32mok 1 [28 ms] - Concord - Unit | Lib | channel-links: a group DM gets a group icon[39m
+2026-12-06T21:17:46.1661647Z [32m[39m[log] [warn] api.registerValueTransformer: transformer "ai-discovery-source-avatar" is unknown and will be ignored. Is the name correct? Are you using the correct API for the transformer type?
+2026-12-06T21:17:46.1673241Z [32mok 2 [63 ms] - Concord - Unit | Lib | sidebar-sections: only admins can edit[39m
+2026-12-06T21:17:46.2175928Z [32m[39m[32mok 3 [47 ms] - Concord - Unit | Lib | channel-privacy: keeps the groups its subcategories use[39m
+2026-12-06T21:17:46.2491792Z [32m[39m[32mok 4 [134 ms] - Horizon - Horizon | Integration | Component | SidebarNewTopicButton: renders while the forum panel owns the sidebar[39m
+2026-12-06T21:17:46.2509145Z [32m[39m[log] [warn] api.registerValueTransformer: transformer "ai-discovery-source-avatar" is unknown and will be ignored. Is the name correct? Are you using the correct API for the transformer type?
+2026-12-06T21:17:46.2533864Z [31mnot ok 5 Chrome 156.0 - [undefined ms] - Global error: NotFoundError: Failed to execute 'insertBefore' on 'Node': The node before which the new node is to be inserted is not a child of this node. at qunit.html.erb, line ?[39m
+2026-12-06T21:17:46.2535844Z [31m While executing test: Integration | Helper | action: string argument[39m
+2026-12-06T21:17:46.2540875Z [31m[39m[log] [error] NotFoundError: Failed to execute 'insertBefore' on 'Node': The node before which the new node is to be inserted is not a child of this node. at qunit.html.erb:?
+2026-12-06T21:17:46.2579039Z [32mok 6 [38 ms] - Concord - Unit | Lib | channel-privacy: limits a subcategory to its private parent's groups[39m
+2026-12-06T21:17:46.2638654Z [32m[39m[log] [warn] Attempted to rerender, but the Ember application has had an unrecoverable error occur during render. You should reload the application after fixing the cause of the error.
+2026-12-06T21:17:46.2640880Z [31mnot ok 7 Chrome 156.0 - [undefined ms] - Global error: NotFoundError: Failed to execute 'insertBefore' on 'Node': The node before which the new node is to be inserted is not a child of this node. at qunit.html.erb, line ?[39m
+2026-12-06T21:17:46.2642319Z [31m After execution of test: Integration | Helper | action: string argument[39m
+2026-12-06T21:17:46.2643478Z [31m[39m[log] [error] NotFoundError: Failed to execute 'insertBefore' on 'Node': The node before which the new node is to be inserted is not a child of this node. at qunit.html.erb:?
+2026-12-06T21:17:46.2896010Z [31mnot ok 8 [46 ms] - Horizon - Integration | Helper | action: string argument[39m
+2026-12-06T21:17:46.2897405Z [31m    ---[39m
+2026-12-06T21:17:46.2897696Z [31m        stack: >[39m
+2026-12-06T21:17:46.2898549Z [31m            NotFoundError: Failed to execute 'insertBefore' on 'Node': The node before which the new node is to be inserted is not a child of this node.[39m
+2026-12-06T21:17:46.2899836Z [31m                at TreeConstruction.insertBefore (http://localhost:7357/assets/js/chunk-h6un0cks.digested.js:11264:10)[39m
+2026-12-06T21:17:46.2900975Z [31m                at NewTreeBuilder.__appendComment (http://localhost:7357/assets/js/chunk-h6un0cks.digested.js:11123:7)[39m
+2026-12-06T21:17:46.2902341Z [31m                at NewTreeBuilder.appendComment (http://localhost:7357/assets/js/chunk-h6un0cks.digested.js:11118:34)[39m
+2026-12-06T21:17:46.2903418Z [31m                at AppendingBlockImpl.finalize (http://localhost:7357/assets/js/chunk-h6un0cks.digested.js:11177:34)[39m
+2026-12-06T21:17:46.2904349Z [31m                at NewTreeBuilder.popBlock (http://localhost:7357/assets/js/chunk-h6un0cks.digested.js:10996:16)[39m
+2026-12-06T21:17:46.2905240Z [31m                at VM.execute (http://localhost:7357/assets/js/chunk-h6un0cks.digested.js:13131:42)[39m
+2026-12-06T21:17:46.2906023Z [31m                at http://localhost:7357/assets/js/chunk-h6un0cks.digested.js:13199:57[39m
+2026-12-06T21:17:46.2906919Z [31m                at debug.runInTrackingTransaction (http://localhost:7357/assets/js/chunk-ibvrre3w.digested.js:1042:17)[39m
+2026-12-06T21:17:46.2907980Z [31m                at TemplateIteratorImpl.sync (http://localhost:7357/assets/js/chunk-h6un0cks.digested.js:13199:18)[39m
+2026-12-06T21:17:46.2908881Z [31m                at http://localhost:7357/assets/js/chunk-h6un0cks.digested.js:14921:41[39m
+2026-12-06T21:17:46.2909786Z [31m                at ComponentRootState.<anonymous> (http://localhost:7357/assets/js/chunk-h6un0cks.digested.js:14900:4)[39m
+2026-12-06T21:17:46.2910830Z [31m                at ComponentRootState.render (http://localhost:7357/assets/js/chunk-h6un0cks.digested.js:14933:15)[39m
+2026-12-06T21:17:46.2911707Z [31m                at http://localhost:7357/assets/js/chunk-h6un0cks.digested.js:15074:11[39m
+2026-12-06T21:17:46.2921497Z [31m                at inTransaction (http://localhost:7357/assets/js/chunk-h6un0cks.digested.js:11899:4)[39m
+2026-12-06T21:17:46.2922600Z [31m                at RendererState.renderRoots (http://localhost:7357/assets/js/chunk-h6un0cks.digested.js:15065:4)[39m
+2026-12-06T21:17:46.2923643Z [31m                at #renderRootsTransaction (http://localhost:7357/assets/js/chunk-h6un0cks.digested.js:15052:9)[39m
+2026-12-06T21:17:46.2924655Z [31m                at RendererState.renderRoot (http://localhost:7357/assets/js/chunk-h6un0cks.digested.js:15044:31)[39m
+2026-12-06T21:17:46.2925659Z [31m                at BaseRenderer.render (http://localhost:7357/assets/js/chunk-h6un0cks.digested.js:15237:21)[39m
+2026-12-06T21:17:46.2926586Z [31m                at renderComponent (http://localhost:7357/assets/js/chunk-h6un0cks.digested.js:15179:29)[39m
+2026-12-06T21:17:46.2927459Z [31m                at http://localhost:7357/assets/js/test-entrypoint-ia6k4fsz.digested.js:2244:32[39m
+2026-12-06T21:17:46.2928271Z [31m                at invoke (http://localhost:7357/assets/js/chunk-ibvrre3w.digested.js:5383:32)[39m
+2026-12-06T21:17:46.2929104Z [31m                at Queue.flush (http://localhost:7357/assets/js/chunk-ibvrre3w.digested.js:5320:7)[39m
+2026-12-06T21:17:46.2930047Z [31m                at DeferredActionQueues.flush (http://localhost:7357/assets/js/chunk-ibvrre3w.digested.js:5439:22)[39m
+2026-12-06T21:17:46.2931009Z [31m                at Backburner._end (http://localhost:7357/assets/js/chunk-ibvrre3w.digested.js:5732:30)[39m
+2026-12-06T21:17:46.2931965Z [31m                at Backburner._boundAutorunEnd (http://localhost:7357/assets/js/chunk-ibvrre3w.digested.js:5515:10)[39m
+2026-12-06T21:17:46.2932637Z [31m        message: >[39m
+2026-12-06T21:17:46.2933562Z [31m            global failure: NotFoundError: Failed to execute 'insertBefore' on 'Node': The node before which the new node is to be inserted is not a child of this node.[39m
+2026-12-06T21:17:46.2934925Z [31m        negative: >[39m
+2026-12-06T21:17:46.2935256Z [31m            false[39m
+2026-12-06T21:17:46.2935581Z [31m        browser log: |[39m
+2026-12-06T21:17:46.2935896Z [31m    ...[39m
+2026-12-06T21:17:46.2936893Z [31m[39m[log] [warn] Attempted to rerender, but the Ember application has had an unrecoverable error occur during render. You should reload the application after fixing the cause of the error.
+2026-12-06T21:17:46.2938598Z [log] [warn] Attempted to rerender, but the Ember application has had an unrecoverable error occur during render. You should reload the application after fixing the cause of the error.
+2026-12-06T21:17:46.2990013Z [32mok 9 [28 ms] - Concord - Unit | Lib | member-list: roles first, then everyone else online, then offline[39m
+2026-12-06T21:17:46.2991015Z [32m[39m[32mok 10 [9 ms] - Concord - Unit | Lib | long-press: moving the finger, as in a scroll, cancels it[39m
+2026-12-06T21:17:46.3223514Z [32m[39m[31mnot ok 11 [30 ms] - Horizon - Horizon | Integration | Component | Card | TopicActivityColumn: has the correct user details and class when there is only one post[39m
+2026-12-06T21:17:46.3224440Z [31m    ---[39m
+2026-12-06T21:17:46.3224724Z [31m        stack: >[39m
+2026-12-06T21:17:46.3226365Z [31m            Error: Assertion Failed: You attempted to update `categories` on `<Site:ember6>`, but it had already been used previously in the same computation.  Attempting to update a value after using it in a computation can cause logical errors, infinite revalidation bugs, and performance issues, and is not supported.[39m
+2026-12-06T21:17:46.3227816Z [31m            [39m
+2026-12-06T21:17:46.3228158Z [31m            `categories` was first used:[39m
+2026-12-06T21:17:46.3228516Z [31m            [39m
+2026-12-06T21:17:46.3228833Z [31m            - While rendering:[39m
+2026-12-06T21:17:46.3229205Z [31m              {ROOT}[39m
+2026-12-06T21:17:46.3229555Z [31m                - While rendering:[39m
+2026-12-06T21:17:46.3229930Z [31m                  {ROOT}[39m
+2026-12-06T21:17:46.3236760Z [31m                    foo[39m
+2026-12-06T21:17:46.3237106Z [31m            [39m
+2026-12-06T21:17:46.3237465Z [31m            Stack trace for the update:[39m
+2026-12-06T21:17:46.3238247Z [31m                at dirtyTagFor (http://localhost:7357/assets/js/chunk-ibvrre3w.digested.js:1681:39)[39m
+2026-12-06T21:17:46.3239133Z [31m                at setter (http://localhost:7357/assets/js/chunk-ibvrre3w.digested.js:1722:3)[39m
+2026-12-06T21:17:46.3239970Z [31m                at Site.set (http://localhost:7357/assets/js/chunk-ibvrre3w.digested.js:3229:3)[39m
+2026-12-06T21:17:46.3241209Z [31m                at Site.autoTrackedArraySetter [as categories] (http://localhost:7357/assets/js/chunk-baro83vs.digested.js:12554:7)[39m
+2026-12-06T21:17:46.3242213Z [31m                at Site.create (http://localhost:7357/assets/js/chunk-baro83vs.digested.js:37771:44)[39m
+2026-12-06T21:17:46.3243192Z [31m                at InternalFactoryManager.create (http://localhost:7357/assets/js/chunk-ibvrre3w.digested.js:6869:22)[39m
+2026-12-06T21:17:46.3244151Z [31m                at Proxy.create (http://localhost:7357/assets/js/chunk-ibvrre3w.digested.js:6596:13)[39m
+2026-12-06T21:17:46.3245073Z [31m                at StoreService._build (http://localhost:7357/assets/js/chunk-baro83vs.digested.js:31699:77)[39m
+2026-12-06T21:17:46.3246040Z [31m                at StoreService.createRecord (http://localhost:7357/assets/js/chunk-baro83vs.digested.js:31626:72)[39m
+2026-12-06T21:17:46.3247165Z [31m                at Site.createCurrent (http://localhost:7357/assets/js/chunk-baro83vs.digested.js:37767:16)[39m
+2026-12-06T21:17:46.3248043Z [31m                at targetKlass.current (http://localhost:7357/assets/js/chunk-baro83vs.digested.js:13128:44)[39m
+2026-12-06T21:17:46.3248982Z [31m                at Object.initialize (http://localhost:7357/assets/js/chunk-o1cgmjh6.digested.js:56712:21)[39m
+2026-12-06T21:17:46.3250279Z [31m                at http://localhost:7357/assets/js/chunk-h6un0cks.digested.js:17922:16[39m
+2026-12-06T21:17:46.3251125Z [31m                at Vertices.each (http://localhost:7357/assets/js/chunk-h6un0cks.digested.js:15857:4)[39m
+2026-12-06T21:17:46.3251983Z [31m                at Vertices.walk (http://localhost:7357/assets/js/chunk-h6un0cks.digested.js:15806:8)[39m
+2026-12-06T21:17:46.3252819Z [31m                at DAG.each (http://localhost:7357/assets/js/chunk-h6un0cks.digested.js:15755:18)[39m
+2026-12-06T21:17:46.3253839Z [31m                at DAG.topsort (http://localhost:7357/assets/js/chunk-h6un0cks.digested.js:15761:8)[39m
+2026-12-06T21:17:46.3255757Z [31m                at Discourse._runInitializer (http://localhost:7357/assets/js/chunk-h6un0cks.digested.js:17946:9)[39m
+2026-12-06T21:17:46.3256752Z [31m                at Discourse.runInitializers (http://localhost:7357/assets/js/chunk-h6un0cks.digested.js:17920:8)[39m
+2026-12-06T21:17:46.3258222Z [31m                at Discourse._bootSync (http://localhost:7357/assets/js/chunk-h6un0cks.digested.js:18496:9)[39m
+2026-12-06T21:17:46.3259174Z [31m                at Discourse.boot (http://localhost:7357/assets/js/chunk-h6un0cks.digested.js:18474:9)[39m
+2026-12-06T21:17:46.3259775Z [31m        message: >[39m
+2026-12-06T21:17:46.3261756Z [31m            Promise rejected before "has the correct user details and class when there is only one post": Assertion Failed: You attempted to update `categories` on `<Site:ember6>`, but it had already been used previously in the same computation.  Attempting to update a value after using it in a computation can cause logical errors, infinite revalidation bugs, and performance issues, and is not supported.[39m
+2026-12-06T21:17:46.3263552Z [31m            [39m
+2026-12-06T21:17:46.3263900Z [31m            `categories` was first used:[39m
+2026-12-06T21:17:46.3264276Z [31m            [39m
+2026-12-06T21:17:46.3264595Z [31m            - While rendering:[39m
+2026-12-06T21:17:46.3264932Z [31m              {ROOT}[39m
+2026-12-06T21:17:46.3265282Z [31m                - While rendering:[39m
+2026-12-06T21:17:46.3265609Z [31m                  {ROOT}[39m
+2026-12-06T21:17:46.3265937Z [31m                    foo[39m
+2026-12-06T21:17:46.3266252Z [31m            [39m
+2026-12-06T21:17:46.3266577Z [31m            Stack trace for the update:[39m
+2026-12-06T21:17:46.3266952Z [31m        negative: >[39m
+2026-12-06T21:17:46.3267269Z [31m            false[39m
+2026-12-06T21:17:46.3267587Z [31m        browser log: |[39m
+2026-12-06T21:17:46.3268716Z [31m            {"type":"warn","text":"Attempted to rerender, but the Ember application has had an unrecoverable error occur during render. You should reload the application after fixing the cause of the error."}[39m
+2026-12-06T21:17:46.3270457Z [31m            {"type":"warn","text":"Attempted to rerender, but the Ember application has had an unrecoverable error occur during render. You should reload the application after fixing the cause of the error."}[39m
+2026-12-06T21:17:46.3271421Z [31m    ...[39m
+2026-12-06T21:17:46.3272396Z [31m[39m[log] [warn] Attempted to rerender, but the Ember application has had an unrecoverable error occur during render. You should reload the application after fixing the cause of the error.
+2026-12-06T21:17:46.3273854Z [log] [warn] Attempted to rerender, but the Ember application has had an unrecoverable error occur during render. You should reload the application after fixing the cause of the error.
+2026-12-06T21:17:46.3275020Z [32mok 12 [30 ms] - Concord - Unit | Lib | member-list: a voice channel has no member list[39m
+2026-12-06T21:17:46.3554215Z [32m[39m[31mnot ok 13 [33 ms] - Horizon - Horizon | Integration | Component | Card | TopicActivityColumn: shows no user and the updated class when the topic was bumped long after the last post[39m
+2026-12-06T21:17:46.3555332Z [31m    ---[39m
+2026-12-06T21:17:46.3556064Z [31m        stack: >[39m
+2026-12-06T21:17:46.3557699Z [31m            Error: Assertion Failed: You attempted to update `categories` on `<Site:ember8>`, but it had already been used previously in the same computation.  Attempting to update a value after using it in a computation can cause logical errors, infinite revalidation bugs, and performance issues, and is not supported.[39m
+2026-12-06T21:17:46.3559182Z [31m            [39m
+2026-12-06T21:17:46.3559529Z [31m            `categories` was first used:[39m
+2026-12-06T21:17:46.3559900Z [31m            [39m
+2026-12-06T21:17:46.3560209Z [31m            - While rendering:[39m
+2026-12-06T21:17:46.3560961Z [31m              {ROOT}[39m
+2026-12-06T21:17:46.3561309Z [31m                - While rendering:[39m
+2026-12-06T21:17:46.3561674Z [31m                  {ROOT}[39m
+2026-12-06T21:17:46.3561994Z [31m                    foo[39m
+2026-12-06T21:17:46.3562294Z [31m            [39m
+2026-12-06T21:17:46.3562627Z [31m            Stack trace for the update:[39m
+2026-12-06T21:17:46.3563302Z [31m                at dirtyTagFor (http://localhost:7357/assets/js/chunk-ibvrre3w.digested.js:1681:39)[39m
+2026-12-06T21:17:46.3564131Z [31m                at setter (http://localhost:7357/assets/js/chunk-ibvrre3w.digested.js:1722:3)[39m
+2026-12-06T21:17:46.3564935Z [31m                at Site.set (http://localhost:7357/assets/js/chunk-ibvrre3w.digested.js:3229:3)[39m
+2026-12-06T21:17:46.3565928Z [31m                at Site.autoTrackedArraySetter [as categories] (http://localhost:7357/assets/js/chunk-baro83vs.digested.js:12554:7)[39m
+2026-12-06T21:17:46.3566929Z [31m                at Site.create (http://localhost:7357/assets/js/chunk-baro83vs.digested.js:37771:44)[39m
+2026-12-06T21:17:46.3567886Z [31m                at InternalFactoryManager.create (http://localhost:7357/assets/js/chunk-ibvrre3w.digested.js:6869:22)[39m
+2026-12-06T21:17:46.3568817Z [31m                at Proxy.create (http://localhost:7357/assets/js/chunk-ibvrre3w.digested.js:6596:13)[39m
+2026-12-06T21:17:46.3569724Z [31m                at StoreService._build (http://localhost:7357/assets/js/chunk-baro83vs.digested.js:31699:77)[39m
+2026-12-06T21:17:46.3570695Z [31m                at StoreService.createRecord (http://localhost:7357/assets/js/chunk-baro83vs.digested.js:31626:72)[39m
+2026-12-06T21:17:46.3571670Z [31m                at Site.createCurrent (http://localhost:7357/assets/js/chunk-baro83vs.digested.js:37767:16)[39m
+2026-12-06T21:17:46.3572598Z [31m                at targetKlass.current (http://localhost:7357/assets/js/chunk-baro83vs.digested.js:13128:44)[39m
+2026-12-06T21:17:46.3573529Z [31m                at Object.initialize (http://localhost:7357/assets/js/chunk-o1cgmjh6.digested.js:56712:21)[39m
+2026-12-06T21:17:46.3574604Z [31m                at http://localhost:7357/assets/js/chunk-h6un0cks.digested.js:17922:16[39m
+2026-12-06T21:17:46.3575438Z [31m                at Vertices.each (http://localhost:7357/assets/js/chunk-h6un0cks.digested.js:15857:4)[39m
+2026-12-06T21:17:46.3576297Z [31m                at Vertices.walk (http://localhost:7357/assets/js/chunk-h6un0cks.digested.js:15806:8)[39m
+2026-12-06T21:17:46.3577137Z [31m                at DAG.each (http://localhost:7357/assets/js/chunk-h6un0cks.digested.js:15755:18)[39m
+2026-12-06T21:17:46.3577970Z [31m                at DAG.topsort (http://localhost:7357/assets/js/chunk-h6un0cks.digested.js:15761:8)[39m
+2026-12-06T21:17:46.3578884Z [31m                at Discourse._runInitializer (http://localhost:7357/assets/js/chunk-h6un0cks.digested.js:17946:9)[39m
+2026-12-06T21:17:46.3579872Z [31m                at Discourse.runInitializers (http://localhost:7357/assets/js/chunk-h6un0cks.digested.js:17920:8)[39m
+2026-12-06T21:17:46.3580839Z [31m                at Discourse._bootSync (http://localhost:7357/assets/js/chunk-h6un0cks.digested.js:18496:9)[39m
+2026-12-06T21:17:46.3581691Z [31m                at Discourse.boot (http://localhost:7357/assets/js/chunk-h6un0cks.digested.js:18474:9)[39m
+2026-12-06T21:17:46.3582518Z [31m        message: >[39m
+2026-12-06T21:17:46.3584652Z [31m            Promise rejected before "shows no user and the updated class when the topic was bumped long after the last post": Assertion Failed: You attempted to update `categories` on `<Site:ember8>`, but it had already been used previously in the same computation.  Attempting to update a value after using it in a computation can cause logical errors, infinite revalidation bugs, and performance issues, and is not supported.[39m
+2026-12-06T21:17:46.3586436Z [31m            [39m
+2026-12-06T21:17:46.3586767Z [31m            `categories` was first used:[39m
+2026-12-06T21:17:46.3587136Z [31m            [39m
+2026-12-06T21:17:46.3587674Z [31m            - While rendering:[39m
+2026-12-06T21:17:46.3588024Z [31m              {ROOT}[39m
+2026-12-06T21:17:46.3588365Z [31m                - While rendering:[39m
+2026-12-06T21:17:46.3588730Z [31m                  {ROOT}[39m
+2026-12-06T21:17:46.3589043Z [31m                    foo[39m
+2026-12-06T21:17:46.3589350Z [31m            [39m
+2026-12-06T21:17:46.3589678Z [31m            Stack trace for the update:[39m
+2026-12-06T21:17:46.3590059Z [31m        negative: >[39m
+2026-12-06T21:17:46.3590362Z [31m            false[39m
+2026-12-06T21:17:46.3590663Z [31m        browser log: |[39m
+2026-12-06T21:17:46.3591775Z [31m            {"type":"warn","text":"Attempted to rerender, but the Ember application has had an unrecoverable error occur during render. You should reload the application after fixing the cause of the error."}[39m
+2026-12-06T21:17:46.3593521Z [31m            {"type":"warn","text":"Attempted to rerender, but the Ember application has had an unrecoverable error occur during render. You should reload the application after fixing the cause of the error."}[39m
+2026-12-06T21:17:46.3594503Z [31m    ...[39m
+2026-12-06T21:17:46.3595495Z [31m[39m[log] [warn] Attempted to rerender, but the Ember application has had an unrecoverable error occur during render. You should reload the application after fixing the cause of the error.
+2026-12-06T21:17:46.3596931Z [log] [warn] Attempted to rerender, but the Ember application has had an unrecoverable error occur during render. You should reload the application after fixing the cause of the error.
+2026-12-06T21:17:46.3728027Z [32mok 14 [42 ms] - Concord - Unit | Lib | channel-privacy: makes a category private, keeping groups' access levels[39m
+2026-12-06T21:17:46.3880052Z [32m[39m[31mnot ok 15 [28 ms] - Horizon - Horizon | Integration | Component | Card | HighContextTopicCard: shows the last reply line with the actual reply time when a reply is recent[39m
+2026-12-06T21:17:46.3881153Z [31m    ---[39m
+2026-12-06T21:17:46.3881482Z [31m        stack: >[39m
+2026-12-06T21:17:46.3883042Z [31m            Error: Assertion Failed: You attempted to update `categories` on `<Site:ember10>`, but it had already been used previously in the same computation.  Attempting to update a value after using it in a computation can cause logical errors, infinite revalidation bugs, and performance issues, and is not supported.[39m
+2026-12-06T21:17:46.3884487Z [31m            [39m
+2026-12-06T21:17:46.3884833Z [31m            `categories` was first used:[39m
+2026-12-06T21:17:46.3885202Z [31m            [39m
+2026-12-06T21:17:46.3885532Z [31m            - While rendering:[39m
+2026-12-06T21:17:46.3885885Z [31m              {ROOT}[39m
+2026-12-06T21:17:46.3886220Z [31m                - While rendering:[39m
+2026-12-06T21:17:46.3886580Z [31m                  {ROOT}[39m
+2026-12-06T21:17:46.3886912Z [31m                    foo[39m
+2026-12-06T21:17:46.3887216Z [31m            [39m
+2026-12-06T21:17:46.3887569Z [31m            Stack trace for the update:[39m
+2026-12-06T21:17:46.3889532Z [31m                at dirtyTagFor (http://localhost:7357/assets/js/chunk-ibvrre3w.digested.js:1681:39)[39m
+2026-12-06T21:17:46.3890371Z [31m                at setter (http://localhost:7357/assets/js/chunk-ibvrre3w.digested.js:1722:3)[39m
+2026-12-06T21:17:46.3891747Z [31m                at Site.set (http://localhost:7357/assets/js/chunk-ibvrre3w.digested.js:3229:3)[39m
+2026-12-06T21:17:46.3892689Z [31m                at Site.autoTrackedArraySetter [as categories] (http://localhost:7357/assets/js/chunk-baro83vs.digested.js:12554:7)[39m
+2026-12-06T21:17:46.3893683Z [31m                at Site.create (http://localhost:7357/assets/js/chunk-baro83vs.digested.js:37771:44)[39m
+2026-12-06T21:17:46.3894878Z [31m                at InternalFactoryManager.create (http://localhost:7357/assets/js/chunk-ibvrre3w.digested.js:6869:22)[39m
+2026-12-06T21:17:46.3896044Z [31m                at Proxy.create (http://localhost:7357/assets/js/chunk-ibvrre3w.digested.js:6596:13)[39m
+2026-12-06T21:17:46.3896980Z [31m                at StoreService._build (http://localhost:7357/assets/js/chunk-baro83vs.digested.js:31699:77)[39m
+2026-12-06T21:17:46.3897973Z [31m                at StoreService.createRecord (http://localhost:7357/assets/js/chunk-baro83vs.digested.js:31626:72)[39m
+2026-12-06T21:17:46.3898971Z [31m                at Site.createCurrent (http://localhost:7357/assets/js/chunk-baro83vs.digested.js:37767:16)[39m
+2026-12-06T21:17:46.3899868Z [31m                at targetKlass.current (http://localhost:7357/assets/js/chunk-baro83vs.digested.js:13128:44)[39m
+2026-12-06T21:17:46.3900837Z [31m                at Object.initialize (http://localhost:7357/assets/js/chunk-o1cgmjh6.digested.js:56712:21)[39m
+2026-12-06T21:17:46.3911544Z [31m                at http://localhost:7357/assets/js/chunk-h6un0cks.digested.js:17922:16[39m
+2026-12-06T21:17:46.3912583Z [31m                at Vertices.each (http://localhost:7357/assets/js/chunk-h6un0cks.digested.js:15857:4)[39m
+2026-12-06T21:17:46.3913501Z [31m                at Vertices.walk (http://localhost:7357/assets/js/chunk-h6un0cks.digested.js:15806:8)[39m
+2026-12-06T21:17:46.3914298Z [31m                at DAG.each (http://localhost:7357/assets/js/chunk-h6un0cks.digested.js:15755:18)[39m
+2026-12-06T21:17:46.3915133Z [31m                at DAG.topsort (http://localhost:7357/assets/js/chunk-h6un0cks.digested.js:15761:8)[39m
+2026-12-06T21:17:46.3916047Z [31m                at Discourse._runInitializer (http://localhost:7357/assets/js/chunk-h6un0cks.digested.js:17946:9)[39m
+2026-12-06T21:17:46.3916905Z [31m                at Discourse.runInitializers (http://localhost:7357/assets/js/chunk-h6un0cks.digested.js:17920:8)[39m
+2026-12-06T21:17:46.3917771Z [31m                at Discourse._bootSync (http://localhost:7357/assets/js/chunk-h6un0cks.digested.js:18496:9)[39m
+2026-12-06T21:17:46.3918597Z [31m                at Discourse.boot (http://localhost:7357/assets/js/chunk-h6un0cks.digested.js:18474:9)[39m
+2026-12-06T21:17:46.3919163Z [31m        message: >[39m
+2026-12-06T21:17:46.3921277Z [31m            Promise rejected before "shows the last reply line with the actual reply time when a reply is recent": Assertion Failed: You attempted to update `categories` on `<Site:ember10>`, but it had already been used previously in the same computation.  Attempting to update a value after using it in a computation can cause logical errors, infinite revalidation bugs, and performance issues, and is not supported.[39m
+2026-12-06T21:17:46.3923095Z [31m            [39m
+2026-12-06T21:17:46.3923449Z [31m            `categories` was first used:[39m
+2026-12-06T21:17:46.3923831Z [31m            [39m
+2026-12-06T21:17:46.3924159Z [31m            - While rendering:[39m
+2026-12-06T21:17:46.3924535Z [31m              {ROOT}[39m
+2026-12-06T21:17:46.3924885Z [31m                - While rendering:[39m
+2026-12-06T21:17:46.3925249Z [31m                  {ROOT}[39m
+2026-12-06T21:17:46.3925575Z [31m                    foo[39m
+2026-12-06T21:17:46.3925884Z [31m            [39m
+2026-12-06T21:17:46.3926228Z [31m            Stack trace for the update:[39m
+2026-12-06T21:17:46.3926619Z [31m        negative: >[39m
+2026-12-06T21:17:46.3926943Z [31m            false[39m
+2026-12-06T21:17:46.3927269Z [31m        browser log: |[39m
+2026-12-06T21:17:46.3928869Z [31m            {"type":"warn","text":"Attempted to rerender, but the Ember application has had an unrecoverable error occur during render. You should reload the application after fixing the cause of the error."}[39m
+2026-12-06T21:17:46.3930657Z [31m            {"type":"warn","text":"Attempted to rerender, but the Ember application has had an unrecoverable error occur during render. You should reload the application after fixing the cause of the error."}[39m
+2026-12-06T21:17:46.3931610Z [31m    ...[39m
+2026-12-06T21:17:46.3932691Z [31m[39m[log] [warn] Attempted to rerender, but the Ember application has had an unrecoverable error occur during render. You should reload the application after fixing the cause of the error.
+2026-12-06T21:17:46.3934103Z [log] [warn] Attempted to rerender, but the Ember application has had an unrecoverable error occur during render. You should reload the application after fixing the cause of the error.
+2026-12-06T21:17:46.4126390Z [32mok 16 [30 ms] - Concord - Unit | Lib | sidebar-sections: names are listed once each[39m
+2026-12-06T21:17:46.4127452Z [32m[39m[32mok 17 [6 ms] - Concord - Unit | Lib | long-press: fires after a held touch, and swallows the click that ends it[39m
+2026-12-06T21:17:46.4148076Z [32m[39m[31mnot ok 18 [28 ms] - Horizon - Horizon | Integration | Component | Card | TopicActivityColumn: has the correct user details and class when there are multiple posts[39m
+2026-12-06T21:17:46.4149012Z [31m    ---[39m
+2026-12-06T21:17:46.4149311Z [31m        stack: >[39m
+2026-12-06T21:17:46.4150909Z [31m            Error: Assertion Failed: You attempted to update `categories` on `<Site:ember12>`, but it had already been used previously in the same computation.  Attempting to update a value after using it in a computation can cause logical errors, infinite revalidation bugs, and performance issues, and is not supported.[39m
+2026-12-06T21:17:46.4152301Z [31m            [39m
+2026-12-06T21:17:46.4152661Z [31m            `categories` was first used:[39m
+2026-12-06T21:17:46.4153076Z [31m            [39m
+2026-12-06T21:17:46.4153406Z [31m            - While rendering:[39m
+2026-12-06T21:17:46.4153781Z [31m              {ROOT}[39m
+2026-12-06T21:17:46.4154141Z [31m                - While rendering:[39m
+2026-12-06T21:17:46.4154521Z [31m                  {ROOT}[39m
+2026-12-06T21:17:46.4154844Z [31m                    foo[39m
+2026-12-06T21:17:46.4155140Z [31m            [39m
+2026-12-06T21:17:46.4155440Z [31m            Stack trace for the update:[39m
+2026-12-06T21:17:46.4156118Z [31m                at dirtyTagFor (http://localhost:7357/assets/js/chunk-ibvrre3w.digested.js:1681:39)[39m
+2026-12-06T21:17:46.4157055Z [31m                at setter (http://localhost:7357/assets/js/chunk-ibvrre3w.digested.js:1722:3)[39m
+2026-12-06T21:17:46.4157860Z [31m                at Site.set (http://localhost:7357/assets/js/chunk-ibvrre3w.digested.js:3229:3)[39m
+2026-12-06T21:17:46.4158814Z [31m                at Site.autoTrackedArraySetter [as categories] (http://localhost:7357/assets/js/chunk-baro83vs.digested.js:12554:7)[39m
+2026-12-06T21:17:46.4162294Z [31m                at Site.create (http://localhost:7357/assets/js/chunk-baro83vs.digested.js:37771:44)[39m
+2026-12-06T21:17:46.4163451Z [31m                at InternalFactoryManager.create (http://localhost:7357/assets/js/chunk-ibvrre3w.digested.js:6869:22)[39m
+2026-12-06T21:17:46.4165045Z [31m                at Proxy.create (http://localhost:7357/assets/js/chunk-ibvrre3w.digested.js:6596:13)[39m
+2026-12-06T21:17:46.4166006Z [31m                at StoreService._build (http://localhost:7357/assets/js/chunk-baro83vs.digested.js:31699:77)[39m
+2026-12-06T21:17:46.4167053Z [31m                at StoreService.createRecord (http://localhost:7357/assets/js/chunk-baro83vs.digested.js:31626:72)[39m
+2026-12-06T21:17:46.4168048Z [31m                at Site.createCurrent (http://localhost:7357/assets/js/chunk-baro83vs.digested.js:37767:16)[39m
+2026-12-06T21:17:46.4169020Z [31m                at targetKlass.current (http://localhost:7357/assets/js/chunk-baro83vs.digested.js:13128:44)[39m
+2026-12-06T21:17:46.4170380Z [31m                at Object.initialize (http://localhost:7357/assets/js/chunk-o1cgmjh6.digested.js:56712:21)[39m
+2026-12-06T21:17:46.4171238Z [31m                at http://localhost:7357/assets/js/chunk-h6un0cks.digested.js:17922:16[39m
+2026-12-06T21:17:46.4172071Z [31m                at Vertices.each (http://localhost:7357/assets/js/chunk-h6un0cks.digested.js:15857:4)[39m
+2026-12-06T21:17:46.4172955Z [31m                at Vertices.walk (http://localhost:7357/assets/js/chunk-h6un0cks.digested.js:15806:8)[39m
+2026-12-06T21:17:46.4173962Z [31m                at DAG.each (http://localhost:7357/assets/js/chunk-h6un0cks.digested.js:15755:18)[39m
+2026-12-06T21:17:46.4176675Z [31m                at DAG.topsort (http://localhost:7357/assets/js/chunk-h6un0cks.digested.js:15761:8)[39m
+2026-12-06T21:17:46.4177685Z [31m                at Discourse._runInitializer (http://localhost:7357/assets/js/chunk-h6un0cks.digested.js:17946:9)[39m
+2026-12-06T21:17:46.4178719Z [31m                at Discourse.runInitializers (http://localhost:7357/assets/js/chunk-h6un0cks.digested.js:17920:8)[39m
+2026-12-06T21:17:46.4179713Z [31m                at Discourse._bootSync (http://localhost:7357/assets/js/chunk-h6un0cks.digested.js:18496:9)[39m
+2026-12-06T21:17:46.4180646Z [31m                at Discourse.boot (http://localhost:7357/assets/js/chunk-h6un0cks.digested.js:18474:9)[39m
+2026-12-06T21:17:46.4181268Z [31m        message: >[39m
+2026-12-06T21:17:46.4183341Z [31m            Promise rejected before "has the correct user details and class when there are multiple posts": Assertion Failed: You attempted to update `categories` on `<Site:ember12>`, but it had already been used previously in the same computation.  Attempting to update a value after using it in a computation can cause logical errors, infinite revalidation bugs, and performance issues, and is not supported.[39m
+2026-12-06T21:17:46.4185162Z [31m            [39m
+2026-12-06T21:17:46.4185474Z [31m            `categories` was first used:[39m
+2026-12-06T21:17:46.4185782Z [31m            [39m
+2026-12-06T21:17:46.4186039Z [31m            - While rendering:[39m
+2026-12-06T21:17:46.4186342Z [31m              {ROOT}[39m
+2026-12-06T21:17:46.4186629Z [31m                - While rendering:[39m
+2026-12-06T21:17:46.4186945Z [31m                  {ROOT}[39m
+2026-12-06T21:17:46.4187233Z [31m                    foo[39m
+2026-12-06T21:17:46.4187518Z [31m            [39m
+2026-12-06T21:17:46.4187848Z [31m            Stack trace for the update:[39m
+2026-12-06T21:17:46.4188224Z [31m        negative: >[39m
+2026-12-06T21:17:46.4188502Z [31m            false[39m
+2026-12-06T21:17:46.4188794Z [31m        browser log: |[39m
+2026-12-06T21:17:46.4189942Z [31m            {"type":"warn","text":"Attempted to rerender, but the Ember application has had an unrecoverable error occur during render. You should reload the application after fixing the cause of the error."}[39m
+2026-12-06T21:17:46.4191779Z [31m            {"type":"warn","text":"Attempted to rerender, but the Ember application has had an unrecoverable error occur during render. You should reload the application after fixing the cause of the error."}[39m
+2026-12-06T21:17:46.4192780Z [31m    ...[39m
+2026-12-06T21:17:46.4193783Z [31m[39m[log] [warn] Attempted to rerender, but the Ember application has had an unrecoverable error occur during render. You should reload the application after fixing the cause of the error.
+2026-12-06T21:17:46.4195191Z [log] [warn] Attempted to rerender, but the Ember application has had an unrecoverable error occur during render. You should reload the application after fixing the cause of the error.
+2026-12-06T21:17:46.4517268Z [32mok 19 [25 ms] - Concord - Unit | Lib | member-list: a private chat channel lists only its own members[39m
+2026-12-06T21:17:46.5043419Z [32m[39m[32mok 20 [55 ms] - Concord - Unit | Lib | sidebar-sections: a change keeps sections saved elsewhere since the page loaded[39m
+2026-12-06T21:17:46.5554935Z [32m[39m[32mok 21 [49 ms] - Concord - Unit | Lib | channel-privacy: leaves a public category's levels alone when it stays public[39m
+2026-12-06T21:17:46.6429696Z [32m[39m[32mok 22 [87 ms] - Concord - Integration | Concord | ChannelActions: the delete dialog shows a sidebar section name as text[39m
+2026-12-06T21:17:46.7144583Z [32m[39m[32mok 23 [57 ms] - Concord - Unit | Lib | sidebar-sections: moves a channel between sections, and out of them[39m
+2026-12-06T21:17:46.7145243Z [32m[39m[32mok 24 [8 ms] - Concord - Unit | Lib | long-press: a short tap is an ordinary tap[39m
+2026-12-06T21:17:46.7507061Z [32m[39m[32mok 25 [31 ms] - Concord - Unit | Lib | member-list: empty sections are left out[39m
+2026-12-06T21:17:46.8220435Z [32m[39m[32mok 26 [49 ms] - Concord - Unit | Lib | channel-privacy: makes a category public[39m
+2026-12-06T21:17:46.8247362Z [32m[39m[32mok 27 [9 ms] - Concord - Unit | Migrations | 0001-rename-sidebar-groups-to-sections: moves sidebar_groups to sidebar_sections[39m
+2026-12-06T21:17:46.8248739Z [32m[39m[32mok 28 [9 ms] - Concord - Unit | Lib | channel-links: a text channel shows a mention count, or a dot when only unread[39m
+2026-12-06T21:17:46.8583991Z [32m[39m[32mok 29 [40 ms] - Concord - Unit | Lib | channel-privacy: knows when a public subcategory keeps it public[39m
+2026-12-06T21:17:46.8864197Z [32m[39m[32mok 30 [27 ms] - Concord - Unit | Lib | channel-privacy: is offered only to people who can edit the category[39m
+2026-12-06T21:17:46.9242954Z [32m[39m[32mok 31 [32 ms] - Concord - Unit | Lib | channel-privacy: reads a public category[39m
+2026-12-06T21:17:46.9763290Z [32m[39m[32mok 32 [42 ms] - Concord - Unit | Lib | sidebar-sections: adds a channel to a new section at the end[39m
+2026-12-06T21:17:46.9764000Z [32m[39m[32mok 33 [5 ms] - Concord - Unit | Lib | long-press: ignores the mouse[39m
+2026-12-06T21:17:47.0172701Z [32m[39m[32mok 34 [25 ms] - Concord - Unit | Lib | member-list: a public chat channel lists everyone online[39m
+2026-12-06T21:17:47.0173698Z [32m[39m[32mok 35 [5 ms] - Concord - Unit | Lib | channel-links: a DM counts its unread messages[39m
+2026-12-06T21:17:47.0192431Z [32m[39m[32mok 36 [6 ms] - Concord - Unit | Migrations | 0001-rename-sidebar-groups-to-sections: leaves settings without sidebar_groups alone[39m
+2026-12-06T21:17:47.0228588Z [32m[39m[31mnot ok 37 Chrome 156.0 - [undefined ms] - Global error: NotFoundError: Failed to execute 'insertBefore' on 'Node': The node before which the new node is to be inserted is not a child of this node. at qunit.html.erb, line ?[39m
+2026-12-06T21:17:47.0229701Z [31m While executing test: Integration | Concord | ChannelActions: the delete dialog shows a voice room name as text[39m
+2026-12-06T21:17:47.0230543Z [31m[39m[log] [error] NotFoundError: Failed to execute 'insertBefore' on 'Node': The node before which the new node is to be inserted is not a child of this node. at qunit.html.erb:?
+2026-12-06T21:17:47.0306621Z [log] [warn] Attempted to rerender, but the Ember application has had an unrecoverable error occur during render. You should reload the application after fixing the cause of the error.
+2026-12-06T21:17:47.0308829Z [31mnot ok 38 Chrome 156.0 - [undefined ms] - Global error: NotFoundError: Failed to execute 'insertBefore' on 'Node': The node before which the new node is to be inserted is not a child of this node. at qunit.html.erb, line ?[39m
+2026-12-06T21:17:47.0310507Z [31m After execution of test: Integration | Concord | ChannelActions: the delete dialog shows a voice room name as text[39m
+2026-12-06T21:17:47.0311819Z [31m[39m[log] [error] NotFoundError: Failed to execute 'insertBefore' on 'Node': The node before which the new node is to be inserted is not a child of this node. at qunit.html.erb:?
+2026-12-06T21:17:47.0348981Z [31mnot ok 39 Chrome 156.0 - [undefined ms] - Global error: Error: Assertion Failed: You attempted to update `show` on `<DialogService:ember30>`, but it had already been used previously in the same computation.  Attempting to update a value after using it in a computation can cause logical errors, infinite revalidation bugs, and performance issues, and is not supported.[39m
+2026-12-06T21:17:47.0351005Z 
+2026-12-06T21:17:47.0351236Z [31m`show` was first used:[39m
+2026-12-06T21:17:47.0351421Z 
+2026-12-06T21:17:47.0351584Z [31m- While rendering:[39m
+2026-12-06T21:17:47.0351886Z [31m  {ROOT}[39m
+2026-12-06T21:17:47.0352178Z [31m    - While rendering:[39m
+2026-12-06T21:17:47.0352505Z [31m      {ROOT}[39m
+2026-12-06T21:17:47.0352784Z [31m        DialogHolder[39m
+2026-12-06T21:17:47.0353156Z [31m          (result of a `unknown` helper)[39m
+2026-12-06T21:17:47.0353800Z [31m            this.dialog.show[39m
+2026-12-06T21:17:47.0354010Z 
+2026-12-06T21:17:47.0354256Z [31mStack trace for the update: at qunit.html.erb, line ?[39m
+2026-12-06T21:17:47.0355059Z [31m After execution of test: Integration | Concord | ChannelActions: the delete dialog shows a voice room name as text[39m
+2026-12-06T21:17:47.0357030Z [31m[39m[log] [error] Error: Assertion Failed: You attempted to update `show` on `<DialogService:ember30>`, but it had already been used previously in the same computation.  Attempting to update a value after using it in a computation can cause logical errors, infinite revalidation bugs, and performance issues, and is not supported.
+2026-12-06T21:17:47.0358285Z 
+2026-12-06T21:17:47.0358390Z `show` was first used:
+2026-12-06T21:17:47.0358546Z 
+2026-12-06T21:17:47.0358634Z - While rendering:
+2026-12-06T21:17:47.0358845Z   {ROOT}
+2026-12-06T21:17:47.0359041Z     - While rendering:
+2026-12-06T21:17:47.0359269Z       {ROOT}
+2026-12-06T21:17:47.0359487Z         DialogHolder
+2026-12-06T21:17:47.0359747Z           (result of a `unknown` helper)
+2026-12-06T21:17:47.0360054Z             this.dialog.show
+2026-12-06T21:17:47.0360224Z 
+2026-12-06T21:17:47.0360532Z Stack trace for the update: at qunit.html.erb:?
+2026-12-06T21:17:47.0635466Z [31mnot ok 40 [48 ms] - Concord - Integration | Concord | ChannelActions: the delete dialog shows a voice room name as text[39m
+2026-12-06T21:17:47.0636298Z [31m    ---[39m
+2026-12-06T21:17:47.0636581Z [31m        stack: >[39m
+2026-12-06T21:17:47.0637358Z [31m            NotFoundError: Failed to execute 'insertBefore' on 'Node': The node before which the new node is to be inserted is not a child of this node.[39m
+2026-12-06T21:17:47.0638417Z [31m                at TreeConstruction.insertBefore (http://localhost:7357/assets/js/chunk-h6un0cks.digested.js:11264:10)[39m
+2026-12-06T21:17:47.0639410Z [31m                at NewTreeBuilder.__appendComment (http://localhost:7357/assets/js/chunk-h6un0cks.digested.js:11123:7)[39m
+2026-12-06T21:17:47.0640580Z [31m                at NewTreeBuilder.appendComment (http://localhost:7357/assets/js/chunk-h6un0cks.digested.js:11118:34)[39m
+2026-12-06T21:17:47.0641639Z [31m                at AppendingBlockImpl.finalize (http://localhost:7357/assets/js/chunk-h6un0cks.digested.js:11177:34)[39m
+2026-12-06T21:17:47.0642547Z [31m                at NewTreeBuilder.popBlock (http://localhost:7357/assets/js/chunk-h6un0cks.digested.js:10996:16)[39m
+2026-12-06T21:17:47.0643301Z [31m                at VM.execute (http://localhost:7357/assets/js/chunk-h6un0cks.digested.js:13131:42)[39m
+2026-12-06T21:17:47.0643956Z [31m                at http://localhost:7357/assets/js/chunk-h6un0cks.digested.js:13199:57[39m
+2026-12-06T21:17:47.0644737Z [31m                at debug.runInTrackingTransaction (http://localhost:7357/assets/js/chunk-ibvrre3w.digested.js:1042:17)[39m
+2026-12-06T21:17:47.0645598Z [31m                at TemplateIteratorImpl.sync (http://localhost:7357/assets/js/chunk-h6un0cks.digested.js:13199:18)[39m
+2026-12-06T21:17:47.0646304Z [31m                at http://localhost:7357/assets/js/chunk-h6un0cks.digested.js:14921:41[39m
+2026-12-06T21:17:47.0647067Z [31m                at ComponentRootState.<anonymous> (http://localhost:7357/assets/js/chunk-h6un0cks.digested.js:14900:4)[39m
+2026-12-06T21:17:47.0648672Z [31m                at ComponentRootState.render (http://localhost:7357/assets/js/chunk-h6un0cks.digested.js:14933:15)[39m
+2026-12-06T21:17:47.0649535Z [31m                at http://localhost:7357/assets/js/chunk-h6un0cks.digested.js:15074:11[39m
+2026-12-06T21:17:47.0658934Z [31m                at inTransaction (http://localhost:7357/assets/js/chunk-h6un0cks.digested.js:11899:4)[39m
+2026-12-06T21:17:47.0659935Z [31m                at RendererState.renderRoots (http://localhost:7357/assets/js/chunk-h6un0cks.digested.js:15065:4)[39m
+2026-12-06T21:17:47.0661259Z [31m                at #renderRootsTransaction (http://localhost:7357/assets/js/chunk-h6un0cks.digested.js:15052:9)[39m
+2026-12-06T21:17:47.0662194Z [31m                at RendererState.renderRoot (http://localhost:7357/assets/js/chunk-h6un0cks.digested.js:15044:31)[39m
+2026-12-06T21:17:47.0663093Z [31m                at BaseRenderer.render (http://localhost:7357/assets/js/chunk-h6un0cks.digested.js:15237:21)[39m
+2026-12-06T21:17:47.0664001Z [31m                at renderComponent (http://localhost:7357/assets/js/chunk-h6un0cks.digested.js:15179:29)[39m
+2026-12-06T21:17:47.0664756Z [31m                at http://localhost:7357/assets/js/test-entrypoint-ia6k4fsz.digested.js:2244:32[39m
+2026-12-06T21:17:47.0665486Z [31m                at invoke (http://localhost:7357/assets/js/chunk-ibvrre3w.digested.js:5383:32)[39m
+2026-12-06T21:17:47.0666281Z [31m                at Queue.flush (http://localhost:7357/assets/js/chunk-ibvrre3w.digested.js:5320:7)[39m
+2026-12-06T21:17:47.0667183Z [31m                at DeferredActionQueues.flush (http://localhost:7357/assets/js/chunk-ibvrre3w.digested.js:5439:22)[39m
+2026-12-06T21:17:47.0668082Z [31m                at Backburner._end (http://localhost:7357/assets/js/chunk-ibvrre3w.digested.js:5732:30)[39m
+2026-12-06T21:17:47.0669013Z [31m                at Backburner._boundAutorunEnd (http://localhost:7357/assets/js/chunk-ibvrre3w.digested.js:5515:10)[39m
+2026-12-06T21:17:47.0669599Z [31m        message: >[39m
+2026-12-06T21:17:47.0670384Z [31m            global failure: NotFoundError: Failed to execute 'insertBefore' on 'Node': The node before which the new node is to be inserted is not a child of this node.[39m
+2026-12-06T21:17:47.0671102Z [31m        negative: >[39m
+2026-12-06T21:17:47.0671373Z [31m            false[39m
+2026-12-06T21:17:47.0671642Z [31m        browser log: |[39m
+2026-12-06T21:17:47.0671900Z [31m    ...[39m
+2026-12-06T21:17:47.0672753Z [31m[39m[log] [warn] Attempted to rerender, but the Ember application has had an unrecoverable error occur during render. You should reload the application after fixing the cause of the error.
+2026-12-06T21:17:47.0674068Z [log] [warn] Attempted to rerender, but the Ember application has had an unrecoverable error occur during render. You should reload the application after fixing the cause of the error.
+2026-12-06T21:17:47.0724539Z [31mnot ok 41 Chrome 156.0 - [undefined ms] - Global error: Uncaught Error: Assertion Failed: You attempted to update `required_tag_groups` on `<Category:ember33>`, but it had already been used previously in the same computation.  Attempting to update a value after using it in a computation can cause logical errors, infinite revalidation bugs, and performance issues, and is not supported.[39m
+2026-12-06T21:17:47.0726129Z 
+2026-12-06T21:17:47.0726367Z [31m`required_tag_groups` was first used:[39m
+2026-12-06T21:17:47.0726627Z 
+2026-12-06T21:17:47.0726781Z [31m- While rendering:[39m
+2026-12-06T21:17:47.0727076Z [31m  {ROOT}[39m
+2026-12-06T21:17:47.0727381Z [31m    - While rendering:[39m
+2026-12-06T21:17:47.0727683Z [31m      {ROOT}[39m
+2026-12-06T21:17:47.0727990Z [31m        DialogHolder[39m
+2026-12-06T21:17:47.0728165Z 
+2026-12-06T21:17:47.0728673Z [31mStack trace for the update: at http://localhost:7357/assets/js/chunk-ibvrre3w.digested.js, line 1097[39m
+2026-12-06T21:17:47.0729625Z [31m While executing test: Unit | Lib | sidebar-sections: renames, reorders and deletes sections[39m
+2026-12-06T21:17:47.0732302Z [31m[39m[log] [error] Uncaught Error: Assertion Failed: You attempted to update `required_tag_groups` on `<Category:ember33>`, but it had already been used previously in the same computation.  Attempting to update a value after using it in a computation can cause logical errors, infinite revalidation bugs, and performance issues, and is not supported.
+2026-12-06T21:17:47.0733694Z 
+2026-12-06T21:17:47.0733832Z `required_tag_groups` was first used:
+2026-12-06T21:17:47.0734061Z 
+2026-12-06T21:17:47.0734170Z - While rendering:
+2026-12-06T21:17:47.0734661Z   {ROOT}
+2026-12-06T21:17:47.0734892Z     - While rendering:
+2026-12-06T21:17:47.0735141Z       {ROOT}
+2026-12-06T21:17:47.0735617Z         DialogHolder
+2026-12-06T21:17:47.0735782Z 
+2026-12-06T21:17:47.0736102Z Stack trace for the update: at http://localhost:7357/assets/js/chunk-ibvrre3w.digested.js:1097
+2026-12-06T21:17:47.1992574Z ##[endgroup]
+2026-12-06T21:17:47.1992846Z 1..41
+2026-12-06T21:17:47.1993061Z # tests 41
+2026-12-06T21:17:47.1993316Z # pass  29
+2026-12-06T21:17:47.1993532Z # skip  0
+2026-12-06T21:17:47.1993750Z # todo  0
+2026-12-06T21:17:47.1993974Z # fail  12
+2026-12-06T21:17:47.1994116Z 
+2026-12-06T21:17:47.1994274Z [Deprecation Counter] No deprecations logged
+2026-12-06T21:17:47.1994565Z 
+2026-12-06T21:17:47.1994569Z 
+2026-12-06T21:17:47.1994670Z Failures:
+2026-12-06T21:17:47.1994815Z 
+2026-12-06T21:17:47.2018857Z ##[error]QUnit Test Failure: Global error: NotFoundError: Failed to execute 'insertBefore' on 'Node': The node before which the new node is to be inserted is not a child of this node. at qunit.html.erb, line ?
+2026-12-06T21:17:47.2026548Z  While executing test: Integration | Helper | action: string argument
+2026-12-06T21:17:47.2026945Z 
+2026-12-06T21:17:47.2028203Z [31mnot ok 5 Chrome 156.0 - [undefined ms] - Global error: NotFoundError: Failed to execute 'insertBefore' on 'Node': The node before which the new node is to be inserted is not a child of this node. at qunit.html.erb, line ?[39m
+2026-12-06T21:17:47.2029564Z [31m While executing test: Integration | Helper | action: string argument[39m
+2026-12-06T21:17:47.2031115Z [31m[39m::error ::QUnit Test Failure: Global error: NotFoundError: Failed to execute 'insertBefore' on 'Node': The node before which the new node is to be inserted is not a child of this node. at qunit.html.erb, line ?
+2026-12-06T21:17:47.2032293Z  After execution of test: Integration | Helper | action: string argument
+2026-12-06T21:17:47.2032660Z 
+2026-12-06T21:17:47.2033707Z [31mnot ok 7 Chrome 156.0 - [undefined ms] - Global error: NotFoundError: Failed to execute 'insertBefore' on 'Node': The node before which the new node is to be inserted is not a child of this node. at qunit.html.erb, line ?[39m
+2026-12-06T21:17:47.2035011Z [31m After execution of test: Integration | Helper | action: string argument[39m
+2026-12-06T21:17:47.2035735Z [31m[39m::error ::QUnit Test Failure: Horizon - Integration | Helper | action: string argument
+2026-12-06T21:17:47.2036385Z [31mnot ok 8 [46 ms] - Horizon - Integration | Helper | action: string argument[39m
+2026-12-06T21:17:47.2036963Z [31m    ---[39m
+2026-12-06T21:17:47.2037221Z [31m        stack: >[39m
+2026-12-06T21:17:47.2037981Z [31m            NotFoundError: Failed to execute 'insertBefore' on 'Node': The node before which the new node is to be inserted is not a child of this node.[39m
+2026-12-06T21:17:47.2039084Z [31m                at TreeConstruction.insertBefore (http://localhost:7357/assets/js/chunk-h6un0cks.digested.js:11264:10)[39m
+2026-12-06T21:17:47.2040129Z [31m                at NewTreeBuilder.__appendComment (http://localhost:7357/assets/js/chunk-h6un0cks.digested.js:11123:7)[39m
+2026-12-06T21:17:47.2041405Z [31m                at NewTreeBuilder.appendComment (http://localhost:7357/assets/js/chunk-h6un0cks.digested.js:11118:34)[39m
+2026-12-06T21:17:47.2042518Z [31m                at AppendingBlockImpl.finalize (http://localhost:7357/assets/js/chunk-h6un0cks.digested.js:11177:34)[39m
+2026-12-06T21:17:47.2043525Z [31m                at NewTreeBuilder.popBlock (http://localhost:7357/assets/js/chunk-h6un0cks.digested.js:10996:16)[39m
+2026-12-06T21:17:47.2044978Z [31m                at VM.execute (http://localhost:7357/assets/js/chunk-h6un0cks.digested.js:13131:42)[39m
+2026-12-06T21:17:47.2045813Z [31m                at http://localhost:7357/assets/js/chunk-h6un0cks.digested.js:13199:57[39m
+2026-12-06T21:17:47.2046695Z [31m                at debug.runInTrackingTransaction (http://localhost:7357/assets/js/chunk-ibvrre3w.digested.js:1042:17)[39m
+2026-12-06T21:17:47.2047701Z [31m                at TemplateIteratorImpl.sync (http://localhost:7357/assets/js/chunk-h6un0cks.digested.js:13199:18)[39m
+2026-12-06T21:17:47.2048808Z [31m                at http://localhost:7357/assets/js/chunk-h6un0cks.digested.js:14921:41[39m
+2026-12-06T21:17:47.2049744Z [31m                at ComponentRootState.<anonymous> (http://localhost:7357/assets/js/chunk-h6un0cks.digested.js:14900:4)[39m
+2026-12-06T21:17:47.2050775Z [31m                at ComponentRootState.render (http://localhost:7357/assets/js/chunk-h6un0cks.digested.js:14933:15)[39m
+2026-12-06T21:17:47.2051654Z [31m                at http://localhost:7357/assets/js/chunk-h6un0cks.digested.js:15074:11[39m
+2026-12-06T21:17:47.2052424Z [31m                at inTransaction (http://localhost:7357/assets/js/chunk-h6un0cks.digested.js:11899:4)[39m
+2026-12-06T21:17:47.2053355Z [31m                at RendererState.renderRoots (http://localhost:7357/assets/js/chunk-h6un0cks.digested.js:15065:4)[39m
+2026-12-06T21:17:47.2054586Z [31m                at #renderRootsTransaction (http://localhost:7357/assets/js/chunk-h6un0cks.digested.js:15052:9)[39m
+2026-12-06T21:17:47.2055549Z [31m                at RendererState.renderRoot (http://localhost:7357/assets/js/chunk-h6un0cks.digested.js:15044:31)[39m
+2026-12-06T21:17:47.2056467Z [31m                at BaseRenderer.render (http://localhost:7357/assets/js/chunk-h6un0cks.digested.js:15237:21)[39m
+2026-12-06T21:17:47.2057412Z [31m                at renderComponent (http://localhost:7357/assets/js/chunk-h6un0cks.digested.js:15179:29)[39m
+2026-12-06T21:17:47.2058343Z [31m                at http://localhost:7357/assets/js/test-entrypoint-ia6k4fsz.digested.js:2244:32[39m
+2026-12-06T21:17:47.2059211Z [31m                at invoke (http://localhost:7357/assets/js/chunk-ibvrre3w.digested.js:5383:32)[39m
+2026-12-06T21:17:47.2060042Z [31m                at Queue.flush (http://localhost:7357/assets/js/chunk-ibvrre3w.digested.js:5320:7)[39m
+2026-12-06T21:17:47.2060905Z [31m                at DeferredActionQueues.flush (http://localhost:7357/assets/js/chunk-ibvrre3w.digested.js:5439:22)[39m
+2026-12-06T21:17:47.2061764Z [31m                at Backburner._end (http://localhost:7357/assets/js/chunk-ibvrre3w.digested.js:5732:30)[39m
+2026-12-06T21:17:47.2062617Z [31m                at Backburner._boundAutorunEnd (http://localhost:7357/assets/js/chunk-ibvrre3w.digested.js:5515:10)[39m
+2026-12-06T21:17:47.2063216Z [31m        message: >[39m
+2026-12-06T21:17:47.2064089Z [31m            global failure: NotFoundError: Failed to execute 'insertBefore' on 'Node': The node before which the new node is to be inserted is not a child of this node.[39m
+2026-12-06T21:17:47.2064938Z [31m        negative: >[39m
+2026-12-06T21:17:47.2065259Z [31m            false[39m
+2026-12-06T21:17:47.2065580Z [31m        browser log: |[39m
+2026-12-06T21:17:47.2065852Z [31m    ...[39m
+2026-12-06T21:17:47.2066900Z [31m[39m::error ::QUnit Test Failure: Horizon - Horizon | Integration | Component | Card | TopicActivityColumn: has the correct user details and class when there is only one post
+2026-12-06T21:17:47.2068344Z [31mnot ok 11 [30 ms] - Horizon - Horizon | Integration | Component | Card | TopicActivityColumn: has the correct user details and class when there is only one post[39m
+2026-12-06T21:17:47.2069138Z [31m    ---[39m
+2026-12-06T21:17:47.2069420Z [31m        stack: >[39m
+2026-12-06T21:17:47.2071034Z [31m            Error: Assertion Failed: You attempted to update `categories` on `<Site:ember6>`, but it had already been used previously in the same computation.  Attempting to update a value after using it in a computation can cause logical errors, infinite revalidation bugs, and performance issues, and is not supported.[39m
+2026-12-06T21:17:47.2072794Z [31m            [39m
+2026-12-06T21:17:47.2073137Z [31m            `categories` was first used:[39m
+2026-12-06T21:17:47.2073505Z [31m            [39m
+2026-12-06T21:17:47.2073826Z [31m            - While rendering:[39m
+2026-12-06T21:17:47.2074184Z [31m              {ROOT}[39m
+2026-12-06T21:17:47.2074532Z [31m                - While rendering:[39m
+2026-12-06T21:17:47.2075068Z [31m                  {ROOT}[39m
+2026-12-06T21:17:47.2075388Z [31m                    foo[39m
+2026-12-06T21:17:47.2075699Z [31m            [39m
+2026-12-06T21:17:47.2076039Z [31m            Stack trace for the update:[39m
+2026-12-06T21:17:47.2076721Z [31m                at dirtyTagFor (http://localhost:7357/assets/js/chunk-ibvrre3w.digested.js:1681:39)[39m
+2026-12-06T21:17:47.2077564Z [31m                at setter (http://localhost:7357/assets/js/chunk-ibvrre3w.digested.js:1722:3)[39m
+2026-12-06T21:17:47.2078369Z [31m                at Site.set (http://localhost:7357/assets/js/chunk-ibvrre3w.digested.js:3229:3)[39m
+2026-12-06T21:17:47.2079292Z [31m                at Site.autoTrackedArraySetter [as categories] (http://localhost:7357/assets/js/chunk-baro83vs.digested.js:12554:7)[39m
+2026-12-06T21:17:47.2080404Z [31m                at Site.create (http://localhost:7357/assets/js/chunk-baro83vs.digested.js:37771:44)[39m
+2026-12-06T21:17:47.2081374Z [31m                at InternalFactoryManager.create (http://localhost:7357/assets/js/chunk-ibvrre3w.digested.js:6869:22)[39m
+2026-12-06T21:17:47.2082323Z [31m                at Proxy.create (http://localhost:7357/assets/js/chunk-ibvrre3w.digested.js:6596:13)[39m
+2026-12-06T21:17:47.2083235Z [31m                at StoreService._build (http://localhost:7357/assets/js/chunk-baro83vs.digested.js:31699:77)[39m
+2026-12-06T21:17:47.2084221Z [31m                at StoreService.createRecord (http://localhost:7357/assets/js/chunk-baro83vs.digested.js:31626:72)[39m
+2026-12-06T21:17:47.2085127Z [31m                at Site.createCurrent (http://localhost:7357/assets/js/chunk-baro83vs.digested.js:37767:16)[39m
+2026-12-06T21:17:47.2086055Z [31m                at targetKlass.current (http://localhost:7357/assets/js/chunk-baro83vs.digested.js:13128:44)[39m
+2026-12-06T21:17:47.2086973Z [31m                at Object.initialize (http://localhost:7357/assets/js/chunk-o1cgmjh6.digested.js:56712:21)[39m
+2026-12-06T21:17:47.2087765Z [31m                at http://localhost:7357/assets/js/chunk-h6un0cks.digested.js:17922:16[39m
+2026-12-06T21:17:47.2088567Z [31m                at Vertices.each (http://localhost:7357/assets/js/chunk-h6un0cks.digested.js:15857:4)[39m
+2026-12-06T21:17:47.2089398Z [31m                at Vertices.walk (http://localhost:7357/assets/js/chunk-h6un0cks.digested.js:15806:8)[39m
+2026-12-06T21:17:47.2090259Z [31m                at DAG.each (http://localhost:7357/assets/js/chunk-h6un0cks.digested.js:15755:18)[39m
+2026-12-06T21:17:47.2091105Z [31m                at DAG.topsort (http://localhost:7357/assets/js/chunk-h6un0cks.digested.js:15761:8)[39m
+2026-12-06T21:17:47.2092053Z [31m                at Discourse._runInitializer (http://localhost:7357/assets/js/chunk-h6un0cks.digested.js:17946:9)[39m
+2026-12-06T21:17:47.2093033Z [31m                at Discourse.runInitializers (http://localhost:7357/assets/js/chunk-h6un0cks.digested.js:17920:8)[39m
+2026-12-06T21:17:47.2093938Z [31m                at Discourse._bootSync (http://localhost:7357/assets/js/chunk-h6un0cks.digested.js:18496:9)[39m
+2026-12-06T21:17:47.2095121Z [31m                at Discourse.boot (http://localhost:7357/assets/js/chunk-h6un0cks.digested.js:18474:9)[39m
+2026-12-06T21:17:47.2095724Z [31m        message: >[39m
+2026-12-06T21:17:47.2097732Z [31m            Promise rejected before "has the correct user details and class when there is only one post": Assertion Failed: You attempted to update `categories` on `<Site:ember6>`, but it had already been used previously in the same computation.  Attempting to update a value after using it in a computation can cause logical errors, infinite revalidation bugs, and performance issues, and is not supported.[39m
+2026-12-06T21:17:47.2099782Z [31m            [39m
+2026-12-06T21:17:47.2100121Z [31m            `categories` was first used:[39m
+2026-12-06T21:17:47.2100470Z [31m            [39m
+2026-12-06T21:17:47.2100785Z [31m            - While rendering:[39m
+2026-12-06T21:17:47.2101140Z [31m              {ROOT}[39m
+2026-12-06T21:17:47.2101656Z [31m                - While rendering:[39m
+2026-12-06T21:17:47.2102033Z [31m                  {ROOT}[39m
+2026-12-06T21:17:47.2102376Z [31m                    foo[39m
+2026-12-06T21:17:47.2102697Z [31m            [39m
+2026-12-06T21:17:47.2103035Z [31m            Stack trace for the update:[39m
+2026-12-06T21:17:47.2103387Z [31m        negative: >[39m
+2026-12-06T21:17:47.2103646Z [31m            false[39m
+2026-12-06T21:17:47.2103910Z [31m        browser log: |[39m
+2026-12-06T21:17:47.2104845Z [31m            {"type":"warn","text":"Attempted to rerender, but the Ember application has had an unrecoverable error occur during render. You should reload the application after fixing the cause of the error."}[39m
+2026-12-06T21:17:47.2106310Z [31m            {"type":"warn","text":"Attempted to rerender, but the Ember application has had an unrecoverable error occur during render. You should reload the application after fixing the cause of the error."}[39m
+2026-12-06T21:17:47.2107117Z [31m    ...[39m
+2026-12-06T21:17:47.2108109Z [31m[39m::error ::QUnit Test Failure: Horizon - Horizon | Integration | Component | Card | TopicActivityColumn: shows no user and the updated class when the topic was bumped long after the last post
+2026-12-06T21:17:47.2109537Z [31mnot ok 13 [33 ms] - Horizon - Horizon | Integration | Component | Card | TopicActivityColumn: shows no user and the updated class when the topic was bumped long after the last post[39m
+2026-12-06T21:17:47.2110476Z [31m    ---[39m
+2026-12-06T21:17:47.2110760Z [31m        stack: >[39m
+2026-12-06T21:17:47.2112414Z [31m            Error: Assertion Failed: You attempted to update `categories` on `<Site:ember8>`, but it had already been used previously in the same computation.  Attempting to update a value after using it in a computation can cause logical errors, infinite revalidation bugs, and performance issues, and is not supported.[39m
+2026-12-06T21:17:47.2113896Z [31m            [39m
+2026-12-06T21:17:47.2114239Z [31m            `categories` was first used:[39m
+2026-12-06T21:17:47.2114615Z [31m            [39m
+2026-12-06T21:17:47.2114924Z [31m            - While rendering:[39m
+2026-12-06T21:17:47.2115274Z [31m              {ROOT}[39m
+2026-12-06T21:17:47.2115604Z [31m                - While rendering:[39m
+2026-12-06T21:17:47.2124543Z [31m                  {ROOT}[39m
+2026-12-06T21:17:47.2124902Z [31m                    foo[39m
+2026-12-06T21:17:47.2125206Z [31m            [39m
+2026-12-06T21:17:47.2125536Z [31m            Stack trace for the update:[39m
+2026-12-06T21:17:47.2126212Z [31m                at dirtyTagFor (http://localhost:7357/assets/js/chunk-ibvrre3w.digested.js:1681:39)[39m
+2026-12-06T21:17:47.2127048Z [31m                at setter (http://localhost:7357/assets/js/chunk-ibvrre3w.digested.js:1722:3)[39m
+2026-12-06T21:17:47.2127840Z [31m                at Site.set (http://localhost:7357/assets/js/chunk-ibvrre3w.digested.js:3229:3)[39m
+2026-12-06T21:17:47.2128825Z [31m                at Site.autoTrackedArraySetter [as categories] (http://localhost:7357/assets/js/chunk-baro83vs.digested.js:12554:7)[39m
+2026-12-06T21:17:47.2129789Z [31m                at Site.create (http://localhost:7357/assets/js/chunk-baro83vs.digested.js:37771:44)[39m
+2026-12-06T21:17:47.2130715Z [31m                at InternalFactoryManager.create (http://localhost:7357/assets/js/chunk-ibvrre3w.digested.js:6869:22)[39m
+2026-12-06T21:17:47.2131852Z [31m                at Proxy.create (http://localhost:7357/assets/js/chunk-ibvrre3w.digested.js:6596:13)[39m
+2026-12-06T21:17:47.2132672Z [31m                at StoreService._build (http://localhost:7357/assets/js/chunk-baro83vs.digested.js:31699:77)[39m
+2026-12-06T21:17:47.2133562Z [31m                at StoreService.createRecord (http://localhost:7357/assets/js/chunk-baro83vs.digested.js:31626:72)[39m
+2026-12-06T21:17:47.2134767Z [31m                at Site.createCurrent (http://localhost:7357/assets/js/chunk-baro83vs.digested.js:37767:16)[39m
+2026-12-06T21:17:47.2135922Z [31m                at targetKlass.current (http://localhost:7357/assets/js/chunk-baro83vs.digested.js:13128:44)[39m
+2026-12-06T21:17:47.2136850Z [31m                at Object.initialize (http://localhost:7357/assets/js/chunk-o1cgmjh6.digested.js:56712:21)[39m
+2026-12-06T21:17:47.2137658Z [31m                at http://localhost:7357/assets/js/chunk-h6un0cks.digested.js:17922:16[39m
+2026-12-06T21:17:47.2138456Z [31m                at Vertices.each (http://localhost:7357/assets/js/chunk-h6un0cks.digested.js:15857:4)[39m
+2026-12-06T21:17:47.2139270Z [31m                at Vertices.walk (http://localhost:7357/assets/js/chunk-h6un0cks.digested.js:15806:8)[39m
+2026-12-06T21:17:47.2140013Z [31m                at DAG.each (http://localhost:7357/assets/js/chunk-h6un0cks.digested.js:15755:18)[39m
+2026-12-06T21:17:47.2140832Z [31m                at DAG.topsort (http://localhost:7357/assets/js/chunk-h6un0cks.digested.js:15761:8)[39m
+2026-12-06T21:17:47.2141770Z [31m                at Discourse._runInitializer (http://localhost:7357/assets/js/chunk-h6un0cks.digested.js:17946:9)[39m
+2026-12-06T21:17:47.2142774Z [31m                at Discourse.runInitializers (http://localhost:7357/assets/js/chunk-h6un0cks.digested.js:17920:8)[39m
+2026-12-06T21:17:47.2143736Z [31m                at Discourse._bootSync (http://localhost:7357/assets/js/chunk-h6un0cks.digested.js:18496:9)[39m
+2026-12-06T21:17:47.2144636Z [31m                at Discourse.boot (http://localhost:7357/assets/js/chunk-h6un0cks.digested.js:18474:9)[39m
+2026-12-06T21:17:47.2145235Z [31m        message: >[39m
+2026-12-06T21:17:47.2147383Z [31m            Promise rejected before "shows no user and the updated class when the topic was bumped long after the last post": Assertion Failed: You attempted to update `categories` on `<Site:ember8>`, but it had already been used previously in the same computation.  Attempting to update a value after using it in a computation can cause logical errors, infinite revalidation bugs, and performance issues, and is not supported.[39m
+2026-12-06T21:17:47.2149222Z [31m            [39m
+2026-12-06T21:17:47.2149570Z [31m            `categories` was first used:[39m
+2026-12-06T21:17:47.2149943Z [31m            [39m
+2026-12-06T21:17:47.2150257Z [31m            - While rendering:[39m
+2026-12-06T21:17:47.2150632Z [31m              {ROOT}[39m
+2026-12-06T21:17:47.2150986Z [31m                - While rendering:[39m
+2026-12-06T21:17:47.2151352Z [31m                  {ROOT}[39m
+2026-12-06T21:17:47.2151671Z [31m                    foo[39m
+2026-12-06T21:17:47.2151979Z [31m            [39m
+2026-12-06T21:17:47.2152316Z [31m            Stack trace for the update:[39m
+2026-12-06T21:17:47.2152667Z [31m        negative: >[39m
+2026-12-06T21:17:47.2152955Z [31m            false[39m
+2026-12-06T21:17:47.2153273Z [31m        browser log: |[39m
+2026-12-06T21:17:47.2154413Z [31m            {"type":"warn","text":"Attempted to rerender, but the Ember application has had an unrecoverable error occur during render. You should reload the application after fixing the cause of the error."}[39m
+2026-12-06T21:17:47.2156174Z [31m            {"type":"warn","text":"Attempted to rerender, but the Ember application has had an unrecoverable error occur during render. You should reload the application after fixing the cause of the error."}[39m
+2026-12-06T21:17:47.2157411Z [31m    ...[39m
+2026-12-06T21:17:47.2158535Z [31m[39m::error ::QUnit Test Failure: Horizon - Horizon | Integration | Component | Card | HighContextTopicCard: shows the last reply line with the actual reply time when a reply is recent
+2026-12-06T21:17:47.2160069Z [31mnot ok 15 [28 ms] - Horizon - Horizon | Integration | Component | Card | HighContextTopicCard: shows the last reply line with the actual reply time when a reply is recent[39m
+2026-12-06T21:17:47.2161111Z [31m    ---[39m
+2026-12-06T21:17:47.2161401Z [31m        stack: >[39m
+2026-12-06T21:17:47.2163295Z [31m            Error: Assertion Failed: You attempted to update `categories` on `<Site:ember10>`, but it had already been used previously in the same computation.  Attempting to update a value after using it in a computation can cause logical errors, infinite revalidation bugs, and performance issues, and is not supported.[39m
+2026-12-06T21:17:47.2164850Z [31m            [39m
+2026-12-06T21:17:47.2165205Z [31m            `categories` was first used:[39m
+2026-12-06T21:17:47.2165590Z [31m            [39m
+2026-12-06T21:17:47.2165915Z [31m            - While rendering:[39m
+2026-12-06T21:17:47.2166288Z [31m              {ROOT}[39m
+2026-12-06T21:17:47.2166645Z [31m                - While rendering:[39m
+2026-12-06T21:17:47.2167027Z [31m                  {ROOT}[39m
+2026-12-06T21:17:47.2167369Z [31m                    foo[39m
+2026-12-06T21:17:47.2167698Z [31m            [39m
+2026-12-06T21:17:47.2168044Z [31m            Stack trace for the update:[39m
+2026-12-06T21:17:47.2168757Z [31m                at dirtyTagFor (http://localhost:7357/assets/js/chunk-ibvrre3w.digested.js:1681:39)[39m
+2026-12-06T21:17:47.2169642Z [31m                at setter (http://localhost:7357/assets/js/chunk-ibvrre3w.digested.js:1722:3)[39m
+2026-12-06T21:17:47.2170501Z [31m                at Site.set (http://localhost:7357/assets/js/chunk-ibvrre3w.digested.js:3229:3)[39m
+2026-12-06T21:17:47.2171559Z [31m                at Site.autoTrackedArraySetter [as categories] (http://localhost:7357/assets/js/chunk-baro83vs.digested.js:12554:7)[39m
+2026-12-06T21:17:47.2172626Z [31m                at Site.create (http://localhost:7357/assets/js/chunk-baro83vs.digested.js:37771:44)[39m
+2026-12-06T21:17:47.2173648Z [31m                at InternalFactoryManager.create (http://localhost:7357/assets/js/chunk-ibvrre3w.digested.js:6869:22)[39m
+2026-12-06T21:17:47.2174873Z [31m                at Proxy.create (http://localhost:7357/assets/js/chunk-ibvrre3w.digested.js:6596:13)[39m
+2026-12-06T21:17:47.2175838Z [31m                at StoreService._build (http://localhost:7357/assets/js/chunk-baro83vs.digested.js:31699:77)[39m
+2026-12-06T21:17:47.2176824Z [31m                at StoreService.createRecord (http://localhost:7357/assets/js/chunk-baro83vs.digested.js:31626:72)[39m
+2026-12-06T21:17:47.2177803Z [31m                at Site.createCurrent (http://localhost:7357/assets/js/chunk-baro83vs.digested.js:37767:16)[39m
+2026-12-06T21:17:47.2178719Z [31m                at targetKlass.current (http://localhost:7357/assets/js/chunk-baro83vs.digested.js:13128:44)[39m
+2026-12-06T21:17:47.2179657Z [31m                at Object.initialize (http://localhost:7357/assets/js/chunk-o1cgmjh6.digested.js:56712:21)[39m
+2026-12-06T21:17:47.2180482Z [31m                at http://localhost:7357/assets/js/chunk-h6un0cks.digested.js:17922:16[39m
+2026-12-06T21:17:47.2181315Z [31m                at Vertices.each (http://localhost:7357/assets/js/chunk-h6un0cks.digested.js:15857:4)[39m
+2026-12-06T21:17:47.2182176Z [31m                at Vertices.walk (http://localhost:7357/assets/js/chunk-h6un0cks.digested.js:15806:8)[39m
+2026-12-06T21:17:47.2183016Z [31m                at DAG.each (http://localhost:7357/assets/js/chunk-h6un0cks.digested.js:15755:18)[39m
+2026-12-06T21:17:47.2183821Z [31m                at DAG.topsort (http://localhost:7357/assets/js/chunk-h6un0cks.digested.js:15761:8)[39m
+2026-12-06T21:17:47.2184641Z [31m                at Discourse._runInitializer (http://localhost:7357/assets/js/chunk-h6un0cks.digested.js:17946:9)[39m
+2026-12-06T21:17:47.2185788Z [31m                at Discourse.runInitializers (http://localhost:7357/assets/js/chunk-h6un0cks.digested.js:17920:8)[39m
+2026-12-06T21:17:47.2186637Z [31m                at Discourse._bootSync (http://localhost:7357/assets/js/chunk-h6un0cks.digested.js:18496:9)[39m
+2026-12-06T21:17:47.2187477Z [31m                at Discourse.boot (http://localhost:7357/assets/js/chunk-h6un0cks.digested.js:18474:9)[39m
+2026-12-06T21:17:47.2188019Z [31m        message: >[39m
+2026-12-06T21:17:47.2190219Z [31m            Promise rejected before "shows the last reply line with the actual reply time when a reply is recent": Assertion Failed: You attempted to update `categories` on `<Site:ember10>`, but it had already been used previously in the same computation.  Attempting to update a value after using it in a computation can cause logical errors, infinite revalidation bugs, and performance issues, and is not supported.[39m
+2026-12-06T21:17:47.2192052Z [31m            [39m
+2026-12-06T21:17:47.2192381Z [31m            `categories` was first used:[39m
+2026-12-06T21:17:47.2192732Z [31m            [39m
+2026-12-06T21:17:47.2193019Z [31m            - While rendering:[39m
+2026-12-06T21:17:47.2193353Z [31m              {ROOT}[39m
+2026-12-06T21:17:47.2193676Z [31m                - While rendering:[39m
+2026-12-06T21:17:47.2194019Z [31m                  {ROOT}[39m
+2026-12-06T21:17:47.2194326Z [31m                    foo[39m
+2026-12-06T21:17:47.2194625Z [31m            [39m
+2026-12-06T21:17:47.2194944Z [31m            Stack trace for the update:[39m
+2026-12-06T21:17:47.2195314Z [31m        negative: >[39m
+2026-12-06T21:17:47.2195642Z [31m            false[39m
+2026-12-06T21:17:47.2195966Z [31m        browser log: |[39m
+2026-12-06T21:17:47.2197134Z [31m            {"type":"warn","text":"Attempted to rerender, but the Ember application has had an unrecoverable error occur during render. You should reload the application after fixing the cause of the error."}[39m
+2026-12-06T21:17:47.2199045Z [31m            {"type":"warn","text":"Attempted to rerender, but the Ember application has had an unrecoverable error occur during render. You should reload the application after fixing the cause of the error."}[39m
+2026-12-06T21:17:47.2200063Z [31m    ...[39m
+2026-12-06T21:17:47.2201287Z [31m[39m::error ::QUnit Test Failure: Horizon - Horizon | Integration | Component | Card | TopicActivityColumn: has the correct user details and class when there are multiple posts
+2026-12-06T21:17:47.2202859Z [31mnot ok 18 [28 ms] - Horizon - Horizon | Integration | Component | Card | TopicActivityColumn: has the correct user details and class when there are multiple posts[39m
+2026-12-06T21:17:47.2203733Z [31m    ---[39m
+2026-12-06T21:17:47.2204020Z [31m        stack: >[39m
+2026-12-06T21:17:47.2205736Z [31m            Error: Assertion Failed: You attempted to update `categories` on `<Site:ember12>`, but it had already been used previously in the same computation.  Attempting to update a value after using it in a computation can cause logical errors, infinite revalidation bugs, and performance issues, and is not supported.[39m
+2026-12-06T21:17:47.2207237Z [31m            [39m
+2026-12-06T21:17:47.2207581Z [31m            `categories` was first used:[39m
+2026-12-06T21:17:47.2207960Z [31m            [39m
+2026-12-06T21:17:47.2208274Z [31m            - While rendering:[39m
+2026-12-06T21:17:47.2208636Z [31m              {ROOT}[39m
+2026-12-06T21:17:47.2208992Z [31m                - While rendering:[39m
+2026-12-06T21:17:47.2209370Z [31m                  {ROOT}[39m
+2026-12-06T21:17:47.2209703Z [31m                    foo[39m
+2026-12-06T21:17:47.2210029Z [31m            [39m
+2026-12-06T21:17:47.2210366Z [31m            Stack trace for the update:[39m
+2026-12-06T21:17:47.2211072Z [31m                at dirtyTagFor (http://localhost:7357/assets/js/chunk-ibvrre3w.digested.js:1681:39)[39m
+2026-12-06T21:17:47.2211954Z [31m                at setter (http://localhost:7357/assets/js/chunk-ibvrre3w.digested.js:1722:3)[39m
+2026-12-06T21:17:47.2212961Z [31m                at Site.set (http://localhost:7357/assets/js/chunk-ibvrre3w.digested.js:3229:3)[39m
+2026-12-06T21:17:47.2215436Z [31m                at Site.autoTrackedArraySetter [as categories] (http://localhost:7357/assets/js/chunk-baro83vs.digested.js:12554:7)[39m
+2026-12-06T21:17:47.2216502Z [31m                at Site.create (http://localhost:7357/assets/js/chunk-baro83vs.digested.js:37771:44)[39m
+2026-12-06T21:17:47.2217531Z [31m                at InternalFactoryManager.create (http://localhost:7357/assets/js/chunk-ibvrre3w.digested.js:6869:22)[39m
+2026-12-06T21:17:47.2218696Z [31m                at Proxy.create (http://localhost:7357/assets/js/chunk-ibvrre3w.digested.js:6596:13)[39m
+2026-12-06T21:17:47.2219665Z [31m                at StoreService._build (http://localhost:7357/assets/js/chunk-baro83vs.digested.js:31699:77)[39m
+2026-12-06T21:17:47.2220699Z [31m                at StoreService.createRecord (http://localhost:7357/assets/js/chunk-baro83vs.digested.js:31626:72)[39m
+2026-12-06T21:17:47.2221734Z [31m                at Site.createCurrent (http://localhost:7357/assets/js/chunk-baro83vs.digested.js:37767:16)[39m
+2026-12-06T21:17:47.2222721Z [31m                at targetKlass.current (http://localhost:7357/assets/js/chunk-baro83vs.digested.js:13128:44)[39m
+2026-12-06T21:17:47.2223702Z [31m                at Object.initialize (http://localhost:7357/assets/js/chunk-o1cgmjh6.digested.js:56712:21)[39m
+2026-12-06T21:17:47.2224585Z [31m                at http://localhost:7357/assets/js/chunk-h6un0cks.digested.js:17922:16[39m
+2026-12-06T21:17:47.2225444Z [31m                at Vertices.each (http://localhost:7357/assets/js/chunk-h6un0cks.digested.js:15857:4)[39m
+2026-12-06T21:17:47.2226352Z [31m                at Vertices.walk (http://localhost:7357/assets/js/chunk-h6un0cks.digested.js:15806:8)[39m
+2026-12-06T21:17:47.2227234Z [31m                at DAG.each (http://localhost:7357/assets/js/chunk-h6un0cks.digested.js:15755:18)[39m
+2026-12-06T21:17:47.2228112Z [31m                at DAG.topsort (http://localhost:7357/assets/js/chunk-h6un0cks.digested.js:15761:8)[39m
+2026-12-06T21:17:47.2229087Z [31m                at Discourse._runInitializer (http://localhost:7357/assets/js/chunk-h6un0cks.digested.js:17946:9)[39m
+2026-12-06T21:17:47.2230120Z [31m                at Discourse.runInitializers (http://localhost:7357/assets/js/chunk-h6un0cks.digested.js:17920:8)[39m
+2026-12-06T21:17:47.2231003Z [31m                at Discourse._bootSync (http://localhost:7357/assets/js/chunk-h6un0cks.digested.js:18496:9)[39m
+2026-12-06T21:17:47.2231841Z [31m                at Discourse.boot (http://localhost:7357/assets/js/chunk-h6un0cks.digested.js:18474:9)[39m
+2026-12-06T21:17:47.2232384Z [31m        message: >[39m
+2026-12-06T21:17:47.2234346Z [31m            Promise rejected before "has the correct user details and class when there are multiple posts": Assertion Failed: You attempted to update `categories` on `<Site:ember12>`, but it had already been used previously in the same computation.  Attempting to update a value after using it in a computation can cause logical errors, infinite revalidation bugs, and performance issues, and is not supported.[39m
+2026-12-06T21:17:47.2236050Z [31m            [39m
+2026-12-06T21:17:47.2236377Z [31m            `categories` was first used:[39m
+2026-12-06T21:17:47.2236723Z [31m            [39m
+2026-12-06T21:17:47.2237018Z [31m            - While rendering:[39m
+2026-12-06T21:17:47.2237337Z [31m              {ROOT}[39m
+2026-12-06T21:17:47.2237667Z [31m                - While rendering:[39m
+2026-12-06T21:17:47.2238020Z [31m                  {ROOT}[39m
+2026-12-06T21:17:47.2238317Z [31m                    foo[39m
+2026-12-06T21:17:47.2238587Z [31m            [39m
+2026-12-06T21:17:47.2238904Z [31m            Stack trace for the update:[39m
+2026-12-06T21:17:47.2239254Z [31m        negative: >[39m
+2026-12-06T21:17:47.2239730Z [31m            false[39m
+2026-12-06T21:17:47.2240041Z [31m        browser log: |[39m
+2026-12-06T21:17:47.2241192Z [31m            {"type":"warn","text":"Attempted to rerender, but the Ember application has had an unrecoverable error occur during render. You should reload the application after fixing the cause of the error."}[39m
+2026-12-06T21:17:47.2242827Z [31m            {"type":"warn","text":"Attempted to rerender, but the Ember application has had an unrecoverable error occur during render. You should reload the application after fixing the cause of the error."}[39m
+2026-12-06T21:17:47.2243699Z [31m    ...[39m
+2026-12-06T21:17:47.2244985Z [31m[39m::error ::QUnit Test Failure: Global error: NotFoundError: Failed to execute 'insertBefore' on 'Node': The node before which the new node is to be inserted is not a child of this node. at qunit.html.erb, line ?
+2026-12-06T21:17:47.2246137Z  While executing test: Integration | Concord | ChannelActions: the delete dialog shows a voice room name as text
+2026-12-06T21:17:47.2246610Z 
+2026-12-06T21:17:47.2247533Z [31mnot ok 37 Chrome 156.0 - [undefined ms] - Global error: NotFoundError: Failed to execute 'insertBefore' on 'Node': The node before which the new node is to be inserted is not a child of this node. at qunit.html.erb, line ?[39m
+2026-12-06T21:17:47.2248835Z [31m While executing test: Integration | Concord | ChannelActions: the delete dialog shows a voice room name as text[39m
+2026-12-06T21:17:47.2250231Z [31m[39m::error ::QUnit Test Failure: Global error: NotFoundError: Failed to execute 'insertBefore' on 'Node': The node before which the new node is to be inserted is not a child of this node. at qunit.html.erb, line ?
+2026-12-06T21:17:47.2251389Z  After execution of test: Integration | Concord | ChannelActions: the delete dialog shows a voice room name as text
+2026-12-06T21:17:47.2251894Z 
+2026-12-06T21:17:47.2252790Z [31mnot ok 38 Chrome 156.0 - [undefined ms] - Global error: NotFoundError: Failed to execute 'insertBefore' on 'Node': The node before which the new node is to be inserted is not a child of this node. at qunit.html.erb, line ?[39m
+2026-12-06T21:17:47.2254145Z [31m After execution of test: Integration | Concord | ChannelActions: the delete dialog shows a voice room name as text[39m
+2026-12-06T21:17:47.2256384Z [31m[39m::error ::QUnit Test Failure: Global error: Error: Assertion Failed: You attempted to update `show` on `<DialogService:ember30>`, but it had already been used previously in the same computation.  Attempting to update a value after using it in a computation can cause logical errors, infinite revalidation bugs, and performance issues, and is not supported.
+2026-12-06T21:17:47.2257728Z 
+2026-12-06T21:17:47.2257830Z `show` was first used:
+2026-12-06T21:17:47.2257989Z 
+2026-12-06T21:17:47.2258082Z - While rendering:
+2026-12-06T21:17:47.2269976Z   {ROOT}
+2026-12-06T21:17:47.2270220Z     - While rendering:
+2026-12-06T21:17:47.2270452Z       {ROOT}
+2026-12-06T21:17:47.2270672Z         DialogHolder
+2026-12-06T21:17:47.2270942Z           (result of a `unknown` helper)
+2026-12-06T21:17:47.2271253Z             this.dialog.show
+2026-12-06T21:17:47.2271433Z 
+2026-12-06T21:17:47.2271588Z Stack trace for the update: at qunit.html.erb, line ?
+2026-12-06T21:17:47.2272226Z  After execution of test: Integration | Concord | ChannelActions: the delete dialog shows a voice room name as text
+2026-12-06T21:17:47.2272705Z 
+2026-12-06T21:17:47.2274331Z [31mnot ok 39 Chrome 156.0 - [undefined ms] - Global error: Error: Assertion Failed: You attempted to update `show` on `<DialogService:ember30>`, but it had already been used previously in the same computation.  Attempting to update a value after using it in a computation can cause logical errors, infinite revalidation bugs, and performance issues, and is not supported.[39m
+2026-12-06T21:17:47.2275727Z 
+2026-12-06T21:17:47.2275888Z [31m`show` was first used:[39m
+2026-12-06T21:17:47.2276092Z 
+2026-12-06T21:17:47.2276239Z [31m- While rendering:[39m
+2026-12-06T21:17:47.2276538Z [31m  {ROOT}[39m
+2026-12-06T21:17:47.2277120Z [31m    - While rendering:[39m
+2026-12-06T21:17:47.2277449Z [31m      {ROOT}[39m
+2026-12-06T21:17:47.2277750Z [31m        DialogHolder[39m
+2026-12-06T21:17:47.2278131Z [31m          (result of a `unknown` helper)[39m
+2026-12-06T21:17:47.2278536Z [31m            this.dialog.show[39m
+2026-12-06T21:17:47.2278747Z 
+2026-12-06T21:17:47.2278998Z [31mStack trace for the update: at qunit.html.erb, line ?[39m
+2026-12-06T21:17:47.2279824Z [31m After execution of test: Integration | Concord | ChannelActions: the delete dialog shows a voice room name as text[39m
+2026-12-06T21:17:47.2281275Z [31m[39m::error ::QUnit Test Failure: Concord - Integration | Concord | ChannelActions: the delete dialog shows a voice room name as text
+2026-12-06T21:17:47.2282365Z [31mnot ok 40 [48 ms] - Concord - Integration | Concord | ChannelActions: the delete dialog shows a voice room name as text[39m
+2026-12-06T21:17:47.2283028Z [31m    ---[39m
+2026-12-06T21:17:47.2283292Z [31m        stack: >[39m
+2026-12-06T21:17:47.2284118Z [31m            NotFoundError: Failed to execute 'insertBefore' on 'Node': The node before which the new node is to be inserted is not a child of this node.[39m
+2026-12-06T21:17:47.2285303Z [31m                at TreeConstruction.insertBefore (http://localhost:7357/assets/js/chunk-h6un0cks.digested.js:11264:10)[39m
+2026-12-06T21:17:47.2286348Z [31m                at NewTreeBuilder.__appendComment (http://localhost:7357/assets/js/chunk-h6un0cks.digested.js:11123:7)[39m
+2026-12-06T21:17:47.2287387Z [31m                at NewTreeBuilder.appendComment (http://localhost:7357/assets/js/chunk-h6un0cks.digested.js:11118:34)[39m
+2026-12-06T21:17:47.2288422Z [31m                at AppendingBlockImpl.finalize (http://localhost:7357/assets/js/chunk-h6un0cks.digested.js:11177:34)[39m
+2026-12-06T21:17:47.2289460Z [31m                at NewTreeBuilder.popBlock (http://localhost:7357/assets/js/chunk-h6un0cks.digested.js:10996:16)[39m
+2026-12-06T21:17:47.2290325Z [31m                at VM.execute (http://localhost:7357/assets/js/chunk-h6un0cks.digested.js:13131:42)[39m
+2026-12-06T21:17:47.2291089Z [31m                at http://localhost:7357/assets/js/chunk-h6un0cks.digested.js:13199:57[39m
+2026-12-06T21:17:47.2292059Z [31m                at debug.runInTrackingTransaction (http://localhost:7357/assets/js/chunk-ibvrre3w.digested.js:1042:17)[39m
+2026-12-06T21:17:47.2293033Z [31m                at TemplateIteratorImpl.sync (http://localhost:7357/assets/js/chunk-h6un0cks.digested.js:13199:18)[39m
+2026-12-06T21:17:47.2293793Z [31m                at http://localhost:7357/assets/js/chunk-h6un0cks.digested.js:14921:41[39m
+2026-12-06T21:17:47.2295174Z [31m                at ComponentRootState.<anonymous> (http://localhost:7357/assets/js/chunk-h6un0cks.digested.js:14900:4)[39m
+2026-12-06T21:17:47.2296167Z [31m                at ComponentRootState.render (http://localhost:7357/assets/js/chunk-h6un0cks.digested.js:14933:15)[39m
+2026-12-06T21:17:47.2297089Z [31m                at http://localhost:7357/assets/js/chunk-h6un0cks.digested.js:15074:11[39m
+2026-12-06T21:17:47.2297998Z [31m                at inTransaction (http://localhost:7357/assets/js/chunk-h6un0cks.digested.js:11899:4)[39m
+2026-12-06T21:17:47.2299028Z [31m                at RendererState.renderRoots (http://localhost:7357/assets/js/chunk-h6un0cks.digested.js:15065:4)[39m
+2026-12-06T21:17:47.2300116Z [31m                at #renderRootsTransaction (http://localhost:7357/assets/js/chunk-h6un0cks.digested.js:15052:9)[39m
+2026-12-06T21:17:47.2301067Z [31m                at RendererState.renderRoot (http://localhost:7357/assets/js/chunk-h6un0cks.digested.js:15044:31)[39m
+2026-12-06T21:17:47.2301941Z [31m                at BaseRenderer.render (http://localhost:7357/assets/js/chunk-h6un0cks.digested.js:15237:21)[39m
+2026-12-06T21:17:47.2302803Z [31m                at renderComponent (http://localhost:7357/assets/js/chunk-h6un0cks.digested.js:15179:29)[39m
+2026-12-06T21:17:47.2303604Z [31m                at http://localhost:7357/assets/js/test-entrypoint-ia6k4fsz.digested.js:2244:32[39m
+2026-12-06T21:17:47.2304676Z [31m                at invoke (http://localhost:7357/assets/js/chunk-ibvrre3w.digested.js:5383:32)[39m
+2026-12-06T21:17:47.2305521Z [31m                at Queue.flush (http://localhost:7357/assets/js/chunk-ibvrre3w.digested.js:5320:7)[39m
+2026-12-06T21:17:47.2306487Z [31m                at DeferredActionQueues.flush (http://localhost:7357/assets/js/chunk-ibvrre3w.digested.js:5439:22)[39m
+2026-12-06T21:17:47.2307490Z [31m                at Backburner._end (http://localhost:7357/assets/js/chunk-ibvrre3w.digested.js:5732:30)[39m
+2026-12-06T21:17:47.2308649Z [31m                at Backburner._boundAutorunEnd (http://localhost:7357/assets/js/chunk-ibvrre3w.digested.js:5515:10)[39m
+2026-12-06T21:17:47.2309280Z [31m        message: >[39m
+2026-12-06T21:17:47.2310118Z [31m            global failure: NotFoundError: Failed to execute 'insertBefore' on 'Node': The node before which the new node is to be inserted is not a child of this node.[39m
+2026-12-06T21:17:47.2310921Z [31m        negative: >[39m
+2026-12-06T21:17:47.2311210Z [31m            false[39m
+2026-12-06T21:17:47.2311505Z [31m        browser log: |[39m
+2026-12-06T21:17:47.2311796Z [31m    ...[39m
+2026-12-06T21:17:47.2313740Z [31m[39m::error ::QUnit Test Failure: Global error: Uncaught Error: Assertion Failed: You attempted to update `required_tag_groups` on `<Category:ember33>`, but it had already been used previously in the same computation.  Attempting to update a value after using it in a computation can cause logical errors, infinite revalidation bugs, and performance issues, and is not supported.
+2026-12-06T21:17:47.2315210Z 
+2026-12-06T21:17:47.2315326Z `required_tag_groups` was first used:
+2026-12-06T21:17:47.2315520Z 
+2026-12-06T21:17:47.2315608Z - While rendering:
+2026-12-06T21:17:47.2315825Z   {ROOT}
+2026-12-06T21:17:47.2316032Z     - While rendering:
+2026-12-06T21:17:47.2316259Z       {ROOT}
+2026-12-06T21:17:47.2316503Z         DialogHolder
+2026-12-06T21:17:47.2316682Z 
+2026-12-06T21:17:47.2317012Z Stack trace for the update: at http://localhost:7357/assets/js/chunk-ibvrre3w.digested.js, line 1097
+2026-12-06T21:17:47.2317710Z  While executing test: Unit | Lib | sidebar-sections: renames, reorders and deletes sections
+2026-12-06T21:17:47.2318095Z 
+2026-12-06T21:17:47.2319797Z [31mnot ok 41 Chrome 156.0 - [undefined ms] - Global error: Uncaught Error: Assertion Failed: You attempted to update `required_tag_groups` on `<Category:ember33>`, but it had already been used previously in the same computation.  Attempting to update a value after using it in a computation can cause logical errors, infinite revalidation bugs, and performance issues, and is not supported.[39m
+2026-12-06T21:17:47.2321520Z 
+2026-12-06T21:17:47.2321723Z [31m`required_tag_groups` was first used:[39m
+2026-12-06T21:17:47.2321982Z 
+2026-12-06T21:17:47.2322134Z [31m- While rendering:[39m
+2026-12-06T21:17:47.2322421Z [31m  {ROOT}[39m
+2026-12-06T21:17:47.2322707Z [31m    - While rendering:[39m
+2026-12-06T21:17:47.2323019Z [31m      {ROOT}[39m
+2026-12-06T21:17:47.2323298Z [31m        DialogHolder[39m
+2026-12-06T21:17:47.2323463Z 
+2026-12-06T21:17:47.2323914Z [31mStack trace for the update: at http://localhost:7357/assets/js/chunk-ibvrre3w.digested.js, line 1097[39m
+2026-12-06T21:17:47.2324788Z [31m While executing test: Unit | Lib | sidebar-sections: renames, reorders and deletes sections[39m
+2026-12-06T21:17:47.3776503Z [31m[39m
+2026-12-06T21:17:47.3780681Z ##[error]Process completed with exit code 1.
+2026-12-06T21:17:47.4022736Z Post job cleanup.
+2026-12-06T21:17:47.4031386Z ##[command]/usr/bin/docker exec  44cceea49b97e813db6f2115bf205acb89f6981fda07e650a39792dc18b0f2a3 sh -c "cat /etc/*release | grep ^ID"
+2026-12-06T21:17:47.6523210Z [command]/usr/bin/git version
+2026-12-06T21:17:47.6574352Z git version 2.47.3
+2026-12-06T21:17:47.6608703Z Copying '/github/home/.gitconfig' to '/__w/_temp/18f29dbd-5655-4c56-8c22-52dcddf08b07/.gitconfig'
+2026-12-06T21:17:47.6621101Z Temporarily overriding HOME='/__w/_temp/18f29dbd-5655-4c56-8c22-52dcddf08b07' before making global git config changes
+2026-12-06T21:17:47.6621687Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-06T21:17:47.6627234Z [command]/usr/bin/git config --global --add safe.directory /__w/discourse/discourse
+2026-12-06T21:17:47.6674016Z Removing SSH command configuration
+2026-12-06T21:17:47.6680920Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-06T21:17:47.6729738Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-06T21:17:47.7065583Z Removing HTTP extra header
+2026-12-06T21:17:47.7071670Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-06T21:17:47.7106491Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-06T21:17:47.7391135Z Removing includeIf entries pointing to credentials config files
+2026-12-06T21:17:47.7397858Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-06T21:17:47.7459941Z includeif.gitdir:/__w/discourse/discourse/.git.path
+2026-12-06T21:17:47.7460526Z includeif.gitdir:/__w/discourse/discourse/.git/worktrees/*.path
+2026-12-06T21:17:47.7461298Z includeif.gitdir:/github/workspace/.git.path
+2026-12-06T21:17:47.7461718Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-06T21:17:47.7467847Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/__w/discourse/discourse/.git.path
+2026-12-06T21:17:47.7492288Z /__w/_temp/git-credentials-7b19a3dc-7842-4da4-a9f1-a65bea27f390.config
+2026-12-06T21:17:47.7503517Z [command]/usr/bin/git config --local --unset includeif.gitdir:/__w/discourse/discourse/.git.path \/__w\/_temp\/git\-credentials\-7b19a3dc\-7842\-4da4\-a9f1\-a65bea27f390\.config
+2026-12-06T21:17:47.7542272Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/__w/discourse/discourse/.git/worktrees/*.path
+2026-12-06T21:17:50.3619304Z github_network_27caf457b08e498e9ca75a7900f730c9
+2026-12-06T21:17:50.3657026Z A job completed hook has been configured by the self-hosted runner administrator
+2026-12-06T21:17:50.3676330Z ##[group]Run '/usr/local/bin/complete-job.sh'
+2026-12-06T21:17:50.3683801Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-06T21:17:50.3684224Z ##[endgroup]
+2026-12-06T21:17:50.3814650Z Cleaning up orphan processes

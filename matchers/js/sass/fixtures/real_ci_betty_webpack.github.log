@@ -1,0 +1,676 @@
+﻿2026-12-22T16:05:50.5322322Z Current runner version: '2.338.2'
+2026-12-22T16:05:50.5346328Z ##[group]Runner Image Provisioner
+2026-12-22T16:05:50.5347235Z Hosted Compute Agent
+2026-12-22T16:05:50.5347767Z Version: 20261207.648
+2026-12-22T16:05:50.5348348Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+2026-12-22T16:05:50.5349054Z Build Date: 2026-12-07T12:11:09Z
+2026-12-22T16:05:50.5349672Z Worker ID: {b1c887f4-de46-4010-935b-ec97d5e4dde5}
+2026-12-22T16:05:50.5350314Z Region: westus3
+2026-12-22T16:05:53.6262727Z ##[group]Run actions/checkout@v7
+2026-12-22T16:05:53.6263366Z with:
+2026-12-22T16:05:53.6263660Z   repository: bartfeenstra/betty
+2026-12-22T16:05:53.6266523Z   token: ***
+2026-12-22T16:05:53.6266783Z   ssh-strict: true
+2026-12-22T16:05:53.6267053Z   ssh-user: git
+2026-12-22T16:05:53.6270386Z ##[endgroup]
+2026-12-22T16:05:54.7211014Z ##[group]Run echo "pip_cache_dir=$(pip cache dir)" >> $GITHUB_ENV
+2026-12-22T16:05:54.7211712Z [36;1mecho "pip_cache_dir=$(pip cache dir)" >> $GITHUB_ENV[0m
+2026-12-22T16:05:54.7237534Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-22T16:05:54.7238081Z ##[endgroup]
+2026-12-22T16:05:55.0435988Z ##[group]Run actions/cache@v6
+2026-12-22T16:05:55.0436310Z with:
+2026-12-22T16:05:55.0436530Z   path: /home/runner/.cache/pip
+2026-12-22T16:05:55.0436959Z   key: pip-Linux-3.15-00000000000000000000000000000000
+2026-12-22T16:05:55.0437423Z   restore-keys: pip-Linux-3.15-
+
+2026-12-22T16:05:55.0439028Z ##[endgroup]
+2026-12-22T16:05:59.8049788Z ##[group]Run actions/setup-python@v7
+2026-12-22T16:05:59.8050094Z with:
+2026-12-22T16:05:59.8050292Z   python-version: 3.15
+2026-12-22T16:05:59.8050532Z   check-latest: false
+2026-12-22T16:05:59.8052871Z   token: ***
+2026-12-22T16:05:59.8053201Z   mirror: https://raw.githubusercontent.com/actions/python-versions/main
+2026-12-22T16:05:59.8054776Z ##[endgroup]
+2026-12-22T16:05:59.9357743Z ##[group]Run echo "npm_cache_dir=$(npm config get cache)" >> $GITHUB_ENV
+2026-12-22T16:05:59.9358282Z [36;1mecho "npm_cache_dir=$(npm config get cache)" >> $GITHUB_ENV[0m
+2026-12-22T16:05:59.9430961Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-22T16:05:59.9431327Z env:
+2026-12-22T16:05:59.9431562Z   pip_cache_dir: /home/runner/.cache/pip
+2026-12-22T16:05:59.9431948Z   pythonLocation: /opt/hostedtoolcache/Python/3.15.3/x64
+2026-12-22T16:05:59.9434288Z ##[endgroup]
+2026-12-22T16:06:00.3080483Z ##[group]Run actions/cache@v6
+2026-12-22T16:06:00.3080766Z with:
+2026-12-22T16:06:00.3080973Z   path: /home/runner/.npm
+2026-12-22T16:06:00.3081372Z   key: npm-Linux-00000000000000000000000000000000
+2026-12-22T16:06:00.3081801Z   restore-keys: npm-Linux-
+
+2026-12-22T16:06:00.3086378Z ##[endgroup]
+2026-12-22T16:06:03.8422148Z ##[group]Run actions/setup-node@v7
+2026-12-22T16:06:03.8422442Z with:
+2026-12-22T16:06:03.8422642Z   node-version: 26.x
+2026-12-22T16:06:03.8422878Z   check-latest: false
+2026-12-22T16:06:03.8423107Z   allow-alpha: false
+2026-12-22T16:06:03.8425434Z   token: ***
+2026-12-22T16:06:03.8429309Z ##[endgroup]
+2026-12-22T16:06:04.4820974Z ##[group]Run python ./bin/install.py
+2026-12-22T16:06:04.4821307Z [36;1mpython ./bin/install.py[0m
+2026-12-22T16:06:04.4843029Z shell: /usr/bin/bash -e {0}
+2026-12-22T16:06:04.4843295Z env:
+2026-12-22T16:06:04.4843509Z   pip_cache_dir: /home/runner/.cache/pip
+2026-12-22T16:06:04.4843873Z   pythonLocation: /opt/hostedtoolcache/Python/3.15.3/x64
+2026-12-22T16:06:04.4846695Z ##[endgroup]
+2026-12-22T16:07:07.4537161Z ##[group]Run betty dev-test-pytest -- -n auto --dist worksteal -m 'playwright or webpack'
+2026-12-22T16:07:07.4537757Z [36;1mbetty dev-test-pytest -- -n auto --dist worksteal -m 'playwright or webpack'[0m
+2026-12-22T16:07:07.4560465Z shell: /usr/bin/bash -e {0}
+2026-12-22T16:07:07.4560748Z env:
+2026-12-22T16:07:07.4560959Z   pip_cache_dir: /home/runner/.cache/pip
+2026-12-22T16:07:07.4561307Z   pythonLocation: /opt/hostedtoolcache/Python/3.15.3/x64
+2026-12-22T16:07:07.4564001Z ##[endgroup]
+2026-12-22T16:08:32.5690303Z E               node_modules/bootstrap/scss/_functions.scss 207:11  tint-color()
+2026-12-22T16:08:32.5690899Z E               node_modules/bootstrap/scss/_variables.scss 79:12   @import
+2026-12-22T16:08:32.5691427Z E               packages/@betty.py/raspberry-mint/main.scss 11:9    root stylesheet
+2026-12-22T16:08:32.5691840Z E               [39m[22m
+2026-12-22T16:08:32.5692187Z E                @ ./packages/@betty.py/raspberry-mint/main.scss
+2026-12-22T16:08:32.5692612Z E                @ ./packages/@betty.py/raspberry-mint/main.ts 4:0-21
+2026-12-22T16:08:32.5692938Z E               
+2026-12-22T16:08:32.5694789Z E               [1m[33mWARNING[39m[22m[WARN_WEBPACK_MODULE] in [1m./packages/@betty.py/raspberry-mint/main.scss[39m[22m (./packages/@betty.py/raspberry-mint/main.scss.webpack[javascript/auto]!=!./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[1].use[1]!./node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[1].use[2]!./node_modules/sass-loader/dist/cjs/index.js!./packages/@betty.py/raspberry-mint/main.scss)
+2026-12-22T16:08:32.5696671Z E               [1mModule Warning (from ./node_modules/sass-loader/dist/cjs/index.js):
+2026-12-22T16:08:32.5697622Z E               Deprecation Warning on line 211, column 10 of file:///tmp/tmpub3xat0l/.cache/0.0/webpack/053bfb6360a5352c2cba754e5eb34338/node_modules/bootstrap/scss/_functions.scss:211:10:
+2026-12-22T16:08:32.5698678Z E               Global built-in functions are [1m[33mdeprecated[39m[22m[1m and will be removed in Dart Sass 3.0.0.
+2026-12-22T16:08:32.5699283Z E               [1m[33mUse color.mix instead[39m[22m[1m.
+2026-12-22T16:08:32.5699601Z E               
+2026-12-22T16:08:32.5699976Z E               More info and automated migrator: https://sass-lang.com/d/import
+2026-12-22T16:08:32.5700336Z E               
+2026-12-22T16:08:32.5700639Z E               211 |   @return mix(black, $color, $weight);
+2026-12-22T16:08:32.5700942Z E               
+2026-12-22T16:08:32.5701140Z E               
+2026-12-22T16:08:32.5701522Z E               node_modules/bootstrap/scss/_functions.scss 212:11  shade-color()
+2026-12-22T16:08:32.5702040Z E               node_modules/bootstrap/scss/_variables.scss 84:12   @import
+2026-12-22T16:08:32.5702560Z E               packages/@betty.py/raspberry-mint/main.scss 11:9    root stylesheet
+2026-12-22T16:08:32.5702965Z E               [39m[22m
+2026-12-22T16:08:32.5703302Z E                @ ./packages/@betty.py/raspberry-mint/main.scss
+2026-12-22T16:08:32.5703739Z E                @ ./packages/@betty.py/raspberry-mint/main.ts 4:0-21
+2026-12-22T16:08:32.5704046Z E               
+2026-12-22T16:08:32.5705977Z E               [1m[33mWARNING[39m[22m[WARN_WEBPACK_MODULE] in [1m./packages/@betty.py/raspberry-mint/main.scss[39m[22m (./packages/@betty.py/raspberry-mint/main.scss.webpack[javascript/auto]!=!./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[1].use[1]!./node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[1].use[2]!./node_modules/sass-loader/dist/cjs/index.js!./packages/@betty.py/raspberry-mint/main.scss)
+2026-12-22T16:08:32.5707573Z E               [1mModule Warning (from ./node_modules/sass-loader/dist/cjs/index.js):
+2026-12-22T16:08:32.5708526Z E               Deprecation Warning on line 216, column 10 of file:///tmp/tmpub3xat0l/.cache/0.0/webpack/053bfb6360a5352c2cba754e5eb34338/node_modules/bootstrap/scss/_functions.scss:216:10:
+2026-12-22T16:08:32.5709524Z E               The Sass if() syntax is [1m[33mdeprecated[39m[22m[1m in favor of the modern CSS syntax.
+2026-12-22T16:08:32.5709931Z E               
+2026-12-22T16:08:32.5710469Z E               Suggestion: if(sass($weight > 0): shade-color($color, $weight); else: tint-color($color, -$weight))
+2026-12-22T16:08:32.5710905Z E               
+2026-12-22T16:08:32.5711231Z E               More info: https://sass-lang.com/d/if-function
+2026-12-22T16:08:32.5711549Z E               
+2026-12-22T16:08:32.5712003Z E               216 |   @return if($weight > 0, shade-color($color, $weight), tint-color($color, -$weight));
+2026-12-22T16:08:32.5712422Z E               
+2026-12-22T16:08:32.5712615Z E               
+2026-12-22T16:08:32.5713098Z E               node_modules/bootstrap/scss/_functions.scss 217:11  @import
+2026-12-22T16:08:32.5713618Z E               packages/@betty.py/raspberry-mint/main.scss 4:9     root stylesheet
+2026-12-22T16:08:32.5714030Z E               [39m[22m
+2026-12-22T16:08:32.5714364Z E                @ ./packages/@betty.py/raspberry-mint/main.scss
+2026-12-22T16:08:32.5714800Z E                @ ./packages/@betty.py/raspberry-mint/main.ts 4:0-21
+2026-12-22T16:08:32.5715110Z E               
+2026-12-22T16:08:32.5717037Z E               [1m[33mWARNING[39m[22m[WARN_WEBPACK_MODULE] in [1m./packages/@betty.py/raspberry-mint/main.scss[39m[22m (./packages/@betty.py/raspberry-mint/main.scss.webpack[javascript/auto]!=!./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[1].use[1]!./node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[1].use[2]!./node_modules/sass-loader/dist/cjs/index.js!./packages/@betty.py/raspberry-mint/main.scss)
+2026-12-22T16:08:32.5718741Z E               [1mModule Warning (from ./node_modules/sass-loader/dist/cjs/index.js):
+2026-12-22T16:08:32.5719720Z E               Deprecation Warning on line 341, column 26 of file:///tmp/tmpub3xat0l/.cache/0.0/webpack/053bfb6360a5352c2cba754e5eb34338/node_modules/bootstrap/scss/_variables.scss:341:26:
+2026-12-22T16:08:32.5720769Z E               Global built-in functions are [1m[33mdeprecated[39m[22m[1m and will be removed in Dart Sass 3.0.0.
+2026-12-22T16:08:32.5721382Z E               [1m[33mUse color.mix instead[39m[22m[1m.
+2026-12-22T16:08:32.5721682Z E               
+2026-12-22T16:08:32.5722064Z E               More info and automated migrator: https://sass-lang.com/d/import
+2026-12-22T16:08:32.5722426Z E               
+2026-12-22T16:08:32.5722797Z E               341 | $light-bg-subtle:         mix($gray-100, $white) !default;
+2026-12-22T16:08:32.5723134Z E               
+2026-12-22T16:08:32.5723342Z E               
+2026-12-22T16:08:32.5723693Z E               node_modules/bootstrap/scss/_variables.scss 342:27  @import
+2026-12-22T16:08:32.5724209Z E               packages/@betty.py/raspberry-mint/main.scss 11:9    root stylesheet
+2026-12-22T16:08:32.5724622Z E               [39m[22m
+2026-12-22T16:08:32.5724961Z E                @ ./packages/@betty.py/raspberry-mint/main.scss
+2026-12-22T16:08:32.5725395Z E                @ ./packages/@betty.py/raspberry-mint/main.ts 4:0-21
+2026-12-22T16:08:32.5725783Z E               
+2026-12-22T16:08:32.5727668Z E               [1m[31mERROR[39m[22m[ERR_WEBPACK_MODULE_BUILD] in [1m./packages/@betty.py/raspberry-mint/main.scss[39m[22m (./packages/@betty.py/raspberry-mint/main.scss.webpack[javascript/auto]!=!./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[1].use[1]!./node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[1].use[2]!./node_modules/sass-loader/dist/cjs/index.js!./packages/@betty.py/raspberry-mint/main.scss)
+2026-12-22T16:08:32.5729347Z E               [1mModule build [1m[31mfailed[39m[22m[1m (from ./node_modules/sass-loader/dist/cjs/index.js):
+2026-12-22T16:08:32.5730015Z E               Undefined operation "red(rgb(9.7254901961%, 28.2352941176%, 21.4901960784%)) > 0".
+2026-12-22T16:08:32.5730463Z E                   ╷
+2026-12-22T16:08:32.5731013Z E               263 │   $sign: if($dividend > 0 and $divisor > 0 or $dividend < 0 and $divisor < 0, 1, -1);
+2026-12-22T16:08:32.5731523Z E                   │             ^^^^^^^^^^^^^
+2026-12-22T16:08:32.5731827Z E                   ╵
+2026-12-22T16:08:32.5732208Z E                 node_modules/bootstrap/scss/_functions.scss 263:13  divide()
+2026-12-22T16:08:32.5732726Z E                 node_modules/bootstrap/scss/_functions.scss 191:16  luminance()
+2026-12-22T16:08:32.5733281Z E                 node_modules/bootstrap/scss/_functions.scss 174:8   contrast-ratio()
+2026-12-22T16:08:32.5733843Z E                 node_modules/bootstrap/scss/_functions.scss 159:22  color-contrast()
+2026-12-22T16:08:32.5734360Z E                 node_modules/bootstrap/scss/_variables.scss 846:42  @import
+2026-12-22T16:08:32.5735089Z E                 packages/@betty.py/raspberry-mint/main.scss 11:9    root stylesheet[39m[22m
+2026-12-22T16:08:32.5735793Z E                @ ./packages/@betty.py/raspberry-mint/main.scss
+2026-12-22T16:08:32.5736231Z E                @ ./packages/@betty.py/raspberry-mint/main.ts 4:0-21
+2026-12-22T16:08:32.5736540Z E               
+2026-12-22T16:08:32.5737201Z E               [1m[31mERROR[39m[22m[ERR_WEBPACK_MODULE_EXECUTION] in [1m./packages/@betty.py/raspberry-mint/main.scss[39m[22m
+2026-12-22T16:08:32.5738088Z E               [1mModule build [1m[31mfailed[39m[22m[1m (from ./node_modules/mini-css-extract-plugin/dist/loader.js):
+2026-12-22T16:08:32.5740673Z E               ModuleExecutionError: Execution of module code from module graph (./packages/@betty.py/raspberry-mint/main.scss.webpack[javascript/auto]!=!./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[1].use[1]!./node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[1].use[2]!./node_modules/sass-loader/dist/cjs/index.js!./packages/@betty.py/raspberry-mint/main.scss) [1m[31mfailed[39m[22m[1m: Module build [1m[31mfailed[39m[22m[1m (from ./node_modules/sass-loader/dist/cjs/index.js):
+2026-12-22T16:08:32.5742458Z E               Undefined operation "red(rgb(9.7254901961%, 28.2352941176%, 21.4901960784%)) > 0".
+2026-12-22T16:08:32.5742868Z E                   ╷
+2026-12-22T16:08:32.5743401Z E               263 │   $sign: if($dividend > 0 and $divisor > 0 or $dividend < 0 and $divisor < 0, 1, -1);
+2026-12-22T16:08:32.5743904Z E                   │             ^^^^^^^^^^^^^
+2026-12-22T16:08:32.5744240Z E                   ╵
+2026-12-22T16:08:32.5744609Z E                 node_modules/bootstrap/scss/_functions.scss 263:13  divide()
+2026-12-22T16:08:32.5745123Z E                 node_modules/bootstrap/scss/_functions.scss 191:16  luminance()
+2026-12-22T16:08:32.5745741Z E                 node_modules/bootstrap/scss/_functions.scss 174:8   contrast-ratio()
+2026-12-22T16:08:32.5746584Z E                 node_modules/bootstrap/scss/_functions.scss 159:22  color-contrast()
+2026-12-22T16:08:32.5747113Z E                 node_modules/bootstrap/scss/_variables.scss 846:42  @import
+2026-12-22T16:08:32.5747743Z E                 packages/@betty.py/raspberry-mint/main.scss 11:9    root stylesheet[39m[22m
+2026-12-22T16:08:32.5748279Z E                @ ./packages/@betty.py/raspberry-mint/main.ts 4:0-21
+2026-12-22T16:08:32.5748599Z E               
+2026-12-22T16:08:32.5749198Z E               webpack 5.114.2 compiled with [1m[31m2 errors[39m[22m and [1m[33m15 warnings[39m[22m in 5156 ms
+2026-12-22T16:08:32.5749564Z 
+2026-12-22T16:08:32.5749741Z betty/subprocess.py:105: CalledSubprocessError
+2026-12-22T16:08:32.5749960Z 
+2026-12-22T16:08:32.5750215Z The above exception was the direct cause of the following exception:
+2026-12-22T16:08:32.5750484Z 
+2026-12-22T16:08:32.5750801Z cls = <class 'betty.tests.service_providers.raspberry_mint.test_search_ui.TestSearchUi'>
+2026-12-22T16:08:32.5751133Z 
+2026-12-22T16:08:32.5751269Z     @pytest.fixture(scope="class")
+2026-12-22T16:08:32.5751536Z     @classmethod
+2026-12-22T16:08:32.5751895Z     async def served_project(cls) -> AsyncIterator[tuple[Project, Server]]:
+2026-12-22T16:08:32.5752318Z         person = Person(id="my-first-person")
+2026-12-22T16:08:32.5752751Z         PersonName(individual=cls.individual_name, person=person)
+2026-12-22T16:08:32.5753154Z         async with Project.new_isolated() as project:
+2026-12-22T16:08:32.5753516Z             project.ancestry[Person].add(person)
+2026-12-22T16:08:32.5753940Z             Project.service_providers.add_init_plugins(project, RaspberryMint)
+2026-12-22T16:08:32.5754343Z             async with project:
+2026-12-22T16:08:32.5754645Z >               await generate(project)
+2026-12-22T16:08:32.5754825Z 
+2026-12-22T16:08:32.5755077Z betty/tests/service_providers/raspberry_mint/test_search_ui.py:42: 
+2026-12-22T16:08:32.5755626Z _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+2026-12-22T16:08:32.5756022Z betty/project/generate.py:103: in generate
+2026-12-22T16:08:32.5756438Z     await scheduler.complete()
+2026-12-22T16:08:32.5756760Z betty/job/scheduler.py:352: in complete
+2026-12-22T16:08:32.5757058Z     self._assert_not_cancelled()
+2026-12-22T16:08:32.5757435Z _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+2026-12-22T16:08:32.5757666Z 
+2026-12-22T16:08:32.5757900Z self = <betty.job.scheduler.Scheduler object at 0x7f13a89ad940>
+2026-12-22T16:08:32.5977589Z E               node_modules/bootstrap/scss/_functions.scss 207:11  tint-color()
+2026-12-22T16:08:32.5978106Z E               node_modules/bootstrap/scss/_variables.scss 79:12   @import
+2026-12-22T16:08:32.5978623Z E               packages/@betty.py/raspberry-mint/main.scss 11:9    root stylesheet
+2026-12-22T16:08:32.5979046Z E               [39m[22m
+2026-12-22T16:08:32.5979395Z E                @ ./packages/@betty.py/raspberry-mint/main.scss
+2026-12-22T16:08:32.5979820Z E                @ ./packages/@betty.py/raspberry-mint/main.ts 4:0-21
+2026-12-22T16:08:32.5980220Z E               
+2026-12-22T16:08:32.5982062Z E               [1m[33mWARNING[39m[22m[WARN_WEBPACK_MODULE] in [1m./packages/@betty.py/raspberry-mint/main.scss[39m[22m (./packages/@betty.py/raspberry-mint/main.scss.webpack[javascript/auto]!=!./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[1].use[1]!./node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[1].use[2]!./node_modules/sass-loader/dist/cjs/index.js!./packages/@betty.py/raspberry-mint/main.scss)
+2026-12-22T16:08:32.5983640Z E               [1mModule Warning (from ./node_modules/sass-loader/dist/cjs/index.js):
+2026-12-22T16:08:32.5984604Z E               Deprecation Warning on line 211, column 10 of file:///tmp/tmp4ul8st40/.cache/0.0/webpack/357f0dec37c8d3c5dd0bfa9a39422441/node_modules/bootstrap/scss/_functions.scss:211:10:
+2026-12-22T16:08:32.5985897Z E               Global built-in functions are [1m[33mdeprecated[39m[22m[1m and will be removed in Dart Sass 3.0.0.
+2026-12-22T16:08:32.5986517Z E               [1m[33mUse color.mix instead[39m[22m[1m.
+2026-12-22T16:08:32.5986815Z E               
+2026-12-22T16:08:32.5987209Z E               More info and automated migrator: https://sass-lang.com/d/import
+2026-12-22T16:08:32.5987557Z E               
+2026-12-22T16:08:32.5987863Z E               211 |   @return mix(black, $color, $weight);
+2026-12-22T16:08:32.5988161Z E               
+2026-12-22T16:08:32.5988369Z E               
+2026-12-22T16:08:32.5988754Z E               node_modules/bootstrap/scss/_functions.scss 212:11  shade-color()
+2026-12-22T16:08:32.5989264Z E               node_modules/bootstrap/scss/_variables.scss 84:12   @import
+2026-12-22T16:08:32.5989784Z E               packages/@betty.py/raspberry-mint/main.scss 11:9    root stylesheet
+2026-12-22T16:08:32.5990188Z E               [39m[22m
+2026-12-22T16:08:32.5990586Z E                @ ./packages/@betty.py/raspberry-mint/main.scss
+2026-12-22T16:08:32.5991017Z E                @ ./packages/@betty.py/raspberry-mint/main.ts 4:0-21
+2026-12-22T16:08:32.5991338Z E               
+2026-12-22T16:08:32.5993188Z E               [1m[33mWARNING[39m[22m[WARN_WEBPACK_MODULE] in [1m./packages/@betty.py/raspberry-mint/main.scss[39m[22m (./packages/@betty.py/raspberry-mint/main.scss.webpack[javascript/auto]!=!./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[1].use[1]!./node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[1].use[2]!./node_modules/sass-loader/dist/cjs/index.js!./packages/@betty.py/raspberry-mint/main.scss)
+2026-12-22T16:08:32.5994770Z E               [1mModule Warning (from ./node_modules/sass-loader/dist/cjs/index.js):
+2026-12-22T16:08:32.5995803Z E               Deprecation Warning on line 216, column 10 of file:///tmp/tmp4ul8st40/.cache/0.0/webpack/357f0dec37c8d3c5dd0bfa9a39422441/node_modules/bootstrap/scss/_functions.scss:216:10:
+2026-12-22T16:08:32.5996802Z E               The Sass if() syntax is [1m[33mdeprecated[39m[22m[1m in favor of the modern CSS syntax.
+2026-12-22T16:08:32.5997221Z E               
+2026-12-22T16:08:32.5997742Z E               Suggestion: if(sass($weight > 0): shade-color($color, $weight); else: tint-color($color, -$weight))
+2026-12-22T16:08:32.5998187Z E               
+2026-12-22T16:08:32.5998529Z E               More info: https://sass-lang.com/d/if-function
+2026-12-22T16:08:32.5998838Z E               
+2026-12-22T16:08:32.5999412Z E               216 |   @return if($weight > 0, shade-color($color, $weight), tint-color($color, -$weight));
+2026-12-22T16:08:32.5999815Z E               
+2026-12-22T16:08:32.6000012Z E               
+2026-12-22T16:08:32.6000372Z E               node_modules/bootstrap/scss/_functions.scss 217:11  @import
+2026-12-22T16:08:32.6000884Z E               packages/@betty.py/raspberry-mint/main.scss 4:9     root stylesheet
+2026-12-22T16:08:32.6001296Z E               [39m[22m
+2026-12-22T16:08:32.6001632Z E                @ ./packages/@betty.py/raspberry-mint/main.scss
+2026-12-22T16:08:32.6002071Z E                @ ./packages/@betty.py/raspberry-mint/main.ts 4:0-21
+2026-12-22T16:08:32.6002526Z E               
+2026-12-22T16:08:32.6004376Z E               [1m[33mWARNING[39m[22m[WARN_WEBPACK_MODULE] in [1m./packages/@betty.py/raspberry-mint/main.scss[39m[22m (./packages/@betty.py/raspberry-mint/main.scss.webpack[javascript/auto]!=!./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[1].use[1]!./node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[1].use[2]!./node_modules/sass-loader/dist/cjs/index.js!./packages/@betty.py/raspberry-mint/main.scss)
+2026-12-22T16:08:32.6006015Z E               [1mModule Warning (from ./node_modules/sass-loader/dist/cjs/index.js):
+2026-12-22T16:08:32.6006973Z E               Deprecation Warning on line 341, column 26 of file:///tmp/tmp4ul8st40/.cache/0.0/webpack/357f0dec37c8d3c5dd0bfa9a39422441/node_modules/bootstrap/scss/_variables.scss:341:26:
+2026-12-22T16:08:32.6008013Z E               Global built-in functions are [1m[33mdeprecated[39m[22m[1m and will be removed in Dart Sass 3.0.0.
+2026-12-22T16:08:32.6008623Z E               [1m[33mUse color.mix instead[39m[22m[1m.
+2026-12-22T16:08:32.6008919Z E               
+2026-12-22T16:08:32.6009312Z E               More info and automated migrator: https://sass-lang.com/d/import
+2026-12-22T16:08:32.6009662Z E               
+2026-12-22T16:08:32.6010031Z E               341 | $light-bg-subtle:         mix($gray-100, $white) !default;
+2026-12-22T16:08:32.6010368Z E               
+2026-12-22T16:08:32.6010579Z E               
+2026-12-22T16:08:32.6010933Z E               node_modules/bootstrap/scss/_variables.scss 342:27  @import
+2026-12-22T16:08:32.6011455Z E               packages/@betty.py/raspberry-mint/main.scss 11:9    root stylesheet
+2026-12-22T16:08:32.6011865Z E               [39m[22m
+2026-12-22T16:08:32.6012215Z E                @ ./packages/@betty.py/raspberry-mint/main.scss
+2026-12-22T16:08:32.6012643Z E                @ ./packages/@betty.py/raspberry-mint/main.ts 4:0-21
+2026-12-22T16:08:32.6012955Z E               
+2026-12-22T16:08:32.6014845Z E               [1m[31mERROR[39m[22m[ERR_WEBPACK_MODULE_BUILD] in [1m./packages/@betty.py/raspberry-mint/main.scss[39m[22m (./packages/@betty.py/raspberry-mint/main.scss.webpack[javascript/auto]!=!./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[1].use[1]!./node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[1].use[2]!./node_modules/sass-loader/dist/cjs/index.js!./packages/@betty.py/raspberry-mint/main.scss)
+2026-12-22T16:08:32.6016617Z E               [1mModule build [1m[31mfailed[39m[22m[1m (from ./node_modules/sass-loader/dist/cjs/index.js):
+2026-12-22T16:08:32.6017276Z E               Undefined operation "red(rgb(9.7254901961%, 28.2352941176%, 21.4901960784%)) > 0".
+2026-12-22T16:08:32.6017715Z E                   ╷
+2026-12-22T16:08:32.6018258Z E               263 │   $sign: if($dividend > 0 and $divisor > 0 or $dividend < 0 and $divisor < 0, 1, -1);
+2026-12-22T16:08:32.6018784Z E                   │             ^^^^^^^^^^^^^
+2026-12-22T16:08:32.6019086Z E                   ╵
+2026-12-22T16:08:32.6019462Z E                 node_modules/bootstrap/scss/_functions.scss 263:13  divide()
+2026-12-22T16:08:32.6019990Z E                 node_modules/bootstrap/scss/_functions.scss 191:16  luminance()
+2026-12-22T16:08:32.6020520Z E                 node_modules/bootstrap/scss/_functions.scss 174:8   contrast-ratio()
+2026-12-22T16:08:32.6021183Z E                 node_modules/bootstrap/scss/_functions.scss 159:22  color-contrast()
+2026-12-22T16:08:32.6021720Z E                 node_modules/bootstrap/scss/_variables.scss 846:42  @import
+2026-12-22T16:08:32.6022361Z E                 packages/@betty.py/raspberry-mint/main.scss 11:9    root stylesheet[39m[22m
+2026-12-22T16:08:32.6022869Z E                @ ./packages/@betty.py/raspberry-mint/main.scss
+2026-12-22T16:08:32.6023309Z E                @ ./packages/@betty.py/raspberry-mint/main.ts 4:0-21
+2026-12-22T16:08:32.6023622Z E               
+2026-12-22T16:08:32.6024266Z E               [1m[31mERROR[39m[22m[ERR_WEBPACK_MODULE_EXECUTION] in [1m./packages/@betty.py/raspberry-mint/main.scss[39m[22m
+2026-12-22T16:08:32.6025223Z E               [1mModule build [1m[31mfailed[39m[22m[1m (from ./node_modules/mini-css-extract-plugin/dist/loader.js):
+2026-12-22T16:08:32.6028032Z E               ModuleExecutionError: Execution of module code from module graph (./packages/@betty.py/raspberry-mint/main.scss.webpack[javascript/auto]!=!./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[1].use[1]!./node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[1].use[2]!./node_modules/sass-loader/dist/cjs/index.js!./packages/@betty.py/raspberry-mint/main.scss) [1m[31mfailed[39m[22m[1m: Module build [1m[31mfailed[39m[22m[1m (from ./node_modules/sass-loader/dist/cjs/index.js):
+2026-12-22T16:08:32.6029823Z E               Undefined operation "red(rgb(9.7254901961%, 28.2352941176%, 21.4901960784%)) > 0".
+2026-12-22T16:08:32.6030234Z E                   ╷
+2026-12-22T16:08:32.6030769Z E               263 │   $sign: if($dividend > 0 and $divisor > 0 or $dividend < 0 and $divisor < 0, 1, -1);
+2026-12-22T16:08:32.6031279Z E                   │             ^^^^^^^^^^^^^
+2026-12-22T16:08:32.6031573Z E                   ╵
+2026-12-22T16:08:32.6031956Z E                 node_modules/bootstrap/scss/_functions.scss 263:13  divide()
+2026-12-22T16:08:32.6032463Z E                 node_modules/bootstrap/scss/_functions.scss 191:16  luminance()
+2026-12-22T16:08:32.6033013Z E                 node_modules/bootstrap/scss/_functions.scss 174:8   contrast-ratio()
+2026-12-22T16:08:32.6033567Z E                 node_modules/bootstrap/scss/_functions.scss 159:22  color-contrast()
+2026-12-22T16:08:32.6034086Z E                 node_modules/bootstrap/scss/_variables.scss 846:42  @import
+2026-12-22T16:08:32.6034731Z E                 packages/@betty.py/raspberry-mint/main.scss 11:9    root stylesheet[39m[22m
+2026-12-22T16:08:32.6035262Z E                @ ./packages/@betty.py/raspberry-mint/main.ts 4:0-21
+2026-12-22T16:08:32.6035662Z E               
+2026-12-22T16:08:32.6036255Z E               webpack 5.114.2 compiled with [1m[31m2 errors[39m[22m and [1m[33m22 warnings[39m[22m in 10058 ms
+2026-12-22T16:08:32.6036637Z 
+2026-12-22T16:08:32.6036822Z betty/subprocess.py:105: CalledSubprocessError
+2026-12-22T16:08:32.6037032Z 
+2026-12-22T16:08:32.6037282Z The above exception was the direct cause of the following exception:
+2026-12-22T16:08:32.6037551Z 
+2026-12-22T16:08:32.6037855Z cls = <class 'betty.tests.service_providers.raspberry_mint.test_maps_ui.TestMaps'>
+2026-12-22T16:08:32.6038153Z 
+2026-12-22T16:08:32.6038286Z     @pytest.fixture(scope="class")
+2026-12-22T16:08:32.6038555Z     @classmethod
+2026-12-22T16:08:32.6038835Z     async def server(cls) -> AsyncIterator[Server]:
+2026-12-22T16:08:32.6039128Z         """
+2026-12-22T16:08:32.6039505Z         Serve a test page with a map, navigate to it, and return the Playwright Page fixture.
+2026-12-22T16:08:32.6039894Z         """
+2026-12-22T16:08:32.6040165Z         async with Project.new_isolated() as project:
+2026-12-22T16:08:32.6040491Z             project.ancestry.add(
+2026-12-22T16:08:32.6040761Z                 Place(
+2026-12-22T16:08:32.6041001Z                     id=_place_id,
+2026-12-22T16:08:32.6041326Z                     coordinates=Point(52.37277778, 4.89361111),
+2026-12-22T16:08:32.6041682Z                     names=[PlaceName(_place_name)],
+2026-12-22T16:08:32.6041968Z                 ),
+2026-12-22T16:08:32.6042174Z             )
+2026-12-22T16:08:32.6042592Z             Project.service_providers.add_init_plugins(
+2026-12-22T16:08:32.6042899Z                 project,
+2026-12-22T16:08:32.6043131Z                 Maps,
+2026-12-22T16:08:32.6043530Z                 *map(ServiceProviderManufacturer.resolve, cls.get_other_extensions()),
+2026-12-22T16:08:32.6043922Z             )
+2026-12-22T16:08:32.6044193Z             async with project:
+2026-12-22T16:08:32.6167859Z E               node_modules/bootstrap/scss/_functions.scss 207:11  tint-color()
+2026-12-22T16:08:32.6168093Z E               node_modules/bootstrap/scss/_variables.scss 79:12   @import
+2026-12-22T16:08:32.6168452Z E               packages/@betty.py/raspberry-mint/main.scss 11:9    root stylesheet
+2026-12-22T16:08:32.6168593Z E               [39m[22m
+2026-12-22T16:08:32.6168798Z E                @ ./packages/@betty.py/raspberry-mint/main.scss
+2026-12-22T16:08:32.6169003Z E                @ ./packages/@betty.py/raspberry-mint/main.ts 4:0-21
+2026-12-22T16:08:32.6169097Z E               
+2026-12-22T16:08:32.6170843Z E               [1m[33mWARNING[39m[22m[WARN_WEBPACK_MODULE] in [1m./packages/@betty.py/raspberry-mint/main.scss[39m[22m (./packages/@betty.py/raspberry-mint/main.scss.webpack[javascript/auto]!=!./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[1].use[1]!./node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[1].use[2]!./node_modules/sass-loader/dist/cjs/index.js!./packages/@betty.py/raspberry-mint/main.scss)
+2026-12-22T16:08:32.6171257Z E               [1mModule Warning (from ./node_modules/sass-loader/dist/cjs/index.js):
+2026-12-22T16:08:32.6171932Z E               Deprecation Warning on line 211, column 10 of file:///tmp/tmpa2jijv1j/.cache/0.0/webpack/053bfb6360a5352c2cba754e5eb34338/node_modules/bootstrap/scss/_functions.scss:211:10:
+2026-12-22T16:08:32.6172400Z E               Global built-in functions are [1m[33mdeprecated[39m[22m[1m and will be removed in Dart Sass 3.0.0.
+2026-12-22T16:08:32.6172632Z E               [1m[33mUse color.mix instead[39m[22m[1m.
+2026-12-22T16:08:32.6172731Z E               
+2026-12-22T16:08:32.6172995Z E               More info and automated migrator: https://sass-lang.com/d/import
+2026-12-22T16:08:32.6173085Z E               
+2026-12-22T16:08:32.6173277Z E               211 |   @return mix(black, $color, $weight);
+2026-12-22T16:08:32.6173360Z E               
+2026-12-22T16:08:32.6173452Z E               
+2026-12-22T16:08:32.6173720Z E               node_modules/bootstrap/scss/_functions.scss 212:11  shade-color()
+2026-12-22T16:08:32.6173964Z E               node_modules/bootstrap/scss/_variables.scss 84:12   @import
+2026-12-22T16:08:32.6174229Z E               packages/@betty.py/raspberry-mint/main.scss 11:9    root stylesheet
+2026-12-22T16:08:32.6174373Z E               [39m[22m
+2026-12-22T16:08:32.6174577Z E                @ ./packages/@betty.py/raspberry-mint/main.scss
+2026-12-22T16:08:32.6174794Z E                @ ./packages/@betty.py/raspberry-mint/main.ts 4:0-21
+2026-12-22T16:08:32.6174886Z E               
+2026-12-22T16:08:32.6176679Z E               [1m[33mWARNING[39m[22m[WARN_WEBPACK_MODULE] in [1m./packages/@betty.py/raspberry-mint/main.scss[39m[22m (./packages/@betty.py/raspberry-mint/main.scss.webpack[javascript/auto]!=!./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[1].use[1]!./node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[1].use[2]!./node_modules/sass-loader/dist/cjs/index.js!./packages/@betty.py/raspberry-mint/main.scss)
+2026-12-22T16:08:32.6177020Z E               [1mModule Warning (from ./node_modules/sass-loader/dist/cjs/index.js):
+2026-12-22T16:08:32.6177704Z E               Deprecation Warning on line 216, column 10 of file:///tmp/tmpa2jijv1j/.cache/0.0/webpack/053bfb6360a5352c2cba754e5eb34338/node_modules/bootstrap/scss/_functions.scss:216:10:
+2026-12-22T16:08:32.6178118Z E               The Sass if() syntax is [1m[33mdeprecated[39m[22m[1m in favor of the modern CSS syntax.
+2026-12-22T16:08:32.6178212Z E               
+2026-12-22T16:08:32.6178600Z E               Suggestion: if(sass($weight > 0): shade-color($color, $weight); else: tint-color($color, -$weight))
+2026-12-22T16:08:32.6178684Z E               
+2026-12-22T16:08:32.6178900Z E               More info: https://sass-lang.com/d/if-function
+2026-12-22T16:08:32.6178993Z E               
+2026-12-22T16:08:32.6179336Z E               216 |   @return if($weight > 0, shade-color($color, $weight), tint-color($color, -$weight));
+2026-12-22T16:08:32.6179422Z E               
+2026-12-22T16:08:32.6179512Z E               
+2026-12-22T16:08:32.6179759Z E               node_modules/bootstrap/scss/_functions.scss 217:11  @import
+2026-12-22T16:08:32.6180111Z E               packages/@betty.py/raspberry-mint/main.scss 4:9     root stylesheet
+2026-12-22T16:08:32.6180260Z E               [39m[22m
+2026-12-22T16:08:32.6180454Z E                @ ./packages/@betty.py/raspberry-mint/main.scss
+2026-12-22T16:08:32.6180672Z E                @ ./packages/@betty.py/raspberry-mint/main.ts 4:0-21
+2026-12-22T16:08:32.6180765Z E               
+2026-12-22T16:08:32.6183229Z E               [1m[33mWARNING[39m[22m[WARN_WEBPACK_MODULE] in [1m./packages/@betty.py/raspberry-mint/main.scss[39m[22m (./packages/@betty.py/raspberry-mint/main.scss.webpack[javascript/auto]!=!./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[1].use[1]!./node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[1].use[2]!./node_modules/sass-loader/dist/cjs/index.js!./packages/@betty.py/raspberry-mint/main.scss)
+2026-12-22T16:08:32.6183729Z E               [1mModule Warning (from ./node_modules/sass-loader/dist/cjs/index.js):
+2026-12-22T16:08:32.6184414Z E               Deprecation Warning on line 341, column 26 of file:///tmp/tmpa2jijv1j/.cache/0.0/webpack/053bfb6360a5352c2cba754e5eb34338/node_modules/bootstrap/scss/_variables.scss:341:26:
+2026-12-22T16:08:32.6184878Z E               Global built-in functions are [1m[33mdeprecated[39m[22m[1m and will be removed in Dart Sass 3.0.0.
+2026-12-22T16:08:32.6185120Z E               [1m[33mUse color.mix instead[39m[22m[1m.
+2026-12-22T16:08:32.6185221Z E               
+2026-12-22T16:08:32.6185654Z E               More info and automated migrator: https://sass-lang.com/d/import
+2026-12-22T16:08:32.6185801Z E               
+2026-12-22T16:08:32.6186073Z E               341 | $light-bg-subtle:         mix($gray-100, $white) !default;
+2026-12-22T16:08:32.6186176Z E               
+2026-12-22T16:08:32.6186279Z E               
+2026-12-22T16:08:32.6186530Z E               node_modules/bootstrap/scss/_variables.scss 342:27  @import
+2026-12-22T16:08:32.6186796Z E               packages/@betty.py/raspberry-mint/main.scss 11:9    root stylesheet
+2026-12-22T16:08:32.6186942Z E               [39m[22m
+2026-12-22T16:08:32.6187149Z E                @ ./packages/@betty.py/raspberry-mint/main.scss
+2026-12-22T16:08:32.6187368Z E                @ ./packages/@betty.py/raspberry-mint/main.ts 4:0-21
+2026-12-22T16:08:32.6187457Z E               
+2026-12-22T16:08:32.6189201Z E               [1m[31mERROR[39m[22m[ERR_WEBPACK_MODULE_BUILD] in [1m./packages/@betty.py/raspberry-mint/main.scss[39m[22m (./packages/@betty.py/raspberry-mint/main.scss.webpack[javascript/auto]!=!./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[1].use[1]!./node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[1].use[2]!./node_modules/sass-loader/dist/cjs/index.js!./packages/@betty.py/raspberry-mint/main.scss)
+2026-12-22T16:08:32.6189643Z E               [1mModule build [1m[31mfailed[39m[22m[1m (from ./node_modules/sass-loader/dist/cjs/index.js):
+2026-12-22T16:08:32.6189955Z E               Undefined operation "red(rgb(9.7254901961%, 28.2352941176%, 21.4901960784%)) > 0".
+2026-12-22T16:08:32.6190091Z E                   ╷
+2026-12-22T16:08:32.6190500Z E               263 │   $sign: if($dividend > 0 and $divisor > 0 or $dividend < 0 and $divisor < 0, 1, -1);
+2026-12-22T16:08:32.6190689Z E                   │             ^^^^^^^^^^^^^
+2026-12-22T16:08:32.6190811Z E                   ╵
+2026-12-22T16:08:32.6191067Z E                 node_modules/bootstrap/scss/_functions.scss 263:13  divide()
+2026-12-22T16:08:32.6191331Z E                 node_modules/bootstrap/scss/_functions.scss 191:16  luminance()
+2026-12-22T16:08:32.6191610Z E                 node_modules/bootstrap/scss/_functions.scss 174:8   contrast-ratio()
+2026-12-22T16:08:32.6191890Z E                 node_modules/bootstrap/scss/_functions.scss 159:22  color-contrast()
+2026-12-22T16:08:32.6192133Z E                 node_modules/bootstrap/scss/_variables.scss 846:42  @import
+2026-12-22T16:08:32.6192513Z E                 packages/@betty.py/raspberry-mint/main.scss 11:9    root stylesheet[39m[22m
+2026-12-22T16:08:32.6192813Z E                @ ./packages/@betty.py/raspberry-mint/main.scss
+2026-12-22T16:08:32.6193033Z E                @ ./packages/@betty.py/raspberry-mint/main.ts 4:0-21
+2026-12-22T16:08:32.6193115Z E               
+2026-12-22T16:08:32.6193640Z E               [1m[31mERROR[39m[22m[ERR_WEBPACK_MODULE_EXECUTION] in [1m./packages/@betty.py/raspberry-mint/main.scss[39m[22m
+2026-12-22T16:08:32.6194120Z E               [1mModule build [1m[31mfailed[39m[22m[1m (from ./node_modules/mini-css-extract-plugin/dist/loader.js):
+2026-12-22T16:08:32.6196285Z E               ModuleExecutionError: Execution of module code from module graph (./packages/@betty.py/raspberry-mint/main.scss.webpack[javascript/auto]!=!./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[1].use[1]!./node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[1].use[2]!./node_modules/sass-loader/dist/cjs/index.js!./packages/@betty.py/raspberry-mint/main.scss) [1m[31mfailed[39m[22m[1m: Module build [1m[31mfailed[39m[22m[1m (from ./node_modules/sass-loader/dist/cjs/index.js):
+2026-12-22T16:08:32.6196668Z E               Undefined operation "red(rgb(9.7254901961%, 28.2352941176%, 21.4901960784%)) > 0".
+2026-12-22T16:08:32.6196791Z E                   ╷
+2026-12-22T16:08:32.6197189Z E               263 │   $sign: if($dividend > 0 and $divisor > 0 or $dividend < 0 and $divisor < 0, 1, -1);
+2026-12-22T16:08:32.6197388Z E                   │             ^^^^^^^^^^^^^
+2026-12-22T16:08:32.6197511Z E                   ╵
+2026-12-22T16:08:32.6197774Z E                 node_modules/bootstrap/scss/_functions.scss 263:13  divide()
+2026-12-22T16:08:32.6198032Z E                 node_modules/bootstrap/scss/_functions.scss 191:16  luminance()
+2026-12-22T16:08:32.6198313Z E                 node_modules/bootstrap/scss/_functions.scss 174:8   contrast-ratio()
+2026-12-22T16:08:32.6198588Z E                 node_modules/bootstrap/scss/_functions.scss 159:22  color-contrast()
+2026-12-22T16:08:32.6198840Z E                 node_modules/bootstrap/scss/_variables.scss 846:42  @import
+2026-12-22T16:08:32.6199223Z E                 packages/@betty.py/raspberry-mint/main.scss 11:9    root stylesheet[39m[22m
+2026-12-22T16:08:32.6199431Z E                @ ./packages/@betty.py/raspberry-mint/main.ts 4:0-21
+2026-12-22T16:08:32.6199522Z E               
+2026-12-22T16:08:32.6199989Z E               webpack 5.114.2 compiled with [1m[31m2 errors[39m[22m and [1m[33m15 warnings[39m[22m in 4258 ms
+2026-12-22T16:08:32.6200002Z 
+2026-12-22T16:08:32.6200191Z betty/subprocess.py:105: CalledSubprocessError
+2026-12-22T16:08:32.6200200Z 
+2026-12-22T16:08:32.6200449Z The above exception was the direct cause of the following exception:
+2026-12-22T16:08:32.6200461Z 
+2026-12-22T16:08:32.6200783Z cls = <class 'betty.tests.service_providers.raspberry_mint.test_search_ui.TestSearchUi'>
+2026-12-22T16:08:32.6200792Z 
+2026-12-22T16:08:32.6200918Z     @pytest.fixture(scope="class")
+2026-12-22T16:08:32.6201017Z     @classmethod
+2026-12-22T16:08:32.6201258Z     async def served_project(cls) -> AsyncIterator[tuple[Project, Server]]:
+2026-12-22T16:08:32.6201417Z         person = Person(id="my-first-person")
+2026-12-22T16:08:32.6201621Z         PersonName(individual=cls.individual_name, person=person)
+2026-12-22T16:08:32.6201784Z         async with Project.new_isolated() as project:
+2026-12-22T16:08:32.6201939Z             project.ancestry[Person].add(person)
+2026-12-22T16:08:32.6202182Z             Project.service_providers.add_init_plugins(project, RaspberryMint)
+2026-12-22T16:08:32.6202305Z             async with project:
+2026-12-22T16:08:32.6202459Z >               await generate(project)
+2026-12-22T16:08:32.6202471Z 
+2026-12-22T16:08:32.6202719Z betty/tests/service_providers/raspberry_mint/test_search_ui.py:42: 
+2026-12-22T16:08:32.6202948Z _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+2026-12-22T16:08:32.6203113Z betty/project/generate.py:103: in generate
+2026-12-22T16:08:32.6203252Z     await scheduler.complete()
+2026-12-22T16:08:32.6203596Z betty/job/scheduler.py:352: in complete
+2026-12-22T16:08:32.6203723Z     self._assert_not_cancelled()
+2026-12-22T16:08:32.6203978Z _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+2026-12-22T16:08:32.6203989Z 
+2026-12-22T16:08:32.6204231Z self = <betty.job.scheduler.Scheduler object at 0x7f31cce8b9d0>
+2026-12-22T16:08:32.6456527Z E               node_modules/bootstrap/scss/_functions.scss 207:11  tint-color()
+2026-12-22T16:08:32.6456779Z E               node_modules/bootstrap/scss/_variables.scss 79:12   @import
+2026-12-22T16:08:32.6457045Z E               packages/@betty.py/raspberry-mint/main.scss 11:9    root stylesheet
+2026-12-22T16:08:32.6457200Z E               [39m[22m
+2026-12-22T16:08:32.6457408Z E                @ ./packages/@betty.py/raspberry-mint/main.scss
+2026-12-22T16:08:32.6457625Z E                @ ./packages/@betty.py/raspberry-mint/main.ts 4:0-21
+2026-12-22T16:08:32.6457717Z E               
+2026-12-22T16:08:32.6459473Z E               [1m[33mWARNING[39m[22m[WARN_WEBPACK_MODULE] in [1m./packages/@betty.py/raspberry-mint/main.scss[39m[22m (./packages/@betty.py/raspberry-mint/main.scss.webpack[javascript/auto]!=!./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[1].use[1]!./node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[1].use[2]!./node_modules/sass-loader/dist/cjs/index.js!./packages/@betty.py/raspberry-mint/main.scss)
+2026-12-22T16:08:32.6459900Z E               [1mModule Warning (from ./node_modules/sass-loader/dist/cjs/index.js):
+2026-12-22T16:08:32.6460586Z E               Deprecation Warning on line 211, column 10 of file:///tmp/tmpu9bcx258/.cache/0.0/webpack/357f0dec37c8d3c5dd0bfa9a39422441/node_modules/bootstrap/scss/_functions.scss:211:10:
+2026-12-22T16:08:32.6461056Z E               Global built-in functions are [1m[33mdeprecated[39m[22m[1m and will be removed in Dart Sass 3.0.0.
+2026-12-22T16:08:32.6461296Z E               [1m[33mUse color.mix instead[39m[22m[1m.
+2026-12-22T16:08:32.6461387Z E               
+2026-12-22T16:08:32.6461650Z E               More info and automated migrator: https://sass-lang.com/d/import
+2026-12-22T16:08:32.6461867Z E               
+2026-12-22T16:08:32.6462062Z E               211 |   @return mix(black, $color, $weight);
+2026-12-22T16:08:32.6462155Z E               
+2026-12-22T16:08:32.6462244Z E               
+2026-12-22T16:08:32.6462508Z E               node_modules/bootstrap/scss/_functions.scss 212:11  shade-color()
+2026-12-22T16:08:32.6462749Z E               node_modules/bootstrap/scss/_variables.scss 84:12   @import
+2026-12-22T16:08:32.6463017Z E               packages/@betty.py/raspberry-mint/main.scss 11:9    root stylesheet
+2026-12-22T16:08:32.6463154Z E               [39m[22m
+2026-12-22T16:08:32.6463351Z E                @ ./packages/@betty.py/raspberry-mint/main.scss
+2026-12-22T16:08:32.6463569Z E                @ ./packages/@betty.py/raspberry-mint/main.ts 4:0-21
+2026-12-22T16:08:32.6463663Z E               
+2026-12-22T16:08:32.6465408Z E               [1m[33mWARNING[39m[22m[WARN_WEBPACK_MODULE] in [1m./packages/@betty.py/raspberry-mint/main.scss[39m[22m (./packages/@betty.py/raspberry-mint/main.scss.webpack[javascript/auto]!=!./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[1].use[1]!./node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[1].use[2]!./node_modules/sass-loader/dist/cjs/index.js!./packages/@betty.py/raspberry-mint/main.scss)
+2026-12-22T16:08:32.6465950Z E               [1mModule Warning (from ./node_modules/sass-loader/dist/cjs/index.js):
+2026-12-22T16:08:32.6466633Z E               Deprecation Warning on line 216, column 10 of file:///tmp/tmpu9bcx258/.cache/0.0/webpack/357f0dec37c8d3c5dd0bfa9a39422441/node_modules/bootstrap/scss/_functions.scss:216:10:
+2026-12-22T16:08:32.6467053Z E               The Sass if() syntax is [1m[33mdeprecated[39m[22m[1m in favor of the modern CSS syntax.
+2026-12-22T16:08:32.6467152Z E               
+2026-12-22T16:08:32.6467546Z E               Suggestion: if(sass($weight > 0): shade-color($color, $weight); else: tint-color($color, -$weight))
+2026-12-22T16:08:32.6467648Z E               
+2026-12-22T16:08:32.6467867Z E               More info: https://sass-lang.com/d/if-function
+2026-12-22T16:08:32.6467950Z E               
+2026-12-22T16:08:32.6468294Z E               216 |   @return if($weight > 0, shade-color($color, $weight), tint-color($color, -$weight));
+2026-12-22T16:08:32.6468472Z E               
+2026-12-22T16:08:32.6468564Z E               
+2026-12-22T16:08:32.6468804Z E               node_modules/bootstrap/scss/_functions.scss 217:11  @import
+2026-12-22T16:08:32.6469075Z E               packages/@betty.py/raspberry-mint/main.scss 4:9     root stylesheet
+2026-12-22T16:08:32.6469218Z E               [39m[22m
+2026-12-22T16:08:32.6469419Z E                @ ./packages/@betty.py/raspberry-mint/main.scss
+2026-12-22T16:08:32.6469639Z E                @ ./packages/@betty.py/raspberry-mint/main.ts 4:0-21
+2026-12-22T16:08:32.6469722Z E               
+2026-12-22T16:08:32.6471464Z E               [1m[33mWARNING[39m[22m[WARN_WEBPACK_MODULE] in [1m./packages/@betty.py/raspberry-mint/main.scss[39m[22m (./packages/@betty.py/raspberry-mint/main.scss.webpack[javascript/auto]!=!./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[1].use[1]!./node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[1].use[2]!./node_modules/sass-loader/dist/cjs/index.js!./packages/@betty.py/raspberry-mint/main.scss)
+2026-12-22T16:08:32.6471871Z E               [1mModule Warning (from ./node_modules/sass-loader/dist/cjs/index.js):
+2026-12-22T16:08:32.6472551Z E               Deprecation Warning on line 341, column 26 of file:///tmp/tmpu9bcx258/.cache/0.0/webpack/357f0dec37c8d3c5dd0bfa9a39422441/node_modules/bootstrap/scss/_variables.scss:341:26:
+2026-12-22T16:08:32.6473029Z E               Global built-in functions are [1m[33mdeprecated[39m[22m[1m and will be removed in Dart Sass 3.0.0.
+2026-12-22T16:08:32.6473272Z E               [1m[33mUse color.mix instead[39m[22m[1m.
+2026-12-22T16:08:32.6473357Z E               
+2026-12-22T16:08:32.6473623Z E               More info and automated migrator: https://sass-lang.com/d/import
+2026-12-22T16:08:32.6473714Z E               
+2026-12-22T16:08:32.6473967Z E               341 | $light-bg-subtle:         mix($gray-100, $white) !default;
+2026-12-22T16:08:32.6474048Z E               
+2026-12-22T16:08:32.6474137Z E               
+2026-12-22T16:08:32.6474387Z E               node_modules/bootstrap/scss/_variables.scss 342:27  @import
+2026-12-22T16:08:32.6474657Z E               packages/@betty.py/raspberry-mint/main.scss 11:9    root stylesheet
+2026-12-22T16:08:32.6474796Z E               [39m[22m
+2026-12-22T16:08:32.6474993Z E                @ ./packages/@betty.py/raspberry-mint/main.scss
+2026-12-22T16:08:32.6475210Z E                @ ./packages/@betty.py/raspberry-mint/main.ts 4:0-21
+2026-12-22T16:08:32.6475305Z E               
+2026-12-22T16:08:32.6477188Z E               [1m[31mERROR[39m[22m[ERR_WEBPACK_MODULE_BUILD] in [1m./packages/@betty.py/raspberry-mint/main.scss[39m[22m (./packages/@betty.py/raspberry-mint/main.scss.webpack[javascript/auto]!=!./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[1].use[1]!./node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[1].use[2]!./node_modules/sass-loader/dist/cjs/index.js!./packages/@betty.py/raspberry-mint/main.scss)
+2026-12-22T16:08:32.6477642Z E               [1mModule build [1m[31mfailed[39m[22m[1m (from ./node_modules/sass-loader/dist/cjs/index.js):
+2026-12-22T16:08:32.6477960Z E               Undefined operation "red(rgb(9.7254901961%, 28.2352941176%, 21.4901960784%)) > 0".
+2026-12-22T16:08:32.6478089Z E                   ╷
+2026-12-22T16:08:32.6478505Z E               263 │   $sign: if($dividend > 0 and $divisor > 0 or $dividend < 0 and $divisor < 0, 1, -1);
+2026-12-22T16:08:32.6478708Z E                   │             ^^^^^^^^^^^^^
+2026-12-22T16:08:32.6478829Z E                   ╵
+2026-12-22T16:08:32.6479081Z E                 node_modules/bootstrap/scss/_functions.scss 263:13  divide()
+2026-12-22T16:08:32.6479351Z E                 node_modules/bootstrap/scss/_functions.scss 191:16  luminance()
+2026-12-22T16:08:32.6479632Z E                 node_modules/bootstrap/scss/_functions.scss 174:8   contrast-ratio()
+2026-12-22T16:08:32.6479913Z E                 node_modules/bootstrap/scss/_functions.scss 159:22  color-contrast()
+2026-12-22T16:08:32.6480234Z E                 node_modules/bootstrap/scss/_variables.scss 846:42  @import
+2026-12-22T16:08:32.6480621Z E                 packages/@betty.py/raspberry-mint/main.scss 11:9    root stylesheet[39m[22m
+2026-12-22T16:08:32.6480824Z E                @ ./packages/@betty.py/raspberry-mint/main.scss
+2026-12-22T16:08:32.6481039Z E                @ ./packages/@betty.py/raspberry-mint/main.ts 4:0-21
+2026-12-22T16:08:32.6481132Z E               
+2026-12-22T16:08:32.6481653Z E               [1m[31mERROR[39m[22m[ERR_WEBPACK_MODULE_EXECUTION] in [1m./packages/@betty.py/raspberry-mint/main.scss[39m[22m
+2026-12-22T16:08:32.6482133Z E               [1mModule build [1m[31mfailed[39m[22m[1m (from ./node_modules/mini-css-extract-plugin/dist/loader.js):
+2026-12-22T16:08:32.6484305Z E               ModuleExecutionError: Execution of module code from module graph (./packages/@betty.py/raspberry-mint/main.scss.webpack[javascript/auto]!=!./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[1].use[1]!./node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[1].use[2]!./node_modules/sass-loader/dist/cjs/index.js!./packages/@betty.py/raspberry-mint/main.scss) [1m[31mfailed[39m[22m[1m: Module build [1m[31mfailed[39m[22m[1m (from ./node_modules/sass-loader/dist/cjs/index.js):
+2026-12-22T16:08:32.6484619Z E               Undefined operation "red(rgb(9.7254901961%, 28.2352941176%, 21.4901960784%)) > 0".
+2026-12-22T16:08:32.6484739Z E                   ╷
+2026-12-22T16:08:32.6485142Z E               263 │   $sign: if($dividend > 0 and $divisor > 0 or $dividend < 0 and $divisor < 0, 1, -1);
+2026-12-22T16:08:32.6485342Z E                   │             ^^^^^^^^^^^^^
+2026-12-22T16:08:32.6485458Z E                   ╵
+2026-12-22T16:08:32.6485791Z E                 node_modules/bootstrap/scss/_functions.scss 263:13  divide()
+2026-12-22T16:08:32.6486057Z E                 node_modules/bootstrap/scss/_functions.scss 191:16  luminance()
+2026-12-22T16:08:32.6486337Z E                 node_modules/bootstrap/scss/_functions.scss 174:8   contrast-ratio()
+2026-12-22T16:08:32.6486619Z E                 node_modules/bootstrap/scss/_functions.scss 159:22  color-contrast()
+2026-12-22T16:08:32.6486857Z E                 node_modules/bootstrap/scss/_variables.scss 846:42  @import
+2026-12-22T16:08:32.6487274Z E                 packages/@betty.py/raspberry-mint/main.scss 11:9    root stylesheet[39m[22m
+2026-12-22T16:08:32.6487502Z E                @ ./packages/@betty.py/raspberry-mint/main.ts 4:0-21
+2026-12-22T16:08:32.6487602Z E               
+2026-12-22T16:08:32.6488063Z E               webpack 5.114.2 compiled with [1m[31m2 errors[39m[22m and [1m[33m22 warnings[39m[22m in 7869 ms
+2026-12-22T16:08:32.6488096Z 
+2026-12-22T16:08:32.6488278Z betty/subprocess.py:105: CalledSubprocessError
+2026-12-22T16:08:32.6488289Z 
+2026-12-22T16:08:32.6488539Z The above exception was the direct cause of the following exception:
+2026-12-22T16:08:32.6488548Z 
+2026-12-22T16:08:32.6488849Z cls = <class 'betty.tests.service_providers.raspberry_mint.test_maps_ui.TestMaps'>
+2026-12-22T16:08:32.6488861Z 
+2026-12-22T16:08:32.6488995Z     @pytest.fixture(scope="class")
+2026-12-22T16:08:32.6489099Z     @classmethod
+2026-12-22T16:08:32.6489260Z     async def server(cls) -> AsyncIterator[Server]:
+2026-12-22T16:08:32.6489362Z         """
+2026-12-22T16:08:32.6489648Z         Serve a test page with a map, navigate to it, and return the Playwright Page fixture.
+2026-12-22T16:08:32.6489741Z         """
+2026-12-22T16:08:32.6489911Z         async with Project.new_isolated() as project:
+2026-12-22T16:08:32.6490034Z             project.ancestry.add(
+2026-12-22T16:08:32.6490130Z                 Place(
+2026-12-22T16:08:32.6490252Z                     id=_place_id,
+2026-12-22T16:08:32.6490426Z                     coordinates=Point(52.37277778, 4.89361111),
+2026-12-22T16:08:32.6490574Z                     names=[PlaceName(_place_name)],
+2026-12-22T16:08:32.6490664Z                 ),
+2026-12-22T16:08:32.6490754Z             )
+2026-12-22T16:08:32.6490921Z             Project.service_providers.add_init_plugins(
+2026-12-22T16:08:32.6491096Z                 project,
+2026-12-22T16:08:32.6491186Z                 Maps,
+2026-12-22T16:08:32.6491450Z                 *map(ServiceProviderManufacturer.resolve, cls.get_other_extensions()),
+2026-12-22T16:08:32.6491541Z             )
+2026-12-22T16:08:32.6491659Z             async with project:
+2026-12-22T16:08:32.6579940Z E               node_modules/bootstrap/scss/_functions.scss 207:11  tint-color()
+2026-12-22T16:08:32.6580278Z E               node_modules/bootstrap/scss/_variables.scss 79:12   @import
+2026-12-22T16:08:32.6580555Z E               packages/@betty.py/raspberry-mint/main.scss 11:9    root stylesheet
+2026-12-22T16:08:32.6580696Z E               [39m[22m
+2026-12-22T16:08:32.6580894Z E                @ ./packages/@betty.py/raspberry-mint/main.scss
+2026-12-22T16:08:32.6581115Z E                @ ./packages/@betty.py/raspberry-mint/main.ts 4:0-21
+2026-12-22T16:08:32.6581204Z E               
+2026-12-22T16:08:32.6582956Z E               [1m[33mWARNING[39m[22m[WARN_WEBPACK_MODULE] in [1m./packages/@betty.py/raspberry-mint/main.scss[39m[22m (./packages/@betty.py/raspberry-mint/main.scss.webpack[javascript/auto]!=!./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[1].use[1]!./node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[1].use[2]!./node_modules/sass-loader/dist/cjs/index.js!./packages/@betty.py/raspberry-mint/main.scss)
+2026-12-22T16:08:32.6592458Z E               [1mModule Warning (from ./node_modules/sass-loader/dist/cjs/index.js):
+2026-12-22T16:08:32.6593494Z E               Deprecation Warning on line 211, column 10 of file:///tmp/tmp7tjfq8iy/.cache/0.0/webpack/053bfb6360a5352c2cba754e5eb34338/node_modules/bootstrap/scss/_functions.scss:211:10:
+2026-12-22T16:08:32.6594159Z E               Global built-in functions are [1m[33mdeprecated[39m[22m[1m and will be removed in Dart Sass 3.0.0.
+2026-12-22T16:08:32.6594455Z E               [1m[33mUse color.mix instead[39m[22m[1m.
+2026-12-22T16:08:32.6594560Z E               
+2026-12-22T16:08:32.6594885Z E               More info and automated migrator: https://sass-lang.com/d/import
+2026-12-22T16:08:32.6594985Z E               
+2026-12-22T16:08:32.6595210Z E               211 |   @return mix(black, $color, $weight);
+2026-12-22T16:08:32.6595307Z E               
+2026-12-22T16:08:32.6595403Z E               
+2026-12-22T16:08:32.6595937Z E               node_modules/bootstrap/scss/_functions.scss 212:11  shade-color()
+2026-12-22T16:08:32.6596229Z E               node_modules/bootstrap/scss/_variables.scss 84:12   @import
+2026-12-22T16:08:32.6596570Z E               packages/@betty.py/raspberry-mint/main.scss 11:9    root stylesheet
+2026-12-22T16:08:32.6596733Z E               [39m[22m
+2026-12-22T16:08:32.6596972Z E                @ ./packages/@betty.py/raspberry-mint/main.scss
+2026-12-22T16:08:32.6597213Z E                @ ./packages/@betty.py/raspberry-mint/main.ts 4:0-21
+2026-12-22T16:08:32.6597308Z E               
+2026-12-22T16:08:32.6599362Z E               [1m[33mWARNING[39m[22m[WARN_WEBPACK_MODULE] in [1m./packages/@betty.py/raspberry-mint/main.scss[39m[22m (./packages/@betty.py/raspberry-mint/main.scss.webpack[javascript/auto]!=!./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[1].use[1]!./node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[1].use[2]!./node_modules/sass-loader/dist/cjs/index.js!./packages/@betty.py/raspberry-mint/main.scss)
+2026-12-22T16:08:32.6599767Z E               [1mModule Warning (from ./node_modules/sass-loader/dist/cjs/index.js):
+2026-12-22T16:08:32.6600604Z E               Deprecation Warning on line 216, column 10 of file:///tmp/tmp7tjfq8iy/.cache/0.0/webpack/053bfb6360a5352c2cba754e5eb34338/node_modules/bootstrap/scss/_functions.scss:216:10:
+2026-12-22T16:08:32.6601082Z E               The Sass if() syntax is [1m[33mdeprecated[39m[22m[1m in favor of the modern CSS syntax.
+2026-12-22T16:08:32.6601172Z E               
+2026-12-22T16:08:32.6601633Z E               Suggestion: if(sass($weight > 0): shade-color($color, $weight); else: tint-color($color, -$weight))
+2026-12-22T16:08:32.6601726Z E               
+2026-12-22T16:08:32.6601969Z E               More info: https://sass-lang.com/d/if-function
+2026-12-22T16:08:32.6602073Z E               
+2026-12-22T16:08:32.6602468Z E               216 |   @return if($weight > 0, shade-color($color, $weight), tint-color($color, -$weight));
+2026-12-22T16:08:32.6602563Z E               
+2026-12-22T16:08:32.6602655Z E               
+2026-12-22T16:08:32.6603359Z E               node_modules/bootstrap/scss/_functions.scss 217:11  @import
+2026-12-22T16:08:32.6603773Z E               packages/@betty.py/raspberry-mint/main.scss 4:9     root stylesheet
+2026-12-22T16:08:32.6603997Z E               [39m[22m
+2026-12-22T16:08:32.6604238Z E                @ ./packages/@betty.py/raspberry-mint/main.scss
+2026-12-22T16:08:32.6604487Z E                @ ./packages/@betty.py/raspberry-mint/main.ts 4:0-21
+2026-12-22T16:08:32.6604586Z E               
+2026-12-22T16:08:32.6606761Z E               [1m[33mWARNING[39m[22m[WARN_WEBPACK_MODULE] in [1m./packages/@betty.py/raspberry-mint/main.scss[39m[22m (./packages/@betty.py/raspberry-mint/main.scss.webpack[javascript/auto]!=!./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[1].use[1]!./node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[1].use[2]!./node_modules/sass-loader/dist/cjs/index.js!./packages/@betty.py/raspberry-mint/main.scss)
+2026-12-22T16:08:32.6607221Z E               [1mModule Warning (from ./node_modules/sass-loader/dist/cjs/index.js):
+2026-12-22T16:08:32.6607960Z E               Deprecation Warning on line 341, column 26 of file:///tmp/tmp7tjfq8iy/.cache/0.0/webpack/053bfb6360a5352c2cba754e5eb34338/node_modules/bootstrap/scss/_variables.scss:341:26:
+2026-12-22T16:08:32.6608438Z E               Global built-in functions are [1m[33mdeprecated[39m[22m[1m and will be removed in Dart Sass 3.0.0.
+2026-12-22T16:08:32.6608684Z E               [1m[33mUse color.mix instead[39m[22m[1m.
+2026-12-22T16:08:32.6608777Z E               
+2026-12-22T16:08:32.6609043Z E               More info and automated migrator: https://sass-lang.com/d/import
+2026-12-22T16:08:32.6609139Z E               
+2026-12-22T16:08:32.6609399Z E               341 | $light-bg-subtle:         mix($gray-100, $white) !default;
+2026-12-22T16:08:32.6609490Z E               
+2026-12-22T16:08:32.6609572Z E               
+2026-12-22T16:08:32.6609820Z E               node_modules/bootstrap/scss/_variables.scss 342:27  @import
+2026-12-22T16:08:32.6610101Z E               packages/@betty.py/raspberry-mint/main.scss 11:9    root stylesheet
+2026-12-22T16:08:32.6610245Z E               [39m[22m
+2026-12-22T16:08:32.6610460Z E                @ ./packages/@betty.py/raspberry-mint/main.scss
+2026-12-22T16:08:32.6610671Z E                @ ./packages/@betty.py/raspberry-mint/main.ts 4:0-21
+2026-12-22T16:08:32.6610762Z E               
+2026-12-22T16:08:32.6612528Z E               [1m[31mERROR[39m[22m[ERR_WEBPACK_MODULE_BUILD] in [1m./packages/@betty.py/raspberry-mint/main.scss[39m[22m (./packages/@betty.py/raspberry-mint/main.scss.webpack[javascript/auto]!=!./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[1].use[1]!./node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[1].use[2]!./node_modules/sass-loader/dist/cjs/index.js!./packages/@betty.py/raspberry-mint/main.scss)
+2026-12-22T16:08:32.6612976Z E               [1mModule build [1m[31mfailed[39m[22m[1m (from ./node_modules/sass-loader/dist/cjs/index.js):
+2026-12-22T16:08:32.6613291Z E               Undefined operation "red(rgb(9.7254901961%, 28.2352941176%, 21.4901960784%)) > 0".
+2026-12-22T16:08:32.6613428Z E                   ╷
+2026-12-22T16:08:32.6613835Z E               263 │   $sign: if($dividend > 0 and $divisor > 0 or $dividend < 0 and $divisor < 0, 1, -1);
+2026-12-22T16:08:32.6614039Z E                   │             ^^^^^^^^^^^^^
+2026-12-22T16:08:32.6614167Z E                   ╵
+2026-12-22T16:08:32.6614431Z E                 node_modules/bootstrap/scss/_functions.scss 263:13  divide()
+2026-12-22T16:08:32.6614690Z E                 node_modules/bootstrap/scss/_functions.scss 191:16  luminance()
+2026-12-22T16:08:32.6614972Z E                 node_modules/bootstrap/scss/_functions.scss 174:8   contrast-ratio()
+2026-12-22T16:08:32.6615270Z E                 node_modules/bootstrap/scss/_functions.scss 159:22  color-contrast()
+2026-12-22T16:08:32.6615606Z E                 node_modules/bootstrap/scss/_variables.scss 846:42  @import
+2026-12-22T16:08:32.6616174Z E                 packages/@betty.py/raspberry-mint/main.scss 11:9    root stylesheet[39m[22m
+2026-12-22T16:08:32.6616389Z E                @ ./packages/@betty.py/raspberry-mint/main.scss
+2026-12-22T16:08:32.6616609Z E                @ ./packages/@betty.py/raspberry-mint/main.ts 4:0-21
+2026-12-22T16:08:32.6616702Z E               
+2026-12-22T16:08:32.6617233Z E               [1m[31mERROR[39m[22m[ERR_WEBPACK_MODULE_EXECUTION] in [1m./packages/@betty.py/raspberry-mint/main.scss[39m[22m
+2026-12-22T16:08:32.6617718Z E               [1mModule build [1m[31mfailed[39m[22m[1m (from ./node_modules/mini-css-extract-plugin/dist/loader.js):
+2026-12-22T16:08:32.6619821Z E               ModuleExecutionError: Execution of module code from module graph (./packages/@betty.py/raspberry-mint/main.scss.webpack[javascript/auto]!=!./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[1].use[1]!./node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[1].use[2]!./node_modules/sass-loader/dist/cjs/index.js!./packages/@betty.py/raspberry-mint/main.scss) [1m[31mfailed[39m[22m[1m: Module build [1m[31mfailed[39m[22m[1m (from ./node_modules/sass-loader/dist/cjs/index.js):
+2026-12-22T16:08:32.6620197Z E               Undefined operation "red(rgb(9.7254901961%, 28.2352941176%, 21.4901960784%)) > 0".
+2026-12-22T16:08:32.6620318Z E                   ╷
+2026-12-22T16:08:32.6620725Z E               263 │   $sign: if($dividend > 0 and $divisor > 0 or $dividend < 0 and $divisor < 0, 1, -1);
+2026-12-22T16:08:32.6620926Z E                   │             ^^^^^^^^^^^^^
+2026-12-22T16:08:32.6621037Z E                   ╵
+2026-12-22T16:08:32.6621295Z E                 node_modules/bootstrap/scss/_functions.scss 263:13  divide()
+2026-12-22T16:08:32.6621567Z E                 node_modules/bootstrap/scss/_functions.scss 191:16  luminance()
+2026-12-22T16:08:32.6621848Z E                 node_modules/bootstrap/scss/_functions.scss 174:8   contrast-ratio()
+2026-12-22T16:08:32.6622129Z E                 node_modules/bootstrap/scss/_functions.scss 159:22  color-contrast()
+2026-12-22T16:08:32.6622371Z E                 node_modules/bootstrap/scss/_variables.scss 846:42  @import
+2026-12-22T16:08:32.6622756Z E                 packages/@betty.py/raspberry-mint/main.scss 11:9    root stylesheet[39m[22m
+2026-12-22T16:08:32.6622976Z E                @ ./packages/@betty.py/raspberry-mint/main.ts 4:0-21
+2026-12-22T16:08:32.6623075Z E               
+2026-12-22T16:08:32.6623535Z E               webpack 5.114.2 compiled with [1m[31m2 errors[39m[22m and [1m[33m15 warnings[39m[22m in 4458 ms
+2026-12-22T16:08:32.6623560Z 
+2026-12-22T16:08:32.6623739Z betty/subprocess.py:105: CalledSubprocessError
+2026-12-22T16:08:32.6623751Z 
+2026-12-22T16:08:32.6624005Z The above exception was the direct cause of the following exception:
+2026-12-22T16:08:32.6624013Z 
+2026-12-22T16:08:32.6624394Z self = <betty.tests.service_providers.test_raspberry_mint.TestRaspberryMint object at 0x7fa26b23c8d0>
+2026-12-22T16:08:32.6624779Z new_isolated_project = <function new_isolated_project.<locals>._new_isolated_project at 0x7fa26a571c70>
+2026-12-22T16:08:32.6624792Z 
+2026-12-22T16:08:32.6624888Z     @webpack_test
+2026-12-22T16:08:32.6625151Z     async def test_generate(self, new_isolated_project: NewIsolatedProject) -> None:
+2026-12-22T16:08:32.6625323Z         async with new_isolated_project() as project:
+2026-12-22T16:08:32.6625781Z             Project.service_providers.add_init_plugins(project, RaspberryMint)
+2026-12-22T16:08:32.6625917Z             async with project:
+2026-12-22T16:08:32.6626077Z >               await generate(project)
+2026-12-22T16:08:32.6626087Z 
+2026-12-22T16:08:32.6626299Z betty/tests/service_providers/test_raspberry_mint.py:88: 
+2026-12-22T16:08:32.6626547Z _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+2026-12-22T16:08:32.6626718Z betty/project/generate.py:103: in generate
+2026-12-22T16:08:32.6626858Z     await scheduler.complete()
+2026-12-22T16:08:32.6627022Z betty/job/scheduler.py:352: in complete
+2026-12-22T16:08:32.6627144Z     self._assert_not_cancelled()
+2026-12-22T16:08:32.6627461Z _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+2026-12-22T16:08:32.6627471Z 
+2026-12-22T16:08:32.6627707Z self = <betty.job.scheduler.Scheduler object at 0x7fa22d4327b0>
+2026-12-22T16:08:32.6627716Z 
+2026-12-22T16:08:32.6627862Z     def _assert_not_cancelled(self) -> None:
+2026-12-22T16:08:32.6627972Z         if self._cancelled:
+2026-12-22T16:08:32.9430310Z ##[error]Process completed with exit code 12.
+2026-12-22T16:08:32.9553006Z Post job cleanup.
+2026-12-22T16:08:33.1521185Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-22T16:08:33.1545685Z /github/runner_temp/git-credentials-d3f41244-05e4-40f2-a346-054bcf93d979.config
+2026-12-22T16:08:33.1553959Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-d3f41244\-05e4\-40f2\-a346\-054bcf93d979\.config
+2026-12-22T16:08:33.1589614Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-22T16:08:33.1832783Z Removing credentials config '/home/runner/work/_temp/git-credentials-d3f41244-05e4-40f2-a346-054bcf93d979.config'
+2026-12-22T16:08:33.1979164Z Cleaning up orphan processes

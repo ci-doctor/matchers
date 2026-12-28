@@ -1,0 +1,13 @@
+schema: 1
+id: axe
+role: gate
+description: >-
+  axe accessibility violations, from jest-axe, Storybook, Playwright or a script - the rule that
+  broke, the elements that break it, and the dequeuniversity page explaining it.
+tags: [a11y, test]
+match:
+  all:
+    - template: 'https://dequeuniversity.com/rules/axe/'
+    - not: {regex: ' assertion'}
+    - not: {preceded_by: {regex: ' (failure|warning) for \w+ assertion', within: 3}}
+window: {before: 10, after: 8}

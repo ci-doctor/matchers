@@ -1,0 +1,499 @@
+﻿2026-12-15T22:02:22.1481449Z Current runner version: '2.338.2'
+2026-12-15T22:02:22.1507881Z ##[group]Runner Image Provisioner
+2026-12-15T22:02:22.1508751Z Hosted Compute Agent
+2026-12-15T22:02:22.1509334Z Version: 20261111.635
+2026-12-15T22:02:22.1510066Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-15T22:02:22.1510854Z Build Date: 2026-11-11T01:49:01Z
+2026-12-15T22:02:22.1511648Z Worker ID: {69e7ddb7-ea4b-45a8-b2e2-cac5e8e21b10}
+2026-12-15T22:02:22.1512724Z Region: centralus
+2026-12-15T22:02:24.2505463Z Removing SSH command configuration
+2026-12-15T22:02:24.2507605Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-15T22:02:24.2542358Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-15T22:02:24.2971114Z Removing HTTP extra header
+2026-12-15T22:02:24.2977302Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-15T22:02:24.3014128Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-15T22:02:24.3309079Z Removing includeIf entries pointing to credentials config files
+2026-12-15T22:02:24.3314206Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-15T22:02:24.3351395Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-15T22:02:24.3639698Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-8fd0af42-f197-4ea6-96a6-341c8cdb2875.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-15T22:02:24.3688113Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/terraform-provider-csbpg/terraform-provider-csbpg/.git.path /home/runner/work/_temp/git-credentials-8fd0af42-f197-4ea6-96a6-341c8cdb2875.config
+2026-12-15T22:02:24.3724098Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/terraform-provider-csbpg/terraform-provider-csbpg/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-8fd0af42-f197-4ea6-96a6-341c8cdb2875.config
+2026-12-15T22:02:24.3760396Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-8fd0af42-f197-4ea6-96a6-341c8cdb2875.config
+2026-12-15T22:02:24.3795299Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-8fd0af42-f197-4ea6-96a6-341c8cdb2875.config
+2026-12-15T22:02:24.3826531Z ##[endgroup]
+2026-12-15T22:02:24.3829261Z ##[group]Fetching the repository
+2026-12-15T22:02:24.3835120Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +09f45df0db88a6bf5fe22cf44f2edf65e3293dc2:refs/remotes/pull/257/merge
+2026-12-15T22:02:24.7432250Z From https://github.com/cloudfoundry/terraform-provider-csbpg
+2026-12-15T22:02:24.7442883Z  * [new ref]         09f45df0db88a6bf5fe22cf44f2edf65e3293dc2 -> pull/257/merge
+2026-12-15T22:02:24.7448096Z ##[endgroup]
+2026-12-15T22:02:24.7449688Z ##[group]Determining the checkout info
+2026-12-15T22:02:24.7451486Z ##[endgroup]
+2026-12-15T22:02:24.7452997Z [command]/usr/bin/git sparse-checkout disable
+2026-12-15T22:02:24.7510521Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-15T22:02:24.7542687Z ##[group]Checking out the ref
+2026-12-15T22:02:24.7545250Z [command]/usr/bin/git checkout --progress --force refs/remotes/pull/257/merge
+2026-12-15T22:02:24.7630116Z Note: switching to 'refs/remotes/pull/257/merge'.
+2026-12-15T22:02:24.7631452Z 
+2026-12-15T22:02:24.7633068Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-15T22:02:24.7636544Z changes and commit them, and you can discard any commits you make in this
+2026-12-15T22:02:24.7639282Z state without impacting any branches by switching back to a branch.
+2026-12-15T22:02:24.7640741Z 
+2026-12-15T22:02:24.7641835Z If you want to create a new branch to retain commits you create, you may
+2026-12-15T22:02:24.7644252Z do so (now or later) by using -c with the switch command. Example:
+2026-12-15T22:02:24.7645391Z 
+2026-12-15T22:02:24.7645855Z   git switch -c <new-branch-name>
+2026-12-15T22:02:24.7646592Z 
+2026-12-15T22:02:24.7647025Z Or undo this operation with:
+2026-12-15T22:02:24.7647750Z 
+2026-12-15T22:02:24.7648145Z   git switch -
+2026-12-15T22:02:24.7648679Z 
+2026-12-15T22:02:24.7649561Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-15T22:02:24.7650852Z 
+2026-12-15T22:02:24.7652597Z HEAD is now at 09f45df Merge 2ca43341a084f97a490c9f07da0e8c093aa3b57f into fc55a10627e1cba54a2298bc6cd540e5384acd04
+2026-12-15T22:02:24.7657149Z ##[endgroup]
+2026-12-15T22:02:24.7691761Z [command]/usr/bin/git log -1 --format=%H
+2026-12-15T22:02:24.7719321Z 09f45df0db88a6bf5fe22cf44f2edf65e3293dc2
+2026-12-15T22:02:25.0522280Z ##[group]Run actions/setup-go@v7
+2026-12-15T22:02:25.0523565Z with:
+2026-12-15T22:02:25.0524451Z   go-version-file: go.mod
+2026-12-15T22:02:25.0525457Z   check-latest: false
+2026-12-15T22:02:25.0535106Z   token: ***
+2026-12-15T22:02:25.0535968Z   cache: true
+2026-12-15T22:02:25.0536826Z ##[endgroup]
+2026-12-15T22:02:25.1726408Z ##[group]Installed version
+2026-12-15T22:02:25.1728370Z Setup go version spec 1.26.7
+2026-12-15T22:02:25.1737479Z Attempting to download 1.26.7...
+2026-12-15T22:02:25.9300605Z matching 1.26.7...
+2026-12-15T22:02:25.9342985Z Acquiring 1.26.7 from https://github.com/actions/go-versions/releases/download/1.26.7-32325178046/go-1.26.7-linux-x64.tar.gz
+2026-12-15T22:02:26.6299272Z Extracting Go...
+2026-12-15T22:02:26.6452186Z [command]/usr/bin/tar xz --warning=no-unknown-keyword --overwrite -C /home/runner/work/_temp/cbd99f29-df44-416a-8d15-23d550eab768 -f /home/runner/work/_temp/004343b1-836f-464c-857c-af3a4377bbc5
+2026-12-15T22:02:27.9083175Z Successfully extracted go to /home/runner/work/_temp/cbd99f29-df44-416a-8d15-23d550eab768
+2026-12-15T22:02:27.9084686Z Adding to the cache ...
+2026-12-15T22:02:32.7142219Z Successfully cached go to /opt/hostedtoolcache/go/1.26.7/x64
+2026-12-15T22:02:32.7147012Z Added go to the path
+2026-12-15T22:02:32.7148079Z Successfully set up Go version 1.26.7
+2026-12-15T22:02:32.7149281Z ##[endgroup]
+2026-12-15T22:02:33.3049270Z [command]/opt/hostedtoolcache/go/1.26.7/x64/bin/go env GOMODCACHE
+2026-12-15T22:02:33.3091879Z [command]/opt/hostedtoolcache/go/1.26.7/x64/bin/go env GOCACHE
+2026-12-15T22:02:33.3135082Z /home/runner/go/pkg/mod
+2026-12-15T22:02:33.3156214Z /home/runner/.cache/go-build
+2026-12-15T22:02:35.5947229Z Cache is not found
+2026-12-15T22:02:35.5973244Z go version go1.26.7 linux/amd64
+2026-12-15T22:02:35.5973602Z 
+2026-12-15T22:02:35.5974104Z ##[group]go env
+2026-12-15T22:02:35.6059083Z AR='ar'
+2026-12-15T22:02:35.6059539Z CC='gcc'
+2026-12-15T22:02:35.6059991Z CGO_CFLAGS='-O2 -g'
+2026-12-15T22:02:35.6060504Z CGO_CPPFLAGS=''
+2026-12-15T22:02:35.6060945Z CGO_CXXFLAGS='-O2 -g'
+2026-12-15T22:02:35.6061390Z CGO_ENABLED='1'
+2026-12-15T22:02:35.6061834Z CGO_FFLAGS='-O2 -g'
+2026-12-15T22:02:35.6062292Z CGO_LDFLAGS='-O2 -g'
+2026-12-15T22:02:35.6062932Z CXX='g++'
+2026-12-15T22:02:35.6063346Z GCCGO='gccgo'
+2026-12-15T22:02:35.6063754Z GO111MODULE=''
+2026-12-15T22:02:35.6064161Z GOAMD64='v1'
+2026-12-15T22:02:35.6064578Z GOARCH='amd64'
+2026-12-15T22:02:35.6065021Z GOAUTH='netrc'
+2026-12-15T22:02:35.6065457Z GOBIN=''
+2026-12-15T22:02:35.6065943Z GOCACHE='/home/runner/.cache/go-build'
+2026-12-15T22:02:35.6066494Z GOCACHEPROG=''
+2026-12-15T22:02:35.6066917Z GODEBUG=''
+2026-12-15T22:02:35.6067348Z GOENV='/home/runner/.config/go/env'
+2026-12-15T22:02:35.6067867Z GOEXE=''
+2026-12-15T22:02:35.6068263Z GOEXPERIMENT=''
+2026-12-15T22:02:35.6068684Z GOFIPS140='off'
+2026-12-15T22:02:35.6069081Z GOFLAGS=''
+2026-12-15T22:02:35.6070356Z GOGCCFLAGS='-fPIC -m64 -pthread -Wl,--no-gc-sections -fmessage-length=0 -ffile-prefix-map=/tmp/go-build3620207467=/tmp/go-build -gno-record-gcc-switches'
+2026-12-15T22:02:35.6071640Z GOHOSTARCH='amd64'
+2026-12-15T22:02:35.6072069Z GOHOSTOS='linux'
+2026-12-15T22:02:35.6072639Z GOINSECURE=''
+2026-12-15T22:02:35.6073348Z GOMOD='/home/runner/work/terraform-provider-csbpg/terraform-provider-csbpg/go.mod'
+2026-12-15T22:02:35.6074140Z GOMODCACHE='/home/runner/go/pkg/mod'
+2026-12-15T22:02:35.6074594Z GONOPROXY=''
+2026-12-15T22:02:35.6074960Z GONOSUMDB=''
+2026-12-15T22:02:35.6075423Z GOOS='linux'
+2026-12-15T22:02:35.6075777Z GOPATH='/home/runner/go'
+2026-12-15T22:02:35.6076228Z GOPRIVATE=''
+2026-12-15T22:02:35.6076843Z GOPROXY='https://proxy.golang.org,direct'
+2026-12-15T22:02:35.6077484Z GOROOT='/opt/hostedtoolcache/go/1.26.7/x64'
+2026-12-15T22:02:35.6078059Z GOSUMDB='sum.golang.org'
+2026-12-15T22:02:35.6078523Z GOTELEMETRY='local'
+2026-12-15T22:02:35.6079100Z GOTELEMETRYDIR='/home/runner/.config/go/telemetry'
+2026-12-15T22:02:35.6079696Z GOTMPDIR=''
+2026-12-15T22:02:35.6080102Z GOTOOLCHAIN='local'
+2026-12-15T22:02:35.6081065Z GOTOOLDIR='/opt/hostedtoolcache/go/1.26.7/x64/pkg/tool/linux_amd64'
+2026-12-15T22:02:35.6081782Z GOVCS=''
+2026-12-15T22:02:35.6082190Z GOVERSION='go1.26.7'
+2026-12-15T22:02:35.6083325Z GOWORK=''
+2026-12-15T22:02:35.6084071Z PKG_CONFIG='pkg-config'
+2026-12-15T22:02:35.6084482Z 
+2026-12-15T22:02:35.6084995Z ##[endgroup]
+2026-12-15T22:02:35.7468991Z ##[group]Run make test
+2026-12-15T22:02:35.7469334Z [36;1mmake test[0m
+2026-12-15T22:02:35.7509597Z shell: /usr/bin/bash -e {0}
+2026-12-15T22:02:35.7509891Z env:
+2026-12-15T22:02:35.7510112Z   GOTOOLCHAIN: local
+2026-12-15T22:02:35.7510350Z ##[endgroup]
+2026-12-15T22:02:35.7935677Z go mod download
+2026-12-15T22:02:51.1886663Z go vet ./...
+2026-12-15T22:03:22.9065797Z go tool staticcheck ./...
+2026-12-15T22:03:41.7213874Z go tool ginkgo -r -v
+2026-12-15T22:03:50.4099117Z Running Suite: TerraformProviderCSBPG Suite - /home/runner/work/terraform-provider-csbpg/terraform-provider-csbpg
+2026-12-15T22:03:50.4100489Z =================================================================================================================
+2026-12-15T22:03:50.4101432Z Random Seed: [1m1797372222[0m
+2026-12-15T22:03:50.4102122Z 
+2026-12-15T22:03:50.4102571Z Will run [1m3[0m of [1m3[0m specs
+2026-12-15T22:03:50.4103316Z [38;5;243m------------------------------[0m
+2026-12-15T22:03:50.4104211Z [0mSSL Postgres Bindings [0m[1mcreates a binding user[0m
+2026-12-15T22:03:50.4105763Z [38;5;243m/home/runner/work/terraform-provider-csbpg/terraform-provider-csbpg/resource_binding_user_test.go:57[0m
+2026-12-15T22:03:53.5678307Z   #0 building with "default" instance using docker driver
+2026-12-15T22:03:53.5678834Z 
+2026-12-15T22:03:53.5679099Z   #1 [internal] load build definition from Dockerfile
+2026-12-15T22:03:53.5679589Z   #1 transferring dockerfile: 1.15kB 0.0s done
+2026-12-15T22:03:53.5680471Z   #1 WARN: InvalidDefaultArgInFrom: Default value for ARG postgres:${PG_VERSION} results in empty or invalid base image name (line 2)
+2026-12-15T22:03:53.5681219Z   #1 DONE 0.0s
+2026-12-15T22:03:53.5681375Z 
+2026-12-15T22:03:53.5681633Z   #2 [internal] load metadata for docker.io/library/postgres:14
+2026-12-15T22:03:53.7490511Z   #2 ...
+2026-12-15T22:03:53.7490777Z 
+2026-12-15T22:03:53.7491123Z   #3 [auth] library/postgres:pull token for registry-1.docker.io
+2026-12-15T22:03:53.7491542Z   #3 DONE 0.0s
+2026-12-15T22:03:53.8993334Z 
+2026-12-15T22:03:53.8994084Z   #2 [internal] load metadata for docker.io/library/postgres:14
+2026-12-15T22:03:54.2382852Z   #2 DONE 0.8s
+2026-12-15T22:03:54.3513801Z 
+2026-12-15T22:03:54.3514376Z   #4 [internal] load .dockerignore
+2026-12-15T22:03:54.3517042Z   #4 transferring context: 2B done
+2026-12-15T22:03:54.3517782Z   #4 DONE 0.0s
+2026-12-15T22:03:54.3518053Z 
+2026-12-15T22:03:54.3518299Z   #5 [internal] load build context
+2026-12-15T22:03:54.3519015Z   #5 transferring context: 27.82kB done
+2026-12-15T22:03:54.3520096Z   #5 DONE 0.0s
+2026-12-15T22:03:54.3520411Z 
+2026-12-15T22:03:54.3521125Z   #6 [1/8] FROM docker.io/library/postgres:14@sha256:c0e9c0e9bac7e4c1834b698217a03ee5c708de30d313c84a506972de0e24b059
+2026-12-15T22:03:54.3522906Z   #6 resolve docker.io/library/postgres:14@sha256:c0e9c0e9bac7e4c1834b698217a03ee5c708de30d313c84a506972de0e24b059 0.0s done
+2026-12-15T22:03:54.3523935Z   #6 DONE 0.1s
+2026-12-15T22:03:54.4645348Z 
+2026-12-15T22:03:54.4648284Z   #6 [1/8] FROM docker.io/library/postgres:14@sha256:c0e9c0e9bac7e4c1834b698217a03ee5c708de30d313c84a506972de0e24b059
+2026-12-15T22:03:54.4649867Z   #6 sha256:ffe89d3fdd584393208f9796b36062fc8eb466b175c1a542fd21d0a5cc2c6b63 185B / 185B 0.1s done
+2026-12-15T22:03:54.4650669Z   #6 sha256:7e8f499c3f881ce49e103cd6eb8941a33be1b2708d03c711b3f07e74c4db37b6 6.11kB / 6.11kB 0.1s done
+2026-12-15T22:03:54.5761584Z   #6 sha256:535b5dc7967d7f94f463cc5ca2fc988950e190294cf7b2bc1331abe8b723d664 128B / 128B 0.1s done
+2026-12-15T22:03:54.5763225Z   #6 sha256:006111a7fa3736ff497b20c701c2302bf7e54912920779ec292c45654f9a59d4 170B / 170B 0.1s done
+2026-12-15T22:03:54.5764518Z   #6 sha256:78e374c1b16666a7133ec28cebc2f521898c2c46378ceeb4644d148eec4c9be6 9.68kB / 9.68kB 0.1s done
+2026-12-15T22:03:54.5765917Z   #6 sha256:4abaab6950ecc31a6c6eeebce25b209a25c4380e386ea7bc6163b95a7db4da0b 3.15kB / 3.15kB 0.0s done
+2026-12-15T22:03:54.5768187Z   #6 sha256:27d6f21260a0de58bd69e839288581167af1c9c29cd12024f4fcb9ae0c96f581 116B / 116B 0.1s done
+2026-12-15T22:03:54.7379859Z   #6 sha256:c18f3c4e97d496972bd3ab43c1d589ffbac3301bd6189f8e095214f1de51c0d7 1.31MB / 1.31MB 0.1s done
+2026-12-15T22:03:54.7381104Z   #6 sha256:d7b4ee5d27af1a56875a6ab361965039fa0990f7325aa9321265bf0778ff802c 7.34MB / 116.05MB 0.2s
+2026-12-15T22:03:54.7382633Z   #6 sha256:e3f1858cb92ed6bc73652ba619a1116092785ff6949a94e650300e21fc561737 1.17kB / 1.17kB 0.1s done
+2026-12-15T22:03:54.7384952Z   #6 sha256:0364acb7b7f6739da03578629f810d2ed766fa4ef094149d6545a981397a2fbe 1.26MB / 1.26MB 0.1s done
+2026-12-15T22:03:54.7387906Z   #6 sha256:aa59ca7065863e20b71e90535666a5061735dee230a3692a0e63753b663c83e1 8.20MB / 8.20MB 0.1s done
+2026-12-15T22:03:54.7389291Z   #6 sha256:8fb810914793ab391d50abedaeef9a3f26920b4d3ffb7f61b147b856a3ee6746 6.44MB / 6.44MB 0.1s done
+2026-12-15T22:03:54.8779574Z   #6 sha256:d7b4ee5d27af1a56875a6ab361965039fa0990f7325aa9321265bf0778ff802c 49.28MB / 116.05MB 0.3s
+2026-12-15T22:03:54.8783160Z   #6 sha256:37fb86c2a767b88d500c6872195f88078f64765fe0d2f9cc375cc2efbd4c0a41 29.86MB / 29.86MB 0.2s done
+2026-12-15T22:03:55.0205022Z   #6 sha256:d7b4ee5d27af1a56875a6ab361965039fa0990f7325aa9321265bf0778ff802c 116.05MB / 116.05MB 0.6s done
+2026-12-15T22:03:55.0206559Z   #6 extracting sha256:37fb86c2a767b88d500c6872195f88078f64765fe0d2f9cc375cc2efbd4c0a41
+2026-12-15T22:03:55.5847718Z   #6 extracting sha256:37fb86c2a767b88d500c6872195f88078f64765fe0d2f9cc375cc2efbd4c0a41 0.7s done
+2026-12-15T22:03:55.5848448Z   #6 DONE 1.3s
+2026-12-15T22:03:55.7059268Z 
+2026-12-15T22:03:55.7060401Z   #6 [1/8] FROM docker.io/library/postgres:14@sha256:c0e9c0e9bac7e4c1834b698217a03ee5c708de30d313c84a506972de0e24b059
+2026-12-15T22:03:55.7061473Z   #6 extracting sha256:e3f1858cb92ed6bc73652ba619a1116092785ff6949a94e650300e21fc561737 done
+2026-12-15T22:03:55.7062827Z   #6 extracting sha256:8fb810914793ab391d50abedaeef9a3f26920b4d3ffb7f61b147b856a3ee6746 0.1s done
+2026-12-15T22:03:55.7063741Z   #6 DONE 1.4s
+2026-12-15T22:03:55.8812955Z 
+2026-12-15T22:03:55.8814462Z   #6 [1/8] FROM docker.io/library/postgres:14@sha256:c0e9c0e9bac7e4c1834b698217a03ee5c708de30d313c84a506972de0e24b059
+2026-12-15T22:03:55.8815462Z   #6 extracting sha256:0364acb7b7f6739da03578629f810d2ed766fa4ef094149d6545a981397a2fbe 0.0s done
+2026-12-15T22:03:55.8816233Z   #6 extracting sha256:aa59ca7065863e20b71e90535666a5061735dee230a3692a0e63753b663c83e1
+2026-12-15T22:03:55.8971665Z   #6 extracting sha256:aa59ca7065863e20b71e90535666a5061735dee230a3692a0e63753b663c83e1 0.2s done
+2026-12-15T22:03:55.8972614Z   #6 DONE 1.6s
+2026-12-15T22:03:56.0969960Z 
+2026-12-15T22:03:56.0971094Z   #6 [1/8] FROM docker.io/library/postgres:14@sha256:c0e9c0e9bac7e4c1834b698217a03ee5c708de30d313c84a506972de0e24b059
+2026-12-15T22:03:56.0972830Z   #6 extracting sha256:c18f3c4e97d496972bd3ab43c1d589ffbac3301bd6189f8e095214f1de51c0d7 0.0s done
+2026-12-15T22:03:56.0974184Z   #6 extracting sha256:27d6f21260a0de58bd69e839288581167af1c9c29cd12024f4fcb9ae0c96f581 done
+2026-12-15T22:03:56.0976068Z   #6 extracting sha256:4abaab6950ecc31a6c6eeebce25b209a25c4380e386ea7bc6163b95a7db4da0b done
+2026-12-15T22:03:56.0977200Z   #6 extracting sha256:d7b4ee5d27af1a56875a6ab361965039fa0990f7325aa9321265bf0778ff802c
+2026-12-15T22:03:57.8128481Z   #6 extracting sha256:d7b4ee5d27af1a56875a6ab361965039fa0990f7325aa9321265bf0778ff802c 1.9s done
+2026-12-15T22:03:57.8129474Z   #6 DONE 3.6s
+2026-12-15T22:03:57.9953225Z 
+2026-12-15T22:03:57.9954373Z   #6 [1/8] FROM docker.io/library/postgres:14@sha256:c0e9c0e9bac7e4c1834b698217a03ee5c708de30d313c84a506972de0e24b059
+2026-12-15T22:03:57.9955933Z   #6 extracting sha256:78e374c1b16666a7133ec28cebc2f521898c2c46378ceeb4644d148eec4c9be6 done
+2026-12-15T22:03:57.9957634Z   #6 extracting sha256:535b5dc7967d7f94f463cc5ca2fc988950e190294cf7b2bc1331abe8b723d664 done
+2026-12-15T22:03:57.9959056Z   #6 extracting sha256:006111a7fa3736ff497b20c701c2302bf7e54912920779ec292c45654f9a59d4 done
+2026-12-15T22:03:57.9960421Z   #6 extracting sha256:7e8f499c3f881ce49e103cd6eb8941a33be1b2708d03c711b3f07e74c4db37b6 done
+2026-12-15T22:03:57.9962139Z   #6 extracting sha256:ffe89d3fdd584393208f9796b36062fc8eb466b175c1a542fd21d0a5cc2c6b63 done
+2026-12-15T22:03:57.9963332Z   #6 DONE 3.6s
+2026-12-15T22:03:57.9964041Z 
+2026-12-15T22:03:57.9964700Z   #7 [2/8] COPY db_dumps/gcp_pg14.sql /docker-entrypoint-initdb.d/1_dump.sql
+2026-12-15T22:03:59.2107278Z   #7 DONE 1.4s
+2026-12-15T22:03:59.3775043Z 
+2026-12-15T22:03:59.3775546Z   #8 [3/8] COPY ssl_postgres/ /mnt/
+2026-12-15T22:03:59.3775928Z   #8 DONE 0.0s
+2026-12-15T22:03:59.3776064Z 
+2026-12-15T22:03:59.3776372Z   #9 [4/8] RUN chown -R postgres:postgres /mnt/  && chmod 0600 /mnt/keys/server.key
+2026-12-15T22:03:59.4803401Z   #9 DONE 0.3s
+2026-12-15T22:03:59.6503228Z 
+2026-12-15T22:03:59.6504180Z   #10 [5/8] COPY db_dumps/aws_fixes.sql /docker-entrypoint-initdb.d/2_aws_fixes.sql
+2026-12-15T22:03:59.6505221Z   #10 DONE 0.0s
+2026-12-15T22:03:59.6505508Z 
+2026-12-15T22:03:59.6506562Z   #11 [6/8] RUN mkdir -p /rdsdbdata/tmp/rds_temp_tablespace
+2026-12-15T22:03:59.6573694Z   #11 DONE 0.2s
+2026-12-15T22:03:59.8086339Z 
+2026-12-15T22:03:59.8087055Z   #12 [7/8] RUN mkdir -p /rdsdbdata/tmp/aurora_temp_tablespace
+2026-12-15T22:03:59.8240090Z   #12 DONE 0.2s
+2026-12-15T22:03:59.9745581Z 
+2026-12-15T22:03:59.9746197Z   #13 [8/8] RUN chown -R postgres:postgres /rdsdbdata
+2026-12-15T22:03:59.9932222Z   #13 DONE 0.2s
+2026-12-15T22:04:00.0965551Z 
+2026-12-15T22:04:00.0966113Z   #14 exporting to image
+2026-12-15T22:04:00.0966669Z   #14 exporting layers 0.1s done
+2026-12-15T22:04:00.2074069Z   #14 exporting manifest sha256:7137fa3c3cadc09a1ed9f96c891ee07b68ef0352b9b39af13fc1ae12483f45c4 done
+2026-12-15T22:04:00.2077066Z   #14 exporting config sha256:53aa738cf5c1cdef4d7fc10a7dde0632edca5c466d79e102304407cca56363e5 done
+2026-12-15T22:04:00.2078940Z   #14 exporting attestation manifest sha256:718304e5322a3c925f4dd9a3a3e9c2483909c577981fe643966d0316b6ba5fad done
+2026-12-15T22:04:00.2080702Z   #14 exporting manifest list sha256:e5f9ad1f56649302f8d23c2cd719c7f62c501f713fb41e4176d4b411138475dd done
+2026-12-15T22:04:00.2082120Z   #14 naming to docker.io/library/gcp_pg14:latest done
+2026-12-15T22:04:00.2083299Z   #14 unpacking to docker.io/library/gcp_pg14:latest 0.1s done
+2026-12-15T22:04:00.2083938Z   #14 DONE 0.2s
+2026-12-15T22:04:00.2941846Z 
+2026-12-15T22:04:00.2943583Z    [33m3 warnings found (use docker --debug to expand):
+2026-12-15T22:04:00.2945360Z   [0m - InvalidDefaultArgInFrom: Default value for ARG postgres:${PG_VERSION} results in empty or invalid base image name (line 2)
+2026-12-15T22:04:00.2946881Z    - SecretsUsedInArgOrEnv: Do not use ARG or ENV instructions for sensitive data (ENV "POSTGRES_PASSWORD") (line 10)
+2026-12-15T22:04:00.2948544Z    - SecretsUsedInArgOrEnv: Do not use ARG or ENV instructions for sensitive data (ENV "POSTGRES_HOST_AUTH_METHOD") (line 23)
+2026-12-15T22:04:00.3694288Z   c45bbe8d376e66f937db025afae11a0b01eb47613a4f57281cb94e08a61b4fe4
+2026-12-15T22:04:12.7818496Z   [38;5;9m[FAILED][0m in [It] - /home/runner/work/terraform-provider-csbpg/terraform-provider-csbpg/resource_binding_user_test.go:378 [38;5;243m@ 12/15/26 22:04:12.781[0m
+2026-12-15T22:04:12.9219974Z   test
+2026-12-15T22:04:12.9495027Z   Untagged: gcp_pg14:latest
+2026-12-15T22:04:12.9495927Z   Deleted: sha256:e5f9ad1f56649302f8d23c2cd719c7f62c501f713fb41e4176d4b411138475dd
+2026-12-15T22:04:12.9657223Z   Error response from daemon: No such image: postgres:14
+2026-12-15T22:04:12.9774073Z [38;5;9m• [FAILED] [22.570 seconds][0m
+2026-12-15T22:04:12.9774878Z [0mSSL Postgres Bindings [38;5;9m[1m[It] creates a binding user[0m
+2026-12-15T22:04:12.9776064Z [38;5;243m/home/runner/work/terraform-provider-csbpg/terraform-provider-csbpg/resource_binding_user_test.go:57[0m
+2026-12-15T22:04:12.9777113Z 
+2026-12-15T22:04:12.9777577Z   [38;5;9m[FAILED] Step 1/1 error: Error running apply: exit status 1
+2026-12-15T22:04:12.9777987Z 
+2026-12-15T22:04:12.9778755Z   Error: starting transaction: x509: certificate has expired or is not yet valid: current time 2026-12-15T22:04:12Z is after 2026-11-17T14:52:42Z
+2026-12-15T22:04:12.9779546Z 
+2026-12-15T22:04:12.9780080Z     with csbpg_binding_user.binding_user,
+2026-12-15T22:04:12.9780854Z     on terraform_plugin_test.tf line 61, in resource "csbpg_binding_user" "binding_user":
+2026-12-15T22:04:12.9781637Z     61: 		resource "csbpg_binding_user" "binding_user" {
+2026-12-15T22:04:12.9781961Z 
+2026-12-15T22:04:12.9782113Z   [0m
+2026-12-15T22:04:12.9783774Z   [38;5;9mIn [1m[It][0m[38;5;9m at: [1m/home/runner/work/terraform-provider-csbpg/terraform-provider-csbpg/resource_binding_user_test.go:378[0m [38;5;243m@ 12/15/26 22:04:12.781[0m
+2026-12-15T22:04:12.9784953Z [38;5;243m------------------------------[0m
+2026-12-15T22:04:12.9785596Z [0mSSL Postgres Bindings [0m[1mcan create multiple binding users[0m
+2026-12-15T22:04:12.9786702Z [38;5;243m/home/runner/work/terraform-provider-csbpg/terraform-provider-csbpg/resource_binding_user_test.go:151[0m
+2026-12-15T22:04:13.0915154Z   #0 building with "default" instance using docker driver
+2026-12-15T22:04:13.0915676Z 
+2026-12-15T22:04:13.0916258Z   #1 [internal] load build definition from Dockerfile
+2026-12-15T22:04:13.2097019Z   #1 transferring dockerfile: 1.15kB done
+2026-12-15T22:04:13.2098002Z   #1 WARN: InvalidDefaultArgInFrom: Default value for ARG postgres:${PG_VERSION} results in empty or invalid base image name (line 2)
+2026-12-15T22:04:13.2098683Z   #1 DONE 0.0s
+2026-12-15T22:04:13.2098901Z 
+2026-12-15T22:04:13.2099125Z   #2 [internal] load metadata for docker.io/library/postgres:14
+2026-12-15T22:04:13.2099593Z   #2 DONE 0.1s
+2026-12-15T22:04:13.4067246Z 
+2026-12-15T22:04:13.4068144Z   #3 [internal] load .dockerignore
+2026-12-15T22:04:13.4070004Z   #3 transferring context: 2B done
+2026-12-15T22:04:13.4070655Z   #3 DONE 0.0s
+2026-12-15T22:04:13.4070885Z 
+2026-12-15T22:04:13.4071671Z   #4 [1/8] FROM docker.io/library/postgres:14@sha256:c0e9c0e9bac7e4c1834b698217a03ee5c708de30d313c84a506972de0e24b059
+2026-12-15T22:04:13.4073530Z   #4 resolve docker.io/library/postgres:14@sha256:c0e9c0e9bac7e4c1834b698217a03ee5c708de30d313c84a506972de0e24b059 0.0s done
+2026-12-15T22:04:13.4074565Z   #4 CACHED
+2026-12-15T22:04:13.4074806Z 
+2026-12-15T22:04:13.4075016Z   #5 [internal] load build context
+2026-12-15T22:04:13.4075533Z   #5 transferring context: 826B done
+2026-12-15T22:04:13.4075999Z   #5 DONE 0.0s
+2026-12-15T22:04:13.4076205Z 
+2026-12-15T22:04:13.4076655Z   #6 [2/8] COPY db_dumps/gcp_pg14.sql /docker-entrypoint-initdb.d/1_dump.sql
+2026-12-15T22:04:13.4077314Z   #6 DONE 0.0s
+2026-12-15T22:04:13.4077689Z 
+2026-12-15T22:04:13.4077909Z   #7 [3/8] COPY ssl_postgres/ /mnt/
+2026-12-15T22:04:13.4078367Z   #7 DONE 0.0s
+2026-12-15T22:04:13.4078547Z 
+2026-12-15T22:04:13.4078978Z   #8 [4/8] RUN chown -R postgres:postgres /mnt/  && chmod 0600 /mnt/keys/server.key
+2026-12-15T22:04:13.4079596Z   #8 DONE 0.1s
+2026-12-15T22:04:13.5729083Z 
+2026-12-15T22:04:13.5732073Z   #9 [5/8] COPY db_dumps/aws_fixes.sql /docker-entrypoint-initdb.d/2_aws_fixes.sql
+2026-12-15T22:04:13.5733569Z   #9 DONE 0.0s
+2026-12-15T22:04:13.5734439Z 
+2026-12-15T22:04:13.5735223Z   #10 [6/8] RUN mkdir -p /rdsdbdata/tmp/rds_temp_tablespace
+2026-12-15T22:04:13.5736119Z   #10 DONE 0.1s
+2026-12-15T22:04:13.7243730Z 
+2026-12-15T22:04:13.7244547Z   #11 [7/8] RUN mkdir -p /rdsdbdata/tmp/aurora_temp_tablespace
+2026-12-15T22:04:13.7294988Z   #11 DONE 0.2s
+2026-12-15T22:04:13.8807285Z 
+2026-12-15T22:04:13.8808012Z   #12 [8/8] RUN chown -R postgres:postgres /rdsdbdata
+2026-12-15T22:04:13.8908502Z   #12 DONE 0.2s
+2026-12-15T22:04:13.9913435Z 
+2026-12-15T22:04:13.9914039Z   #13 exporting to image
+2026-12-15T22:04:13.9914719Z   #13 exporting layers 0.1s done
+2026-12-15T22:04:13.9915694Z   #13 exporting manifest sha256:c44c5f0ccd1b708143267af0eb1bb2f9c5f0c8b54903dbfa69a40cdd2578555b done
+2026-12-15T22:04:13.9916949Z   #13 exporting config sha256:112dfa31f9334239f5f3a5be6fefa30946d266264769c2422b63acb5c8b315a9 done
+2026-12-15T22:04:14.0938212Z   #13 exporting attestation manifest sha256:b5c6a6658702f3e1fbc42842dd22e63837e6cceb624b1a501a20e1a7a0f61d74 done
+2026-12-15T22:04:14.0940194Z   #13 exporting manifest list sha256:1e0f414b5066ef03ddcf8f61736830bcea4b9fff7a84536a49b2c5356179dbc2 done
+2026-12-15T22:04:14.0941221Z   #13 naming to docker.io/library/gcp_pg14:latest done
+2026-12-15T22:04:14.0941680Z   #13 unpacking to docker.io/library/gcp_pg14:latest 0.1s done
+2026-12-15T22:04:14.0942192Z   #13 DONE 0.2s
+2026-12-15T22:04:14.1643204Z 
+2026-12-15T22:04:14.1644295Z    [33m3 warnings found (use docker --debug to expand):
+2026-12-15T22:04:14.1645797Z   [0m - InvalidDefaultArgInFrom: Default value for ARG postgres:${PG_VERSION} results in empty or invalid base image name (line 2)
+2026-12-15T22:04:14.1647439Z    - SecretsUsedInArgOrEnv: Do not use ARG or ENV instructions for sensitive data (ENV "POSTGRES_PASSWORD") (line 10)
+2026-12-15T22:04:14.1648693Z    - SecretsUsedInArgOrEnv: Do not use ARG or ENV instructions for sensitive data (ENV "POSTGRES_HOST_AUTH_METHOD") (line 23)
+2026-12-15T22:04:14.2281365Z   8cc938508aa6009eafd3b4d35a01a36f48a9e1a4edd511f948e7751760e6edb6
+2026-12-15T22:04:25.9045497Z   [38;5;9m[FAILED][0m in [It] - /home/runner/work/terraform-provider-csbpg/terraform-provider-csbpg/resource_binding_user_test.go:378 [38;5;243m@ 12/15/26 22:04:25.903[0m
+2026-12-15T22:04:26.0311459Z   test
+2026-12-15T22:04:26.0623956Z   Untagged: gcp_pg14:latest
+2026-12-15T22:04:26.0624797Z   Deleted: sha256:1e0f414b5066ef03ddcf8f61736830bcea4b9fff7a84536a49b2c5356179dbc2
+2026-12-15T22:04:26.0798088Z   Error response from daemon: No such image: postgres:14
+2026-12-15T22:04:26.0892648Z [38;5;9m• [FAILED] [13.112 seconds][0m
+2026-12-15T22:04:26.0894150Z [0mSSL Postgres Bindings [38;5;9m[1m[It] can create multiple binding users[0m
+2026-12-15T22:04:26.0896541Z [38;5;243m/home/runner/work/terraform-provider-csbpg/terraform-provider-csbpg/resource_binding_user_test.go:151[0m
+2026-12-15T22:04:26.0897801Z 
+2026-12-15T22:04:26.0898817Z   [38;5;9m[FAILED] Step 1/1 error: Error running apply: exit status 1
+2026-12-15T22:04:26.0899345Z 
+2026-12-15T22:04:26.0900148Z   Error: starting transaction: x509: certificate has expired or is not yet valid: current time 2026-12-15T22:04:25Z is after 2026-11-17T14:52:42Z
+2026-12-15T22:04:26.0900740Z 
+2026-12-15T22:04:26.0900920Z     with csbpg_binding_user.binding_user_1,
+2026-12-15T22:04:26.0901530Z     on terraform_plugin_test.tf line 61, in resource "csbpg_binding_user" "binding_user_1":
+2026-12-15T22:04:26.0902265Z     61: 		resource "csbpg_binding_user" "binding_user_1" {
+2026-12-15T22:04:26.0902894Z 
+2026-12-15T22:04:26.0902902Z 
+2026-12-15T22:04:26.0903856Z   Error: starting transaction: x509: certificate has expired or is not yet valid: current time 2026-12-15T22:04:25Z is after 2026-11-17T14:52:42Z
+2026-12-15T22:04:26.0904762Z 
+2026-12-15T22:04:26.0905038Z     with csbpg_binding_user.binding_user_2,
+2026-12-15T22:04:26.0905940Z     on terraform_plugin_test.tf line 66, in resource "csbpg_binding_user" "binding_user_2":
+2026-12-15T22:04:26.0906859Z     66: 		resource "csbpg_binding_user" "binding_user_2" {
+2026-12-15T22:04:26.0907259Z 
+2026-12-15T22:04:26.0907460Z   [0m
+2026-12-15T22:04:26.0909105Z   [38;5;9mIn [1m[It][0m[38;5;9m at: [1m/home/runner/work/terraform-provider-csbpg/terraform-provider-csbpg/resource_binding_user_test.go:378[0m [38;5;243m@ 12/15/26 22:04:25.903[0m
+2026-12-15T22:04:26.0910515Z [38;5;243m------------------------------[0m
+2026-12-15T22:04:26.0911303Z [0mSSL Postgres Bindings [0m[1mwill re-attach an existing legacy user[0m
+2026-12-15T22:04:26.0912840Z [38;5;243m/home/runner/work/terraform-provider-csbpg/terraform-provider-csbpg/resource_binding_user_test.go:243[0m
+2026-12-15T22:04:26.3313771Z   #0 building with "default" instance using docker driver
+2026-12-15T22:04:26.3314612Z 
+2026-12-15T22:04:26.3315251Z   #1 [internal] load build definition from Dockerfile
+2026-12-15T22:04:26.3316113Z   #1 transferring dockerfile: 1.15kB done
+2026-12-15T22:04:26.3317725Z   #1 WARN: InvalidDefaultArgInFrom: Default value for ARG postgres:${PG_VERSION} results in empty or invalid base image name (line 2)
+2026-12-15T22:04:26.3319289Z   #1 DONE 0.0s
+2026-12-15T22:04:26.3319766Z 
+2026-12-15T22:04:26.3320693Z   #2 [internal] load metadata for docker.io/library/postgres:14
+2026-12-15T22:04:26.3321554Z   #2 DONE 0.1s
+2026-12-15T22:04:26.5354449Z 
+2026-12-15T22:04:26.5355045Z   #3 [internal] load .dockerignore
+2026-12-15T22:04:26.5355630Z   #3 transferring context: 2B done
+2026-12-15T22:04:26.5355966Z   #3 DONE 0.0s
+2026-12-15T22:04:26.5356113Z 
+2026-12-15T22:04:26.5356652Z   #4 [1/8] FROM docker.io/library/postgres:14@sha256:c0e9c0e9bac7e4c1834b698217a03ee5c708de30d313c84a506972de0e24b059
+2026-12-15T22:04:26.5358013Z   #4 resolve docker.io/library/postgres:14@sha256:c0e9c0e9bac7e4c1834b698217a03ee5c708de30d313c84a506972de0e24b059 0.0s done
+2026-12-15T22:04:26.5358715Z   #4 CACHED
+2026-12-15T22:04:26.5358854Z 
+2026-12-15T22:04:26.5358999Z   #5 [internal] load build context
+2026-12-15T22:04:26.5359368Z   #5 transferring context: 826B done
+2026-12-15T22:04:26.5360000Z   #5 DONE 0.0s
+2026-12-15T22:04:26.5360138Z 
+2026-12-15T22:04:26.5360446Z   #6 [2/8] COPY db_dumps/gcp_pg14.sql /docker-entrypoint-initdb.d/1_dump.sql
+2026-12-15T22:04:26.5361008Z   #6 DONE 0.0s
+2026-12-15T22:04:26.5361226Z 
+2026-12-15T22:04:26.5361480Z   #7 [3/8] COPY ssl_postgres/ /mnt/
+2026-12-15T22:04:26.5361873Z   #7 DONE 0.0s
+2026-12-15T22:04:26.5362014Z 
+2026-12-15T22:04:26.5362345Z   #8 [4/8] RUN chown -R postgres:postgres /mnt/  && chmod 0600 /mnt/keys/server.key
+2026-12-15T22:04:26.5456975Z   #8 DONE 0.2s
+2026-12-15T22:04:26.7190941Z 
+2026-12-15T22:04:26.7192112Z   #9 [5/8] COPY db_dumps/aws_fixes.sql /docker-entrypoint-initdb.d/2_aws_fixes.sql
+2026-12-15T22:04:26.7192980Z   #9 DONE 0.0s
+2026-12-15T22:04:26.7193132Z 
+2026-12-15T22:04:26.7193346Z   #10 [6/8] RUN mkdir -p /rdsdbdata/tmp/rds_temp_tablespace
+2026-12-15T22:04:26.7492650Z   #10 DONE 0.2s
+2026-12-15T22:04:26.9004476Z 
+2026-12-15T22:04:26.9005205Z   #11 [7/8] RUN mkdir -p /rdsdbdata/tmp/aurora_temp_tablespace
+2026-12-15T22:04:26.9366817Z   #11 DONE 0.2s
+2026-12-15T22:04:27.0903919Z 
+2026-12-15T22:04:27.0904576Z   #12 [8/8] RUN chown -R postgres:postgres /rdsdbdata
+2026-12-15T22:04:27.1334732Z   #12 DONE 0.2s
+2026-12-15T22:04:27.2363772Z 
+2026-12-15T22:04:27.2364793Z   #13 exporting to image
+2026-12-15T22:04:27.2366617Z   #13 exporting layers 0.1s done
+2026-12-15T22:04:27.2367559Z   #13 exporting manifest sha256:7e50aed379cb7cc69b999938960ae4bee77b01275a9a87299559f6e1cd9881e3 done
+2026-12-15T22:04:27.2370178Z   #13 exporting config sha256:33398d45339128db97d51149a64a8f8ee4b86cebe68db1e8cc3440823ca77d9d
+2026-12-15T22:04:27.3425329Z   #13 exporting config sha256:33398d45339128db97d51149a64a8f8ee4b86cebe68db1e8cc3440823ca77d9d done
+2026-12-15T22:04:27.3430809Z   #13 exporting attestation manifest sha256:1a0b6fde50575dadc4a1475ba6f59fcf2754ca5c70d07a552eb86fc7a4eb97fa done
+2026-12-15T22:04:27.3432611Z   #13 exporting manifest list sha256:195e58781292c106e3e7eff74301e449d55c32c1631841b8e6f54c753dc269ed done
+2026-12-15T22:04:27.3433686Z   #13 naming to docker.io/library/gcp_pg14:latest done
+2026-12-15T22:04:27.3434543Z   #13 unpacking to docker.io/library/gcp_pg14:latest 0.1s done
+2026-12-15T22:04:27.3435200Z   #13 DONE 0.2s
+2026-12-15T22:04:27.4184430Z 
+2026-12-15T22:04:27.4185351Z    [33m3 warnings found (use docker --debug to expand):
+2026-12-15T22:04:27.4186386Z   [0m - InvalidDefaultArgInFrom: Default value for ARG postgres:${PG_VERSION} results in empty or invalid base image name (line 2)
+2026-12-15T22:04:27.4187458Z    - SecretsUsedInArgOrEnv: Do not use ARG or ENV instructions for sensitive data (ENV "POSTGRES_PASSWORD") (line 10)
+2026-12-15T22:04:27.4188633Z    - SecretsUsedInArgOrEnv: Do not use ARG or ENV instructions for sensitive data (ENV "POSTGRES_HOST_AUTH_METHOD") (line 23)
+2026-12-15T22:04:27.4808635Z   5709ddea82e66ad743115b36ea834ef27c38d5b2e768d1a67524e19c679dd410
+2026-12-15T22:04:37.7992357Z   [1mSTEP:[0m CREATING PRE-EXISTING USER AS PER THE LEGACY BROKER [38;5;243m@ 12/15/26 22:04:37.798[0m
+2026-12-15T22:04:37.8058623Z   [38;5;9m[FAILED][0m in [It] - /home/runner/work/terraform-provider-csbpg/terraform-provider-csbpg/resource_binding_user_test.go:265 [38;5;243m@ 12/15/26 22:04:37.805[0m
+2026-12-15T22:04:37.9350400Z   test
+2026-12-15T22:04:37.9590356Z   Untagged: gcp_pg14:latest
+2026-12-15T22:04:37.9591576Z   Deleted: sha256:195e58781292c106e3e7eff74301e449d55c32c1631841b8e6f54c753dc269ed
+2026-12-15T22:04:37.9739537Z   Error response from daemon: No such image: postgres:14
+2026-12-15T22:04:37.9821210Z [38;5;9m• [FAILED] [11.893 seconds][0m
+2026-12-15T22:04:37.9822663Z [0mSSL Postgres Bindings [38;5;9m[1m[It] will re-attach an existing legacy user[0m
+2026-12-15T22:04:37.9824262Z [38;5;243m/home/runner/work/terraform-provider-csbpg/terraform-provider-csbpg/resource_binding_user_test.go:243[0m
+2026-12-15T22:04:37.9824977Z 
+2026-12-15T22:04:37.9825227Z   [38;5;9m[FAILED] Unexpected error:
+2026-12-15T22:04:37.9825738Z       <x509.CertificateInvalidError>: 
+2026-12-15T22:04:37.9826753Z       x509: certificate has expired or is not yet valid: current time 2026-12-15T22:04:37Z is after 2026-11-17T14:52:42Z
+2026-12-15T22:04:37.9827859Z       {
+2026-12-15T22:04:37.9828175Z           Cert: {
+2026-12-15T22:04:37.9848977Z               Raw: [48, 130, 3, 0, 48, 130, 1, 232, 160, 3, 2, 1, 2, 2, 9, 0, 135, 149, 22, 94, 196, 185, 55, 219, 48, 13, 6, 9, 42, 134, 72, 134, 247, 13, 1, 1, 11, 5, 0, 48, 18, 49, 16, 48, 14, 6, 3, 85, 4, 3, 12, 7, 114, 111, 111, 116, 45, 99, 97, 48, 30, 23, 13, 50, 53, 49, 49, 49, 55, 49, 52, 53, 50, 52, 50, 90, 23, 13, 50, 54, 49, 49, 49, 55, 49, 52, 53, 50, 52, 50, 90, 48, 19, 49, 17, 48, 15, 6, 3, 85, 4, 3, 12, 8, 112, 111, 115, 116, 103, 114, 101, 115, 48, 130, 1, 34, 48, 13, 6, 9, 42, 134, 72, 134, 247, 13, 1, 1, 1, 5, 0, 3, 130, 1, 15, 0, 48, 130, 1, 10, 2, 130, 1, 1, 0, 180, 109, 148, 119, 158, 179, 215, 197, 146, 237, 34, 106, 234, 166, 113, 244, 254, 219, 219, 63, 39, 114, 29, 17, 140, 255, 27, 188, 233, 194, 170, 255, 184, 208, 84, 88, 239, 252, 158, 100, 215, 137, 216, 122, 198, 67, 133, 251, 59, 29, 232, 51, 30, 142, 191, 215, 24, 103, 203, 233, 48, 11, 220, 88, 130, 95, 7, 34, 205, 145, 146, 23, 36, 255, 198, 57, 227, 208, 236, 192, 64, 226, 133, 162, 193, 17, 233, 84, 164, 249, 47, 0, 111, 51, 66, 238, 244, 241, 113, 254, 78, 60, 128, 136, 166, 211, 102, 187, 5, 54, 113, 0, 4, 228, 161, 159, 67, 218, 106, 140, 252, 69, 15, 194, 129, 4, 39, 70, 24, 144, 79, 161, 213, 203, 86, 5, 214, 222, 1, 86, 219, 227, 140, 87, 222, 193, 224, 60, 103, 80, 93, 125, 213, 209, 127, 129, 138, 65, 235, 217, 244, 90, 3, 239, 120, 236, 97, 188, 32, 106, 137, 136, 204, 208, 129, 200, 13, 94, 107, 254, 30, 185, 124, 137, 9, 159, 75, 244, 126, 91, 212, 195, 94, 167, 37, 135, 11, 199, 249, 123, 75, 229, 196, 148, 177, 191, 61, 88, 222, 82, 222, 98, 236, 134, 211, 110, 150, 254, 185, 148, 38, 169, 69, 25, 68, 255, 144, 142, 7, 200, 250, 238, 32, 186, 182, 236, 94, 204, 197, 111, 35, 174, 92, 236, 69, 82, 63, 162, 95, 22, 47, 209, 18, 6, 87, 169, 2, 3, 1, 0, 1, 163, 88, 48, 86, 48, 20, 6, 3, 85, 29, 17, 4, 13, 48, 11, 130, 9, 108, 111, 99, 97, 108, 104, 111, 115, 116, 48, 29, 6, 3, 85, 29, 14, 4, 22, 4, 20, 30, 89, 111, 246, 168, 103, 216, 36, 72, 179, 101, 58, 75, 140, 73, 14, 31, 213, 105, 75, 48, 31, 6, 3, 85, 29, 35, 4, 24, 48, 22, 128, 20, 114, 13, 123, 195, 255, 27, 141, 158, 94, 41, 50, 193, 153, 9, 1, 55, 195, 40, 47, 48, 48, 13, 6, 9, 42, 134, 72, 134, 247, 13, 1, 1, 11, 5, 0, 3, 130, 1, 1, 0, 181, 192, 226, 188, 137, 33, 61, 208, 74, 231, 105, 119, 222, 247, 129, 216, 56, 112, 243, 156, 212, 127, 220, 110, 107, 74, 47, 22, 40, 20, 248, 113, 214, 207, 58, 95, 215, 119, 41, 94, 237, 173, 234, 46, 153, 115, 137, 113, 230, 103, 146, 123, 57, 76, 97, 98, 30, 253, 7, 215, 74, 10, 89, 95, 145, 179, 52, 139, 170, 123, 22, 221, 7, 252, 31, 141, 226, 254, 8, 182, 80, 32, 152, 87, 15, 114, 184, 91, 104, 137, 10, 48, 117, 195, 158, 98, 141, 189, 163, 137, 51, 115, 149, 152, 191, 151, 190, 222, 158, 127, 110, 47, 100, 244, 207, 155, 121, 41, 55, 173, 17, 101, 15, 145, 88, 122, 248, 201, 187, 211, 226, 20, 7, 7, 40, 175, 19, 15, 41, 17, 148, 207, 164, 150, 90, 165, 141, 76, 34, 35, 36, 213, 40, 208, 240, 141, 176, 156, 99, 140, 81, 69, 172, 89, 17, 116, 128, 54, 108, 223, 17, 20, 215, 4, 187, 232, 33, 189, 141, 5, 255, 142, 170, 162, 206, 207, 184, 219, 216, 252, 100, 231, 230, 168, 41, 237, 38, 227, 211, 255, 157, 201, 58, 226, 69, 23, 177, 133, 70, 130, 108, 252, 238, 188, 226, 83, 105, 164, 188, 148, 210, 175, 110, 245, 43, 95, 32, 113, 65, 96, 87, 152, 167, 115, 58, 161, 107, 178, 177, 22, 84, 92, 153, 245, 137, 207, 99, 28, 233, 18, 75, 231, 136, 10, 27, 130],
+2026-12-15T22:04:37.9858802Z               RawTBSCertificate: [48, 130, 1, 232, 160, 3, 2, 1, 2, 2, 9, 0, 135, 149, 22, 94, 196, 185, 55, 219, 48, 13, 6, 9, 42, 134, 72, 134, 247, 13, 1, 1, 11, 5, 0, 48, 18, 49, 16, 48, 14, 6, 3, 85, 4, 3, 12, 7, 114, 111, 111, 116, 45, 99, 97, 48, 30, 23, 13, 50, 53, 49, 49, 49, 55, 49, 52, 53, 50, 52, 50, 90, 23, 13, 50, 54, 49, 49, 49, 55, 49, 52, 53, 50, 52, 50, 90, 48, 19, 49, 17, 48, 15, 6, 3, 85, 4, 3, 12, 8, 112, 111, 115, 116, 103, 114, 101, 115, 48, 130, 1, 34, 48, 13, 6, 9, 42, 134, 72, 134, 247, 13, 1, 1, 1, 5, 0, 3, 130, 1, 15, 0, 48, 130, 1, 10, ...
+2026-12-15T22:04:37.9860133Z 
+2026-12-15T22:04:37.9860413Z   Gomega truncated this representation as it exceeds 'format.MaxLength'.
+2026-12-15T22:04:37.9860982Z   Consider having the object provide a custom 'GomegaStringer' representation
+2026-12-15T22:04:37.9861477Z   or adjust the parameters in Gomega's 'format' package.
+2026-12-15T22:04:37.9861713Z 
+2026-12-15T22:04:37.9861946Z   Learn more here: https://onsi.github.io/gomega/#adjusting-output
+2026-12-15T22:04:37.9862236Z 
+2026-12-15T22:04:37.9862599Z   occurred[0m
+2026-12-15T22:04:37.9864083Z   [38;5;9mIn [1m[It][0m[38;5;9m at: [1m/home/runner/work/terraform-provider-csbpg/terraform-provider-csbpg/resource_binding_user_test.go:265[0m [38;5;243m@ 12/15/26 22:04:37.805[0m
+2026-12-15T22:04:37.9865405Z [38;5;243m------------------------------[0m
+2026-12-15T22:04:37.9865705Z 
+2026-12-15T22:04:37.9865980Z [38;5;9m[1mSummarizing 3 Failures:[0m
+2026-12-15T22:04:37.9866899Z   [38;5;9m[FAIL][0m [0mSSL Postgres Bindings [38;5;9m[1m[It] creates a binding user[0m
+2026-12-15T22:04:37.9868309Z   [38;5;243m/home/runner/work/terraform-provider-csbpg/terraform-provider-csbpg/resource_binding_user_test.go:378[0m
+2026-12-15T22:04:37.9869537Z   [38;5;9m[FAIL][0m [0mSSL Postgres Bindings [38;5;9m[1m[It] can create multiple binding users[0m
+2026-12-15T22:04:37.9871064Z   [38;5;243m/home/runner/work/terraform-provider-csbpg/terraform-provider-csbpg/resource_binding_user_test.go:378[0m
+2026-12-15T22:04:37.9872942Z   [38;5;9m[FAIL][0m [0mSSL Postgres Bindings [38;5;9m[1m[It] will re-attach an existing legacy user[0m
+2026-12-15T22:04:37.9874739Z   [38;5;243m/home/runner/work/terraform-provider-csbpg/terraform-provider-csbpg/resource_binding_user_test.go:265[0m
+2026-12-15T22:04:37.9875507Z 
+2026-12-15T22:04:37.9875753Z [38;5;9m[1mRan 3 of 3 Specs in 47.576 seconds[0m
+2026-12-15T22:04:37.9876441Z [38;5;9m[1mFAIL![0m -- [38;5;10m[1m0 Passed[0m | [38;5;9m[1m3 Failed[0m | [38;5;11m[1m0 Pending[0m | [38;5;14m[1m0 Skipped[0m
+2026-12-15T22:04:37.9877031Z --- FAIL: TestTerraformProviderCSBPG (47.58s)
+2026-12-15T22:04:37.9877326Z FAIL
+2026-12-15T22:04:37.9922622Z 
+2026-12-15T22:04:37.9923018Z Ginkgo ran 2 suites in 55.100903694s
+2026-12-15T22:04:37.9923378Z 
+2026-12-15T22:04:37.9923746Z There were failures detected in the following suites:
+2026-12-15T22:04:37.9924518Z   [38;5;9mterraform-provider-csbpg [38;5;243m.[0m
+2026-12-15T22:04:37.9924749Z 
+2026-12-15T22:04:37.9924853Z Test Suite Failed
+2026-12-15T22:04:38.0048780Z make: *** [Makefile:47: ginkgo] Error 1
+2026-12-15T22:04:38.0069392Z ##[error]Process completed with exit code 2.
+2026-12-15T22:04:38.1628749Z Post job cleanup.
+2026-12-15T22:04:38.2539620Z [command]/usr/bin/git version
+2026-12-15T22:04:38.2581418Z git version 2.56.1
+2026-12-15T22:04:38.2616559Z Temporarily overriding HOME='/home/runner/work/_temp/ccae2478-82eb-4042-a899-fb4f9cae70f1' before making global git config changes
+2026-12-15T22:04:38.2617670Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-15T22:04:38.2622117Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/terraform-provider-csbpg/terraform-provider-csbpg
+2026-12-15T22:04:38.2655598Z Removing SSH command configuration
+2026-12-15T22:04:38.2661570Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-15T22:04:38.2705191Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-15T22:04:38.3001755Z Removing HTTP extra header
+2026-12-15T22:04:38.3007225Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-15T22:04:38.3044038Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-15T22:04:38.3310672Z Removing includeIf entries pointing to credentials config files
+2026-12-15T22:04:38.3317778Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-15T22:04:38.3346875Z includeif.gitdir:/home/runner/work/terraform-provider-csbpg/terraform-provider-csbpg/.git.path
+2026-12-15T22:04:38.3620790Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-8fd0af42\-f197\-4ea6\-96a6\-341c8cdb2875\.config
+2026-12-15T22:04:38.3655755Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-15T22:04:38.3923421Z Removing credentials config '/home/runner/work/_temp/git-credentials-8fd0af42-f197-4ea6-96a6-341c8cdb2875.config'
+2026-12-15T22:04:38.4098393Z Evaluate and set job outputs
+2026-12-15T22:04:38.4156496Z Set output 'pr_number'
+2026-12-15T22:04:38.4158217Z Cleaning up orphan processes

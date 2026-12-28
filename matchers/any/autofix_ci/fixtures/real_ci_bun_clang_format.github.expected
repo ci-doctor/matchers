@@ -1,0 +1,18 @@
+… [41 lines elided] …
+##[error]✅ Autofix task started.
+[command]/usr/bin/git diff --staged
+diff --git a/test/aot/cli/private-names-in-minified-executables.test.ts b/test/aot/cli/private-names-in-minified-executables.test.ts
+index c4a63449e..11d13d9e9 100644
+--- a/test/aot/cli/private-names-in-minified-executables.test.ts
++++ b/test/aot/cli/private-names-in-minified-executables.test.ts
+@@ -416,7 +416,9 @@ async function build(name: string, flags: string[]) {
+     // A message quotes short names of variables too: between its quotes, and in front of "is not an Object." for `#name in value`.
+     printed: lines
+       .filter(line => !showsNames(line))
+-      .map(line => line.replace(/'[^']*#[^']*'|\S*#\S*/g, "#").replace(/\S+ is not an Object\./, "# is not an Object.")),
++      .map(line =>
++        line.replace(/'[^']*#[^']*'|\S*#\S*/g, "#").replace(/\S+ is not an Object\./, "# is not an Object."),
++      ),
+     held: (names: string[]) =>
+       names.filter(name => bytes.includes(name, 0, "latin1") || bytes.includes(name, 0, "utf16le")),
+   };

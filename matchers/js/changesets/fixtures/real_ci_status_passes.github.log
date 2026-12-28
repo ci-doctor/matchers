@@ -1,0 +1,186 @@
+﻿2026-11-16T09:01:21.5456299Z Current runner version: '2.338.2'
+2026-11-16T09:01:21.5461400Z Runner name: 'lynx-ubuntu-26.04-medium-dqbw8-runner-jt8rc'
+2026-11-16T09:01:21.5462203Z Runner group name: 'default'
+2026-11-16T09:01:21.5462927Z Machine name: 'lynx-ubuntu-26'
+2026-11-16T09:01:21.5465141Z ##[group]GITHUB_TOKEN Permissions
+2026-11-16T09:01:21.5466970Z Metadata: read
+2026-11-16T09:01:21.5467443Z ##[endgroup]
+2026-11-16T09:01:21.5469588Z Secret source: Actions
+2026-11-16T09:02:15.6840291Z [36;1mpnpr \[0m
+2026-11-16T09:02:15.6840489Z [36;1m  --config "$pnpr_config" \[0m
+2026-11-16T09:02:15.6840727Z [36;1m  --listen 127.0.0.1:4873 \[0m
+2026-11-16T09:02:15.6840993Z [36;1m  --public-url http://localhost:4873 &[0m
+2026-11-16T09:02:15.6841348Z [36;1mcurl --fail --silent --retry 60 --retry-delay 1 --retry-connrefused \[0m
+2026-11-16T09:02:15.6841763Z [36;1m  http://localhost:4873/-/ping > /dev/null[0m
+2026-11-16T09:02:15.6842069Z [36;1mpnpr_login=$(curl --fail --silent --show-error \[0m
+2026-11-16T09:02:15.6842346Z [36;1m  --request PUT \[0m
+2026-11-16T09:02:15.6842605Z [36;1m  --header 'content-type: application/json' \[0m
+2026-11-16T09:02:15.6843042Z [36;1m  --data '{"name":"ci","password":"pnpr-local-only","email":"ci@example.com","type":"user","roles":[]}' \[0m
+2026-11-16T09:02:15.6843498Z [36;1m  http://localhost:4873/-/user/org.couchdb.user:ci)[0m
+2026-11-16T09:02:15.6843889Z [36;1mpnpr_token=$(printf '%s' "$pnpr_login" | jq --exit-status --raw-output '.token')[0m
+2026-11-16T09:02:15.6844270Z [36;1mpnpr_auth="$RUNNER_TEMP/pnpr-auth.npmrc"[0m
+2026-11-16T09:02:15.6844662Z [36;1mnpm config set '//localhost:4873/:_authToken' "$pnpr_token" --userconfig="$pnpr_auth"[0m
+2026-11-16T09:02:15.6845068Z [36;1mexport PNPM_CONFIG_NPMRC_AUTH_FILE="$pnpr_auth"[0m
+2026-11-16T09:02:15.6845503Z [36;1mpnpm changeset status --since=origin/main --output "$RUNNER_TEMP/changeset-status.json"[0m
+2026-11-16T09:02:15.6846012Z [36;1mif jq -e '.releases | length > 0' "$RUNNER_TEMP/changeset-status.json" > /dev/null; then[0m
+2026-11-16T09:02:15.6846410Z [36;1m  pnpm changeset version --snapshot regression[0m
+2026-11-16T09:02:15.6846678Z [36;1mfi[0m
+2026-11-16T09:02:15.6846900Z [36;1mnode packages/tools/canary-release/snapshot.js[0m
+2026-11-16T09:02:15.6847407Z [36;1mpnpm --recursive publish --batch --force --no-git-checks --access public --registry=http://localhost:4873[0m
+2026-11-16T09:02:15.6847837Z [36;1m[0m
+2026-11-16T09:02:15.6848114Z [36;1m# `npm run <script> <args>` swallows the args unless they follow `--`,[0m
+2026-11-16T09:02:15.6848509Z [36;1m# while Yarn 4 would forward the `--` itself to the script.[0m
+2026-11-16T09:02:15.6848811Z [36;1mrun_script() {[0m
+2026-11-16T09:02:15.6849039Z [36;1m  local pm=$1 script=$2[0m
+2026-11-16T09:02:15.6849258Z [36;1m  shift 2[0m
+2026-11-16T09:02:15.6849474Z [36;1m  if [ "$pm" = npm ] && [ $# -gt 0 ]; then[0m
+2026-11-16T09:02:15.6849743Z [36;1m    npm run "$script" -- "$@"[0m
+2026-11-16T09:02:15.6849963Z [36;1m  else[0m
+2026-11-16T09:02:15.6850154Z [36;1m    "$pm" run "$script" "$@"[0m
+2026-11-16T09:02:15.6850384Z [36;1m  fi[0m
+2026-11-16T09:02:15.6850557Z [36;1m}[0m
+2026-11-16T09:02:15.6850722Z [36;1m[0m
+2026-11-16T09:02:15.6850903Z [36;1minstall_with() {[0m
+2026-11-16T09:02:15.6851107Z [36;1m  case $1 in[0m
+2026-11-16T09:02:15.6851381Z [36;1m    pnpm) pnpm install --registry=http://localhost:4873 ;;[0m
+2026-11-16T09:02:15.6851741Z [36;1m    npm) npm install --registry=http://localhost:4873 ;;[0m
+2026-11-16T09:02:15.6852021Z [36;1m    yarn)[0m
+2026-11-16T09:02:15.6852243Z [36;1m      corepack prepare yarn@4.18.0 --activate[0m
+2026-11-16T09:02:15.6852580Z [36;1m      # Marks the generated app as a standalone project so Yarn does not[0m
+2026-11-16T09:02:15.6852979Z [36;1m      # try to attach it to any package.json above the temp directory.[0m
+2026-11-16T09:02:15.6853483Z [36;1m      touch yarn.lock[0m
+2026-11-16T09:02:15.6853733Z [36;1m      yarn config set nodeLinker node-modules[0m
+2026-11-16T09:02:15.6854070Z [36;1m      yarn config set npmRegistryServer http://localhost:4873[0m
+2026-11-16T09:02:15.6854438Z [36;1m      yarn config set unsafeHttpWhitelist --json '["localhost"]'[0m
+2026-11-16T09:02:15.6854827Z [36;1m      # The projects are generated fresh, so there is no lockfile to be[0m
+2026-11-16T09:02:15.6855227Z [36;1m      # immutable about -- but Yarn turns that on whenever CI is set.[0m
+2026-11-16T09:02:15.6855579Z [36;1m      yarn config set enableImmutableInstalls false[0m
+2026-11-16T09:02:15.6856068Z [36;1m      # Yarn quarantines any version published less than `1d` ago, but[0m
+2026-11-16T09:02:15.6856573Z [36;1m      # the canary versions reached the mock registry seconds earlier.[0m
+2026-11-16T09:02:15.6856913Z [36;1m      yarn config set npmMinimalAgeGate 0[0m
+2026-11-16T09:02:15.6857256Z [36;1m      # Hardened mode turns itself on for public pull requests and[0m
+2026-11-16T09:02:15.6857649Z [36;1m      # validates resolutions against the registry, which the throwaway[0m
+2026-11-16T09:02:15.6858021Z [36;1m      # project generated here has nothing to gain from.[0m
+2026-11-16T09:02:15.6858330Z [36;1m      yarn config set enableHardenedMode false[0m
+2026-11-16T09:02:15.6858592Z [36;1m      yarn install[0m
+2026-11-16T09:02:15.6858799Z [36;1m      ;;[0m
+2026-11-16T09:02:15.6858976Z [36;1m  esac[0m
+2026-11-16T09:02:15.6859166Z [36;1m}[0m
+2026-11-16T09:02:15.6859331Z [36;1m[0m
+2026-11-16T09:02:15.6859589Z [36;1m# Each package manager lays `node_modules` out differently, so they do[0m
+2026-11-16T09:02:15.6860001Z [36;1m# not agree on which undeclared transitive dependency a package can[0m
+2026-11-16T09:02:15.6860402Z [36;1m# still resolve. Smoke-test all of them to catch phantom dependencies.[0m
+2026-11-16T09:02:15.6860723Z [36;1msmoke_test() {[0m
+2026-11-16T09:02:15.6860953Z [36;1m  local pm=$1 template=$2 tools=$3 dir=$4[0m
+2026-11-16T09:02:15.6861213Z [36;1m  shift 4[0m
+2026-11-16T09:02:15.6861414Z [36;1m  cd `mktemp -d`[0m
+2026-11-16T09:02:15.6861881Z [36;1m  npx --registry http://localhost:4873 @lynx-js/create-lynx-canary@latest --template "$template" --dir "$dir" --tools "$tools" "$@"[0m
+2026-11-16T09:02:15.6862352Z [36;1m  cd "$dir"[0m
+2026-11-16T09:02:15.6862650Z [36;1m  # `upgrade-rspeedy` bumps the Rspeedy dependencies of a project, so it[0m
+2026-11-16T09:02:15.6863003Z [36;1m  # has nothing to do in an Rsbuild one.[0m
+2026-11-16T09:02:15.6863260Z [36;1m  case "$template" in[0m
+2026-11-16T09:02:15.6863476Z [36;1m    rspeedy-*)[0m
+2026-11-16T09:02:15.6863770Z [36;1m      npx --registry http://localhost:4873 upgrade-rspeedy-canary@latest[0m
+2026-11-16T09:02:15.6864082Z [36;1m      ;;[0m
+2026-11-16T09:02:15.6864255Z [36;1m  esac[0m
+2026-11-16T09:02:15.6864449Z [36;1m  if [ "$pm" = pnpm ]; then[0m
+2026-11-16T09:02:15.6864755Z [36;1m    # pnpm 11 reads these typed settings from pnpm-workspace.yaml.[0m
+2026-11-16T09:02:15.6865065Z [36;1m    printf '%s\n' \[0m
+2026-11-16T09:02:15.6865312Z [36;1m      'pnprServer: http://localhost:4873' \[0m
+2026-11-16T09:02:15.6865577Z [36;1m      'strictDepBuilds: false' \[0m
+2026-11-16T09:02:15.6865824Z [36;1m      'minimumReleaseAge: 0' \[0m
+2026-11-16T09:02:15.6866062Z [36;1m      > pnpm-workspace.yaml[0m
+2026-11-16T09:02:15.6866295Z [36;1m  fi[0m
+2026-11-16T09:02:15.6866480Z [36;1m  install_with "$pm"[0m
+2026-11-16T09:02:15.6866697Z [36;1m  local bin=${pm%%-*}[0m
+2026-11-16T09:02:15.6866919Z [36;1m  run_script "$bin" build[0m
+2026-11-16T09:02:15.6867209Z [36;1m  # A library has one output, an app also has a development one.[0m
+2026-11-16T09:02:15.6867510Z [36;1m  case "$template" in[0m
+2026-11-16T09:02:15.6867851Z [36;1m    rslib-*) ;;[0m
+2026-11-16T09:02:15.6868104Z [36;1m    *) run_script "$bin" build --mode development ;;[0m
+2026-11-16T09:02:15.6868373Z [36;1m  esac[0m
+2026-11-16T09:02:15.6868788Z [36;1m  case ",$tools," in *,eslint,*|*,rslint,*) run_script "$bin" lint ;; esac[0m
+2026-11-16T09:02:15.6869110Z [36;1m  run_script "$bin" test[0m
+2026-11-16T09:02:15.6869390Z [36;1m  # A new project must pass the formatters it ships with.[0m
+2026-11-16T09:02:15.6869742Z [36;1m  case ",$tools," in *,prettier,*) npx prettier --check . ;; esac[0m
+2026-11-16T09:02:15.6870090Z [36;1m  case ",$tools," in *,biome,*) npx biome check . ;; esac[0m
+2026-11-16T09:02:15.6870419Z [36;1m  case "$template" in rslib-*-ts) npx tsc -p tests ;; esac[0m
+2026-11-16T09:02:15.6870699Z [36;1m  case ",$tools," in[0m
+2026-11-16T09:02:15.6871045Z [36;1m    *,external-bundle,*)[0m
+2026-11-16T09:02:15.6871299Z [36;1m      run_script "$bin" build:external-bundle[0m
+2026-11-16T09:02:15.6871721Z [36;1m      npm pack --dry-run --json | jq -e '.[0].files | map(.path) | any(startswith("dist-external-bundle/"))'[0m
+2026-11-16T09:02:15.6872111Z [36;1m      ;;[0m
+2026-11-16T09:02:15.6872276Z [36;1m  esac[0m
+2026-11-16T09:02:15.6872451Z [36;1m}[0m
+2026-11-16T09:02:15.6872630Z [36;1m[0m
+2026-11-16T09:02:15.6872906Z [36;1m# Every template. The tests go through `@lynx-js/react/testing-library`,[0m
+2026-11-16T09:02:15.6873308Z [36;1m# which reads whichever config file the build tool owns, so each[0m
+2026-11-16T09:02:15.6873619Z [36;1m# template has to be exercised.[0m
+2026-11-16T09:02:15.6874082Z [36;1mfor template in rsbuild-react-ts rsbuild-react-js rspeedy-react-ts rspeedy-react-js rslib-react-ts rslib-react-js; do[0m
+2026-11-16T09:02:15.6874658Z [36;1m  smoke_test pnpm "$template" eslint "create-lynx-$template" --skill lynx-devtool[0m
+2026-11-16T09:02:15.6875002Z [36;1mdone[0m
+2026-11-16T09:02:15.6875175Z [36;1m[0m
+2026-11-16T09:02:15.6875404Z [36;1m# A library can also be packed into a Lynx External Bundle.[0m
+2026-11-16T09:02:15.6875907Z [36;1msmoke_test pnpm rslib-react-ts eslint,external-bundle create-lynx-rslib-external-bundle --skill lynx-devtool[0m
+2026-11-16T09:02:15.6876330Z [36;1m[0m
+2026-11-16T09:02:15.6876580Z [36;1m# The loop above only picks ESLint. Each formatter and Rslint must[0m
+2026-11-16T09:02:15.6876937Z [36;1m# also leave a new project clean, alone and combined.[0m
+2026-11-16T09:02:15.6877311Z [36;1msmoke_test pnpm rsbuild-react-ts rslint,biome create-lynx-rslint-biome[0m
+2026-11-16T09:02:15.6877729Z [36;1msmoke_test pnpm rspeedy-react-js prettier create-lynx-prettier[0m
+2026-11-16T09:02:15.6878146Z [36;1msmoke_test pnpm rslib-react-js biome,prettier create-lynx-biome-prettier[0m
+2026-11-16T09:02:15.6878466Z [36;1m[0m
+2026-11-16T09:02:15.6878729Z [36;1m# The loop above stays on pnpm. Each package manager lays `node_modules`[0m
+2026-11-16T09:02:15.6879134Z [36;1m# out differently, so they do not agree on which undeclared transitive[0m
+2026-11-16T09:02:15.6879488Z [36;1m# dependency a package can still resolve.[0m
+2026-11-16T09:02:15.6879880Z [36;1msmoke_test npm rsbuild-react-ts eslint create-lynx-regression-npm --skill lynx-devtool[0m
+2026-11-16T09:02:15.6880403Z [36;1msmoke_test yarn rspeedy-react-ts eslint create-lynx-regression-yarn --skill lynx-devtool[0m
+2026-11-16T09:02:15.6900407Z shell: /usr/bin/bash -e {0}
+2026-11-16T09:02:15.6900619Z env:
+2026-11-16T09:02:15.6900792Z   CI: 1
+2026-11-16T09:02:15.6900967Z   TURBO_TELEMETRY_DISABLED: 1
+2026-11-16T09:02:15.6901204Z   NODE_OPTIONS: --max-old-space-size=16384
+2026-11-16T09:02:15.6901493Z   GITHUB_SHA: dc27ed0f7c083acdf106d0a8fe259162898b642d
+2026-11-16T09:02:15.6901747Z   CODECOV_TOKEN: 
+2026-11-16T09:02:15.6903772Z   GITHUB_TOKEN: ***
+2026-11-16T09:02:15.6903982Z   LHCI_GITHUB_APP_TOKEN: 
+2026-11-16T09:02:15.6904193Z ##[endgroup]
+2026-11-16T09:02:18.4259412Z 
+2026-11-16T09:02:18.4259801Z added 2 packages in 3s
+2026-11-16T09:02:19.7977327Z 🦋 changeset v3.0.3
+2026-11-16T09:02:20.1403663Z 🦋 changeset v3.0.3
+2026-11-16T09:02:24.6531954Z 
+2026-11-16T09:02:24.6532564Z All files have been updated. Review them and commit at your leisure
+2026-11-16T09:02:27.7741913Z 📦 background-only-canary@0.0.1 → http://localhost:4873/
+2026-11-16T09:02:27.7742937Z 📦 @lynx-js/skill-lynx-openui-canary@0.0.3 → http://localhost:4873/
+2026-11-16T09:02:27.7743485Z 📦 @lynx-js/i18next-translation-dedupe-canary@0.0.1 → http://localhost:4873/
+2026-11-16T09:02:27.7744001Z 📦 @lynx-js/autolink-codegen-canary@0.6.0 → http://localhost:4873/
+2026-11-16T09:02:27.7744463Z 📦 create-lynx-library-canary@0.6.2 → http://localhost:4873/
+2026-11-16T09:02:27.7744939Z 📦 @lynx-js/gesture-runtime-canary@2.1.3 → http://localhost:4873/
+2026-11-16T09:02:27.7745372Z 📦 @lynx-js/motion-canary@0.0.8 → http://localhost:4873/
+2026-11-16T09:02:27.7745791Z 📦 @lynx-js/react-canary@0.129.3 → http://localhost:4873/
+2026-11-16T09:02:27.7746411Z 📦 @lynx-js/react-signals-canary@0.0.7 → http://localhost:4873/
+2026-11-16T09:02:27.7746850Z 📦 @lynx-js/react-umd-canary@0.129.3 → http://localhost:4873/
+2026-11-16T09:02:27.7747258Z 📦 create-rspeedy-canary@0.18.6 → http://localhost:4873/
+2026-11-16T09:02:27.7747910Z 📦 @lynx-js/debug-metadata-rsbuild-plugin-canary@0.2.3 → http://localhost:4873/
+2026-11-16T09:02:27.7748510Z 📦 @lynx-js/external-bundle-rsbuild-plugin-canary@0.5.0 → http://localhost:4873/
+2026-11-16T09:02:27.7749070Z 📦 @lynx-js/qrcode-rsbuild-plugin-canary@0.7.3 → http://localhost:4873/
+2026-11-16T09:02:27.7749517Z 📦 upgrade-rspeedy-canary@0.18.6 → http://localhost:4873/
+2026-11-16T09:02:27.7749937Z 📦 @lynx-js/websocket-canary@0.0.4 → http://localhost:4873/
+2026-11-16T09:02:27.7750419Z 📦 @lynx-js/tailwind-preset-canary@0.6.0 → http://localhost:4873/
+2026-11-16T09:02:27.7750908Z 📦 @lynx-js/kitten-lynx-test-infra-canary@0.1.6 → http://localhost:4873/
+2026-11-16T09:02:27.7751401Z 📦 @lynx-js/testing-environment-canary@0.4.0 → http://localhost:4873/
+2026-11-16T09:02:27.7751877Z 📦 @lynx-js/css-serializer-canary@0.1.9 → http://localhost:4873/
+2026-11-16T09:02:27.7752328Z 📦 @lynx-js/debug-metadata-canary@0.1.0 → http://localhost:4873/
+2026-11-16T09:02:27.7752807Z 📦 @lynx-js/use-sync-external-store-canary@1.5.0 → http://localhost:4873/
+2026-11-16T09:02:27.7753285Z 📦 @lynx-js/web-core-canary@0.26.8 → http://localhost:4873/
+2026-11-16T09:02:27.7753707Z 📦 @lynx-js/web-explorer-canary@0.0.18 → http://localhost:4873/
+2026-11-16T09:02:27.7754220Z 📦 @lynx-js/web-platform-rsbuild-plugin-canary@0.1.2 → http://localhost:4873/
+2026-11-16T09:02:27.7754781Z 📦 @lynx-js/web-rsbuild-server-middleware-canary@0.26.8 → http://localhost:4873/
+2026-11-16T09:02:27.7755300Z 📦 @lynx-js/web-worker-rpc-canary@0.26.8 → http://localhost:4873/
+2026-11-16T09:02:27.7755779Z 📦 @lynx-js/webpack-dev-transport-canary@0.4.1 → http://localhost:4873/
+2026-11-16T09:02:49.7185882Z Removing includeIf entries pointing to credentials config files
+2026-11-16T09:02:49.7190399Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-16T09:02:49.7216555Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-11-16T09:02:49.7631436Z Cleaning up orphan processes
+2026-11-16T09:02:49.7737127Z Terminate orphan process: pid (1699) (pnpr)
+2026-11-16T09:02:49.7841129Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: codecov/test-results-action@0fa95f0e1eeaafde2c782583b36b28ad0d8c77d3, lynx-infra/cache/restore@5c6160a6a4c7fca80a2f3057bb9dfc9513fcb732, lynx-infra/cache@5c6160a6a4c7fca80a2f3057bb9dfc9513fcb732. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

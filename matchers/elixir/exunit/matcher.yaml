@@ -1,0 +1,24 @@
+schema: 1
+id: exunit
+description: >-
+  ExUnit, Elixir's test framework (mix test) - each failed test with its file:line, the
+  assertion or exception, the left and right values and the stacktrace, then the final count.
+tags: [elixir, test]
+define:
+  HEAD: '^\s+\d+\) (test|doctest|property|feature) .*\([A-Z][\w.]*\)$'
+variants:
+  failure:
+    match:
+      all:
+        - regex: '%{HEAD}'
+        - followed_by: {regex: '^(##\[error\])?\s+\S+\.exs?:\d+$', within: 2}
+    window:
+      while: {not: {regex: '%{HEAD}|^[.*]+$|^Finished in [\d.]+ seconds'}}
+      max_lines: 80
+      condense: {regex: '^\s+\d+\) |\.exs?:\d+|\*\* \(|(left|right|code): |^\s+(Assert|Expected|Refute|match)'}
+  count:
+    match:
+      any:
+        - regex: '^(\d+ [a-z]+, )*\d+ tests?, [1-9]\d* failures?\b'
+        - regex: '^Failed: [1-9]\d* (test|doctest|propert)'
+    window: {before: 2}

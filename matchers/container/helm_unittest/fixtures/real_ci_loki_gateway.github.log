@@ -1,0 +1,1178 @@
+﻿2026-12-22T16:15:08.1349308Z Current runner version: '2.338.2'
+2026-12-22T16:15:08.1384997Z ##[group]Runner Image Provisioner
+2026-12-22T16:15:08.1386360Z Hosted Compute Agent
+2026-12-22T16:15:08.1387401Z Version: 20261207.648
+2026-12-22T16:15:08.1388566Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+2026-12-22T16:15:08.1389816Z Build Date: 2026-12-07T12:11:09Z
+2026-12-22T16:15:08.1391073Z Worker ID: {079f6b51-d36c-41cb-9283-a96d5db6b22a}
+2026-12-22T16:15:08.1392344Z Region: eastus
+2026-12-22T16:15:21.1853941Z 100 29.14M 100 29.14M   0      0 62.69M      0                              0
+2026-12-22T16:15:21.1855375Z 100 29.14M 100 29.14M   0      0 62.68M      0                              0
+2026-12-22T16:15:21.1856161Z 100 29.14M 100 29.14M   0      0 62.67M      0                              0
+2026-12-22T16:15:21.1903219Z found: ./_dist/helm-unittest-linux-amd64-1.3.0.tgz
+2026-12-22T16:15:21.1904100Z Validating Checksum.
+2026-12-22T16:15:21.3564935Z Preparing to install into /home/runner/.local/share/helm/plugins/helm-unittest.git
+2026-12-22T16:15:21.6141003Z helm-unittest installed into /home/runner/.local/share/helm/plugins/helm-unittest.git
+2026-12-22T16:15:21.6291238Z Running chart unittest written in YAML.
+2026-12-22T16:15:21.6291744Z 
+2026-12-22T16:15:21.6292158Z This renders your charts locally (without tiller) and
+2026-12-22T16:15:21.6292694Z validates the rendered output with the tests defined in
+2026-12-22T16:15:21.6293289Z test suite files. Simplest test suite file looks like
+2026-12-22T16:15:21.6293804Z below:
+2026-12-22T16:15:21.6293986Z 
+2026-12-22T16:15:21.6294132Z ---
+2026-12-22T16:15:21.6294431Z # CHART_PATH/tests/deployment_test.yaml
+2026-12-22T16:15:21.6295032Z suite: test my deployment
+2026-12-22T16:15:21.6295365Z templates:
+2026-12-22T16:15:21.6295573Z   - deployment.yaml
+2026-12-22T16:15:21.6295788Z tests:
+2026-12-22T16:15:21.6295993Z   - it: should be a Deployment
+2026-12-22T16:15:21.6296232Z     asserts:
+2026-12-22T16:15:21.6296429Z       - isKind:
+2026-12-22T16:15:21.6296633Z           of: Deployment
+2026-12-22T16:15:21.6296852Z ---
+2026-12-22T16:15:21.6296955Z 
+2026-12-22T16:15:21.6297372Z Put the test files in "tests" directory under your chart
+2026-12-22T16:15:21.6297724Z with suffix "_test.yaml", and run:
+2026-12-22T16:15:21.6297904Z 
+2026-12-22T16:15:21.6298000Z $ helm unittest my-chart
+2026-12-22T16:15:21.6298151Z 
+2026-12-22T16:15:21.6298277Z Or specify the suite files glob path pattern:
+2026-12-22T16:15:21.6298481Z 
+2026-12-22T16:15:21.6298604Z $ helm unittest -f 'my-tests/*.yaml' my-chart
+2026-12-22T16:15:21.6298810Z 
+2026-12-22T16:15:21.6299001Z Check https://github.com/helm-unittest/helm-unittest for more
+2026-12-22T16:15:21.6299373Z details about how to write tests.
+2026-12-22T16:15:21.6299548Z 
+2026-12-22T16:15:21.6299630Z Usage:
+2026-12-22T16:15:21.6299832Z   unittest [flags] CHART [...]
+2026-12-22T16:15:21.6299993Z 
+2026-12-22T16:15:21.6300068Z Flags:
+2026-12-22T16:15:21.6300614Z       --chart-tests-path string   chart-tests-path the folder location relative to the chart where a helm chart to render test suites is located
+2026-12-22T16:15:21.6301695Z       --color string[="true"]     enforce printing colored output even stdout is not a tty. Set to auto, never or false to disable color, always or true to enable color (default "false")
+2026-12-22T16:15:21.6302521Z       --coverage                  enable code coverage reporting for chart templates
+2026-12-22T16:15:21.6303078Z       --coverage-file string      write coverage report to the given path (implies --coverage)
+2026-12-22T16:15:21.6304232Z       --coverage-format string    format(s) for --coverage-file: cobertura | lcov. Comma-separated for multiple (e.g. cobertura,lcov); in that case --coverage-file is used as a path stem and per-format extensions are appended (.xml/.info) (default "cobertura")
+2026-12-22T16:15:21.6305720Z   -d, --debugPlugin               enable verbose output
+2026-12-22T16:15:21.6306157Z   -q, --failfast                  actually directly quit testing, when a test is failed
+2026-12-22T16:15:21.6306714Z   -f, --file stringArray          glob paths of test files location, default to tests/*_test.yaml
+2026-12-22T16:15:21.6307178Z   -h, --help                      help for unittest
+2026-12-22T16:15:21.6307734Z       --max-workers int           maximum number of parallel workers, 0 means the number of CPU cores (only used with --parallel)
+2026-12-22T16:15:21.6308582Z   -o, --output-file string        output-file the file where testresults are written in JUnit format, defaults no output is written to file
+2026-12-22T16:15:21.6309538Z   -t, --output-type string        output-type the file-format where testresults are written in, accepted types are (JUnit, NUnit, XUnit, Sonar) (default "XUnit")
+2026-12-22T16:15:21.6310331Z       --parallel                  run test suites in parallel (ignored when --debugPlugin is set)
+2026-12-22T16:15:21.6311292Z       --parallel-level string     granularity of --parallel: 'suite' runs test suites concurrently, 'test' runs the test cases of all suites in one shared worker pool (only used with --parallel) (default "suite")
+2026-12-22T16:15:21.6312249Z       --skip-schema-validation    skip values schema validation when rendering the chart
+2026-12-22T16:15:21.6312731Z       --strict                    strict parse the testsuites
+2026-12-22T16:15:21.6313277Z   -u, --update-snapshot           update the snapshot cached if needed, make sure you review the change before update
+2026-12-22T16:15:21.6313993Z   -v, --values stringArray        absolute or glob paths of values files location to override helmchart values
+2026-12-22T16:15:21.6315015Z   -s, --with-subchart charts      include tests of the subcharts within charts folder (default true)
+2026-12-22T16:15:21.6333122Z Installed plugin: unittest
+2026-12-22T16:15:21.6404035Z ##[group]Run helm plugin install https://github.com/losisin/helm-values-schema-json.git --version "${VERSION}" --verify=false
+2026-12-22T16:15:21.6406225Z [36;1mhelm plugin install https://github.com/losisin/helm-values-schema-json.git --version "${VERSION}" --verify=false[0m
+2026-12-22T16:15:21.6458864Z shell: /usr/bin/bash -e {0}
+2026-12-22T16:15:21.6459146Z env:
+2026-12-22T16:15:21.6459433Z   pythonLocation: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-22T16:15:21.6459911Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib/pkgconfig
+2026-12-22T16:15:21.6460356Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-22T16:15:21.6460756Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-22T16:15:21.6461155Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-22T16:15:21.6461558Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib
+2026-12-22T16:15:21.6462010Z   UV_PYTHON_INSTALL_DIR: /home/runner/work/_temp/uv-python-dir
+2026-12-22T16:15:21.6462398Z   UV_CACHE_DIR: /home/runner/work/_temp/setup-uv-cache
+2026-12-22T16:15:21.6462763Z   CT_CONFIG_DIR: /opt/hostedtoolcache/ct/3.15.0/amd64/etc
+2026-12-22T16:15:21.6463136Z   VIRTUAL_ENV: /opt/hostedtoolcache/ct/3.15.0/amd64/venv
+2026-12-22T16:15:21.6463449Z   VERSION: 2.6.1
+2026-12-22T16:15:21.6463662Z ##[endgroup]
+2026-12-22T16:15:22.1629626Z WARNING: Skipping plugin signature verification
+2026-12-22T16:15:22.6944035Z Support linux_amd64
+2026-12-22T16:15:22.6962167Z No version found
+2026-12-22T16:15:22.7000241Z Downloading https://github.com/losisin/helm-values-schema-json/releases/download/v2.6.1/helm-values-schema-json_2.6.1_linux_amd64.tgz to location /tmp/_dist/
+2026-12-22T16:15:22.7054096Z   % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
+2026-12-22T16:15:22.7055230Z                                  Dload  Upload  Total   Spent   Left   Speed
+2026-12-22T16:15:22.7055826Z 
+2026-12-22T16:15:22.8197374Z   0      0   0      0   0      0      0      0                              0
+2026-12-22T16:15:22.8198478Z   0      0   0      0   0      0      0      0                              0
+2026-12-22T16:15:22.8199208Z   0      0   0      0   0      0      0      0                              0
+2026-12-22T16:15:22.8200323Z 
+2026-12-22T16:15:22.8615360Z   0      0   0      0   0      0      0      0                              0
+2026-12-22T16:15:22.8616172Z 100  3.78M 100  3.78M   0      0 24.22M      0                              0
+2026-12-22T16:15:22.8617024Z 100  3.78M 100  3.78M   0      0 24.21M      0                              0
+2026-12-22T16:15:22.8617830Z 100  3.78M 100  3.78M   0      0 24.20M      0                              0
+2026-12-22T16:15:22.9123674Z Preparing to install into /home/runner/.local/share/helm/plugins/helm-values-schema-json.git
+2026-12-22T16:15:22.9212394Z helm-values-schema-json installed into /home/runner/.local/share/helm/plugins/helm-values-schema-json.git
+2026-12-22T16:15:22.9236609Z Usage:
+2026-12-22T16:15:22.9237084Z   helm schema [flags]
+2026-12-22T16:15:22.9237494Z   helm schema [command]
+2026-12-22T16:15:22.9237749Z 
+2026-12-22T16:15:22.9237888Z Examples:
+2026-12-22T16:15:22.9238319Z   # Reads values.yaml and outputs to values.schema.json
+2026-12-22T16:15:22.9238859Z   helm schema
+2026-12-22T16:15:22.9239057Z 
+2026-12-22T16:15:22.9239401Z   # Reads from other-values.yaml (only) and outputs to values.schema.json
+2026-12-22T16:15:22.9240076Z   helm schema -f other-values.yaml
+2026-12-22T16:15:22.9240384Z 
+2026-12-22T16:15:22.9240728Z   # Reads from multiple files, either comma-separated or use flag multiple times
+2026-12-22T16:15:22.9241180Z   helm schema -f values_1.yaml,values_2.yaml
+2026-12-22T16:15:22.9241522Z   helm schema -f values_1.yaml -f values_2.yaml
+2026-12-22T16:15:22.9241745Z 
+2026-12-22T16:15:22.9241907Z   # Bundle schemas mentioned by one of these comment formats:
+2026-12-22T16:15:22.9242349Z   #   myField: {} # @schema $ref: file://some/file/relative/to/values/file
+2026-12-22T16:15:22.9243042Z   #   myField: {} # @schema $ref: some/file/relative/to/values/file
+2026-12-22T16:15:22.9243467Z   #   myField: {} # @schema $ref: https://example.com/schema.json
+2026-12-22T16:15:22.9243814Z   helm schema --bundle
+2026-12-22T16:15:22.9243964Z 
+2026-12-22T16:15:22.9244075Z   # Use descriptions from helm-docs
+2026-12-22T16:15:22.9244363Z   # https://github.com/norwoodj/helm-docs
+2026-12-22T16:15:22.9244896Z   helm schema --use-helm-docs
+2026-12-22T16:15:22.9245082Z 
+2026-12-22T16:15:22.9245175Z Available Commands:
+2026-12-22T16:15:22.9245537Z   bundle      Bundle referenced ($ref) subschemas of a JSON schema file into $defs
+2026-12-22T16:15:22.9246058Z   completion  Generate the autocompletion script for the specified shell
+2026-12-22T16:15:22.9246497Z   help        Help about any command
+2026-12-22T16:15:22.9246822Z   lint        Lint the config file and its input values files
+2026-12-22T16:15:22.9247166Z   version     version for helm schema
+2026-12-22T16:15:22.9247339Z 
+2026-12-22T16:15:22.9247435Z Flags:
+2026-12-22T16:15:22.9247804Z       --bundle                              Bundle referenced ($ref) subschemas into a single file inside $defs
+2026-12-22T16:15:22.9248741Z       --bundle-cache-min string             Minimum cache duration for downloaded schemas, e.g. 24h or 30m. Raises short server Cache-Control max-age values; empty follows the server
+2026-12-22T16:15:22.9250560Z       --bundle-root string                  Root directory to allow local referenced files to be loaded from (default current working directory)
+2026-12-22T16:15:22.9251862Z       --bundle-without-id                   Bundle without using $id to reference bundled schemas, which improves compatibility with e.g the VS Code JSON extension
+2026-12-22T16:15:22.9252659Z       --config string                       Config file for setting defaults. (default ".schema.yaml")
+2026-12-22T16:15:22.9253190Z       --draft int                           Draft version (4, 6, 7, 2019, or 2020) (default 2020)
+2026-12-22T16:15:22.9253634Z   -h, --help                                help for helm schema
+2026-12-22T16:15:22.9254263Z       --indent int                          Indentation spaces (even number) (default 4)
+2026-12-22T16:15:22.9256269Z       --k8s-schema-url string               URL template used in $ref: $k8s/... alias (default "https://raw.githubusercontent.com/yannh/kubernetes-json-schema/master/{{ .K8sSchemaVersion }}/")
+2026-12-22T16:15:22.9257929Z       --k8s-schema-version string           Version used in the --k8s-schema-url template for $ref: $k8s/... alias
+2026-12-22T16:15:22.9259439Z       --no-additional-properties            Default additionalProperties to false for all objects in the schema, or unevaluatedProperties where properties also come from a $ref or allOf
+2026-12-22T16:15:22.9260993Z       --no-default-global                   Disable automatic injection of 'global' property when schema root does not allow it
+2026-12-22T16:15:22.9262016Z   -o, --output string                       Output file path (default "values.schema.json")
+2026-12-22T16:15:22.9262841Z       --schema-root.additional-properties   Allow additional properties
+2026-12-22T16:15:22.9263572Z       --schema-root.description string      JSON schema description
+2026-12-22T16:15:22.9264214Z       --schema-root.id string               JSON schema ID
+2026-12-22T16:15:22.9265329Z       --schema-root.ref string              JSON schema URI reference. Relative to current working directory when using "-bundle true".
+2026-12-22T16:15:22.9266403Z       --schema-root.title string            JSON schema title
+2026-12-22T16:15:22.9267279Z       --use-helm-docs                       Read description from https://github.com/norwoodj/helm-docs comments
+2026-12-22T16:15:22.9268606Z   -f, --values strings                      One or more YAML files as inputs. Use comma-separated list or supply flag multiple times (default [values.yaml])
+2026-12-22T16:15:22.9269708Z   -v, --version                             version for helm schema
+2026-12-22T16:15:22.9270117Z 
+2026-12-22T16:15:22.9270661Z Use "helm schema [command] --help" for more information about a command.
+2026-12-22T16:15:22.9271315Z Installed plugin: schema
+2026-12-22T16:15:22.9310286Z ##[group]Run ct lint --config .github/linters/ct.yaml
+2026-12-22T16:15:22.9310713Z [36;1mct lint --config .github/linters/ct.yaml[0m
+2026-12-22T16:15:22.9348399Z shell: /usr/bin/bash -e {0}
+2026-12-22T16:15:22.9348667Z env:
+2026-12-22T16:15:22.9348952Z   pythonLocation: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-22T16:15:22.9349422Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib/pkgconfig
+2026-12-22T16:15:22.9349878Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-22T16:15:22.9350273Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-22T16:15:22.9350671Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.13.18/x64
+2026-12-22T16:15:22.9351068Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.13.18/x64/lib
+2026-12-22T16:15:22.9351484Z   UV_PYTHON_INSTALL_DIR: /home/runner/work/_temp/uv-python-dir
+2026-12-22T16:15:22.9351875Z   UV_CACHE_DIR: /home/runner/work/_temp/setup-uv-cache
+2026-12-22T16:15:22.9352270Z   CT_CONFIG_DIR: /opt/hostedtoolcache/ct/3.15.0/amd64/etc
+2026-12-22T16:15:22.9352635Z   VIRTUAL_ENV: /opt/hostedtoolcache/ct/3.15.0/amd64/venv
+2026-12-22T16:15:22.9352945Z ##[endgroup]
+2026-12-22T16:15:22.9448143Z Linting charts...
+2026-12-22T16:15:23.0082572Z ##[group]Charts to be processed
+2026-12-22T16:15:23.0083185Z  loki => (version: "22.6.1", path: "charts/loki")
+2026-12-22T16:15:23.0084019Z ##[endgroup]
+2026-12-22T16:15:23.4542798Z "grafana" has been added to your repositories
+2026-12-22T16:15:23.5475392Z "minio" has been added to your repositories
+2026-12-22T16:15:24.2938363Z "prometheus-community" has been added to your repositories
+2026-12-22T16:15:24.3865966Z Hang tight while we grab the latest from your chart repositories...
+2026-12-22T16:15:24.4112955Z ...Successfully got an update from the "minio" chart repository
+2026-12-22T16:15:24.9563408Z ...Successfully got an update from the "grafana" chart repository
+2026-12-22T16:15:25.1524312Z ...Successfully got an update from the "prometheus-community" chart repository
+2026-12-22T16:15:25.1535582Z Update Complete. ⎈Happy Helming!⎈
+2026-12-22T16:15:26.2996541Z Saving 1 charts
+2026-12-22T16:15:26.2997936Z Downloading rollout-operator from repo oci://ghcr.io/grafana/helm-charts
+2026-12-22T16:15:27.5742472Z Pulled: ghcr.io/grafana/helm-charts/rollout-operator:0.57.0
+2026-12-22T16:15:27.5743319Z Digest: sha256:00000000000000000000000000000000
+2026-12-22T16:15:27.5752724Z Deleting outdated charts
+2026-12-22T16:15:27.5825003Z Linting chart "loki => (version: \"22.6.1\", path: \"charts/loki\")"
+2026-12-22T16:15:27.5825936Z Checking chart "loki => (version: \"22.6.1\", path: \"charts/loki\")" for a version bump...
+2026-12-22T16:15:27.5866710Z Old chart version: 22.6.0
+2026-12-22T16:15:27.5867158Z New chart version: 22.6.1
+2026-12-22T16:15:27.5867551Z Chart version ok.
+2026-12-22T16:15:28.0610207Z Validating charts/loki/Chart.yaml...
+2026-12-22T16:15:28.0611211Z Validation success! 👍
+2026-12-22T16:15:34.2616214Z Collecting PyYAML==6.0.5 (from -r requirements.txt (line 1))
+2026-12-22T16:15:34.2872488Z   Downloading pyyaml-6.0.5-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.3 kB)
+2026-12-22T16:15:34.3066926Z Collecting requests==2.34.2 (from -r requirements.txt (line 2))
+2026-12-22T16:15:34.3101620Z   Downloading requests-2.34.2-py3-none-any.whl.metadata (4.8 kB)
+2026-12-22T16:15:34.3258430Z Collecting jsonnet==0.22.0 (from -r requirements.txt (line 3))
+2026-12-22T16:15:34.3300994Z   Downloading jsonnet-0.22.0-cp38-abi3-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl.metadata (4.0 kB)
+2026-12-22T16:15:34.4545487Z Collecting charset_normalizer<4,>=2 (from requests==2.34.2->-r requirements.txt (line 2))
+2026-12-22T16:15:34.4583004Z   Downloading charset_normalizer-3.5.3-cp313-cp313-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (43 kB)
+2026-12-22T16:15:34.4764992Z Collecting idna<4,>=2.5 (from requests==2.34.2->-r requirements.txt (line 2))
+2026-12-22T16:15:34.4799430Z   Downloading idna-3.22-py3-none-any.whl.metadata (7.2 kB)
+2026-12-22T16:15:34.5009122Z Collecting urllib3<3,>=1.26 (from requests==2.34.2->-r requirements.txt (line 2))
+2026-12-22T16:15:34.5044427Z   Downloading urllib3-2.8.1-py3-none-any.whl.metadata (6.9 kB)
+2026-12-22T16:15:34.5209778Z Collecting certifi>=2023.5.7 (from requests==2.34.2->-r requirements.txt (line 2))
+2026-12-22T16:15:34.5243657Z   Downloading certifi-2026.11.20-py3-none-any.whl.metadata (2.5 kB)
+2026-12-22T16:15:34.5333670Z Downloading pyyaml-6.0.5-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (839 kB)
+2026-12-22T16:15:34.5410898Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 839.5/839.5 kB 138.0 MB/s  0:00:00
+2026-12-22T16:15:34.5444985Z Downloading requests-2.34.2-py3-none-any.whl (73 kB)
+2026-12-22T16:15:34.5499469Z Downloading jsonnet-0.22.0-cp38-abi3-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl (6.7 MB)
+2026-12-22T16:15:34.5715111Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 6.7/6.7 MB 337.4 MB/s  0:00:00
+2026-12-22T16:15:34.5752880Z Downloading charset_normalizer-3.5.3-cp313-cp313-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (256 kB)
+2026-12-22T16:15:34.5810767Z Downloading idna-3.22-py3-none-any.whl (70 kB)
+2026-12-22T16:15:34.5868551Z Downloading urllib3-2.8.1-py3-none-any.whl (137 kB)
+2026-12-22T16:15:34.5922079Z Downloading certifi-2026.11.20-py3-none-any.whl (127 kB)
+2026-12-22T16:15:34.6429113Z Installing collected packages: jsonnet, urllib3, PyYAML, idna, charset_normalizer, certifi, requests
+2026-12-22T16:15:35.0069550Z 
+2026-12-22T16:15:35.0086088Z Successfully installed PyYAML-6.0.5 certifi-2026.11.20 charset_normalizer-3.5.3 idna-3.22 jsonnet-0.22.0 requests-2.34.2 urllib3-2.8.1
+2026-12-22T16:15:35.8695490Z go: downloading github.com/jsonnet-bundler/jsonnet-bundler v0.6.1
+2026-12-22T16:15:36.2871908Z go: github.com/jsonnet-bundler/jsonnet-bundler@v0.6.1 requires go >= 1.27.0; switching to go1.27.5
+2026-12-22T16:15:36.2873567Z go: downloading go1.27.5 (linux/amd64)
+2026-12-22T16:15:40.1835723Z go: downloading github.com/fatih/color v1.13.0
+2026-12-22T16:15:40.1836500Z go: downloading github.com/pkg/errors v0.9.1
+2026-12-22T16:15:40.1837353Z go: downloading gopkg.in/alecthomas/kingpin.v2 v2.2.6
+2026-12-22T16:15:40.1951139Z go: downloading github.com/elliotchance/orderedmap/v2 v2.2.0
+2026-12-22T16:15:40.2511909Z go: downloading github.com/mattn/go-colorable v0.1.12
+2026-12-22T16:15:40.2512673Z go: downloading github.com/mattn/go-isatty v0.0.14
+2026-12-22T16:15:40.2539169Z go: downloading github.com/alecthomas/template v0.0.0-20190718012654-fb15b899a751
+2026-12-22T16:15:40.2556392Z go: downloading github.com/alecthomas/units v0.0.0-20211218093645-b94a6e3cc137
+2026-12-22T16:15:40.3009258Z go: downloading golang.org/x/sys v0.0.0-20220615213510-4f61da869c0c
+2026-12-22T16:16:08.0872798Z GET https://github.com/grafana/grafonnet-lib/archive/a1d61cce1da59c71409b99b5c7568511fec661ea.tar.gz 200
+2026-12-22T16:16:08.4045491Z GET https://github.com/grafana/jsonnet-libs/archive/1d31bb1b58a2a2a3ffb2296cd5aa4d5e4ae5576b.tar.gz 200
+2026-12-22T16:16:09.0114003Z GET https://github.com/grafana/jsonnet-libs/archive/1d31bb1b58a2a2a3ffb2296cd5aa4d5e4ae5576b.tar.gz 200
+2026-12-22T16:16:09.8652379Z GET https://github.com/grafana/mimir/archive/61dd68b7397e197ff6bb81251737ead633fd42b9.tar.gz 200
+2026-12-22T16:16:15.3914433Z GET https://github.com/prometheus-operator/kube-prometheus/archive/74f4e0cda3f3c2a4e8a1ab7d9bdbee019a47c851.tar.gz 200
+2026-12-22T16:16:33.3831308Z Finished
+2026-12-22T16:16:33.3831815Z Clone https://github.com/grafana/loki.git
+2026-12-22T16:16:33.3832388Z Generating rules from _mixin.jsonnet
+2026-12-22T16:16:33.3832818Z Running jsonnet-bundler, because jsonnetfile.json exists
+2026-12-22T16:16:33.3833356Z Generated ../templates/monitoring/dashboards/loki-bloom-build.yaml
+2026-12-22T16:16:33.3833930Z Generated ../templates/monitoring/dashboards/loki-bloom-gateway.yaml
+2026-12-22T16:16:33.3834511Z Generated ../templates/monitoring/dashboards/loki-chunks.yaml
+2026-12-22T16:16:33.3835627Z Generated ../templates/monitoring/dashboards/loki-deletion.yaml
+2026-12-22T16:16:33.3836150Z Generated ../templates/monitoring/dashboards/loki-logs.yaml
+2026-12-22T16:16:33.3836732Z Generated ../templates/monitoring/dashboards/loki-mixin-recording-rules.yaml
+2026-12-22T16:16:33.3837346Z Generated ../templates/monitoring/dashboards/loki-operational.yaml
+2026-12-22T16:16:33.3837914Z Generated ../templates/monitoring/dashboards/loki-reads-resources.yaml
+2026-12-22T16:16:33.3838459Z Generated ../templates/monitoring/dashboards/loki-reads.yaml
+2026-12-22T16:16:33.3838971Z Generated ../templates/monitoring/dashboards/loki-retention.yaml
+2026-12-22T16:16:33.3839569Z Generated ../templates/monitoring/dashboards/loki-thanos-object-storage.yaml
+2026-12-22T16:16:33.3840193Z Generated ../templates/monitoring/dashboards/loki-writes-resources.yaml
+2026-12-22T16:16:33.3840746Z Generated ../templates/monitoring/dashboards/loki-writes.yaml
+2026-12-22T16:16:34.1534289Z Loading https://raw.githubusercontent.com/yannh/kubernetes-json-schema/refs/heads/master/v1.36.1/_definitions.json
+2026-12-22T16:16:34.1535583Z => cached 1479KB in 275ms (expires in 5m0s)
+2026-12-22T16:16:34.1535981Z JSON schema successfully generated
+2026-12-22T16:16:34.3097841Z 
+2026-12-22T16:16:34.3098344Z ### Chart [ loki ] charts/loki
+2026-12-22T16:16:34.3098726Z 
+2026-12-22T16:16:34.8226340Z  PASS  RustFS CI storage schemas	charts/loki/tests/ci_storage_schema_test.yaml
+2026-12-22T16:16:35.1547972Z  PASS  config object	charts/loki/tests/config_object_test.yaml
+2026-12-22T16:16:35.2370096Z  PASS  Ingress (direct) Loki UI	charts/loki/tests/ingress_ui_test.yaml
+2026-12-22T16:16:35.8039051Z  PASS  ListenerSet	charts/loki/tests/listenerset_test.yaml
+2026-12-22T16:16:37.3836049Z  PASS  logline index in queries	charts/loki/tests/logline_query_test.yaml
+2026-12-22T16:16:37.9025053Z  PASS  memberlist seed nodes	charts/loki/tests/memberlist_seed_test.yaml
+2026-12-22T16:16:38.1005115Z  PASS  memcached revisionHistoryLimit	charts/loki/tests/memcached_revision_history_limit_test.yaml
+2026-12-22T16:16:39.1369149Z  PASS  networkpolicy	charts/loki/tests/networkpolicy_test.yaml
+2026-12-22T16:16:40.0620787Z  PASS  Loki NOTES	charts/loki/tests/notes_test.yaml
+2026-12-22T16:16:40.8480427Z  PASS  rolebinding	charts/loki/tests/rolebinding_test.yaml
+2026-12-22T16:16:42.5266585Z  PASS  HTTPRoute (direct)	charts/loki/tests/route_test.yaml
+2026-12-22T16:16:43.9238281Z  PASS  rules sidecar RBAC follows the sidecar scope and resource setting	charts/loki/tests/rules_sidecar_rbac_test.yaml
+2026-12-22T16:16:44.2279909Z  PASS  values schema	charts/loki/tests/values_schema_test.yaml
+2026-12-22T16:16:45.5790063Z  PASS  Compactor workload tests	charts/loki/tests/workload.yaml
+2026-12-22T16:16:46.1754900Z  PASS  workload extra and init containers	charts/loki/tests/workload_extra_containers_test.yaml
+2026-12-22T16:16:46.8452601Z  PASS  Go runtime settings (GOMEMLIMIT / GOGC) injection	charts/loki/tests/workload_go_settings_test.yaml
+2026-12-22T16:16:47.1528313Z  PASS  distributor and querier maxSurge accepts percentages	charts/loki/tests/workload_maxsurge_test.yaml
+2026-12-22T16:16:48.0648367Z  PASS  workload pod settings	charts/loki/tests/workload_pod_settings_test.yaml
+2026-12-22T16:16:48.5373177Z  PASS  workload replicas	charts/loki/tests/workload_replicas_test.yaml
+2026-12-22T16:16:48.7226533Z  PASS  backend hpa	charts/loki/tests/backend/hpa_test.yaml
+2026-12-22T16:16:48.9760889Z  PASS  backend KEDA ScaledObject	charts/loki/tests/backend/keda_scaledobject_test.yaml
+2026-12-22T16:16:49.6896721Z  PASS  backend service account	charts/loki/tests/backend/serviceaccount_test.yaml
+2026-12-22T16:16:49.8901004Z  PASS  backend sidecar securityContext	charts/loki/tests/backend/sidecar_securitycontext_test.yaml
+2026-12-22T16:16:50.4981313Z  PASS  backend sidecar	charts/loki/tests/backend/sidecar_test.yaml
+2026-12-22T16:16:52.1819489Z  PASS  backend workload	charts/loki/tests/backend/statefulset_test.yaml
+2026-12-22T16:16:52.6379137Z  PASS  loki canary annotations	charts/loki/tests/canary/annotations_test.yaml
+2026-12-22T16:16:52.8181132Z  PASS  canary Kubernetes ServiceAccount bearer token authentication	charts/loki/tests/canary/bearer_token_test.yaml
+2026-12-22T16:16:53.2361159Z  PASS  canary helm test hook	charts/loki/tests/canary/helm_test_test.yaml
+2026-12-22T16:16:54.6858166Z  PASS  canary image	charts/loki/tests/canary/image_test.yaml
+2026-12-22T16:16:54.9462223Z  PASS  canary liveness probe	charts/loki/tests/canary/liveness_probe_test.yaml
+2026-12-22T16:16:55.3399535Z  PASS  canary securityContext	charts/loki/tests/canary/securitycontext_test.yaml
+2026-12-22T16:16:56.2353687Z  PASS  loki canary service account and image	charts/loki/tests/canary/serviceaccount_test.yaml
+2026-12-22T16:16:57.6757045Z  PASS  chunks-cache memcached image	charts/loki/tests/chunks-cache/image_test.yaml
+2026-12-22T16:16:58.7995179Z  PASS  compactor StatefulSet recreate job	charts/loki/tests/compactor/recreate_test.yaml
+2026-12-22T16:16:59.3797332Z  PASS  compactor service account	charts/loki/tests/compactor/serviceaccount_test.yaml
+2026-12-22T16:17:00.4314063Z  PASS  dataobj builder	charts/loki/tests/dataobj-builder/workload_test.yaml
+2026-12-22T16:17:01.4164224Z  PASS  dataobj compaction planner	charts/loki/tests/dataobj-compaction-planner/workload_test.yaml
+2026-12-22T16:17:02.4029839Z  PASS  dataobj compaction worker	charts/loki/tests/dataobj-compaction-worker/workload_test.yaml
+2026-12-22T16:17:03.0479959Z  PASS  zone aware migration excludeDefaultZone	charts/loki/tests/distributor/exclude_default_zone_test.yaml
+2026-12-22T16:17:03.3538447Z  PASS  distributor KEDA ScaledObject	charts/loki/tests/distributor/keda_scaledobject_test.yaml
+2026-12-22T16:17:03.8160786Z  PASS  distributor pod labels	charts/loki/tests/distributor/pod_labels_test.yaml
+2026-12-22T16:17:04.1046533Z  PASS  distributor graceful drain	charts/loki/tests/distributor/shutdown_delay_test.yaml
+2026-12-22T16:17:07.3355036Z  PASS  gateway admin and operational routes	charts/loki/tests/gateway/admin_test.yaml
+2026-12-22T16:17:12.9341097Z  FAIL  gateway Envoy implementation	charts/loki/tests/gateway/envoy_test.yaml
+2026-12-22T16:17:12.9342562Z 	- authenticates remote JWKS requests with the gateway ServiceAccount token by default
+2026-12-22T16:17:12.9343407Z 
+2026-12-22T16:17:12.9343817Z 		- asserts[1] `matchRegex` fail
+2026-12-22T16:17:12.9344484Z 			Template:	loki/templates/gateway/configmap.yaml
+2026-12-22T16:17:12.9345522Z 			DocumentIndex:	0
+2026-12-22T16:17:12.9345985Z 			ValuesIndex:	0
+2026-12-22T16:17:12.9346604Z 			Path:	data["envoy.yaml"]
+2026-12-22T16:17:12.9347073Z 			Expected to match:
+2026-12-22T16:17:12.9348128Z 				remote_jwks:[\s\S]*uri: "https://kubernetes.default.svc.cluster.local./openid/v1/jwks"[\s\S]*cluster: jwt_jwks_credential_injector
+2026-12-22T16:17:12.9349245Z 			Actual:
+2026-12-22T16:17:12.9349870Z 				# SDS requires a node identity even when the secret is read from a local file.
+2026-12-22T16:17:12.9350623Z 				node:
+2026-12-22T16:17:12.9351043Z 				  id: RELEASE-NAME-loki-gateway
+2026-12-22T16:17:12.9351598Z 				  cluster: RELEASE-NAME-loki-gateway
+2026-12-22T16:17:12.9352260Z 				overload_manager:
+2026-12-22T16:17:12.9352698Z 				  resource_monitors:
+2026-12-22T16:17:12.9353322Z 				    - name: envoy.resource_monitors.global_downstream_max_connections
+2026-12-22T16:17:12.9354038Z 				      typed_config:
+2026-12-22T16:17:12.9355210Z 				        "@type": type.googleapis.com/envoy.extensions.resource_monitors.downstream_connections.v3.DownstreamConnectionsConfig
+2026-12-22T16:17:12.9356626Z 				        # Envoy recommends an effectively unlimited value to suppress the no-limit startup warning.
+2026-12-22T16:17:12.9357582Z 				        max_active_downstream_connections: 2000000000
+2026-12-22T16:17:12.9358119Z 				static_resources:
+2026-12-22T16:17:12.9358493Z 				  listeners:
+2026-12-22T16:17:12.9358847Z 				    - name: loki
+2026-12-22T16:17:12.9359202Z 				      address:
+2026-12-22T16:17:12.9359569Z 				        socket_address:
+2026-12-22T16:17:12.9360012Z 				          address: "::"
+2026-12-22T16:17:12.9360399Z 				          port_value: 8080
+2026-12-22T16:17:12.9361090Z 				          ipv4_compat: true
+2026-12-22T16:17:12.9361362Z 				      socket_options:
+2026-12-22T16:17:12.9361646Z 				        - description: Enable TCP keep-alive
+2026-12-22T16:17:12.9361939Z 				          level: 1
+2026-12-22T16:17:12.9362153Z 				          name: 9
+2026-12-22T16:17:12.9362384Z 				          int_value: 1
+2026-12-22T16:17:12.9362622Z 				          state: STATE_PREBIND
+2026-12-22T16:17:12.9362886Z 				      filter_chains:
+2026-12-22T16:17:12.9363110Z 				        - filters:
+2026-12-22T16:17:12.9363409Z 				            - name: envoy.filters.network.http_connection_manager
+2026-12-22T16:17:12.9363780Z 				              typed_config:
+2026-12-22T16:17:12.9364354Z 				                "@type": type.googleapis.com/envoy.extensions.filters.network.http_connection_manager.v3.HttpConnectionManager
+2026-12-22T16:17:12.9365180Z 				                stat_prefix: loki_gateway
+2026-12-22T16:17:12.9365484Z 				                codec_type: AUTO
+2026-12-22T16:17:12.9365766Z 				                stream_idle_timeout: 600s
+2026-12-22T16:17:12.9366063Z 				                use_remote_address: true
+2026-12-22T16:17:12.9366345Z 				                normalize_path: true
+2026-12-22T16:17:12.9366622Z 				                merge_slashes: true
+2026-12-22T16:17:12.9366943Z 				                path_with_escaped_slashes_action: KEEP_UNCHANGED
+2026-12-22T16:17:12.9367280Z 				                upgrade_configs:
+2026-12-22T16:17:12.9367558Z 				                  - upgrade_type: websocket
+2026-12-22T16:17:12.9367841Z 				                access_log:
+2026-12-22T16:17:12.9368116Z 				                  - name: envoy.access_loggers.stdout
+2026-12-22T16:17:12.9368415Z 				                    filter:
+2026-12-22T16:17:12.9368661Z 				                      header_filter:
+2026-12-22T16:17:12.9368924Z 				                        header:
+2026-12-22T16:17:12.9369176Z 				                          name: ":path"
+2026-12-22T16:17:12.9369643Z 				                          string_match:
+2026-12-22T16:17:12.9369906Z 				                            safe_regex:
+2026-12-22T16:17:12.9370198Z 				                              regex: ^/livez(?:\?.*)?$
+2026-12-22T16:17:12.9370502Z 				                          invert_match: true
+2026-12-22T16:17:12.9370796Z 				                    typed_config:
+2026-12-22T16:17:12.9371252Z 				                      "@type": type.googleapis.com/envoy.extensions.access_loggers.stream.v3.StdoutAccessLog
+2026-12-22T16:17:12.9371726Z 				                      log_format:
+2026-12-22T16:17:12.9372005Z 				                        text_format_source:
+2026-12-22T16:17:12.9372963Z 				                          inline_string: "[%START_TIME%] \"%REQ(:METHOD)% %REQ(X-ENVOY-ORIGINAL-PATH?:PATH)% %PROTOCOL%\" %RESPONSE_CODE% %RESPONSE_FLAGS% %BYTES_RECEIVED% %BYTES_SENT% %DURATION% %UPSTREAM_HOST% \"%REQ(USER-AGENT)%\" \"%REQ(X-FORWARDED-FOR)%\"\n"
+2026-12-22T16:17:12.9373912Z 				                route_config:
+2026-12-22T16:17:12.9374179Z 				                  name: loki_routes
+2026-12-22T16:17:12.9374472Z 				                  request_headers_to_remove:
+2026-12-22T16:17:12.9374954Z 				                    - authorization
+2026-12-22T16:17:12.9375239Z 				                  request_headers_to_add:
+2026-12-22T16:17:12.9375517Z 				                    - header:
+2026-12-22T16:17:12.9375782Z 				                        key: x-query-tags
+2026-12-22T16:17:12.9377275Z 				                        value: "%DYNAMIC_METADATA(loki.query_tags:base)%,user=%REQ(x-grafana-user)%,dashboard_id=%REQ(x-dashboard-uid)%,dashboard_title=%REQ(x-dashboard-title)%,panel_id=%REQ(x-panel-id)%,panel_title=%REQ(x-panel-title)%,source_rule_uid=%REQ(x-rule-uid)%,rule_name=%REQ(x-rule-name)%,rule_folder=%REQ(x-rule-folder)%,rule_version=%REQ(x-rule-version)%,rule_source=%REQ(x-rule-source)%,rule_type=%REQ(x-rule-type)%"
+2026-12-22T16:17:12.9378788Z 				                      append_action: OVERWRITE_IF_EXISTS_OR_ADD
+2026-12-22T16:17:12.9379141Z 				                  response_headers_to_remove:
+2026-12-22T16:17:12.9379437Z 				                    - server
+2026-12-22T16:17:12.9379881Z 				                  virtual_hosts:
+2026-12-22T16:17:12.9380154Z 				                    - name: loki
+2026-12-22T16:17:12.9380414Z 				                      domains: ["*"]
+2026-12-22T16:17:12.9380672Z 				                      routes:
+2026-12-22T16:17:12.9380920Z 				                        - match:
+2026-12-22T16:17:12.9381185Z 				                            path: /livez
+2026-12-22T16:17:12.9381469Z 				                          direct_response:
+2026-12-22T16:17:12.9381751Z 				                            status: 200
+2026-12-22T16:17:12.9382041Z 				                            body:
+2026-12-22T16:17:12.9382318Z 				                              inline_string: OK
+2026-12-22T16:17:12.9382632Z 				                          typed_per_filter_config:
+2026-12-22T16:17:12.9382960Z 				                            envoy.filters.http.jwt_authn:
+2026-12-22T16:17:12.9383503Z 				                              "@type": type.googleapis.com/envoy.extensions.filters.http.jwt_authn.v3.PerRouteConfig
+2026-12-22T16:17:12.9384015Z 				                              disabled: true
+2026-12-22T16:17:12.9407099Z 				                            metadata_namespace: loki.query_tags
+2026-12-22T16:17:12.9407435Z 				                            key: base
+2026-12-22T16:17:12.9407722Z 				                            type: STRING
+2026-12-22T16:17:12.9408024Z 				                            regex_value_rewrite:
+2026-12-22T16:17:12.9408317Z 				                              pattern:
+2026-12-22T16:17:12.9408600Z 				                                regex: ^$
+2026-12-22T16:17:12.9408895Z 				                              substitution: noop=
+2026-12-22T16:17:12.9409199Z 				                          on_header_missing:
+2026-12-22T16:17:12.9409522Z 				                            metadata_namespace: loki.query_tags
+2026-12-22T16:17:12.9409832Z 				                            key: base
+2026-12-22T16:17:12.9410100Z 				                            value: noop=
+2026-12-22T16:17:12.9410378Z 				                            type: STRING
+2026-12-22T16:17:12.9410646Z 				                          remove: false
+2026-12-22T16:17:12.9410952Z 				                  - name: envoy.filters.http.jwt_authn
+2026-12-22T16:17:12.9411261Z 				                    typed_config:
+2026-12-22T16:17:12.9411733Z 				                      "@type": type.googleapis.com/envoy.extensions.filters.http.jwt_authn.v3.JwtAuthentication
+2026-12-22T16:17:12.9412219Z 				                      providers:
+2026-12-22T16:17:12.9412481Z 				                        loki:
+2026-12-22T16:17:12.9412974Z 				                          issuer: "https://kubernetes.default.svc.cluster.local"
+2026-12-22T16:17:12.9413370Z 				                          audiences:
+2026-12-22T16:17:12.9413650Z 				                            - 'loki.NAMESPACE'
+2026-12-22T16:17:12.9413939Z 				                          from_headers:
+2026-12-22T16:17:12.9414225Z 				                            - name: Authorization
+2026-12-22T16:17:12.9414564Z 				                              value_prefix: "Bearer "
+2026-12-22T16:17:12.9415098Z 				                          remote_jwks:
+2026-12-22T16:17:12.9415381Z 				                            http_uri:
+2026-12-22T16:17:12.9415803Z 				                              uri: "https://kubernetes.default.svc.cluster.local../openid/v1/jwks"
+2026-12-22T16:17:12.9416273Z 				                              cluster: jwt_jwks_credential_injector
+2026-12-22T16:17:12.9416596Z 				                              timeout: 5s
+2026-12-22T16:17:12.9416892Z 				                            retry_policy:
+2026-12-22T16:17:12.9417174Z 				                              num_retries: 3
+2026-12-22T16:17:12.9417472Z 				                              retry_back_off:
+2026-12-22T16:17:12.9417773Z 				                                base_interval: 0.1s
+2026-12-22T16:17:12.9418083Z 				                                max_interval: 1s
+2026-12-22T16:17:12.9418380Z 				                            cache_duration: 300s
+2026-12-22T16:17:12.9418674Z 				                            async_fetch: {}
+2026-12-22T16:17:12.9418984Z 				                          payload_in_metadata: jwt_payload
+2026-12-22T16:17:12.9419288Z 				                      rules:
+2026-12-22T16:17:12.9419538Z 				                        - match:
+2026-12-22T16:17:12.9419805Z 				                            prefix: /
+2026-12-22T16:17:12.9420070Z 				                          requires:
+2026-12-22T16:17:12.9420337Z 				                            requires_any:
+2026-12-22T16:17:12.9420617Z 				                              requirements:
+2026-12-22T16:17:12.9421071Z 				                                - provider_name: loki
+2026-12-22T16:17:12.9421393Z 				                                - allow_missing: {}
+2026-12-22T16:17:12.9421721Z 				                  - name: envoy.filters.http.lua.tenant
+2026-12-22T16:17:12.9422033Z 				                    typed_config:
+2026-12-22T16:17:12.9422436Z 				                      "@type": type.googleapis.com/envoy.extensions.filters.http.lua.v3.Lua
+2026-12-22T16:17:12.9422861Z 				                      default_source_code:
+2026-12-22T16:17:12.9423154Z 				                        inline_string: |
+2026-12-22T16:17:12.9423444Z 				                          local jwt_tenants = {
+2026-12-22T16:17:12.9423750Z 				                                                      }
+2026-12-22T16:17:12.9424053Z 				                          local mtls_tenants = {
+2026-12-22T16:17:12.9424350Z 				                                                      }
+2026-12-22T16:17:12.9424854Z 				                          local basic_tenants = {
+2026-12-22T16:17:12.9425179Z 				                          }
+2026-12-22T16:17:12.9425414Z 				
+2026-12-22T16:17:12.9425651Z 				                          local function allow(headers, tenant)
+2026-12-22T16:17:12.9426015Z 				                            headers:replace("x-scope-orgid", tenant)
+2026-12-22T16:17:12.9426340Z 				                          end
+2026-12-22T16:17:12.9426580Z 				
+2026-12-22T16:17:12.9426813Z 				                          local function deny(handle, status, body)
+2026-12-22T16:17:12.9427277Z 				                            handle:respond({[":status"] = status, ["content-type"] = "text/plain"}, body)
+2026-12-22T16:17:12.9427698Z 				                          end
+2026-12-22T16:17:12.9427930Z 				
+2026-12-22T16:17:12.9428152Z 				                          function envoy_on_request(handle)
+2026-12-22T16:17:12.9428498Z 				                            local headers = handle:headers()
+2026-12-22T16:17:12.9428829Z 				                          end
+2026-12-22T16:17:12.9429067Z 				
+2026-12-22T16:17:12.9429296Z 				                          function envoy_on_response(handle) end
+2026-12-22T16:17:12.9429774Z 				                  - name: envoy.filters.http.router
+2026-12-22T16:17:12.9430088Z 				                    typed_config:
+2026-12-22T16:17:12.9430507Z 				                      "@type": type.googleapis.com/envoy.extensions.filters.http.router.v3.Router
+2026-12-22T16:17:12.9430962Z 				    - name: jwt_jwks_credential_injector
+2026-12-22T16:17:12.9431237Z 				      address:
+2026-12-22T16:17:12.9431453Z 				        socket_address:
+2026-12-22T16:17:12.9431691Z 				          address: 127.0.0.1
+2026-12-22T16:17:12.9431942Z 				          port_value: 9902
+2026-12-22T16:17:12.9432184Z 				      filter_chains:
+2026-12-22T16:17:12.9432411Z 				        - filters:
+2026-12-22T16:17:12.9432701Z 				            - name: envoy.filters.network.http_connection_manager
+2026-12-22T16:17:12.9433043Z 				              typed_config:
+2026-12-22T16:17:12.9433571Z 				                "@type": type.googleapis.com/envoy.extensions.filters.network.http_connection_manager.v3.HttpConnectionManager
+2026-12-22T16:17:12.9434176Z 				                stat_prefix: jwt_jwks_credential_injector
+2026-12-22T16:17:12.9434487Z 				                codec_type: AUTO
+2026-12-22T16:17:12.9434856Z 				                route_config:
+2026-12-22T16:17:12.9435139Z 				                  name: jwt_jwks_credential_injector
+2026-12-22T16:17:12.9435451Z 				                  virtual_hosts:
+2026-12-22T16:17:12.9435714Z 				                    - name: jwt_jwks
+2026-12-22T16:17:12.9435985Z 				                      domains: ["*"]
+2026-12-22T16:17:12.9436241Z 				                      routes:
+2026-12-22T16:17:12.9436484Z 				                        - match:
+2026-12-22T16:17:12.9436772Z 				                            path: "/openid/v1/jwks"
+2026-12-22T16:17:12.9437193Z 				                          route:
+2026-12-22T16:17:12.9437452Z 				                            cluster: jwt_jwks
+2026-12-22T16:17:12.9437743Z 				                            timeout: 5s
+2026-12-22T16:17:12.9438147Z 				                http_filters:
+2026-12-22T16:17:12.9438451Z 				                  - name: envoy.filters.http.credential_injector
+2026-12-22T16:17:12.9438784Z 				                    typed_config:
+2026-12-22T16:17:12.9439301Z 				                      "@type": type.googleapis.com/envoy.extensions.filters.http.credential_injector.v3.CredentialInjector
+2026-12-22T16:17:12.9439828Z 				                      overwrite: true
+2026-12-22T16:17:12.9440095Z 				                      credential:
+2026-12-22T16:17:12.9440410Z 				                        name: envoy.http.injected_credentials.generic
+2026-12-22T16:17:12.9440753Z 				                        typed_config:
+2026-12-22T16:17:12.9441236Z 				                          "@type": type.googleapis.com/envoy.extensions.http.injected_credentials.generic.v3.Generic
+2026-12-22T16:17:12.9441747Z 				                          header: Authorization
+2026-12-22T16:17:12.9442069Z 				                          header_value_prefix: "Bearer "
+2026-12-22T16:17:12.9442385Z 				                          credential:
+2026-12-22T16:17:12.9442681Z 				                            name: jwt_jwks_bearer_token
+2026-12-22T16:17:12.9442981Z 				                            sds_config:
+2026-12-22T16:17:12.9443274Z 				                              resource_api_version: V3
+2026-12-22T16:17:12.9443594Z 				                              path_config_source:
+2026-12-22T16:17:12.9443940Z 				                                path: /etc/envoy/jwks-credential-sds.yaml
+2026-12-22T16:17:12.9444309Z 				                  - name: envoy.filters.http.router
+2026-12-22T16:17:12.9444793Z 				                    typed_config:
+2026-12-22T16:17:12.9445284Z 				                      "@type": type.googleapis.com/envoy.extensions.filters.http.router.v3.Router
+2026-12-22T16:17:12.9445715Z 				  clusters:
+2026-12-22T16:17:12.9445928Z 				  - name: distributor
+2026-12-22T16:17:12.9446166Z 				    type: STRICT_DNS
+2026-12-22T16:17:12.9446404Z 				    connect_timeout: 5s
+2026-12-22T16:17:12.9446654Z 				    dns_lookup_family: AUTO
+2026-12-22T16:17:12.9446903Z 				    load_assignment:
+2026-12-22T16:17:12.9447269Z 				      cluster_name: distributor
+2026-12-22T16:17:12.9447542Z 				      endpoints:
+2026-12-22T16:17:12.9447764Z 				        - lb_endpoints:
+2026-12-22T16:17:12.9448000Z 				            - endpoint:
+2026-12-22T16:17:12.9448229Z 				                address:
+2026-12-22T16:17:12.9448479Z 				                  socket_address:
+2026-12-22T16:17:12.9448845Z 				                    address: "RELEASE-NAME-loki.NAMESPACE.svc.cluster.local."
+2026-12-22T16:17:12.9449230Z 				                    port_value: 3100
+2026-12-22T16:17:12.9449510Z 				    upstream_connection_options:
+2026-12-22T16:17:12.9449781Z 				      tcp_keepalive: {}
+2026-12-22T16:17:12.9450033Z 				    typed_extension_protocol_options:
+2026-12-22T16:17:12.9450401Z 				      envoy.extensions.upstreams.http.v3.HttpProtocolOptions:
+2026-12-22T16:17:12.9450946Z 				        "@type": type.googleapis.com/envoy.extensions.upstreams.http.v3.HttpProtocolOptions
+2026-12-22T16:17:12.9451427Z 				        common_http_protocol_options:
+2026-12-22T16:17:12.9451704Z 				          idle_timeout: 600s
+2026-12-22T16:17:12.9451962Z 				        explicit_http_config:
+2026-12-22T16:17:12.9452220Z 				          http2_protocol_options: {}
+2026-12-22T16:17:12.9452488Z 				  - name: ruler
+2026-12-22T16:17:12.9452705Z 				    type: STRICT_DNS
+2026-12-22T16:17:12.9452934Z 				    connect_timeout: 5s
+2026-12-22T16:17:12.9453175Z 				    dns_lookup_family: AUTO
+2026-12-22T16:17:12.9453419Z 				    load_assignment:
+2026-12-22T16:17:12.9453653Z 				      cluster_name: ruler
+2026-12-22T16:17:12.9453886Z 				      endpoints:
+2026-12-22T16:17:12.9454105Z 				        - lb_endpoints:
+2026-12-22T16:17:12.9454336Z 				            - endpoint:
+2026-12-22T16:17:12.9454565Z 				                address:
+2026-12-22T16:17:12.9454915Z 				                  socket_address:
+2026-12-22T16:17:12.9455274Z 				                    address: "RELEASE-NAME-loki.NAMESPACE.svc.cluster.local."
+2026-12-22T16:17:12.9455790Z 				                    port_value: 3100
+2026-12-22T16:17:12.9456076Z 				    upstream_connection_options:
+2026-12-22T16:17:12.9456341Z 				      tcp_keepalive: {}
+2026-12-22T16:17:12.9456588Z 				    typed_extension_protocol_options:
+2026-12-22T16:17:12.9456955Z 				      envoy.extensions.upstreams.http.v3.HttpProtocolOptions:
+2026-12-22T16:17:12.9457504Z 				        "@type": type.googleapis.com/envoy.extensions.upstreams.http.v3.HttpProtocolOptions
+2026-12-22T16:17:12.9457970Z 				        common_http_protocol_options:
+2026-12-22T16:17:12.9458251Z 				          idle_timeout: 600s
+2026-12-22T16:17:12.9458504Z 				        explicit_http_config:
+2026-12-22T16:17:12.9458773Z 				          http2_protocol_options: {}
+2026-12-22T16:17:12.9459042Z 				  - name: compactor
+2026-12-22T16:17:12.9459274Z 				    type: STRICT_DNS
+2026-12-22T16:17:12.9459510Z 				    connect_timeout: 5s
+2026-12-22T16:17:12.9459775Z 				    dns_lookup_family: AUTO
+2026-12-22T16:17:12.9460028Z 				    load_assignment:
+2026-12-22T16:17:12.9460291Z 				      cluster_name: compactor
+2026-12-22T16:17:12.9460565Z 				      endpoints:
+2026-12-22T16:17:12.9460787Z 				        - lb_endpoints:
+2026-12-22T16:17:12.9461032Z 				            - endpoint:
+2026-12-22T16:17:12.9461260Z 				                address:
+2026-12-22T16:17:12.9461505Z 				                  socket_address:
+2026-12-22T16:17:12.9461874Z 				                    address: "RELEASE-NAME-loki.NAMESPACE.svc.cluster.local."
+2026-12-22T16:17:12.9462269Z 				                    port_value: 3100
+2026-12-22T16:17:12.9462550Z 				    upstream_connection_options:
+2026-12-22T16:17:12.9462816Z 				      tcp_keepalive: {}
+2026-12-22T16:17:12.9463064Z 				    typed_extension_protocol_options:
+2026-12-22T16:17:12.9463441Z 				      envoy.extensions.upstreams.http.v3.HttpProtocolOptions:
+2026-12-22T16:17:12.9463987Z 				        "@type": type.googleapis.com/envoy.extensions.upstreams.http.v3.HttpProtocolOptions
+2026-12-22T16:17:12.9464457Z 				        common_http_protocol_options:
+2026-12-22T16:17:12.9464971Z 				          idle_timeout: 600s
+2026-12-22T16:17:12.9465232Z 				        explicit_http_config:
+2026-12-22T16:17:12.9465625Z 				          http2_protocol_options: {}
+2026-12-22T16:17:12.9465904Z 				  - name: query_frontend
+2026-12-22T16:17:12.9466142Z 				    type: STRICT_DNS
+2026-12-22T16:17:12.9466376Z 				    connect_timeout: 5s
+2026-12-22T16:17:12.9466613Z 				    dns_lookup_family: AUTO
+2026-12-22T16:17:12.9466855Z 				    load_assignment:
+2026-12-22T16:17:12.9467091Z 				      cluster_name: query_frontend
+2026-12-22T16:17:12.9467354Z 				      endpoints:
+2026-12-22T16:17:12.9467570Z 				        - lb_endpoints:
+2026-12-22T16:17:12.9467803Z 				            - endpoint:
+2026-12-22T16:17:12.9468027Z 				                address:
+2026-12-22T16:17:12.9468266Z 				                  socket_address:
+2026-12-22T16:17:12.9468637Z 				                    address: "RELEASE-NAME-loki.NAMESPACE.svc.cluster.local."
+2026-12-22T16:17:12.9469017Z 				                    port_value: 3100
+2026-12-22T16:17:12.9469297Z 				    upstream_connection_options:
+2026-12-22T16:17:12.9469561Z 				      tcp_keepalive: {}
+2026-12-22T16:17:12.9469820Z 				    typed_extension_protocol_options:
+2026-12-22T16:17:12.9470190Z 				      envoy.extensions.upstreams.http.v3.HttpProtocolOptions:
+2026-12-22T16:17:12.9470731Z 				        "@type": type.googleapis.com/envoy.extensions.upstreams.http.v3.HttpProtocolOptions
+2026-12-22T16:17:12.9471197Z 				        common_http_protocol_options:
+2026-12-22T16:17:12.9471480Z 				          idle_timeout: 600s
+2026-12-22T16:17:12.9471729Z 				        explicit_http_config:
+2026-12-22T16:17:12.9471987Z 				          http2_protocol_options: {}
+2026-12-22T16:17:12.9472267Z 				  - name: query_frontend_websocket
+2026-12-22T16:17:12.9472539Z 				    type: STRICT_DNS
+2026-12-22T16:17:12.9472773Z 				    connect_timeout: 5s
+2026-12-22T16:17:12.9473012Z 				    dns_lookup_family: AUTO
+2026-12-22T16:17:12.9473257Z 				    load_assignment:
+2026-12-22T16:17:12.9473514Z 				      cluster_name: query_frontend_websocket
+2026-12-22T16:17:12.9473930Z 				      endpoints:
+2026-12-22T16:17:12.9474151Z 				        - lb_endpoints:
+2026-12-22T16:17:12.9474387Z 				            - endpoint:
+2026-12-22T16:17:12.9474718Z 				                address:
+2026-12-22T16:17:12.9474958Z 				                  socket_address:
+2026-12-22T16:17:12.9475314Z 				                    address: "RELEASE-NAME-loki.NAMESPACE.svc.cluster.local."
+2026-12-22T16:17:12.9475694Z 				                    port_value: 3100
+2026-12-22T16:17:12.9475973Z 				    upstream_connection_options:
+2026-12-22T16:17:12.9476237Z 				      tcp_keepalive: {}
+2026-12-22T16:17:12.9476483Z 				    typed_extension_protocol_options:
+2026-12-22T16:17:12.9476846Z 				      envoy.extensions.upstreams.http.v3.HttpProtocolOptions:
+2026-12-22T16:17:12.9477383Z 				        "@type": type.googleapis.com/envoy.extensions.upstreams.http.v3.HttpProtocolOptions
+2026-12-22T16:17:12.9477849Z 				        common_http_protocol_options:
+2026-12-22T16:17:12.9478123Z 				          idle_timeout: 600s
+2026-12-22T16:17:12.9478380Z 				        explicit_http_config:
+2026-12-22T16:17:12.9478644Z 				          http_protocol_options: {}
+2026-12-22T16:17:12.9478907Z 				  - name: querier
+2026-12-22T16:17:12.9479124Z 				    type: STRICT_DNS
+2026-12-22T16:17:12.9479350Z 				    connect_timeout: 5s
+2026-12-22T16:17:12.9479582Z 				    dns_lookup_family: AUTO
+2026-12-22T16:17:12.9479831Z 				    load_assignment:
+2026-12-22T16:17:12.9480055Z 				      cluster_name: querier
+2026-12-22T16:17:12.9480289Z 				      endpoints:
+2026-12-22T16:17:12.9480510Z 				        - lb_endpoints:
+2026-12-22T16:17:12.9480750Z 				            - endpoint:
+2026-12-22T16:17:12.9480981Z 				                address:
+2026-12-22T16:17:12.9481218Z 				                  socket_address:
+2026-12-22T16:17:12.9481579Z 				                    address: "RELEASE-NAME-loki.NAMESPACE.svc.cluster.local."
+2026-12-22T16:17:12.9481960Z 				                    port_value: 3100
+2026-12-22T16:17:12.9482230Z 				    upstream_connection_options:
+2026-12-22T16:17:12.9482498Z 				      tcp_keepalive: {}
+2026-12-22T16:17:12.9482746Z 				    typed_extension_protocol_options:
+2026-12-22T16:17:12.9483266Z 				      envoy.extensions.upstreams.http.v3.HttpProtocolOptions:
+2026-12-22T16:17:12.9483810Z 				        "@type": type.googleapis.com/envoy.extensions.upstreams.http.v3.HttpProtocolOptions
+2026-12-22T16:17:12.9484274Z 				        common_http_protocol_options:
+2026-12-22T16:17:12.9484550Z 				          idle_timeout: 600s
+2026-12-22T16:17:12.9485033Z 				        explicit_http_config:
+2026-12-22T16:17:12.9485300Z 				          http2_protocol_options: {}
+2026-12-22T16:17:12.9485570Z 				  - name: jwt_jwks
+2026-12-22T16:17:12.9485795Z 				    type: STRICT_DNS
+2026-12-22T16:17:12.9486031Z 				    connect_timeout: 5s
+2026-12-22T16:17:12.9486267Z 				    dns_lookup_family: AUTO
+2026-12-22T16:17:12.9486514Z 				    load_assignment:
+2026-12-22T16:17:12.9486744Z 				      cluster_name: jwt_jwks
+2026-12-22T16:17:12.9486984Z 				      endpoints:
+2026-12-22T16:17:12.9487208Z 				        - lb_endpoints:
+2026-12-22T16:17:12.9487442Z 				            - endpoint:
+2026-12-22T16:17:12.9487670Z 				                address:
+2026-12-22T16:17:12.9487903Z 				                  socket_address:
+2026-12-22T16:17:12.9488233Z 				                    address: "kubernetes.default.svc.cluster.local.."
+2026-12-22T16:17:12.9488591Z 				                    port_value: 443
+2026-12-22T16:17:12.9488856Z 				    transport_socket:
+2026-12-22T16:17:12.9489106Z 				      name: envoy.transport_sockets.tls
+2026-12-22T16:17:12.9489390Z 				      typed_config:
+2026-12-22T16:17:12.9489806Z 				        "@type": type.googleapis.com/envoy.extensions.transport_sockets.tls.v3.UpstreamTlsContext
+2026-12-22T16:17:12.9490323Z 				        sni: "kubernetes.default.svc.cluster.local."
+2026-12-22T16:17:12.9490647Z 				        common_tls_context:
+2026-12-22T16:17:12.9509171Z 				          validation_context:
+2026-12-22T16:17:12.9509670Z 				            trusted_ca:
+2026-12-22T16:17:12.9510025Z 				              filename: "/etc/envoy/kubernetes/ca.crt"
+2026-12-22T16:17:12.9510941Z 				            match_typed_subject_alt_names:
+2026-12-22T16:17:12.9511431Z 				              - san_type: DNS
+2026-12-22T16:17:12.9511847Z 				                matcher:
+2026-12-22T16:17:12.9512351Z 				                  exact: "kubernetes.default.svc.cluster.local."
+2026-12-22T16:17:12.9512845Z 				  - name: jwt_jwks_credential_injector
+2026-12-22T16:17:12.9513191Z 				    type: STATIC
+2026-12-22T16:17:12.9513429Z 				    connect_timeout: 5s
+2026-12-22T16:17:12.9513673Z 				    load_assignment:
+2026-12-22T16:17:12.9513948Z 				      cluster_name: jwt_jwks_credential_injector
+2026-12-22T16:17:12.9514252Z 				      endpoints:
+2026-12-22T16:17:12.9514477Z 				        - lb_endpoints:
+2026-12-22T16:17:12.9515082Z 				            - endpoint:
+2026-12-22T16:17:12.9515341Z 				                address:
+2026-12-22T16:17:12.9515587Z 				                  socket_address:
+2026-12-22T16:17:12.9515859Z 				                    address: 127.0.0.1
+2026-12-22T16:17:12.9516151Z 				                    port_value: 9902
+2026-12-22T16:17:12.9516425Z 				admin:
+2026-12-22T16:17:12.9516623Z 				  address:
+2026-12-22T16:17:12.9516834Z 				    socket_address:
+2026-12-22T16:17:12.9517081Z 				      address: "::"
+2026-12-22T16:17:12.9517315Z 				      port_value: 9901
+2026-12-22T16:17:12.9517554Z 				      ipv4_compat: true
+2026-12-22T16:17:12.9517789Z 				  allow_paths:
+2026-12-22T16:17:12.9518007Z 				    - exact: /ready
+2026-12-22T16:17:12.9518247Z 				    - exact: /stats/prometheus
+2026-12-22T16:17:12.9518431Z 
+2026-12-22T16:17:12.9518636Z 	- fetches the remote JWKS anonymously when no bearer token file is set
+2026-12-22T16:17:12.9518925Z 
+2026-12-22T16:17:12.9519037Z 		- asserts[0] `matchRegex` fail
+2026-12-22T16:17:12.9519339Z 			Template:	loki/templates/gateway/configmap.yaml
+2026-12-22T16:17:12.9519655Z 			DocumentIndex:	0
+2026-12-22T16:17:12.9519871Z 			ValuesIndex:	0
+2026-12-22T16:17:12.9520095Z 			Path:	data["envoy.yaml"]
+2026-12-22T16:17:12.9520343Z 			Expected to match:
+2026-12-22T16:17:12.9521019Z 				remote_jwks:[\s\S]*uri: "https://kubernetes.default.svc.cluster.local./openid/v1/jwks"[\s\S]*cluster: jwt_jwks\n
+2026-12-22T16:17:12.9521558Z 			Actual:
+2026-12-22T16:17:12.9521760Z 				overload_manager:
+2026-12-22T16:17:12.9521991Z 				  resource_monitors:
+2026-12-22T16:17:12.9522336Z 				    - name: envoy.resource_monitors.global_downstream_max_connections
+2026-12-22T16:17:12.9522723Z 				      typed_config:
+2026-12-22T16:17:12.9523252Z 				        "@type": type.googleapis.com/envoy.extensions.resource_monitors.downstream_connections.v3.DownstreamConnectionsConfig
+2026-12-22T16:17:12.9524016Z 				        # Envoy recommends an effectively unlimited value to suppress the no-limit startup warning.
+2026-12-22T16:17:12.9524532Z 				        max_active_downstream_connections: 2000000000
+2026-12-22T16:17:12.9525121Z 				static_resources:
+2026-12-22T16:17:12.9525353Z 				  listeners:
+2026-12-22T16:17:12.9525567Z 				    - name: loki
+2026-12-22T16:17:12.9525780Z 				      address:
+2026-12-22T16:17:12.9526009Z 				        socket_address:
+2026-12-22T16:17:12.9526262Z 				          address: "::"
+2026-12-22T16:17:12.9526505Z 				          port_value: 8080
+2026-12-22T16:17:12.9526763Z 				          ipv4_compat: true
+2026-12-22T16:17:12.9527031Z 				      socket_options:
+2026-12-22T16:17:12.9527306Z 				        - description: Enable TCP keep-alive
+2026-12-22T16:17:12.9527608Z 				          level: 1
+2026-12-22T16:17:12.9527825Z 				          name: 9
+2026-12-22T16:17:12.9528051Z 				          int_value: 1
+2026-12-22T16:17:12.9528293Z 				          state: STATE_PREBIND
+2026-12-22T16:17:12.9528553Z 				      filter_chains:
+2026-12-22T16:17:12.9528783Z 				        - filters:
+2026-12-22T16:17:12.9529083Z 				            - name: envoy.filters.network.http_connection_manager
+2026-12-22T16:17:12.9529434Z 				              typed_config:
+2026-12-22T16:17:12.9529967Z 				                "@type": type.googleapis.com/envoy.extensions.filters.network.http_connection_manager.v3.HttpConnectionManager
+2026-12-22T16:17:12.9530718Z 				                stat_prefix: loki_gateway
+2026-12-22T16:17:12.9531018Z 				                codec_type: AUTO
+2026-12-22T16:17:12.9531304Z 				                stream_idle_timeout: 600s
+2026-12-22T16:17:12.9531595Z 				                use_remote_address: true
+2026-12-22T16:17:12.9531880Z 				                normalize_path: true
+2026-12-22T16:17:12.9532160Z 				                merge_slashes: true
+2026-12-22T16:17:12.9532481Z 				                path_with_escaped_slashes_action: KEEP_UNCHANGED
+2026-12-22T16:17:12.9532816Z 				                upgrade_configs:
+2026-12-22T16:17:12.9533093Z 				                  - upgrade_type: websocket
+2026-12-22T16:17:12.9533385Z 				                access_log:
+2026-12-22T16:17:12.9533664Z 				                  - name: envoy.access_loggers.stdout
+2026-12-22T16:17:12.9533964Z 				                    filter:
+2026-12-22T16:17:12.9534213Z 				                      header_filter:
+2026-12-22T16:17:12.9534489Z 				                        header:
+2026-12-22T16:17:12.9534881Z 				                          name: ":path"
+2026-12-22T16:17:12.9535177Z 				                          string_match:
+2026-12-22T16:17:12.9535456Z 				                            safe_regex:
+2026-12-22T16:17:12.9535778Z 				                              regex: ^/livez(?:\?.*)?$
+2026-12-22T16:17:12.9536100Z 				                          invert_match: true
+2026-12-22T16:17:12.9536390Z 				                    typed_config:
+2026-12-22T16:17:12.9536849Z 				                      "@type": type.googleapis.com/envoy.extensions.access_loggers.stream.v3.StdoutAccessLog
+2026-12-22T16:17:12.9537330Z 				                      log_format:
+2026-12-22T16:17:12.9537602Z 				                        text_format_source:
+2026-12-22T16:17:12.9538551Z 				                          inline_string: "[%START_TIME%] \"%REQ(:METHOD)% %REQ(X-ENVOY-ORIGINAL-PATH?:PATH)% %PROTOCOL%\" %RESPONSE_CODE% %RESPONSE_FLAGS% %BYTES_RECEIVED% %BYTES_SENT% %DURATION% %UPSTREAM_HOST% \"%REQ(USER-AGENT)%\" \"%REQ(X-FORWARDED-FOR)%\"\n"
+2026-12-22T16:17:12.9539500Z 				                route_config:
+2026-12-22T16:17:12.9539775Z 				                  name: loki_routes
+2026-12-22T16:17:12.9540186Z 				                  request_headers_to_remove:
+2026-12-22T16:17:12.9540482Z 				                    - authorization
+2026-12-22T16:17:12.9540762Z 				                  request_headers_to_add:
+2026-12-22T16:17:12.9541047Z 				                    - header:
+2026-12-22T16:17:12.9541308Z 				                        key: x-query-tags
+2026-12-22T16:17:12.9542806Z 				                        value: "%DYNAMIC_METADATA(loki.query_tags:base)%,user=%REQ(x-grafana-user)%,dashboard_id=%REQ(x-dashboard-uid)%,dashboard_title=%REQ(x-dashboard-title)%,panel_id=%REQ(x-panel-id)%,panel_title=%REQ(x-panel-title)%,source_rule_uid=%REQ(x-rule-uid)%,rule_name=%REQ(x-rule-name)%,rule_folder=%REQ(x-rule-folder)%,rule_version=%REQ(x-rule-version)%,rule_source=%REQ(x-rule-source)%,rule_type=%REQ(x-rule-type)%"
+2026-12-22T16:17:12.9544331Z 				                      append_action: OVERWRITE_IF_EXISTS_OR_ADD
+2026-12-22T16:17:12.9544912Z 				                  response_headers_to_remove:
+2026-12-22T16:17:12.9545227Z 				                    - server
+2026-12-22T16:17:12.9545481Z 				                  virtual_hosts:
+2026-12-22T16:17:12.9545754Z 				                    - name: loki
+2026-12-22T16:17:12.9546015Z 				                      domains: ["*"]
+2026-12-22T16:17:12.9546281Z 				                      routes:
+2026-12-22T16:17:12.9546530Z 				                        - match:
+2026-12-22T16:17:12.9546805Z 				                            path: /livez
+2026-12-22T16:17:12.9547093Z 				                          direct_response:
+2026-12-22T16:17:12.9547378Z 				                            status: 200
+2026-12-22T16:17:12.9547650Z 				                            body:
+2026-12-22T16:17:12.9547933Z 				                              inline_string: OK
+2026-12-22T16:17:12.9548248Z 				                          typed_per_filter_config:
+2026-12-22T16:17:12.9548579Z 				                            envoy.filters.http.jwt_authn:
+2026-12-22T16:17:12.9549245Z 				                              "@type": type.googleapis.com/envoy.extensions.filters.http.jwt_authn.v3.PerRouteConfig
+2026-12-22T16:17:12.9549750Z 				                              disabled: true
+2026-12-22T16:17:12.9554908Z 				                            envoy.filters.http.lua.tenant:
+2026-12-22T16:17:12.9555404Z 				                              "@type": type.googleapis.com/envoy.extensions.filters.http.lua.v3.LuaPerRoute
+2026-12-22T16:17:12.9555876Z 				                              disabled: true
+2026-12-22T16:17:12.9556157Z 				                        - match:
+2026-12-22T16:17:12.9556424Z 				                            prefix: /ui/
+2026-12-22T16:17:12.9556708Z 				                          route:
+2026-12-22T16:17:12.9556975Z 				                            cluster: querier
+2026-12-22T16:17:12.9557256Z 				                            timeout: 0s
+2026-12-22T16:17:12.9557531Z 				                        - match:
+2026-12-22T16:17:12.9557920Z 				                            safe_regex:
+2026-12-22T16:17:12.9558291Z 				                              regex: ^/(api/prom/push|loki/api/v1/push|otlp/v1/logs)$
+2026-12-22T16:17:12.9558649Z 				                          route:
+2026-12-22T16:17:12.9558922Z 				                            cluster: distributor
+2026-12-22T16:17:12.9559211Z 				                            timeout: 0s
+2026-12-22T16:17:12.9559487Z 				                        - match:
+2026-12-22T16:17:12.9559744Z 				                            safe_regex:
+2026-12-22T16:17:12.9560222Z 				                              regex: ^/(api/prom/rules|loki/api/v1/rules|prometheus/api/v1/alerts|prometheus/api/v1/rules)$
+2026-12-22T16:17:12.9560709Z 				                          route:
+2026-12-22T16:17:12.9560976Z 				                            cluster: ruler
+2026-12-22T16:17:12.9561257Z 				                            timeout: 0s
+2026-12-22T16:17:12.9561534Z 				                        - match:
+2026-12-22T16:17:12.9561790Z 				                            safe_regex:
+2026-12-22T16:17:12.9562124Z 				                              regex: ^/(api/prom/rules/|loki/api/v1/rules/).*$
+2026-12-22T16:17:12.9562460Z 				                          route:
+2026-12-22T16:17:12.9562721Z 				                            cluster: ruler
+2026-12-22T16:17:12.9562996Z 				                            timeout: 0s
+2026-12-22T16:17:12.9563255Z 				                        - match:
+2026-12-22T16:17:12.9563511Z 				                            safe_regex:
+2026-12-22T16:17:12.9563902Z 				                              regex: ^/(loki/api/v1/delete|loki/api/v1/cache/generation_numbers)$
+2026-12-22T16:17:12.9564291Z 				                          route:
+2026-12-22T16:17:12.9564561Z 				                            cluster: compactor
+2026-12-22T16:17:12.9565084Z 				                            timeout: 0s
+2026-12-22T16:17:12.9565359Z 				                        - match:
+2026-12-22T16:17:12.9565748Z 				                            safe_regex:
+2026-12-22T16:17:12.9566071Z 				                              regex: ^/(api/prom/tail|loki/api/v1/tail)$
+2026-12-22T16:17:12.9566402Z 				                          route:
+2026-12-22T16:17:12.9566702Z 				                            cluster: query_frontend_websocket
+2026-12-22T16:17:12.9567015Z 				                            timeout: 0s
+2026-12-22T16:17:12.9567278Z 				                        - match:
+2026-12-22T16:17:12.9567531Z 				                            safe_regex:
+2026-12-22T16:17:12.9567842Z 				                              regex: ^/(api/prom/|loki/api/v1/).*$
+2026-12-22T16:17:12.9568155Z 				                          route:
+2026-12-22T16:17:12.9568431Z 				                            cluster: query_frontend
+2026-12-22T16:17:12.9568727Z 				                            timeout: 0s
+2026-12-22T16:17:12.9568997Z 				                        - match:
+2026-12-22T16:17:12.9569251Z 				                            prefix: /
+2026-12-22T16:17:12.9569540Z 				                          direct_response:
+2026-12-22T16:17:12.9569822Z 				                            status: 404
+2026-12-22T16:17:12.9570097Z 				                http_filters:
+2026-12-22T16:17:12.9570408Z 				                  - name: envoy.filters.http.header_to_metadata
+2026-12-22T16:17:12.9570740Z 				                    typed_config:
+2026-12-22T16:17:12.9571200Z 				                      "@type": type.googleapis.com/envoy.extensions.filters.http.header_to_metadata.v3.Config
+2026-12-22T16:17:12.9571689Z 				                      request_rules:
+2026-12-22T16:17:12.9571977Z 				                        - header: x-query-tags
+2026-12-22T16:17:12.9572276Z 				                          on_header_present:
+2026-12-22T16:17:12.9572599Z 				                            metadata_namespace: loki.query_tags
+2026-12-22T16:17:12.9572918Z 				                            key: base
+2026-12-22T16:17:12.9573187Z 				                            type: STRING
+2026-12-22T16:17:12.9573478Z 				                            regex_value_rewrite:
+2026-12-22T16:17:12.9573771Z 				                              pattern:
+2026-12-22T16:17:12.9574169Z 				                                regex: ^$
+2026-12-22T16:17:12.9574471Z 				                              substitution: noop=
+2026-12-22T16:17:12.9574876Z 				                          on_header_missing:
+2026-12-22T16:17:12.9575196Z 				                            metadata_namespace: loki.query_tags
+2026-12-22T16:17:12.9575506Z 				                            key: base
+2026-12-22T16:17:12.9575770Z 				                            value: noop=
+2026-12-22T16:17:12.9576038Z 				                            type: STRING
+2026-12-22T16:17:12.9576305Z 				                          remove: false
+2026-12-22T16:17:12.9576616Z 				                  - name: envoy.filters.http.jwt_authn
+2026-12-22T16:17:12.9576927Z 				                    typed_config:
+2026-12-22T16:17:12.9577390Z 				                      "@type": type.googleapis.com/envoy.extensions.filters.http.jwt_authn.v3.JwtAuthentication
+2026-12-22T16:17:12.9577877Z 				                      providers:
+2026-12-22T16:17:12.9578136Z 				                        loki:
+2026-12-22T16:17:12.9578489Z 				                          issuer: "https://kubernetes.default.svc.cluster.local"
+2026-12-22T16:17:12.9578870Z 				                          audiences:
+2026-12-22T16:17:12.9579154Z 				                            - 'loki.NAMESPACE'
+2026-12-22T16:17:12.9579448Z 				                          from_headers:
+2026-12-22T16:17:12.9579738Z 				                            - name: Authorization
+2026-12-22T16:17:12.9580048Z 				                              value_prefix: "Bearer "
+2026-12-22T16:17:12.9580342Z 				                          remote_jwks:
+2026-12-22T16:17:12.9580611Z 				                            http_uri:
+2026-12-22T16:17:12.9581022Z 				                              uri: "https://kubernetes.default.svc.cluster.local../openid/v1/jwks"
+2026-12-22T16:17:12.9581464Z 				                              cluster: jwt_jwks
+2026-12-22T16:17:12.9581751Z 				                              timeout: 5s
+2026-12-22T16:17:12.9582159Z 				                            retry_policy:
+2026-12-22T16:17:12.9582438Z 				                              num_retries: 3
+2026-12-22T16:17:12.9582723Z 				                              retry_back_off:
+2026-12-22T16:17:12.9583017Z 				                                base_interval: 0.1s
+2026-12-22T16:17:12.9583327Z 				                                max_interval: 1s
+2026-12-22T16:17:12.9583622Z 				                            cache_duration: 300s
+2026-12-22T16:17:12.9583917Z 				                            async_fetch: {}
+2026-12-22T16:17:12.9584234Z 				                          payload_in_metadata: jwt_payload
+2026-12-22T16:17:12.9584547Z 				                      rules:
+2026-12-22T16:17:12.9584899Z 				                        - match:
+2026-12-22T16:17:12.9585159Z 				                            prefix: /
+2026-12-22T16:17:12.9585425Z 				                          requires:
+2026-12-22T16:17:12.9585697Z 				                            requires_any:
+2026-12-22T16:17:12.9585988Z 				                              requirements:
+2026-12-22T16:17:12.9586296Z 				                                - provider_name: loki
+2026-12-22T16:17:12.9586608Z 				                                - allow_missing: {}
+2026-12-22T16:17:12.9586942Z 				                  - name: envoy.filters.http.lua.tenant
+2026-12-22T16:17:12.9587256Z 				                    typed_config:
+2026-12-22T16:17:12.9587653Z 				                      "@type": type.googleapis.com/envoy.extensions.filters.http.lua.v3.Lua
+2026-12-22T16:17:12.9588084Z 				                      default_source_code:
+2026-12-22T16:17:12.9588386Z 				                        inline_string: |
+2026-12-22T16:17:12.9588672Z 				                          local jwt_tenants = {
+2026-12-22T16:17:12.9588973Z 				                                                      }
+2026-12-22T16:17:12.9589275Z 				                          local mtls_tenants = {
+2026-12-22T16:17:12.9589580Z 				                                                      }
+2026-12-22T16:17:12.9589885Z 				                          local basic_tenants = {
+2026-12-22T16:17:12.9590426Z 				                          }
+2026-12-22T16:17:12.9590665Z 				
+2026-12-22T16:17:12.9590907Z 				                          local function allow(headers, tenant)
+2026-12-22T16:17:12.9591272Z 				                            headers:replace("x-scope-orgid", tenant)
+2026-12-22T16:17:12.9591594Z 				                          end
+2026-12-22T16:17:12.9591831Z 				
+2026-12-22T16:17:12.9592074Z 				                          local function deny(handle, status, body)
+2026-12-22T16:17:12.9592543Z 				                            handle:respond({[":status"] = status, ["content-type"] = "text/plain"}, body)
+2026-12-22T16:17:12.9592960Z 				                          end
+2026-12-22T16:17:12.9593194Z 				
+2026-12-22T16:17:12.9593425Z 				                          function envoy_on_request(handle)
+2026-12-22T16:17:12.9593768Z 				                            local headers = handle:headers()
+2026-12-22T16:17:12.9594072Z 				                          end
+2026-12-22T16:17:12.9594303Z 				
+2026-12-22T16:17:12.9594541Z 				                          function envoy_on_response(handle) end
+2026-12-22T16:17:12.9595128Z 				                  - name: envoy.filters.http.router
+2026-12-22T16:17:12.9595438Z 				                    typed_config:
+2026-12-22T16:17:12.9595856Z 				                      "@type": type.googleapis.com/envoy.extensions.filters.http.router.v3.Router
+2026-12-22T16:17:12.9596321Z 				  clusters:
+2026-12-22T16:17:12.9596535Z 				  - name: distributor
+2026-12-22T16:17:12.9596775Z 				    type: STRICT_DNS
+2026-12-22T16:17:12.9597009Z 				    connect_timeout: 5s
+2026-12-22T16:17:12.9597255Z 				    dns_lookup_family: AUTO
+2026-12-22T16:17:12.9597503Z 				    load_assignment:
+2026-12-22T16:17:12.9597741Z 				      cluster_name: distributor
+2026-12-22T16:17:12.9597995Z 				      endpoints:
+2026-12-22T16:17:12.9598220Z 				        - lb_endpoints:
+2026-12-22T16:17:12.9598454Z 				            - endpoint:
+2026-12-22T16:17:12.9598822Z 				                address:
+2026-12-22T16:17:12.9599067Z 				                  socket_address:
+2026-12-22T16:17:12.9599442Z 				                    address: "RELEASE-NAME-loki.NAMESPACE.svc.cluster.local."
+2026-12-22T16:17:12.9599831Z 				                    port_value: 3100
+2026-12-22T16:17:12.9600112Z 				    upstream_connection_options:
+2026-12-22T16:17:12.9600379Z 				      tcp_keepalive: {}
+2026-12-22T16:17:12.9600642Z 				    typed_extension_protocol_options:
+2026-12-22T16:17:12.9601015Z 				      envoy.extensions.upstreams.http.v3.HttpProtocolOptions:
+2026-12-22T16:17:12.9601555Z 				        "@type": type.googleapis.com/envoy.extensions.upstreams.http.v3.HttpProtocolOptions
+2026-12-22T16:17:12.9602033Z 				        common_http_protocol_options:
+2026-12-22T16:17:12.9602315Z 				          idle_timeout: 600s
+2026-12-22T16:17:12.9602567Z 				        explicit_http_config:
+2026-12-22T16:17:12.9602831Z 				          http2_protocol_options: {}
+2026-12-22T16:17:12.9603101Z 				  - name: ruler
+2026-12-22T16:17:12.9603323Z 				    type: STRICT_DNS
+2026-12-22T16:17:12.9603558Z 				    connect_timeout: 5s
+2026-12-22T16:17:12.9603803Z 				    dns_lookup_family: AUTO
+2026-12-22T16:17:12.9604057Z 				    load_assignment:
+2026-12-22T16:17:12.9604297Z 				      cluster_name: ruler
+2026-12-22T16:17:12.9604549Z 				      endpoints:
+2026-12-22T16:17:12.9605001Z 				        - lb_endpoints:
+2026-12-22T16:17:12.9605242Z 				            - endpoint:
+2026-12-22T16:17:12.9605514Z 				                address:
+2026-12-22T16:17:12.9605887Z 				                  socket_address:
+2026-12-22T16:17:12.9606258Z 				                    address: "RELEASE-NAME-loki.NAMESPACE.svc.cluster.local."
+2026-12-22T16:17:12.9606643Z 				                    port_value: 3100
+2026-12-22T16:17:12.9606922Z 				    upstream_connection_options:
+2026-12-22T16:17:12.9607197Z 				      tcp_keepalive: {}
+2026-12-22T16:17:12.9607452Z 				    typed_extension_protocol_options:
+2026-12-22T16:17:12.9607823Z 				      envoy.extensions.upstreams.http.v3.HttpProtocolOptions:
+2026-12-22T16:17:12.9608368Z 				        "@type": type.googleapis.com/envoy.extensions.upstreams.http.v3.HttpProtocolOptions
+2026-12-22T16:17:12.9608980Z 				        common_http_protocol_options:
+2026-12-22T16:17:12.9609271Z 				          idle_timeout: 600s
+2026-12-22T16:17:12.9609523Z 				        explicit_http_config:
+2026-12-22T16:17:12.9609787Z 				          http2_protocol_options: {}
+2026-12-22T16:17:12.9610057Z 				  - name: compactor
+2026-12-22T16:17:12.9610289Z 				    type: STRICT_DNS
+2026-12-22T16:17:12.9610519Z 				    connect_timeout: 5s
+2026-12-22T16:17:12.9610759Z 				    dns_lookup_family: AUTO
+2026-12-22T16:17:12.9611003Z 				    load_assignment:
+2026-12-22T16:17:12.9611240Z 				      cluster_name: compactor
+2026-12-22T16:17:12.9611485Z 				      endpoints:
+2026-12-22T16:17:12.9611702Z 				        - lb_endpoints:
+2026-12-22T16:17:12.9611939Z 				            - endpoint:
+2026-12-22T16:17:12.9612180Z 				                address:
+2026-12-22T16:17:12.9612423Z 				                  socket_address:
+2026-12-22T16:17:12.9612794Z 				                    address: "RELEASE-NAME-loki.NAMESPACE.svc.cluster.local."
+2026-12-22T16:17:12.9613182Z 				                    port_value: 3100
+2026-12-22T16:17:12.9613465Z 				    upstream_connection_options:
+2026-12-22T16:17:12.9613733Z 				      tcp_keepalive: {}
+2026-12-22T16:17:12.9613986Z 				    typed_extension_protocol_options:
+2026-12-22T16:17:12.9614360Z 				      envoy.extensions.upstreams.http.v3.HttpProtocolOptions:
+2026-12-22T16:17:12.9615125Z 				        "@type": type.googleapis.com/envoy.extensions.upstreams.http.v3.HttpProtocolOptions
+2026-12-22T16:17:12.9615601Z 				        common_http_protocol_options:
+2026-12-22T16:17:12.9615880Z 				          idle_timeout: 600s
+2026-12-22T16:17:12.9616139Z 				        explicit_http_config:
+2026-12-22T16:17:12.9616408Z 				          http2_protocol_options: {}
+2026-12-22T16:17:12.9616681Z 				  - name: query_frontend
+2026-12-22T16:17:12.9616927Z 				    type: STRICT_DNS
+2026-12-22T16:17:12.9617158Z 				    connect_timeout: 5s
+2026-12-22T16:17:12.9617535Z 				    dns_lookup_family: AUTO
+2026-12-22T16:17:12.9617791Z 				    load_assignment:
+2026-12-22T16:17:12.9618039Z 				      cluster_name: query_frontend
+2026-12-22T16:17:12.9618302Z 				      endpoints:
+2026-12-22T16:17:12.9618569Z 				        - lb_endpoints:
+2026-12-22T16:17:12.9618808Z 				            - endpoint:
+2026-12-22T16:17:12.9619041Z 				                address:
+2026-12-22T16:17:12.9619281Z 				                  socket_address:
+2026-12-22T16:17:12.9619646Z 				                    address: "RELEASE-NAME-loki.NAMESPACE.svc.cluster.local."
+2026-12-22T16:17:12.9620032Z 				                    port_value: 3100
+2026-12-22T16:17:12.9620313Z 				    upstream_connection_options:
+2026-12-22T16:17:12.9620581Z 				      tcp_keepalive: {}
+2026-12-22T16:17:12.9620833Z 				    typed_extension_protocol_options:
+2026-12-22T16:17:12.9621208Z 				      envoy.extensions.upstreams.http.v3.HttpProtocolOptions:
+2026-12-22T16:17:12.9621743Z 				        "@type": type.googleapis.com/envoy.extensions.upstreams.http.v3.HttpProtocolOptions
+2026-12-22T16:17:12.9622215Z 				        common_http_protocol_options:
+2026-12-22T16:17:12.9622494Z 				          idle_timeout: 600s
+2026-12-22T16:17:12.9622755Z 				        explicit_http_config:
+2026-12-22T16:17:12.9623015Z 				          http2_protocol_options: {}
+2026-12-22T16:17:12.9623299Z 				  - name: query_frontend_websocket
+2026-12-22T16:17:12.9623566Z 				    type: STRICT_DNS
+2026-12-22T16:17:12.9623803Z 				    connect_timeout: 5s
+2026-12-22T16:17:12.9624045Z 				    dns_lookup_family: AUTO
+2026-12-22T16:17:12.9624291Z 				    load_assignment:
+2026-12-22T16:17:12.9624548Z 				      cluster_name: query_frontend_websocket
+2026-12-22T16:17:12.9625088Z 				      endpoints:
+2026-12-22T16:17:12.9625311Z 				        - lb_endpoints:
+2026-12-22T16:17:12.9625546Z 				            - endpoint:
+2026-12-22T16:17:12.9625776Z 				                address:
+2026-12-22T16:17:12.9626020Z 				                  socket_address:
+2026-12-22T16:17:12.9626391Z 				                    address: "RELEASE-NAME-loki.NAMESPACE.svc.cluster.local."
+2026-12-22T16:17:12.9626908Z 				                    port_value: 3100
+2026-12-22T16:17:12.9627197Z 				    upstream_connection_options:
+2026-12-22T16:17:12.9627466Z 				      tcp_keepalive: {}
+2026-12-22T16:17:12.9627725Z 				    typed_extension_protocol_options:
+2026-12-22T16:17:12.9628103Z 				      envoy.extensions.upstreams.http.v3.HttpProtocolOptions:
+2026-12-22T16:17:12.9628643Z 				        "@type": type.googleapis.com/envoy.extensions.upstreams.http.v3.HttpProtocolOptions
+2026-12-22T16:17:12.9629106Z 				        common_http_protocol_options:
+2026-12-22T16:17:12.9629392Z 				          idle_timeout: 600s
+2026-12-22T16:17:12.9629648Z 				        explicit_http_config:
+2026-12-22T16:17:12.9629913Z 				          http_protocol_options: {}
+2026-12-22T16:17:12.9630182Z 				  - name: querier
+2026-12-22T16:17:12.9630416Z 				    type: STRICT_DNS
+2026-12-22T16:17:12.9630648Z 				    connect_timeout: 5s
+2026-12-22T16:17:12.9630891Z 				    dns_lookup_family: AUTO
+2026-12-22T16:17:12.9631145Z 				    load_assignment:
+2026-12-22T16:17:12.9631387Z 				      cluster_name: querier
+2026-12-22T16:17:12.9631632Z 				      endpoints:
+2026-12-22T16:17:12.9631851Z 				        - lb_endpoints:
+2026-12-22T16:17:12.9632087Z 				            - endpoint:
+2026-12-22T16:17:12.9632323Z 				                address:
+2026-12-22T16:17:12.9632567Z 				                  socket_address:
+2026-12-22T16:17:12.9632929Z 				                    address: "RELEASE-NAME-loki.NAMESPACE.svc.cluster.local."
+2026-12-22T16:17:12.9633308Z 				                    port_value: 3100
+2026-12-22T16:17:12.9633583Z 				    upstream_connection_options:
+2026-12-22T16:17:12.9633856Z 				      tcp_keepalive: {}
+2026-12-22T16:17:12.9634105Z 				    typed_extension_protocol_options:
+2026-12-22T16:17:12.9634474Z 				      envoy.extensions.upstreams.http.v3.HttpProtocolOptions:
+2026-12-22T16:17:12.9635221Z 				        "@type": type.googleapis.com/envoy.extensions.upstreams.http.v3.HttpProtocolOptions
+2026-12-22T16:17:12.9635828Z 				        common_http_protocol_options:
+2026-12-22T16:17:12.9636106Z 				          idle_timeout: 600s
+2026-12-22T16:17:12.9636364Z 				        explicit_http_config:
+2026-12-22T16:17:12.9636627Z 				          http2_protocol_options: {}
+2026-12-22T16:17:12.9636902Z 				  - name: jwt_jwks
+2026-12-22T16:17:12.9637124Z 				    type: STRICT_DNS
+2026-12-22T16:17:12.9637353Z 				    connect_timeout: 5s
+2026-12-22T16:17:12.9637593Z 				    dns_lookup_family: AUTO
+2026-12-22T16:17:12.9637849Z 				    load_assignment:
+2026-12-22T16:17:12.9638091Z 				      cluster_name: jwt_jwks
+2026-12-22T16:17:12.9638333Z 				      endpoints:
+2026-12-22T16:17:12.9638554Z 				        - lb_endpoints:
+2026-12-22T16:17:12.9638796Z 				            - endpoint:
+2026-12-22T16:17:12.9639029Z 				                address:
+2026-12-22T16:17:12.9639284Z 				                  socket_address:
+2026-12-22T16:17:12.9639628Z 				                    address: "kubernetes.default.svc.cluster.local.."
+2026-12-22T16:17:12.9639993Z 				                    port_value: 443
+2026-12-22T16:17:12.9640262Z 				    transport_socket:
+2026-12-22T16:17:12.9640521Z 				      name: envoy.transport_sockets.tls
+2026-12-22T16:17:12.9640804Z 				      typed_config:
+2026-12-22T16:17:12.9641230Z 				        "@type": type.googleapis.com/envoy.extensions.transport_sockets.tls.v3.UpstreamTlsContext
+2026-12-22T16:17:12.9641744Z 				        sni: "kubernetes.default.svc.cluster.local."
+2026-12-22T16:17:12.9642065Z 				        common_tls_context:
+2026-12-22T16:17:12.9642314Z 				          validation_context:
+2026-12-22T16:17:12.9642572Z 				            trusted_ca:
+2026-12-22T16:17:12.9642839Z 				              filename: "/etc/envoy/kubernetes/ca.crt"
+2026-12-22T16:17:12.9643167Z 				            match_typed_subject_alt_names:
+2026-12-22T16:17:12.9643459Z 				              - san_type: DNS
+2026-12-22T16:17:12.9643708Z 				                matcher:
+2026-12-22T16:17:12.9644008Z 				                  exact: "kubernetes.default.svc.cluster.local."
+2026-12-22T16:17:12.9644334Z 				admin:
+2026-12-22T16:17:12.9644527Z 				  address:
+2026-12-22T16:17:12.9644970Z 				    socket_address:
+2026-12-22T16:17:12.9645405Z 				      address: "::"
+2026-12-22T16:17:12.9645642Z 				      port_value: 9901
+2026-12-22T16:17:12.9645881Z 				      ipv4_compat: true
+2026-12-22T16:17:12.9646114Z 				  allow_paths:
+2026-12-22T16:17:12.9646337Z 				    - exact: /ready
+2026-12-22T16:17:12.9646572Z 				    - exact: /stats/prometheus
+2026-12-22T16:17:12.9646745Z 
+2026-12-22T16:17:12.9646926Z 	- defaults JWT verification to Kubernetes ServiceAccount tokens
+2026-12-22T16:17:12.9647197Z 
+2026-12-22T16:17:12.9647297Z 		- asserts[0] `matchRegex` fail
+2026-12-22T16:17:12.9647596Z 			Template:	loki/templates/gateway/configmap.yaml
+2026-12-22T16:17:12.9647903Z 			DocumentIndex:	0
+2026-12-22T16:17:12.9648119Z 			ValuesIndex:	0
+2026-12-22T16:17:12.9648338Z 			Path:	data["envoy.yaml"]
+2026-12-22T16:17:12.9648587Z 			Expected to match:
+2026-12-22T16:17:12.9649651Z 				issuer: "https://kubernetes.default.svc.cluster.local"[\s\S]*audiences:[\s\S]*- 'loki.NAMESPACE'[\s\S]*from_headers:[\s\S]*name: Authorization[\s\S]*value_prefix: "Bearer "[\s\S]*uri: "https://kubernetes.default.svc.cluster.local./openid/v1/jwks"[\s\S]*filename: "/etc/envoy/kubernetes/ca.crt"
+2026-12-22T16:17:12.9650729Z 			Actual:
+2026-12-22T16:17:12.9651049Z 				# SDS requires a node identity even when the secret is read from a local file.
+2026-12-22T16:17:12.9651443Z 				node:
+2026-12-22T16:17:12.9651656Z 				  id: RELEASE-NAME-loki-gateway
+2026-12-22T16:17:12.9651945Z 				  cluster: RELEASE-NAME-loki-gateway
+2026-12-22T16:17:12.9652225Z 				overload_manager:
+2026-12-22T16:17:12.9652459Z 				  resource_monitors:
+2026-12-22T16:17:12.9652788Z 				    - name: envoy.resource_monitors.global_downstream_max_connections
+2026-12-22T16:17:12.9653162Z 				      typed_config:
+2026-12-22T16:17:12.9653690Z 				        "@type": type.googleapis.com/envoy.extensions.resource_monitors.downstream_connections.v3.DownstreamConnectionsConfig
+2026-12-22T16:17:12.9654576Z 				        # Envoy recommends an effectively unlimited value to suppress the no-limit startup warning.
+2026-12-22T16:17:12.9655191Z 				        max_active_downstream_connections: 2000000000
+2026-12-22T16:17:12.9655502Z 				static_resources:
+2026-12-22T16:17:12.9655717Z 				  listeners:
+2026-12-22T16:17:12.9655933Z 				    - name: loki
+2026-12-22T16:17:12.9656147Z 				      address:
+2026-12-22T16:17:12.9656357Z 				        socket_address:
+2026-12-22T16:17:12.9656595Z 				          address: "::"
+2026-12-22T16:17:12.9656831Z 				          port_value: 8080
+2026-12-22T16:17:12.9657075Z 				          ipv4_compat: true
+2026-12-22T16:17:12.9657321Z 				      socket_options:
+2026-12-22T16:17:12.9657575Z 				        - description: Enable TCP keep-alive
+2026-12-22T16:17:12.9657872Z 				          level: 1
+2026-12-22T16:17:12.9658082Z 				          name: 9
+2026-12-22T16:17:12.9658295Z 				          int_value: 1
+2026-12-22T16:17:12.9658529Z 				          state: STATE_PREBIND
+2026-12-22T16:17:12.9658792Z 				      filter_chains:
+2026-12-22T16:17:12.9659015Z 				        - filters:
+2026-12-22T16:17:12.9659313Z 				            - name: envoy.filters.network.http_connection_manager
+2026-12-22T16:17:12.9659654Z 				              typed_config:
+2026-12-22T16:17:12.9660180Z 				                "@type": type.googleapis.com/envoy.extensions.filters.network.http_connection_manager.v3.HttpConnectionManager
+2026-12-22T16:17:12.9660750Z 				                stat_prefix: loki_gateway
+2026-12-22T16:17:12.9661038Z 				                codec_type: AUTO
+2026-12-22T16:17:12.9661319Z 				                early_header_mutation_extensions:
+2026-12-22T16:17:12.9661701Z 				                  - name: envoy.http.early_header_mutation.header_mutation
+2026-12-22T16:17:12.9662062Z 				                    typed_config:
+2026-12-22T16:17:12.9662580Z 				                      "@type": type.googleapis.com/envoy.extensions.http.early_header_mutation.header_mutation.v3.HeaderMutation
+2026-12-22T16:17:12.9663114Z 				                      mutations:
+2026-12-22T16:17:12.9663400Z 				                        - remove: x-scope-orgid
+2026-12-22T16:17:12.9663706Z 				                stream_idle_timeout: 600s
+2026-12-22T16:17:12.9664122Z 				                use_remote_address: true
+2026-12-22T16:17:12.9664413Z 				                normalize_path: true
+2026-12-22T16:17:12.9664800Z 				                merge_slashes: true
+2026-12-22T16:17:12.9665122Z 				                path_with_escaped_slashes_action: KEEP_UNCHANGED
+2026-12-22T16:17:12.9665453Z 				                upgrade_configs:
+2026-12-22T16:17:12.9665731Z 				                  - upgrade_type: websocket
+2026-12-22T16:17:12.9666023Z 				                access_log:
+2026-12-22T16:17:12.9666305Z 				                  - name: envoy.access_loggers.stdout
+2026-12-22T16:17:12.9666603Z 				                    filter:
+2026-12-22T16:17:12.9666847Z 				                      header_filter:
+2026-12-22T16:17:12.9667118Z 				                        header:
+2026-12-22T16:17:12.9667377Z 				                          name: ":path"
+2026-12-22T16:17:12.9667656Z 				                          string_match:
+2026-12-22T16:17:12.9667924Z 				                            safe_regex:
+2026-12-22T16:17:12.9668224Z 				                              regex: ^/livez(?:\?.*)?$
+2026-12-22T16:17:12.9668529Z 				                          invert_match: true
+2026-12-22T16:17:12.9668820Z 				                    typed_config:
+2026-12-22T16:17:12.9669272Z 				                      "@type": type.googleapis.com/envoy.extensions.access_loggers.stream.v3.StdoutAccessLog
+2026-12-22T16:17:12.9669745Z 				                      log_format:
+2026-12-22T16:17:12.9670017Z 				                        text_format_source:
+2026-12-22T16:17:12.9670955Z 				                          inline_string: "[%START_TIME%] \"%REQ(:METHOD)% %REQ(X-ENVOY-ORIGINAL-PATH?:PATH)% %PROTOCOL%\" %RESPONSE_CODE% %RESPONSE_FLAGS% %BYTES_RECEIVED% %BYTES_SENT% %DURATION% %UPSTREAM_HOST% \"%REQ(USER-AGENT)%\" \"%REQ(X-FORWARDED-FOR)%\"\n"
+2026-12-22T16:17:12.9671878Z 				                route_config:
+2026-12-22T16:17:12.9672359Z 				                  name: loki_routes
+2026-12-22T16:17:12.9672639Z 				                  request_headers_to_remove:
+2026-12-22T16:17:12.9672929Z 				                    - authorization
+2026-12-22T16:17:12.9673201Z 				                  request_headers_to_add:
+2026-12-22T16:17:12.9673486Z 				                    - header:
+2026-12-22T16:17:12.9673740Z 				                        key: x-query-tags
+2026-12-22T16:17:12.9675454Z 				                        value: "%DYNAMIC_METADATA(loki.query_tags:base)%,user=%REQ(x-grafana-user)%,dashboard_id=%REQ(x-dashboard-uid)%,dashboard_title=%REQ(x-dashboard-title)%,panel_id=%REQ(x-panel-id)%,panel_title=%REQ(x-panel-title)%,source_rule_uid=%REQ(x-rule-uid)%,rule_name=%REQ(x-rule-name)%,rule_folder=%REQ(x-rule-folder)%,rule_version=%REQ(x-rule-version)%,rule_source=%REQ(x-rule-source)%,rule_type=%REQ(x-rule-type)%"
+2026-12-22T16:17:12.9677003Z 				                      append_action: OVERWRITE_IF_EXISTS_OR_ADD
+2026-12-22T16:17:12.9677346Z 				                  response_headers_to_remove:
+2026-12-22T16:17:12.9677642Z 				                    - server
+2026-12-22T16:17:12.9677896Z 				                  virtual_hosts:
+2026-12-22T16:17:12.9678162Z 				                    - name: loki
+2026-12-22T16:17:12.9678423Z 				                      domains: ["*"]
+2026-12-22T16:17:12.9678682Z 				                      routes:
+2026-12-22T16:17:12.9678926Z 				                        - match:
+2026-12-22T16:17:12.9679211Z 				                            path: /livez
+2026-12-22T16:17:12.9679501Z 				                          direct_response:
+2026-12-22T16:17:12.9679786Z 				                            status: 200
+2026-12-22T16:17:12.9680060Z 				                            body:
+2026-12-22T16:17:12.9680341Z 				                              inline_string: OK
+2026-12-22T16:17:12.9680664Z 				                          typed_per_filter_config:
+2026-12-22T16:17:12.9680997Z 				                            envoy.filters.http.jwt_authn:
+2026-12-22T16:17:12.9681520Z 				                              "@type": type.googleapis.com/envoy.extensions.filters.http.jwt_authn.v3.PerRouteConfig
+2026-12-22T16:17:12.9682165Z 				                              disabled: true
+2026-12-22T16:17:58.7367935Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-22T16:17:58.7429348Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-22T16:17:58.7895507Z Evaluate and set job outputs
+2026-12-22T16:17:58.7901707Z Set output 'changed'
+2026-12-22T16:17:58.7903215Z Set output 'changed_list'
+2026-12-22T16:17:58.7904304Z Cleaning up orphan processes
